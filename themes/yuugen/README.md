@@ -31,6 +31,18 @@ page keeps rendering.
   restyled to match: good-to-know facts, reviews, FAQ, contact, call to action.
 - A no-JS mobile menu, a light and dark mode toggle, a white footer with a visit block, a 404 page.
 
+## Sections
+
+Two sections the Page Builder does not have, for the home page bands:
+
+- `room_cards`: photo cards for your published rooms (size, beds, view, from-price), with a
+  kicker, heading, intro, an optional link to all rooms and a limit (default 6).
+- `offer_cards`: the same for your published offers (summary, validity dates), limit default 4.
+
+Use them for the rooms and offers bands of the home page, in place of the built-in features
+section, which cannot show photos. The seed in `dev/seed.json` does. A section renders nothing
+when the site has no rooms or offers, so it is safe to leave on any page.
+
 ## Settings
 
 **Theme > Themes > Yuugen > Settings**:

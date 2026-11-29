@@ -8,6 +8,7 @@ First release.
 - Room list, room cards and room page with gallery, facts, amenity chips and from-price.
 - Offer list, cards and page with image, summary and validity dates.
 - Styles for the booking, my-booking and online check-in pages of a booking plugin.
+- Sections `room_cards` and `offer_cards`: photo cards for the home rooms and offers bands.
 - Built-in sections (facts, reviews, FAQ, contact, call to action) restyled to the home bands.
 - Light and dark mode, a no-JS mobile menu, a white footer with a visit block, a 404 page.
 - Settings: `color_mode`, `density`, `hero_scrim`, `show_booking_bar`.
