@@ -75,7 +75,8 @@ main section.sb .sb-room p:has(> strong) + p > a { color: var(--hm-bg); }
 .sb-details > h2 small { font: 600 .74rem/1 var(--hm-font); letter-spacing: .16em; text-transform: uppercase; color: var(--yg-muted); }
 .sb-details form { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; }
 .sb-details form > :not(label:has(input:is([type=text], [type=email], [type=tel], [type=time]))) { grid-column: 1 / -1; }
-.sb-details form > button { justify-self: start; }
+.sb-details form > button { justify-self: start; margin-top: 1.25rem; }
+.sb-details form > label:has([type=checkbox]) { margin-bottom: .75rem; }
 .sb-details form > p { margin: .5rem 0 1rem; }
 .sb-details button[value="hotel"] { background: transparent; color: var(--hm-text); border: 1px solid var(--hm-text); }
 .sb-breakdown { border-collapse: separate; border-spacing: 0; padding: .5rem 1.25rem; margin-block: 1rem 1.5rem; background: var(--yg-surface); border: 1px solid var(--yg-line); border-radius: var(--hm-radius-md); }
