@@ -1,0 +1,8 @@
+{{define "yg-room-card"}}<article class="yg-card yg-card--room">
+<a class="yg-card__link" href="{{.URL}}">
+{{with .Image}}{{with imgsrc .}}<img class="yg-card__img" src="{{.}}" alt="" loading="lazy" width="800" height="600">
+{{end}}{{end}}<h3 class="yg-card__title">{{.Title}}</h3>
+</a>
+{{if or .Attrs.size_m2 .Attrs.beds .Attrs.view}}<ul class="yg-card__facts">{{with .Attrs.size_m2}}<li>{{.}} m²</li>{{end}}{{with .Attrs.beds}}<li>{{.}}</li>{{end}}{{with .Attrs.view}}<li>{{.}} view</li>{{end}}</ul>
+{{end}}{{with .Attrs.from_price}}<p class="yg-price">{{.}}</p>
+{{end}}</article>{{end}}

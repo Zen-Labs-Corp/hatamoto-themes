@@ -44,3 +44,23 @@
 .yg-room__main .hm-entry figure { margin: 1.5rem 0; }
 .yg-room__side .yg-bar:has(.yg-bar__slot:empty):not(:has(.yg-bar__direct)) { display: none; }
 .yg-room__side:not(:has(.yg-price, .yg-bar__direct, .yg-bar__slot:not(:empty))) { display: none; }
+
+/* ---- listings and cards (rooms and offers) ---- */
+.yg-listing { padding-block: 3rem 2rem; }
+.yg-listing__head { margin-bottom: 2.5rem; }
+.yg-listing__head h1 { font-size: var(--yg-s2); margin: .4em 0 .3em; }
+.yg-listing__lede { max-width: 52ch; margin: 0; color: var(--yg-muted); }
+.yg-grid { display: grid; gap: var(--yg-gap); }
+.yg-grid--3 { grid-template-columns: repeat(3, 1fr); }
+.yg-grid--2 { grid-template-columns: repeat(2, 1fr); }
+.yg-card { min-width: 0; }
+.yg-card__link { display: block; color: inherit; text-decoration: none; }
+.yg-card__img { display: block; inline-size: 100%; aspect-ratio: 4 / 3; object-fit: cover; margin-bottom: .9rem; border-radius: var(--hm-radius-sm); background: var(--yg-surface); }
+.yg-card__title { margin: 0 0 .3em; font-size: var(--yg-s3); }
+.yg-card__link:hover .yg-card__title { text-decoration: underline; text-decoration-color: var(--hm-primary); text-underline-offset: .2em; }
+.yg-card__facts { display: flex; flex-wrap: wrap; list-style: none; margin: 0 0 .5rem; padding: 0; font-size: .9rem; color: var(--yg-muted); }
+.yg-card__facts li + li::before { content: "·"; margin-inline: .5em; }
+.yg-card .yg-price { font-size: 1.1rem; }
+
+@media (max-width: 1000px) { .yg-grid--3 { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px) { .yg-grid--3, .yg-grid--2 { grid-template-columns: 1fr; } }
