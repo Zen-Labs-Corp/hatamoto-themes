@@ -26,6 +26,16 @@
 .yg-hero__title { max-width: 16ch; margin: 0 0 .35em; }
 .yg-hero__lede { max-width: 46ch; margin: 0; font-size: 1.1rem; color: var(--yg-muted); }
 
+/* home bands: alternate white and grey, the house photo first, prices at the foot of a card.
+   The seed's feature items carry no image, so rooms and offers stay text cards. */
+.yg-kind-home main > .hm-section:nth-of-type(even) { background: var(--yg-surface); }
+.yg-body .hm-overview--with-image .hm-overview__media { order: -1; }
+.yg-body .hm-features--cards .hm-features__item { display: flex; flex-direction: column; align-items: flex-start; }
+.yg-body .hm-features--cards .hm-features__badge { order: 2; margin-top: auto; padding-top: 1rem; inline-size: 100%; text-align: end; }
+.yg-body .hm-features--cards .hm-features__link + .hm-features__badge { margin-top: .9rem; }
+.yg-body .hm-features--cards .hm-features__link { order: 1; margin-top: .9rem; }
+.yg-body .hm-card-columns__items { font-family: var(--hm-font); font-size: .93rem; }
+
 @media (max-width: 720px) {
   .yg-hero { min-height: 560px; }
   .yg-body .yg-hero .hm-section--hero { padding-block-start: 3rem; }
