@@ -1,6 +1,6 @@
 {{define "content"}}{{$o := printf "%v" .Settings.hero_scrim}}{{if or (eq $o "") (eq $o "<nil>")}}{{$o = "35"}}{{end}}{{$n := atoi $o}}{{if gt $n 60}}{{$n = 60}}{{end}}{{if lt $n 0}}{{$n = 0}}{{end}}
 {{$first := ""}}{{with .Blocks}}{{$first = (index . 0).Type}}{{end}}
-{{if eq $first "hero"}}<div class="yg-hero" style="--yg-scrim-level: {{$n}}">
+{{if eq $first "hero"}}<div class="yg-hero{{if not (index .Blocks 0).Content.heroImage}} yg-hero--noimg{{end}}" style="--yg-scrim-level: {{$n}}">
 {{template "section" (index .Blocks 0)}}
 <div class="yg-wrap yg-hero__bar">{{template "yg-booking-bar" $}}</div>
 </div>

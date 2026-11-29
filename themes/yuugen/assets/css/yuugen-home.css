@@ -19,6 +19,14 @@
 .yg-body .yg-hero .hm-hero__strip-label, .yg-body .yg-hero .hm-hero__strip-items li { color: #fff; }
 .yg-hero__bar { position: relative; z-index: 2; padding-block: 1.75rem; }
 
+/* hero block without a photo: ink text on the page surface, no scrim */
+.yg-hero--noimg { color: var(--hm-text); }
+.yg-hero--noimg::before { display: none; }
+.yg-body .yg-hero--noimg .hm-hero__strip-label, .yg-body .yg-hero--noimg .hm-hero__strip-items li { color: var(--hm-text); }
+.yg-body .yg-hero--noimg .hm-hero__eyebrow, .yg-body .yg-hero--noimg .hm-hero__headline, .yg-body .yg-hero--noimg .hm-hero__subheadline { color: var(--hm-text); text-shadow: none; }
+.yg-body .yg-hero--noimg .hm-btn { background: var(--hm-text); color: var(--hm-bg); border-color: var(--hm-text); }
+.yg-body .yg-hero--noimg .hm-btn--secondary { background: transparent; color: var(--hm-text); }
+
 /* no hero block on the page: a quiet intro instead */
 .yg-hero--plain { min-height: 0; color: var(--hm-text); }
 .yg-hero--plain::before { display: none; }
