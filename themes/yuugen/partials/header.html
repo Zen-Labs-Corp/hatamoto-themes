@@ -15,6 +15,6 @@
 </div>
 </header>{{end}}
 
-{{define "yg-nav-items"}}{{$p := .Path}}{{range .Items}}{{if .Children}}<details class="yg-drop"><summary class="yg-drop__toggle">{{.Label}}</summary><ul class="yg-drop__list">{{if not .NoLink}}<li>{{template "nav-link" dict "Item" . "Path" $p}}</li>{{end}}{{range .Children}}<li>{{template "yg-drop-item" dict "Item" . "Path" $p}}</li>{{end}}</ul></details>{{else}}{{template "nav-link" dict "Item" . "Path" $p}}{{end}}{{end}}{{end}}
+{{define "yg-nav-items"}}{{$p := .Path}}{{range .Items}}{{if .Children}}<details class="yg-drop" name="yg-drop"><summary class="yg-drop__toggle">{{.Label}}</summary><ul class="yg-drop__list">{{if not .NoLink}}<li>{{template "nav-link" dict "Item" . "Path" $p}}</li>{{end}}{{range .Children}}<li>{{template "yg-drop-item" dict "Item" . "Path" $p}}</li>{{end}}</ul></details>{{else}}{{template "nav-link" dict "Item" . "Path" $p}}{{end}}{{end}}{{end}}
 {{define "yg-drop-item"}}{{template "nav-link" .}}{{with .Item.Children}}<ul class="yg-drop__sub">{{range .}}<li>{{template "yg-drop-item" dict "Item" . "Path" $.Path}}</li>{{end}}</ul>{{end}}{{end}}
 {{define "yg-menu-items"}}{{$p := .Path}}{{range .Items}}{{if .NoLink}}<p class="yg-menu__group">{{.Label}}</p>{{else}}{{template "nav-link" dict "Item" . "Path" $p}}{{end}}{{with .Children}}<div class="yg-menu__sub">{{template "yg-menu-items" dict "Items" . "Path" $p}}</div>{{end}}{{end}}{{end}}
