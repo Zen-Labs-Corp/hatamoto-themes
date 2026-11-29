@@ -1,0 +1,91 @@
+<!-- Dev only, never packaged. Invented markup in the shape a booking plugin
+     might print; shoot-stay.mjs swaps it into main (or into the booking bar
+     slot) of a seed page. Content is invented. -->
+<template id="bar">
+<form class="stay-search" method="get" action="/book">
+<div><label for="yg-in">Check in</label><input id="yg-in" type="date" name="checkin" value="2030-06-12"></div>
+<div><label for="yg-out">Check out</label><input id="yg-out" type="date" name="checkout" value="2030-06-15"></div>
+<div><label for="yg-ad">Adults</label><select id="yg-ad" name="adults"><option>1</option><option selected>2</option><option>3</option></select></div>
+<div><label for="yg-ch">Children</label><select id="yg-ch" name="children"><option selected>0</option><option>1</option><option>2</option></select></div>
+<button type="submit">Check availability</button>
+</form>
+</template>
+
+<template id="book">
+<section class="yg-wrap stay-page" style="padding-block:36px 80px">
+<ol class="stay-steps"><li aria-current="step">1 Room and rate</li><li>2 Your details</li><li>3 Pay</li></ol>
+<h1>Fri 12 to Mon 15 Jun · 3 nights · 2 adults</h1>
+<article class="stay-room"><div class="stay-room__ph" style="aspect-ratio:4/3;background:var(--yg-surface);border-radius:var(--hm-radius-sm)"></div>
+<div><h2>Courtyard Double</h2>
+<div class="stay-rate"><div><b>Flexible, breakfast included</b><small>Free cancellation until 5 Jun. Pay now.</small></div><b>€462</b><a class="hm-btn" href="#">Choose</a></div>
+<div class="stay-rate"><div><b>Room only, flexible</b><small>Free cancellation until 5 Jun.</small></div><b>€417</b><a class="hm-btn hm-btn--secondary" href="#">Choose</a></div>
+<div class="stay-rate"><div><b>Non-refundable, breakfast</b><small>Paid now. No refund if you cancel.</small></div><b>€416</b><a class="hm-btn hm-btn--secondary" href="#">Choose</a></div>
+<p><small>Totals for 3 nights with VAT.</small></p></div></article>
+<article class="stay-room"><div style="aspect-ratio:4/3;background:var(--yg-surface);border-radius:var(--hm-radius-sm)"></div><div><h2>Rooftop Suite</h2><p>Not free on these dates. <a href="#">Show other dates</a></p></div></article>
+</section>
+</template>
+
+<template id="book-details">
+<section class="yg-wrap stay-page" style="padding-block:36px 80px">
+<ol class="stay-steps"><li class="is-done">✓ Room and rate</li><li aria-current="step">2 Your details</li><li>3 Pay</li></ol>
+<div class="stay-layout">
+<form action="#" method="post">
+<h1>Who is coming</h1>
+<fieldset><legend>Guest</legend>
+<p><label for="s-fn">First name</label><input id="s-fn" name="first" value="Marta"></p>
+<p><label for="s-sn">Surname</label><input id="s-sn" name="last" value="Example"></p>
+<p><label for="s-em">Email</label><input id="s-em" type="email" name="email" value="marta@example.com"></p>
+<p><label for="s-ph">Phone</label><input id="s-ph" type="tel" name="phone" value="+00 000 000 000"></p>
+<p><label for="s-ar">Arriving around</label><select id="s-ar" name="arrival"><option>15:00</option><option selected>18:00</option><option>21:00</option></select></p></fieldset>
+<fieldset><legend>Add to your stay</legend>
+<label><input type="checkbox" name="x1" checked> Parking in the garage, €18 a night</label>
+<label><input type="checkbox" name="x2"> Late checkout until 14:00, €25</label>
+<label><input type="checkbox" name="x3"> Flowers in the room, €35</label></fieldset>
+<p><label for="s-nt">Anything we should know?</label><textarea id="s-nt" name="note" rows="3">A quiet room if possible</textarea></p>
+</form>
+<aside class="stay-summary"><h2>Your stay</h2><p>Courtyard Double · 12 to 15 Jun · 2 adults</p>
+<dl><dt>3 nights, breakfast</dt><dd>€462.00</dd><dt>Parking × 3</dt><dd>€54.00</dd><dt>VAT 10%, included</dt><dd>€46.91</dd><dt>Pay now</dt><dd>€516.00</dd></dl>
+<label><input type="checkbox" name="terms" checked> I accept the <a href="#">booking terms</a></label>
+<p><button type="submit">Pay €516.00 securely</button></p></aside>
+</div></section>
+</template>
+
+<template id="book-confirmed">
+<section class="yg-wrap stay-page" style="padding-block:60px 80px"><div class="stay-confirmation">
+<p class="yg-eyebrow">Booking confirmed</p><h1>See you in June, Marta.</h1>
+<p>Courtyard Double, Friday 12 to Monday 15 June, two adults.</p>
+<p class="stay-ref">CA-4K7Q</p>
+<p>We have emailed everything to marta@example.com.</p>
+<p><a class="hm-btn hm-btn--secondary" href="#">Add to calendar</a> <a class="hm-btn hm-btn--secondary" href="#">Manage or cancel</a></p></div></section>
+</template>
+
+<template id="my-booking">
+<section class="yg-wrap stay-page" style="padding-block:36px 80px"><div class="stay-layout">
+<div><h1>Your booking CA-4K7Q</h1>
+<table><caption class="screen-reader-text">Stay details</caption><tbody><tr><th scope="row">Room</th><td>Courtyard Double</td></tr><tr><th scope="row">Arrival</th><td>Fri 12 Jun</td></tr><tr><th scope="row">Departure</th><td>Mon 15 Jun</td></tr><tr><th scope="row">Guests</th><td>2 adults</td></tr></tbody></table>
+<p><a class="hm-btn" href="#">Check in online</a> <a class="hm-btn hm-btn--secondary" href="#">Cancel booking</a></p></div>
+<aside class="stay-summary"><h2>Paid</h2><dl><dt>Total</dt><dd>€516.00</dd><dt>City tax at the hotel</dt><dd>€6.00</dd></dl></aside>
+</div></section>
+</template>
+
+<template id="check-in">
+<section class="yg-wrap stay-page" style="padding-block:36px 80px;max-inline-size:640px">
+<ol class="stay-steps"><li class="is-done">✓</li><li aria-current="step">Guests</li><li>Sign</li></ol>
+<form action="#" method="post"><h1>Guest 1 of 2</h1>
+<fieldset><legend>Details</legend>
+<p><label for="c-fn">First name</label><input id="c-fn" name="first" value="Marta"></p>
+<p><label for="c-sn">Surname</label><input id="c-sn" name="last" value="Example"></p>
+<p><label for="c-na">Nationality</label><select id="c-na" name="nat"><option>Sweden</option><option>Spain</option></select></p>
+<p><label for="c-dt">Document number</label><input id="c-dt" name="doc" value="XA0000"></p></fieldset>
+<fieldset><legend>Signature</legend><p><label for="c-sg">Type your full name</label><input id="c-sg" name="sig" value="Marta Example"></p>
+<label><input type="checkbox" name="ok" checked> I confirm these details are correct</label></fieldset>
+<p><button type="submit">Next: guest 2</button></p></form></section>
+</template>
+
+<template id="check-in-done">
+<section class="yg-wrap stay-page" style="padding-block:60px 80px"><div class="stay-done">
+<p class="yg-eyebrow">You are checked in</p><h1>See you on Friday</h1>
+<div class="stay-qr"><svg viewBox="0 0 10 10" role="img" aria-label="Check-in code"><path fill="#121417" d="M0 0h3v3H0zM7 0h3v3H7zM0 7h3v3H0zM4 0h1v1H4zM4 2h2v1H4zM5 4h1v2H5zM0 4h2v1H0zM3 5h1v2H3zM7 4h3v1H7zM8 6h2v1H8zM6 7h1v3H6zM8 8h2v2H8z"/></svg></div>
+<p>Show this at the desk and your key is ready. Rooms from 15:00.</p>
+<dl><dt>Address</dt><dd>Example Street 1</dd><dt>Late arrival</dt><dd>+00 000 000 000</dd></dl></div></section>
+</template>

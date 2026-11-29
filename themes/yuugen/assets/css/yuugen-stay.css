@@ -1,0 +1,48 @@
+/* Stay pages: the booking, my-booking and check-in pages of a booking plugin.
+   Their markup is not known here, so plain elements inside main are styled
+   with zero specificity (hm-* form sections keep their own rules) and a few
+   [class*="stay-"] hooks cover steps, rate rows, summary and QR block. */
+:where(.yg-body main) :where(fieldset) { border: 1px solid var(--yg-line); border-radius: var(--hm-radius-md); padding: 16px 20px; margin: 0 0 20px; min-inline-size: 0; }
+:where(.yg-body main) :where(legend) { font-family: var(--hm-font-heading); font-size: var(--yg-s4); padding: 0 6px; }
+:where(.yg-body main) :where(label) { display: block; font-weight: 600; font-size: .85rem; margin-bottom: 6px; }
+:where(.yg-body main) :where(input:not([type=checkbox], [type=radio]), select, textarea) { box-sizing: border-box; inline-size: 100%; min-block-size: 44px; padding: 10px 12px; border: 1px solid var(--yg-line); border-radius: var(--hm-radius-sm); background: var(--yg-card); color: var(--hm-text); font: inherit; }
+:where(.yg-body main) :where(input[type=checkbox], input[type=radio]) { inline-size: 1.15rem; block-size: 1.15rem; accent-color: var(--hm-primary); margin-inline-end: .5rem; vertical-align: -.15em; }
+:where(.yg-body main) :where(label:has(input[type=checkbox], input[type=radio])) { font-weight: 400; font-size: .95rem; }
+:where(.yg-body main) :where(button, input[type=submit]) { min-block-size: 44px; padding: 0 22px; background: var(--hm-text); color: var(--hm-bg); border: 0; border-radius: var(--hm-radius-sm); font: 600 .92rem/1 var(--hm-font); cursor: pointer; }
+:where(.yg-body main) :where(table) { inline-size: 100%; border-collapse: collapse; }
+:where(.yg-body main) :where(th, td) { padding: 10px 0; border-bottom: 1px solid var(--yg-line); text-align: start; }
+:where(.yg-body main) :where(dl) { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; }
+:where(.yg-body main) :where(dd) { margin: 0; text-align: end; }
+
+/* steps: a bordered strip, the current one in ink */
+[class*="stay-"][class*="step"] { display: flex; margin: 0 0 28px; padding: 0; list-style: none; border: 1px solid var(--yg-line); border-radius: var(--hm-radius-md); overflow: hidden; font-size: .86rem; }
+[class*="stay-"][class*="step"] > li { flex: 1; padding: 10px 12px; border-inline-end: 1px solid var(--yg-line); color: var(--yg-muted); }
+[class*="stay-"][class*="step"] > li:last-child { border-inline-end: 0; }
+[class*="stay-"][class*="step"] > li[aria-current], [class*="stay-"][class*="step"] > li.is-current { background: var(--hm-text); color: var(--hm-bg); }
+[class*="stay-"][class*="step"] > li.is-done { color: var(--yg-ok); }
+
+/* two columns: form and summary */
+[class*="stay-"][class*="layout"] { display: grid; grid-template-columns: 1fr 380px; gap: 36px; align-items: start; }
+
+/* a room with its rate rows */
+[class*="stay-"][class*="room"] { display: grid; grid-template-columns: 260px 1fr; gap: 22px; padding: 18px; margin-bottom: 18px; background: var(--yg-card); border: 1px solid var(--yg-line); border-radius: var(--hm-radius-md); }
+[class*="stay-"][class*="room"] img { inline-size: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--hm-radius-sm); }
+[class*="stay-"][class*="rate"] { display: grid; grid-template-columns: 1fr auto auto; gap: 16px; align-items: center; border-top: 1px solid var(--yg-line); padding: 14px 0; }
+[class*="stay-"][class*="rate"] small { display: block; color: var(--yg-muted); }
+[class*="stay-"][class*="rate"] b { font-family: var(--hm-font-heading); font-weight: 500; font-size: 1.2rem; }
+
+[class*="stay-"] h1 { font-size: var(--yg-s2); margin-block: 0 .6em; }
+[class*="stay-"][class*="summary"] { background: var(--yg-surface); border: 1px solid var(--yg-line); border-radius: var(--hm-radius-md); padding: 20px; }
+[class*="stay-"][class*="ref"] { display: inline-block; margin: 10px 0 20px; padding: 8px 14px; border: 1px dashed var(--yg-line); font: 600 1rem ui-monospace, monospace; letter-spacing: .12em; }
+[class*="stay-"][class*="done"], [class*="stay-"][class*="confirm"] { max-inline-size: 640px; margin-inline: auto; text-align: center; }
+/* the QR block stays dark on white in both modes */
+[class*="stay-"][class*="qr"] { display: inline-block; margin-block: 8px 20px; padding: 16px; background: #fff; border-radius: var(--hm-radius-md); line-height: 0; }
+[class*="stay-"][class*="qr"] svg { inline-size: 150px; block-size: 150px; }
+
+@media (max-width: 720px) {
+  [class*="stay-"][class*="layout"] { display: flex; flex-direction: column-reverse; }
+  [class*="stay-"][class*="room"] { grid-template-columns: 1fr; }
+  [class*="stay-"][class*="rate"] { grid-template-columns: 1fr auto; }
+  [class*="stay-"][class*="rate"] > :last-child { grid-column: 1 / -1; }
+  [class*="stay-"][class*="step"] { font-size: .78rem; }
+}

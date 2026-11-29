@@ -1,0 +1,9 @@
+{{define "content"}}<section class="yg-wrap yg-listing">
+<header class="yg-listing__head">
+<h1>{{.Page.Name}}</h1>
+{{with .Page.Description}}<p class="yg-listing__lede">{{.}}</p>
+{{end}}</header>
+{{if .Items}}<div class="yg-grid yg-grid--3">{{range .Items}}{{template "yg-room-card" .}}
+{{end}}</div>
+{{else}}<p class="hm-empty">{{t . "nothing_here_yet"}}</p>{{end}}{{template "pagination" .}}
+</section>{{end}}

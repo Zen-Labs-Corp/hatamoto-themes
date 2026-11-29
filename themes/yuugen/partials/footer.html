@@ -1,0 +1,28 @@
+{{define "footer"}}{{$visit := false}}{{range .Site.FooterNav}}{{range .Children}}{{if or (hasPrefix .Href "tel:") (hasPrefix .Href "mailto:")}}{{$visit = true}}{{end}}{{end}}{{end}}<footer class="yg-footer">
+<div class="yg-wrap yg-footer__grid">
+<div class="yg-footer__house">
+<p class="yg-footer__brand">{{.Site.Name}}</p>
+{{with .Site.Tagline}}<p class="yg-footer__tag">{{.}}</p>
+{{end}}{{if not $visit}}{{if .Business}}{{with .Business.Address}}{{if or .Street .City}}<address class="yg-footer__visit"><span>{{with .Street}}{{.}}{{end}}</span><span>{{.PostalCode}} {{.City}}</span>{{with .Country}}<span>{{.}}</span>{{end}}</address>
+{{end}}{{end}}{{with .Business.Hours}}<p class="yg-footer__hours">{{.}}</p>
+{{end}}{{with .Business.Phone}}<a class="yg-footer__line" href="{{telHref .}}">{{.}}</a>
+{{end}}{{with .Business.Email}}<a class="yg-footer__line" href="mailto:{{.}}">{{.}}</a>
+{{end}}{{else}}{{with .Site.Address}}{{if or .Street .City}}<address class="yg-footer__visit">{{with .Street}}<span>{{.}}</span>{{end}}{{if or .PostalCode .City}}<span>{{.PostalCode}} {{.City}}</span>{{end}}{{with .Country}}<span>{{.}}</span>{{end}}</address>
+{{end}}{{end}}{{with .Site.Hours}}<p class="yg-footer__hours">{{.}}</p>
+{{end}}{{with .Site.Phone}}<a class="yg-footer__line" href="{{telHref .}}">{{.}}</a>
+{{end}}{{end}}{{end}}</div>
+{{if .Site.FooterNav}}<nav class="yg-footer__nav" aria-label="Footer">
+{{$loose := false}}{{range .Site.FooterNav}}{{if not .Children}}{{$loose = true}}{{end}}{{end}}{{if $loose}}<div class="yg-footer__group"><ul>{{range .Site.FooterNav}}{{if not .Children}}<li>{{template "nav-link" dict "Item" . "Path" $.Path}}</li>{{end}}{{end}}</ul></div>
+{{end}}{{range .Site.FooterNav}}{{if .Children}}{{$contact := false}}{{range .Children}}{{if or (hasPrefix .Href "tel:") (hasPrefix .Href "mailto:")}}{{$contact = true}}{{end}}{{end}}{{if $contact}}<div class="yg-footer__group yg-footer__group--visit"><p class="yg-footer__title">{{.Label}}</p>
+<address class="yg-footer__visit">{{range .Children}}<span class="yg-footer__line">{{template "nav-link" dict "Item" . "Path" $.Path}}</span>{{end}}</address></div>
+{{else}}<div class="yg-footer__group"><p class="yg-footer__title">{{.Label}}</p>
+<ul>{{range .Children}}<li>{{template "nav-link" dict "Item" . "Path" $.Path}}</li>{{end}}</ul></div>
+{{end}}{{end}}{{end}}</nav>
+{{end}}</div>
+<div class="yg-wrap yg-footer__bottom">
+{{if .Site.SocialLinks}}<ul class="yg-social">
+{{range .Site.SocialLinks}}<li><a href="{{cta .URL}}" target="_blank" rel="noopener noreferrer">{{.Label}}</a></li>
+{{end}}</ul>
+{{end}}<p class="yg-footer__legal">&copy; {{year}} {{.Site.Name}}</p>
+</div>
+</footer>{{end}}

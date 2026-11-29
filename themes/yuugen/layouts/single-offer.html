@@ -1,0 +1,12 @@
+{{define "content"}}{{$e := .Entity}}{{$a := .Attrs}}{{$img := $a.image}}{{if not $img}}{{with $e}}{{$img = .Image}}{{end}}{{end}}
+<article class="yg-wrap yg-offer">
+<p class="yg-eyebrow">Offers</p>
+{{with $img}}{{with imgsrc .}}<img class="yg-offer__photo" src="{{.}}" alt="{{with $e}}{{.Title}}{{end}}" loading="eager">
+{{end}}{{end}}<div class="yg-offer__main">
+<h1>{{if $e}}{{$e.Title}}{{else}}{{.Page.Name}}{{end}}</h1>
+{{with $a.summary}}<p class="yg-offer__lede">{{.}}</p>
+{{end}}{{$f := ""}}{{with $a.valid_from}}{{$f = formatDate . "2 January 2006"}}{{end}}{{$t := ""}}{{with $a.valid_to}}{{$t = formatDate . "2 January 2006"}}{{end}}{{if or $f $t}}<p class="yg-offer__valid">{{if and $f $t}}Valid {{$f}} to {{$t}}{{else if $f}}From {{$f}}{{else}}Until {{$t}}{{end}}</p>
+{{end}}{{template "page-body" .}}
+</div>
+<aside class="yg-offer__cta">{{template "yg-booking-bar" $}}</aside>
+</article>{{end}}

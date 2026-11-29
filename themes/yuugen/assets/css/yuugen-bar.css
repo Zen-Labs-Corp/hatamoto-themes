@@ -1,0 +1,20 @@
+/* Booking bar: a card holding the booking section the booking plugin prints
+   (when it is installed) and a plain "call us" line that is always there. */
+.yg-bar { background: var(--yg-card); color: var(--hm-text); border-radius: var(--hm-radius-md); box-shadow: 0 18px 50px rgb(0 0 0 / .18); overflow: hidden; }
+.yg-bar__slot:empty { display: none; }
+.yg-bar__direct { margin: 0; padding: .9rem 1.25rem; font-size: .93rem; color: var(--yg-muted); }
+.yg-bar__slot + .yg-bar__direct { border-top: 1px solid var(--yg-line); }
+.yg-bar__direct a { color: var(--hm-text); font-weight: 600; text-decoration-color: var(--hm-primary); text-underline-offset: .2em; }
+
+/* the plugin's form: label above field, five columns on desktop */
+.yg-bar__slot form { display: grid; grid-template-columns: 1.2fr 1.2fr 1fr 1fr auto; align-items: stretch; margin: 0; }
+.yg-bar__slot form > *, .yg-bar__slot fieldset { margin: 0; padding: .85rem 1.1rem; border: 0; border-right: 1px solid var(--yg-line); min-width: 0; }
+.yg-bar__slot label { display: block; margin-bottom: .4rem; font: 600 .68rem/1 var(--hm-font); letter-spacing: .14em; text-transform: uppercase; color: var(--yg-muted); }
+.yg-bar__slot input, .yg-bar__slot select { box-sizing: border-box; inline-size: 100%; min-block-size: 2.75rem; padding: .4rem .5rem; border: 1px solid var(--yg-line); border-radius: var(--hm-radius-sm); background: var(--hm-bg); color: var(--hm-text); font: 400 1.05rem/1.2 var(--hm-font-heading); }
+.yg-bar__slot button, .yg-bar__slot [type="submit"] { min-block-size: 2.75rem; padding: 0 1.8rem; border: 0; border-radius: 0; background: var(--hm-text); color: var(--hm-bg); font: 600 .92rem/1 var(--hm-font); cursor: pointer; }
+
+@media (max-width: 720px) {
+  .yg-bar__slot form { grid-template-columns: 1fr 1fr; }
+  .yg-bar__slot form > *, .yg-bar__slot fieldset { border-bottom: 1px solid var(--yg-line); }
+  .yg-bar__slot button, .yg-bar__slot [type="submit"] { grid-column: span 2; min-block-size: 3.25rem; }
+}

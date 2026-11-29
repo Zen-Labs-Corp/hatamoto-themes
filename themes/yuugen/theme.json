@@ -1,0 +1,109 @@
+{
+  "name": "yuugen",
+  "version": "0.1.0",
+  "description": "A calm theme for boutique hotels of 10 to 60 rooms: photo hero with a booking bar, room cards and pages, offers, good-to-know facts and a white footer.",
+  "screenshot": "assets/screenshot.png",
+  "csp": {
+    "strictScripts": true
+  },
+  "builder": {
+    "tokens": true,
+    "parts": [
+      "header",
+      "footer",
+      "single",
+      "archive"
+    ]
+  },
+  "menus": {
+    "header": {
+      "title": "Main navigation",
+      "default": [
+        {
+          "label": "Rooms",
+          "archive": "room"
+        },
+        {
+          "label": "Offers",
+          "archive": "offer"
+        },
+        {
+          "label": "Dining",
+          "url": "/dining"
+        },
+        {
+          "label": "Location",
+          "url": "/location"
+        },
+        {
+          "label": "About",
+          "url": "/about"
+        }
+      ]
+    },
+    "footer": {
+      "title": "Footer",
+      "default": [
+        {
+          "label": "Contact",
+          "url": "/contact"
+        },
+        {
+          "label": "FAQ",
+          "url": "/faq"
+        },
+        {
+          "label": "Policies",
+          "url": "/policies"
+        },
+        {
+          "label": "Book direct",
+          "url": "/book-direct"
+        },
+        {
+          "label": "Privacy",
+          "url": "/privacy"
+        }
+      ]
+    }
+  },
+  "settings_schema": {
+    "type": "object",
+    "properties": {
+      "color_mode": {
+        "type": "string",
+        "title": "Colour mode",
+        "description": "What a first-time visitor sees. Visitors can still switch with the header toggle.",
+        "enum": [
+          "light",
+          "dark",
+          "auto"
+        ],
+        "default": "light"
+      },
+      "density": {
+        "type": "string",
+        "title": "Spacing",
+        "enum": [
+          "comfortable",
+          "compact"
+        ],
+        "default": "comfortable"
+      },
+      "hero_scrim": {
+        "type": "integer",
+        "title": "Hero photo shade",
+        "description": "How much the hero photo is darkened behind the headline, 0 to 60 percent.",
+        "minimum": 0,
+        "maximum": 60,
+        "default": 35
+      },
+      "show_booking_bar": {
+        "type": "boolean",
+        "title": "Booking bar",
+        "description": "Show the booking bar on the homepage, room and offer pages. It shows the booking form when the booking plugin is installed, and your phone and email otherwise.",
+        "default": true
+      }
+    }
+  }
+}

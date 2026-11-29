@@ -1,0 +1,19 @@
+{{define "content"}}{{$e := .Entity}}{{$a := .Attrs}}{{$feat := ""}}{{with $e}}{{with .Image}}{{$feat = .}}{{end}}{{end}}
+<article class="yg-wrap yg-room">
+<p class="yg-eyebrow">Rooms</p>
+{{if or $feat $a.gallery}}<div class="yg-room__gallery">
+{{with $feat}}{{with imgsrc .}}<img class="yg-room__photo" src="{{.}}" alt="{{with $e}}{{.Title}}{{end}}" loading="eager">{{end}}{{end}}
+{{with $a.gallery}}<div class="yg-room__thumbs">{{range .}}{{if ne . $feat}}{{with imgsrc .}}<img src="{{.}}" alt="" loading="lazy">{{end}}{{end}}{{end}}</div>
+{{end}}</div>
+{{end}}<div class="yg-room__main">
+<h1>{{if $e}}{{$e.Title}}{{else}}{{.Page.Name}}{{end}}</h1>
+{{with $a.highlights}}<ul class="yg-room__highlights">{{range .}}<li>{{.}}</li>{{end}}</ul>
+{{end}}{{if or $a.size_m2 $a.beds $a.max_adults $a.max_children $a.view}}<ul class="yg-facts">{{with $a.size_m2}}<li>{{.}} m²</li>{{end}}{{with $a.beds}}<li>{{.}}</li>{{end}}{{with $a.max_adults}}<li>Up to {{.}} {{if eq (printf "%v" .) "1"}}adult{{else}}adults{{end}}</li>{{end}}{{with $a.max_children}}<li>{{.}} {{if eq (printf "%v" .) "1"}}child{{else}}children{{end}}</li>{{end}}{{with $a.view}}<li>{{.}} view</li>{{end}}</ul>
+{{end}}{{template "page-body" .}}
+{{with $a.amenities}}<h2 class="yg-room__h">In the room</h2>
+<ul class="yg-chips">{{range .}}<li>{{.}}</li>{{end}}</ul>
+{{end}}</div>
+<aside class="yg-room__side">
+{{with $a.from_price}}<p class="yg-price">{{.}}</p>
+{{end}}{{template "yg-booking-bar" $}}</aside>
+</article>{{end}}

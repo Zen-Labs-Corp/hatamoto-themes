@@ -1,0 +1,88 @@
+/* Inner pages: the built-in sections the hotel pages use, restyled to the
+   bands of the home layout. Every selector starts with .yg-body because the
+   built-in section CSS loads after the theme's files. */
+
+/* headings and rhythm */
+.yg-body .hm-section h2 { font-family: var(--hm-font-heading); font-weight: 500; font-size: var(--yg-s2); line-height: 1.15; }
+.yg-body .hm-section h3 { font-family: var(--hm-font-heading); font-weight: 500; font-size: var(--yg-s3); }
+.yg-body .hm-section > .hm-container { max-width: var(--hm-container); }
+.yg-body .hm-prose, .yg-body .hm-entry { color: var(--yg-muted); }
+.yg-body .hm-prose a, .yg-body .hm-entry a { color: var(--hm-primary); text-underline-offset: .2em; }
+.yg-body .hm-prose img, .yg-body .hm-entry img, .yg-body .hm-overview__image { border-radius: var(--hm-radius-sm); }
+.yg-body .hm-page-body { max-width: 68ch; }
+.yg-body .hm-features__subheading, .yg-body .hm-testimonials__subheading, .yg-body .hm-stats__subheading, .yg-body .hm-faq__subheading { color: var(--yg-muted); }
+
+/* overview and content: a split with a quiet eyebrow */
+.yg-body .hm-overview__eyebrow, .yg-body .hm-content__eyebrow { margin: 0 0 .9rem; font: 600 .74rem/1 var(--hm-font); letter-spacing: .16em; text-transform: uppercase; color: var(--hm-primary); }
+.yg-body .hm-overview__headline, .yg-body .hm-content__headline { font-size: var(--yg-s2); }
+.yg-body .hm-overview__subheading { color: var(--yg-muted); }
+
+/* features: the "good to know" grid, hairline cells on the page colour */
+.yg-body .hm-features__list { background: var(--yg-line); border-color: var(--yg-line); border-radius: var(--hm-radius-md); overflow: hidden; }
+.yg-body .hm-features__item { background: var(--yg-card); padding: 1.35rem 1.35rem 1.5rem; }
+.yg-body .hm-features__item:hover { background: var(--yg-card); }
+.yg-body .hm-features__title { font-size: 1.1rem; margin-bottom: .2em; }
+.yg-body .hm-features__description { font-size: .93rem; color: var(--yg-muted); margin-bottom: 0; }
+.yg-body .hm-features__badge { font: 400 .93rem/1.3 var(--hm-font); color: var(--yg-muted); }
+.yg-body .hm-features__link { color: var(--hm-text); text-decoration-color: var(--hm-primary); text-underline-offset: .2em; }
+
+/* stats: review scores in a row */
+.yg-body .hm-stats__list { display: flex; flex-wrap: wrap; gap: 1.5rem 2.5rem; }
+.yg-body .hm-stats--cards .hm-stats__item { border: 0; padding: 1.25rem 1.5rem; background: var(--yg-surface); border-radius: var(--hm-radius-sm); }
+.yg-body .hm-stats__number { font-weight: 500; letter-spacing: 0; }
+.yg-body .hm-stats__label { color: var(--yg-muted); }
+
+/* testimonials: serif quotes under a primary rule, no card */
+.yg-body .hm-testimonials__list { gap: var(--yg-gap); grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
+.yg-body .hm-testimonials__item { border: 0; border-top: 2px solid var(--hm-primary); border-radius: 0; background: none; padding: 1rem 0 0; }
+.yg-body .hm-testimonials__rating { color: var(--hm-primary); font-size: .9rem; }
+.yg-body .hm-testimonials__quote { font: 400 var(--yg-s4)/1.5 var(--hm-font-heading); }
+.yg-body .hm-testimonials__name { font-weight: 600; }
+.yg-body .hm-testimonials__role { color: var(--yg-muted); }
+
+/* faq: serif questions, a plus marker */
+.yg-body .hm-faq { max-width: 52rem; }
+.yg-body .hm-faq__item { border-bottom: 1px solid var(--yg-line); padding: 1rem 0; }
+.yg-body .hm-faq__question { list-style: none; font: 400 1.15rem/1.4 var(--hm-font-heading); display: flex; justify-content: space-between; gap: 1rem; }
+.yg-body .hm-faq__question::-webkit-details-marker { display: none; }
+.yg-body .hm-faq__question::after { content: "+"; color: var(--hm-primary); }
+.yg-body .hm-faq__item[open] > .hm-faq__question::after { content: "\2212"; }
+.yg-body .hm-faq__answer { color: var(--yg-muted); }
+
+/* card_columns (how to get here, policies) and contact_info */
+.yg-body .hm-card-columns__grid { gap: 1px; background: var(--yg-line); border: 1px solid var(--yg-line); border-radius: var(--hm-radius-md); overflow: hidden; }
+.yg-body .hm-card-columns__col { background: var(--yg-card); padding: 1.35rem; border: 0; border-radius: 0; }
+.yg-body .hm-card-columns__label { font: 600 .68rem/1 var(--hm-font); letter-spacing: .14em; text-transform: uppercase; color: var(--yg-muted); }
+.yg-body .hm-card-columns__description, .yg-body .hm-card-columns__items { color: var(--yg-muted); }
+.yg-body .hm-contact-info__body { color: var(--yg-muted); }
+.yg-body .hm-contact-info__body a { color: var(--hm-text); text-decoration-color: var(--hm-primary); text-underline-offset: .2em; }
+
+/* cta: a quiet surface band, the way the newsletter band reads on the home */
+.yg-body .hm-cta { background: var(--yg-surface); border: 0; border-radius: var(--hm-radius-md); padding: clamp(1.75rem, 4vw, 3rem); }
+.yg-body .hm-cta__headline { font-size: var(--yg-s2); }
+.yg-body .hm-cta__subheadline { color: var(--yg-muted); }
+.yg-body .hm-cta--dark, .yg-body .hm-cta--dark h2 { color: var(--hm-text); }
+.yg-body .hm-cta--dark .hm-cta__subheadline { color: var(--yg-muted); }
+
+@media (max-width: 720px) {
+  .yg-body .hm-features--cols-4 .hm-features__list, .yg-body .hm-features--cols-3 .hm-features__list { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 480px) {
+  .yg-body .hm-features__list { grid-template-columns: 1fr !important; }
+}
+
+.yg-body .hm-prose :is(h2, h3, h4), .yg-body .hm-entry :is(h2, h3, h4) { color: var(--hm-text); }
+.yg-body .hm-prose h2, .yg-body .hm-entry h2 { font-size: var(--yg-s3); }
+
+/* 404: a quiet panel with an arch on the left, the words on the right */
+.yg-error { display: grid; grid-template-columns: 1fr 1fr; gap: var(--yg-gap); align-items: center; padding-block: clamp(3rem, 8vw, 6rem); }
+.yg-error__media { aspect-ratio: 4 / 5; max-block-size: 32rem; inline-size: 100%; background: var(--yg-surface); border-radius: var(--hm-radius-md); position: relative; overflow: hidden; }
+.yg-error__media::before { content: ""; position: absolute; inset: 14% 22% 0; border: 2px solid var(--hm-primary); border-bottom: 0; border-radius: 999px 999px 0 0; }
+.yg-error__code { margin: 0; font: 500 var(--yg-s1)/1 var(--hm-font-heading); color: var(--yg-muted); }
+.yg-error h1 { font-size: var(--yg-s2); margin: .3em 0 .4em; }
+.yg-error__lede { color: var(--yg-muted); margin: 0 0 1.5rem; }
+.yg-error__actions { display: flex; flex-wrap: wrap; gap: .75rem; margin: 0; }
+@media (max-width: 720px) {
+  .yg-error { grid-template-columns: 1fr; }
+  .yg-error__media { aspect-ratio: 16 / 10; }
+}

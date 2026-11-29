@@ -1,0 +1,25 @@
+/* Offers: cards (archive) and the offer single. Shared grid and card rules live in yuugen-rooms.css. */
+.yg-card--offer { display: flex; flex-direction: column; background: var(--yg-card); border: 1px solid var(--yg-line); border-radius: var(--hm-radius-md); overflow: hidden; }
+.yg-card--offer .yg-card__img { margin: 0; border-radius: 0; aspect-ratio: 16 / 10; }
+.yg-card--offer .yg-card__body { display: flex; flex: 1; flex-direction: column; align-items: flex-start; padding: 1.4rem; }
+.yg-card--offer .yg-card__title a { color: inherit; text-decoration: none; }
+.yg-card--offer .yg-card__title a:hover { text-decoration: underline; text-decoration-color: var(--hm-primary); text-underline-offset: .2em; }
+.yg-card--offer p { margin: 0 0 .75rem; }
+.yg-card__meta { font-size: .9rem; color: var(--yg-muted); }
+.yg-card__btn { margin-top: auto; }
+
+.yg-offer { max-width: 52rem; padding-block: 2.25rem 5rem; }
+.yg-offer > .yg-eyebrow { margin: 0 0 1.25rem; }
+.yg-offer__photo { display: block; inline-size: 100%; aspect-ratio: 16 / 8; object-fit: cover; margin-bottom: 2rem; border-radius: var(--hm-radius-md); background: var(--yg-surface); }
+.yg-offer__main h1 { font-size: var(--yg-s2); margin: 0 0 .4em; }
+.yg-offer__lede { margin: 0 0 .75rem; font: 400 var(--yg-s4)/1.5 var(--hm-font-heading); }
+.yg-offer__valid { margin: 0 0 1.5rem; padding-block: .8rem; border-block: 1px solid var(--yg-line); color: var(--yg-muted); }
+.yg-body .yg-offer__main .hm-container { max-width: none; padding-inline: 0; }
+.yg-body .yg-offer__main .hm-entry { max-width: none; }
+.yg-offer__main .hm-entry img { max-inline-size: 100%; block-size: auto; }
+.yg-offer__cta { margin-top: 2rem; }
+.yg-offer__cta .yg-bar:has(.yg-bar__slot:empty):not(:has(.yg-bar__direct)) { display: none; }
+
+@media (max-width: 640px) {
+  .yg-card__btn { align-self: stretch; text-align: center; }
+}

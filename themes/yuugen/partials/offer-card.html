@@ -1,0 +1,10 @@
+{{define "yg-offer-card"}}{{template "yg-offer-card-h" (dict "Item" . "H" 2)}}{{end}}
+{{define "yg-offer-card-h"}}{{$h := .H}}{{with .Item}}<article class="yg-card yg-card--offer">{{$img := .Attrs.image}}{{if not $img}}{{$img = .Image}}{{end}}
+{{with $img}}{{with imgsrc .}}<img class="yg-card__img" src="{{.}}" alt="" loading="lazy" width="800" height="600">
+{{end}}{{end}}<div class="yg-card__body">
+{{if eq $h 3}}<h3 class="yg-card__title"><a href="{{.URL}}">{{.Title}}</a></h3>{{else}}<h2 class="yg-card__title"><a href="{{.URL}}">{{.Title}}</a></h2>{{end}}
+{{with .Attrs.summary}}<p>{{.}}</p>
+{{else}}{{with .Excerpt}}<p>{{.}}</p>
+{{end}}{{end}}{{$f := ""}}{{with .Attrs.valid_from}}{{$f = formatDate . "2 January 2006"}}{{end}}{{$t := ""}}{{with .Attrs.valid_to}}{{$t = formatDate . "2 January 2006"}}{{end}}{{if or $f $t}}<p class="yg-card__meta">{{if and $f $t}}Valid {{$f}} to {{$t}}{{else if $f}}From {{$f}}{{else}}Until {{$t}}{{end}}</p>
+{{end}}<a class="hm-btn hm-btn--secondary yg-card__btn" href="{{.URL}}">See details</a>
+</div></article>{{end}}{{end}}
