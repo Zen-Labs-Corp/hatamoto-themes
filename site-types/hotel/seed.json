@@ -1,0 +1,436 @@
+{
+ "owner": {
+  "email": "owner@example.com",
+  "name": "Lucía Ferrer",
+  "password": "theme-dev-password"
+ },
+ "site": {
+  "name": "Casa Albero",
+  "tagline": "A 22-room hotel around a courtyard in Cádiz",
+  "colour": "#1f4e79"
+ },
+ "media": [
+  {
+   "name": "arch.jpg",
+   "file": "media/arch.jpg"
+  },
+  {
+   "name": "bath.jpg",
+   "file": "media/bath.jpg"
+  },
+  {
+   "name": "breakfast.jpg",
+   "file": "media/breakfast.jpg"
+  },
+  {
+   "name": "courtyard.jpg",
+   "file": "media/courtyard.jpg"
+  },
+  {
+   "name": "hero-cadiz.jpg",
+   "file": "media/hero-cadiz.jpg"
+  },
+  {
+   "name": "room-balcony.jpg",
+   "file": "media/room-balcony.jpg"
+  },
+  {
+   "name": "room-courtyard.jpg",
+   "file": "media/room-courtyard.jpg"
+  },
+  {
+   "name": "room-suite.jpg",
+   "file": "media/room-suite.jpg"
+  },
+  {
+   "name": "street.jpg",
+   "file": "media/street.jpg"
+  },
+  {
+   "name": "terrace.jpg",
+   "file": "media/terrace.jpg"
+  }
+ ],
+ "schemas": [
+  {
+   "slug": "room",
+   "name": "Rooms",
+   "like": "post",
+   "settings": {
+    "url_pattern": "/rooms/{slug}",
+    "archive_path": "/rooms"
+   },
+   "schema": {
+    "type": "object",
+    "title": "Room",
+    "description": "A room type guests can book.",
+    "properties": {
+     "gallery": {
+      "type": "array",
+      "title": "Gallery",
+      "items": {
+       "type": "string",
+       "x-hm-field": "image"
+      },
+      "maxItems": 12
+     },
+     "size_m2": {
+      "type": "integer",
+      "title": "Size (m²)",
+      "minimum": 0
+     },
+     "beds": {
+      "type": "string",
+      "title": "Beds",
+      "x-hm-field": "plaintext"
+     },
+     "max_adults": {
+      "type": "integer",
+      "title": "Max adults",
+      "minimum": 1,
+      "default": 2
+     },
+     "max_children": {
+      "type": "integer",
+      "title": "Max children",
+      "minimum": 0,
+      "default": 0
+     },
+     "amenities": {
+      "type": "array",
+      "title": "Amenities",
+      "items": {
+       "type": "string"
+      },
+      "x-hm-field": "lines"
+     },
+     "view": {
+      "type": "string",
+      "title": "View",
+      "x-hm-field": "plaintext"
+     },
+     "highlights": {
+      "type": "array",
+      "title": "Highlights",
+      "items": {
+       "type": "string"
+      },
+      "x-hm-field": "lines"
+     }
+    },
+    "required": [
+     "max_adults"
+    ],
+    "x-hm-order": [
+     "gallery",
+     "size_m2",
+     "beds",
+     "max_adults",
+     "max_children",
+     "amenities",
+     "view",
+     "highlights"
+    ]
+   }
+  },
+  {
+   "slug": "offer",
+   "name": "Offers",
+   "like": "post",
+   "settings": {
+    "url_pattern": "/offers/{slug}",
+    "archive_path": "/offers"
+   },
+   "schema": {
+    "type": "object",
+    "title": "Offer",
+    "description": "A package or special offer shown on the offers page.",
+    "properties": {
+     "image": {
+      "type": "string",
+      "title": "Image",
+      "x-hm-field": "image"
+     },
+     "summary": {
+      "type": "string",
+      "title": "Summary",
+      "x-hm-field": "plaintext"
+     },
+     "valid_from": {
+      "type": "string",
+      "title": "Valid from",
+      "format": "date"
+     },
+     "valid_to": {
+      "type": "string",
+      "title": "Valid to",
+      "format": "date"
+     },
+     "rate_code": {
+      "type": "string",
+      "title": "Rate code",
+      "description": "Matches a rate plan code in stay-booking.",
+      "pattern": "^[a-z0-9_-]{1,40}$"
+     }
+    },
+    "x-hm-order": [
+     "image",
+     "summary",
+     "valid_from",
+     "valid_to",
+     "rate_code"
+    ]
+   }
+  }
+ ],
+ "pages": [
+  {
+   "home": true,
+   "name": "Home",
+   "sections": [
+    {
+     "id": "hero",
+     "type": "hero",
+     "content": {
+      "eyebrow": "A 22-room hotel around a courtyard",
+      "headline": "Slow mornings in the old town",
+      "subheadline": "<p>An eighteenth-century merchant's house two streets from the cathedral, with a rooftop that catches the evening light over the Atlantic.</p>",
+      "primaryCta": "Check availability",
+      "ctaUrl": "/book",
+      "secondaryCta": "See the rooms",
+      "secondaryCtaUrl": "/rooms",
+      "layout": "split",
+      "heroImage": "{{media:hero-cadiz.jpg}}",
+      "imageAlt": "White rooftops and a church tower in Cádiz, with the Atlantic and a fortress beyond"
+     }
+    },
+    {
+     "id": "house",
+     "type": "overview",
+     "content": {
+      "eyebrow": "The house",
+      "headline": "Built for a spice merchant in 1764. Rebuilt for slow travellers.",
+      "body": "<p>Twenty-two rooms open onto a tiled courtyard with a fig tree older than the street lamps. Thick walls keep the rooms cool in August. We kept the beams and the wells, and added deep baths and good beds.</p><p>Lucía and Tomás, your hosts</p>",
+      "image": "{{media:courtyard.jpg}}"
+     }
+    },
+    {
+     "id": "rooms",
+     "type": "features",
+     "content": {
+      "eyebrow": "Rooms",
+      "heading": "Five ways to stay",
+      "variant": "cards",
+      "columns": 3,
+      "features": [
+       {
+        "title": "Courtyard Double",
+        "description": "18 m² · Queen bed · Courtyard view",
+        "badge": "from €139 a night",
+        "link": "/rooms/courtyard-double",
+        "linkText": "See the room"
+       },
+       {
+        "title": "Balcony Room",
+        "description": "22 m² · King or twin · Street balcony",
+        "badge": "from €166 a night",
+        "link": "/rooms/balcony-room",
+        "linkText": "See the room"
+       },
+       {
+        "title": "Rooftop Suite",
+        "description": "38 m² · King bed · Private terrace",
+        "badge": "from €248 a night",
+        "link": "/rooms/rooftop-suite",
+        "linkText": "See the room"
+       }
+      ]
+     }
+    },
+    {
+     "id": "good-to-know",
+     "type": "features",
+     "content": {
+      "eyebrow": "Good to know",
+      "heading": "Before you book",
+      "variant": "minimal",
+      "columns": 4,
+      "features": [
+       {
+        "title": "Check-in from 15:00",
+        "description": "Checkout by 11:00. Check in online and skip the desk."
+       },
+       {
+        "title": "No lift",
+        "description": "Three floors of stone stairs. Ask for a ground-floor room."
+       },
+       {
+        "title": "Parking 3 minutes away",
+        "description": "Garage on Calle Sopranis, €18 a night, book it with your room."
+       },
+       {
+        "title": "Breakfast 8:00 to 11:00",
+        "description": "On the roof when it is warm, in the courtyard when it is not."
+       },
+       {
+        "title": "Dogs welcome",
+        "description": "In courtyard rooms, €15 a stay."
+       },
+       {
+        "title": "Children of all ages",
+        "description": "Cots free. Extra beds in Balcony Rooms."
+       },
+       {
+        "title": "Quiet hours",
+        "description": "From 23:00. The rooftop closes at midnight."
+       },
+       {
+        "title": "City tax",
+        "description": "€1 per adult a night, paid at the hotel."
+       }
+      ]
+     }
+    },
+    {
+     "id": "offers",
+     "type": "features",
+     "content": {
+      "eyebrow": "Offers",
+      "heading": "Stay a little longer",
+      "variant": "cards",
+      "columns": 2,
+      "features": [
+       {
+        "title": "The long weekend, made longer",
+        "description": "Stay four nights, pay for three. Breakfast and a bottle of manzanilla included.",
+        "badge": "Four nights or more",
+        "link": "/offers/the-long-weekend",
+        "linkText": "Book this offer"
+       },
+       {
+        "title": "Winter light",
+        "description": "Late checkout and dinner for two at the taberna on the corner.",
+        "badge": "November to March",
+        "link": "/offers/winter-light",
+        "linkText": "See the details"
+       }
+      ]
+     }
+    },
+    {
+     "id": "reviews",
+     "type": "stats",
+     "content": {
+      "heading": "Guests say",
+      "variant": "cards",
+      "columns": 2,
+      "stats": [
+       {
+        "value": 4.8,
+        "label": "Google, 412 reviews"
+       },
+       {
+        "value": 9.4,
+        "label": "Booking.com, 860 reviews"
+       }
+      ]
+     }
+    },
+    {
+     "id": "quotes",
+     "type": "testimonials",
+     "content": {
+      "variant": "grid",
+      "testimonials": [
+       {
+        "quote": "The courtyard at breakfast was the best part of our trip. Lucía booked us a table we would never have found.",
+        "name": "Hannah",
+        "company": "Bristol, May",
+        "rating": 5
+       },
+       {
+        "quote": "Quiet room, cold air, a bath big enough for two. Two streets from everything.",
+        "name": "Marco",
+        "company": "Turin, April",
+        "rating": 5
+       },
+       {
+        "quote": "We checked in on the train from Seville and walked straight to our room.",
+        "name": "Aiko",
+        "company": "Osaka, March",
+        "rating": 5
+       }
+      ]
+     }
+    },
+    {
+     "id": "location",
+     "type": "card_columns",
+     "content": {
+      "eyebrow": "Location",
+      "heading": "Two streets from the cathedral",
+      "subheading": "Calle Rosario 14, 11004 Cádiz. The beach at La Caleta is a twelve-minute walk.",
+      "columnCount": 3,
+      "columns": [
+       {
+        "label": "Train",
+        "title": "Cádiz station",
+        "items": [
+         "10 minutes by taxi or a 20-minute walk"
+        ]
+       },
+       {
+        "label": "Plane",
+        "title": "Jerez airport",
+        "items": [
+         "40 minutes by train or car"
+        ]
+       },
+       {
+        "label": "Car",
+        "title": "Park outside the old town",
+        "items": [
+         "The old town is closed to traffic. Use the garage on Calle Sopranis"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "id": "faq",
+     "type": "faq",
+     "content": {
+      "eyebrow": "Questions",
+      "heading": "Asked before arrival",
+      "variant": "accordion",
+      "faqs": [
+       {
+        "question": "Can we arrive after midnight?",
+        "answer": "Yes. Check in online and we leave your key in a code box by the door."
+       },
+       {
+        "question": "Is breakfast included?",
+        "answer": "On direct bookings, yes. On some offers and the room-only rate it costs €16."
+       },
+       {
+        "question": "Do you have air conditioning?",
+        "answer": "Every room, with its own control."
+       }
+      ]
+     }
+    },
+    {
+     "id": "letters",
+     "type": "cta",
+     "content": {
+      "headline": "Letters from Cádiz",
+      "subheadline": "Four a year. Festivals, quiet weeks and offers for past guests.",
+      "buttonText": "Sign up",
+      "buttonUrl": "/contact",
+      "backgroundStyle": "tinted"
+     }
+    }
+   ]
+  }
+ ]
+}
