@@ -1,6 +1,6 @@
 {{define "content"}}{{$e := .Entity}}{{$a := .Attrs}}{{$feat := ""}}{{with $e}}{{with .Image}}{{$feat = .}}{{end}}{{end}}
 <article class="yg-wrap yg-room">
-<p class="yg-eyebrow"><a href="/rooms">Rooms</a></p>
+<p class="yg-eyebrow">Rooms</p>
 {{if or $feat $a.gallery}}<div class="yg-room__gallery">
 {{with $feat}}{{with imgsrc .}}<img class="yg-room__photo" src="{{.}}" alt="{{with $e}}{{.Title}}{{end}}" loading="eager">{{end}}{{end}}
 {{with $a.gallery}}<div class="yg-room__thumbs">{{range .}}{{if ne . $feat}}{{with imgsrc .}}<img src="{{.}}" alt="" loading="lazy">{{end}}{{end}}{{end}}</div>

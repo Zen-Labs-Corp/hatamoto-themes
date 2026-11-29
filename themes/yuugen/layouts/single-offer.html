@@ -1,6 +1,6 @@
 {{define "content"}}{{$e := .Entity}}{{$a := .Attrs}}{{$img := $a.image}}{{if not $img}}{{with $e}}{{$img = .Image}}{{end}}{{end}}
 <article class="yg-wrap yg-offer">
-<p class="yg-eyebrow"><a href="/offers">Offers</a></p>
+<p class="yg-eyebrow">Offers</p>
 {{with $img}}{{with imgsrc .}}<img class="yg-offer__photo" src="{{.}}" alt="{{with $e}}{{.Title}}{{end}}" loading="eager">
 {{end}}{{end}}<div class="yg-offer__main">
 <h1>{{if $e}}{{$e.Title}}{{else}}{{.Page.Name}}{{end}}</h1>
