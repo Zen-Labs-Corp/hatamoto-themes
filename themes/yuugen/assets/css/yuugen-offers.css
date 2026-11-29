@@ -6,7 +6,7 @@
 .yg-card--offer .yg-card__title a:hover { text-decoration: underline; text-decoration-color: var(--hm-primary); text-underline-offset: .2em; }
 .yg-card--offer p { margin: 0 0 .75rem; }
 .yg-card__meta { font-size: .9rem; color: var(--yg-muted); }
-.yg-card__btn { margin-top: auto; }
+.yg-card--offer .yg-card__actions { display: flex; flex-wrap: wrap; gap: .6rem; margin: auto 0 0; padding-top: .75rem; }
 
 .yg-offer { max-width: 52rem; padding-block: 2.25rem 5rem; }
 .yg-offer > .yg-eyebrow { margin: 0 0 1.25rem; }
@@ -17,9 +17,10 @@
 .yg-body .yg-offer__main .hm-container { max-width: none; padding-inline: 0; }
 .yg-body .yg-offer__main .hm-entry { max-width: none; }
 .yg-offer__main .hm-entry img { max-inline-size: 100%; block-size: auto; }
+.yg-offer__book { margin: 0 0 1.5rem; }
 .yg-offer__cta { margin-top: 2rem; }
 .yg-offer__cta .yg-bar:has(.yg-bar__slot:empty):not(:has(.yg-bar__direct)) { display: none; }
 
 @media (max-width: 640px) {
-  .yg-card__btn { align-self: stretch; text-align: center; }
+  .yg-card__btn { flex: 1 1 100%; text-align: center; }
 }

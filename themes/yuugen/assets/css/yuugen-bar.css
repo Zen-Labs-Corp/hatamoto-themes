@@ -1,6 +1,6 @@
 /* Booking bar: a card holding the booking section the booking plugin prints
    (when it is installed) and a plain "call us" line that is always there. */
-.yg-bar { background: var(--yg-card); color: var(--hm-text); border-radius: var(--hm-radius-md); box-shadow: 0 18px 50px rgb(0 0 0 / .18); overflow: hidden; }
+.yg-bar { container-type: inline-size; background: var(--yg-card); color: var(--hm-text); border-radius: var(--hm-radius-md); box-shadow: 0 18px 50px rgb(0 0 0 / .18); overflow: hidden; }
 .yg-bar__slot:empty { display: none; }
 .yg-bar__direct { margin: 0; padding: .9rem 1.25rem; font-size: .93rem; color: var(--yg-muted); }
 .yg-bar__slot + .yg-bar__direct { border-top: 1px solid var(--yg-line); }
@@ -13,7 +13,15 @@
 .yg-bar__slot input, .yg-bar__slot select { box-sizing: border-box; inline-size: 100%; min-block-size: 2.75rem; padding: .4rem .5rem; border: 1px solid var(--yg-line); border-radius: var(--hm-radius-sm); background: var(--hm-bg); color: var(--hm-text); font: 400 1.05rem/1.2 var(--hm-font-heading); }
 .yg-bar__slot button, .yg-bar__slot [type="submit"] { min-block-size: 2.75rem; padding: 0 1.8rem; border: 0; border-radius: 0; background: var(--hm-text); color: var(--hm-bg); font: 600 .92rem/1 var(--hm-font); cursor: pointer; }
 
-@media (max-width: 720px) {
+/* a hoisted home block keeps no band padding; its title and note span the row */
+.yg-bar__slot > .hm-section--booking_search { padding: 0; background: none; border: 0; }
+.yg-bar__slot form > :is(h2, p) { grid-column: 1 / -1; border-right: 0; }
+.yg-body .yg-bar__slot form > h2 { margin: 0; padding-block: .9rem .2rem; font-size: var(--yg-s4); font-weight: 500; }
+.yg-bar__slot form > p { border-top: 1px solid var(--yg-line); color: var(--yg-muted); font-size: .9rem; }
+.yg-bar__slot form > button { border-right: 0; }
+
+/* narrow places: the room side card, the offer aside, phones */
+@container (max-width: 44rem) {
   .yg-bar__slot form { grid-template-columns: 1fr 1fr; }
   .yg-bar__slot form > *, .yg-bar__slot fieldset { border-bottom: 1px solid var(--yg-line); }
   .yg-bar__slot button, .yg-bar__slot [type="submit"] { grid-column: span 2; min-block-size: 3.25rem; }

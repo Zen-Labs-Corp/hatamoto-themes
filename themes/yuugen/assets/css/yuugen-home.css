@@ -6,10 +6,14 @@
     linear-gradient(90deg, rgb(var(--yg-scrim) / calc(var(--yg-scrim-level) * 1.8%)), rgb(var(--yg-scrim) / calc(var(--yg-scrim-level) * .43%)) 55%, rgb(var(--yg-scrim) / 0)),
     linear-gradient(180deg, rgb(var(--yg-scrim) / 0) 40%, rgb(var(--yg-scrim) / calc(var(--yg-scrim-level) * 1.6%))); }
 .yg-body .yg-hero .hm-section--hero { padding-block: 5rem 0; border: 0; }
-.yg-body .yg-hero .hm-hero { display: block; }
+.yg-body .yg-hero .hm-hero { display: block; width: min(100% - 2 * var(--yg-gap), var(--hm-container)); padding-inline: 0; }
 .yg-body .yg-hero .hm-hero__media { position: absolute; inset: 0; z-index: 0; }
 .yg-body .yg-hero .hm-hero__image { inline-size: 100%; block-size: 100%; object-fit: cover; border: 0; border-radius: 0; }
-.yg-body .yg-hero .hm-hero__body { position: relative; z-index: 2; width: min(100% - 2 * var(--yg-gap), var(--hm-container)); margin-inline: auto; }
+.yg-body .yg-hero .hm-hero__body { position: relative; z-index: 2; }
+/* centred layout (the schema default): the block, its capped lines and its actions sit on the middle */
+.yg-body .yg-hero .hm-hero--centered .hm-hero__body { margin-inline: auto; text-align: center; }
+.yg-body .yg-hero .hm-hero--centered .hm-hero__headline, .yg-body .yg-hero .hm-hero--centered .hm-hero__subheadline { margin-inline: auto; }
+.yg-body .yg-hero .hm-hero--centered .hm-hero__actions { justify-content: center; }
 .yg-body .yg-hero .hm-hero__eyebrow { color: #fff; opacity: .9; }
 .yg-body .yg-hero .hm-hero__headline { max-width: 13ch; font-size: var(--yg-s1); color: #fff; margin-bottom: .35em; }
 .yg-body .yg-hero .hm-hero__subheadline { max-width: 46ch; margin-top: 0; font-size: 1.1rem; color: #fff; opacity: .95; }

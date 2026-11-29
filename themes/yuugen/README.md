@@ -23,11 +23,13 @@ page keeps rendering.
 
 - A photo hero on the home page with a booking bar under it. With the booking plugin
   installed the bar carries its search form; without it the bar shows your phone and
-  email on one plain line.
+  email on one plain line. A `booking_search` block on the home page moves into the bar.
 - Room cards, the room page (gallery, facts, amenities, from-price) and the rooms list.
-- Offers: list, cards and the offer page (image, summary, validity).
-- The booking, my-booking and online check-in pages of the booking plugin (steps, rate
-  rows, summary, forms, confirmation, QR block), plus the sections of the built-in theme
+- Offers: list, cards and the offer page (image, summary, validity, and a Book this offer
+  button when the offer has a rate code).
+- The pages of the stay-booking plugin (search, rooms, rates and extras, guest details,
+  payment, confirmation, my booking, notices) in the theme's column with the same side
+  margins on phones, and the online check-in pages (steps, forms, QR block), plus the sections of the built-in theme
   restyled to match: good-to-know facts, reviews, FAQ, contact, call to action.
 - A no-JS mobile menu, a light and dark mode toggle, a white footer with a visit block, a 404 page.
 
@@ -71,7 +73,7 @@ scripts/check.sh themes/yuugen                    # the full check: package, ren
 
 # with the site above running:
 node themes/yuugen/dev/shoot-dark.mjs http://127.0.0.1:<port> build/shots/yuugen-dark   # dark shots of every seed page
-node themes/yuugen/dev/shoot-stay.mjs http://127.0.0.1:<port> build/shots/yuugen-stay   # booking and check-in fixture
+node themes/yuugen/dev/shoot-stay.mjs http://127.0.0.1:<port> build/shots/yuugen-stay   # the booking plugin's sections (markup copied from the plugin, invented content) and the check-in fixture
 ```
 
 `dev/` is not part of the package.

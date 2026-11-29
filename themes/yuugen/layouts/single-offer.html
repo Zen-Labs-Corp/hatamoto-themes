@@ -6,7 +6,8 @@
 <h1>{{if $e}}{{$e.Title}}{{else}}{{.Page.Name}}{{end}}</h1>
 {{with $a.summary}}<p class="yg-offer__lede">{{.}}</p>
 {{end}}{{$f := ""}}{{with $a.valid_from}}{{$f = formatDate . "2 January 2006"}}{{end}}{{$t := ""}}{{with $a.valid_to}}{{$t = formatDate . "2 January 2006"}}{{end}}{{if or $f $t}}<p class="yg-offer__valid">{{if and $f $t}}Valid {{$f}} to {{$t}}{{else if $f}}From {{$f}}{{else}}Until {{$t}}{{end}}</p>
+{{end}}{{with $a.rate_code}}<p class="yg-offer__book"><a class="hm-btn" href="/book?rate={{.}}">Book this offer</a></p>
 {{end}}{{template "page-body" .}}
 </div>
-<aside class="yg-offer__cta">{{template "yg-booking-bar" $}}</aside>
+<aside class="yg-offer__cta">{{$rate := ""}}{{with $a.rate_code}}{{$rate = printf "%v" .}}{{end}}{{template "yg-booking-bar-with" (dict "Root" $ "Block" "" "Rate" $rate)}}</aside>
 </article>{{end}}
