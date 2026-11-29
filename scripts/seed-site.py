@@ -2,7 +2,7 @@
 """Seed a FRESH local Hatamoto site from a site-type seed (site-types/<type>/seed.json).
 
 Creates the owner, finishes the setup wizard ("start empty"), then adds what the
-seed lists: generated images in the media library, categories, extra schemas,
+seed lists: generated or committed images in the media library, categories, extra schemas,
 pages built from sections (the home page becomes the homepage), posts and
 entities with spread-out publish dates, and menus (header, footer, sidebar,
 nested items allowed). Run by scripts/dev-site.sh; see site-types/README.md for
@@ -25,6 +25,8 @@ if not BASE.startswith("http://127.0.0.1:") and not BASE.startswith("http://loca
 if len(sys.argv) != 2:
     sys.exit(__doc__)
 S = json.load(open(sys.argv[1]))
+SEED_DIR = os.path.dirname(os.path.abspath(sys.argv[1]))
+MIMES = {".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png", ".webp": "image/webp"}
 OWNER = S["owner"]
 
 
@@ -193,10 +195,17 @@ if site.get("tagline"):
 
 MEDIA = {}
 for m in S.get("media", []):
-    p = os.path.join(tmp, m["name"])
-    png(p, m.get("w", 1600), m.get("h", 1000), m["colours"], m.get("style", "arcs"))
-    MEDIA[m["name"]] = upload(p)
-    os.remove(p)
+    if m.get("file"):
+        # A committed file next to the seed: uploaded as is, never deleted.
+        p = os.path.normpath(os.path.join(SEED_DIR, m["file"]))
+        if not p.startswith(SEED_DIR + os.sep) or not os.path.isfile(p):
+            sys.exit(f"seed: media file {m['file']} not found next to the seed")
+        MEDIA[m["name"]] = upload(p, MIMES.get(os.path.splitext(p)[1].lower(), "application/octet-stream"))
+    else:
+        p = os.path.join(tmp, m["name"])
+        png(p, m.get("w", 1600), m.get("h", 1000), m["colours"], m.get("style", "arcs"))
+        MEDIA[m["name"]] = upload(p)
+        os.remove(p)
     print("media", m["name"], MEDIA[m["name"]])
 
 
@@ -217,12 +226,17 @@ S = subst(S)
 for sc in S.get("schemas", []):
     # A content type the built-in install lacks (docs: "doc"). Copies the field
     # schema of an existing one ("like", default page); "settings" holds the
-    # routing (url_pattern, archive_path, sitemap_group).
+    # routing (url_pattern, archive_path, sitemap_group). An optional "schema"
+    # adds its properties to those of "like"; its other keys replace like's.
     if sql("select count(*) from hatamoto_entity_schemas where slug = :'v1'", sc["slug"]) == "0":
         sql("""insert into hatamoto_entity_schemas (name, slug, description, schema, ui_schema, settings)
-               select :'v2', :'v1', :'v3', schema, ui_schema, settings || :'v4'::jsonb
+               select :'v2', :'v1', :'v3',
+                      jsonb_set(schema || (:'v6'::jsonb - 'properties'), '{properties}',
+                                coalesce(schema->'properties', '{}'::jsonb) || coalesce(:'v6'::jsonb->'properties', '{}'::jsonb)),
+                      ui_schema, settings || :'v4'::jsonb
                from hatamoto_entity_schemas where slug = :'v5'""",
-            sc["slug"], sc["name"], sc.get("description", ""), json.dumps(sc.get("settings", {})), sc.get("like", "page"))
+            sc["slug"], sc["name"], sc.get("description", ""), json.dumps(sc.get("settings", {})), sc.get("like", "page"),
+            json.dumps(sc.get("schema", {})))
         print("schema", sc["slug"])
 
 for t in S.get("categories", []):
