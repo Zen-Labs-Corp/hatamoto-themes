@@ -18,7 +18,8 @@ photos, because the seeder only reads media next to the seed. Regenerate:
 cd themes/yuugen/dev && ln -s ../../../site-types/hotel/media media && cd -
 jq --argjson p '{"courtyard-double":"from €139 a night","balcony-room":"from €166 a night","garden-twin":"from €149 a night","family-room":"from €209 a night"}' \
   '.entries.room |= map(if $p[.slug] then .attributes.from_price = $p[.slug] else . end)
-   | .shots += [{"name":"room-no-price","path":"/rooms/rooftop-suite"}]' \
+   | .entries.offer |= map(if .slug == "winter-light" then del(.attributes.rate_code) else . end)
+   | .shots += [{"name":"room-no-price","path":"/rooms/rooftop-suite"},{"name":"offer-no-rate","path":"/offers/winter-light"}]' \
   site-types/hotel/seed.json > themes/yuugen/dev/seed.json
 ```
 
@@ -32,4 +33,4 @@ Field types the templates rely on (from the hotel seed schemas):
 | room | from_price | string, theme-own, printed as is |
 | offer | image, summary | string (image URL) |
 | offer | valid_from, valid_to | string, `YYYY-MM-DD` |
-| offer | rate_code | string, never printed |
+| offer | rate_code | string, links "Book this offer" to `/book?rate=<code>` when set |
