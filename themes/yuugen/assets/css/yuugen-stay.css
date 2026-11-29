@@ -1,7 +1,8 @@
-/* Stay pages: the booking, my-booking and check-in pages of a booking plugin.
-   Their markup is not known here, so plain elements inside main are styled
-   with zero specificity (hm-* form sections keep their own rules) and a few
-   [class*="stay-"] hooks cover steps, rate rows, summary and QR block. */
+/* Stay pages. The booking plugin prints sb-* sections, the engine wraps each
+   in .hm-section--<type>; the plugin keeps a 720px column inline, so the theme
+   adds the gutter on the wrapper. Plain elements inside main are styled with
+   zero specificity (hm-* form sections keep their own rules). The stay-* hooks
+   further down stay only for the check-in pages until that plugin part ships. */
 :where(.yg-body main) :where(fieldset) { border: 1px solid var(--yg-line); border-radius: var(--hm-radius-md); padding: 16px 20px; margin: 0 0 20px; min-inline-size: 0; }
 :where(.yg-body main) :where(legend) { font-family: var(--hm-font-heading); font-size: var(--yg-s4); padding: 0 6px; }
 :where(.yg-body main) :where(label) { display: block; font-weight: 600; font-size: .85rem; margin-bottom: 6px; }
@@ -21,28 +22,85 @@
 [class*="stay-"][class*="step"] > li[aria-current], [class*="stay-"][class*="step"] > li.is-current { background: var(--hm-text); color: var(--hm-bg); }
 [class*="stay-"][class*="step"] > li.is-done { color: var(--yg-ok); }
 
-/* two columns: form and summary */
-[class*="stay-"][class*="layout"] { display: grid; grid-template-columns: 1fr 380px; gap: 36px; align-items: start; }
+/* the section wrappers: same side gutter as the header; an entity page with a body
+   renders blocks inside .hm-container, which has its own */
+.yg-body :is(.hm-section--stay_search, .hm-section--stay_results, .hm-section--stay_rates, .hm-section--stay_details,
+  .hm-section--stay_pay, .hm-section--stay_confirmed, .hm-section--stay_manage, .hm-section--stay_notice) { padding: clamp(2rem, 5vw, 3rem) var(--yg-gap) clamp(3rem, 7vw, 5rem); }
+.yg-body .hm-container :is(.hm-section--stay_search, .hm-section--stay_results, .hm-section--stay_rates, .hm-section--stay_details,
+  .hm-section--stay_pay, .hm-section--stay_confirmed, .hm-section--stay_manage, .hm-section--stay_notice) { padding-inline: 0; }
+/* a booking_search page block (bar off): a card in the container; in the bar slot it is the bar */
+.yg-body main > .hm-section--booking_search { padding: clamp(1.5rem, 4vw, 2.5rem) var(--yg-gap); }
+.yg-body main > .hm-section--booking_search > .sb-search { max-inline-size: var(--hm-container); margin-inline: auto; background: var(--yg-card); border: 1px solid var(--yg-line); border-radius: var(--hm-radius-md); }
 
-/* a room with its rate rows */
-[class*="stay-"][class*="room"] { display: grid; grid-template-columns: 260px 1fr; gap: 22px; padding: 18px; margin-bottom: 18px; background: var(--yg-card); border: 1px solid var(--yg-line); border-radius: var(--hm-radius-md); }
-[class*="stay-"][class*="room"] img { inline-size: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--hm-radius-sm); }
-[class*="stay-"][class*="rate"] { display: grid; grid-template-columns: 1fr auto auto; gap: 16px; align-items: center; border-top: 1px solid var(--yg-line); padding: 14px 0; }
-[class*="stay-"][class*="rate"] small { display: block; color: var(--yg-muted); }
-[class*="stay-"][class*="rate"] b { font-family: var(--hm-font-heading); font-weight: 500; font-size: 1.2rem; }
+main section.sb { overflow-wrap: anywhere; }
+main section.sb h2 { font-size: var(--yg-s2); margin: 0 0 .6em; }
+main section.sb h3 { font-size: var(--yg-s3); margin: 0 0 .3em; }
+main section.sb a:not(.sb-button) { color: var(--hm-text); text-decoration-color: var(--hm-primary); text-underline-offset: .2em; }
+.sb-offer { margin: 0 0 1rem; font: 600 .74rem/1 var(--hm-font); letter-spacing: .16em; text-transform: uppercase; color: var(--hm-primary); }
+.sb-problem, main section.sb [role="alert"] { padding: .8rem 1rem; border-inline-start: 3px solid var(--hm-primary); background: var(--yg-surface); }
+main section.sb [role="status"] { padding: .8rem 1rem; border-inline-start: 3px solid var(--yg-ok); background: var(--yg-surface); }
+.sb-note { color: var(--yg-muted); font-size: .93rem; }
 
+/* the search form: two by two */
+section.sb-search form { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; align-items: end; }
+section.sb-search form > button { grid-column: 1 / -1; justify-self: start; }
+
+/* rooms */
+.sb-results > p:not(.sb-offer, .sb-note) { margin: 0 0 1rem; }
+.sb-room { display: grid; grid-template-columns: 220px 1fr; align-content: start; gap: 0 1.25rem; padding: 1.1rem; margin-bottom: 1.1rem; background: var(--yg-card); border: 1px solid var(--yg-line); border-radius: var(--hm-radius-md); }
+.sb-room > img { grid-row: 1 / span 6; inline-size: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--hm-radius-sm); }
+.sb-room > :not(img) { grid-column: 2; margin: 0 0 .5rem; }
+.sb-room:not(:has(> img)) { grid-template-columns: 1fr; }
+.sb-room:not(:has(> img)) > * { grid-column: 1; }
+.sb-room strong { font: 500 1.35rem/1.2 var(--hm-font-heading); }
+.sb-room p:has(> strong) + p > a { display: inline-flex; align-items: center; min-block-size: 44px; padding: 0 22px; background: var(--hm-text); color: var(--hm-bg); border-radius: var(--hm-radius-sm); font: 600 .92rem/1 var(--hm-font); text-decoration: none; }
+
+main section.sb .sb-room p:has(> strong) + p > a { color: var(--hm-bg); }
+
+/* rates and extras: choice cards */
+.sb-rates > p:first-child { margin: 0 0 1.25rem; font-size: .93rem; }
+.sb-rates form > button { margin-top: .4rem; }
+.sb-plan, .sb-extra { display: block; padding: .9rem 1rem; margin-bottom: .6rem; border: 1px solid var(--yg-line); border-radius: var(--hm-radius-md); background: var(--yg-card); font-weight: 400; font-size: 1rem; cursor: pointer; }
+.sb-plan:has(:checked), .sb-extra:has(:checked) { border-color: var(--hm-text); box-shadow: inset 0 0 0 1px var(--hm-text); }
+.sb-plan:has(:focus-visible), .sb-extra:has(:focus-visible) { outline: 2px solid var(--hm-primary); outline-offset: 2px; }
+.sb-plan strong { font-weight: 600; }
+.sb-plan span { color: var(--yg-muted); font-size: .9rem; }
+.sb-extra:has(:disabled) { color: var(--yg-muted); cursor: not-allowed; background: var(--yg-surface); }
+
+/* details: step eyebrow above the heading, the summary card above the form */
+.sb-details > h2 { display: flex; flex-direction: column-reverse; gap: .5rem; }
+.sb-details > h2 small { font: 600 .74rem/1 var(--hm-font); letter-spacing: .16em; text-transform: uppercase; color: var(--yg-muted); }
+.sb-details form { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; }
+.sb-details form > :not(label:has(input:is([type=text], [type=email], [type=tel], [type=time]))) { grid-column: 1 / -1; }
+.sb-details form > button { justify-self: start; }
+.sb-details form > p { margin: .5rem 0 1rem; }
+.sb-details button[value="hotel"] { background: transparent; color: var(--hm-text); border: 1px solid var(--hm-text); }
+.sb-breakdown { border-collapse: separate; border-spacing: 0; padding: .5rem 1.25rem; margin-block: 1rem 1.5rem; background: var(--yg-surface); border: 1px solid var(--yg-line); border-radius: var(--hm-radius-md); }
+.sb-breakdown td:last-child, .sb-breakdown th:last-child { text-align: end; white-space: nowrap; }
+.sb-breakdown tr:last-child > *, .sb-breakdown td[colspan] { border-bottom: 0; }
+.sb-breakdown td[colspan] { text-align: start; white-space: normal; }
+.sb-breakdown th { font-weight: 700; }
+
+.sb-button { display: inline-flex; align-items: center; min-block-size: 44px; padding: 0 22px; background: var(--hm-text); color: var(--hm-bg); border-radius: var(--hm-radius-sm); font: 600 .92rem/1 var(--hm-font); text-decoration: none; }
+.sb-pay > p:has(> .sb-button) { margin-top: 1.5rem; }
+.sb-confirmed strong { display: inline-block; padding: .35rem .7rem; border: 1px dashed var(--yg-line); font: 600 1rem ui-monospace, monospace; letter-spacing: .12em; }
+.sb-manage form { display: flex; flex-wrap: wrap; gap: .75rem; align-items: end; margin-top: 1rem; }
+.sb-manage form label { flex: 1 1 16rem; margin: 0; }
+.sb-notice { padding: clamp(1.5rem, 4vw, 2.5rem); background: var(--yg-surface); border-radius: var(--hm-radius-md); }
+
+/* check-in pages (an invented shape until that plugin part ships) */
 [class*="stay-"] h1 { font-size: var(--yg-s2); margin-block: 0 .6em; }
-[class*="stay-"][class*="summary"] { background: var(--yg-surface); border: 1px solid var(--yg-line); border-radius: var(--hm-radius-md); padding: 20px; }
-[class*="stay-"][class*="ref"] { display: inline-block; margin: 10px 0 20px; padding: 8px 14px; border: 1px dashed var(--yg-line); font: 600 1rem ui-monospace, monospace; letter-spacing: .12em; }
-[class*="stay-"][class*="done"], [class*="stay-"][class*="confirm"] { max-inline-size: 640px; margin-inline: auto; text-align: center; }
+[class*="stay-"][class*="done"] { max-inline-size: 640px; margin-inline: auto; text-align: center; }
 /* the QR block stays dark on white in both modes */
 [class*="stay-"][class*="qr"] { display: inline-block; margin-block: 8px 20px; padding: 16px; background: #fff; border-radius: var(--hm-radius-md); line-height: 0; }
 [class*="stay-"][class*="qr"] svg { inline-size: 150px; block-size: 150px; }
 
+@media (max-width: 560px) {
+  section.sb-search form, .sb-details form { grid-template-columns: 1fr; }
+  .sb-room { grid-template-columns: 1fr; }
+  .sb-room > :not(img) { grid-column: 1; }
+  .sb-room > img { grid-row: auto; margin-bottom: .8rem; }
+}
 @media (max-width: 720px) {
-  [class*="stay-"][class*="layout"] { display: flex; flex-direction: column-reverse; }
-  [class*="stay-"][class*="room"] { grid-template-columns: 1fr; }
-  [class*="stay-"][class*="rate"] { grid-template-columns: 1fr auto; }
-  [class*="stay-"][class*="rate"] > :last-child { grid-column: 1 / -1; }
   [class*="stay-"][class*="step"] { font-size: .78rem; }
 }
