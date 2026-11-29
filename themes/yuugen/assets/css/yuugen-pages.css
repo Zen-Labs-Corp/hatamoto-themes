@@ -71,3 +71,16 @@
 
 .yg-body .hm-prose :is(h2, h3, h4), .yg-body .hm-entry :is(h2, h3, h4) { color: var(--hm-text); }
 .yg-body .hm-prose h2, .yg-body .hm-entry h2 { font-size: var(--yg-s3); }
+
+/* 404: a quiet panel with an arch on the left, the words on the right */
+.yg-error { display: grid; grid-template-columns: 1fr 1fr; gap: var(--yg-gap); align-items: center; padding-block: clamp(3rem, 8vw, 6rem); }
+.yg-error__media { aspect-ratio: 4 / 5; max-block-size: 32rem; inline-size: 100%; background: var(--yg-surface); border-radius: var(--hm-radius-md); position: relative; overflow: hidden; }
+.yg-error__media::before { content: ""; position: absolute; inset: 14% 22% 0; border: 2px solid var(--hm-primary); border-bottom: 0; border-radius: 999px 999px 0 0; }
+.yg-error__code { margin: 0; font: 500 var(--yg-s1)/1 var(--hm-font-heading); color: var(--yg-muted); }
+.yg-error h1 { font-size: var(--yg-s2); margin: .3em 0 .4em; }
+.yg-error__lede { color: var(--yg-muted); margin: 0 0 1.5rem; }
+.yg-error__actions { display: flex; flex-wrap: wrap; gap: .75rem; margin: 0; }
+@media (max-width: 720px) {
+  .yg-error { grid-template-columns: 1fr; }
+  .yg-error__media { aspect-ratio: 16 / 10; }
+}

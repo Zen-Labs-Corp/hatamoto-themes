@@ -1,0 +1,9 @@
+{{define "content"}}<section class="yg-wrap yg-error">
+<div class="yg-error__media" aria-hidden="true"></div>
+<div class="yg-error__body">
+<p class="yg-error__code" aria-hidden="true">404</p>
+<h1>This door leads nowhere</h1>
+<p class="yg-error__lede">The page may have moved. The rooms have not.</p>
+<p class="yg-error__actions">{{with (query (dict "schema" "room" "limit" 1)).Items}}<a class="hm-btn" href="/rooms">See the rooms</a> {{end}}<a class="hm-btn hm-btn--secondary" href="/">Back to the homepage</a></p>
+</div>
+</section>{{end}}
