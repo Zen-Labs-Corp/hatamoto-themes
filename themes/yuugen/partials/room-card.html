@@ -4,5 +4,4 @@
 {{with .Image}}{{with imgsrc .}}<img class="yg-card__img" src="{{.}}" alt="" loading="lazy" width="800" height="600">
 {{end}}{{end}}{{if eq $h 3}}<h3 class="yg-card__title">{{.Title}}</h3>{{else}}<h2 class="yg-card__title">{{.Title}}</h2>{{end}}</a>
 {{if or .Attrs.size_m2 .Attrs.beds .Attrs.view}}<ul class="yg-card__facts">{{with .Attrs.size_m2}}<li>{{.}} m²</li>{{end}}{{with .Attrs.beds}}<li>{{.}}</li>{{end}}{{with .Attrs.view}}<li>{{.}} view</li>{{end}}</ul>
-{{end}}{{with .Attrs.from_price}}<p class="yg-price">{{.}}</p>
-{{end}}</article>{{end}}{{end}}
+{{end}}{{template "section-dispatch" dict "Type" "room_from_price" "Content" (dict "room" .URL)}}</article>{{end}}{{end}}

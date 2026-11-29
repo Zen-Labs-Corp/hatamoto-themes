@@ -24,7 +24,7 @@ page keeps rendering.
 - A photo hero on the home page with a booking bar under it. With the booking plugin
   installed the bar carries its search form; without it the bar shows your phone and
   email on one plain line. A `booking_search` block on the home page moves into the bar.
-- Room cards, the room page (gallery, facts, amenities, from-price) and the rooms list.
+- Room cards, the room page (gallery, facts, amenities, the price from the stay-booking plugin) and the rooms list.
 - Offers: list, cards and the offer page (image, summary, validity, and a Book this offer
   button when the offer has a rate code).
 - The pages of the stay-booking plugin (search, rooms, rates and extras, guest details,
@@ -37,7 +37,7 @@ page keeps rendering.
 
 Two sections the Page Builder does not have, for the home page bands:
 
-- `room_cards`: photo cards for your published rooms (size, beds, view, from-price), with a
+- `room_cards`: photo cards for your published rooms (size, beds, view, and the price when the stay-booking plugin is installed), with a
   kicker, heading, intro, an optional link to all rooms and a limit (default 6).
 - `offer_cards`: the same for your published offers (summary, validity dates), limit default 4.
 

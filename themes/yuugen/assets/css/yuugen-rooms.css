@@ -1,5 +1,6 @@
 /* Rooms: the room single (gallery, facts, chips, side card) and the room cards. */
-.yg-price { margin: 0; font: 500 var(--yg-s3)/1.2 var(--hm-font-heading); color: var(--hm-text); }
+.sb-from-price { margin: 0; font: 500 var(--yg-s3)/1.2 var(--hm-font-heading); color: var(--hm-text); overflow-wrap: anywhere; }
+.sb-from-price::after { content: " a night"; font: 400 .9rem/1 var(--hm-font); color: var(--yg-muted); }
 
 /* ---- room single ---- */
 .yg-room { display: grid; grid-template-columns: 7fr 5fr; column-gap: clamp(24px, 5vw, 64px); padding-block: 2.25rem 5rem; }
@@ -21,7 +22,7 @@
 .yg-chips { columns: 2; column-gap: 2rem; margin: 0; padding: 0; list-style: none; }
 .yg-chips li { padding: .45rem 0; border-bottom: 1px solid var(--yg-line); break-inside: avoid; }
 .yg-room__side { position: sticky; top: 6rem; align-self: start; background: var(--yg-card); border: 1px solid var(--yg-line); border-radius: var(--hm-radius-md); padding: 1.4rem; }
-.yg-room__side .yg-price { margin-bottom: 1rem; }
+.yg-room__side .sb-from-price { margin-bottom: 1rem; font-size: 2rem; line-height: 1.1; }
 .yg-room__side .yg-bar { box-shadow: none; border: 1px solid var(--yg-line); }
 
 @media (max-width: 900px) {
@@ -42,7 +43,7 @@
 .yg-room__main .hm-entry img { max-inline-size: 100%; block-size: auto; max-block-size: 22rem; object-fit: cover; border-radius: var(--hm-radius-md); }
 .yg-room__main .hm-entry figure { margin: 1.5rem 0; }
 .yg-room__side .yg-bar:has(.yg-bar__slot:empty):not(:has(.yg-bar__direct)) { display: none; }
-.yg-room__side:not(:has(.yg-price, .yg-bar__direct, .yg-bar__slot:not(:empty))) { display: none; }
+.yg-room__side:not(:has(.sb-from-price, .yg-bar__direct, .yg-bar__slot:not(:empty))) { display: none; }
 
 /* ---- listings and cards (rooms and offers) ---- */
 .yg-listing { padding-block: 3rem 2rem; }
@@ -59,7 +60,7 @@
 .yg-card__link:hover .yg-card__title { text-decoration: underline; text-decoration-color: var(--hm-primary); text-underline-offset: .2em; }
 .yg-card__facts { display: flex; flex-wrap: wrap; list-style: none; margin: 0 0 .5rem; padding: 0; font-size: .9rem; color: var(--yg-muted); }
 .yg-card__facts li + li::before { content: "·"; margin-inline: .5em; }
-.yg-card .yg-price { font-size: 1.1rem; }
+.yg-card .sb-from-price { padding-top: .6rem; border-top: 1px solid var(--yg-line); font-size: 1.25rem; }
 
 @media (max-width: 1000px) { .yg-grid--3 { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 640px) { .yg-grid--3, .yg-grid--2 { grid-template-columns: 1fr; } }

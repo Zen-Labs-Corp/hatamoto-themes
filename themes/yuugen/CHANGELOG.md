@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1
+
+- Room cards and the room page show the room's price from the stay-booking plugin (its `room_from_price` section), styled as "from EUR 139 a night"; nothing shows without the plugin. The theme-own `from_price` room attribute is no longer read.
+
 ## 0.1.0
 
 First release.
