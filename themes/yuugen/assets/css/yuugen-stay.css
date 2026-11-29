@@ -29,7 +29,7 @@
 .yg-body .hm-container :is(.hm-section--stay_search, .hm-section--stay_results, .hm-section--stay_rates, .hm-section--stay_details,
   .hm-section--stay_pay, .hm-section--stay_confirmed, .hm-section--stay_manage, .hm-section--stay_notice) { padding-inline: 0; }
 /* a booking_search page block (bar off): a card in the container; in the bar slot it is the bar */
-.yg-body main > .hm-section--booking_search { padding: clamp(1.5rem, 4vw, 2.5rem) var(--yg-gap); }
+.yg-body main > .hm-section--booking_search { container-type: inline-size; padding: clamp(1.5rem, 4vw, 2.5rem) var(--yg-gap); }
 .yg-body main > .hm-section--booking_search > .sb-search { max-inline-size: var(--hm-container); margin-inline: auto; background: var(--yg-card); border: 1px solid var(--yg-line); border-radius: var(--hm-radius-md); padding: clamp(1.25rem, 3vw, 2rem); display: grid; grid-template-columns: repeat(4, 1fr) auto; gap: 0 1rem; align-items: end; }
 .yg-body main > .hm-section--booking_search > .sb-search > :is(h2, p) { grid-column: 1 / -1; }
 .yg-body main > .hm-section--booking_search > .sb-search > h2 { margin: 0 0 .6em; font-size: var(--yg-s3); }
@@ -98,6 +98,10 @@ main section.sb .sb-room p:has(> strong) + p > a { color: var(--hm-bg); }
 [class*="stay-"][class*="qr"] { display: inline-block; margin-block: 8px 20px; padding: 16px; background: #fff; border-radius: var(--hm-radius-md); line-height: 0; }
 [class*="stay-"][class*="qr"] svg { inline-size: 150px; block-size: 150px; }
 
+@container (max-width: 52rem) {
+  .yg-body main > .hm-section--booking_search > .sb-search { grid-template-columns: 1fr 1fr; }
+  .yg-body main > .hm-section--booking_search > .sb-search > button { grid-column: 1 / -1; }
+}
 @media (max-width: 560px) {
   section.sb-search form, .sb-details form, .yg-body main > .hm-section--booking_search > .sb-search { grid-template-columns: 1fr; }
   .sb-room { grid-template-columns: 1fr; }
