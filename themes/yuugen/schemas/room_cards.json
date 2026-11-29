@@ -1,0 +1,12 @@
+{
+  "x-hm-section": {"title": "Room cards", "description": "A grid of photo cards for the published rooms, with size, beds, view and from-price. Shows nothing when the site has no rooms"},
+  "type": "object",
+  "properties": {
+    "eyebrow": {"type": "string", "title": "Kicker", "x-hm-field": "plaintext"},
+    "heading": {"type": "string", "title": "Heading", "x-hm-field": "plaintext"},
+    "intro": {"type": "string", "title": "Intro", "x-hm-field": "plaintext"},
+    "linkLabel": {"type": "string", "title": "Link text", "x-hm-field": "plaintext"},
+    "linkUrl": {"type": "string", "title": "Link URL", "x-hm-field": "url"},
+    "limit": {"type": "integer", "title": "How many rooms", "minimum": 1, "maximum": 12, "default": 6}
+  }
+}

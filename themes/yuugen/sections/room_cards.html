@@ -1,0 +1,11 @@
+{{define "section-room_cards"}}{{$c := .Content}}{{$r := query (dict "schema" "room" "limit" (default 6 $c.limit))}}{{if $r.Items}}
+<div class="hm-container yg-cards">
+  <header class="yg-cards__head">
+    {{with $c.eyebrow}}<p class="yg-eyebrow" {{hmf "eyebrow"}}>{{.}}</p>{{end}}
+    {{with $c.heading}}<h2 class="yg-cards__heading" {{hmf "heading"}}>{{.}}</h2>{{end}}
+    {{with $c.intro}}<p class="yg-cards__intro" {{hmf "intro"}}>{{.}}</p>{{end}}
+  </header>
+  <div class="yg-grid yg-grid--3">{{range $r.Items}}{{template "yg-room-card-h" (dict "Item" . "H" 3)}}
+{{end}}</div>
+  {{with $c.linkLabel}}<p class="yg-cards__more"><a class="hm-btn hm-btn--secondary" href="{{cta (default "/rooms" $c.linkUrl)}}" {{hmf "linkLabel"}}>{{.}}</a></p>{{end}}
+</div>{{end}}{{end}}

@@ -35,7 +35,7 @@
 .yg-hero__lede { max-width: 46ch; margin: 0; font-size: 1.1rem; color: var(--yg-muted); }
 
 /* home bands: alternate white and grey, the house photo first, prices at the foot of a card.
-   The seed's feature items carry no image, so rooms and offers stay text cards. */
+   The rooms and offers bands use the room_cards and offer_cards sections for photo cards. */
 .yg-kind-home main > .hm-section:nth-of-type(even) { background: var(--yg-surface); }
 .yg-body .hm-overview--with-image .hm-overview__media { order: -1; }
 .yg-body .hm-features--cards .hm-features__item { display: flex; flex-direction: column; align-items: flex-start; }
@@ -51,3 +51,11 @@
 
 /* the booking bar carries the call to action: do not repeat it in the hero */
 .yg-hero:has(.yg-bar__slot:not(:empty)) .hm-hero__actions .hm-btn:not(.hm-btn--secondary) { display: none; }
+
+/* room_cards and offer_cards sections */
+.yg-cards { padding-block: clamp(2.5rem, 6vw, 4.5rem); }
+.yg-cards__head { margin-bottom: 2rem; }
+.yg-cards__head .yg-eyebrow { margin: 0 0 .9rem; }
+.yg-body .yg-cards__heading { margin: 0 0 .3em; }
+.yg-cards__intro { max-width: 52ch; margin: 0; color: var(--yg-muted); }
+.yg-cards__more { margin: 2rem 0 0; }
