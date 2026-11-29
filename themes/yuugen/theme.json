@@ -8,7 +8,72 @@
   },
   "builder": {
     "tokens": true,
-    "parts": ["header", "footer", "single", "archive"]
+    "parts": [
+      "header",
+      "footer",
+      "single",
+      "archive"
+    ]
+  },
+  "menus": {
+    "header": {
+      "title": "Main navigation",
+      "default": [
+        {
+          "label": "Rooms",
+          "archive": "room"
+        },
+        {
+          "label": "Offers",
+          "archive": "offer"
+        },
+        {
+          "label": "Dining",
+          "url": "/dining"
+        },
+        {
+          "label": "Location",
+          "url": "/location"
+        },
+        {
+          "label": "About",
+          "url": "/about"
+        }
+      ]
+    },
+    "footer": {
+      "title": "Footer",
+      "default": [
+        {
+          "label": "Contact",
+          "url": "/contact"
+        },
+        {
+          "label": "FAQ",
+          "url": "/faq"
+        },
+        {
+          "label": "Policies",
+          "url": "/policies"
+        },
+        {
+          "label": "Manage booking",
+          "url": "/my-booking"
+        },
+        {
+          "label": "Check in online",
+          "url": "/check-in"
+        },
+        {
+          "label": "Book direct",
+          "url": "/book-direct"
+        },
+        {
+          "label": "Privacy",
+          "url": "/privacy"
+        }
+      ]
+    }
   },
   "settings_schema": {
     "type": "object",
@@ -17,13 +82,20 @@
         "type": "string",
         "title": "Colour mode",
         "description": "What a first-time visitor sees. Visitors can still switch with the header toggle.",
-        "enum": ["light", "dark", "auto"],
+        "enum": [
+          "light",
+          "dark",
+          "auto"
+        ],
         "default": "light"
       },
       "density": {
         "type": "string",
         "title": "Spacing",
-        "enum": ["comfortable", "compact"],
+        "enum": [
+          "comfortable",
+          "compact"
+        ],
         "default": "comfortable"
       },
       "hero_scrim": {
