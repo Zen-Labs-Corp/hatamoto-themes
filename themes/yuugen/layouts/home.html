@@ -1,0 +1,12 @@
+{{define "content"}}{{$o := printf "%v" .Settings.hero_overlay}}{{if or (eq $o "") (eq $o "<nil>")}}{{$o = "35"}}{{end}}{{$n := atoi $o}}{{if gt $n 60}}{{$n = 60}}{{end}}{{if lt $n 0}}{{$n = 0}}{{end}}
+{{$first := ""}}{{with .Blocks}}{{$first = (index . 0).Type}}{{end}}
+{{if eq $first "hero"}}<div class="yg-hero" style="--yg-overlay: {{$n}}">
+{{template "section" (index .Blocks 0)}}
+<div class="yg-wrap yg-hero__bar">{{template "yg-booking-bar" $}}</div>
+</div>
+{{range $i, $b := .Blocks}}{{if gt $i 0}}{{template "section" $b}}
+{{end}}{{end}}{{else}}<div class="yg-hero yg-hero--plain" style="--yg-overlay: {{$n}}">
+<div class="yg-wrap yg-hero__intro"><h1 class="yg-hero__title">{{.Site.Name}}</h1>{{with .Site.Tagline}}<p class="yg-hero__lede">{{.}}</p>{{end}}</div>
+<div class="yg-wrap yg-hero__bar">{{template "yg-booking-bar" $}}</div>
+</div>
+{{template "page-body" .}}{{end}}{{end}}
