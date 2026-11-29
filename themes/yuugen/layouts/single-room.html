@@ -8,7 +8,7 @@
 {{end}}<div class="yg-room__main">
 <h1>{{if $e}}{{$e.Title}}{{else}}{{.Page.Name}}{{end}}</h1>
 {{with $a.highlights}}<ul class="yg-room__highlights">{{range .}}<li>{{.}}</li>{{end}}</ul>
-{{end}}{{if or $a.size_m2 $a.beds $a.max_adults $a.max_children $a.view}}<ul class="yg-facts">{{with $a.size_m2}}<li>{{.}} m²</li>{{end}}{{with $a.beds}}<li>{{.}}</li>{{end}}{{with $a.max_adults}}<li>Up to {{.}} adults</li>{{end}}{{with $a.max_children}}<li>{{.}} children</li>{{end}}{{with $a.view}}<li>{{.}} view</li>{{end}}</ul>
+{{end}}{{if or $a.size_m2 $a.beds $a.max_adults $a.max_children $a.view}}<ul class="yg-facts">{{with $a.size_m2}}<li>{{.}} m²</li>{{end}}{{with $a.beds}}<li>{{.}}</li>{{end}}{{with $a.max_adults}}<li>Up to {{.}} {{if eq (printf "%v" .) "1"}}adult{{else}}adults{{end}}</li>{{end}}{{with $a.max_children}}<li>{{.}} {{if eq (printf "%v" .) "1"}}child{{else}}children{{end}}</li>{{end}}{{with $a.view}}<li>{{.}} view</li>{{end}}</ul>
 {{end}}{{template "page-body" .}}
 {{with $a.amenities}}<h2 class="yg-room__h">In the room</h2>
 <ul class="yg-chips">{{range .}}<li>{{.}}</li>{{end}}</ul>
