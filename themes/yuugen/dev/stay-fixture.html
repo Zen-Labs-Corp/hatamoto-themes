@@ -1,71 +1,244 @@
-<!-- Dev only, never packaged. Invented markup in the shape a booking plugin
-     might print; shoot-stay.mjs swaps it into main (or into the booking bar
-     slot) of a seed page. Content is invented. -->
+<!-- Dev only, never packaged. The structure of the stay-booking plugin's page
+     sections as first-party 48afbd4 prints them (every class, element and inline
+     style kept, content invented), each wrapped the way the engine wraps a page
+     block. Re-copy when the plugin changes. shoot-stay.mjs swaps one template
+     into main (or into the booking bar slot) of a seed page; the photo src
+     /media/photo.jpg is replaced by a real seed photo there. The two check-in
+     templates are an invented shape of a later plugin part. -->
 <template id="bar">
-<form class="stay-search" method="get" action="/book">
-<div><label for="yg-in">Check in</label><input id="yg-in" type="date" name="checkin" value="2030-06-12"></div>
-<div><label for="yg-out">Check out</label><input id="yg-out" type="date" name="checkout" value="2030-06-15"></div>
-<div><label for="yg-ad">Adults</label><select id="yg-ad" name="adults"><option>1</option><option selected>2</option><option>3</option></select></div>
-<div><label for="yg-ch">Children</label><select id="yg-ch" name="children"><option selected>0</option><option>1</option><option>2</option></select></div>
+<form class="sb sb-search" method="get" action="/book">
+<label>Arrive <input type="date" name="checkin" value="2030-06-12" required></label>
+<label>Leave <input type="date" name="checkout" value="2030-06-15" required></label>
+<label>Adults <select name="adults"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option></select></label>
+<label>Children <select name="children"><option value="0" selected>0</option><option value="1">1</option><option value="2">2</option></select></label>
 <button type="submit">Check availability</button>
 </form>
 </template>
 
-<template id="book">
-<section class="yg-wrap stay-page" style="padding-block:36px 80px">
-<ol class="stay-steps"><li aria-current="step">1 Room and rate</li><li>2 Your details</li><li>3 Pay</li></ol>
-<h1>Fri 12 to Mon 15 Jun · 3 nights · 2 adults</h1>
-<article class="stay-room"><div class="stay-room__ph" style="aspect-ratio:4/3;background:var(--yg-surface);border-radius:var(--hm-radius-sm)"></div>
-<div><h2>Courtyard Double</h2>
-<div class="stay-rate"><div><b>Flexible, breakfast included</b><small>Free cancellation until 5 Jun. Pay now.</small></div><b>€462</b><a class="hm-btn" href="#">Choose</a></div>
-<div class="stay-rate"><div><b>Room only, flexible</b><small>Free cancellation until 5 Jun.</small></div><b>€417</b><a class="hm-btn hm-btn--secondary" href="#">Choose</a></div>
-<div class="stay-rate"><div><b>Non-refundable, breakfast</b><small>Paid now. No refund if you cancel.</small></div><b>€416</b><a class="hm-btn hm-btn--secondary" href="#">Choose</a></div>
-<p><small>Totals for 3 nights with VAT.</small></p></div></article>
-<article class="stay-room"><div style="aspect-ratio:4/3;background:var(--yg-surface);border-radius:var(--hm-radius-sm)"></div><div><h2>Rooftop Suite</h2><p>Not free on these dates. <a href="#">Show other dates</a></p></div></article>
-</section>
+<template id="bar-block">
+<section class="hm-section hm-section--booking_search"><form class="sb sb-search" method="get" action="/book">
+<h2>Find your dates</h2>
+<label>Arrive <input type="date" name="checkin" value="2030-06-12" required></label>
+<label>Leave <input type="date" name="checkout" value="2030-06-15" required></label>
+<label>Adults <select name="adults"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option></select></label>
+<label>Children <select name="children"><option value="0" selected>0</option><option value="1">1</option><option value="2">2</option></select></label>
+<input type="hidden" name="rate" value="long-weekend">
+<button type="submit">Check availability</button>
+<p>Free cancellation on flexible rates.</p>
+</form></section>
 </template>
 
-<template id="book-details">
-<section class="yg-wrap stay-page" style="padding-block:36px 80px">
-<ol class="stay-steps"><li class="is-done">✓ Room and rate</li><li aria-current="step">2 Your details</li><li>3 Pay</li></ol>
-<div class="stay-layout">
-<form action="#" method="post">
-<h1>Who is coming</h1>
-<fieldset><legend>Guest</legend>
-<p><label for="s-fn">First name</label><input id="s-fn" name="first" value="Marta"></p>
-<p><label for="s-sn">Surname</label><input id="s-sn" name="last" value="Example"></p>
-<p><label for="s-em">Email</label><input id="s-em" type="email" name="email" value="marta@example.com"></p>
-<p><label for="s-ph">Phone</label><input id="s-ph" type="tel" name="phone" value="+00 000 000 000"></p>
-<p><label for="s-ar">Arriving around</label><select id="s-ar" name="arrival"><option>15:00</option><option selected>18:00</option><option>21:00</option></select></p></fieldset>
-<fieldset><legend>Add to your stay</legend>
-<label><input type="checkbox" name="x1" checked> Parking in the garage, €18 a night</label>
-<label><input type="checkbox" name="x2"> Late checkout until 14:00, €25</label>
-<label><input type="checkbox" name="x3"> Flowers in the room, €35</label></fieldset>
-<p><label for="s-nt">Anything we should know?</label><textarea id="s-nt" name="note" rows="3">A quiet room if possible</textarea></p>
+<template id="bar-room">
+<form class="sb sb-search" method="get" action="/book">
+<label>Arrive <input type="date" name="checkin" value="2030-06-12" required></label>
+<label>Leave <input type="date" name="checkout" value="2030-06-15" required></label>
+<label>Adults <select name="adults"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option></select></label>
+<label>Children <select name="children"><option value="0" selected>0</option><option value="1">1</option><option value="2">2</option></select></label>
+<button type="submit">Check availability</button>
 </form>
-<aside class="stay-summary"><h2>Your stay</h2><p>Courtyard Double · 12 to 15 Jun · 2 adults</p>
-<dl><dt>3 nights, breakfast</dt><dd>€462.00</dd><dt>Parking × 3</dt><dd>€54.00</dd><dt>VAT 10%, included</dt><dd>€46.91</dd><dt>Pay now</dt><dd>€516.00</dd></dl>
-<label><input type="checkbox" name="terms" checked> I accept the <a href="#">booking terms</a></label>
-<p><button type="submit">Pay €516.00 securely</button></p></aside>
-</div></section>
 </template>
 
-<template id="book-confirmed">
-<section class="yg-wrap stay-page" style="padding-block:60px 80px"><div class="stay-confirmation">
-<p class="yg-eyebrow">Booking confirmed</p><h1>See you in June, Marta.</h1>
-<p>Courtyard Double, Friday 12 to Monday 15 June, two adults.</p>
-<p class="stay-ref">CA-4K7Q</p>
-<p>We have emailed everything to marta@example.com.</p>
-<p><a class="hm-btn hm-btn--secondary" href="#">Add to calendar</a> <a class="hm-btn hm-btn--secondary" href="#">Manage or cancel</a></p></div></section>
+<template id="bar-offer">
+<form class="sb sb-search" method="get" action="/book">
+<label>Arrive <input type="date" name="checkin" value="2030-06-12" required></label>
+<label>Leave <input type="date" name="checkout" value="2030-06-15" required></label>
+<label>Adults <select name="adults"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option></select></label>
+<label>Children <select name="children"><option value="0" selected>0</option><option value="1">1</option><option value="2">2</option></select></label>
+<button type="submit">Check availability</button>
+</form>
 </template>
 
-<template id="my-booking">
-<section class="yg-wrap stay-page" style="padding-block:36px 80px"><div class="stay-layout">
-<div><h1>Your booking CA-4K7Q</h1>
-<table><caption class="screen-reader-text">Stay details</caption><tbody><tr><th scope="row">Room</th><td>Courtyard Double</td></tr><tr><th scope="row">Arrival</th><td>Fri 12 Jun</td></tr><tr><th scope="row">Departure</th><td>Mon 15 Jun</td></tr><tr><th scope="row">Guests</th><td>2 adults</td></tr></tbody></table>
-<p><a class="hm-btn" href="#">Check in online</a> <a class="hm-btn hm-btn--secondary" href="#">Cancel booking</a></p></div>
-<aside class="stay-summary"><h2>Paid</h2><dl><dt>Total</dt><dd>€516.00</dd><dt>City tax at the hotel</dt><dd>€6.00</dd></dl></aside>
-</div></section>
+<template id="search-block">
+<section class="hm-section hm-section--booking_search"><form class="sb sb-search" method="get" action="/book">
+<h2>Find your dates</h2>
+<label>Arrive <input type="date" name="checkin" value="2030-06-12" required></label>
+<label>Leave <input type="date" name="checkout" value="2030-06-15" required></label>
+<label>Adults <select name="adults"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option></select></label>
+<label>Children <select name="children"><option value="0" selected>0</option><option value="1">1</option><option value="2">2</option></select></label>
+<input type="hidden" name="rate" value="long-weekend">
+<button type="submit">Check availability</button>
+<p>Free cancellation on flexible rates.</p>
+</form></section>
+</template>
+
+<template id="search">
+<section class="hm-section hm-section--stay_search"><section class="sb sb-search" style="max-width:720px;margin:0 auto">
+<h2>Change your dates</h2>
+<p class="sb-offer">Offer: The long weekend</p>
+<p class="sb-problem" role="alert">Check-out must be after check-in.</p>
+<form method="get" action="/book">
+<label>Arrive <input type="date" name="checkin" value="2030-06-12" min="2030-01-01" required></label>
+<label>Leave <input type="date" name="checkout" value="2030-06-15" min="2030-01-01" required></label>
+<label>Adults <select name="adults"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option></select></label>
+<label>Children <select name="children"><option value="0" selected>0</option><option value="1">1</option></select></label>
+<input type="hidden" name="rate" value="long-weekend">
+<button type="submit">Check availability</button>
+</form>
+</section></section>
+</template>
+
+<template id="results">
+<section class="hm-section hm-section--stay_results"><section class="sb sb-results" style="max-width:720px;margin:0 auto">
+<h2>Choose your room</h2>
+<p class="sb-offer">Offer: The long weekend</p>
+<p>Fri 12 to Mon 15 Jun · 3 nights · 2 adults <a href="#">Change search</a></p>
+<p class="sb-note">Prices for the whole stay, taxes included.</p>
+<article class="sb-room">
+<img src="/media/photo.jpg" alt="" loading="lazy" style="max-width:100%;height:auto">
+<h3>Courtyard Double</h3>
+<p>18 m² · Queen bed · Courtyard view</p>
+<p><strong>from €417</strong> · 2 left</p>
+<p><a href="#">Select this room</a></p>
+</article>
+<article class="sb-room">
+<img src="/media/photo.jpg" alt="" loading="lazy" style="max-width:100%;height:auto">
+<h3>Garden Twin</h3>
+<p>22 m² · Two single beds · Garden view</p>
+<p><strong>from €438</strong></p>
+<p><a href="#">Select this room</a></p>
+</article>
+<article class="sb-room">
+<h3>Rooftop Suite</h3>
+<p>Not available on these dates.</p>
+<p>Free from Tue 16 Jun. <a href="#">Show those dates</a></p>
+</article>
+</section></section>
+</template>
+
+<template id="rates">
+<section class="hm-section hm-section--stay_rates"><section class="sb sb-rates" style="max-width:720px;margin:0 auto">
+<p><a href="#">Back to rooms</a></p>
+<h2>Courtyard Double</h2>
+<p class="sb-offer">Offer: The long weekend</p>
+<p class="sb-problem" role="alert">Please choose a rate to continue.</p>
+<form method="post" action="#">
+<fieldset>
+<legend>Choose your rate</legend>
+<label class="sb-plan"><input type="radio" name="rate" value="flex-bb" required checked> <strong>Flexible, breakfast included</strong> €462<br><span>Free cancellation until 5 Jun.</span> <span>Pay now.</span></label>
+<label class="sb-plan"><input type="radio" name="rate" value="flex" required> <strong>Room only, flexible</strong> €417<br><span>Free cancellation until 5 Jun.</span> <span>Pay at the hotel.</span></label>
+<label class="sb-plan"><input type="radio" name="rate" value="nr" required> <strong>Non-refundable, breakfast</strong> €416<br><span>No refund if you cancel.</span> <span>Pay now.</span></label>
+</fieldset>
+<fieldset>
+<legend>Add to your stay</legend>
+<label class="sb-extra"><input type="checkbox" name="extra" value="parking"> Parking in the garage, €18 a night</label>
+<label class="sb-extra"><input type="checkbox" name="extra" value="late" disabled> Late checkout until 14:00, €25 (not available)</label>
+</fieldset>
+<input type="hidden" name="checkin" value="2030-06-12">
+<div style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+<button type="submit">Continue</button>
+</form>
+</section></section>
+</template>
+
+<template id="details">
+<section class="hm-section hm-section--stay_details"><section class="sb sb-details" style="max-width:720px;margin:0 auto">
+<h2>Your details <small>Step 3 of 3</small></h2>
+<p>Courtyard Double · Fri 12 to Mon 15 Jun · 2 adults</p>
+<p>Your room is held until 14:35.</p>
+<table class="sb-breakdown">
+<tr><td>3 nights, breakfast</td><td>€462.00</td></tr>
+<tr><td>Parking × 3</td><td>€54.00</td></tr>
+<tr><td>VAT 10%, included</td><td>€46.91</td></tr>
+<tr><th>Total</th><th>€516.00</th></tr>
+</table>
+<p>Children under 12 stay free in existing beds.</p>
+<p class="sb-problem" role="alert">Please enter a valid email address.</p>
+<form method="post" action="#">
+<label>Name <input type="text" name="name" maxlength="100" autocomplete="name" value="Alex Example" required></label>
+<label>Email <input type="email" name="email" maxlength="254" autocomplete="email" value="alex@example.com" required></label>
+<label>Phone (optional) <input type="tel" name="phone" maxlength="40" autocomplete="tel" value="+1 555 0100"></label>
+<label>Arriving around <input type="time" name="arrival" value="18:00"></label>
+<label><input type="checkbox" name="terms" value="1" required checked> I accept the booking terms and the cancellation policy</label>
+<label><input type="checkbox" name="optin" value="1"> Send me news and offers (optional)</label>
+<input type="hidden" name="t" value="tok">
+<button type="submit" name="pay" value="now">Pay €516.00 now</button>
+<p>The rest, €0.00, is paid at the hotel.</p>
+<button type="submit" name="pay" value="hotel">Pay at hotel</button>
+<p>Card details go to Stripe. We never see them.</p>
+</form>
+</section></section>
+</template>
+
+<template id="pay">
+<section class="hm-section hm-section--stay_pay"><section class="sb sb-pay" style="max-width:720px;margin:0 auto">
+<h2>Secure payment</h2>
+<p>Your room is held until 14:35.</p>
+<p>You pay €516.00 now, on Stripe's secure page. We never see your card details.</p>
+<p><a class="sb-button" href="#" rel="noopener">Continue to secure payment</a></p>
+</section></section>
+</template>
+
+<template id="pay-restart">
+<section class="hm-section hm-section--stay_pay"><section class="sb sb-pay" style="max-width:720px;margin:0 auto">
+<h2>Secure payment</h2>
+<p>The payment page could not be opened. Please try again.</p>
+<form method="post" action="#">
+<input type="hidden" name="t" value="tok">
+<button type="submit">Start payment again</button>
+</form>
+</section></section>
+</template>
+
+<template id="confirmed">
+<section class="hm-section hm-section--stay_confirmed"><section class="sb sb-confirmed" style="max-width:720px;margin:0 auto">
+<h2>Thank you, Alex. Your booking is confirmed</h2>
+<p>Courtyard Double<br>Fri 12 to Mon 15 Jun · 2 adults</p>
+<p>Booking code: <strong>CA-4K7Q</strong></p>
+<p>A confirmation is on its way to alex.example.long-address@example.com.</p>
+<p>Three days before you arrive we'll send a link to check in online.</p>
+<table class="sb-breakdown">
+<tr><th>Total</th><th>€516.00</th></tr>
+<tr><td colspan="2">Paid by card: €516.00.</td></tr>
+<tr><td colspan="2">City tax of €6.00 is paid at the hotel.</td></tr>
+</table>
+<p>Check-in from 15:00, check-out until 11:00.</p>
+<p>Free cancellation until 5 Jun.</p>
+<p><a href="#">Add to your calendar</a></p>
+<p><a href="#">Manage or cancel your booking</a></p>
+</section></section>
+</template>
+
+<template id="confirmed-pending">
+<section class="hm-section hm-section--stay_confirmed"><section class="sb sb-confirmed" style="max-width:720px;margin:0 auto">
+<h2>Payment is being confirmed</h2>
+<p>We are confirming your payment. Your confirmation is sent by email as soon as it is done.</p>
+<p><a href="#">Check again</a></p>
+</section></section>
+</template>
+
+<template id="manage">
+<section class="hm-section hm-section--stay_manage"><section class="sb sb-manage" style="max-width:720px;margin:0 auto">
+<h2>Your booking CA-4K7Q</h2>
+<p role="status">Your message was sent.</p>
+<p role="alert">We could not cancel this booking online.</p>
+<p><strong>Confirmed</strong></p>
+<p>Courtyard Double<br>Fri 12 to Mon 15 Jun<br>2 adults<br>Flexible, breakfast included</p>
+<p>Paid €516.00.</p>
+<p>Free cancellation until 5 Jun, then the first night is charged.</p>
+<p><a href="#">Add to your calendar</a></p>
+<p><strong>You would be refunded €516.00.</strong></p>
+<form method="post" action="#">
+<input type="hidden" name="t" value="tok">
+<input type="hidden" name="intent" value="cancel">
+<button type="submit">Cancel this booking</button>
+</form>
+<form method="post" action="#">
+<input type="hidden" name="t" value="tok">
+<input type="hidden" name="intent" value="ask">
+<label>Your message <input type="text" name="message" maxlength="500" required></label>
+<button type="submit">Ask us</button>
+</form>
+</section></section>
+</template>
+
+<template id="notice">
+<section class="hm-section hm-section--stay_notice"><section class="sb sb-notice" style="max-width:720px;margin:0 auto">
+<h2>We could not find that booking</h2>
+<p>The link may be old. Write or call us and we will help.</p>
+<p><a href="mailto:stay@example.com">stay@example.com</a></p>
+<p><a href="tel:+15550100">+1 555 0100</a></p>
+<p><a href="/book">Back to booking</a></p>
+</section></section>
 </template>
 
 <template id="check-in">
