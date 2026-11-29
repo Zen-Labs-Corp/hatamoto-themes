@@ -28,5 +28,5 @@ Fill in (theme-writer does this from the intake):
 - Signature details: full-bleed photo hero with a booking bar, room cards with a from price,
   good-to-know facts grid, white footer with address and check-in times; radii 2-4 px
 - Layouts owned: base, home, single-room, archive-room, archive-offer, single-offer, 404
-- Settings: color_mode, density, hero_overlay, show_booking_bar
+- Settings: color_mode, density, hero_scrim, show_booking_bar
 - Out of scope: plugin markup, promo codes, vouchers, drawn signature, ID photo; no cream or terracotta palette
