@@ -48,3 +48,6 @@
   .yg-hero { min-height: 560px; }
   .yg-body .yg-hero .hm-section--hero { padding-block-start: 3rem; }
 }
+
+/* the booking bar carries the call to action: do not repeat it in the hero */
+.yg-hero:has(.yg-bar__slot:not(:empty)) .hm-hero__actions .hm-btn:not(.hm-btn--secondary) { display: none; }
