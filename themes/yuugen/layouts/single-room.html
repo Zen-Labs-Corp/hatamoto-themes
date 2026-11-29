@@ -14,6 +14,5 @@
 <ul class="yg-chips">{{range .}}<li>{{.}}</li>{{end}}</ul>
 {{end}}</div>
 <aside class="yg-room__side">
-{{with $a.from_price}}<p class="yg-price">{{.}}</p>
-{{end}}{{template "yg-booking-bar" $}}</aside>
+{{with $e}}{{template "section-dispatch" dict "Type" "room_from_price" "Content" (dict "room" .ID)}}{{end}}{{template "yg-booking-bar" $}}</aside>
 </article>{{end}}
