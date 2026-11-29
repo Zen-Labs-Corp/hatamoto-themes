@@ -13,6 +13,7 @@ when present, replaces the type's seed for that theme.
 | `docs` | a CLI tool's documentation | a `doc` content type at `/docs`, nested sidebar menu, code, tables, prev/next |
 | `landing` | a SaaS product | one long page: hero, logos, bento features, steps, stats, pricing, FAQ, CTA |
 | `restaurant` | a harbour osteria | menu, opening hours, booking, team, news |
+| `hotel` | a 22-room courtyard hotel | room and offer types at `/rooms` and `/offers`, photo-led home, good-to-know facts, reviews, location, FAQ, policies; photos from Pexels (free to use, see `hotel/media/CREDITS.md`); the seeded room and offer schemas are the kit's contract fields merged over `like: post`, so they also carry post's fields and the archive path |
 
 ## Format
 
@@ -22,11 +23,14 @@ when present, replaces the type's seed for that theme.
   "site": {"name": "...", "tagline": "...", "colour": "#1f5f8b"}, // setup wizard + primary colour
   "media": [                                                   // generated PNGs, uploaded to the library;
     {"name": "hero.png", "w": 1600, "h": 1000,                 // "{{media:hero.png}}" anywhere below
-     "colours": ["#a", "#b", "#c"], "style": "arcs"}           // becomes its URL. style: arcs, dots,
-  ],                                                           // stripes, grid
+     "colours": ["#a", "#b", "#c"], "style": "arcs"},          // becomes its URL. style: arcs, dots,
+    {"name": "hero.jpg", "file": "media/hero.jpg"}             // stripes, grid. Or a committed file next
+  ],                                                           // to the seed, uploaded as is
   "schemas": [                                                 // extra content types (copy the fields
     {"slug": "doc", "name": "Doc", "like": "page",             // of "like"); settings = routing
-     "settings": {"url_pattern": "/docs/{slug}", "archive_path": "/docs"}}
+     "settings": {"url_pattern": "/docs/{slug}", "archive_path": "/docs"},
+     "schema": {"properties": {...}, "required": [...]}}       // optional; properties are added to those of
+                                                               // like; its other keys replace like's
   ],
   "categories": [{"slug": "news", "name": "News"}],
   "pages": [
@@ -55,5 +59,6 @@ when present, replaces the type's seed for that theme.
 ```
 
 All content is invented for the sample (names, companies, addresses on reserved
-example domains and numbers). Images are generated, so nothing is fetched and
-nothing needs a licence.
+example domains and numbers). Images are generated, or for `hotel` committed
+photos with their credits in `hotel/media/CREDITS.md`; nothing is fetched at
+seed time.
