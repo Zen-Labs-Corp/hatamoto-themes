@@ -68,7 +68,7 @@ main section.sb .sb-room p:has(> strong) + p > a { color: var(--hm-bg); }
 .sb-plan:has(:focus-visible), .sb-extra:has(:focus-visible) { outline: 2px solid var(--hm-primary); outline-offset: 2px; }
 .sb-plan strong { font-weight: 600; }
 .sb-plan span { color: var(--yg-muted); font-size: .9rem; }
-.sb-extra:has(:disabled) { color: var(--yg-muted); cursor: not-allowed; background: var(--yg-surface); }
+.sb-extra:has(:disabled) { color: var(--yg-muted); cursor: not-allowed; background: var(--yg-surface); border-style: dashed; opacity: .65; }
 
 /* details: step eyebrow above the heading, the summary card above the form */
 .sb-details > h2 { display: flex; flex-direction: column-reverse; gap: .5rem; }
@@ -89,12 +89,14 @@ main section.sb .sb-room p:has(> strong) + p > a { color: var(--hm-bg); }
 .sb-pay > p:has(> .sb-button) { margin-top: 1.5rem; }
 .sb-confirmed strong { display: inline-block; padding: .35rem .7rem; border: 1px dashed var(--yg-line); font: 600 1rem ui-monospace, monospace; letter-spacing: .12em; }
 .sb-manage form { display: flex; flex-wrap: wrap; gap: .75rem; align-items: end; margin-top: 1rem; }
-.sb-manage form label { flex: 1 1 16rem; margin: 0; }
+.sb-manage form + form { margin-top: 1.75rem; }
+.sb-manage form label { display: grid; gap: .4rem; flex: 1 1 16rem; margin: 0; }
 .sb-notice { padding: clamp(1.5rem, 4vw, 2.5rem); background: var(--yg-surface); border-radius: var(--hm-radius-md); }
 
 /* check-in pages (an invented shape until that plugin part ships) */
 [class*="stay-"] h1 { font-size: var(--yg-s2); margin-block: 0 .6em; }
 [class*="stay-"][class*="done"] { max-inline-size: 640px; margin-inline: auto; text-align: center; }
+[class*="stay-"][class*="done"] dl { text-align: start; }
 /* the QR block stays dark on white in both modes */
 [class*="stay-"][class*="qr"] { display: inline-block; margin-block: 8px 20px; padding: 16px; background: #fff; border-radius: var(--hm-radius-md); line-height: 0; }
 [class*="stay-"][class*="qr"] svg { inline-size: 150px; block-size: 150px; }
