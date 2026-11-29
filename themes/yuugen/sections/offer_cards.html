@@ -7,5 +7,5 @@
   </header>
   <div class="yg-grid yg-grid--2">{{range $r.Items}}{{template "yg-offer-card-h" (dict "Item" . "H" 3)}}
 {{end}}</div>
-  {{with $c.linkLabel}}<p class="yg-cards__more"><a class="hm-btn hm-btn--secondary" href="{{cta (default "/offers" $c.linkUrl)}}" {{hmf "linkLabel"}}>{{.}}</a></p>{{end}}
+  {{with $c.linkUrl}}{{$u := .}}{{with $c.linkLabel}}<p class="yg-cards__more"><a class="hm-btn hm-btn--secondary" href="{{cta $u}}" {{hmf "linkLabel"}}>{{.}}</a></p>{{end}}{{end}}
 </div>{{end}}{{end}}
