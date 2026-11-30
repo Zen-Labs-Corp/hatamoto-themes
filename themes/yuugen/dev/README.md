@@ -12,11 +12,11 @@ Development files, never packaged.
 `seed.json` is the hotel seed plus one extra shot, `/rooms/rooftop-suite` (a
 room page without a price). Prices come from the stay-booking plugin's
 `room_from_price` section; `shoot-stay.mjs` shoots them with a fixture
-(`from-price-*`). `media` is a relative symlink to the hotel seed's
-photos, because the seeder only reads media next to the seed. Regenerate:
+(`from-price-*`). The photos are the hotel seed's: `scripts/dev-site.sh`
+passes `SEED_MEDIA_DIR=site-types/hotel`, so the seeder finds `media/*` there
+(a theme folder holds no symlinks; the registry build refuses them). Regenerate:
 
 ```sh
-cd themes/yuugen/dev && ln -s ../../../site-types/hotel/media media && cd -
 jq '.entries.offer |= map(if .slug == "winter-light" then del(.attributes.rate_code) else . end)
    | .shots += [{"name":"room-no-price","path":"/rooms/rooftop-suite"},{"name":"offer-no-rate","path":"/offers/winter-light"}]' \
   site-types/hotel/seed.json > themes/yuugen/dev/seed.json

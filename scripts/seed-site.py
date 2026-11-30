@@ -196,9 +196,15 @@ if site.get("tagline"):
 MEDIA = {}
 for m in S.get("media", []):
     if m.get("file"):
-        # A committed file next to the seed: uploaded as is, never deleted.
-        p = os.path.normpath(os.path.join(SEED_DIR, m["file"]))
-        if not p.startswith(SEED_DIR + os.sep) or not os.path.isfile(p):
+        # A committed file next to the seed (or, for a theme's dev seed, next to its site
+        # type's seed: SEED_MEDIA_DIR): uploaded as is, never deleted.
+        p = None
+        for d in [SEED_DIR] + ([os.path.abspath(os.environ["SEED_MEDIA_DIR"])] if os.environ.get("SEED_MEDIA_DIR") else []):
+            q = os.path.normpath(os.path.join(d, m["file"]))
+            if q.startswith(d + os.sep) and os.path.isfile(q):
+                p = q
+                break
+        if p is None:
             sys.exit(f"seed: media file {m['file']} not found next to the seed")
         MEDIA[m["name"]] = upload(p, MIMES.get(os.path.splitext(p)[1].lower(), "application/octet-stream"))
     else:
