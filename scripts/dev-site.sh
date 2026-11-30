@@ -108,7 +108,8 @@ start_server() {
 }
 start_server
 
-python3 "$ROOT/scripts/seed-site.py" "$seed" || die "seed failed"
+# A theme dev seed reuses its site type's committed media (no symlinks in a theme).
+SEED_MEDIA_DIR=$ROOT/site-types/$type python3 "$ROOT/scripts/seed-site.py" "$seed" || die "seed failed"
 # The server reads content types (and their routes) at boot: restart it when
 # the seed added one (docs, portfolio, hotel).
 if python3 -c 'import json,sys;sys.exit(0 if json.load(open(sys.argv[1])).get("schemas") else 1)' "$seed"; then
