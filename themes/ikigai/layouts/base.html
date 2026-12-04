@@ -1,14 +1,16 @@
 <!doctype html>
-<html lang="{{default "en" .Site.Language}}" data-hm-contract="1"{{if .Preview}} data-hm-preview="true"{{end}} data-ik-mode="{{default "light" .Settings.color_mode}}" data-ik-density="{{default "comfortable" .Settings.density}}">
+{{$fc := atoi (printf "%v" .Settings.footer_columns)}}{{if or (lt $fc 1) (gt $fc 4)}}{{$fc = 3}}{{end}}{{$over := false}}{{if eq (default "logo-left" .Settings.header_layout) "transparent"}}{{with .Blocks}}{{if eq (index . 0).Type "hero"}}{{$over = true}}{{end}}{{end}}{{end}}
+<html lang="{{default "en" .Site.Language}}" data-hm-contract="1"{{if .Preview}} data-hm-preview="true"{{end}} data-ik-mode="{{default "light" .Settings.color_mode}}" data-ik-header="{{default "logo-left" .Settings.header_layout}}" data-ik-width="{{default "normal" .Settings.container_width}}" data-ik-radius="{{default "soft" .Settings.button_radius}}" data-ik-density="{{default "comfortable" .Settings.density}}" data-ik-font-h="{{default "system" .Settings.font_heading}}" data-ik-font-b="{{default "system" .Settings.font_body}}" data-ik-cols="{{$fc}}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {{template "head" .Head}}
 <link rel="stylesheet" href="{{.CSSHref}}">
+<style>:root{ {{with .Settings.color_primary}}{{if and (hasPrefix . "#") (eq (len .) 7)}}--ik-c-primary:{{.}};{{end}}{{end}}{{with .Settings.color_accent}}{{if and (hasPrefix . "#") (eq (len .) 7)}}--ik-c-accent:{{.}};{{end}}{{end}}{{with .Settings.color_text}}{{if and (hasPrefix . "#") (eq (len .) 7)}}--ik-c-text:{{.}};{{end}}{{end}}{{with .Settings.color_background}}{{if and (hasPrefix . "#") (eq (len .) 7)}}--ik-c-bg:{{.}};{{end}}{{end}}{{with .Settings.color_header_bg}}{{if and (hasPrefix . "#") (eq (len .) 7)}}--ik-c-header-bg:{{.}};{{end}}{{end}}{{with .Settings.color_footer_bg}}{{if and (hasPrefix . "#") (eq (len .) 7)}}--ik-c-footer-bg:{{.}};{{end}}{{end}} }</style>
 {{if .Tokens.Any}}<style>:root{ {{with .Tokens.Primary}}--hm-primary:{{.}};{{end}}{{with .Tokens.Background}}--hm-bg:{{.}};{{end}}{{with .Tokens.Text}}--hm-text:{{.}};{{end}}{{with .Tokens.Font}}--hm-font:{{.}};{{end}}{{with .Tokens.FontHeading}}--hm-font-heading:{{.}};{{end}}{{with .Tokens.RadiusSm}}--hm-radius-sm:{{.}};{{end}}{{with .Tokens.RadiusMd}}--hm-radius-md:{{.}};{{end}}{{with .Tokens.RadiusLg}}--hm-radius-lg:{{.}};{{end}} }</style>
 {{end}}<script src="/theme/assets/js/ikigai-head.js"></script>
 {{template "plugin-head" .}}</head>
-<body class="ik-body ik-kind-{{.Kind}}">
+<body class="ik-body ik-kind-{{.Kind}}{{if $over}} ik-over{{end}}">
 <a class="hm-skip" href="#main-content">Skip to content</a>
 {{template "header" .}}
 <main id="main-content" tabindex="-1"{{with .EntityID}} {{hment .}}{{end}}>

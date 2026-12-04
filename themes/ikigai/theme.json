@@ -8,7 +8,12 @@
   },
   "builder": {
     "tokens": true,
-    "parts": ["header", "footer", "single", "archive"]
+    "parts": [
+      "header",
+      "footer",
+      "single",
+      "archive"
+    ]
   },
   "settings_schema": {
     "type": "object",
@@ -16,14 +21,164 @@
       "color_mode": {
         "type": "string",
         "title": "Colour mode",
-        "description": "What a first-time visitor sees. Visitors can still switch with the header toggle.",
-        "enum": ["light", "dark", "auto"],
+        "description": "What a first-time visitor sees. Light, dark, or follow the visitor's system. The header toggle still switches.",
+        "enum": [
+          "light",
+          "dark",
+          "auto"
+        ],
         "default": "light"
+      },
+      "header_layout": {
+        "type": "string",
+        "title": "Header layout",
+        "description": "Logo left with menu right, centred logo, top bar above the header, or transparent over a first hero.",
+        "enum": [
+          "logo-left",
+          "centered",
+          "topbar",
+          "transparent"
+        ],
+        "default": "logo-left"
+      },
+      "footer_columns": {
+        "type": "integer",
+        "title": "Footer columns",
+        "description": "Number of footer columns, 1 to 4.",
+        "minimum": 1,
+        "maximum": 4,
+        "default": 3
+      },
+      "blog_sidebar": {
+        "type": "boolean",
+        "title": "Blog sidebar",
+        "description": "Show a sidebar with search, categories and recent posts on blog pages.",
+        "default": false
+      },
+      "color_primary": {
+        "type": "string",
+        "title": "Primary colour",
+        "description": "Hex colour like #1d5bd8. Empty uses the theme default.",
+        "pattern": "^(#[0-9a-fA-F]{6})?$",
+        "maxLength": 7,
+        "default": ""
+      },
+      "color_accent": {
+        "type": "string",
+        "title": "Accent colour",
+        "description": "Hex colour like #0f9f6e. Empty uses the theme default.",
+        "pattern": "^(#[0-9a-fA-F]{6})?$",
+        "maxLength": 7,
+        "default": ""
+      },
+      "color_text": {
+        "type": "string",
+        "title": "Text colour",
+        "description": "Hex colour like #1f2937. Empty uses the theme default. Light mode only.",
+        "pattern": "^(#[0-9a-fA-F]{6})?$",
+        "maxLength": 7,
+        "default": ""
+      },
+      "color_background": {
+        "type": "string",
+        "title": "Background colour",
+        "description": "Hex colour like #ffffff. Empty uses the theme default. Light mode only.",
+        "pattern": "^(#[0-9a-fA-F]{6})?$",
+        "maxLength": 7,
+        "default": ""
+      },
+      "color_header_bg": {
+        "type": "string",
+        "title": "Header background",
+        "description": "Hex colour like #ffffff. Empty uses the theme default. Light mode only.",
+        "pattern": "^(#[0-9a-fA-F]{6})?$",
+        "maxLength": 7,
+        "default": ""
+      },
+      "color_footer_bg": {
+        "type": "string",
+        "title": "Footer background",
+        "description": "Hex colour like #111827. Empty uses the theme default. Light mode only.",
+        "pattern": "^(#[0-9a-fA-F]{6})?$",
+        "maxLength": 7,
+        "default": ""
+      },
+      "font_heading": {
+        "type": "string",
+        "title": "Heading font",
+        "description": "A bundled font for headings, or the system font.",
+        "enum": [
+          "system",
+          "inter",
+          "roboto",
+          "open-sans",
+          "lato",
+          "montserrat",
+          "poppins",
+          "source-sans-3",
+          "nunito",
+          "raleway",
+          "work-sans",
+          "merriweather",
+          "playfair-display",
+          "lora",
+          "libre-baskerville"
+        ],
+        "default": "system"
+      },
+      "font_body": {
+        "type": "string",
+        "title": "Body font",
+        "description": "A bundled font for body text, or the system font.",
+        "enum": [
+          "system",
+          "inter",
+          "roboto",
+          "open-sans",
+          "lato",
+          "montserrat",
+          "poppins",
+          "source-sans-3",
+          "nunito",
+          "raleway",
+          "work-sans",
+          "merriweather",
+          "playfair-display",
+          "lora",
+          "libre-baskerville"
+        ],
+        "default": "system"
+      },
+      "container_width": {
+        "type": "string",
+        "title": "Content width",
+        "description": "Narrow 960 px, normal 1200 px, wide 1400 px.",
+        "enum": [
+          "narrow",
+          "normal",
+          "wide"
+        ],
+        "default": "normal"
+      },
+      "button_radius": {
+        "type": "string",
+        "title": "Button corners",
+        "description": "Square, soft (6 px) or fully round buttons.",
+        "enum": [
+          "square",
+          "soft",
+          "round"
+        ],
+        "default": "soft"
       },
       "density": {
         "type": "string",
         "title": "Spacing",
-        "enum": ["comfortable", "compact"],
+        "description": "Comfortable or compact vertical spacing.",
+        "enum": [
+          "comfortable",
+          "compact"
+        ],
         "default": "comfortable"
       }
     }
