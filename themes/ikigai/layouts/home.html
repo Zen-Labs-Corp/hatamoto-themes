@@ -1,0 +1,4 @@
+{{define "content"}}{{if or .Blocks .Body}}{{template "page-body" .}}{{else}}<div class="ik-wrap ik-home-posts">
+<header class="ik-pagehead"><h1 class="ik-pagehead__title">{{.Site.Name}}</h1>{{with .Site.Tagline}}<p class="ik-pagehead__lede">{{.}}</p>{{end}}</header>
+{{with recent "post" 10}}<div class="hm-cards ik-list">{{range .}}{{template "post-card" .}}{{end}}</div>{{else}}<p class="hm-empty">{{t $ "nothing_here_yet"}}</p>{{end}}
+</div>{{end}}{{end}}
