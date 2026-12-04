@@ -57,7 +57,7 @@
   --hm-shiro: var(--ik-surface);
   --hm-kasumi: var(--ik-surface);
   --hm-shu: var(--hm-primary);
-  --ik-primary-ink: var(--hm-primary); /* primary as text colour: lifted in dark mode, see the dark palette */
+  --ik-primary-ink: var(--hm-primary); /* primary as text colour: darkened here (@supports below), lifted in dark mode */
 
   /* ---- type ---- */
   --hm-font: var(--ik-sys);
@@ -78,6 +78,7 @@
 @supports (color: oklch(from red l c h)) {
   :root {
     --ik-on-primary: oklch(from var(--hm-primary) clamp(0.18, (0.62 - l) * 1000, 1) 0 0);
+    --ik-primary-ink: oklch(from var(--hm-primary) min(l, 0.5) c h); /* primary as text on the light background: darkened to hold AA */
     --ik-header-text: oklch(from var(--ik-header-bg) clamp(0.18, (0.62 - l) * 1000, 1) 0 0);
     --ik-footer-text: oklch(from var(--ik-footer-bg) clamp(0.18, (0.62 - l) * 1000, 0.88) 0 0);
   }
@@ -123,7 +124,7 @@ body { background: var(--hm-bg); color: var(--hm-text); font: 400 var(--ik-fs-ba
 h1, h2, h3, h4 { font-family: var(--hm-font-heading); line-height: 1.2; letter-spacing: -.01em; }
 .hm-entry a { color: var(--ik-primary-ink); }
 .hm-btn { border-radius: var(--ik-radius-btn); background: var(--hm-primary); color: var(--ik-on-primary); border: 2px solid var(--hm-primary); font-weight: 600; }
-:focus-visible { outline: 2px solid var(--hm-primary); outline-offset: 2px; }
+:focus-visible { outline: 2px solid var(--ik-primary-ink); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
 
 /* Dark mode. One palette, used twice: when the toggle or head.js set data-theme="dark",
