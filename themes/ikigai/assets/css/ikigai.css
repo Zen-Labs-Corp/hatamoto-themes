@@ -57,6 +57,7 @@
   --hm-shiro: var(--ik-surface);
   --hm-kasumi: var(--ik-surface);
   --hm-shu: var(--hm-primary);
+  --ik-primary-ink: var(--hm-primary); /* primary as text colour: lifted in dark mode, see the dark palette */
 
   /* ---- type ---- */
   --hm-font: var(--ik-sys);
@@ -120,16 +121,34 @@
 
 body { background: var(--hm-bg); color: var(--hm-text); font: 400 var(--ik-fs-base)/1.65 var(--hm-font); }
 h1, h2, h3, h4 { font-family: var(--hm-font-heading); line-height: 1.2; letter-spacing: -.01em; }
+.hm-entry a { color: var(--ik-primary-ink); }
 .hm-btn { border-radius: var(--ik-radius-btn); background: var(--hm-primary); color: var(--ik-on-primary); border: 2px solid var(--hm-primary); font-weight: 600; }
 :focus-visible { outline: 2px solid var(--hm-primary); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
 
-:root[data-theme="dark"] {
-  --hm-bg: #0d1117;
-  --hm-text: #e8eaee;
-  --ik-muted: #9aa1ad;
-  --ik-line: #262a31;
-  --ik-surface: #161920;
-  color-scheme: dark;
+/* Dark mode. One palette, used twice: when the toggle or head.js set data-theme="dark",
+   and without JavaScript from the owner's colour mode (data-ik-mode) or, for auto, the
+   visitor's system. data-ik-js is set by head.js; from then on only data-theme decides.
+   Text, background, header and footer are literal, so the light-only colour settings
+   never reach dark mode. Primary and accent keep the owner's value; primary used as text
+   (links, eyebrows) is lifted to a lightness that reads on the dark background. */
+:root {
+  --ik-dark-ink: var(--ik-c-primary,#6c9cff);
 }
-
+@supports (color: oklch(from red l c h)) {
+  :root {
+    --ik-dark-ink: oklch(from var(--ik-c-primary,#6c9cff) max(l, 0.66) c h);
+  }
+}
+:root[data-theme="dark"], :root[data-ik-mode="dark"]:not([data-ik-js]) {
+  --hm-primary: var(--ik-c-primary,#6c9cff); --hm-accent: var(--ik-c-accent,#34d399); --ik-primary-ink: var(--ik-dark-ink);
+  --hm-text:#e5e7eb; --hm-bg:#0d1117; --ik-muted:#9aa3b2; --ik-surface:#161b22; --ik-line:#2a313c;
+  --ik-header-bg:#0d1117; --ik-footer-bg:#05070a; color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-ik-mode="auto"]:not([data-ik-js]) {
+    --hm-primary: var(--ik-c-primary,#6c9cff); --hm-accent: var(--ik-c-accent,#34d399); --ik-primary-ink: var(--ik-dark-ink);
+    --hm-text:#e5e7eb; --hm-bg:#0d1117; --ik-muted:#9aa3b2; --ik-surface:#161b22; --ik-line:#2a313c;
+    --ik-header-bg:#0d1117; --ik-footer-bg:#05070a; color-scheme: dark;
+  }
+}

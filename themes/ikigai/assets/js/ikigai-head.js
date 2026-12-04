@@ -2,6 +2,7 @@
    colour mode. Without it the page uses the owner's setting, already on <html>. */
 (function () {
   var r = document.documentElement;
+  r.setAttribute('data-ik-js', ''); /* from here on only data-theme decides, the no-JS CSS steps aside */
   try {
     var m = localStorage.getItem('hm-theme'); /* the engine toggle's key (hm.js) */
     var mode = r.getAttribute('data-ik-mode');
