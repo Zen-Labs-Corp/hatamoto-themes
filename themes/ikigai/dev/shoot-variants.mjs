@@ -163,7 +163,7 @@ try {
          on conflict (theme) do update set settings = excluded.settings, updated_at = now()`);
     const applied = await waitFor(set.name, async () => {
       const h = await html('/');
-      return want.every(([k, v]) => h.includes(`data-ik-${k}="${v}"`));
+      return h.includes('ik-header__cta') && want.every(([k, v]) => h.includes(`data-ik-${k}="${v}"`)); // the call to action is written once, before the first set, and the site config cache may lag
     });
     if (!applied) { fail(set.name, 'settings were not applied within 30 s'); continue; }
 
