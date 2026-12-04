@@ -1,4 +1,4 @@
-{{define "header"}}{{$hl := default "logo-left" .Settings.header_layout}}{{$ph := .Site.Phone}}{{$em := ""}}{{if .Business}}{{with .Business.Phone}}{{$ph = .}}{{end}}{{with .Business.Email}}{{$em = .}}{{end}}{{end}}
+{{define "header"}}{{$hl := default "logo-left" (printf "%v" .Settings.header_layout)}}{{$ph := .Site.Phone}}{{$em := ""}}{{if .Business}}{{with .Business.Phone}}{{$ph = .}}{{end}}{{with .Business.Email}}{{$em = .}}{{end}}{{end}}
 {{if eq $hl "topbar"}}{{if or .Site.Tagline $ph $em}}<div class="ik-topbar"><div class="ik-wrap ik-topbar__inner">{{with .Site.Tagline}}<p class="ik-topbar__tag">{{.}}</p>{{end}}
 <p class="ik-topbar__contact">{{with $em}}<a href="{{safeHref (printf "mailto:%s" .)}}">{{.}}</a>{{end}}{{if and $em $ph}}<span aria-hidden="true"> &middot; </span>{{end}}{{with $ph}}<a href="{{telHref .}}">{{.}}</a>{{end}}</p></div></div>
 {{end}}{{end}}<header class="ik-header">
