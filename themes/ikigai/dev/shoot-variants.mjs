@@ -234,6 +234,14 @@ try {
             const menu = page.locator('details.ik-menu summary').first();
             if (await menu.count()) { await menu.click(); await page.screenshot({ path: `${OUT}/mobile-menu-390.png` }); }
             else design(where, 'no details.ik-menu summary in the header');
+            // a wide logo (400x40) must shrink inside the header, not push the menu toggle off-screen
+            await page.evaluate(() => {
+              const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="40"><rect width="400" height="40" fill="#2563eb"/></svg>';
+              document.querySelector('.ik-header .ik-brand').innerHTML = `<img src="data:image/svg+xml,${encodeURIComponent(svg)}" alt="Wide logo" width="400" height="40">`;
+            });
+            await page.screenshot({ path: `${OUT}/wide-logo-390.png` });
+            const wide = await page.evaluate(() => ({ sw: document.documentElement.scrollWidth, toggle: document.querySelector('.ik-menu summary')?.getBoundingClientRect().right ?? 0 }));
+            if (wide.sw > 391 || wide.toggle > 390) fail(where, `wide logo: scrollWidth ${wide.sw}, menu toggle right edge ${wide.toggle}`);
           }
         }
         console.log('ok  ', where);
