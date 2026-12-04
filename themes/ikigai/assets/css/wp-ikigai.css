@@ -31,6 +31,7 @@ main { overflow-x: clip; }
 /* embeds and media */
 .hm-entry .wp-block-embed__wrapper { max-width: 100%; }
 .hm-entry .wp-block-embed iframe { width: 100%; max-width: 100%; }
+.hm-entry .wp-block-embed .wp-block-embed__wrapper:not(:has(iframe, video)) { aspect-ratio: auto; } /* an embed reduced to a link keeps no empty 16:9 box */
 .hm-entry .wp-block-video video { display: block; max-width: 100%; }
 .hm-entry .wp-block-file { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ik-s2); padding: var(--ik-s2); border: 1px solid var(--ik-line); border-radius: var(--hm-radius-md); overflow-wrap: anywhere; }
 .hm-entry .wp-block-media-text { display: grid; grid-template-columns: 1fr 1fr; gap: var(--ik-s3); align-items: center; margin-block: var(--ik-s3); }
