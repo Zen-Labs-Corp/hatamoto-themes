@@ -1,0 +1,156 @@
+/* Inter, OFL-1.1, self-hosted (assets/fonts/inter/LICENSE.txt) */
+@font-face { font-family: "Inter"; src: url("/theme/assets/fonts/inter/inter-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+/* Roboto, OFL-1.1, self-hosted (assets/fonts/roboto/LICENSE.txt) */
+@font-face { font-family: "Roboto"; src: url("/theme/assets/fonts/roboto/roboto-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+/* Open Sans, OFL-1.1, self-hosted (assets/fonts/open-sans/LICENSE.txt) */
+@font-face { font-family: "Open Sans"; src: url("/theme/assets/fonts/open-sans/open-sans-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+/* Montserrat, OFL-1.1, self-hosted (assets/fonts/montserrat/LICENSE.txt) */
+@font-face { font-family: "Montserrat"; src: url("/theme/assets/fonts/montserrat/montserrat-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+/* Source Sans 3, OFL-1.1, self-hosted (assets/fonts/source-sans-3/LICENSE.txt) */
+@font-face { font-family: "Source Sans 3"; src: url("/theme/assets/fonts/source-sans-3/source-sans-3-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+/* Nunito, OFL-1.1, self-hosted (assets/fonts/nunito/LICENSE.txt) */
+@font-face { font-family: "Nunito"; src: url("/theme/assets/fonts/nunito/nunito-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+/* Raleway, OFL-1.1, self-hosted (assets/fonts/raleway/LICENSE.txt) */
+@font-face { font-family: "Raleway"; src: url("/theme/assets/fonts/raleway/raleway-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+/* Work Sans, OFL-1.1, self-hosted (assets/fonts/work-sans/LICENSE.txt) */
+@font-face { font-family: "Work Sans"; src: url("/theme/assets/fonts/work-sans/work-sans-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+/* Merriweather, OFL-1.1, self-hosted (assets/fonts/merriweather/LICENSE.txt) */
+@font-face { font-family: "Merriweather"; src: url("/theme/assets/fonts/merriweather/merriweather-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+/* Playfair Display, OFL-1.1, self-hosted (assets/fonts/playfair-display/LICENSE.txt) */
+@font-face { font-family: "Playfair Display"; src: url("/theme/assets/fonts/playfair-display/playfair-display-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+/* Lora, OFL-1.1, self-hosted (assets/fonts/lora/LICENSE.txt) */
+@font-face { font-family: "Lora"; src: url("/theme/assets/fonts/lora/lora-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+/* Libre Baskerville, OFL-1.1, self-hosted (assets/fonts/libre-baskerville/LICENSE.txt) */
+@font-face { font-family: "Libre Baskerville"; src: url("/theme/assets/fonts/libre-baskerville/libre-baskerville-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+/* Lato, OFL-1.1, self-hosted (assets/fonts/lato/LICENSE.txt) */
+@font-face { font-family: "Lato"; src: url("/theme/assets/fonts/lato/lato-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Lato"; src: url("/theme/assets/fonts/lato/lato-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+/* Poppins, OFL-1.1, self-hosted (assets/fonts/poppins/LICENSE.txt) */
+@font-face { font-family: "Poppins"; src: url("/theme/assets/fonts/poppins/poppins-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Poppins"; src: url("/theme/assets/fonts/poppins/poppins-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+
+/* Ikigai: the theme's own stylesheet.
+   The engine bundles assets/css/base.css, then every other assets/css/*.css
+   (sorted), then assets/css/sections/*.css, across the theme AND the built-in
+   default theme it falls back to. So this file restyles the default's markup
+   (hm-* classes) and styles this theme's own (ik-* classes).
+   Rules: only --hm-* tokens for colour, type and radius, so Theme > Colours and
+   fonts keeps working; no request to another host (fonts live in
+   assets/fonts/, added with scripts/add-font.sh). */
+
+:root{
+  --ik-sys: system-ui,-apple-system,"Segoe UI","Helvetica Neue",Arial,sans-serif; /* names no bundled family */
+  /* ---- palette (light); the --ik-c-* values come from the theme settings ---- */
+  --hm-primary: var(--ik-c-primary,#1d5bd8);
+  --hm-accent: var(--ik-c-accent,#0f9f6e);
+  --hm-text: var(--ik-c-text,#1f2937);
+  --hm-bg: var(--ik-c-bg,#ffffff);
+  --ik-muted:#5b6472; --ik-surface:#f6f7f9; --ik-line:#e4e7ec;
+  --ik-header-bg: var(--ik-c-header-bg,var(--hm-bg));
+  --ik-footer-bg: var(--ik-c-footer-bg,#111827);
+  --ik-on-primary:#fff; --ik-header-text: var(--hm-text); --ik-footer-text:#d1d5db;
+  /* the default theme's names, so its sections follow this palette */
+  --hm-sumi: var(--hm-text);
+  --hm-hai: var(--ik-muted);
+  --hm-label: var(--ik-muted);
+  --hm-hair: var(--ik-line);
+  --hm-shiro: var(--ik-surface);
+  --hm-kasumi: var(--ik-surface);
+  --hm-shu: var(--hm-primary);
+  --ik-primary-ink: var(--hm-primary); /* primary as text colour: darkened here (@supports below), lifted in dark mode */
+
+  /* ---- type ---- */
+  --hm-font: var(--ik-sys);
+  --hm-font-heading: var(--ik-sys);
+  --ik-fs-sm:.875rem; --ik-fs-base:1.0625rem; --ik-fs-lg:1.25rem; --ik-fs-xl:1.625rem; --ik-fs-2xl:2.25rem; --ik-fs-3xl:clamp(2.25rem,4.5vw,3.5rem);
+
+  /* ---- shape and rhythm ---- */
+  --ik-container:1200px; --hm-container: var(--ik-container);
+  --ik-radius-btn:6px; --hm-radius-sm:6px; --hm-radius-md:10px; --hm-radius-lg:16px;
+  --ik-space:1;
+  --ik-s1:calc(.5rem*var(--ik-space)); --ik-s2:calc(1rem*var(--ik-space)); --ik-s3:calc(1.5rem*var(--ik-space));
+  --ik-s4:calc(2.5rem*var(--ik-space)); --ik-s5:calc(4rem*var(--ik-space)); --ik-s6:calc(6rem*var(--ik-space));
+  --ik-gap: clamp(1rem, 3vw, 2rem);
+  --ik-section: var(--ik-s6);
+}
+
+/* Text on primary, header and footer: white below lightness .62, dark ink above. */
+@supports (color: oklch(from red l c h)) {
+  :root {
+    --ik-on-primary: oklch(from var(--hm-primary) clamp(0.18, (0.62 - l) * 1000, 1) 0 0);
+    --ik-primary-ink: oklch(from var(--hm-primary) min(l, 0.5) c h); /* primary as text on the light background: darkened to hold AA */
+    --ik-header-text: oklch(from var(--ik-header-bg) clamp(0.18, (0.62 - l) * 1000, 1) 0 0);
+    --ik-footer-text: oklch(from var(--ik-footer-bg) clamp(0.18, (0.62 - l) * 1000, 0.88) 0 0);
+  }
+}
+
+[data-ik-width="narrow"] { --ik-container: 960px; }
+[data-ik-width="wide"] { --ik-container: 1400px; }
+[data-ik-radius="square"] { --ik-radius-btn: 0; --hm-radius-sm: 0; --hm-radius-md: 2px; --hm-radius-lg: 4px; }
+[data-ik-radius="round"] { --ik-radius-btn: 999px; }
+[data-ik-density="compact"] { --ik-space: .75; }
+
+/* Family names appear only here, so only the selected faces download. */
+[data-ik-font-h="inter"]{--hm-font-heading:"Inter",var(--ik-sys)}
+[data-ik-font-h="roboto"]{--hm-font-heading:"Roboto",var(--ik-sys)}
+[data-ik-font-h="open-sans"]{--hm-font-heading:"Open Sans",var(--ik-sys)}
+[data-ik-font-h="lato"]{--hm-font-heading:"Lato",var(--ik-sys)}
+[data-ik-font-h="montserrat"]{--hm-font-heading:"Montserrat",var(--ik-sys)}
+[data-ik-font-h="poppins"]{--hm-font-heading:"Poppins",var(--ik-sys)}
+[data-ik-font-h="source-sans-3"]{--hm-font-heading:"Source Sans 3",var(--ik-sys)}
+[data-ik-font-h="nunito"]{--hm-font-heading:"Nunito",var(--ik-sys)}
+[data-ik-font-h="raleway"]{--hm-font-heading:"Raleway",var(--ik-sys)}
+[data-ik-font-h="work-sans"]{--hm-font-heading:"Work Sans",var(--ik-sys)}
+[data-ik-font-h="merriweather"]{--hm-font-heading:"Merriweather",Georgia,"Times New Roman",serif}
+[data-ik-font-h="playfair-display"]{--hm-font-heading:"Playfair Display",Georgia,"Times New Roman",serif}
+[data-ik-font-h="lora"]{--hm-font-heading:"Lora",Georgia,"Times New Roman",serif}
+[data-ik-font-h="libre-baskerville"]{--hm-font-heading:"Libre Baskerville",Georgia,"Times New Roman",serif}
+[data-ik-font-b="inter"]{--hm-font:"Inter",var(--ik-sys)}
+[data-ik-font-b="roboto"]{--hm-font:"Roboto",var(--ik-sys)}
+[data-ik-font-b="open-sans"]{--hm-font:"Open Sans",var(--ik-sys)}
+[data-ik-font-b="lato"]{--hm-font:"Lato",var(--ik-sys)}
+[data-ik-font-b="montserrat"]{--hm-font:"Montserrat",var(--ik-sys)}
+[data-ik-font-b="poppins"]{--hm-font:"Poppins",var(--ik-sys)}
+[data-ik-font-b="source-sans-3"]{--hm-font:"Source Sans 3",var(--ik-sys)}
+[data-ik-font-b="nunito"]{--hm-font:"Nunito",var(--ik-sys)}
+[data-ik-font-b="raleway"]{--hm-font:"Raleway",var(--ik-sys)}
+[data-ik-font-b="work-sans"]{--hm-font:"Work Sans",var(--ik-sys)}
+[data-ik-font-b="merriweather"]{--hm-font:"Merriweather",Georgia,"Times New Roman",serif}
+[data-ik-font-b="playfair-display"]{--hm-font:"Playfair Display",Georgia,"Times New Roman",serif}
+[data-ik-font-b="lora"]{--hm-font:"Lora",Georgia,"Times New Roman",serif}
+[data-ik-font-b="libre-baskerville"]{--hm-font:"Libre Baskerville",Georgia,"Times New Roman",serif}
+
+body { background: var(--hm-bg); color: var(--hm-text); font: 400 var(--ik-fs-base)/1.65 var(--hm-font); }
+h1, h2, h3, h4 { font-family: var(--hm-font-heading); line-height: 1.2; letter-spacing: -.01em; }
+.hm-entry a { color: var(--ik-primary-ink); }
+.hm-btn { border-radius: var(--ik-radius-btn); background: var(--hm-primary); color: var(--ik-on-primary); border: 2px solid var(--hm-primary); font-weight: 600; }
+:focus-visible { outline: 2px solid var(--ik-primary-ink); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
+
+/* Dark mode. One palette, used twice: when the toggle or head.js set data-theme="dark",
+   and without JavaScript from the owner's colour mode (data-ik-mode) or, for auto, the
+   visitor's system. data-ik-js is set by head.js; from then on only data-theme decides.
+   Text, background, header and footer are literal, so the light-only colour settings
+   never reach dark mode. Primary (the Theme > Colours token, else the setting) and accent keep the owner's value; primary used as text
+   (links, eyebrows) is lifted to a lightness that reads on the dark background. */
+:root {
+  --ik-dark-primary: var(--ik-t-primary,var(--ik-c-primary,#6c9cff)); /* Theme > Colours (base.html sets --ik-t-primary) wins over the setting */
+  --ik-dark-ink: var(--ik-dark-primary);
+}
+@supports (color: oklch(from red l c h)) {
+  :root {
+    --ik-dark-ink: oklch(from var(--ik-dark-primary) max(l, 0.66) c h);
+  }
+}
+:root[data-theme="dark"], :root[data-ik-mode="dark"]:not([data-ik-js]) {
+  --hm-primary: var(--ik-dark-primary); --hm-accent: var(--ik-c-accent,#34d399); --ik-primary-ink: var(--ik-dark-ink);
+  --hm-text:#e5e7eb; --hm-bg:#0d1117; --ik-muted:#9aa3b2; --ik-surface:#161b22; --ik-line:#2a313c;
+  --ik-header-bg:#0d1117; --ik-footer-bg:#05070a; color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-ik-mode="auto"]:not([data-ik-js]) {
+    --hm-primary: var(--ik-dark-primary); --hm-accent: var(--ik-c-accent,#34d399); --ik-primary-ink: var(--ik-dark-ink);
+    --hm-text:#e5e7eb; --hm-bg:#0d1117; --ik-muted:#9aa3b2; --ik-surface:#161b22; --ik-line:#2a313c;
+    --ik-header-bg:#0d1117; --ik-footer-bg:#05070a; color-scheme: dark;
+  }
+}

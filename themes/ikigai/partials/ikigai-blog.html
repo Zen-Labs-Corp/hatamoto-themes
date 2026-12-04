@@ -1,0 +1,6 @@
+{{define "ik-sidebar"}}<aside class="ik-sidebar" aria-label="Sidebar">
+<section class="ik-widget"><h2 class="ik-widget__title">{{t . "search"}}</h2>{{template "ik-search-form" dict "Query" "" "ID" "ik-side-q" "Root" .}}</section>
+{{with terms "category" 12}}<section class="ik-widget"><h2 class="ik-widget__title">{{t $ "categories"}}</h2><ul>{{range .}}<li><a href="{{.URL}}">{{.Name}}</a>{{if .Count}} <span class="ik-count">({{.Count}})</span>{{end}}</li>{{end}}</ul></section>
+{{end}}{{with recent "post" 5}}<section class="ik-widget"><h2 class="ik-widget__title">Recent posts</h2><ul>{{range .}}<li><a href="{{.URL}}">{{.Title}}</a></li>{{end}}</ul></section>
+{{end}}{{with $.Site.HeaderCTA}}<section class="ik-widget ik-widget--cta"><a class="hm-btn" href="{{cta .URL}}">{{.Label}}</a></section>
+{{end}}</aside>{{end}}

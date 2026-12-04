@@ -1,0 +1,8 @@
+{{define "ik-pagehead"}}<header class="ik-pagehead"><div class="ik-wrap">
+{{if .Crumb}}<nav class="ik-crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">{{.Title}}</span></nav>
+{{end}}{{with .Eyebrow}}<p class="ik-pagehead__eyebrow">{{.}}</p>
+{{end}}<h1 class="ik-pagehead__title">{{.Title}}</h1>
+{{with .Lede}}<p class="ik-pagehead__lede">{{.}}</p>
+{{end}}</div></header>{{end}}
+
+{{define "ik-search-form"}}<form class="ik-search" role="search" action="/search" method="get"><label class="hm-visually-hidden" for="{{.ID}}">{{t .Root "search_site_label"}}</label><input id="{{.ID}}" class="ik-search__input" type="search" name="q" value="{{.Query}}" placeholder="{{t .Root "search"}}" autocomplete="off"><button class="hm-btn" type="submit">{{t .Root "search"}}</button></form>{{end}}
