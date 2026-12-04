@@ -16,6 +16,7 @@
 .ik-header__end { display: flex; align-items: center; gap: .75rem; }
 .ik-header .ik-header__cta { padding: .55em 1em; font-size: .92rem; }
 .ik-mode { display: inline-grid; place-items: center; inline-size: 2.25rem; block-size: 2.25rem; border: 1px solid var(--ik-line); border-radius: 999px; background: none; color: inherit; cursor: pointer; }
+.ik-mode[hidden] { display: none; } /* hm.js unhides it; without JS it would do nothing */
 .ik-mode svg { inline-size: 1rem; block-size: 1rem; }
 .ik-sun, [data-theme="dark"] .ik-moon { display: none; }
 [data-theme="dark"] .ik-sun { display: block; }
