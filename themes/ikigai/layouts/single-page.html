@@ -1,0 +1,8 @@
+{{define "content"}}{{if .Blocks}}{{$h1 := false}}{{range .Blocks}}{{if eq .Type "hero"}}{{$h1 = true}}{{end}}{{end}}{{if not $h1}}<h1 class="hm-visually-hidden">{{if .Entity}}{{.Entity.Title}}{{else}}{{.Page.Name}}{{end}}</h1>
+{{end}}{{template "page-body" .}}{{else}}{{$title := .Page.Name}}{{$lede := ""}}{{with .Entity}}{{with .Title}}{{$title = .}}{{end}}{{$lede = .Excerpt}}{{end}}
+{{template "ik-pagehead" dict "Title" $title "Lede" $lede "Crumb" true}}
+{{if .Body}}<div class="ik-wrap ik-page"><div class="hm-prose hm-entry">{{.Body}}</div></div>
+{{end}}{{with .Comments}}<section class="hm-container hm-comments" id="hm-comments" aria-labelledby="hm-comments-h"><h2 id="hm-comments-h" class="hm-comments__title">{{t $ "comments_title"}}</h2>
+<link rel="stylesheet" href="/theme/assets/comments.css">
+{{template "comments/form" $}}{{template "comments/list" $}}</section>
+{{end}}{{end}}{{end}}
