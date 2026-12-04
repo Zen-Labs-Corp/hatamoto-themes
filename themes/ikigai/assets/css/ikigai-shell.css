@@ -1,0 +1,76 @@
+/* Ikigai shell: container, header (four layouts), no-JS dropdowns and mobile menu.
+   Loads before ikigai.css, so it only sets what ikigai.css does not. */
+
+.ik-wrap { width: min(100% - 2 * var(--ik-s3), var(--ik-container)); margin-inline: auto; }
+
+/* ---- header ---- */
+.ik-header { position: sticky; top: 0; z-index: 20; background: var(--ik-header-bg); color: var(--ik-header-text); border-bottom: 1px solid var(--ik-line); }
+.ik-header__inner { position: relative; display: flex; align-items: center; gap: var(--ik-s3); min-height: 72px; }
+.ik-brand { display: inline-flex; align-items: center; gap: .6rem; color: inherit; text-decoration: none; font: 700 1.15rem/1 var(--hm-font-heading); }
+.ik-brand img { display: block; max-block-size: 40px; inline-size: auto; }
+.ik-brand__mark { inline-size: 30px; block-size: 30px; border-radius: 8px; background: var(--hm-primary); flex: none; }
+.ik-brand__name { overflow-wrap: anywhere; }
+.ik-nav { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem var(--ik-s3); margin-inline-start: auto; font-weight: 500; font-size: .98rem; }
+.ik-nav a, .ik-drop__toggle { color: inherit; text-decoration: none; }
+.ik-nav a:hover, .ik-nav a[aria-current="page"], .ik-drop__toggle:hover { color: var(--hm-primary); }
+.ik-header__end { display: flex; align-items: center; gap: .75rem; }
+.ik-header .ik-header__cta { padding: .55em 1em; font-size: .92rem; }
+.ik-mode { display: inline-grid; place-items: center; inline-size: 2.25rem; block-size: 2.25rem; border: 1px solid var(--ik-line); border-radius: 999px; background: none; color: inherit; cursor: pointer; }
+.ik-mode svg { inline-size: 1rem; block-size: 1rem; }
+.ik-sun, [data-theme="dark"] .ik-moon { display: none; }
+[data-theme="dark"] .ik-sun { display: block; }
+
+/* dropdowns: details/summary, no script */
+.ik-drop { position: relative; }
+.ik-drop__toggle { display: inline-flex; align-items: center; gap: .25rem; cursor: pointer; list-style: none; }
+.ik-drop__toggle::-webkit-details-marker { display: none; }
+.ik-drop__toggle::after { content: "\25BE"; font-size: .75em; color: var(--ik-muted); }
+.ik-drop__list { position: absolute; inset-block-start: calc(100% + .5rem); inset-inline-start: -16px; z-index: 30; min-inline-size: 220px; margin: 0; padding: 8px; list-style: none; display: flex; flex-direction: column; background: var(--hm-bg); color: var(--hm-text); border: 1px solid var(--ik-line); border-radius: var(--hm-radius-md); box-shadow: 0 12px 30px rgb(0 0 0 / .08); }
+.ik-drop__list a { display: block; padding: 8px 10px; border-radius: 6px; color: inherit; }
+.ik-drop__list a:hover { background: var(--ik-surface); color: var(--hm-primary); }
+.ik-drop__sub { list-style: none; margin: 0; padding-inline-start: 1rem; }
+
+/* mobile menu: details/summary */
+.ik-menu { display: none; }
+.ik-menu__toggle { position: relative; display: block; inline-size: 40px; block-size: 40px; border: 1px solid var(--ik-line); border-radius: 8px; cursor: pointer; list-style: none; }
+.ik-menu__toggle::-webkit-details-marker { display: none; }
+.ik-menu__toggle::before { content: ""; position: absolute; inset-inline: 10px; inset-block-start: 13px; block-size: 2px; background: currentcolor; box-shadow: 0 6px 0 currentcolor, 0 12px 0 currentcolor; }
+.ik-menu__panel { position: absolute; inset-inline: 0; inset-block-start: 100%; z-index: 30; display: flex; flex-direction: column; gap: 2px; padding: var(--ik-s2) var(--ik-s3) var(--ik-s3); background: var(--hm-bg); color: var(--hm-text); border-bottom: 1px solid var(--ik-line); box-shadow: 0 12px 30px rgb(0 0 0 / .08); max-block-size: calc(100vh - 72px); overflow-y: auto; }
+.ik-menu__panel a { padding: 12px 0; border-bottom: 1px solid var(--ik-line); color: inherit; text-decoration: none; font-weight: 500; }
+.ik-menu__panel a[aria-current="page"] { color: var(--hm-primary); }
+.ik-menu__panel span[aria-current], .ik-menu__group { padding: 12px 0; border-bottom: 1px solid var(--ik-line); margin: 0; font-weight: 600; }
+.ik-menu__sub { display: flex; flex-direction: column; padding-inline-start: 1rem; }
+.ik-menu__sub a { color: var(--ik-muted); }
+.ik-menu__panel .ik-menu__cta { margin-block-start: var(--ik-s2); padding: .8em 1em; justify-content: center; text-align: center; color: var(--ik-on-primary); border-bottom: 2px solid var(--hm-primary); }
+
+/* centered */
+[data-ik-header="centered"] .ik-header__inner { flex-direction: column; gap: var(--ik-s1); padding-block: var(--ik-s2); }
+[data-ik-header="centered"] .ik-nav { margin-inline: 0; justify-content: center; }
+[data-ik-header="centered"] .ik-header__end { position: absolute; inset-inline-end: 0; inset-block-start: 50%; transform: translateY(-50%); }
+
+/* topbar */
+.ik-topbar { background: var(--hm-primary); color: var(--ik-on-primary); font-size: var(--ik-fs-sm); }
+.ik-topbar__inner { display: flex; justify-content: space-between; align-items: center; gap: var(--ik-s2); min-block-size: 36px; }
+.ik-topbar p { margin: 0; }
+.ik-topbar a { color: inherit; }
+
+/* transparent: only when base.html set .ik-over (first block is a hero) */
+.ik-over .ik-header { position: absolute; inset-inline: 0; inset-block-start: 0; z-index: 20; background: transparent; color: #fff; border-color: rgb(255 255 255 / .18); }
+.ik-over .ik-header .ik-brand__mark { background: #fff; }
+.ik-over .ik-header .ik-nav a:hover, .ik-over .ik-header .ik-drop__toggle:hover { color: #fff; opacity: .8; }
+.ik-over .ik-header .ik-header__cta { background: #fff; border-color: #fff; color: #0b1f3f; }
+.ik-over .ik-header .ik-menu__toggle, .ik-over .ik-header .ik-mode { border-color: rgb(255 255 255 / .4); }
+.ik-over .ik-header .ik-drop__toggle::after { color: inherit; }
+.ik-over main > .hm-section:first-child { padding-block-start: calc(var(--ik-s6) + 72px); background: linear-gradient(120deg, #0b1f3f, color-mix(in srgb, var(--hm-primary) 70%, #0b1f3f)); color: #fff; }
+.ik-over main > .hm-section:first-child :is(h1, p, .hm-hero__eyebrow, .hm-hero__subheadline) { color: #fff; }
+
+@media (min-width: 641px) { .ik-menu { display: none !important; } }
+@media (max-width: 640px) {
+  .ik-nav, .ik-header .ik-header__cta { display: none; }
+  .ik-menu { display: block; }
+  .ik-header__inner { min-height: 60px; }
+  .ik-header__end { margin-inline-start: auto; }
+  [data-ik-header="centered"] .ik-header__inner { flex-direction: row; padding-block: 0; }
+  [data-ik-header="centered"] .ik-header__end { position: static; transform: none; margin-inline-start: auto; }
+  .ik-topbar__inner { flex-direction: column; align-items: flex-start; gap: 0; padding-block: .35rem; }
+}
