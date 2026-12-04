@@ -1,0 +1,25 @@
+/* Ikigai search form (also used by the blog sidebar), search results, 404. */
+
+.ik-search { display: flex; gap: 8px; max-width: 520px; margin-top: var(--ik-s2); }
+.ik-search__input { flex: 1 1 auto; min-width: 0; padding: .6em .8em; font: inherit; color: var(--hm-text); background: var(--hm-bg); border: 1px solid var(--ik-line); border-radius: 8px; }
+.ik-search__input:focus-visible { outline: 2px solid var(--hm-primary); outline-offset: 1px; border-color: var(--hm-primary); }
+.ik-search .hm-btn { flex: none; padding: .6em .9em; font: inherit; font-weight: 600; cursor: pointer; }
+.ik-widget .ik-search { margin-top: 0; }
+
+.ik-pagehead__title:has(+ .ik-search) { overflow-wrap: anywhere; }
+.ik-search-results { padding-block: var(--ik-s3) var(--ik-s5); }
+.ik-search-results > * { max-width: 760px; }
+.ik-search__count { margin: 0 0 var(--ik-s2); color: var(--ik-muted); }
+.ik-search-results .hm-cards { display: block; }
+.ik-search-results .hm-card { display: block; padding: var(--ik-s2) 0; border: 0; border-bottom: 1px solid var(--ik-line); border-radius: 0; background: none; box-shadow: none; transform: none; overflow: visible; }
+.ik-search-results .hm-card__media { display: none; }
+.ik-search-results .hm-card__body { padding: 0; }
+.ik-search-results .hm-card__title { margin: 4px 0; font-size: var(--ik-fs-lg); }
+.ik-search-results .hm-card__excerpt { margin: 0; }
+
+.ik-notfound { padding-block: var(--ik-s6); text-align: center; }
+.ik-notfound__code { margin: 0; font: 800 6rem/1 var(--hm-font-heading); color: color-mix(in srgb, var(--hm-primary) 25%, transparent); }
+.ik-notfound__title { margin: var(--ik-s1) 0; font-size: var(--ik-fs-2xl); overflow-wrap: anywhere; }
+.ik-notfound__text { margin: 0; color: var(--ik-muted); }
+.ik-notfound .ik-search { max-width: 420px; margin: var(--ik-s3) auto; }
+.ik-notfound__home { color: var(--hm-primary); }

@@ -1,0 +1,11 @@
+{{define "content"}}<header class="ik-pagehead"><div class="ik-wrap">
+<h1 class="ik-pagehead__title">{{if .Query}}{{t . "search"}}: &ldquo;{{.Query}}&rdquo;{{else}}{{t . "search"}}{{end}}</h1>
+<form class="ik-search" role="search" action="/search" method="get">
+<label class="hm-visually-hidden" for="ik-search-q">{{t . "search_site_label"}}</label>
+<input id="ik-search-q" class="ik-search__input" type="search" name="q" value="{{.Query}}" placeholder="{{t . "search"}}" autocomplete="off">
+{{with .SearchType}}<input type="hidden" name="type" value="{{.}}">
+{{end}}<button class="hm-btn" type="submit">{{t . "search"}}</button>
+</form>
+</div></header>
+<div class="ik-wrap ik-search-results">{{if .Query}}{{with .Pagination}}{{if gt .Total 0}}<p class="ik-search__count" role="status">{{if eq .Total 1}}{{t $ "search_results_one" .Total}}{{else}}{{t $ "search_results_other" .Total}}{{end}} &ldquo;{{$.Query}}&rdquo;</p>
+{{end}}{{end}}{{template "post-list" .}}{{else}}<p class="hm-empty">{{t . "search_prompt"}}</p>{{end}}</div>{{end}}
