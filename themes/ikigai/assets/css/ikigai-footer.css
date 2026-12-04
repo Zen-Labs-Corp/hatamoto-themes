@@ -6,6 +6,7 @@
 .ik-footer .ik-brand { color: inherit; }
 .ik-footer .ik-brand__mark { background: var(--hm-primary); }
 .ik-footer__desc { margin: var(--ik-s2) 0 0; max-inline-size: 36ch; opacity: .85; }
+.ik-footer__contact { margin-block-start: var(--ik-s3); }
 .ik-footer__cols { display: grid; gap: var(--ik-s4); padding: var(--ik-s5) 0 var(--ik-s4); }
 .ik-footer__title { margin: 0 0 var(--ik-s2); font-size: .95rem; font-weight: 700; letter-spacing: 0; }
 .ik-footer ul { list-style: none; margin: 0; padding: 0; }
@@ -25,6 +26,7 @@
 [data-ik-cols="3"] .ik-footer__cols { grid-template-columns: 2fr repeat(3, 1fr); }
 [data-ik-cols="4"] .ik-footer__cols { grid-template-columns: 2fr repeat(4, 1fr); }
 
+@media (min-width: 901px) { .ik-footer__brand { grid-row: span 2; } } /* more groups than columns wrap beside the brand, not under it */
 @media (max-width: 900px) {
   [data-ik-cols="2"] .ik-footer__cols, [data-ik-cols="3"] .ik-footer__cols, [data-ik-cols="4"] .ik-footer__cols { grid-template-columns: 1fr 1fr; }
   [data-ik-cols="2"] .ik-footer__brand, [data-ik-cols="3"] .ik-footer__brand, [data-ik-cols="4"] .ik-footer__brand { grid-column: 1 / -1; }

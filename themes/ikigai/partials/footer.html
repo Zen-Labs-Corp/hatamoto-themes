@@ -1,12 +1,13 @@
-{{define "footer"}}{{$items := .Site.FooterNav}}{{if not $items}}{{$items = .Site.Nav}}{{end}}{{$ph := .Site.Phone}}{{$em := ""}}{{if .Business}}{{with .Business.Phone}}{{$ph = .}}{{end}}{{with .Business.Email}}{{$em = .}}{{end}}{{end}}{{$loose := false}}{{range $items}}{{if not .Children}}{{$loose = true}}{{end}}{{end}}<footer class="ik-footer">
+{{define "footer"}}{{$items := .Site.FooterNav}}{{if not $items}}{{$items = .Site.Nav}}{{end}}{{$ph := .Site.Phone}}{{$em := ""}}{{if .Business}}{{with .Business.Phone}}{{$ph = .}}{{end}}{{with .Business.Email}}{{$em = .}}{{end}}{{end}}{{$loose := false}}{{range $items}}{{if not .Children}}{{$loose = true}}{{end}}{{end}}{{$g := 0}}{{range $items}}{{if .Children}}{{$g = add $g 1}}{{end}}{{end}}{{if $loose}}{{$g = add $g 1}}{{end}}{{$own := lt $g (atoi (printf "%v" .Settings.footer_columns))}}<footer class="ik-footer">
 <div class="ik-wrap">
 <div class="ik-footer__cols">
 <div class="ik-footer__brand"><a class="ik-brand" href="/" aria-label="{{.Site.Name}}, home">{{if .Site.LogoURL}}<img src="{{imgsrc .Site.LogoURL}}" alt="{{.Site.Name}}" height="32">{{else}}<span class="ik-brand__mark" aria-hidden="true"></span><span class="ik-brand__name">{{.Site.Name}}</span>{{end}}</a>
 {{with .Site.Tagline}}<p class="ik-footer__desc">{{.}}</p>
+{{end}}{{if and (not $own) (or $ph $em)}}<div class="ik-footer__contact"><h2 class="ik-footer__title">Contact</h2><ul>{{with $em}}<li><a href="{{safeHref (printf "mailto:%s" .)}}">{{.}}</a></li>{{end}}{{with $ph}}<li><a href="{{telHref .}}">{{.}}</a></li>{{end}}</ul></div>
 {{end}}</div>
 {{range $items}}{{if .Children}}<nav class="ik-footer__col" aria-label="{{.Label}}"><h2 class="ik-footer__title">{{.Label}}</h2><ul>{{range .Children}}<li>{{template "nav-link" dict "Item" . "Path" $.Path}}</li>{{end}}</ul></nav>
 {{end}}{{end}}{{if $loose}}<nav class="ik-footer__col ik-footer__col--links" aria-label="Footer"><h2 class="ik-footer__title">Links</h2><ul>{{range $items}}{{if not .Children}}<li>{{template "nav-link" dict "Item" . "Path" $.Path}}</li>{{end}}{{end}}</ul></nav>
-{{end}}{{if or $ph $em}}<div class="ik-footer__col ik-footer__col--contact"><h2 class="ik-footer__title">Contact</h2><ul>{{with $em}}<li><a href="{{safeHref (printf "mailto:%s" .)}}">{{.}}</a></li>{{end}}{{with $ph}}<li><a href="{{telHref .}}">{{.}}</a></li>{{end}}</ul></div>
+{{end}}{{if and $own (or $ph $em)}}<div class="ik-footer__col ik-footer__col--contact"><h2 class="ik-footer__title">Contact</h2><ul>{{with $em}}<li><a href="{{safeHref (printf "mailto:%s" .)}}">{{.}}</a></li>{{end}}{{with $ph}}<li><a href="{{telHref .}}">{{.}}</a></li>{{end}}</ul></div>
 {{end}}</div>
 <div class="ik-footer__bar"><p>&copy; {{year}} {{.Site.Name}}</p>
 {{if .Site.SocialLinks}}<ul class="ik-social">{{range .Site.SocialLinks}}<li><a href="{{cta .URL}}" target="_blank" rel="noopener noreferrer">{{.Label}}</a></li>{{end}}</ul>
