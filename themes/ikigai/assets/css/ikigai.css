@@ -131,24 +131,25 @@ h1, h2, h3, h4 { font-family: var(--hm-font-heading); line-height: 1.2; letter-s
    and without JavaScript from the owner's colour mode (data-ik-mode) or, for auto, the
    visitor's system. data-ik-js is set by head.js; from then on only data-theme decides.
    Text, background, header and footer are literal, so the light-only colour settings
-   never reach dark mode. Primary and accent keep the owner's value; primary used as text
+   never reach dark mode. Primary (the Theme > Colours token, else the setting) and accent keep the owner's value; primary used as text
    (links, eyebrows) is lifted to a lightness that reads on the dark background. */
 :root {
-  --ik-dark-ink: var(--ik-c-primary,#6c9cff);
+  --ik-dark-primary: var(--ik-t-primary,var(--ik-c-primary,#6c9cff)); /* Theme > Colours (base.html sets --ik-t-primary) wins over the setting */
+  --ik-dark-ink: var(--ik-dark-primary);
 }
 @supports (color: oklch(from red l c h)) {
   :root {
-    --ik-dark-ink: oklch(from var(--ik-c-primary,#6c9cff) max(l, 0.66) c h);
+    --ik-dark-ink: oklch(from var(--ik-dark-primary) max(l, 0.66) c h);
   }
 }
 :root[data-theme="dark"], :root[data-ik-mode="dark"]:not([data-ik-js]) {
-  --hm-primary: var(--ik-c-primary,#6c9cff); --hm-accent: var(--ik-c-accent,#34d399); --ik-primary-ink: var(--ik-dark-ink);
+  --hm-primary: var(--ik-dark-primary); --hm-accent: var(--ik-c-accent,#34d399); --ik-primary-ink: var(--ik-dark-ink);
   --hm-text:#e5e7eb; --hm-bg:#0d1117; --ik-muted:#9aa3b2; --ik-surface:#161b22; --ik-line:#2a313c;
   --ik-header-bg:#0d1117; --ik-footer-bg:#05070a; color-scheme: dark;
 }
 @media (prefers-color-scheme: dark) {
   :root[data-ik-mode="auto"]:not([data-ik-js]) {
-    --hm-primary: var(--ik-c-primary,#6c9cff); --hm-accent: var(--ik-c-accent,#34d399); --ik-primary-ink: var(--ik-dark-ink);
+    --hm-primary: var(--ik-dark-primary); --hm-accent: var(--ik-c-accent,#34d399); --ik-primary-ink: var(--ik-dark-ink);
     --hm-text:#e5e7eb; --hm-bg:#0d1117; --ik-muted:#9aa3b2; --ik-surface:#161b22; --ik-line:#2a313c;
     --ik-header-bg:#0d1117; --ik-footer-bg:#05070a; color-scheme: dark;
   }
