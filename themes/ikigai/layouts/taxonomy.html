@@ -1,0 +1,5 @@
+{{define "content"}}{{$kind := t . "category"}}{{if eq .Term.Kind "tag"}}{{$kind = t . "tag"}}{{end}}{{$lede := ""}}{{with .Pagination}}{{if eq .Total 1}}{{$lede = t $ "post_count_one" .Total}}{{else}}{{$lede = t $ "post_count_other" .Total}}{{end}}{{end}}
+{{template "ik-pagehead" dict "Title" .Term.Name "Eyebrow" $kind "Lede" $lede "Crumb" true}}
+<div class="ik-wrap ik-listing{{if .Settings.blog_sidebar}} ik-withside{{end}}"><div class="ik-main">
+{{template "post-list" .}}
+</div>{{if .Settings.blog_sidebar}}{{template "ik-sidebar" .}}{{end}}</div>{{end}}

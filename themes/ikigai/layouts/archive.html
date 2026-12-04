@@ -1,0 +1,4 @@
+{{define "content"}}{{template "ik-pagehead" dict "Title" .Page.Name "Eyebrow" (t . "archive") "Lede" .Page.Description "Crumb" true}}
+<div class="ik-wrap ik-listing{{if .Settings.blog_sidebar}} ik-withside{{end}}"><div class="ik-main">
+{{template "post-list" .}}
+</div>{{if .Settings.blog_sidebar}}{{template "ik-sidebar" .}}{{end}}</div>{{end}}
