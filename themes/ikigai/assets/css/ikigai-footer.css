@@ -1,0 +1,33 @@
+/* Ikigai footer: brand column plus link groups, 1 to 4 columns, copyright bar. */
+
+.ik-footer { margin-block-start: var(--ik-section); background: var(--ik-footer-bg); color: var(--ik-footer-text); font-size: .95rem; }
+.ik-footer a { color: inherit; text-decoration: none; }
+.ik-footer a:hover { text-decoration: underline; }
+.ik-footer .ik-brand { color: inherit; }
+.ik-footer .ik-brand__mark { background: var(--hm-primary); }
+.ik-footer__desc { margin: var(--ik-s2) 0 0; max-inline-size: 36ch; opacity: .85; }
+.ik-footer__cols { display: grid; gap: var(--ik-s4); padding: var(--ik-s5) 0 var(--ik-s4); }
+.ik-footer__title { margin: 0 0 var(--ik-s2); font-size: .95rem; font-weight: 700; letter-spacing: 0; }
+.ik-footer ul { list-style: none; margin: 0; padding: 0; }
+.ik-footer li { padding: 4px 0; }
+.ik-footer__bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--ik-s2); padding: var(--ik-s2) 0; border-top: 1px solid color-mix(in srgb, var(--ik-footer-text) 15%, transparent); font-size: var(--ik-fs-sm); }
+.ik-footer__bar p { margin: 0; }
+.ik-footer .ik-social { display: flex; flex-wrap: wrap; gap: var(--ik-s2); }
+.ik-footer .ik-social li { padding: 0; }
+
+[data-ik-cols="1"] .ik-footer__cols { grid-template-columns: 1fr; text-align: center; }
+[data-ik-cols="1"] .ik-footer__brand { display: flex; flex-direction: column; align-items: center; }
+[data-ik-cols="1"] .ik-footer__title { position: absolute; inline-size: 1px; block-size: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+[data-ik-cols="1"] .ik-footer ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 var(--ik-s3); }
+[data-ik-cols="1"] .ik-footer__bar { justify-content: center; }
+[data-ik-cols="2"] .ik-footer__cols { grid-template-columns: 2fr 1fr; }
+[data-ik-cols="3"] .ik-footer__cols { grid-template-columns: 2fr 1fr 1fr; }
+[data-ik-cols="4"] .ik-footer__cols { grid-template-columns: 2fr 1fr 1fr 1fr; }
+
+@media (max-width: 900px) {
+  [data-ik-cols="3"] .ik-footer__cols, [data-ik-cols="4"] .ik-footer__cols { grid-template-columns: 1fr 1fr; }
+  [data-ik-cols="3"] .ik-footer__brand, [data-ik-cols="4"] .ik-footer__brand { grid-column: 1 / -1; }
+}
+@media (max-width: 640px) {
+  .ik-footer__cols { grid-template-columns: 1fr !important; }
+}
