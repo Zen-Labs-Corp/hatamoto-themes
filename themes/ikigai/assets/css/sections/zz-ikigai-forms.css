@@ -1,7 +1,8 @@
 /* Ikigai forms: the built-in form markup (hm-form) in the theme's style. */
 
-.hm-contact-form { padding: var(--ik-s4); border: 1px solid var(--ik-line); border-radius: var(--hm-radius-md); background: var(--hm-bg); }
-.hm-contact-form--split { padding: 0; border: 0; background: none; }
+/* Specific enough to beat `.hm-section .hm-container` (zz-ikigai.css), which resets the padding. */
+.hm-section .hm-container.hm-contact-form { padding: var(--ik-s4); border: 1px solid var(--ik-line); border-radius: var(--hm-radius-md); background: var(--hm-bg); }
+.hm-section .hm-contact-form.hm-contact-form--split { padding: 0; border: 0; background: none; }
 .hm-contact-form__subheading { color: var(--ik-muted); }
 .hm-form { gap: var(--ik-s2); }
 .hm-form__label, .hm-form__group legend { font-size: .95rem; font-weight: 600; }
