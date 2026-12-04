@@ -1,5 +1,5 @@
 <!doctype html>
-{{$fc := atoi (printf "%v" .Settings.footer_columns)}}{{if or (lt $fc 1) (gt $fc 4)}}{{$fc = 3}}{{end}}{{$over := false}}{{if eq (default "logo-left" .Settings.header_layout) "transparent"}}{{with .Blocks}}{{if eq (index . 0).Type "hero"}}{{$over = true}}{{end}}{{end}}{{end}}
+{{$fc := atoi (printf "%v" .Settings.footer_columns)}}{{if or (lt $fc 1) (gt $fc 4)}}{{$fc = 3}}{{end}}{{$over := false}}{{if eq (default "logo-left" .Settings.header_layout) "transparent"}}{{if or (eq .Kind "home") (eq .Kind "page") (and (eq .Kind "single") (eq .SchemaSlug "page"))}}{{with .Blocks}}{{if eq (index . 0).Type "hero"}}{{$over = true}}{{end}}{{end}}{{end}}{{end}}
 <html lang="{{default "en" .Site.Language}}" data-hm-contract="1"{{if .Preview}} data-hm-preview="true"{{end}} data-ik-mode="{{default "light" .Settings.color_mode}}" data-ik-header="{{default "logo-left" .Settings.header_layout}}" data-ik-width="{{default "normal" .Settings.container_width}}" data-ik-radius="{{default "soft" .Settings.button_radius}}" data-ik-density="{{default "comfortable" .Settings.density}}" data-ik-font-h="{{default "system" .Settings.font_heading}}" data-ik-font-b="{{default "system" .Settings.font_body}}" data-ik-cols="{{$fc}}">
 <head>
 <meta charset="utf-8">

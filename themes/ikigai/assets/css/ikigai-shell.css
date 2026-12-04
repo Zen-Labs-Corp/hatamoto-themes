@@ -54,7 +54,7 @@
 .ik-topbar p { margin: 0; }
 .ik-topbar a { color: inherit; }
 
-/* transparent: only when base.html set .ik-over (first block is a hero) */
+/* transparent: only when base.html set .ik-over (the layout renders a hero first) */
 .ik-over .ik-header { position: absolute; inset-inline: 0; inset-block-start: 0; z-index: 20; background: transparent; color: #fff; border-color: rgb(255 255 255 / .18); }
 .ik-over .ik-header .ik-brand__mark { background: #fff; }
 .ik-over .ik-header .ik-nav a:hover, .ik-over .ik-header .ik-drop__toggle:hover { color: #fff; opacity: .8; }
@@ -63,6 +63,9 @@
 .ik-over .ik-header .ik-drop__toggle::after { color: inherit; }
 .ik-over main > .hm-section:first-child { padding-block-start: calc(var(--ik-s6) + 72px); background: linear-gradient(120deg, #0b1f3f, color-mix(in srgb, var(--hm-primary) 70%, #0b1f3f)); color: #fff; }
 .ik-over main > .hm-section:first-child :is(h1, p, .hm-hero__eyebrow, .hm-hero__subheadline) { color: #fff; }
+.ik-over main > .hm-section:first-child .hm-btn--secondary { color: #fff; border-color: rgb(255 255 255 / .7); }
+.ik-over main > .hm-section:first-child .hm-btn--secondary:hover { background: rgb(255 255 255 / .12); border-color: #fff; }
+.ik-over .ik-header :focus-visible, .ik-over main > .hm-section:first-child :focus-visible { outline-color: #fff; }
 
 @media (min-width: 641px) { .ik-menu { display: none !important; } }
 @media (max-width: 640px) {
