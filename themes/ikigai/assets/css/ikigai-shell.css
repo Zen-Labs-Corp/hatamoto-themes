@@ -69,6 +69,8 @@
 .ik-over main > .hm-section:first-child .hm-btn--secondary:hover { background: rgb(255 255 255 / .12); border-color: #fff; }
 .ik-over .ik-header :focus-visible, .ik-over main > .hm-section:first-child :focus-visible { outline-color: #fff; }
 
+.ik-over .ik-header :is(.ik-drop__list, .ik-menu__panel) :focus-visible { outline-color: var(--ik-primary-ink); } /* the panels are light even under the transparent bar */
+
 @media (min-width: 641px) { .ik-menu { display: none !important; } }
 @media (max-width: 640px) {
   .ik-nav, .ik-header .ik-header__cta { display: none; }
