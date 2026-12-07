@@ -1,6 +1,6 @@
 (function () {
 var d = document, r = d.documentElement, mq = matchMedia('(prefers-color-scheme: dark)'), O = ['light', 'system', 'dark'], P, G = 'getAttribute', S = 'setAttribute';
-var $ = s => d.querySelector(s), $$ = (s, f) => d.querySelectorAll(s).forEach(f), mk = (t, o) => Object.assign(d.createElement(t), o);
+var on = (t, e, f, o) => t.addEventListener(e, f, o), $ = s => d.querySelector(s), $$ = (s, f) => d.querySelectorAll(s).forEach(f), mk = (t, c, x, o) => Object.assign(d.createElement(t), { className: c, textContent: x }, o);
 $$('[data-kw-js][hidden]', e => e.hidden = false);
 function cur() { try { return localStorage.getItem('hm-theme') || 'system'; } catch (e) { return 'system'; } }
 function paint(v) {
@@ -10,8 +10,8 @@ $$('[data-kw-mode-set]', b => b[S]('aria-pressed', b[G]('data-kw-mode-set') === 
 $$('[data-kw-mode-cycle]', b => { b[S]('aria-label', 'Switch to ' + n); b[S]('data-kw-now', v); });
 }
 paint(cur());
-mq.addEventListener('change', () => cur() === 'system' && paint('system'));
-d.addEventListener('click', e => {
+on(mq, 'change', () => cur() === 'system' && paint('system'));
+on(d, 'click', e => {
 var s = e.target.closest('[data-kw-mode-set],[data-kw-mode-cycle]'), v;
 if (!s) return;
 v = s[G]('data-kw-mode-set') || O[(O.indexOf(cur()) + 1) % 3];
@@ -40,19 +40,65 @@ save(JSON.stringify(j)); apply(j); ok(true);
 function go() { E.forEach(e => removeEventListener(e, go)); dt(); }
 var E = ['pointerdown', 'pointermove', 'wheel', 'touchstart', 'keydown', 'focusin'];
 try { if (sessionStorage.getItem('kw-dt')) dt(); } catch (e) {}
-E.forEach(e => addEventListener(e, go, { once: true, passive: true }));
+E.forEach(e => on(window, e, go, { once: true, passive: true }));
 $$('.kw-prose pre>code', c => {
 var p = c.parentNode, f = p.parentNode, l = (c.className.match(/language-(\w+)/) || [])[1], b = f.classList.contains('hm-code') && f.querySelector('.hm-code__title'), k;
-if (!b) p.before(b = mk('div'));
+if (!b) p.before(b = mk('div', ''));
 b.classList.add('kw-codebar');
-if (l) b.append(mk('span', { className: 'kw-codebar__lang', textContent: l }));
-if (navigator.clipboard) b.append(k = mk('button', { type: 'button', className: 'kw-codebar__copy', textContent: 'Copy', onclick: () => navigator.clipboard.writeText(c.innerText).then(() => { k.textContent = 'Copied'; setTimeout(() => k.textContent = 'Copy', 1500); }, () => {}) }));
+if (l) b.append(mk('span', 'kw-codebar__lang', l));
+if (navigator.clipboard) b.append(k = mk('button', 'kw-codebar__copy', 'Copy', { type: 'button', onclick: () => navigator.clipboard.writeText(c.innerText).then(() => { k.textContent = 'Copied'; setTimeout(() => k.textContent = 'Copy', 1500); }, () => {}) }));
 });
-$$('.kw-prose h2[id],.kw-prose h3[id]', h => { var a = mk('a', { className: 'kw-anchor', href: '#' + h.id, textContent: '#' }); a[S]('aria-label', 'Link to this section'); h.append(a); });
+$$('.kw-prose h2[id],.kw-prose h3[id]', h => { var a = mk('a', 'kw-anchor', '#', { href: '#' + h.id }); a[S]('aria-label', 'Link to this section'); h.append(a); });
 function spy() {
 var id;
 $$('.kw-prose h2[id],.kw-prose h3[id]', h => { if (h.getBoundingClientRect().top <= 110) id = h.id; });
 $$('.kw-doc__toc a,.kw-mbar a', a => a.hash === '#' + id ? a[S]('aria-current', 'true') : a.removeAttribute('aria-current'));
 }
-if ($('.kw-doc__toc')) { addEventListener('scroll', spy, { passive: true }); spy(); }
+if ($('.kw-doc__toc')) { on(window, 'scroll', spy, { passive: true }); spy(); }
+var D = $('#kw-search'), Q = $('#kw-search-q'), L = $('#kw-search-list'), T = $('.kw-dlg__tabs'), R = [], F = '', I = -1, U = '', W, X, H;
+function mark(el, s) {
+var t = s.split(/\s+/).filter(w => w.length > 1).map(w => w.replace(/\W/g, '\\$&'));
+if (!t.length) return;
+var re = new RegExp('(' + t.join('|') + ')', 'gi'), w = d.createTreeWalker(el, 4), n = [], x;
+while (x = w.nextNode()) n.push(x);
+n.forEach(x => { var p = x.data.split(re), f = d.createDocumentFragment(); if (p.length < 2) return; p.forEach((s, i) => f.append(i % 2 ? mk('mark', '', s) : s)); x.replaceWith(f); });
+}
+if (D) {
+var opts = () => L.querySelectorAll('[role=option]');
+function pick(i) { var o = opts(); if (!o.length) return; I = (i + o.length) % o.length; o.forEach((e, k) => e[S]('aria-selected', k === I)); Q[S]('aria-activedescendant', o[I].id); o[I].scrollIntoView({ block: 'nearest' }); }
+function show() {
+var g = new Set(R.map(x => x.group)), tabs = R.length && !g.has(undefined) && g.size > 1, m = new Map, i = 0;
+if (!g.has(F)) F = '';
+T.hidden = !tabs;
+T.querySelectorAll('button').forEach(b => { var v = b[G]('data-g'); b.hidden = v && !g.has(v); b[S]('aria-pressed', v === F); });
+L.textContent = ''; I = -1; Q.removeAttribute('aria-activedescendant');
+R.filter(x => !tabs || !F || x.group === F).forEach(x => { var k = x.section || ''; m.has(k) || m.set(k, []); m.get(k).push(x); });
+m.forEach((a, k) => { k && L.append(mk('div', 'kw-dlg__sg', k, { role: 'presentation' })); a.forEach(x => { var e = mk('a', 'kw-dlg__r', '', { href: x.path, id: 'kw-search-o' + i++, role: 'option' }); e.append(mk('b', '', x.title)); if (x.excerpt) e.append(mk('span', '', x.excerpt)); mark(e, Q.value); L.append(e); }); });
+if (!i && Q.value) L.append(mk('p', 'kw-dlg__none', 'No results'));
+Q[S]('aria-expanded', i > 0);
+$('.kw-dlg__all').href = U || '/search?type=doc&q=' + encodeURIComponent(Q.value);
+}
+function find() {
+clearTimeout(W);
+W = setTimeout(() => {
+var v = Q.value.trim(); X && X.abort();
+if (!v) { R = []; U = ''; return show(); }
+X = new AbortController();
+fetch('/p/doc-tools/search?q=' + encodeURIComponent(v), { signal: X.signal }).then(x => x.ok ? x.json() : {}).then(j => { R = Array.isArray(j.results) ? j.results : []; U = j.all_url || ''; show(); }, e => { if (e.name !== 'AbortError') { R = []; show(); } });
+}, 120);
+}
+var open = (v, o) => { H = o; Q.value = v; D.showModal(); show(); find(); };
+on(Q, 'input', find);
+on(T, 'click', e => { var b = e.target.closest('button'); if (b) { F = b[G]('data-g'); show(); Q.focus(); } });
+on(D, 'keydown', e => { var k = e.key; if (k === 'ArrowDown' || k === 'ArrowUp') { e.preventDefault(); pick(k === 'ArrowDown' ? I + 1 : I < 1 ? -1 : I - 1); } else if (k === 'Enter' && I >= 0) { e.preventDefault(); location.href = opts()[I].href; } });
+on(D, 'click', e => e.target === D && D.close());
+on(D, 'close', () => H && H.focus());
+$$('[data-kw-search] input[type=search]', i => { var f = e => dt().then(ok => { if (ok && D.showModal && !D.open) { open(e.type === 'input' ? i.value : '', i); i.value = ''; } }); on(i, 'click', f); on(i, 'input', f); });
+on(window, 'keydown', e => {
+var t = e.target, c = e.key === 'k' && (e.ctrlKey || e.metaKey), s = e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey && !/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) && !t.isContentEditable;
+if (!$('[data-kw-search] kbd') || !(c || s)) return;
+e.preventDefault();
+dt().then(ok => { if (ok && D.showModal) D.open || open('', t); else [...d.querySelectorAll('[data-kw-search] input[type=search]')].filter(i => i.offsetParent).slice(0, 1).forEach(i => i.focus()); });
+});
+}
 })();

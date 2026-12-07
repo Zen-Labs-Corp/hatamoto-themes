@@ -194,3 +194,11 @@ kbd { font: 600 11px var(--kw-mono); color: var(--kw-ink-3); border: 1px solid v
   .kw-ftr__grid { grid-template-columns: 1.4fr repeat(auto-fit, minmax(10rem, 1fr)); }
   .kw-ftr__brand { grid-column: auto; }
 }
+
+/* ---- buttons and fields shared by the search page, 404 and the feedback form ---- */
+.kw-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 36px; padding: 0 14px; border: 1px solid var(--kw-line); border-radius: var(--hm-radius-md); background: var(--kw-paper); color: var(--kw-ink); font: 500 14px var(--hm-font); text-decoration: none; cursor: pointer; }
+.kw-btn:hover { border-color: var(--kw-ink-4); background: var(--kw-paper-2); }
+.kw-btn--pri { border-color: var(--kw-accent-ink); background: var(--kw-accent-ink); color: var(--kw-paper); }
+.kw-btn--pri:hover { background: var(--kw-accent-ink); filter: brightness(1.1); }
+.kw-field { flex: 1; min-width: 0; height: 46px; padding: 0 14px; border: 1px solid var(--kw-line); border-radius: var(--hm-radius-lg); background: var(--kw-paper); color: var(--kw-ink); font: inherit; font-size: 16px; }
+.kw-field:focus { border-color: var(--kw-accent); outline: 0; box-shadow: 0 0 0 3px var(--kw-accent-glow); }

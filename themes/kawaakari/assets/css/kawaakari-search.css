@@ -1,0 +1,56 @@
+/* Kawaakari search dialog, search results page, 404 and plain pages. */
+
+/* ---- dialog (opened by the script only when doc-tools answered) ---- */
+.kw-dlg { width: min(660px, 94vw); max-width: none; margin: 80px auto auto; padding: 0; overflow: hidden; border: 1px solid var(--kw-line); border-radius: 16px; background: var(--kw-paper); color: var(--kw-ink); box-shadow: 0 30px 90px -20px rgba(0, 0, 0, .45); }
+.kw-dlg::backdrop { background: color-mix(in srgb, var(--kw-inkblock) 32%, transparent); backdrop-filter: blur(3px); }
+.kw-dlg form { display: flex; align-items: center; gap: 12px; height: 58px; padding: 0 16px; border-bottom: 1px solid var(--kw-line); color: var(--kw-ink-3); }
+.kw-dlg input[type="search"] { flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: none; color: var(--kw-ink); font: inherit; font-size: 17px; }
+.kw-dlg input::placeholder { color: var(--kw-ink-3); opacity: 1; }
+.kw-dlg__tabs { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 14px 0; }
+.kw-dlg__tabs[hidden], .kw-dlg__tabs button[hidden] { display: none; }
+.kw-dlg__tabs button { padding: 2px 11px; border: 1px solid var(--kw-line); border-radius: 999px; background: none; color: var(--kw-ink-3); font: 500 12.5px var(--hm-font); cursor: pointer; }
+.kw-dlg__tabs button:hover { color: var(--kw-ink); }
+.kw-dlg__tabs button[aria-pressed="true"] { border-color: var(--kw-ink); color: var(--kw-ink); font-weight: 600; }
+.kw-dlg__res { max-height: min(55vh, 440px); min-height: 56px; overflow-y: auto; padding: 8px; }
+.kw-dlg__sg { padding: 12px 10px 6px; font: 600 11px var(--kw-mono); letter-spacing: .09em; text-transform: uppercase; color: var(--kw-ink-3); }
+.kw-dlg__r { display: block; padding: 10px 12px; border-radius: 10px; color: var(--kw-ink); text-decoration: none; }
+.kw-dlg__r b { display: block; font-size: 14.5px; font-weight: 600; }
+.kw-dlg__r span { display: block; margin-top: 2px; font-size: 13.5px; color: var(--kw-ink-2); overflow-wrap: anywhere; }
+.kw-dlg__r:hover, .kw-dlg__r[aria-selected="true"] { background: var(--kw-accent-soft); }
+.kw-dlg__r[aria-selected="true"] b { color: var(--kw-accent-ink); }
+.kw-dlg__none { margin: 0; padding: 16px 12px; color: var(--kw-ink-3); }
+.kw-dlg mark, .kw-hit mark { background: color-mix(in srgb, var(--kw-accent) 20%, transparent); color: inherit; border-radius: 3px; padding: 0 1px; }
+.kw-dlg__ft { display: flex; align-items: center; gap: 18px; min-height: 42px; padding: 0 16px; border-top: 1px solid var(--kw-line); background: var(--kw-paper-2); font-size: 12.5px; color: var(--kw-ink-3); }
+.kw-dlg__all { margin-inline-start: auto; color: var(--kw-ink-2); white-space: nowrap; }
+@media (max-width: 59.99rem) {
+  .kw-dlg { width: 100vw; height: 100vh; height: 100dvh; max-height: none; margin: 0; border: 0; border-radius: 0; }
+  .kw-dlg:modal { max-width: none; max-height: none; }
+  .kw-dlg[open] { display: flex; flex-direction: column; }
+  .kw-dlg__res { flex: 1; max-height: none; }
+  .kw-dlg__ft span { display: none; }
+}
+
+/* ---- search results page ---- */
+.kw-sp, .kw-page, .kw-nf { padding-inline: var(--kw-gap); }
+.kw-sp { max-width: 820px; margin: 0 auto; padding-block: 44px 64px; }
+.kw-sp__title { margin: 0 0 18px; font-size: clamp(1.75rem, 4vw, var(--kw-fs-5)); letter-spacing: -.03em; line-height: 1.1; }
+.kw-sp__form { display: flex; gap: 10px; }
+.kw-sp__count { margin: 18px 0 6px; font-size: 14px; color: var(--kw-ink-3); }
+.kw-hit { padding: 18px 0; border-bottom: 1px solid var(--kw-line); }
+.kw-hit__path { margin: 0; font: 500 12.5px var(--kw-mono); color: var(--kw-ink-3); overflow-wrap: anywhere; }
+.kw-hit__title { display: block; margin: 3px 0 4px; font-size: 17px; font-weight: 600; color: var(--kw-accent-ink); overflow-wrap: anywhere; }
+.kw-hit__snip { margin: 0; font-size: 14.5px; color: var(--kw-ink-2); overflow-wrap: anywhere; }
+.kw-sp__empty { margin-top: 24px; color: var(--kw-ink-2); overflow-wrap: anywhere; }
+.kw-sp .hm-pagination { margin-top: 28px; }
+
+/* ---- 404 ---- */
+.kw-nf { max-width: 640px; margin: 0 auto; padding-block: 88px 80px; text-align: center; }
+.kw-nf__code { margin: 0; font: 600 13px var(--kw-mono); letter-spacing: .2em; color: var(--kw-accent-ink); }
+.kw-nf h1 { margin: 12px 0 10px; font-size: clamp(2rem, 6vw, 44px); letter-spacing: -.035em; line-height: 1.08; }
+.kw-nf p { color: var(--kw-ink-2); }
+.kw-nf__form { max-width: 520px; margin: 26px auto 0; }
+.kw-near { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 22px; }
+
+/* ---- plain pages ---- */
+.kw-page { max-width: 760px; margin: 0 auto; padding-block: 44px 64px; }
+.kw-page__title { margin: 0; font-size: clamp(2rem, 5vw, var(--kw-fs-5)); letter-spacing: -.035em; line-height: 1.08; overflow-wrap: anywhere; }

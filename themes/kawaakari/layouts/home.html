@@ -1,6 +1,6 @@
 {{define "content"}}<div class="kw-home">
 {{if .Blocks}}{{range $i, $s := .Blocks}}{{template "section" $s}}
-{{if and (eq $i 0) (eq $s.Type "hero")}}<div class="kw-home__search"><form class="kw-sf kw-sf--big" role="search" action="/search" method="get" data-kw-search><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" name="q" aria-label="Search the docs" placeholder="Search the docs" autocomplete="off"><input type="hidden" name="type" value="doc">{{if $.Settings.search_shortcut}}<kbd data-kw-js hidden>Ctrl K</kbd>{{end}}</form>
+{{if and (eq $i 0) (eq $s.Type "hero")}}<div class="kw-home__search">{{template "kw-search-form" dict "Variant" "big" "Settings" $.Settings}}
 {{$hdr := menu "header"}}{{if $hdr}}<p class="kw-quick">Popular{{range $hdr}}{{if and .Href (ne .Href "#")}} <a href="{{cta .Href}}">{{.Label}}</a>{{end}}{{end}}</p>
 {{end}}</div>
 {{end}}{{end}}{{else}}{{template "page-body" .}}{{end}}
