@@ -510,7 +510,10 @@ for (const [owner, scheme, want] of [['light', 'dark', 'dark'], ['dark', 'light'
 
 // ---- 8. contrast, light (ISC-16) ----
 p = await open({ ping: false, search: false });
-for (const path of ['/', '/docs/configuration', '/docs/getting-started', '/docs/settings', '/search?q=sync&type=doc', '/docs/no-such-page', '/changelog']) { await go(p, path); await contrast(p, 'light ' + path); }
+for (const path of ['/', '/docs/configuration', '/docs/getting-started', '/docs/settings', '/search?q=sync&type=doc', '/docs/no-such-page', '/changelog', '/docs/configuration?fb=thanks', '/docs/configuration?fb=error']) { await go(p, path); await contrast(p, 'light ' + path); }
+await p.context().close();
+p = await open({ ping: false, search: false, scheme: 'dark' });
+for (const path of ['/docs/configuration?fb=thanks', '/docs/configuration?fb=error']) { await go(p, path); await contrast(p, 'dark ' + path); }
 await p.context().close();
 p = await open({ ping: 'ok' });
 await go(p, '/docs/configuration');
