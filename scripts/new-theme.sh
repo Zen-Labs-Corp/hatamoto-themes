@@ -7,7 +7,7 @@
 #   name       the registry name: ^[a-z][a-z0-9-]{1,39}$, not reserved, not
 #              taken here or in the registry (plugins and themes share names)
 #   site-type  one of site-types/*/ (business, blog, portfolio, docs, landing,
-#              restaurant, hotel)
+#              restaurant, hotel, publisher)
 #   --prefix   the CSS class prefix of the theme's own markup (default: the
 #              name); ^[a-z][a-z0-9]{1,11}$
 set -euo pipefail

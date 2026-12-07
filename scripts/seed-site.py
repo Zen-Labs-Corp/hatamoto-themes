@@ -3,9 +3,9 @@
 
 Creates the owner, finishes the setup wizard ("start empty"), then adds what the
 seed lists: generated or committed images in the media library, categories, extra schemas,
-pages built from sections (the home page becomes the homepage), posts and
+people (author profiles that are not users, at /author/<slug>), pages built from sections (the home page becomes the homepage), posts and
 entities with spread-out publish dates, and menus (header, footer, sidebar,
-nested items allowed). Run by scripts/dev-site.sh; see site-types/README.md for
+nested items allowed). An entry's optional "byline" is a person slug. Run by scripts/dev-site.sh; see site-types/README.md for
 the seed format.
 
 Env: DATABASE_URL (must point at this machine), BASE (the running server),
@@ -283,12 +283,14 @@ def create(schema, e):
         sql("update hatamoto_site_config set homepage_entity_id = :'v1'", eid)
     else:
         args = [BIN, "entity", "create", "--schema", schema, "--name", e["name"], "--attributes", json.dumps(attrs),
-                "--publish", "--as", OWNER["email"]]
+                "--as", OWNER["email"]]
+        if schema != "person":  # a person's visibility follows its "public" attribute, not its status
+            args.append("--publish")
         if slug:
             args[5:5] = ["--slug", slug]
         r = sh(*args)
         if r.returncode:
-            sys.exit(f"seed: {schema} {e['name']}: {r.stderr.strip()[:300]}")
+            sys.exit(f"seed: {schema} {e['name']}: {(r.stderr.strip() or r.stdout.strip())[:300]}")
         eid = json.loads(r.stdout)["id"]
     if "days_ago" in e:
         when = (now - datetime.timedelta(days=e["days_ago"])).isoformat()
@@ -299,12 +301,23 @@ def create(schema, e):
     if e.get("parent"):
         sql("update hatamoto_entities set parent_id = (select id from hatamoto_entities where slug = :'v2') where id = :'v1'",
             eid, e["parent"])
+    if e.get("byline"):
+        sql("""update hatamoto_entities set byline_person_id = (select p.id from hatamoto_entities p
+               join hatamoto_entity_schemas s on s.id = p.schema_id where s.slug = 'person' and p.slug = :'v2')
+               where id = :'v1'""", eid, e["byline"])
+        if sql("select byline_person_id is not null from hatamoto_entities where id = :'v1'", eid) != "t":
+            sys.exit(f"seed: byline {e['byline']} not found for {e['name']}")
     IDS[slug or e["name"]] = eid
     if e.get("comments"):
         COMMENTS.append((eid, e["comments"]))
     print(schema, e["name"])
 
 
+# Optional "people": author profiles that are not users (person entities, /author/<slug>).
+for p in S.get("people", []):
+    attrs = {k: p[k] for k in ("job_title", "short_bio", "bio", "photo") if p.get(k)}
+    attrs["public"] = p.get("public", True)
+    create("person", {"name": p["name"], "slug": p["slug"], "attributes": attrs})
 for p in S.get("pages", []):
     create("page", p)
 for p in S.get("posts", []):

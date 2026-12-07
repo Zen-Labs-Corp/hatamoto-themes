@@ -14,6 +14,7 @@ when present, replaces the type's seed for that theme.
 | `landing` | a SaaS product | one long page: hero, logos, bento features, steps, stats, pricing, FAQ, CTA |
 | `restaurant` | a harbour osteria | menu, opening hours, booking, team, news |
 | `hotel` | a 22-room courtyard hotel | room and offer types at `/rooms` and `/offers`, photo-led home, good-to-know facts, reviews, location, FAQ, policies; photos from Pexels (free to use, see `hotel/media/CREDITS.md`); the seeded room and offer schemas are the kit's contract fields merged over `like: post`, so they also carry post's fields and the archive path |
+| `publisher` | an independent publication on coffee roasting | 12 posts in 3 categories with free, members-only and paid posts (one cut each), an `episode` type at `/podcast` (the contract's schema merged over `like: post`, no audio), three authors, about, start here, recommendations |
 
 ## Format
 
@@ -33,6 +34,8 @@ when present, replaces the type's seed for that theme.
                                                                // like; its other keys replace like's
   ],
   "categories": [{"slug": "news", "name": "News"}],
+  "people": [{"name": "...", "slug": "...", "job_title": "...",  // optional: author profiles that are not
+              "short_bio": "...", "photo": "{{media:x.png}}"}],  // users (/author/<slug>); entries take "byline": "<slug>"
   "pages": [
     {"home": true, "name": "Home", "sections": [               // the homepage
       {"id": "hero", "type": "hero", "content": {...}}         // any section of the built-in library;
