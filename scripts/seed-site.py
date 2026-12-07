@@ -283,12 +283,14 @@ def create(schema, e):
         sql("update hatamoto_site_config set homepage_entity_id = :'v1'", eid)
     else:
         args = [BIN, "entity", "create", "--schema", schema, "--name", e["name"], "--attributes", json.dumps(attrs),
-                "--publish", "--as", OWNER["email"]]
+                "--as", OWNER["email"]]
+        if schema != "person":  # a person's visibility follows its "public" attribute, not its status
+            args.append("--publish")
         if slug:
             args[5:5] = ["--slug", slug]
         r = sh(*args)
         if r.returncode:
-            sys.exit(f"seed: {schema} {e['name']}: {r.stderr.strip()[:300]}")
+            sys.exit(f"seed: {schema} {e['name']}: {(r.stderr.strip() or r.stdout.strip())[:300]}")
         eid = json.loads(r.stdout)["id"]
     if "days_ago" in e:
         when = (now - datetime.timedelta(days=e["days_ago"])).isoformat()
