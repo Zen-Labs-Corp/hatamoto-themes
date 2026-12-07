@@ -2,5 +2,5 @@
 {{$post := or (not .SchemaSlug) (eq .SchemaSlug "post")}}{{$eyebrow := "Archive"}}{{if $post}}{{$eyebrow = "Journal"}}{{end}}
 {{template "kz-pagehead" dict "Eyebrow" $eyebrow "Title" .Page.Name "Lede" .Page.Description "Total" .Pagination}}
 {{if $post}}{{template "kz-filter" dict "Cats" (terms "category" 12) "Path" .Path "Archive" (default "/blog" .Settings.archive_url)}}{{end}}
-{{template "kz-list" dict "Root" . "Empty" "Nothing here yet."}}
+{{if $post}}{{template "kz-months" dict "Root" .}}{{else}}{{template "kz-list" dict "Root" . "Empty" "Nothing here yet."}}{{end}}
 </div>{{end}}

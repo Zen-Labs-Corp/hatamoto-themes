@@ -136,3 +136,34 @@
   .kz-eps__dur { grid-column: 2; justify-self: start; }
   .kz-eps__no { font-size: 2.4rem; }
 }
+
+/* ---- author page ---- */
+.kz-au { display: grid; grid-template-columns: 7rem minmax(0, 1fr) auto; gap: 1.5rem; align-items: start; padding-block-end: 1.4rem; border-block-end: 1px solid var(--hm-text); }
+.kz-au__ava { inline-size: 7rem; block-size: 7rem; border-radius: 50%; object-fit: cover; background: var(--kz-pine); }
+.kz-au__ava--initial { display: grid; place-items: center; color: var(--kz-pine-ink); font: italic 500 3rem/1 var(--hm-font-heading); }
+.kz-au h1 { margin: .35rem 0 .2rem; font-size: var(--kz-step-4); line-height: 1.02; overflow-wrap: anywhere; }
+.kz-au .kz-chips { margin: 1rem 0 0; padding: 0; list-style: none; }
+.kz-au .kz-pagehead__count { margin-block-start: .6rem; }
+
+/* ---- archive by month ---- */
+.kz-months { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: var(--kz-gap); margin-block-start: 1.2rem; }
+.kz-months__nav { position: sticky; inset-block-start: 1rem; align-self: start; }
+.kz-months__nav ol { margin: 0; padding: 0; list-style: none; border-inline-start: 1px solid var(--kz-line); }
+.kz-months__nav a { display: flex; justify-content: space-between; align-items: center; gap: .5rem; min-block-size: 2rem; padding: .2rem .8rem; font-size: .9rem; text-decoration: none; }
+.kz-months__nav a:hover { text-decoration: underline; }
+.kz-months__nav span { color: var(--kz-muted); font: 500 .75rem/1 var(--kz-mono); }
+.kz-months__h { margin: 1.6rem 0 .2rem; padding-block-end: .4rem; border-block-end: 1px solid var(--hm-text); font-size: var(--kz-step-2); line-height: 1.1; }
+.kz-months__groups > .kz-months__h:first-child { margin-block-start: 0; }
+.kz-months__groups { min-inline-size: 0; }
+@media (max-width: 900px) {
+  .kz-months { grid-template-columns: minmax(0, 1fr); }
+  .kz-months__nav { position: static; }
+  .kz-months__nav ol { display: flex; flex-wrap: wrap; gap: .3rem; border: 0; }
+  .kz-months__nav a { border: 1px solid var(--kz-line); border-radius: 99px; }
+  .kz-au { grid-template-columns: 7rem minmax(0, 1fr); }
+  .kz-au .kz-pagehead__count { grid-column: 1 / -1; }
+}
+@media (max-width: 600px) {
+  .kz-au { grid-template-columns: minmax(0, 1fr); }
+  .kz-au__ava { inline-size: 5rem; block-size: 5rem; }
+}
