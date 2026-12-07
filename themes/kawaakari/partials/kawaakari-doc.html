@@ -1,0 +1,2 @@
+{{/* kw-nav-tree: the core sidebar tree for the header drawer. Args: Nav, Path, Strings. No ids inside, so it can render next to the desktop sidebar. */}}
+{{define "kw-nav-tree"}}{{if .Nav}}{{$pos := navPos .Nav .Path}}{{$cur := ""}}{{$open := ""}}{{with $pos.Current}}{{$cur = .Href}}{{$open = .Href}}{{end}}{{with $pos.Trail}}{{$open = (index . 0).Href}}{{end}}{{template "doc-nav" dict "Nav" .Nav "Cur" $cur "Open" $open "Strings" .Strings}}{{end}}{{end}}
