@@ -1,2 +1,14 @@
 {{/* kw-nav-tree: the core sidebar tree for the header drawer. Args: Nav, Path, Strings. No ids inside, so it can render next to the desktop sidebar. */}}
 {{define "kw-nav-tree"}}{{if .Nav}}{{$pos := navPos .Nav .Path}}{{$cur := ""}}{{$open := ""}}{{with $pos.Current}}{{$cur = .Href}}{{$open = .Href}}{{end}}{{with $pos.Trail}}{{$open = (index . 0).Href}}{{end}}{{template "doc-nav" dict "Nav" .Nav "Cur" $cur "Open" $open "Strings" .Strings}}{{end}}{{end}}
+
+{{/* kw-eyebrow: "Group · Section" above the title. Args: Nav, Pos. The group is the last label item (no link) in the trail, else the last top-level label before the page's top-level item; the section is the first linked trail item. Prints nothing when both are empty. */}}
+{{define "kw-eyebrow"}}{{$g := ""}}{{$s := ""}}{{$top := ""}}
+{{range .Pos.Trail}}{{if or (eq .Href "") (eq .Href "#")}}{{$g = .Label}}{{else if not $s}}{{$s = .Label}}{{end}}{{end}}
+{{with .Pos.Trail}}{{$top = (index . 0).Href}}{{else}}{{with .Pos.Current}}{{$top = .Href}}{{end}}{{end}}
+{{if and (not $g) $top}}{{$l := ""}}{{$done := false}}{{range .Nav}}{{if not $done}}{{if or (eq .Href "") (eq .Href "#")}}{{$l = .Label}}{{else if eq .Href $top}}{{$g = $l}}{{$done = true}}{{end}}{{end}}{{end}}{{end}}
+{{if or $g $s}}<p class="kw-eyebrow">{{$g}}{{if and $g $s}} &middot; {{end}}{{$s}}</p>{{end}}{{end}}
+
+{{/* kw-toc: the "On this page" list, used by the phone disclosure and the right rail. Args: TOC, Title. */}}
+{{define "kw-toc"}}<p class="kw-toc__title" aria-hidden="true">{{.Title}}</p><ol>
+{{range .TOC}}<li class="kw-toc__l{{.Level}}"><a href="#{{.ID}}">{{.Text}}</a></li>
+{{end}}</ol><span class="kw-toc__glow" aria-hidden="true"></span>{{end}}

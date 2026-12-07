@@ -1,0 +1,22 @@
+{{define "content"}}{{$nav := menu "sidebar"}}{{$pos := navPos $nav .Path}}{{$b := docBody .Body}}{{$cur := ""}}{{$open := ""}}{{with $pos.Current}}{{$cur = .Href}}{{$open = .Href}}{{end}}{{with $pos.Trail}}{{$open = (index . 0).Href}}{{end}}{{$type := .SchemaSlug}}{{$cards := ""}}{{with $pos.Current}}{{if .Children}}{{$cards = "children"}}{{end}}{{else}}{{if and $nav (hasPrefix (index $nav 0).Href (printf "%s/" (trimSuffix .Path "/")))}}{{$cards = "landing"}}{{end}}{{end}}{{$title := .Page.Name}}{{with .Entity}}{{$title = .Title}}{{end}}
+<div class="kw-doc{{if $cards}} kw-doc--section{{end}}">
+<article class="kw-doc__main"><div class="kw-art">
+{{if or $pos.Current $pos.Trail (gt (len .Breadcrumb) 2)}}<nav class="kw-crumb" aria-label="{{t . "breadcrumb"}}"><ol>
+{{if gt (len .Breadcrumb) 2}}{{with index .Breadcrumb 1}}<li><a href="{{.URL}}">{{.Name}}</a></li>
+{{end}}{{end}}{{range $pos.Trail}}{{if and .Href (ne .Href "#")}}<li><a href="{{.Href}}">{{.Label}}</a></li>
+{{end}}{{end}}<li><span aria-current="page">{{with $pos.Current}}{{.Label}}{{else}}{{$title}}{{end}}</span></li>
+</ol></nav>
+{{end}}{{if and (not $cards) $b.TOC}}<details class="kw-mbar"><summary>{{t . "doc_on_this_page"}}</summary>{{template "kw-toc" dict "TOC" $b.TOC "Title" (t . "doc_on_this_page")}}</details>
+{{end}}<div class="kw-head"><div>{{if $cards}}<p class="kw-eyebrow">Section</p>{{else}}{{template "kw-eyebrow" dict "Nav" $nav "Pos" $pos}}{{end}}
+<h1 class="kw-title">{{$title}}</h1></div></div>
+{{with .Entity}}{{with .Attributes.description}}<p class="kw-lede">{{.}}</p>{{end}}{{end}}
+{{if not $cards}}{{$edit := ""}}{{with .Entity}}{{with .Attributes.source_path}}{{$sp := .}}{{with $.Settings.edit_base_url}}{{$edit = printf "%s%s" . $sp}}{{end}}{{end}}{{end}}{{$upd := false}}{{with .Entity}}{{if not .UpdatedAt.IsZero}}{{$upd = true}}{{end}}{{end}}{{if or $upd $edit}}<p class="kw-meta">{{if $upd}}<span>Updated <time datetime="{{.Entity.UpdatedAt.Format "2006-01-02"}}">{{formatDate .Entity.UpdatedAt "2 Jan 2006"}}</time></span>{{end}}{{if $edit}}<a class="kw-edit" href="{{cta $edit}}">Edit this page</a>{{end}}</p>
+{{end}}{{end}}{{if $b.HTML}}<div class="kw-prose hm-prose hm-entry">{{$b.HTML}}</div>
+{{end}}{{range .Blocks}}{{template "section" .}}
+{{end}}{{if $cards}}{{$q1 := query (dict "schema" .SchemaSlug "limit" 100 "page" 1)}}{{$more := slice $q1.Items 0 0}}{{if gt $q1.Pages 1}}{{$q2 := query (dict "schema" .SchemaSlug "limit" 100 "page" 2)}}{{$more = $q2.Items}}{{end}}{{$items := $nav}}{{with $pos.Current}}{{$items = .Children}}{{end}}{{if $items}}{{template "doc-cards" dict "Landing" (eq $cards "landing") "Items" $items "A" $q1.Items "B" $more "Strings" .Strings}}
+{{end}}{{end}}{{if or $pos.Prev $pos.Next}}<nav class="kw-pager" aria-label="{{t . "doc_pages"}}">
+{{with $pos.Prev}}<a class="kw-pager__prev" rel="prev" href="{{.Href}}"><span>{{t $ "pager_previous"}}</span> {{.Label}}</a>{{end}}{{with $pos.Next}}<a class="kw-pager__next" rel="next" href="{{.Href}}"><span>{{t $ "pager_next"}}</span> {{.Label}}</a>{{end}}</nav>{{end}}
+</div></article>
+{{if $nav}}<aside class="kw-doc__side" aria-label="{{t . "documentation"}}">{{template "doc-search" dict "Type" $type "Strings" .Strings}}{{template "doc-nav" dict "Nav" $nav "Cur" $cur "Open" $open "Strings" .Strings}}</aside>
+{{end}}{{if and (not $cards) $b.TOC}}<nav class="kw-doc__toc" aria-label="{{t . "doc_on_this_page"}}">{{template "kw-toc" dict "TOC" $b.TOC "Title" (t . "doc_on_this_page")}}</nav>
+{{end}}</div>{{end}}
