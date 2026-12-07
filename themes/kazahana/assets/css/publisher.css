@@ -9,7 +9,7 @@
 .kz-prose figcaption { margin-block-start: .5rem; font-size: .85rem; color: var(--kz-muted); }
 
 /* pull quote: wins over the plain .kz-prose blockquote by specificity */
-.kz-prose blockquote.hm-pullquote { margin: 2.4rem 0 2.4rem -4rem; padding: .2rem 0 .2rem 1.6rem; border: 0; border-inline-start: 4px solid var(--kz-primary); border-radius: 0; background: none; color: var(--hm-text); font: italic 500 clamp(1.5rem, 3vw, 2.1rem)/1.22 var(--hm-font-heading); }
+.kz-prose blockquote.hm-pullquote { margin: 2.4rem 0; padding: .2rem 0 .2rem 1.6rem; border: 0; border-inline-start: 4px solid var(--kz-primary); border-radius: 0; background: none; color: var(--hm-text); font: italic 500 clamp(1.5rem, 3vw, 2.1rem)/1.22 var(--hm-font-heading); }
 .kz-prose blockquote.hm-pullquote p { margin: 0; font: inherit; }
 .kz-prose .hm-pullquote cite { display: block; margin-block-start: .8rem; font: normal 600 .75rem/1 var(--kz-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--kz-muted); }
 
@@ -24,7 +24,7 @@
 /* gallery: 2, 3 or 4 pictures */
 .kz-prose .hm-gallery { display: grid; gap: .5rem; }
 .kz-prose .hm-gallery--2 { grid-template-columns: 1fr 1fr; }
-.kz-prose .hm-gallery--3 { grid-template-columns: 2fr 1fr 1fr; }
+.kz-prose .hm-gallery--3 { grid-template-columns: repeat(3, 1fr); }
 .kz-prose .hm-gallery--4 { grid-template-columns: repeat(2, 1fr); }
 .kz-prose .hm-gallery > figure { margin: 0; min-inline-size: 0; }
 .kz-prose .hm-gallery img { display: block; inline-size: 100%; block-size: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--hm-radius-sm); }
@@ -36,8 +36,10 @@
 .kz-prose .hm-file a { font-weight: 600; }
 .kz-prose .hm-file span { color: var(--kz-muted); font-size: .9rem; }
 
-@media (max-width: 900px) {
-  .kz-prose blockquote.hm-pullquote { margin-inline-start: 0; }
+/* hang into the margin only where the sticky contents column is absent or wide */
+@media (min-width: 1280px) {
+  .kz-prose blockquote.hm-pullquote { margin-inline-start: -4rem; }
+  .kz-post:has(> .kz-toc) .kz-prose blockquote.hm-pullquote { margin-inline-start: 0; }
 }
 @media (max-width: 600px) {
   .kz-prose .hm-gallery--3, .kz-prose .hm-gallery--4 { grid-template-columns: 1fr 1fr; }
@@ -49,7 +51,8 @@
 .kz-prose hr.hm-cut { inline-size: 6rem; block-size: 0; margin: 2.4rem auto; border: 0; border-block-start: 1px solid var(--kz-line); }
 .kz-prose .hm-gated { margin-block-start: 2rem; padding-block-start: 1.6rem; border-block-start: 3px double var(--kz-line); }
 /* the teaser fades into the gate card */
-.kz-prose > :has(+ .kz-gate) { -webkit-mask-image: linear-gradient(#000 40%, transparent); mask-image: linear-gradient(#000 40%, transparent); }
+.kz-prose > :has(+ .kz-gate) { position: relative; }
+.kz-prose > :has(+ .kz-gate)::after { content: ""; position: absolute; inset: auto 0 0; block-size: .5rem; background: linear-gradient(transparent, var(--hm-bg)); pointer-events: none; }
 .kz-gate { margin: 1rem 0 0; padding: clamp(1.3rem, 3vw, 2rem); border: 1px solid var(--hm-text); border-block-start: 6px solid var(--kz-primary); border-radius: var(--hm-radius-md); background: var(--kz-surface); }
 .kz-gate--members { border-block-start-color: var(--kz-gold); }
 .kz-gate p { margin: 0 0 1.2rem; color: var(--kz-muted); }
