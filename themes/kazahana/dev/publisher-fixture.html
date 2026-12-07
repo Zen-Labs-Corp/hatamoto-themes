@@ -55,3 +55,142 @@
 <p>We assume four roasting days a week, six batches a day, and a roast loss of about fifteen percent. That gives roughly 1,400 kilos a month.</p>
 <div class="hm-gated"><p>Energy comes to about 0.40 per kilo. Packaging, labels and valves add 0.55. Labour is the large item.</p><p>Then come the costs people forget: afterburner maintenance, chaff disposal, the cupping table and scales that need replacing.</p></div>
 </template>
+
+<!-- Members sections: the structure of the members plugin's sections at
+     first-party be449ef (elements, classes and inline style kept, content
+     invented), wrapped as the engine wraps a page block. The pricing section
+     has no shipped markup yet: that template is a placeholder shape. -->
+<template id="signin-form">
+<section class="hm-section hm-section--members_signin"><div class="hm-mb">
+<style>
+.hm-mb{max-width:30rem;margin:0 auto;padding:2rem 1rem;line-height:1.5}
+.hm-mb h2{margin:0 0 .5rem}
+.hm-mb h3{margin:1.5rem 0 .5rem}
+.hm-mb label{display:block;margin:.75rem 0}
+.hm-mb ul{list-style:none;margin:0;padding:0}
+.hm-mb li{display:flex;gap:.75rem;align-items:center;justify-content:space-between;margin:.4rem 0}
+.hm-mb form{margin:0}
+.hm-mb input[type=email]{display:block;width:100%;max-width:26rem;padding:.5rem;margin-top:.25rem;font:inherit}
+.hm-mb button{display:inline-block;padding:.55rem 1.1rem;border:1px solid currentColor;border-radius:.4rem;background:transparent;color:inherit;font:inherit;cursor:pointer}
+.hm-mb-flash{padding:.6rem .8rem;border:1px solid currentColor;border-radius:.4rem}
+.hm-mb small{opacity:.75}
+</style>
+<p class="hm-mb-flash" role="alert">That link has expired or was already used. Ask for a new one below.</p>
+<h2>Sign in</h2>
+<p>We'll email you a link. No password.</p>
+<form method="post" action="/p/members/signin"><input type="hidden" name="from" value="/account"><label>Email<input type="email" name="email" required></label><p><button type="submit">Email me a link</button></p></form>
+<p><small>The link works once, for 15 minutes.</small></p>
+</div></section>
+</template>
+
+<template id="signin-sent">
+<section class="hm-section hm-section--members_signin"><div class="hm-mb">
+<style>
+.hm-mb{max-width:30rem;margin:0 auto;padding:2rem 1rem;line-height:1.5}
+.hm-mb h2{margin:0 0 .5rem}
+.hm-mb h3{margin:1.5rem 0 .5rem}
+.hm-mb label{display:block;margin:.75rem 0}
+.hm-mb ul{list-style:none;margin:0;padding:0}
+.hm-mb li{display:flex;gap:.75rem;align-items:center;justify-content:space-between;margin:.4rem 0}
+.hm-mb form{margin:0}
+.hm-mb input[type=email]{display:block;width:100%;max-width:26rem;padding:.5rem;margin-top:.25rem;font:inherit}
+.hm-mb button{display:inline-block;padding:.55rem 1.1rem;border:1px solid currentColor;border-radius:.4rem;background:transparent;color:inherit;font:inherit;cursor:pointer}
+.hm-mb-flash{padding:.6rem .8rem;border:1px solid currentColor;border-radius:.4rem}
+.hm-mb small{opacity:.75}
+</style>
+<h2>Check your email</h2>
+<p>If the address is right, a link is on its way. The link works once, for 15 minutes.</p>
+</div></section>
+</template>
+
+<template id="welcome-member">
+<section class="hm-section hm-section--members_welcome"><div class="hm-mb">
+<style>
+.hm-mb{max-width:30rem;margin:0 auto;padding:2rem 1rem;line-height:1.5}
+.hm-mb h2{margin:0 0 .5rem}
+.hm-mb h3{margin:1.5rem 0 .5rem}
+.hm-mb label{display:block;margin:.75rem 0}
+.hm-mb ul{list-style:none;margin:0;padding:0}
+.hm-mb li{display:flex;gap:.75rem;align-items:center;justify-content:space-between;margin:.4rem 0}
+.hm-mb form{margin:0}
+.hm-mb input[type=email]{display:block;width:100%;max-width:26rem;padding:.5rem;margin-top:.25rem;font:inherit}
+.hm-mb button{display:inline-block;padding:.55rem 1.1rem;border:1px solid currentColor;border-radius:.4rem;background:transparent;color:inherit;font:inherit;cursor:pointer}
+.hm-mb-flash{padding:.6rem .8rem;border:1px solid currentColor;border-radius:.4rem}
+.hm-mb small{opacity:.75}
+</style>
+<h2>You're in.</h2>
+<p>We signed you in on this device.</p>
+<h3>What should we send you?</h3>
+<form method="post" action="/p/members/prefs"><input type="hidden" name="csrf" value="x"><input type="hidden" name="return_to" value="/welcome">
+<label><input type="checkbox" name="list" value="weekly" checked> The weekly letter</label>
+<label><input type="checkbox" name="list" value="podcast"> New episodes</label>
+<p><button type="submit">Save</button></p></form>
+<p><a href="/blog">Back to the journal</a></p>
+<p><a href="/account">Your account</a></p>
+</div></section>
+</template>
+
+<template id="account-member">
+<section class="hm-section hm-section--members_account"><div class="hm-mb">
+<style>
+.hm-mb{max-width:30rem;margin:0 auto;padding:2rem 1rem;line-height:1.5}
+.hm-mb h2{margin:0 0 .5rem}
+.hm-mb h3{margin:1.5rem 0 .5rem}
+.hm-mb label{display:block;margin:.75rem 0}
+.hm-mb ul{list-style:none;margin:0;padding:0}
+.hm-mb li{display:flex;gap:.75rem;align-items:center;justify-content:space-between;margin:.4rem 0}
+.hm-mb form{margin:0}
+.hm-mb input[type=email]{display:block;width:100%;max-width:26rem;padding:.5rem;margin-top:.25rem;font:inherit}
+.hm-mb button{display:inline-block;padding:.55rem 1.1rem;border:1px solid currentColor;border-radius:.4rem;background:transparent;color:inherit;font:inherit;cursor:pointer}
+.hm-mb-flash{padding:.6rem .8rem;border:1px solid currentColor;border-radius:.4rem}
+.hm-mb small{opacity:.75}
+</style>
+<h2>Your account</h2>
+<p><strong>Paid, yearly</strong></p>
+<h3>Emails</h3>
+<form method="post" action="/p/members/prefs"><input type="hidden" name="csrf" value="x"><input type="hidden" name="return_to" value="/account">
+<label><input type="checkbox" name="list" value="weekly" checked> The weekly letter</label>
+<label><input type="checkbox" name="list" value="podcast"> New episodes</label>
+<p><button type="submit">Save</button></p></form>
+<h3>Saved (2)</h3>
+<ul>
+<li><a href="/blog/why-green-coffee-prices-moved-again">Why green coffee prices moved again</a><form method="post" action="/p/members/unsave"><input type="hidden" name="csrf" value="x"><input type="hidden" name="entity_id" value="1"><input type="hidden" name="return_to" value="/account"><button type="submit">Remove</button></form></li>
+<li><a href="/blog/what-a-15-kg-roaster-really-costs-to-run">What a 15 kg roaster really costs to run</a><form method="post" action="/p/members/unsave"><input type="hidden" name="csrf" value="x"><input type="hidden" name="entity_id" value="2"><input type="hidden" name="return_to" value="/account"><button type="submit">Remove</button></form></li>
+</ul>
+<h3>Your data</h3>
+<p><a href="/p/members/export">Download my data</a></p>
+<form method="post" action="/p/members/signout"><input type="hidden" name="csrf" value="x"><p><button type="submit">Sign out</button></p></form>
+</div></section>
+</template>
+
+<template id="signup">
+<section class="hm-section hm-section--members_signup"><div class="hm-mb">
+<style>
+.hm-mb{max-width:30rem;margin:0 auto;padding:2rem 1rem;line-height:1.5}
+.hm-mb h2{margin:0 0 .5rem}
+.hm-mb h3{margin:1.5rem 0 .5rem}
+.hm-mb label{display:block;margin:.75rem 0}
+.hm-mb ul{list-style:none;margin:0;padding:0}
+.hm-mb li{display:flex;gap:.75rem;align-items:center;justify-content:space-between;margin:.4rem 0}
+.hm-mb form{margin:0}
+.hm-mb input[type=email]{display:block;width:100%;max-width:26rem;padding:.5rem;margin-top:.25rem;font:inherit}
+.hm-mb button{display:inline-block;padding:.55rem 1.1rem;border:1px solid currentColor;border-radius:.4rem;background:transparent;color:inherit;font:inherit;cursor:pointer}
+.hm-mb-flash{padding:.6rem .8rem;border:1px solid currentColor;border-radius:.4rem}
+.hm-mb small{opacity:.75}
+</style>
+<h2>Get new posts by email</h2>
+<p>One letter a week, free. Paid readers also get the full archive.</p>
+<form method="post" action="/p/members/signup"><input type="hidden" name="source" value="/about"><input type="hidden" name="page" value="/about"><label>Email<input type="email" name="email" required></label><p><button type="submit">Sign up</button></p></form>
+<p><small>We'll email you a link to confirm. No password. You can leave at any time.</small></p>
+</div></section>
+</template>
+
+<template id="pricing">
+<section class="hm-section hm-section--members_pricing"><div class="hm-mb">
+
+<h2>Plans</h2>
+<ul><li>Free: the weekly letter</li><li>Paid: every post and the full archive</li></ul>
+<p><a href="/subscribe">Choose a plan</a></p>
+</div></section>
+</template>
+

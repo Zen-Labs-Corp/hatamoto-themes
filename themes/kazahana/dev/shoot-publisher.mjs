@@ -20,6 +20,12 @@ const fixtures = {
   'gate-paid': ['/blog/what-a-15-kg-roaster-really-costs-to-run', '.kz-prose', 'replace'],
   'gate-members': ['/blog/what-a-15-kg-roaster-really-costs-to-run', '.kz-prose', 'replace'],
   gated: ['/blog/what-a-15-kg-roaster-really-costs-to-run', '.kz-prose', 'replace'],
+  'signin-form': ['/about', 'main', 'replace'],
+  'signin-sent': ['/about', 'main', 'replace'],
+  'welcome-member': ['/about', 'main', 'replace'],
+  'account-member': ['/about', 'main', 'replace'],
+  'signup': ['/about', 'main', 'replace'],
+  'pricing': ['/about', 'main', 'replace'],
 };
 
 const photoPage = await (await fetch(BASE + '/blog/why-green-coffee-prices-moved-again')).text();
@@ -85,7 +91,9 @@ async function visit(where, path, w, mode, { setup, file, fullPage = true, ignor
 }
 
 // every fixture, light and dark, both widths; dark at 390 once more through the toggle
+const only = process.env.ONLY ? process.env.ONLY.split(',') : null; // ONLY=signup,pricing re-shoots those fixtures and skips the seed pages
 for (const [id, [path, host, insert, tid]] of Object.entries(fixtures)) {
+  if (only && !only.includes(id)) continue;
   for (const mode of ['light', 'dark']) {
     for (const w of [1440, 390]) {
       for (const toggle of mode === 'dark' && w === 390 ? [false, true] : [false]) {
@@ -104,7 +112,7 @@ for (const [id, [path, host, insert, tid]] of Object.entries(fixtures)) {
 }
 
 // every seed page in dark
-for (const s of seed.shots || []) {
+for (const s of only ? [] : seed.shots || []) {
   for (const w of [1440, 390]) {
     await visit(`${s.name} dark ${w}`, s.path, w, 'dark', { file: `seed-${s.name}-dark-${w}`, ignore404: (s.status || 200) === 404 });
   }

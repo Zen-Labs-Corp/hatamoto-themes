@@ -62,3 +62,39 @@
 
 /* a photo avatar in the author box */
 .kz-ava--img { object-fit: cover; }
+
+/* ---- members sections (rendered by the members plugin, styled here) ----
+   The plugin prints an inline <style> after this sheet, with one-class
+   selectors on .hm-mb; the two- and three-class selectors below win without
+   !important. Members pages render in <main> with no .kz-wrap, so the
+   section gets its own side padding. */
+[class*="hm-section--members_"] { box-sizing: border-box; max-inline-size: var(--hm-container); margin-inline: auto; padding-inline: var(--kz-gap); }
+:is(.hm-section--members_signin, .hm-section--members_welcome, .hm-section--members_account) .hm-mb { max-inline-size: 30rem; margin-inline: auto; padding: clamp(1.4rem, 4vw, 2.4rem); border: 1px solid var(--kz-line); border-radius: var(--hm-radius-lg); background: var(--kz-surface); color: var(--hm-text); line-height: 1.55; }
+.hm-section--members_welcome .hm-mb { max-inline-size: 44rem; }
+[class*="hm-section--members_"] .hm-mb :is(h2, h3) { font-family: var(--hm-font-heading); font-weight: 500; line-height: 1.1; }
+[class*="hm-section--members_"] .hm-mb h2 { margin: 0 0 .6rem; font-size: var(--kz-step-3); }
+[class*="hm-section--members_"] .hm-mb h3 { margin: 1.5rem 0 .5rem; font-size: var(--kz-step-1); }
+[class*="hm-section--members_"] .hm-mb label { font-weight: 600; font-size: var(--kz-step--1); }
+[class*="hm-section--members_"] .hm-mb input[type="email"] { box-sizing: border-box; inline-size: 100%; max-inline-size: none; min-block-size: 2.75rem; padding: .8rem .9rem; border: 1px solid var(--kz-edge); border-radius: var(--hm-radius-sm); background: var(--kz-surface); color: var(--hm-text); font: inherit; }
+[class*="hm-section--members_"] .hm-mb input[type="checkbox"] { inline-size: 1.25rem; block-size: 1.25rem; margin-inline-end: .4rem; vertical-align: middle; accent-color: var(--kz-primary); }
+[class*="hm-section--members_"] .hm-mb button { min-block-size: 2.75rem; padding: .65rem 1.1rem; border: 1px solid var(--kz-primary); border-radius: var(--hm-radius-sm); background: var(--kz-primary); color: var(--kz-primary-ink); font: 600 .9rem/1 var(--hm-font); }
+[class*="hm-section--members_"] .hm-mb a { color: var(--hm-text); text-decoration-color: var(--kz-primary); text-underline-offset: 3px; }
+/* the plugin dims small print to .75, which fails AA */
+[class*="hm-section--members_"] .hm-mb small { color: var(--kz-muted); opacity: 1; }
+[class*="hm-section--members_"] .hm-mb-flash { border-color: var(--kz-line); border-inline-start: 4px solid var(--kz-primary); background: var(--kz-frost); color: var(--hm-text); }
+.hm-section--members_account .hm-mb ul { padding: 0; list-style: none; }
+.hm-section--members_account .hm-mb li { padding-block: .7rem; border-block-end: 1px solid var(--kz-line); }
+/* secondary buttons: remove, sign out */
+.hm-section--members_account .hm-mb li button, .hm-section--members_account .hm-mb form:last-child button { background: none; border-color: var(--kz-edge); color: var(--hm-text); }
+
+/* signup block: the same pine band as the front page */
+.hm-section--members_signup .hm-mb { max-inline-size: none; margin: 0; padding: clamp(1.6rem, 4vw, 3rem); border-radius: var(--hm-radius-lg); background: var(--kz-pine); color: var(--kz-pine-ink); }
+.hm-section--members_signup .hm-mb input[type="email"] { border-color: color-mix(in srgb, var(--kz-pine-ink) 45%, transparent); background: color-mix(in srgb, var(--kz-pine-ink) 10%, transparent); color: var(--kz-pine-ink); }
+.hm-section--members_signup .hm-mb button { border-color: var(--kz-pine-ink); background: var(--kz-pine-ink); color: var(--kz-pine); }
+.hm-section--members_signup .hm-mb small { color: var(--kz-pine-ink); opacity: .85; }
+.hm-section--members_signup :focus-visible { outline-color: var(--kz-pine-ink); }
+
+/* pricing: the markup is the plugin's; only the frame is styled until it ships */
+.hm-section--members_pricing { max-inline-size: 56rem; margin-inline: auto; }
+.hm-section--members_pricing :is(h2, h3) { font-family: var(--hm-font-heading); font-weight: 500; }
+.hm-section--members_pricing :is(a, button) { min-block-size: 2.75rem; }
