@@ -80,10 +80,10 @@
 .hm-callout__title::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 20%, transparent); }
 
 /* ---- code cards: figure.hm-code (titled), a bare pre > code, and the bar the script adds ---- */
-.hm-code, .kw-prose pre { margin: 20px 0; border: 1px solid var(--kw-line); border-radius: var(--hm-radius-lg); background: var(--kw-code-bg); color: var(--kw-code-ink); overflow: hidden; }
-.kw-prose pre, .hm-code pre { padding: 14px 16px; font-size: 13.5px; line-height: 1.7; overflow-x: auto; tab-size: 2; }
-.kw-prose pre code, .hm-code pre code { padding: 0; border: 0; background: none; color: inherit; font-size: inherit; overflow-wrap: normal; }
-.kw-prose .hm-code pre { margin: 0; border: 0; border-radius: 0; background: none; }
+.kw-prose figure.hm-code, .kw-prose pre { margin: 20px 0; padding: 0; border: 1px solid var(--kw-line); border-radius: var(--hm-radius-lg); background: var(--kw-code-bg); color: var(--kw-code-ink); overflow: hidden; }
+.kw-prose pre, figure.hm-code pre { padding: 14px 16px; font-size: 13.5px; line-height: 1.7; overflow-x: auto; tab-size: 2; }
+.kw-prose pre code, figure.hm-code pre code { padding: 0; border: 0; background: none; color: inherit; font-size: inherit; overflow-wrap: normal; }
+.kw-prose figure.hm-code pre { margin: 0; border: 0; border-radius: 0; background: none; }
 .hm-code__title, .kw-codebar { display: flex; align-items: center; gap: 10px; min-height: 40px; margin: 0; padding: 0 10px 0 14px; border-bottom: 1px solid var(--kw-line); font: 500 12.5px var(--kw-mono); color: var(--kw-ink-3); }
 .kw-codebar:not(.hm-code__title) { margin: 20px 0 0; border: 1px solid var(--kw-line); border-bottom: 0; border-radius: var(--hm-radius-lg) var(--hm-radius-lg) 0 0; background: var(--kw-code-bg); }
 .kw-prose .kw-codebar:not(.hm-code__title) + pre { margin-top: 0; border-top: 1px solid var(--kw-line); border-radius: 0 0 var(--hm-radius-lg) var(--hm-radius-lg); }
@@ -98,7 +98,7 @@
 .hm-tok--f { color: var(--kw-tok-f); }
 
 /* ---- tables scroll inside the article ---- */
-.kw-prose table { display: block; max-width: 100%; margin: 18px 0; overflow-x: auto; border: 1px solid var(--kw-line); border-radius: var(--hm-radius-md); border-collapse: separate; border-spacing: 0; font-size: 14px; }
+.kw-prose table { display: block; width: max-content; min-width: 100%; max-width: 100%; margin: 18px 0; overflow-x: auto; border: 1px solid var(--kw-line); border-radius: var(--hm-radius-md); border-collapse: separate; border-spacing: 0; font-size: 14px; }
 .kw-prose th { padding: 10px 14px; border-bottom: 1px solid var(--kw-line); background: var(--kw-paper-2); font: 600 11.5px var(--kw-mono); letter-spacing: .06em; text-align: left; text-transform: uppercase; color: var(--kw-ink-3); white-space: nowrap; }
 .kw-prose td { padding: 10px 14px; border-bottom: 1px solid var(--kw-line-2); vertical-align: top; color: var(--kw-ink-2); }
 .kw-prose tr:last-child td { border-bottom: 0; }
@@ -112,7 +112,7 @@
 
 /* ---- section index cards (core doc-cards) ---- */
 .kw-doc--section .hm-doc-cards__label { margin: 32px 0 12px; font: 600 11.5px var(--kw-mono); letter-spacing: .09em; text-transform: uppercase; color: var(--kw-ink-3); }
-.kw-doc--section .hm-doc-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 12px; margin: 0 0 8px; padding: 0; list-style: none; }
+.kw-doc--section .hm-doc-cards { display: grid; margin-top: 20px; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 12px; margin-bottom: 8px; padding: 0; list-style: none; }
 .kw-doc--section .hm-doc-card { padding: 16px; border: 1px solid var(--kw-line); border-radius: var(--hm-radius-lg); background: var(--kw-paper); }
 .kw-doc--section .hm-doc-card:hover, .kw-doc--section .hm-doc-card:focus-within { border-color: var(--kw-ink-4); }
 .kw-doc--section .hm-doc-card__link { color: var(--kw-ink); font-weight: 600; }
@@ -138,7 +138,8 @@
 .kw-mbar { margin: 14px 0 0; border: 1px solid var(--kw-line); border-radius: var(--hm-radius-md); background: var(--kw-paper-2); font-size: 14px; }
 .kw-mbar summary { padding: 9px 14px; cursor: pointer; font-weight: 550; color: var(--kw-ink); }
 .kw-mbar ol { margin: 0; padding: 0 0 8px; list-style: none; }
-.kw-mbar .kw-toc__title, .kw-mbar @media (min-width: 80rem) { .kw-mbar { display: none; } }
+.kw-mbar .kw-toc__title { display: none; }
+@media (min-width: 80rem) { .kw-mbar { display: none; } }
 @media (max-width: 40rem) {
   .kw-pager { grid-template-columns: 1fr; }
   .kw-pager__next { grid-column: 1; }

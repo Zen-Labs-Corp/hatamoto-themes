@@ -37,3 +37,10 @@
 .kw-secs b { font-weight: 600; overflow-wrap: anywhere; }
 .kw-secs span { flex: none; padding: 1px 9px; border: 1px solid var(--kw-line); border-radius: 999px; font: 600 12px var(--kw-mono); color: var(--kw-ink-3); }
 @media (min-width: 60rem) { .kw-secs ul { grid-template-columns: repeat(3, 1fr); } }
+
+/* tighter rhythm than the core sections */
+.kw-home .hm-section { padding-block: clamp(1.5rem, 4vw, 2.5rem); border-top: 0; }
+.kw-home .hm-section--hero { padding-block: clamp(3rem, 8vw, 5.5rem) 1.5rem; }
+.kw-home .hm-features__header { margin-bottom: 1.5rem; }
+.kw-home .hm-features__heading { margin: 0; font-family: var(--hm-font-heading); font-size: var(--kw-fs-4); letter-spacing: -.02em; font-weight: 650; }
+.kw-home .hm-features { padding-block: 0; }
