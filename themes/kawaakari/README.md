@@ -69,7 +69,8 @@ over the accent setting.
   ignore the key and show plain code cards.
 - **Preview colour.** A site's own primary colour (for example from the setup form) is a token and
   wins over the accent setting, so a preview can show another accent than the default.
-- **Colour mode.** The choice is stored in the browser as `hm-theme`; System removes it.
+- **Colour mode.** The choice is stored in the browser as `hm-theme`; System stores `system` and follows the
+  system whatever the owner default; with nothing stored the owner default applies.
 
 ## Develop
 

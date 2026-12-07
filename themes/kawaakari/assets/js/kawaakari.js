@@ -2,10 +2,11 @@
 var d = document,r = d.documentElement,mq = matchMedia('(prefers-color-scheme: dark)'),O = ['light','system','dark'],P,G = 'getAttribute',S = 'setAttribute';
 var on = (t,e,f,o)=>t.addEventListener(e,f,o),$ = s=>d.querySelector(s),$$ = (s,f)=>d.querySelectorAll(s).forEach(f),mk = (t,c,x,o)=>Object.assign(d.createElement(t),{className: c,textContent: x},o),cp = (b,p)=>p.then(()=>{var o = b.textContent; b.textContent = 'Copied'; setTimeout(()=>b.textContent = o,1500);},()=>{});
 $$('[data-kw-js][hidden]',e=>e.hidden = false);
-function cur() {try {return localStorage.getItem('hm-theme')||'system';} catch (e) {return 'system';}}
+function st() {try {return localStorage.getItem('hm-theme');} catch (e) {return null;}}
+function cur() {return st()||'system';}
 function paint(v) {
 var k = r[G]('data-kw-mode'),n = O[(O.indexOf(v) + 1) % 3];
-if (v==='dark'||(v==='system'&&(k==='dark'||(k==='auto'&&mq.matches)))) r[S]('data-theme','dark'); else r.removeAttribute('data-theme');
+if (v==='dark'||(v==='system'&&(st()==='system'?mq.matches:k==='dark'||(k==='auto'&&mq.matches)))) r[S]('data-theme','dark'); else r.removeAttribute('data-theme');
 $$('[data-kw-mode-set]',b=>b[S]('aria-pressed',b[G]('data-kw-mode-set')===v));
 $$('[data-kw-mode-cycle]',b=>{b[S]('aria-label','Switch to ' + n); b[S]('data-kw-now',v);});
 }
@@ -15,7 +16,7 @@ on(d,'click',e=>{
 var s = e.target.closest('[data-kw-mode-set],[data-kw-mode-cycle]'),v;
 if (!s) return;
 v = s[G]('data-kw-mode-set')||O[(O.indexOf(cur()) + 1) % 3];
-try {v==='system'?localStorage.removeItem('hm-theme'):localStorage.setItem('hm-theme',v);} catch (x) {}
+try {localStorage.setItem('hm-theme',v);} catch (x) {}
 paint(v);
 });
 function apply(j) {

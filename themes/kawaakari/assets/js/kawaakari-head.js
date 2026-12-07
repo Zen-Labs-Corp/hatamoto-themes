@@ -3,7 +3,7 @@
   var r = document.documentElement;
   try {
     var m = localStorage.getItem('hm-theme'), k = r.getAttribute('data-kw-mode');
-    var d = m === 'dark' || (!m && (k === 'dark' || (k === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches)));
+    var q = matchMedia('(prefers-color-scheme: dark)').matches, d = m === 'dark' || (m === 'system' ? q : !m && (k === 'dark' || (k === 'auto' && q)));
     if (m === 'light') d = false;
     if (d) r.setAttribute('data-theme', 'dark'); else r.removeAttribute('data-theme');
     var t = sessionStorage.getItem('kw-dt');

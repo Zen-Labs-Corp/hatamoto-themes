@@ -273,7 +273,7 @@ await p.locator('.kw-ftr [data-kw-mode-set=light]').click();
 await p.reload();
 ok(await attr(p, 'data-theme') === null, 'mode: Light survives a reload');
 await p.locator('.kw-ftr [data-kw-mode-set=system]').click();
-ok(await p.evaluate(() => localStorage.getItem('hm-theme')) === null, 'mode: System clears the stored value');
+ok(await p.evaluate(() => localStorage.getItem('hm-theme')) === 'system', 'mode: System stores an explicit system choice');
 await p.emulateMedia({ colorScheme: 'dark' });
 await p.waitForTimeout(150);
 ok(await attr(p, 'data-theme') === 'dark', 'mode: System follows the OS change');
@@ -494,6 +494,19 @@ ok(await p.evaluate(() => { const r = document.querySelector('.kw-dlg__res'); re
 ok(await inside('.kw-dlg__all', '#kw-search'), 'dialog 390: All results link is inside the dialog');
 await shot(p, 'dialog-390-ten', false);
 await p.context().close();
+
+// System follows the OS even when the owner default is light or dark (the page is rewritten to fake the setting)
+for (const [owner, scheme, want] of [['light', 'dark', 'dark'], ['dark', 'light', null]]) {
+  p = await open({ scheme, ping: false, search: false });
+  await p.route('**/docs/overview', async (r) => { const res = await r.fetch(); await r.fulfill({ response: res, body: (await res.text()).replace('data-kw-mode="auto"', 'data-kw-mode="' + owner + '"').replace(/ data-theme="dark"/, owner === 'dark' ? ' data-theme="dark"' : '') }); });
+  await go(p, '/docs/overview');
+  ok(await attr(p, 'data-theme') === (owner === 'dark' ? 'dark' : null), 'mode: owner ' + owner + ' with nothing stored shows ' + owner);
+  await p.locator('.kw-ftr [data-kw-mode-set=system]').click();
+  ok(await attr(p, 'data-theme') === want, 'mode: System under OS ' + scheme + ' with owner ' + owner + ' follows the OS');
+  await p.reload();
+  ok(await attr(p, 'data-theme') === want, 'mode: that System choice survives a reload');
+  await p.context().close();
+}
 
 // ---- 8. contrast, light (ISC-16) ----
 p = await open({ ping: false, search: false });
