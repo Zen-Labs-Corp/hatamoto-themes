@@ -6,3 +6,21 @@ Development files, never packaged.
   in `scripts/dev-site.sh`. Same format, see `site-types/README.md`.
 - `site-type`: one line, the site type the theme is checked against
   (`business`, `blog`, `portfolio`, `docs`, `landing`, `restaurant`, `hotel`, `publisher`).
+- `smoke.mjs`: browser smoke test (156 checks): lazy doc-tools detection (ping 200 JSON and 404),
+  every seed surface at 1440, 1024 and 390, light and dark mode (OS dark, stored light or dark,
+  persistence), JS off, the search dialog by keyboard with stubbed `/p/doc-tools/` answers, the Copy
+  page menu, the feedback form, code cards, WCAG contrast and the script byte budgets.
+
+Run it against a throwaway site:
+
+```sh
+scripts/dev-site.sh docs themes/kawaakari --serve      # prints the base URL, keep it running
+node themes/kawaakari/dev/smoke.mjs http://127.0.0.1:<port> build/shots/kawaakari-extra
+```
+
+Needs `npm ci` in `scripts/` and Chrome (`CHROME` overrides `/usr/bin/google-chrome`). It exits 1 on
+any problem. Extra shots written to the output directory: `home-1440`, `doc-1440`, `doc-1024`,
+`section-1440`, `settings-1440`, `licence-1440`, `changelog-1440`, `search-1440`, `404-1440`,
+`home-dark`, `doc-dark`, `section-dark`, `search-dark`, `404-dark`, `dialog-1440`, `dialog-dark`,
+`dialog-390`, `menu-390`, `menu-390-jsoff`, `doc-390-toc`, `copy-menu`, `copy-menu-390`,
+`feedback-1440`, `feedback-390-no`.

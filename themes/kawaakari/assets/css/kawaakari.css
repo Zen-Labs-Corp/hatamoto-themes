@@ -116,7 +116,7 @@ a { color: var(--kw-accent-ink); }
 :focus-visible { outline: 2px solid var(--kw-accent); outline-offset: 2px; }
 
 /* Docs tools UI (Copy page, feedback, search dialog) appears only once the script detects the plugin */
-[data-needs-doc-tools] { display: none !important; }
+[data-needs-doc-tools], [data-kw-js][hidden] { display: none !important; }
 html[data-doc-tools="1"] [data-needs-doc-tools] { display: revert !important; }
 
 @media (prefers-reduced-motion: reduce) {
