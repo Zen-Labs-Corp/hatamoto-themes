@@ -471,6 +471,12 @@ ok(await overflow(p) <= 0, 'copy menu 390: no overflow');
 await shot(p, 'copy-menu-390', false);
 await p.context().close();
 
+// ---- 7b. archive pages come from core (the theme must not ship a generic page layout) ----
+p = await open({ ping: false, search: false });
+ok(await go(p, '/docs') === 200 && await count(p, 'main .hm-card') > 0, '/docs: archive lists the docs as cards');
+ok(await go(p, '/changelog') === 200 && await count(p, 'main .kw-page__title') === 1, '/changelog: plain page keeps the theme layout');
+await p.context().close();
+
 // ---- 8. contrast, light (ISC-16) ----
 p = await open({ ping: false, search: false });
 for (const path of ['/', '/docs/configuration', '/docs/getting-started', '/docs/settings', '/search?q=sync&type=doc', '/docs/no-such-page', '/changelog']) { await go(p, path); await contrast(p, 'light ' + path); }

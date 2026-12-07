@@ -34,8 +34,8 @@ hatamoto package install kawaakari-<version>.hmp
 hatamoto theme activate kawaakari
 ```
 
-Layouts and sections the theme does not ship come from the built-in theme, so every
-page keeps rendering.
+Layouts and sections the theme does not ship (archives, taxonomies, authors, other
+entity pages) come from the built-in theme, so every page keeps rendering.
 
 ## Settings
 
