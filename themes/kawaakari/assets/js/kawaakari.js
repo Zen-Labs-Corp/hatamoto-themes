@@ -101,4 +101,5 @@ e.preventDefault();
 dt().then(ok => { if (ok && D.showModal) D.open || open('', t); else [...d.querySelectorAll('[data-kw-search] input[type=search]')].filter(i => i.offsetParent).slice(0, 1).forEach(i => i.focus()); });
 });
 }
+$$('.kw-hit__snip', e => mark(e, new URLSearchParams(location.search).get('q') || ''));
 })();

@@ -1,0 +1,17 @@
+{{define "content"}}<div class="kw-sp">
+<h1 class="kw-sp__title">{{t . "search"}}</h1>
+<form class="kw-sp__form" role="search" action="/search" method="get">
+<label class="hm-visually-hidden" for="kw-sp-q">Search the docs</label>
+<input id="kw-sp-q" class="kw-field" type="search" name="q" value="{{.Query}}" placeholder="Search the docs" autocomplete="off">
+{{with .SearchType}}<input type="hidden" name="type" value="{{.}}">
+{{end}}<button class="kw-btn kw-btn--pri" type="submit">{{t . "search"}}</button>
+</form>
+{{if .Query}}{{with .Pagination}}{{if gt .Total 0}}<p class="kw-sp__count" role="status">{{.Total}} {{if eq .Total 1}}result{{else}}results{{end}}</p>
+{{end}}{{end}}{{range .Items}}<div class="kw-hit">
+<p class="kw-hit__path">{{replace (trimPrefix (trimSuffix .URL "/") "/") "/" " / "}}</p>
+<a class="kw-hit__title" href="{{.URL}}">{{.Title}}</a>
+{{with .Excerpt}}<p class="kw-hit__snip">{{.}}</p>
+{{end}}</div>
+{{else}}<p class="kw-sp__empty">No results for &ldquo;{{.Query}}&rdquo;. Try fewer or different words.</p>
+{{end}}{{template "pagination" .}}{{else}}<p class="kw-sp__empty">{{t . "search_prompt"}}</p>
+{{end}}</div>{{end}}
