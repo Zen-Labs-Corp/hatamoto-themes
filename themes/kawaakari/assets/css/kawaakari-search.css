@@ -33,12 +33,13 @@
 /* ---- search results page ---- */
 .kw-sp, .kw-page, .kw-nf { padding-inline: var(--kw-gap); }
 .kw-sp { max-width: 820px; margin: 0 auto; padding-block: 44px 64px; }
-.kw-sp__title { margin: 0 0 18px; font-size: clamp(1.75rem, 4vw, var(--kw-fs-5)); letter-spacing: -.03em; line-height: 1.1; }
+.kw-sp__title { margin: 0 0 18px; font-weight: 650; font-size: clamp(1.75rem, 4vw, var(--kw-fs-5)); letter-spacing: -.03em; line-height: 1.1; }
 .kw-sp__form { display: flex; gap: 10px; }
 .kw-sp__count { margin: 18px 0 6px; font-size: 14px; color: var(--kw-ink-3); }
 .kw-hit { padding: 18px 0; border-bottom: 1px solid var(--kw-line); }
 .kw-hit__path { margin: 0; font: 500 12.5px var(--kw-mono); color: var(--kw-ink-3); overflow-wrap: anywhere; }
-.kw-hit__title { display: block; margin: 3px 0 4px; font-size: 17px; font-weight: 600; color: var(--kw-accent-ink); overflow-wrap: anywhere; }
+.kw-hit__title { display: block; margin: 3px 0 4px; font-size: 17px; font-weight: 600; color: var(--kw-accent-ink); text-decoration: none; overflow-wrap: anywhere; }
+.kw-hit__title:hover { text-decoration: underline; }
 .kw-hit__snip { margin: 0; font-size: 14.5px; color: var(--kw-ink-2); overflow-wrap: anywhere; }
 .kw-sp__empty { margin-top: 24px; color: var(--kw-ink-2); overflow-wrap: anywhere; }
 .kw-sp .hm-pagination { margin-top: 28px; }
@@ -46,11 +47,11 @@
 /* ---- 404 ---- */
 .kw-nf { max-width: 640px; margin: 0 auto; padding-block: 88px 80px; text-align: center; }
 .kw-nf__code { margin: 0; font: 600 13px var(--kw-mono); letter-spacing: .2em; color: var(--kw-accent-ink); }
-.kw-nf h1 { margin: 12px 0 10px; font-size: clamp(2rem, 6vw, 44px); letter-spacing: -.035em; line-height: 1.08; }
+.kw-nf h1 { margin: 12px 0 10px; font-weight: 650; font-size: clamp(2rem, 6vw, 44px); letter-spacing: -.035em; line-height: 1.08; }
 .kw-nf p { color: var(--kw-ink-2); }
 .kw-nf__form { max-width: 520px; margin: 26px auto 0; }
 .kw-near { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 22px; }
 
 /* ---- plain pages ---- */
 .kw-page { max-width: 760px; margin: 0 auto; padding-block: 44px 64px; }
-.kw-page__title { margin: 0; font-size: clamp(2rem, 5vw, var(--kw-fs-5)); letter-spacing: -.035em; line-height: 1.08; overflow-wrap: anywhere; }
+.kw-page__title { margin: 0; font-weight: 650; font-size: clamp(2rem, 5vw, var(--kw-fs-5)); letter-spacing: -.035em; line-height: 1.08; overflow-wrap: anywhere; }

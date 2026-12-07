@@ -164,7 +164,7 @@
 @media (max-width: 40rem) { .kw-head { flex-direction: column; } .kw-pop { right: auto; left: 0; } }
 
 /* ---- feedback ---- */
-.kw-fb { margin-top: 48px; padding: 18px 0; border-top: 1px solid var(--kw-line); border-bottom: 1px solid var(--kw-line); font-size: 14px; color: var(--kw-ink-2); }
+.kw-fb { margin-top: 48px; padding: 18px 0 0; border-top: 1px solid var(--kw-line); font-size: 14px; color: var(--kw-ink-2); }
 .kw-fb fieldset { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; min-width: 0; margin: 0; padding: 0; border: 0; }
 .kw-fb legend { float: left; margin-right: 10px; padding: 0; line-height: 36px; font-weight: 550; color: var(--kw-ink); }
 .kw-fb legend + * { clear: none; }
@@ -175,11 +175,13 @@
 .kw-fb textarea { display: block; width: 100%; min-height: 84px; margin-top: 6px; padding: 10px 12px; border: 1px solid var(--kw-line); border-radius: var(--hm-radius-md); background: var(--kw-paper); color: var(--kw-ink); font: inherit; resize: vertical; }
 .kw-fb textarea:focus { border-color: var(--kw-accent); outline: 0; box-shadow: 0 0 0 3px var(--kw-accent-glow); }
 .kw-fb__privacy { flex: 1 0 100%; margin: 4px 0 0; font-size: 12.5px; color: var(--kw-ink-3); }
-.kw-fb--done { border-bottom: 1px solid var(--kw-line); color: var(--kw-tip); font-weight: 550; }
+.kw-fb--done { padding-bottom: 18px; color: var(--kw-tip); font-weight: 550; }
 .kw-fb__err { margin: 24px 0 -36px; color: var(--kw-danger); font-weight: 550; }
-.kw-fb + .kw-pager { margin-top: 24px; }
 
 /* ---- Use with AI (right rail) ---- */
 .kw-tools { margin-top: 26px; padding-top: 18px; border-top: 1px solid var(--kw-line); }
 .kw-tools .kw-toc__title { padding-left: 0; }
 .kw-doc__toc .kw-tools a { padding: 4px 0; }
+/* the doc-tools reveal rule reverts to the browser default, so restore the layout of the elements it shows */
+html[data-doc-tools="1"] .kw-split[data-needs-doc-tools] { display: flex !important; }
+html[data-doc-tools="1"] .kw-doc__toc .kw-tools a[data-needs-doc-tools] { display: block !important; }
