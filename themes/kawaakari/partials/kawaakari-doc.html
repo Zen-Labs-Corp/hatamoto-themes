@@ -11,4 +11,4 @@
 {{/* kw-toc: the "On this page" list, used by the phone disclosure and the right rail. Args: TOC, Title. */}}
 {{define "kw-toc"}}<p class="kw-toc__title" aria-hidden="true">{{.Title}}</p><ol>
 {{range .TOC}}<li class="kw-toc__l{{.Level}}"><a href="#{{.ID}}">{{.Text}}</a></li>
-{{end}}</ol><span class="kw-toc__glow" aria-hidden="true"></span>{{end}}
+{{end}}</ol>{{end}}

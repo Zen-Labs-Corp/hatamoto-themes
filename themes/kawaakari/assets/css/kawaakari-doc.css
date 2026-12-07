@@ -133,13 +133,12 @@
 .kw-doc__toc a, .kw-mbar a { display: block; padding: 4px 14px; color: var(--kw-ink-3); text-decoration: none; overflow-wrap: anywhere; }
 .kw-doc__toc a:hover, .kw-mbar a:hover { color: var(--kw-ink); }
 .kw-doc__toc a[aria-current="true"], .kw-mbar a[aria-current="true"] { color: var(--kw-ink); font-weight: 550; }
+.kw-doc__toc a[aria-current="true"] { box-shadow: -1px 0 0 var(--kw-accent), -4px 0 10px -4px var(--kw-accent-glow); }
 .kw-toc__l3 a { padding-left: 28px; }
-.kw-toc__glow { position: absolute; left: 8px; top: 0; width: 2px; height: 0; border-radius: 2px; background: var(--kw-accent); box-shadow: 0 0 10px var(--kw-accent-glow); transition: top .15s, height .15s; }
 .kw-mbar { margin: 14px 0 0; border: 1px solid var(--kw-line); border-radius: var(--hm-radius-md); background: var(--kw-paper-2); font-size: 14px; }
 .kw-mbar summary { padding: 9px 14px; cursor: pointer; font-weight: 550; color: var(--kw-ink); }
 .kw-mbar ol { margin: 0; padding: 0 0 8px; list-style: none; }
-.kw-mbar .kw-toc__title, .kw-mbar .kw-toc__glow { display: none; }
-@media (min-width: 80rem) { .kw-mbar { display: none; } }
+.kw-mbar .kw-toc__title, .kw-mbar @media (min-width: 80rem) { .kw-mbar { display: none; } }
 @media (max-width: 40rem) {
   .kw-pager { grid-template-columns: 1fr; }
   .kw-pager__next { grid-column: 1; }
