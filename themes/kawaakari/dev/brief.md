@@ -18,3 +18,15 @@ Colour mode, spacing, accent colour, version label, announcement text and link, 
 ## Notes
 
 Search dialog, Copy page menu and the feedback form appear only when the docs tools plugin is installed. Everything else works without JavaScript.
+
+## Differences from the approved layout
+
+- No read time or "works with" line: the docs kit does not provide them.
+- The home path cards and the terminal block come from the site's hero and features sections, so they follow the content.
+- Menus are the site's own, not placeholder names.
+- The eyebrow group is the nearest preceding label item of the sidebar menu.
+- The accent in seeded previews is the sample site's primary colour, which wins over the accent setting.
+- The footer shows one menu column when the footer menu is flat.
+- Breakpoints are 80rem and 60rem, not the drawing's pixel widths.
+- Highlight colours do not show in previews: the sample docs carry no pre-highlighted tokens.
+

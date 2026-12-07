@@ -6,6 +6,24 @@ A docs-first theme with a three-column reader, quick search, callouts, copyable 
 
 A theme for [Hatamoto](https://hatamoto.dev), built for docs sites.
 
+- **Three-column reader**: sidebar tree, article and an "On this page" rail with a scroll
+  spy. Two columns from 60rem, one column below, with a drawer menu on phones.
+- **Home** with an announcement bar, hero, big search form, path cards and a
+  "Browse by section" grid with page counts.
+- **Docs pages** with breadcrumb, eyebrow, lede, updated date, heading anchors, callouts
+  (note, tip, warning, danger), code cards with a language chip and a Copy button, tables,
+  next-step cards, previous and next links and section index pages.
+- **Search** in the header, on the home page and on the 404 page; a results page with
+  highlighted terms. With the docs tools plugin, `Ctrl K` or `/` opens a search dialog with
+  grouped results and All, Guides and Reference tabs.
+- **Light, System and Dark** switch in the footer and the drawer, applied before first paint.
+- **Design tokens**: colours, fonts and corners follow `--hm-*`, so
+  **Theme > Colours and fonts** restyles it.
+
+Everything works without JavaScript. The scripts add the mode switch, code card bars,
+heading anchors, the scroll spy and the search dialog. They are served from the site itself
+(`csp.strictScripts`); Inter is self-hosted and nothing loads from another host.
+
 ## Install
 
 From the registry: **Theme > Themes > Available themes**, then **Install**, **Preview**
@@ -25,10 +43,33 @@ page keeps rendering.
 
 | Setting | Default | What it does |
 | --- | --- | --- |
-| Colour mode | `light` | what a first visit shows: `light`, `dark` or `auto` (follows the system); visitors can still switch |
+| Colour mode | `auto` | what a first visit shows: `light`, `dark` or `auto` (follows the system); visitors can switch with Light, System and Dark |
 | Spacing | `comfortable` | `compact` tightens the space between sections |
+| Accent colour | `#2F5BD3` | links, active items and highlights; a hex colour, empty uses the default |
+| Version label | empty | a chip next to the logo; empty hides it |
+| Announcement | empty | text of the bar above the header; empty hides the bar |
+| Announcement link | empty | makes the announcement a link |
+| Repository link | empty | shows a GitHub icon in the header and the drawer |
+| Edit link base | empty | joined with each page's source path to show "Edit this page"; empty hides it |
+| Copy page and AI menu | on | the Copy page menu and the "Use with AI" block in the rail |
+| Ctrl K and / open search | on | the keyboard shortcuts and the `Ctrl K` hint in the search fields |
 
-Colours, fonts and corners follow **Theme > Colours and fonts**.
+Colours, fonts and corners follow **Theme > Colours and fonts**; a primary colour set there wins
+over the accent setting.
+
+## Notes
+
+- **Docs tools.** The search dialog, the Copy page menu, the rail's Markdown link and the
+  feedback form need the docs tools plugin. The theme asks `/p/doc-tools/ping` once, after the
+  visitor's first interaction (never while the page loads), and keeps the answer for the session.
+  Without the plugin none of them shows and every search field is a plain form to `/search`.
+- **Feedback.** The form posts to the plugin; the privacy line shows the retention days the plugin
+  reports.
+- **Code highlighting** comes from the core `code.highlight` flag this theme declares. Older cores
+  ignore the key and show plain code cards.
+- **Preview colour.** A site's own primary colour (for example from the setup form) is a token and
+  wins over the accent setting, so a preview can show another accent than the default.
+- **Colour mode.** The choice is stored in the browser as `hm-theme`; System removes it.
 
 ## Develop
 
@@ -36,7 +77,8 @@ From the root of the `hatamoto-themes` repository:
 
 ```sh
 scripts/dev-site.sh docs themes/kawaakari --serve   # a seeded local site with this theme, live reload
-scripts/check.sh themes/kawaakari                            # the full check: package, render, browser, screenshot
+scripts/check.sh themes/kawaakari --screenshot       # package, render, browser checks, registry screenshot
+node themes/kawaakari/dev/smoke.mjs <base-url> <shots-dir>   # interactive smoke test, see dev/README.md
 ```
 
 `dev/` is not part of the package.
