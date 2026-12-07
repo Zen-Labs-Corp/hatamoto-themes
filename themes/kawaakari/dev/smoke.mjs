@@ -22,6 +22,7 @@ const R = (title, section, group, path, excerpt) => ({ title, section, group, pa
 const SEARCH = {
   mixed: [R('Install', 'Getting started', 'guide', '/docs/getting-started/install', 'Install Tidewater and check the version'), R('CLI reference', '', 'reference', '/docs/cli', 'Every sync flag'), R('Configuration', '', 'other', '/docs/configuration', 'Set sync options')],
   guideOther: [R('Install', 'Getting started', 'guide', '/docs/getting-started/install', 'Install Tidewater'), R('Configuration', '', 'other', '/docs/configuration', 'Set sync options')],
+  ten: Array.from({ length: 10 }, (_, i) => R('Result ' + (i + 1), 'Getting started', 'guide', '/docs/getting-started/r' + (i + 1), 'Sync option number ' + (i + 1))),
   uniform: [R('Install', 'Getting started', 'guide', '/docs/getting-started/install', 'Install Tidewater'), R('Quick start', 'Getting started', 'guide', '/docs/getting-started/quick-start', 'Sync once')],
 };
 
@@ -475,6 +476,23 @@ await p.context().close();
 p = await open({ ping: false, search: false });
 ok(await go(p, '/docs') === 200 && await count(p, 'main .hm-card') > 0, '/docs: archive lists the docs as cards');
 ok(await go(p, '/changelog') === 200 && await count(p, 'main .kw-page__title') === 1, '/changelog: plain page keeps the theme layout');
+await p.context().close();
+
+// phone: 10 results must scroll inside the dialog and keep "All results" in reach
+p = await open({ w: 390, h: 667, ping: 'ok', search: 'ten' });
+await go(p, '/docs/configuration');
+await arm(p);
+await p.locator('.kw-ibtn--search').click();
+await p.waitForSelector('#kw-search[open]');
+await p.keyboard.type('sync');
+await p.waitForFunction(() => document.querySelectorAll('.kw-dlg__r').length === 10);
+ok(await p.evaluate(() => getComputedStyle(document.getElementById('kw-search')).display) === 'flex', 'dialog 390: open dialog is a flex column');
+await p.locator('.kw-dlg__r').nth(9).scrollIntoViewIfNeeded();
+const inside = (sel, within) => p.evaluate(([a, b]) => { const r = document.querySelector(a).getBoundingClientRect(), c = document.querySelector(b).getBoundingClientRect(); return r.top >= c.top - 1 && r.bottom <= c.bottom + 1; }, [sel, within]);
+ok(await p.evaluate(() => { const l = [...document.querySelectorAll('.kw-dlg__r')].at(-1).getBoundingClientRect(), c = document.querySelector('.kw-dlg__res').getBoundingClientRect(); return l.bottom <= c.bottom + 1; }), 'dialog 390: 10th result scrolls into view');
+ok(await p.evaluate(() => { const r = document.querySelector('.kw-dlg__res'); return r.scrollHeight > r.clientHeight && r.scrollTop > 0 && document.getElementById('kw-search').scrollTop === 0; }), 'dialog 390: the results list itself scrolls (bounded height, dialog does not)');
+ok(await inside('.kw-dlg__all', '#kw-search'), 'dialog 390: All results link is inside the dialog');
+await shot(p, 'dialog-390-ten', false);
 await p.context().close();
 
 // ---- 8. contrast, light (ISC-16) ----
