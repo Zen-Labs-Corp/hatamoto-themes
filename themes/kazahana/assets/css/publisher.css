@@ -1,0 +1,45 @@
+/* Kazahana 1.2.0 publisher extension: editor blocks, cut and gate, members
+   sections, episodes, author, months. The engine bundles assets/css/*.css
+   sorted, so this loads after kazahana.css on every page and reuses its
+   tokens. Own classes are kz-*; the editor's blocks keep the engine's hm-*
+   names (markup is the engine's, only the look is ours). */
+
+/* ---- editor blocks inside .kz-prose ---- */
+.kz-prose figure { margin: 2rem 0; }
+.kz-prose figcaption { margin-block-start: .5rem; font-size: .85rem; color: var(--kz-muted); }
+
+/* pull quote: wins over the plain .kz-prose blockquote by specificity */
+.kz-prose blockquote.hm-pullquote { margin: 2.4rem 0 2.4rem -4rem; padding: .2rem 0 .2rem 1.6rem; border: 0; border-inline-start: 4px solid var(--kz-primary); border-radius: 0; background: none; color: var(--hm-text); font: italic 500 clamp(1.5rem, 3vw, 2.1rem)/1.22 var(--hm-font-heading); }
+.kz-prose blockquote.hm-pullquote p { margin: 0; font: inherit; }
+.kz-prose .hm-pullquote cite { display: block; margin-block-start: .8rem; font: normal 600 .75rem/1 var(--kz-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--kz-muted); }
+
+/* footnotes: the reference in the text, the list at the end */
+.kz-prose .hm-fn-ref a { padding: .1rem .2rem; font: 600 .7rem/1 var(--hm-font); color: var(--kz-primary-text); text-decoration: none; }
+.kz-prose .hm-fn-ref a:hover { text-decoration: underline; }
+.kz-prose ol.hm-footnotes { margin: 3rem 0 0; padding: 1rem 0 0 1.3rem; border-block-start: 1px solid var(--hm-text); font-size: .92rem; line-height: 1.55; color: var(--kz-muted); }
+.kz-prose .hm-footnotes li { margin-block-end: .5rem; }
+.kz-prose .hm-footnotes li:target, .kz-prose .hm-fn-ref a:target { background: color-mix(in srgb, var(--kz-primary) 12%, transparent); }
+.kz-prose .hm-fn-back { margin-inline-start: .3rem; font-size: .8rem; }
+
+/* gallery: 2, 3 or 4 pictures */
+.kz-prose .hm-gallery { display: grid; gap: .5rem; }
+.kz-prose .hm-gallery--2 { grid-template-columns: 1fr 1fr; }
+.kz-prose .hm-gallery--3 { grid-template-columns: 2fr 1fr 1fr; }
+.kz-prose .hm-gallery--4 { grid-template-columns: repeat(2, 1fr); }
+.kz-prose .hm-gallery > figure { margin: 0; min-inline-size: 0; }
+.kz-prose .hm-gallery img { display: block; inline-size: 100%; block-size: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--hm-radius-sm); }
+
+/* audio and file: native controls, a plain link */
+.kz-prose .hm-audio { padding: 1rem 1.1rem; border: 1px solid var(--kz-line); border-radius: var(--hm-radius-md); background: var(--kz-surface); }
+.kz-prose .hm-audio audio { display: block; inline-size: 100%; min-block-size: 2.75rem; }
+.kz-prose p.hm-file { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1rem; margin: 2rem 0; padding: .9rem 1.1rem; border: 1px solid var(--kz-line); border-inline-start: 4px solid var(--kz-primary); border-radius: var(--hm-radius-sm); background: var(--kz-surface); }
+.kz-prose .hm-file a { font-weight: 600; }
+.kz-prose .hm-file span { color: var(--kz-muted); font-size: .9rem; }
+
+@media (max-width: 900px) {
+  .kz-prose blockquote.hm-pullquote { margin-inline-start: 0; }
+}
+@media (max-width: 600px) {
+  .kz-prose .hm-gallery--3, .kz-prose .hm-gallery--4 { grid-template-columns: 1fr 1fr; }
+  .kz-prose .hm-gallery--3 > figure:first-child { grid-column: span 2; }
+}

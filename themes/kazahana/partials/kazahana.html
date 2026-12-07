@@ -25,8 +25,8 @@
 {{if .Thumb}}{{with $it.Image}}<a class="kz-row__thumb" href="{{$it.URL}}" tabindex="-1" aria-hidden="true"><img src="{{imgsrc .}}"{{with srcset .}} srcset="{{.}}" sizes="120px"{{end}} alt="" loading="lazy" decoding="async"></a>{{else}}<span class="kz-row__thumb kz-row__thumb--none" aria-hidden="true"></span>{{end}}{{end}}</article>{{end}}
 {{/* kz-pagehead: the top of a listing page, with the one h1. dict "Eyebrow" "" "Title" "" "Lede" "" "Total" .Pagination */}}
 {{define "kz-pagehead"}}<header class="kz-pagehead"><div><p class="kz-eyebrow">{{.Eyebrow}}</p><h1>{{.Title}}</h1>{{with .Lede}}<p class="kz-pagehead__lede">{{.}}</p>{{end}}</div>{{with .Total}}{{if .Total}}<p class="kz-pagehead__count">{{template "kz-count" dict "N" .Total}}</p>{{end}}{{end}}</header>{{end}}
-{{/* kz-count: "3 notes". dict "N" 3 */}}
-{{define "kz-count"}}{{.N}} {{if eq .N 1}}note{{else}}notes{{end}}{{end}}
+{{/* kz-count: "3 notes"; optional nouns "One" and "Many" ("1 episode"). dict "N" 3 */}}
+{{define "kz-count"}}{{.N}} {{if eq .N 1}}{{default "note" .One}}{{else}}{{default "notes" .Many}}{{end}}{{end}}
 {{/* kz-filter: the "All" + topics bar of a listing; the current one is filled. dict "Cats" (terms) "Path" "" "Archive" "" */}}
 {{define "kz-filter"}}{{if .Cats}}<nav class="kz-chips kz-filter" aria-label="Filter by topic"><a class="kz-chip" href="{{cta .Archive}}"{{if eq .Path .Archive}} aria-current="page"{{end}}>All</a>{{template "kz-topics" dict "Cats" .Cats "Path" .Path "Class" "kz-chip"}}</nav>{{end}}{{end}}
 {{/* kz-list: rows, the pager and the empty state of a listing. dict "Root" . "Empty" "" */}}
@@ -34,3 +34,10 @@
 {{template "kz-pager" dict "Pg" .Root.Pagination}}{{else}}<p class="kz-empty">{{.Empty}}</p>{{end}}{{end}}
 {{/* kz-pager: Newer / "Page x of y" / Older, only with more than one page. dict "Pg" .Pagination */}}
 {{define "kz-pager"}}{{with .Pg}}{{if gt .TotalPages 1}}<nav class="kz-pager" aria-label="Pagination">{{if .HasPrev}}<a class="kz-more" rel="prev" href="{{.PrevURL}}"><span aria-hidden="true">&larr;</span> Newer</a>{{else}}<span></span>{{end}}<span class="kz-pager__of">Page {{.Page}} of {{.TotalPages}}</span>{{if .HasNext}}<a class="kz-more" rel="next" href="{{.NextURL}}">Older <span aria-hidden="true">&rarr;</span></a>{{else}}<span></span>{{end}}</nav>{{end}}{{end}}{{end}}
+
+{{/* kz-access: the Paid / Members tag of an entry or card, nothing when public or when "access" is not a map. dict "A" .Attrs */}}
+{{define "kz-access"}}{{$l := ""}}{{with .A}}{{with .access}}{{if eq (printf "%T" .) "map[string]interface {}"}}{{$l = printf "%v" .level}}{{end}}{{end}}{{end}}{{if or (eq $l "paid") (eq $l "tiers")}}<span class="kz-tag kz-tag--paid">{{template "kz-lock"}}Paid</span>{{else if eq $l "members"}}<span class="kz-tag kz-tag--mem">Members</span>{{end}}{{end}}
+{{/* kz-lock: a drawn padlock, decorative */}}
+{{define "kz-lock"}}<svg class="kz-lock" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M6 10V8a6 6 0 1 1 12 0v2h1v11H5V10zm2 0h8V8a4 4 0 1 0-8 0z"/></svg>{{end}}
+{{/* kz-dur: an episode length from integer seconds: "38 min", "1 h 5 min", "45 s". dict "S" .Attrs.duration */}}
+{{define "kz-dur"}}{{$s := atoi .S}}{{if gt $s 0}}<time datetime="PT{{$s}}S">{{if ge $s 3600}}{{div $s 3600}} h {{mod (div $s 60) 60}} min{{else if ge $s 60}}{{div $s 60}} min{{else}}{{$s}} s{{end}}</time>{{end}}{{end}}
