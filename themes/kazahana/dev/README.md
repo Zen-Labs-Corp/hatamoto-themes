@@ -5,4 +5,20 @@ Development files, never packaged.
 - `seed.json` (optional): replaces `site-types/<type>/seed.json` for this theme
   in `scripts/dev-site.sh`. Same format, see `site-types/README.md`.
 - `site-type`: one line, the site type the theme is checked against
-  (`business`, `blog`, `portfolio`, `docs`, `landing`, `restaurant`).
+  (`business`, `blog`, `portfolio`, `docs`, `landing`, `restaurant`,
+  `publisher`).
+
+## Dev seed
+
+`seed.json` is the publisher seed with the home page's builder sections
+removed and `show_intro` off, so the shots and the registry screenshot show
+the theme's own front page (mast line, lead story, section rows, signup band).
+The photos are the publisher seed's: `scripts/dev-site.sh` passes
+`SEED_MEDIA_DIR=site-types/publisher` (a theme folder holds no symlinks).
+Regenerate:
+
+```sh
+jq '.pages |= map(if .home then del(.sections) else . end)
+    | .theme_settings = {"kazahana": {"show_intro": false}}' \
+  site-types/publisher/seed.json > themes/kazahana/dev/seed.json
+```
