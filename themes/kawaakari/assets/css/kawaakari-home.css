@@ -1,0 +1,39 @@
+/* Kawaakari home: hero, search, path cards (the features section) and "Browse by section".
+   Core section markup is restyled, never replaced, so builder markers stay intact. */
+
+.kw-home { overflow-x: clip; }
+.kw-home .hm-section--hero { position: relative; padding-block: clamp(3rem, 8vw, 5.5rem) 1.5rem; }
+.kw-home .hm-section--hero::before { content: ""; position: absolute; inset: 0 0 auto; height: 100%; z-index: -1; background: radial-gradient(60% 70% at 50% 0%, var(--kw-accent-glow), transparent 70%); opacity: .55; pointer-events: none; }
+.kw-home .hm-hero__body { max-width: 52rem; }
+.kw-home .hm-hero__eyebrow { display: inline-block; margin: 0 0 20px; padding: 4px 12px; border: 1px solid var(--kw-line); border-radius: 999px; background: var(--kw-paper-2); font: 600 12px var(--kw-mono); letter-spacing: .04em; text-transform: none; color: var(--kw-ink-2); }
+.kw-home .hm-hero__headline { max-width: 18ch; font-family: var(--hm-font-heading); font-size: clamp(2.5rem, 7vw, var(--kw-fs-6)); line-height: 1.04; letter-spacing: -.04em; font-weight: 650; color: var(--kw-ink); overflow-wrap: anywhere; }
+.kw-home .hm-hero__subheadline { max-width: 40rem; margin-top: 18px; font-size: 19px; line-height: 1.55; color: var(--kw-ink-2); }
+.kw-home .hm-hero__chip { display: block; max-width: 100%; margin: 28px auto 0; padding: 12px 18px; overflow-x: auto; border: 1px solid var(--kw-inkblock-line); border-radius: var(--hm-radius-lg); background: var(--kw-inkblock); color: var(--kw-inkblock-text); font: 500 14px var(--kw-mono); text-align: left; white-space: pre; }
+.kw-home .hm-hero__chip::before { content: "$ "; color: var(--kw-ink-4); }
+
+.kw-home__search { max-width: 36rem; margin: 0 auto; padding: 8px var(--kw-gap) 0; text-align: center; }
+.kw-sf--big { height: 52px; padding: 0 14px 0 16px; border-radius: var(--hm-radius-lg); font-size: 16px; background: var(--kw-paper); box-shadow: 0 1px 2px rgba(13, 17, 23, .04), 0 12px 32px -16px rgba(13, 17, 23, .18); }
+.kw-quick { margin: 14px 0 0; font-size: 13.5px; color: var(--kw-ink-3); }
+.kw-quick a { margin-left: 12px; color: var(--kw-ink-2); text-decoration: none; }
+.kw-quick a:hover { color: var(--kw-ink); text-decoration: underline; }
+
+/* path cards: the seeded features section, numbered by CSS */
+.kw-home .hm-features { counter-reset: kw-path; padding-block: clamp(2rem, 5vw, 3.5rem) 0; }
+.kw-home .hm-features__list { gap: 16px; border: 0; background: none; }
+.kw-home .hm-features__item { position: relative; counter-increment: kw-path; padding: 22px 22px 24px; border: 1px solid var(--kw-line); border-radius: var(--hm-radius-lg); background: var(--kw-paper); }
+.kw-home .hm-features__item:hover, .kw-home .hm-features__item:focus-within { background: var(--kw-paper-2); border-color: var(--kw-ink-4); }
+.kw-home .hm-features__item::before { content: counter(kw-path, decimal-leading-zero); display: block; margin-bottom: 14px; font: 600 12px var(--kw-mono); letter-spacing: .08em; color: var(--kw-accent-ink); }
+.kw-home .hm-features__title { margin: 0 0 6px; font-family: var(--hm-font-heading); font-size: 18px; letter-spacing: -.01em; color: var(--kw-ink); overflow-wrap: anywhere; }
+.kw-home .hm-features__description { margin: 0 0 12px; font-size: 14.5px; color: var(--kw-ink-2); }
+.kw-home .hm-features__link { color: var(--kw-accent-ink); font-size: 14px; }
+.kw-home .hm-features__link::after { content: ""; position: absolute; inset: 0; }
+
+/* browse by section: bordered grid with counts */
+.kw-secs { max-width: 75rem; margin: clamp(2.5rem, 6vw, 4rem) auto 0; padding-inline: var(--kw-gap); }
+.kw-secs__label { margin: 0 0 14px; font: 600 11.5px var(--kw-mono); letter-spacing: .09em; text-transform: uppercase; color: var(--kw-ink-3); }
+.kw-secs ul { display: grid; grid-template-columns: 1fr; gap: 1px; margin: 0; padding: 0; list-style: none; overflow: hidden; border: 1px solid var(--kw-line); border-radius: var(--hm-radius-lg); background: var(--kw-line); }
+.kw-secs a { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 64px; padding: 16px 20px; background: var(--kw-paper); color: var(--kw-ink); text-decoration: none; }
+.kw-secs a:hover { background: var(--kw-paper-2); }
+.kw-secs b { font-weight: 600; overflow-wrap: anywhere; }
+.kw-secs span { flex: none; padding: 1px 9px; border: 1px solid var(--kw-line); border-radius: 999px; font: 600 12px var(--kw-mono); color: var(--kw-ink-3); }
+@media (min-width: 60rem) { .kw-secs ul { grid-template-columns: repeat(3, 1fr); } }
