@@ -15,8 +15,23 @@
    "name": "Doc",
    "like": "page",
    "settings": {
-    "url_pattern": "/docs/{slug}",
-    "archive_path": "/docs"
+    "url_pattern": "/docs/{path}",
+    "archive_path": "/docs",
+    "archive_title": "Documentation",
+    "archive_crumb_label": "Docs",
+    "section_pages": true,
+    "sitemap_group": "docs",
+    "schema_org_type": "Article",
+    "editor": "post"
+   },
+   "schema": {
+    "properties": {
+     "source_path": {
+      "type": "string",
+      "title": "Source path",
+      "x-hm-field": "plaintext"
+     }
+    }
    }
   }
  ],
@@ -56,19 +71,25 @@
        {
         "title": "Guides",
         "description": "Configuration, conflicts and everyday tasks.",
-        "link": "/docs/guides",
+        "link": "/docs/configuration",
         "linkText": "Read"
        },
        {
         "title": "Reference",
         "description": "Every command, flag and setting.",
-        "link": "/docs/reference",
+        "link": "/docs/cli",
         "linkText": "Look up"
        }
       ]
      }
     }
    ]
+  },
+  {
+   "name": "Changelog",
+   "slug": "changelog",
+   "description": "What changed in each Tidewater release, newest first.",
+   "content": "<p>Release notes for the Tidewater file sync tool, newest first.</p><h2>2.4.0</h2><p>Faster scans and safer conflict handling.</p><ul><li>Added the <code>--dry-run</code> flag to <code>tidewater sync</code>.</li><li>Conflict copies now keep the original modification time.</li><li>Scans of large folders are about twice as fast on spinning disks.</li></ul><h2>2.3.1</h2><p>A small fix release.</p><ul><li>Fixed a crash when a watched folder was removed during a sync.</li><li>The daemon no longer logs the remote token at debug level.</li></ul><h2>2.3.0</h2><p>Backups arrive.</p><ul><li>Added <code>tidewater snapshot</code> and <code>tidewater restore</code>.</li><li>Added the <code>backup.keep</code> setting.</li><li>Deprecated the <code>--legacy-scan</code> flag.</li></ul>"
   }
  ],
  "entries": {
@@ -76,56 +97,91 @@
    {
     "name": "Overview",
     "slug": "overview",
-    "description": "What Tidewater is and what it is for.",
-    "content": "<p>What Tidewater is and what it is for.</p><h2>Before you begin</h2><p>You need Tidewater 2.0 or later. Check with <code>tidewater --version</code>.</p><h2>Steps</h2><ol><li>Open a terminal.</li><li>Run the command below.</li><li>Check the output.</li></ol><pre><code>tidewater sync ~/Documents /mnt/backup --watch</code></pre><h3>Options</h3><table><thead><tr><th>Flag</th><th>Default</th><th>Meaning</th></tr></thead><tbody><tr><td><code>--watch</code></td><td>off</td><td>keep running and sync on every change</td></tr><tr><td><code>--dry-run</code></td><td>off</td><td>show what would change</td></tr></tbody></table><blockquote><p>Note: a sync never deletes a file that changed on both sides; see Conflicts.</p></blockquote><h2 id=\"next-steps\">Next steps</h2><ul class=\"hm-next-steps\"><li><a href=\"/docs/configuration\">Configuration</a></li><li><a href=\"/docs/conflicts\">Conflicts</a></li></ul>"
-   },
-   {
-    "name": "Install",
-    "slug": "install",
-    "description": "Install the command line tool on macOS, Linux or Windows.",
-    "content": "<p>Install the command line tool on macOS, Linux or Windows.</p><h2>Before you begin</h2><p>You need Tidewater 2.0 or later. Check with <code>tidewater --version</code>.</p><h2>Steps</h2><ol><li>Open a terminal.</li><li>Run the command below.</li><li>Check the output.</li></ol><pre><code>tidewater sync ~/Documents /mnt/backup --watch</code></pre><h3>Options</h3><table><thead><tr><th>Flag</th><th>Default</th><th>Meaning</th></tr></thead><tbody><tr><td><code>--watch</code></td><td>off</td><td>keep running and sync on every change</td></tr><tr><td><code>--dry-run</code></td><td>off</td><td>show what would change</td></tr></tbody></table><blockquote><p>Note: a sync never deletes a file that changed on both sides; see Conflicts.</p></blockquote><h2 id=\"next-steps\">Next steps</h2><ul class=\"hm-next-steps\"><li><a href=\"/docs/configuration\">Configuration</a></li><li><a href=\"/docs/conflicts\">Conflicts</a></li></ul>"
-   },
-   {
-    "name": "Quick start",
-    "slug": "quick-start",
-    "description": "Sync your first two folders in five minutes.",
-    "content": "<p>Sync your first two folders in five minutes.</p><h2>Before you begin</h2><p>You need Tidewater 2.0 or later. Check with <code>tidewater --version</code>.</p><h2>Steps</h2><ol><li>Open a terminal.</li><li>Run the command below.</li><li>Check the output.</li></ol><pre><code>tidewater sync ~/Documents /mnt/backup --watch</code></pre><h3>Options</h3><table><thead><tr><th>Flag</th><th>Default</th><th>Meaning</th></tr></thead><tbody><tr><td><code>--watch</code></td><td>off</td><td>keep running and sync on every change</td></tr><tr><td><code>--dry-run</code></td><td>off</td><td>show what would change</td></tr></tbody></table><blockquote><p>Note: a sync never deletes a file that changed on both sides; see Conflicts.</p></blockquote><h2 id=\"next-steps\">Next steps</h2><ul class=\"hm-next-steps\"><li><a href=\"/docs/configuration\">Configuration</a></li><li><a href=\"/docs/conflicts\">Conflicts</a></li></ul>"
+    "description": "What Tidewater is and how a sync works from start to finish.",
+    "attributes": {
+     "source_path": "docs/overview.md"
+    },
+    "content": "<p>Tidewater is a small command line tool that keeps two folders identical. It can sync a folder between your laptop and a server, or between two disks, and it never needs an account or a hosted service.</p><p>This documentation covers installing the tool, writing a configuration file, handling conflicts and restoring files from a snapshot. If you are new, start with the getting started section, then read the configuration guide.</p><div class=\"hm-callout hm-callout--note\"><p class=\"hm-callout__title\">Note</p><p>These pages describe Tidewater 2.4. Older releases may not support every flag listed in the reference.</p></div><p>Every sync follows the same three steps. Tidewater scans both sides, compares the results and copies what is missing.</p><figure class=\"hm-code\"><figcaption class=\"hm-code__title\">first-sync.sh</figcaption><pre><code class=\"language-bash\">tidewater sync ~/Photos backup.example.com:/srv/photos\n</code></pre></figure><p>Run the same command again and Tidewater reports that nothing changed. That is the whole idea.</p>"
    },
    {
     "name": "Getting started",
     "slug": "getting-started",
-    "description": "Install Tidewater and run your first sync.",
-    "content": "<p>Install Tidewater and run your first sync.</p><h2>Before you begin</h2><p>You need Tidewater 2.0 or later. Check with <code>tidewater --version</code>.</p><h2>Steps</h2><ol><li>Open a terminal.</li><li>Run the command below.</li><li>Check the output.</li></ol><pre><code>tidewater sync ~/Documents /mnt/backup --watch</code></pre><h3>Options</h3><table><thead><tr><th>Flag</th><th>Default</th><th>Meaning</th></tr></thead><tbody><tr><td><code>--watch</code></td><td>off</td><td>keep running and sync on every change</td></tr><tr><td><code>--dry-run</code></td><td>off</td><td>show what would change</td></tr></tbody></table><blockquote><p>Note: a sync never deletes a file that changed on both sides; see Conflicts.</p></blockquote><h2 id=\"next-steps\">Next steps</h2><ul class=\"hm-next-steps\"><li><a href=\"/docs/configuration\">Configuration</a></li><li><a href=\"/docs/conflicts\">Conflicts</a></li></ul>"
+    "description": "Install Tidewater and run your first sync in a few minutes.",
+    "attributes": {
+     "source_path": "docs/getting-started/index.md"
+    },
+    "content": "<p>This section takes you from nothing to a working sync in a few minutes. You need a terminal and two folders you want to keep identical.</p><p>Install the tool first, then follow the quick start to run your first sync.</p>"
+   },
+   {
+    "name": "Install",
+    "slug": "install",
+    "parent": "getting-started",
+    "description": "Install the Tidewater sync tool with a package manager and verify it.",
+    "attributes": {
+     "source_path": "docs/getting-started/install.md"
+    },
+    "content": "<p>Tidewater ships as a single binary. Pick the method that matches your system, then check the version to confirm the sync tool is on your path.</p><h2>Package managers</h2><figure class=\"hm-code\"><figcaption class=\"hm-code__title\">install.sh</figcaption><pre><code class=\"language-bash\">brew install tidewater\n# or, on Debian and Ubuntu\nsudo apt install tidewater</code></pre></figure><p>Both packages install the <code>tidewater</code> command and a manual page.</p><h2>Check the install</h2><figure class=\"hm-code\"><figcaption class=\"hm-code__title\">verify.sh</figcaption><pre><code class=\"language-bash\">tidewater version\n# tidewater 2.4.0</code></pre></figure><p>If the command is not found, open a new terminal so your shell reloads its path.</p>"
+   },
+   {
+    "name": "Quick start",
+    "slug": "quick-start",
+    "parent": "getting-started",
+    "description": "Create two folders and run a first sync between them.",
+    "attributes": {
+     "source_path": "docs/getting-started/quick-start.md"
+    },
+    "content": "<p>This walk through creates a folder pair and runs a first sync between them. It takes about two minutes.</p><h2>Create a pair</h2><p>Make a source folder with a file in it, and an empty target folder.</p><figure class=\"hm-code\"><figcaption class=\"hm-code__title\">setup.sh</figcaption><pre><code class=\"language-bash\">mkdir -p ~/demo/source ~/demo/target\necho hello &gt; ~/demo/source/note.txt</code></pre></figure><div class=\"hm-callout hm-callout--tip\"><p class=\"hm-callout__title\">Tip</p><p>Use a folder you can afford to lose while you learn. Tidewater never deletes without telling you, but practice is cheap.</p></div><h2>Run the sync</h2><figure class=\"hm-code\"><figcaption class=\"hm-code__title\">run.sh</figcaption><pre><code class=\"language-bash\">tidewater sync ~/demo/source ~/demo/target\n# 1 file copied, 0 conflicts</code></pre></figure><p>Open the target folder and you will find the same file. Next, read the configuration guide to make the sync repeatable.</p>"
    },
    {
     "name": "Configuration",
     "slug": "configuration",
-    "description": "Every setting in tidewater.toml, with its default.",
-    "content": "<p>Every setting in tidewater.toml, with its default.</p><h2>Before you begin</h2><p>You need Tidewater 2.0 or later. Check with <code>tidewater --version</code>.</p><h2>Steps</h2><ol><li>Open a terminal.</li><li>Run the command below.</li><li>Check the output.</li></ol><pre><code>tidewater sync ~/Documents /mnt/backup --watch</code></pre><h3>Options</h3><table><thead><tr><th>Flag</th><th>Default</th><th>Meaning</th></tr></thead><tbody><tr><td><code>--watch</code></td><td>off</td><td>keep running and sync on every change</td></tr><tr><td><code>--dry-run</code></td><td>off</td><td>show what would change</td></tr></tbody></table><blockquote><p>Note: a sync never deletes a file that changed on both sides; see Conflicts.</p></blockquote><h2 id=\"next-steps\">Next steps</h2><ul class=\"hm-next-steps\"><li><a href=\"/docs/configuration\">Configuration</a></li><li><a href=\"/docs/conflicts\">Conflicts</a></li></ul>"
+    "description": "Write a tidewater.yaml, ignore files, schedule a sync and add hooks.",
+    "attributes": {
+     "source_path": "docs/configuration.md"
+    },
+    "content": "<p>Tidewater reads one file named <code>tidewater.yaml</code>. Keep it next to the folder you sync, or point to it with <code>--config</code>. Every key is optional, and the defaults suit most laptops.</p><h2>The configuration file</h2><p>A minimal file names a source, a target and what to skip while the sync runs.</p><figure class=\"hm-code\"><figcaption class=\"hm-code__title\">tidewater.yaml</figcaption><pre><code class=\"language-yaml\">source: ~/Photos\ntarget: backup.example.com:/srv/photos\nignore:\n  - \"*.tmp\"\n  - .DS_Store\nschedule: every 15m\nconflict: keep-both\n</code></pre></figure><p>The full list of keys is in the <a href=\"/docs/settings\">settings reference</a>, and every flag is in the <a href=\"/docs/cli\">CLI reference</a>.</p><div class=\"hm-callout hm-callout--note\"><p class=\"hm-callout__title\">Note</p><p>Command line flags always win over the file, so you can try a change without editing it.</p></div><h3>Ignore rules</h3><p>Patterns in <code>ignore</code> use the same wildcards as your shell. A few common choices:</p><ul><li>Temporary files such as <code>*.tmp</code>.</li><li>System clutter such as <code>.DS_Store</code>.</li><li>Build output, which you can rebuild anywhere.</li></ul><div class=\"hm-callout hm-callout--tip\"><p class=\"hm-callout__title\">Tip</p><p>Run a dry sync first. It lists what would be copied and changes nothing.</p></div><figure class=\"hm-code\"><figcaption class=\"hm-code__title\">dry-run.sh</figcaption><pre><code class=\"language-bash\">tidewater sync --dry-run --config tidewater.yaml</code></pre></figure><h3>Schedules</h3><p>With a <code>schedule</code> set, the daemon repeats the sync for you. Start it once and leave it running.</p><pre><code class=\"language-bash\">tidewater daemon start\ntidewater daemon status</code></pre><h2>Hooks and extras</h2><p>A hook is a small program that Tidewater runs after each sync. Hooks can post a message, refresh an index or update a status page.</p><figure class=\"hm-code\"><figcaption class=\"hm-code__title\">hook.go</figcaption><pre><code class=\"language-go\">package main\n\nimport (\n\t\"fmt\"\n\t\"os\"\n)\n\n// Runs after every sync. Tidewater passes the number of copied files.\nfunc main() {\n\tcopied := os.Getenv(\"TIDEWATER_COPIED\")\n\tfmt.Printf(\"sync finished, %s files copied\\n\", copied)\n}\n</code></pre></figure><h3>A status widget</h3><p>If you publish a status page, this snippet shows the time of the last sync.</p><figure class=\"hm-code\"><figcaption class=\"hm-code__title\">status.html</figcaption><pre><code class=\"language-html\">&lt;p class=\"status\"&gt;\n  Last sync: &lt;time datetime=\"2026-12-07T09:30:00Z\"&gt;9:30&lt;/time&gt;\n&lt;/p&gt;</code></pre></figure><div class=\"hm-callout hm-callout--warning\"><p class=\"hm-callout__title\">Warning</p><p>A hook that exits with an error stops the schedule until you fix it. Test hooks by hand before you enable them.</p></div><div class=\"hm-callout hm-callout--danger\"><p class=\"hm-callout__title\">Danger</p><p>Never put a password in <code>tidewater.yaml</code>. Use an agent or a key file, because this file is often committed to version control.</p></div><h2>Next steps</h2><p>Read how Tidewater resolves clashes in the <a href=\"/docs/conflicts\">conflicts guide</a>, then set up <a href=\"/docs/backups\">backups</a> so that a bad sync can always be undone.</p>"
    },
    {
     "name": "Conflicts",
     "slug": "conflicts",
-    "description": "What happens when the same file changes in two places.",
-    "content": "<p>What happens when the same file changes in two places.</p><h2>Before you begin</h2><p>You need Tidewater 2.0 or later. Check with <code>tidewater --version</code>.</p><h2>Steps</h2><ol><li>Open a terminal.</li><li>Run the command below.</li><li>Check the output.</li></ol><pre><code>tidewater sync ~/Documents /mnt/backup --watch</code></pre><h3>Options</h3><table><thead><tr><th>Flag</th><th>Default</th><th>Meaning</th></tr></thead><tbody><tr><td><code>--watch</code></td><td>off</td><td>keep running and sync on every change</td></tr><tr><td><code>--dry-run</code></td><td>off</td><td>show what would change</td></tr></tbody></table><blockquote><p>Note: a sync never deletes a file that changed on both sides; see Conflicts.</p></blockquote><h2 id=\"next-steps\">Next steps</h2><ul class=\"hm-next-steps\"><li><a href=\"/docs/configuration\">Configuration</a></li><li><a href=\"/docs/conflicts\">Conflicts</a></li></ul>"
+    "description": "Choose what happens when a file changed on both sides of a sync.",
+    "attributes": {
+     "source_path": "docs/conflicts.md"
+    },
+    "content": "<p>A conflict happens when the same file changed on both sides since the last sync. Tidewater never guesses silently. It applies the rule you chose and tells you what it did.</p><h2>Conflict rules</h2><p>Set the rule with the <code>conflict</code> key or the <code>--conflict</code> flag. The default keeps both versions.</p><table><thead><tr><th>Rule</th><th>Behaviour</th></tr></thead><tbody><tr><td><code>keep-both</code></td><td>Keeps both files and renames the older one.</td></tr><tr><td><code>newest</code></td><td>Keeps the file with the later modification time.</td></tr><tr><td><code>source</code></td><td>Always keeps the version from the source folder.</td></tr><tr><td><code>ask</code></td><td>Stops and asks, which suits a manual sync.</td></tr></tbody></table><div class=\"hm-callout hm-callout--warning\"><p class=\"hm-callout__title\">Warning</p><p>The <code>newest</code> rule trusts your clocks. If two machines disagree about the time, a good file can lose.</p></div><h2>Finding conflicts</h2><p>List what is waiting after a sync:</p><figure class=\"hm-code\"><figcaption class=\"hm-code__title\">conflicts.sh</figcaption><pre><code class=\"language-bash\">tidewater conflicts list\ntidewater conflicts resolve --all --rule keep-both</code></pre></figure><div class=\"hm-callout hm-callout--danger\"><p class=\"hm-callout__title\">Danger</p><p>The <code>source</code> rule overwrites the target without a copy. Take a snapshot first if the target holds the only good version.</p></div><p>Back in the <a href=\"/docs/configuration\">configuration guide</a> you can set a default rule for each folder pair.</p>"
    },
    {
-    "name": "Guides",
-    "slug": "guides",
-    "description": "Task-based guides for everyday use.",
-    "content": "<p>Task-based guides for everyday use.</p><h2>Before you begin</h2><p>You need Tidewater 2.0 or later. Check with <code>tidewater --version</code>.</p><h2>Steps</h2><ol><li>Open a terminal.</li><li>Run the command below.</li><li>Check the output.</li></ol><pre><code>tidewater sync ~/Documents /mnt/backup --watch</code></pre><h3>Options</h3><table><thead><tr><th>Flag</th><th>Default</th><th>Meaning</th></tr></thead><tbody><tr><td><code>--watch</code></td><td>off</td><td>keep running and sync on every change</td></tr><tr><td><code>--dry-run</code></td><td>off</td><td>show what would change</td></tr></tbody></table><blockquote><p>Note: a sync never deletes a file that changed on both sides; see Conflicts.</p></blockquote><h2 id=\"next-steps\">Next steps</h2><ul class=\"hm-next-steps\"><li><a href=\"/docs/configuration\">Configuration</a></li><li><a href=\"/docs/conflicts\">Conflicts</a></li></ul>"
+    "name": "Backups and restore",
+    "slug": "backups",
+    "description": "Take snapshots during a sync and restore files after a mistake.",
+    "attributes": {
+     "source_path": "docs/backups.md"
+    },
+    "content": "<p>Every sync can leave a snapshot behind, so a mistake never costs you data. Snapshots are cheap because Tidewater stores only the files that changed since the last one.</p><h2>Taking snapshots</h2><div class=\"hm-callout hm-callout--note\"><p class=\"hm-callout__title\">Note</p><p>Snapshots live in a hidden folder inside the target. They count toward its disk space.</p></div><figure class=\"hm-code\"><figcaption class=\"hm-code__title\">snapshot.sh</figcaption><pre><code class=\"language-bash\">tidewater snapshot --label before-upgrade\ntidewater snapshot list</code></pre></figure><h2>Restoring</h2><p>Pick a snapshot from the list and restore it. Stop the daemon first so that no sync runs while files move.</p><figure class=\"hm-code\"><figcaption class=\"hm-code__title\">restore.sh</figcaption><pre><code class=\"language-bash\">tidewater daemon stop\ntidewater restore before-upgrade ~/Photos</code></pre></figure><h2>Keeping the right amount</h2><p>The <code>backup.keep</code> setting limits how many snapshots stay. Older ones are removed after each sync.</p><figure class=\"hm-code\"><figcaption class=\"hm-code__title\">tidewater.yaml</figcaption><pre><code class=\"language-yaml\">backup:\n  keep: 14\n  label: nightly\n</code></pre></figure>"
    },
    {
     "name": "CLI reference",
     "slug": "cli",
-    "description": "Every command and flag of the tidewater command.",
-    "content": "<p>Every command and flag of the tidewater command.</p><h2>Before you begin</h2><p>You need Tidewater 2.0 or later. Check with <code>tidewater --version</code>.</p><h2>Steps</h2><ol><li>Open a terminal.</li><li>Run the command below.</li><li>Check the output.</li></ol><pre><code>tidewater sync ~/Documents /mnt/backup --watch</code></pre><h3>Options</h3><table><thead><tr><th>Flag</th><th>Default</th><th>Meaning</th></tr></thead><tbody><tr><td><code>--watch</code></td><td>off</td><td>keep running and sync on every change</td></tr><tr><td><code>--dry-run</code></td><td>off</td><td>show what would change</td></tr></tbody></table><blockquote><p>Note: a sync never deletes a file that changed on both sides; see Conflicts.</p></blockquote><h2 id=\"next-steps\">Next steps</h2><ul class=\"hm-next-steps\"><li><a href=\"/docs/configuration\">Configuration</a></li><li><a href=\"/docs/conflicts\">Conflicts</a></li></ul>"
+    "description": "Every flag of the sync command with its default value.",
+    "attributes": {
+     "source_path": "docs/cli.md"
+    },
+    "content": "<p>Every flag of <code>tidewater sync</code>. Flags override the matching keys in your configuration file, so a one off sync never needs an edit.</p><table><thead><tr><th>Flag</th><th>Default</th><th>Description</th></tr></thead><tbody><tr><td><code>--config</code></td><td><code>tidewater.yaml</code></td><td>Path to the configuration file.</td></tr><tr><td><code>--dry-run</code></td><td>off</td><td>List what would change without copying.</td></tr><tr><td><code>--conflict</code></td><td><code>keep-both</code></td><td>Rule for files changed on both sides.</td></tr><tr><td><code>--ignore</code></td><td>none</td><td>Add an ignore pattern. Repeat for more.</td></tr><tr><td><code>--delete</code></td><td>off</td><td>Remove target files missing from the source.</td></tr><tr><td><code>--watch</code></td><td>off</td><td>Keep running and sync on every change.</td></tr><tr><td><code>--interval</code></td><td><code>15m</code></td><td>Time between scheduled syncs.</td></tr><tr><td><code>--jobs</code></td><td><code>4</code></td><td>Number of parallel file copies.</td></tr><tr><td><code>--limit</code></td><td>none</td><td>Cap bandwidth, for example 2MB/s.</td></tr><tr><td><code>--retries</code></td><td><code>3</code></td><td>Attempts before a copy is reported as failed.</td></tr><tr><td><code>--checksum</code></td><td>off</td><td>Compare contents instead of size and time.</td></tr><tr><td><code>--follow-links</code></td><td>off</td><td>Copy the target of a link, not the link.</td></tr><tr><td><code>--snapshot</code></td><td>off</td><td>Take a snapshot before the sync starts.</td></tr><tr><td><code>--quiet</code></td><td>off</td><td>Print only errors.</td></tr><tr><td><code>--verbose</code></td><td>off</td><td>Print every file as it is copied.</td></tr><tr><td><code>--log</code></td><td>none</td><td>Write the log to a file.</td></tr><tr><td><code>--no-color</code></td><td>off</td><td>Disable coloured output.</td></tr><tr><td><code>--version</code></td><td>none</td><td>Print the version and exit.</td></tr></tbody></table><p>Tidewater exits with 0 when the sync succeeds, 1 when some files failed to copy and 2 when the configuration is invalid.</p>"
    },
    {
-    "name": "Reference",
-    "slug": "reference",
-    "description": "The complete reference.",
-    "content": "<p>The complete reference.</p><h2>Before you begin</h2><p>You need Tidewater 2.0 or later. Check with <code>tidewater --version</code>.</p><h2>Steps</h2><ol><li>Open a terminal.</li><li>Run the command below.</li><li>Check the output.</li></ol><pre><code>tidewater sync ~/Documents /mnt/backup --watch</code></pre><h3>Options</h3><table><thead><tr><th>Flag</th><th>Default</th><th>Meaning</th></tr></thead><tbody><tr><td><code>--watch</code></td><td>off</td><td>keep running and sync on every change</td></tr><tr><td><code>--dry-run</code></td><td>off</td><td>show what would change</td></tr></tbody></table><blockquote><p>Note: a sync never deletes a file that changed on both sides; see Conflicts.</p></blockquote><h2 id=\"next-steps\">Next steps</h2><ul class=\"hm-next-steps\"><li><a href=\"/docs/configuration\">Configuration</a></li><li><a href=\"/docs/conflicts\">Conflicts</a></li></ul>"
+    "name": "Settings reference",
+    "slug": "settings",
+    "description": "Every key of the configuration file, grouped by purpose.",
+    "attributes": {
+     "source_path": "docs/settings.md"
+    },
+    "content": "<p>Every key of <code>tidewater.yaml</code>, grouped by what it controls. Defaults are shown in the tables.</p><h3>Folders</h3><table><thead><tr><th>Key</th><th>Default</th><th>Description</th></tr></thead><tbody><tr><td><code>source</code></td><td>none</td><td>Folder to read from.</td></tr><tr><td><code>target</code></td><td>none</td><td>Folder or remote to write to.</td></tr><tr><td><code>ignore</code></td><td>empty</td><td>List of patterns to skip.</td></tr></tbody></table><h3>Schedule</h3><table><thead><tr><th>Key</th><th>Default</th><th>Description</th></tr></thead><tbody><tr><td><code>schedule</code></td><td>off</td><td>How often the daemon runs a sync.</td></tr><tr><td><code>jobs</code></td><td><code>4</code></td><td>Parallel copies during one sync.</td></tr></tbody></table><h3>Backups</h3><table><thead><tr><th>Key</th><th>Default</th><th>Description</th></tr></thead><tbody><tr><td><code>backup.keep</code></td><td><code>7</code></td><td>Snapshots to keep.</td></tr><tr><td><code>backup.label</code></td><td>none</td><td>Label added to scheduled snapshots.</td></tr></tbody></table><p>See the <a href=\"/docs/backups\">backups guide</a> for how these keys work together during a sync.</p>"
+   },
+   {
+    "name": "Licence",
+    "slug": "licence",
+    "description": "The terms under which the sync tool and these pages are shared.",
+    "content": "<p>Tidewater is released under the Apache License, version 2.0. You may use, copy and share it, including for work, as long as you keep the notice with it.</p><p>The software is provided as it is, without any warranty. The authors are not liable for data lost during a sync, so keep a snapshot of anything you cannot replace.</p><p>These documentation pages are shared under the same terms. The full licence text is at https://www.example.org/licenses/tidewater.</p>"
    }
   ]
  },
@@ -141,7 +197,7 @@
    },
    {
     "label": "Changelog",
-    "url": "/changelog"
+    "page": "changelog"
    }
   ],
   "sidebar": [
@@ -164,28 +220,34 @@
     ]
    },
    {
-    "label": "Guides",
-    "page": "guides",
-    "children": [
-     {
-      "label": "Configuration",
-      "page": "configuration"
-     },
-     {
-      "label": "Conflicts",
-      "page": "conflicts"
-     }
-    ]
+    "label": "Guides"
    },
    {
-    "label": "Reference",
-    "page": "reference",
-    "children": [
-     {
-      "label": "CLI reference",
-      "page": "cli"
-     }
-    ]
+    "label": "Configuration",
+    "page": "configuration"
+   },
+   {
+    "label": "Conflicts",
+    "page": "conflicts"
+   },
+   {
+    "label": "Backups and restore",
+    "page": "backups"
+   },
+   {
+    "label": "Reference"
+   },
+   {
+    "label": "CLI reference",
+    "page": "cli"
+   },
+   {
+    "label": "Settings reference",
+    "page": "settings"
+   },
+   {
+    "label": "Licence",
+    "page": "licence"
    }
   ],
   "footer": [
@@ -196,10 +258,14 @@
    {
     "label": "CLI",
     "page": "cli"
+   },
+   {
+    "label": "Changelog",
+    "page": "changelog"
    }
   ]
  },
- "screenshot": "/docs/quick-start",
+ "screenshot": "/docs/configuration",
  "shots": [
   {
    "name": "home",
@@ -215,11 +281,19 @@
   },
   {
    "name": "article",
-   "path": "/docs/quick-start"
+   "path": "/docs/configuration"
   },
   {
    "name": "reference",
    "path": "/docs/cli"
+  },
+  {
+   "name": "no-headings",
+   "path": "/docs/licence"
+  },
+  {
+   "name": "changelog",
+   "path": "/changelog"
   },
   {
    "name": "search",
