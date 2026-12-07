@@ -1,4 +1,4 @@
-{{define "content"}}{{$q := query (dict "schema" "post" "limit" 12 "page" (pageNum .))}}{{$items := $q.Items}}{{$n := len $items}}{{$cats := terms "category" 8}}{{$arch := default "/blog" .Settings.archive_url}}{{$hero := false}}{{range .Blocks}}{{if or (eq .Type "hero") .Native}}{{$hero = true}}{{end}}{{end}}
+{{define "content"}}{{$q := query (dict "schema" "post" "limit" 12 "page" (pageNum .))}}{{$items := $q.Items}}{{$n := len $items}}{{$cats := terms "category" 8}}{{$arch := default "/blog" .Settings.archive_url}}{{$hero := false}}{{range .Blocks}}{{if or (eq .Type "hero") .Native}}{{$hero = true}}{{end}}{{end}}{{$site := .Site.Name}}{{$leadH1 := and (not $hero) (not .Settings.show_intro) (gt $n 0)}}{{$leadURL := ""}}{{with $items}}{{$leadURL = (index . 0).URL}}{{end}}{{$shown := 0}}{{range $ci, $c := $cats}}{{if lt $ci 4}}{{range (query (dict "schema" "post" "term" (printf "category:%s" $c.Slug) "limit" 4)).Items}}{{if ne .URL $leadURL}}{{$shown = add $shown 1}}{{end}}{{end}}{{end}}{{end}}
 {{/* a builder hero (or any native block) prints its own h1 and takes the intro's place; otherwise the intro carries the h1 */}}{{if and .Settings.show_intro (not $hero)}}<section class="kz-wrap"><div class="kz-intro">
 <div class="kz-intro__main">
 <h1 class="kz-intro__title">{{default .Site.Name .Site.Tagline}}</h1>
@@ -9,16 +9,17 @@
 <ul>{{range $i, $it := $items}}{{if lt $i 3}}<li>{{if not $it.PublishedAt.IsZero}}<time datetime="{{formatDate $it.PublishedAt "2006-01-02"}}">{{formatDate $it.PublishedAt "2 Jan"}}</time>{{else}}<span></span>{{end}}<a href="{{$it.URL}}">{{$it.Title}}</a></li>{{end}}
 {{end}}</ul></div>{{end}}
 </div></section>
-{{else if not $hero}}<h1 class="kz-sr">{{.Site.Name}}</h1>
+{{else if and (not $hero) (not $leadH1)}}<h1 class="kz-sr">{{.Site.Name}}</h1>
 {{end}}{{if or .Blocks (not .Settings.show_intro) (not .Body)}}{{template "page-body" .}}{{end}}
 <div class="kz-wrap">
+{{with $items}}{{$first := index . 0}}<p class="kz-mast">{{if not $first.PublishedAt.IsZero}}<span><b>Front page</b> &middot; <time datetime="{{formatDate $first.PublishedAt "2006-01-02"}}">{{formatDate $first.PublishedAt "2 January 2006"}}</time></span>{{else}}<span><b>Front page</b></span>{{end}}{{with $.Site.Tagline}}<span>{{.}}</span>{{end}}</p>{{end}}
 {{range $i, $it := $items}}{{if eq $i 0}}<article class="kz-lead{{if not $it.Image}} kz-lead--plain{{end}}">
 <div class="kz-lead__body">
-<p class="kz-eyebrow">{{with $it.Category}}<b>{{.}}</b> &middot; {{end}}Newest note</p>
-<h2 class="kz-lead__title"><a href="{{$it.URL}}">{{$it.Title}}</a></h2>
+<p class="kz-eyebrow">{{with $it.Category}}<b>{{.}}</b> &middot; {{end}}Lead story{{template "kz-access" dict "A" $it.Attrs}}</p>
+{{if $leadH1}}<h1 class="kz-lead__title">{{else}}<h2 class="kz-lead__title">{{end}}<a href="{{$it.URL}}">{{$it.Title}}</a>{{if $leadH1}}</h1>{{else}}</h2>{{end}}
 <div class="kz-meta">
 {{if or (not $it.PublishedAt.IsZero) $it.ReadingTime}}<p>{{if not $it.PublishedAt.IsZero}}<time datetime="{{formatDate $it.PublishedAt "2006-01-02"}}">{{formatDate $it.PublishedAt "2 January 2006"}}</time>{{else}}<span></span>{{end}}{{with $it.ReadingTime}}<span>{{.}} min read</span>{{end}}</p>
-{{end}}{{if or $it.Author $it.Category}}<p>{{with $it.Author}}<span>{{.}}</span>{{else}}<span></span>{{end}}{{with $it.Category}}<span>{{.}}</span>{{end}}</p>
+{{end}}{{if or $site $it.Author $it.Category}}<p><span>{{default $site $it.Author}}</span>{{with $it.Category}}<span>{{.}}</span>{{end}}</p>
 {{end}}</div>
 {{with $it.Excerpt}}<p class="kz-dek">{{.}}</p>{{end}}
 <a class="kz-more" href="{{$it.URL}}">Read the note <span aria-hidden="true">&rarr;</span></a>
@@ -26,15 +27,19 @@
 {{with $it.Image}}<figure class="kz-lead__media"><img src="{{imgsrc .}}"{{with srcset .}} srcset="{{.}}" sizes="(max-width: 900px) 100vw, 40vw"{{end}} alt="" fetchpriority="high"></figure>{{end}}
 </article>
 {{end}}{{end}}
-{{if gt $n 1}}<section aria-labelledby="hm-kz-recent-h">
+{{if $shown}}{{range $ci, $c := $cats}}{{if lt $ci 4}}{{$r := query (dict "schema" "post" "term" (printf "category:%s" $c.Slug) "limit" 4)}}{{$m := 0}}{{range $r.Items}}{{if ne .URL $leadURL}}{{$m = add $m 1}}{{end}}{{end}}{{if $m}}
+<section class="kz-secrow" aria-labelledby="hm-kz-sec-{{$c.Slug}}"><div class="kz-secrow__head"><p class="kz-eyebrow">Section</p><h2 id="hm-kz-sec-{{$c.Slug}}">{{$c.Name}}</h2>{{with $c.Description}}<p class="kz-secrow__about">{{.}}</p>{{end}}<a class="kz-more" href="{{$c.URL}}">All {{lower $c.Name}} <span aria-hidden="true">&rarr;</span></a></div>
+<ol>{{$k := 0}}{{range $r.Items}}{{if and (lt $k 3) (ne .URL $leadURL)}}{{$k = add $k 1}}<li><p class="kz-eyebrow">{{if not .PublishedAt.IsZero}}<time datetime="{{formatDate .PublishedAt "2006-01-02"}}">{{formatDate .PublishedAt "2 Jan"}}</time>{{end}}{{template "kz-access" dict "A" .Attrs}}</p><h3><a href="{{.URL}}">{{.Title}}</a></h3><small>{{default $site .Author}}{{with .ReadingTime}} &middot; {{.}} min{{end}}</small></li>{{end}}{{end}}</ol></section>
+{{end}}{{end}}{{end}}
+{{else if gt $n 1}}<section aria-labelledby="hm-kz-recent-h">
 <div class="kz-sh"><h2 id="hm-kz-recent-h">Recent notes</h2><a class="kz-more" href="{{cta $arch}}">All notes <span aria-hidden="true">&rarr;</span></a></div>
-<div class="kz-grid">{{range $i, $it := $items}}{{if and (ge $i 1) (le $i 3)}}{{template "kz-card" dict "Item" $it}}{{end}}{{end}}</div>
+<div class="kz-grid">{{range $i, $it := $items}}{{if and (ge $i 1) (le $i 3)}}{{template "kz-card" dict "Item" $it "Site" $site}}{{end}}{{end}}</div>
 </section>
 {{end}}{{if $items}}<div class="kz-band">
-<p class="kz-band__quote">Notes worth keeping, sent when they are written.</p>
-<div class="kz-signup"><h2>Get the next note</h2><p>Follow along by feed, or use the site's subscribe button.</p>{{template "kz-sub" dict "Root" . "Class" "kz-btn kz-btn--ink"}}</div>
+<div><h2>Get the next note</h2><p>New notes as they are published.</p></div>
+<div class="kz-band__act">{{template "kz-sub" dict "Root" . "Class" "kz-btn kz-btn--lg kz-btn--pine"}}</div>
 </div>
-{{end}}{{if gt $n 4}}<section aria-labelledby="hm-kz-archive-h">
+{{end}}{{if and (not $shown) (gt $n 4)}}<section aria-labelledby="hm-kz-archive-h">
 <div class="kz-sh"><h2 id="hm-kz-archive-h">From the archive</h2><a class="kz-more" href="{{cta $arch}}">Browse all <span aria-hidden="true">&rarr;</span></a></div>
 <div class="kz-list">{{range $i, $it := $items}}{{if ge $i 4}}{{template "kz-row" dict "Item" $it "Level" 3}}{{end}}{{end}}</div>
 </section>

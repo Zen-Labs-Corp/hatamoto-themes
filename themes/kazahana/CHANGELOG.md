@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.2.0
+
+- Home: a masthead line, the newest post as the lead story, a row per section (category) with its three latest posts, and a pine signup band that needs no plugin.
+- Posts: styles for footnotes, pull quotes, galleries, audio and file blocks; Paid and Members tags; the byline falls back to the site name when a post credits no person; author photos in the author row.
+- Members: the gate card at the cut (`members_gate`), the cut and the gated part, and the sign-up, sign-in, welcome, account and pricing sections of a members plugin follow the theme's type and colours, light and dark.
+- Podcast: an episode page with season and episode number, length, a native audio player when the episode has audio, and the transcript in a disclosure; an episode list with numbers and lengths.
+- Author pages with a photo or an initial; the post archive grouped by month.
+- New setting "Sign in and account links" (off by default).
+- Stronger focus ring, larger touch targets, contrast checked in light and dark.
+- The gate card and gated styles take effect on a Hatamoto core that renders gated entries; older cores ignore them.
+
 ## 1.1.0
 
 - Comments: when the owner turns comments on, posts and pages show the comment form and the thread

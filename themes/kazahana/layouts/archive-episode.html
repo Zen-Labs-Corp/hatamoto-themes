@@ -1,0 +1,8 @@
+{{/* The episode list: a big number, date and season, title, excerpt and the length. */}}
+{{define "content"}}<div class="kz-wrap kz-listing">
+{{template "kz-pagehead" dict "Eyebrow" "Podcast" "Title" .Page.Name "Lede" .Page.Description "Total" .Pagination "One" "episode" "Many" "episodes"}}
+{{if .Items}}<ol class="kz-eps">{{range .Items}}<li class="kz-eps__row"><p class="kz-eps__no">{{with .Attrs.episode_number}}<small>Ep<span class="kz-sr">isode</span></small> {{.}}{{end}}</p>
+<div><p class="kz-eyebrow">{{if not .PublishedAt.IsZero}}<time datetime="{{formatDate .PublishedAt "2006-01-02"}}">{{formatDate .PublishedAt "2 Jan 2006"}}</time>{{end}}{{with .Attrs.season}} &middot; Season {{.}}{{end}}</p><h2><a href="{{.URL}}">{{.Title}}</a></h2>{{with .Excerpt}}<p>{{.}}</p>{{end}}</div>
+{{with .Attrs.duration}}<p class="kz-eps__dur">{{template "kz-dur" dict "S" .}}</p>{{end}}</li>{{end}}</ol>
+{{template "kz-pager" dict "Pg" .Pagination}}{{else}}<p class="kz-empty">No episodes yet.</p>{{end}}
+</div>{{end}}

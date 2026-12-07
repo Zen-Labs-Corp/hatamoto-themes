@@ -1,0 +1,172 @@
+/* Kazahana 1.2.0 publisher extension: editor blocks, cut and gate, members
+   sections, episodes, author, months. The engine bundles assets/css/*.css
+   sorted, so this loads after kazahana.css on every page and reuses its
+   tokens. Own classes are kz-*; the editor's blocks keep the engine's hm-*
+   names (markup is the engine's, only the look is ours). */
+
+/* ---- editor blocks inside .kz-prose ---- */
+.kz-prose figure { margin: 2rem 0; }
+.kz-prose figcaption { margin-block-start: .5rem; font-size: .85rem; color: var(--kz-muted); }
+
+/* pull quote: wins over the plain .kz-prose blockquote by specificity */
+.kz-prose blockquote.hm-pullquote { margin: 2.4rem 0; padding: .2rem 0 .2rem 1.6rem; border: 0; border-inline-start: 4px solid var(--kz-primary); border-radius: 0; background: none; color: var(--hm-text); font: italic 500 clamp(1.5rem, 3vw, 2.1rem)/1.22 var(--hm-font-heading); }
+.kz-prose blockquote.hm-pullquote p { margin: 0; font: inherit; }
+.kz-prose .hm-pullquote cite { display: block; margin-block-start: .8rem; font: normal 600 .75rem/1 var(--kz-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--kz-muted); }
+
+/* footnotes: the reference in the text, the list at the end */
+.kz-prose .hm-fn-ref a { padding: .1rem .2rem; font: 600 .7rem/1 var(--hm-font); color: var(--kz-primary-text); text-decoration: none; }
+.kz-prose .hm-fn-ref a:hover { text-decoration: underline; }
+.kz-prose ol.hm-footnotes { margin: 3rem 0 0; padding: 1rem 0 0 1.3rem; border-block-start: 1px solid var(--hm-text); font-size: .92rem; line-height: 1.55; color: var(--kz-muted); }
+.kz-prose .hm-footnotes li { margin-block-end: .5rem; }
+.kz-prose .hm-footnotes li:target, .kz-prose .hm-fn-ref a:target { background: color-mix(in srgb, var(--kz-primary) 12%, transparent); }
+.kz-prose .hm-fn-back { margin-inline-start: .3rem; font-size: .8rem; }
+
+/* gallery: 2, 3 or 4 pictures */
+.kz-prose .hm-gallery { display: grid; gap: .5rem; }
+.kz-prose .hm-gallery--2 { grid-template-columns: 1fr 1fr; }
+.kz-prose .hm-gallery--3 { grid-template-columns: repeat(3, 1fr); }
+.kz-prose .hm-gallery--4 { grid-template-columns: repeat(2, 1fr); }
+.kz-prose .hm-gallery > figure { margin: 0; min-inline-size: 0; }
+.kz-prose .hm-gallery img { display: block; inline-size: 100%; block-size: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--hm-radius-sm); }
+
+/* audio and file: native controls, a plain link */
+.kz-prose .hm-audio { padding: 1rem 1.1rem; border: 1px solid var(--kz-line); border-radius: var(--hm-radius-md); background: var(--kz-surface); }
+.kz-prose .hm-audio audio { display: block; inline-size: 100%; min-block-size: 2.75rem; }
+.kz-prose p.hm-file { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1rem; margin: 2rem 0; padding: .9rem 1.1rem; border: 1px solid var(--kz-line); border-inline-start: 4px solid var(--kz-primary); border-radius: var(--hm-radius-sm); background: var(--kz-surface); }
+.kz-prose .hm-file a { font-weight: 600; }
+.kz-prose .hm-file span { color: var(--kz-muted); font-size: .9rem; }
+
+/* hang into the margin only where the sticky contents column is absent or wide */
+@media (min-width: 1280px) {
+  .kz-prose blockquote.hm-pullquote { margin-inline-start: -4rem; }
+  .kz-post:has(> .kz-toc) .kz-prose blockquote.hm-pullquote { margin-inline-start: 0; }
+}
+@media (max-width: 600px) {
+  .kz-prose .hm-gallery--3, .kz-prose .hm-gallery--4 { grid-template-columns: 1fr 1fr; }
+  .kz-prose .hm-gallery--3 > figure:first-child { grid-column: span 2; }
+}
+
+/* ---- cut and gate ---- */
+/* the cut is removed by the engine for a gated reader; seen only in previews */
+.kz-prose hr.hm-cut { inline-size: 6rem; block-size: 0; margin: 2.4rem auto; border: 0; border-block-start: 1px solid var(--kz-line); }
+.kz-prose .hm-gated { margin-block-start: 2rem; padding-block-start: 1.6rem; border-block-start: 3px double var(--kz-line); }
+/* the teaser fades into the gate card */
+.kz-prose > :has(+ .kz-gate) { position: relative; }
+.kz-prose > :has(+ .kz-gate)::after { content: ""; position: absolute; inset: auto 0 0; block-size: .5rem; background: linear-gradient(transparent, var(--hm-bg)); pointer-events: none; }
+.kz-gate { margin: 1rem 0 0; padding: clamp(1.3rem, 3vw, 2rem); border: 1px solid var(--hm-text); border-block-start: 6px solid var(--kz-primary); border-radius: var(--hm-radius-md); background: var(--kz-surface); }
+.kz-gate--members { border-block-start-color: var(--kz-gold); }
+.kz-gate p { margin: 0 0 1.2rem; color: var(--kz-muted); }
+.kz-gate .kz-gate__tag { margin: 0; }
+.kz-gate h2 { margin: .6rem 0 .5rem; font-size: var(--kz-step-3); line-height: 1.08; }
+.kz-gate__alt { margin: 1rem 0 0; font-size: var(--kz-step--1); }
+.kz-gate .kz-gate__alt { margin-block-end: 0; }
+.kz-gate__alt a { color: var(--hm-text); font-weight: 600; text-decoration-color: var(--kz-primary); text-underline-offset: 3px; }
+.kz-gate .kz-btn--red { color: var(--kz-primary-ink); }
+
+/* a photo avatar in the author box */
+.kz-ava--img { object-fit: cover; }
+
+/* ---- members sections (rendered by the members plugin, styled here) ----
+   The plugin prints an inline <style> after this sheet, with one-class
+   selectors on .hm-mb; the two- and three-class selectors below win without
+   !important. Members pages render in <main> with no .kz-wrap, so the
+   section gets its own side padding. */
+[class*="hm-section--members_"] { box-sizing: border-box; max-inline-size: var(--hm-container); margin-inline: auto; padding-inline: var(--kz-gap); }
+:is(.hm-section--members_signin, .hm-section--members_welcome, .hm-section--members_account) .hm-mb { max-inline-size: 30rem; margin-inline: auto; padding: clamp(1.4rem, 4vw, 2.4rem); border: 1px solid var(--kz-line); border-radius: var(--hm-radius-lg); background: var(--kz-surface); color: var(--hm-text); line-height: 1.55; }
+.hm-section--members_welcome .hm-mb { max-inline-size: 44rem; }
+[class*="hm-section--members_"] .hm-mb :is(h2, h3) { font-family: var(--hm-font-heading); font-weight: 500; line-height: 1.1; }
+[class*="hm-section--members_"] .hm-mb h2 { margin: 0 0 .6rem; font-size: var(--kz-step-3); }
+[class*="hm-section--members_"] .hm-mb h3 { margin: 1.5rem 0 .5rem; font-size: var(--kz-step-1); }
+[class*="hm-section--members_"] .hm-mb label { font-weight: 600; font-size: var(--kz-step--1); }
+[class*="hm-section--members_"] .hm-mb input[type="email"] { box-sizing: border-box; inline-size: 100%; max-inline-size: none; min-block-size: 2.75rem; padding: .8rem .9rem; border: 1px solid var(--kz-edge); border-radius: var(--hm-radius-sm); background: var(--kz-surface); color: var(--hm-text); font: inherit; }
+[class*="hm-section--members_"] .hm-mb input[type="checkbox"] { inline-size: 1.25rem; block-size: 1.25rem; margin-inline-end: .4rem; vertical-align: middle; accent-color: var(--kz-primary); }
+[class*="hm-section--members_"] .hm-mb button { min-block-size: 2.75rem; padding: .65rem 1.1rem; border: 1px solid var(--kz-primary); border-radius: var(--hm-radius-sm); background: var(--kz-primary); color: var(--kz-primary-ink); font: 600 .9rem/1 var(--hm-font); }
+[class*="hm-section--members_"] .hm-mb a { color: var(--hm-text); text-decoration-color: var(--kz-primary); text-underline-offset: 3px; }
+/* the plugin dims small print to .75, which fails AA */
+[class*="hm-section--members_"] .hm-mb small { color: var(--kz-muted); opacity: 1; }
+[class*="hm-section--members_"] .hm-mb-flash { border-color: var(--kz-line); border-inline-start: 4px solid var(--kz-primary); background: var(--kz-frost); color: var(--hm-text); }
+.hm-section--members_account .hm-mb ul { padding: 0; list-style: none; }
+.hm-section--members_account .hm-mb li { padding-block: .7rem; border-block-end: 1px solid var(--kz-line); }
+/* secondary buttons: remove, sign out */
+.hm-section--members_account .hm-mb li button, .hm-section--members_account .hm-mb form:last-child button { background: none; border-color: var(--kz-edge); color: var(--hm-text); }
+
+/* signup block: the same pine band as the front page */
+.hm-section--members_signup .hm-mb { max-inline-size: none; margin: 0; padding: clamp(1.6rem, 4vw, 3rem); border-radius: var(--hm-radius-lg); background: var(--kz-pine); color: var(--kz-pine-ink); }
+.hm-section--members_signup .hm-mb input[type="email"] { border-color: color-mix(in srgb, var(--kz-pine-ink) 45%, transparent); background: color-mix(in srgb, var(--kz-pine-ink) 10%, transparent); color: var(--kz-pine-ink); }
+.hm-section--members_signup .hm-mb button { border-color: var(--kz-pine-ink); background: var(--kz-pine-ink); color: var(--kz-pine); }
+.hm-section--members_signup .hm-mb small { color: var(--kz-pine-ink); opacity: .85; }
+.hm-section--members_signup :focus-visible { outline-color: var(--kz-pine-ink); }
+
+/* pricing: the markup is the plugin's; only the frame is styled until it ships */
+.hm-section--members_pricing { max-inline-size: 56rem; margin-inline: auto; }
+.hm-section--members_pricing :is(h2, h3) { font-family: var(--hm-font-heading); font-weight: 500; }
+.hm-section--members_pricing :is(a, button) { min-block-size: 2.75rem; }
+
+/* ---- episodes ---- */
+.kz-ep-hd { display: grid; grid-template-columns: minmax(0, 1fr) 20rem; gap: clamp(1.5rem, 4vw, 3rem); align-items: center; padding-block: 3rem 2rem; }
+.kz-ep-hd h1 { margin: .8rem 0; font-size: var(--kz-step-5); line-height: 1.03; letter-spacing: -.015em; overflow-wrap: anywhere; }
+.kz-ep-hd .kz-dek { margin: 0 0 1.4rem; }
+.kz-ep-hd .kz-byline { justify-content: flex-start; padding-inline: 0; }
+.kz-ep-hd__media { aspect-ratio: 1; margin: 0; overflow: hidden; border-radius: var(--hm-radius-md); background: var(--kz-frost); }
+.kz-ep-hd__media img { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; }
+/* native controls only: the page works without script */
+.kz-player { margin: 0; padding: 1.2rem; border-radius: var(--hm-radius-lg); background: var(--kz-pine); color: var(--kz-pine-ink); }
+.kz-player .kz-label { opacity: 1; }
+.kz-player audio { display: block; inline-size: 100%; min-block-size: 2.75rem; }
+.kz-player p { margin: .8rem 0 0; }
+.kz-player :focus-visible { outline-color: var(--kz-pine-ink); }
+.kz-player .kz-more { border-color: var(--kz-pine-ink); }
+.kz-ep__all { margin-block-start: 2rem; }
+.kz-tr { margin-block-start: 2rem; border: 1px solid var(--kz-line); border-radius: var(--hm-radius-md); background: var(--kz-surface); }
+.kz-tr summary { display: flex; align-items: center; min-block-size: 2.75rem; padding: .6rem 1.1rem; font-weight: 600; cursor: pointer; }
+.kz-tr__body { padding: 0 1.1rem 1rem; font-size: 1rem; }
+.kz-eps { margin: .6rem 0 0; padding: 0; list-style: none; }
+.kz-eps__row { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr) auto; gap: 1rem; align-items: start; padding-block: 1.2rem; border-block-end: 1px solid var(--kz-line); }
+.kz-eps__no { margin: 0; color: var(--kz-primary-text); font: italic 500 3rem/1 var(--hm-font-heading); }
+.kz-eps__no small { display: block; font: normal 600 .68rem/1 var(--kz-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--kz-muted); }
+.kz-eps__row h2 { margin: .3rem 0; font-size: 1.5rem; line-height: 1.2; overflow-wrap: anywhere; }
+.kz-eps__row h2 a { text-decoration: none; }
+.kz-eps__row p { margin: 0; color: var(--kz-muted); }
+.kz-eps__row .kz-eps__no { color: var(--kz-primary-text); }
+.kz-eps__dur { padding: .35rem .7rem; border: 1px solid var(--kz-edge); border-radius: 99px; font: 500 .8rem/1 var(--kz-mono); white-space: nowrap; }
+.kz-eps__row p.kz-eps__dur { color: var(--hm-text); }
+@media (max-width: 900px) {
+  .kz-ep-hd { grid-template-columns: minmax(0, 1fr); }
+  .kz-ep-hd__media { max-inline-size: 14rem; order: -1; }
+}
+@media (max-width: 600px) {
+  .kz-eps__row { grid-template-columns: 3.2rem minmax(0, 1fr); }
+  .kz-eps__dur { grid-column: 2; justify-self: start; }
+  .kz-eps__no { font-size: 2.4rem; }
+}
+
+/* ---- author page ---- */
+.kz-au { display: grid; grid-template-columns: 7rem minmax(0, 1fr) auto; gap: 1.5rem; align-items: start; padding-block-end: 1.4rem; border-block-end: 1px solid var(--hm-text); }
+.kz-au__ava { inline-size: 7rem; block-size: 7rem; border-radius: 50%; object-fit: cover; background: var(--kz-pine); }
+.kz-au__ava--initial { display: grid; place-items: center; color: var(--kz-pine-ink); font: italic 500 3rem/1 var(--hm-font-heading); }
+.kz-au h1 { margin: .35rem 0 .2rem; font-size: var(--kz-step-4); line-height: 1.02; overflow-wrap: anywhere; }
+.kz-au .kz-chips { margin: 1rem 0 0; padding: 0; list-style: none; }
+.kz-au .kz-pagehead__count { margin-block-start: .6rem; }
+
+/* ---- archive by month ---- */
+.kz-months { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: var(--kz-gap); margin-block-start: 1.2rem; }
+.kz-months__nav { position: sticky; inset-block-start: 1rem; align-self: start; }
+.kz-months__nav ol { margin: 0; padding: 0; list-style: none; border-inline-start: 1px solid var(--kz-line); }
+.kz-months__nav a { display: flex; justify-content: space-between; align-items: center; gap: .5rem; min-block-size: 2rem; padding: .2rem .8rem; font-size: .9rem; text-decoration: none; }
+.kz-months__nav a:hover { text-decoration: underline; }
+.kz-months__nav span { color: var(--kz-muted); font: 500 .75rem/1 var(--kz-mono); }
+.kz-months__h { margin: 1.6rem 0 .2rem; padding-block-end: .4rem; border-block-end: 1px solid var(--hm-text); font-size: var(--kz-step-2); line-height: 1.1; }
+.kz-months__groups > .kz-months__h:first-child { margin-block-start: 0; }
+.kz-months__groups { min-inline-size: 0; }
+@media (max-width: 900px) {
+  .kz-months { grid-template-columns: minmax(0, 1fr); }
+  .kz-months__nav { position: static; }
+  .kz-months__nav ol { display: flex; flex-wrap: wrap; gap: .3rem; border: 0; }
+  .kz-months__nav a { border: 1px solid var(--kz-line); border-radius: 99px; }
+  .kz-au { grid-template-columns: 7rem minmax(0, 1fr); }
+  .kz-au .kz-pagehead__count { grid-column: 1 / -1; }
+}
+@media (max-width: 600px) {
+  .kz-au { grid-template-columns: minmax(0, 1fr); }
+  .kz-au__ava { inline-size: 5rem; block-size: 5rem; }
+}
