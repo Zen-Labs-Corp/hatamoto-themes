@@ -26,6 +26,7 @@ const fixtures = {
   'account-member': ['/about', 'main', 'replace'],
   'signup': ['/about', 'main', 'replace'],
   'pricing': ['/about', 'main', 'replace'],
+  player: ['/podcast/the-price-of-a-pound', '.kz-article > .kz-wrap', 'append'],
 };
 
 const photoPage = await (await fetch(BASE + '/blog/why-green-coffee-prices-moved-again')).text();

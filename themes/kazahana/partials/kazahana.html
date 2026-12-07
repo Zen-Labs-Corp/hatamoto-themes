@@ -23,8 +23,8 @@
 {{define "kz-row"}}{{$it := .Item}}<article class="kz-row{{if .Thumb}} kz-row--thumb{{end}}"><span class="kz-row__date">{{if not $it.PublishedAt.IsZero}}<time datetime="{{formatDate $it.PublishedAt "2006-01-02"}}">{{formatDate $it.PublishedAt "2 Jan 2006"}}</time>{{end}}</span>
 <div>{{if eq .Level 2}}<h2><a href="{{$it.URL}}">{{$it.Title}}</a></h2>{{else}}<h3><a href="{{$it.URL}}">{{$it.Title}}</a></h3>{{end}}{{with $it.Excerpt}}<p>{{.}}</p>{{end}}</div>
 {{if .Thumb}}{{with $it.Image}}<a class="kz-row__thumb" href="{{$it.URL}}" tabindex="-1" aria-hidden="true"><img src="{{imgsrc .}}"{{with srcset .}} srcset="{{.}}" sizes="120px"{{end}} alt="" loading="lazy" decoding="async"></a>{{else}}<span class="kz-row__thumb kz-row__thumb--none" aria-hidden="true"></span>{{end}}{{end}}</article>{{end}}
-{{/* kz-pagehead: the top of a listing page, with the one h1. dict "Eyebrow" "" "Title" "" "Lede" "" "Total" .Pagination */}}
-{{define "kz-pagehead"}}<header class="kz-pagehead"><div><p class="kz-eyebrow">{{.Eyebrow}}</p><h1>{{.Title}}</h1>{{with .Lede}}<p class="kz-pagehead__lede">{{.}}</p>{{end}}</div>{{with .Total}}{{if .Total}}<p class="kz-pagehead__count">{{template "kz-count" dict "N" .Total}}</p>{{end}}{{end}}</header>{{end}}
+{{/* kz-pagehead: the top of a listing page, with the one h1. dict "Eyebrow" "" "Title" "" "Lede" "" "Total" .Pagination "One" "" "Many" "" (nouns of the count, optional) */}}
+{{define "kz-pagehead"}}<header class="kz-pagehead"><div><p class="kz-eyebrow">{{.Eyebrow}}</p><h1>{{.Title}}</h1>{{with .Lede}}<p class="kz-pagehead__lede">{{.}}</p>{{end}}</div>{{with .Total}}{{if .Total}}<p class="kz-pagehead__count">{{template "kz-count" dict "N" .Total "One" $.One "Many" $.Many}}</p>{{end}}{{end}}</header>{{end}}
 {{/* kz-count: "3 notes"; optional nouns "One" and "Many" ("1 episode"). dict "N" 3 */}}
 {{define "kz-count"}}{{.N}} {{if eq .N 1}}{{default "note" .One}}{{else}}{{default "notes" .Many}}{{end}}{{end}}
 {{/* kz-filter: the "All" + topics bar of a listing; the current one is filled. dict "Cats" (terms) "Path" "" "Archive" "" */}}
