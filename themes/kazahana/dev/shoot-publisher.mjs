@@ -17,6 +17,9 @@ const seed = JSON.parse(readFileSync(new URL('./seed.json', import.meta.url), 'u
 // id -> [path, host selector, mode (replace | append | prepend), template id]
 const fixtures = {
   blocks: ['/blog/why-green-coffee-prices-moved-again', '.kz-prose', 'replace'],
+  'gate-paid': ['/blog/what-a-15-kg-roaster-really-costs-to-run', '.kz-prose', 'replace'],
+  'gate-members': ['/blog/what-a-15-kg-roaster-really-costs-to-run', '.kz-prose', 'replace'],
+  gated: ['/blog/what-a-15-kg-roaster-really-costs-to-run', '.kz-prose', 'replace'],
 };
 
 const photoPage = await (await fetch(BASE + '/blog/why-green-coffee-prices-moved-again')).text();

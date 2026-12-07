@@ -43,3 +43,22 @@
   .kz-prose .hm-gallery--3, .kz-prose .hm-gallery--4 { grid-template-columns: 1fr 1fr; }
   .kz-prose .hm-gallery--3 > figure:first-child { grid-column: span 2; }
 }
+
+/* ---- cut and gate ---- */
+/* the cut is removed by the engine for a gated reader; seen only in previews */
+.kz-prose hr.hm-cut { inline-size: 6rem; block-size: 0; margin: 2.4rem auto; border: 0; border-block-start: 1px solid var(--kz-line); }
+.kz-prose .hm-gated { margin-block-start: 2rem; padding-block-start: 1.6rem; border-block-start: 3px double var(--kz-line); }
+/* the teaser fades into the gate card */
+.kz-prose > :has(+ .kz-gate) { -webkit-mask-image: linear-gradient(#000 40%, transparent); mask-image: linear-gradient(#000 40%, transparent); }
+.kz-gate { margin: 1rem 0 0; padding: clamp(1.3rem, 3vw, 2rem); border: 1px solid var(--hm-text); border-block-start: 6px solid var(--kz-primary); border-radius: var(--hm-radius-md); background: var(--kz-surface); }
+.kz-gate--members { border-block-start-color: var(--kz-gold); }
+.kz-gate p { margin: 0 0 1.2rem; color: var(--kz-muted); }
+.kz-gate .kz-gate__tag { margin: 0; }
+.kz-gate h2 { margin: .6rem 0 .5rem; font-size: var(--kz-step-3); line-height: 1.08; }
+.kz-gate__alt { margin: 1rem 0 0; font-size: var(--kz-step--1); }
+.kz-gate .kz-gate__alt { margin-block-end: 0; }
+.kz-gate__alt a { color: var(--hm-text); font-weight: 600; text-decoration-color: var(--kz-primary); text-underline-offset: 3px; }
+.kz-gate .kz-btn--red { color: var(--kz-primary-ink); }
+
+/* a photo avatar in the author box */
+.kz-ava--img { object-fit: cover; }
