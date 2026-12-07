@@ -10,7 +10,7 @@ when present, replaces the type's seed for that theme.
 | `business` | an advisory firm | section-built home, services with pricing, about with team, contact, posts |
 | `blog` | a travel and food journal | 10 posts in 5 categories, long-form typography, archive, category, author, search |
 | `portfolio` | a graphic designer | a `project` content type at `/work`, case studies with images, about, contact |
-| `docs` | a CLI tool's documentation | a `doc` content type at `/docs`, nested sidebar menu, code, tables, prev/next |
+| `docs` | a CLI tool's documentation | a `doc` content type at `/docs` with nested paths, group labels in the sidebar, callouts, titled code, big tables, a page without headings, a changelog |
 | `landing` | a SaaS product | one long page: hero, logos, bento features, steps, stats, pricing, FAQ, CTA |
 | `restaurant` | a harbour osteria | menu, opening hours, booking, team, news |
 | `hotel` | a 22-room courtyard hotel | room and offer types at `/rooms` and `/offers`, photo-led home, good-to-know facts, reviews, location, FAQ, policies; photos from Pexels (free to use, see `hotel/media/CREDITS.md`); the seeded room and offer schemas are the kit's contract fields merged over `like: post`, so they also carry post's fields and the archive path |
