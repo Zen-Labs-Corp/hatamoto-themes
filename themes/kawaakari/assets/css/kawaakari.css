@@ -1,0 +1,205 @@
+/* Kawaakari: tokens, fonts and base. Colour, type and radius go through --hm-*
+   and --kw-* tokens so Theme > Colours and fonts keeps restyling the theme.
+   No request to another host; the font lives in assets/fonts/inter. */
+
+@font-face { font-family: "Inter"; src: url("/theme/assets/fonts/inter/inter-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("/theme/assets/fonts/inter/inter-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+
+:root {
+  --hm-primary: #2f5bd3;
+  --hm-bg: #ffffff;
+  --hm-text: #0d1117;
+  --kw-accent: var(--hm-primary);
+  --kw-accent-ink: color-mix(in srgb, var(--kw-accent) 80%, #000);
+  --kw-accent-soft: color-mix(in srgb, var(--kw-accent) 9%, var(--kw-paper));
+  --kw-accent-glow: color-mix(in srgb, var(--kw-accent) 22%, transparent);
+  --kw-ink: var(--hm-text);
+  --kw-ink-2: #3b424e;
+  --kw-ink-3: #6b7280;
+  --kw-ink-4: #9aa1ac;
+  --kw-paper: var(--hm-bg);
+  --kw-paper-2: #f8f9fb;
+  --kw-paper-3: #f1f3f6;
+  --kw-line: #e6e8ec;
+  --kw-line-2: #eff1f4;
+  --kw-code-bg: #f7f8fa;
+  --kw-code-ink: #1f2430;
+  --kw-tok-k: #2449b0;
+  --kw-tok-s: #0f7b4f;
+  --kw-tok-c: #8a919c;
+  --kw-tok-n: #b45309;
+  --kw-tok-f: #7c3aed;
+  --kw-note: var(--kw-accent);
+  --kw-note-bg: #f2f6ff;
+  --kw-tip: #0f8a5f;
+  --kw-tip-bg: #effaf5;
+  --kw-warn: #b7791f;
+  --kw-warn-bg: #fff9ec;
+  --kw-danger: #d14343;
+  --kw-danger-bg: #fff3f3;
+
+  --hm-radius-sm: 6px;
+  --hm-radius-md: 10px;
+  --hm-radius-lg: 14px;
+  --hm-font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --hm-font-heading: var(--hm-font);
+  --kw-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --hm-font-mono: var(--kw-mono);
+  --kw-fs-0: 13px;
+  --kw-fs-1: 15px;
+  --kw-fs-2: 16.5px;
+  --kw-fs-3: 20px;
+  --kw-fs-4: 26px;
+  --kw-fs-5: 40px;
+  --kw-fs-6: 56px;
+
+  --kw-side: 264px;
+  --kw-toc: 232px;
+  --kw-measure: 720px;
+  --kw-gap: clamp(1rem, 3vw, 2rem);
+  --kw-section: clamp(3rem, 7vw, 5rem);
+
+  /* Blocks that stay dark ink in both modes (announcement bar, terminal, code on ink) */
+  --kw-inkblock: #0d1117;
+  --kw-inkblock-2: #161b25;
+  --kw-inkblock-line: #262e3c;
+  --kw-inkblock-text: #e3e7ef;
+
+  /* The default theme's palette names, so core sections follow this palette */
+  --hm-sumi: var(--kw-ink);
+  --hm-hai: var(--kw-ink-3);
+  --hm-label: var(--kw-ink-3);
+  --hm-hair: var(--kw-line);
+  --hm-shiro: var(--kw-paper-2);
+  --hm-kasumi: var(--kw-paper-3);
+  --hm-shu: var(--kw-accent);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --hm-bg: #0b0e14;
+  --hm-text: #e8ebf1;
+  --kw-accent: var(--kw-accent-dark, #7aa2ff);
+  --kw-accent-ink: color-mix(in srgb, var(--kw-accent) 75%, #fff);
+  --kw-accent-soft: color-mix(in srgb, var(--kw-accent) 12%, transparent);
+  --kw-accent-glow: color-mix(in srgb, var(--kw-accent) 35%, transparent);
+  --kw-ink-2: #c3c8d2;
+  --kw-ink-3: #8d94a1;
+  --kw-ink-4: #6b7280;
+  --kw-paper-2: #10141c;
+  --kw-paper-3: #161b25;
+  --kw-line: #1f2632;
+  --kw-line-2: #181e28;
+  --kw-code-bg: #0f131b;
+  --kw-code-ink: #dfe4ee;
+  --kw-tok-k: #8fb0ff;
+  --kw-tok-s: #7fd6a8;
+  --kw-tok-c: #6b7484;
+  --kw-tok-n: #f2b56b;
+  --kw-tok-f: #c4a7ff;
+  --kw-note-bg: color-mix(in srgb, var(--kw-accent) 8%, transparent);
+  --kw-tip: #4fcf9a;
+  --kw-tip-bg: rgba(79, 207, 154, .08);
+  --kw-warn: #f0b54a;
+  --kw-warn-bg: rgba(240, 181, 74, .08);
+  --kw-danger: #ff7b7b;
+  --kw-danger-bg: rgba(255, 123, 123, .08);
+}
+
+[data-kw-density="compact"] { --kw-section: clamp(2rem, 5vw, 3.5rem); }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--kw-paper); color: var(--kw-ink); font-family: var(--hm-font); -webkit-text-size-adjust: 100%; }
+body { margin: 0; font-size: var(--kw-fs-1); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+code, kbd, pre { font-family: var(--kw-mono); }
+a { color: var(--kw-accent-ink); }
+:focus-visible { outline: 2px solid var(--kw-accent); outline-offset: 2px; }
+
+/* Docs tools UI (Copy page, feedback, search dialog) appears only once the script detects the plugin */
+[data-needs-doc-tools]:not(dialog[open]), [data-kw-js][hidden] { display: none !important; }
+html[data-doc-tools="1"] [data-needs-doc-tools]:not(dialog[open]) { display: revert !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+/* ---- shell: announcement, header, drawer, footer, mode switch ---- */
+.hm-skip:focus { z-index: 100; }
+.kw-ann { background: var(--kw-inkblock); color: var(--kw-inkblock-text); font-size: var(--kw-fs-0); text-align: center; padding: 8px 16px; }
+.kw-ann a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+
+.kw-hdr { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; gap: 12px; height: 60px; padding-inline: var(--kw-gap); border-bottom: 1px solid var(--kw-line); background: color-mix(in srgb, var(--kw-paper) 88%, transparent); -webkit-backdrop-filter: saturate(1.4) blur(8px); backdrop-filter: saturate(1.4) blur(8px); }
+.kw-logo { display: inline-flex; align-items: center; gap: 9px; color: var(--kw-ink); font-weight: 600; font-size: 16px; letter-spacing: -.02em; text-decoration: none; }
+.kw-logo img { display: block; max-height: 24px; width: auto; }
+.kw-logo__mark { position: relative; overflow: hidden; width: 22px; height: 22px; border-radius: var(--hm-radius-sm); background: var(--kw-inkblock); }
+.kw-logo__mark::after { content: ""; position: absolute; left: 3px; right: 3px; bottom: 6px; height: 2px; border-radius: 2px; background: var(--kw-accent); box-shadow: 0 0 8px 1px var(--kw-accent-glow); }
+.kw-ver { font: 600 11px var(--kw-mono); color: var(--kw-ink-2); border: 1px solid var(--kw-line); border-radius: 999px; padding: 2px 8px; white-space: nowrap; }
+.kw-nav { display: none; gap: 4px; margin-inline-start: 8px; font-size: 14px; }
+.kw-nav a, .kw-drawer__nav a { padding: 6px 10px; border-radius: var(--hm-radius-sm); color: var(--kw-ink-2); text-decoration: none; }
+.kw-nav a:hover, .kw-drawer__nav a:hover { color: var(--kw-ink); }
+.kw-nav a[aria-current="page"], .kw-drawer__nav a[aria-current="page"] { color: var(--kw-ink); font-weight: 600; background: var(--kw-paper-3); }
+
+.kw-sf { display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 10px 0 12px; border: 1px solid var(--kw-line); border-radius: var(--hm-radius-md); background: var(--kw-paper-2); color: var(--kw-ink-3); font-size: 14px; }
+.kw-sf:focus-within { border-color: var(--kw-accent); box-shadow: 0 0 0 3px var(--kw-accent-glow); }
+.kw-sf svg { flex: none; }
+.kw-sf input[type="search"] { flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: none; color: var(--kw-ink); font: inherit; }
+.kw-sf input::-webkit-search-cancel-button, .kw-dlg input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
+.kw-sf input::placeholder { color: var(--kw-ink-3); opacity: 1; }
+.kw-sf--hdr { display: none; width: 300px; margin-inline-start: auto; }
+kbd { font: 600 11px var(--kw-mono); color: var(--kw-ink-3); border: 1px solid var(--kw-line); border-bottom-width: 2px; border-radius: 5px; padding: 1px 5px; background: var(--kw-paper); }
+
+.kw-ibtn { display: inline-grid; place-items: center; width: 36px; height: 36px; border: 1px solid var(--kw-line); border-radius: var(--hm-radius-md); background: none; color: var(--kw-ink-2); cursor: pointer; list-style: none; }
+.kw-ibtn:hover { color: var(--kw-ink); background: var(--kw-paper-3); }
+.kw-ibtn::-webkit-details-marker { display: none; }
+.kw-ibtn--search { margin-inline-start: auto; }
+.kw-ibtn--mode svg { display: none; }
+.kw-ibtn--mode:not([data-kw-now]) .kw-i-system, .kw-ibtn--mode[data-kw-now="system"] .kw-i-system, .kw-ibtn--mode[data-kw-now="light"] .kw-i-light, .kw-ibtn--mode[data-kw-now="dark"] .kw-i-dark { display: block; }
+.kw-ibtn--mode, .kw-ibtn--repo { display: none; }
+.kw-ibtn--mode:not([hidden]) { display: inline-grid; }
+
+/* menu drawer: a native <details>, works without JS */
+.kw-menu { position: static; }
+.kw-menu > summary { margin: 0; }
+.kw-drawer { position: absolute; top: 100%; left: 0; right: 0; z-index: 29; display: flex; flex-direction: column; gap: 12px; overflow-y: auto; height: calc(100vh - 60px); height: calc(100dvh - 60px); padding: 14px 10px 16px; background: var(--kw-paper); font-size: 15px; }
+.kw-drawer__nav { display: flex; flex-wrap: wrap; gap: 4px; padding-inline: 6px; }
+.kw-drawer__tree { flex: 1; }
+.kw-drawer__tree a, .kw-drawer__tree summary { color: var(--kw-ink-2); }
+.kw-drawer__foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 12px 6px 0; border-top: 1px solid var(--kw-line); font-size: 13px; color: var(--kw-ink-3); }
+.kw-drawer__foot a { color: var(--kw-ink-2); }
+
+/* Light / System / Dark segmented control */
+.kw-mode { display: inline-flex; padding: 2px; border: 1px solid var(--kw-line); border-radius: var(--hm-radius-md); background: var(--kw-paper-2); }
+.kw-mode[hidden] { display: none; }
+.kw-mode button { padding: 4px 10px; border: 0; border-radius: var(--hm-radius-sm); background: none; color: var(--kw-ink-3); font: 500 12.5px var(--hm-font); cursor: pointer; }
+.kw-mode button:hover { color: var(--kw-ink); }
+.kw-mode button[aria-pressed="true"] { background: var(--kw-paper); color: var(--kw-ink); box-shadow: 0 0 0 1px var(--kw-line); }
+
+/* footer: brand column plus the menu columns, no gap when a column is missing */
+.kw-ftr { margin-top: var(--kw-section); border-top: 1px solid var(--kw-line); font-size: 14px; }
+.kw-ftr__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; padding: 40px var(--kw-gap) 28px; }
+.kw-ftr__brand { grid-column: 1 / -1; }
+.kw-ftr__brand p { max-width: 300px; margin: 10px 0 0; color: var(--kw-ink-3); }
+.kw-ftr__title { margin: 0 0 12px; font: 600 11px var(--kw-mono); letter-spacing: .09em; text-transform: uppercase; color: var(--kw-ink-3); }
+.kw-ftr ul { margin: 0; padding: 0; list-style: none; }
+.kw-ftr li a, .kw-ftr__social a { display: block; margin: 6px 0; color: var(--kw-ink-2); text-decoration: none; }
+.kw-ftr li a:hover, .kw-ftr__social a:hover { color: var(--kw-ink); text-decoration: underline; }
+.kw-ftr li a[aria-current="page"] { color: var(--kw-ink); font-weight: 600; }
+.kw-ftr__social { display: flex; flex-wrap: wrap; gap: 4px 20px; padding: 0 var(--kw-gap) 20px; }
+.kw-ftr__bot { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding: 16px var(--kw-gap) 26px; border-top: 1px solid var(--kw-line-2); color: var(--kw-ink-3); font-size: 13px; }
+
+@media (min-width: 60rem) {
+  .kw-nav { display: flex; }
+  .kw-sf--hdr { display: flex; }
+  .kw-ibtn--search, .kw-menu { display: none; }
+  .kw-ibtn--repo { display: inline-grid; }
+  .kw-ftr__grid { grid-template-columns: 1.4fr repeat(auto-fit, minmax(10rem, 1fr)); }
+  .kw-ftr__brand { grid-column: auto; }
+}
+
+/* ---- buttons and fields shared by the search page, 404 and the feedback form ---- */
+.kw-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 36px; padding: 0 14px; border: 1px solid var(--kw-line); border-radius: var(--hm-radius-md); background: var(--kw-paper); color: var(--kw-ink); font: 500 14px var(--hm-font); text-decoration: none; cursor: pointer; }
+.kw-btn:hover { border-color: var(--kw-ink-4); background: var(--kw-paper-2); }
+.kw-btn--pri { border-color: var(--kw-accent-ink); background: var(--kw-accent-ink); color: var(--kw-paper); }
+.kw-btn--pri:hover { background: var(--kw-accent-ink); filter: brightness(1.1); }
+.kw-field { flex: 1; min-width: 0; height: 46px; padding: 0 14px; border: 1px solid var(--kw-line); border-radius: var(--hm-radius-lg); background: var(--kw-paper); color: var(--kw-ink); font: inherit; font-size: 16px; }
+.kw-field:focus { border-color: var(--kw-accent); outline: 0; box-shadow: 0 0 0 3px var(--kw-accent-glow); }

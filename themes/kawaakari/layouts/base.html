@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="{{default "en" .Site.Language}}" data-hm-contract="1"{{if .Preview}} data-hm-preview="true"{{end}} data-kw-mode="{{default "auto" .Settings.color_mode}}" data-kw-density="{{default "comfortable" .Settings.density}}"{{if eq (printf "%v" .Settings.color_mode) "dark"}} data-theme="dark"{{end}}>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{{template "head" .Head}}
+<link rel="stylesheet" href="{{.CSSHref}}">
+{{with .Settings.accent}}{{if ne (printf "%v" .) "#2F5BD3"}}<style>:root{--hm-primary:{{.}};--kw-accent-dark:color-mix(in srgb,{{.}} 62%,#fff)}</style>
+{{end}}{{end}}{{if .Tokens.Any}}<style>:root{ {{with .Tokens.Primary}}--hm-primary:{{.}};--kw-accent-dark:color-mix(in srgb,{{.}} 62%,#fff);{{end}}{{with .Tokens.Background}}--hm-bg:{{.}};{{end}}{{with .Tokens.Text}}--hm-text:{{.}};{{end}}{{with .Tokens.Font}}--hm-font:{{.}};{{end}}{{with .Tokens.FontHeading}}--hm-font-heading:{{.}};{{end}}{{with .Tokens.RadiusSm}}--hm-radius-sm:{{.}};{{end}}{{with .Tokens.RadiusMd}}--hm-radius-md:{{.}};{{end}}{{with .Tokens.RadiusLg}}--hm-radius-lg:{{.}};{{end}} }</style>
+{{end}}<script src="/theme/assets/js/kawaakari-head.js"></script>
+{{template "plugin-head" .}}</head>
+<body class="kw-body kw-kind-{{.Kind}}">
+<a class="hm-skip" href="#main-content">{{t . "skip_to_content"}}</a>
+{{template "header" .}}
+<main id="main-content" tabindex="-1"{{with .EntityID}} {{hment .}}{{end}}>
+{{template "content" .}}
+</main>
+{{template "footer" .}}
+{{template "kw-search-dialog" .}}
+{{template "scripts" .}}
+{{template "plugin-body" .}}</body>
+</html>

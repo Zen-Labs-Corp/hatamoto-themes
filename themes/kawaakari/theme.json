@@ -1,0 +1,93 @@
+{
+  "name": "kawaakari",
+  "version": "0.1.0",
+  "description": "A docs-first theme with a three-column reader, quick search, callouts, copyable code and light and dark modes.",
+  "screenshot": "assets/screenshot.png",
+  "csp": {
+    "strictScripts": true
+  },
+  "code": {
+    "highlight": true
+  },
+  "builder": {
+    "tokens": true,
+    "parts": [
+      "header",
+      "footer",
+      "single",
+      "archive"
+    ]
+  },
+  "settings_schema": {
+    "type": "object",
+    "properties": {
+      "color_mode": {
+        "type": "string",
+        "title": "Colour mode",
+        "description": "What a first-time visitor sees. Visitors can switch with Light, System and Dark.",
+        "enum": [
+          "light",
+          "dark",
+          "auto"
+        ],
+        "default": "auto"
+      },
+      "density": {
+        "type": "string",
+        "title": "Spacing",
+        "enum": [
+          "comfortable",
+          "compact"
+        ],
+        "default": "comfortable"
+      },
+      "accent": {
+        "type": "string",
+        "title": "Accent colour",
+        "description": "Hex colour such as #2F5BD3. Empty uses the default.",
+        "pattern": "^#[0-9a-fA-F]{6}$|^$",
+        "default": "#2F5BD3"
+      },
+      "version_label": {
+        "type": "string",
+        "title": "Version label",
+        "description": "Shown as a chip next to the logo. Empty hides it.",
+        "default": ""
+      },
+      "announcement_text": {
+        "type": "string",
+        "title": "Announcement",
+        "default": ""
+      },
+      "announcement_url": {
+        "type": "string",
+        "format": "uri",
+        "title": "Announcement link",
+        "default": ""
+      },
+      "repo_url": {
+        "type": "string",
+        "format": "uri",
+        "title": "Repository link",
+        "default": ""
+      },
+      "edit_base_url": {
+        "type": "string",
+        "format": "uri",
+        "title": "Edit link base",
+        "description": "Joined with each page's source path.",
+        "default": ""
+      },
+      "ai_menu": {
+        "type": "boolean",
+        "title": "Copy page and AI menu",
+        "default": true
+      },
+      "search_shortcut": {
+        "type": "boolean",
+        "title": "Ctrl K and / open search",
+        "default": true
+      }
+    }
+  }
+}

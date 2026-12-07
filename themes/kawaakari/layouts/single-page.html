@@ -1,0 +1,5 @@
+{{define "content"}}{{if .Blocks}}{{range .Blocks}}{{template "section" .}}
+{{end}}{{else}}{{$title := .Page.Name}}{{with .Entity}}{{with .Title}}{{$title = .}}{{end}}{{end}}<div class="kw-page">
+<h1 class="kw-page__title">{{$title}}</h1>
+{{with .Body}}<div class="kw-prose hm-prose hm-entry">{{.}}</div>
+{{end}}</div>{{end}}{{end}}
