@@ -76,6 +76,7 @@ R.filter(x=>!tabs||!F||x.group===F).forEach(x=>{var k = x.section||''; m.has(k)|
 m.forEach((a,k)=>{k&&L.append(mk('div','kw-dlg__sg',k,{role: 'presentation'})); a.forEach(x=>{var e = mk('a','kw-dlg__r','',{href: x.path,id: 'kw-search-o' + i++,role: 'option'}); e.append(mk('b','',x.title)); if (x.excerpt) e.append(mk('span','',x.excerpt)); mark(e,Q.value); L.append(e);});});
 if (!i&&Q.value) L.append(mk('p','kw-dlg__none','No results'));
 Q[S]('aria-expanded',i > 0);
+if (i) pick(0);
 $('.kw-dlg__all').href = U||'/search?type=doc&q=' + encodeURIComponent(Q.value);
 }
 function find() {
@@ -90,7 +91,7 @@ fetch('/p/doc-tools/search?q=' + encodeURIComponent(v),{signal: X.signal}).then(
 var open = (v,o)=>{H = o; Q.value = v; D.showModal(); show(); find();};
 on(Q,'input',find);
 on(T,'click',e=>{var b = e.target.closest('button'); if (b) {F = b[G]('data-g'); show(); Q.focus();}});
-on(D,'keydown',e=>{var k = e.key; if (k==='ArrowDown'||k==='ArrowUp') {e.preventDefault(); pick(k==='ArrowDown'?I + 1:I < 1?-1:I - 1);} else if (k==='Enter'&&I >= 0) {e.preventDefault(); location.href = opts()[I].href;}});
+on(D,'keydown',e=>{var k = e.key; if (k==='ArrowDown'||k==='ArrowUp') {e.preventDefault(); pick(k==='ArrowDown'?I + 1:I < 1?-1:I - 1);} else if (k==='Enter'&&I >= 0) {e.preventDefault(); location.href = opts()[I].href;} else if (k==='Escape'&&!Q.value) {e.preventDefault(); D.close();}});
 on(D,'click',e=>e.target===D&&D.close());
 on(D,'close',()=>H&&H.focus());
 $$('[data-kw-search] input[type=search]',i=>{var f = e=>dt().then(ok=>{if (ok&&D.showModal&&!D.open) {open(e.type==='input'?i.value:'',i); i.value = '';}}); on(i,'click',f); on(i,'input',f);});
