@@ -1,4 +1,4 @@
-{{/* Everything here needs the doc-tools plugin: [data-needs-doc-tools] stays hidden until the script saw a 200 ping. Markup follows the plugin contract (feedback form, /p/doc-tools/md). */}}
+{{/* Everything here needs the doc-tools plugin: [data-needs-doc-tools] shows by default (JS off, first paint) and hides once the script saw a failed ping. Markup follows the plugin contract (feedback form, /p/doc-tools/md). */}}
 
 {{/* kw-feedback: the "Was this page helpful?" form, or the server-side state after the redirect. Args: Root. */}}
 {{define "kw-feedback"}}{{$fb := queryParam .Root "fb"}}{{if eq $fb "thanks"}}<p class="kw-fb kw-fb--done" role="status">Thanks, that helps us fix this page.</p>
@@ -9,14 +9,14 @@
 <p class="kw-fb__privacy">Your answer helps us improve this page. We keep the page, your vote and any note for <span data-kw-retention>180</span> days. No IP address, no cookie.</p></fieldset></form>
 {{end}}{{end}}
 
-{{/* kw-copy-menu: split button in the title row. Args: Settings, Path. Hidden without doc-tools; the slot keeps its width so the title does not jump. */}}
+{{/* kw-copy-menu: split button in the title row. Args: Settings, Path. */}}
 {{define "kw-copy-menu"}}{{if .Settings.ai_menu}}<div class="kw-split" data-needs-doc-tools><button type="button" class="kw-split__main" data-kw-copy-md>Copy page</button>
 <details class="kw-split__more"><summary aria-label="More page actions"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="kw-pop">
 <button type="button" data-kw-copy-md>Copy as Markdown</button><a href="/p/doc-tools/md?path={{.Path}}">View as Markdown</a><hr>
 <a data-kw-ai="c" data-kw-js hidden>Open in ChatGPT</a><a data-kw-ai="a" data-kw-js hidden>Open in Claude</a></div></details></div>
 {{end}}{{end}}
 
-{{/* kw-ai-tools: the "Use with AI" block under the right rail. Args: Settings, Path. */}}
+{{/* kw-ai-tools: the "Use with AI" block under the right rail. Args: Settings, Path. *}}
 {{define "kw-ai-tools"}}{{if .Settings.ai_menu}}<div class="kw-tools"><p class="kw-toc__title">Use with AI</p>
 <a href="/p/doc-tools/md?path={{.Path}}" data-needs-doc-tools>Markdown</a><a data-kw-ai="c" data-kw-js hidden>ChatGPT</a><a data-kw-ai="a" data-kw-js hidden>Claude</a></div>
 {{end}}{{end}}
