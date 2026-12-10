@@ -1,7 +1,8 @@
 # Image credits
 
 The images in this folder are synthetic illustrations, generated programmatically for this
-repository (2026). They depict no real property, place or person. They are covered by the
+repository (2026). They depict no real property or person, and the place names in the sample
+are used for a fictional setting. They are covered by the
 repository's Apache-2.0 licence. They are at most 1600 px wide. File names are stable so the
 images can be replaced later without changing the seed.
 
