@@ -7,14 +7,33 @@
    fonts keeps working; no request to another host (fonts live in
    assets/fonts/, added with scripts/add-font.sh). */
 
+/* ---- fonts (self-hosted, OFL-1.1, assets/fonts/*/LICENSE.txt) ---- */
+@font-face { font-family: "Archivo"; src: url("/theme/assets/fonts/archivo/archivo-latin-wght-italic.woff2") format("woff2"); font-weight: 100 900; font-style: italic; font-display: swap; }
+@font-face { font-family: "Archivo"; src: url("/theme/assets/fonts/archivo/archivo-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "DM Sans"; src: url("/theme/assets/fonts/dm-sans/dm-sans-latin-wght-italic.woff2") format("woff2"); font-weight: 100 900; font-style: italic; font-display: swap; }
+@font-face { font-family: "DM Sans"; src: url("/theme/assets/fonts/dm-sans/dm-sans-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+
+/* The owner's Theme > Colours and fonts block and the primary/secondary
+   settings (printed after this file by layouts/base.html) override the
+   --hm-* values below; --km-* values derive from them. */
 :root {
   /* ---- palette (light) ---- */
-  --hm-primary: #1f5f8b;          /* the owner's primary colour replaces this */
-  --hm-bg: #ffffff;
-  --hm-text: #16181d;
-  --km-muted: #5d636e;
-  --km-line: #e4e6ea;
-  --km-surface: #f6f7f9;
+  --hm-primary: #1f3a2e;
+  --km-secondary: #e8d9c4;
+  --hm-accent: var(--km-secondary);
+  --hm-bg: #fbf8f3;
+  --km-surface: #f3ede4;
+  --hm-text: #1a1f1c;
+  --km-muted: #55605a;
+  --km-line: #dcd3c6;
+  --km-ok: #1e6b43;
+  --km-warn: #8a4b00;
+  --km-danger: #a3261f;
+  /* text on the two brand colours: static fallbacks, computed below */
+  --km-on-primary: #fff;
+  --km-on-secondary: #1a1f1c;
+  --km-primary-ink: var(--hm-primary);
+  --km-band: var(--km-secondary);
   /* the default theme's names, so its sections follow this palette */
   --hm-sumi: var(--hm-text);
   --hm-hai: var(--km-muted);
@@ -25,28 +44,73 @@
   --hm-shu: var(--hm-primary);
 
   /* ---- type ---- */
-  --hm-font: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
-  --hm-font-heading: var(--hm-font);
+  --hm-font: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --hm-font-heading: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --km-fs-sm: .875rem;
+  --km-fs-base: 1rem;
+  --km-fs-md: 1.125rem;
+  --km-fs-lg: 1.375rem;
+  --km-fs-xl: 1.75rem;
+  --km-fs-2xl: 2.375rem;
+  --km-fs-hero: clamp(2.5rem, 6vw, 4.5rem);
 
   /* ---- shape and rhythm ---- */
-  --hm-radius-sm: 6px;
-  --hm-radius-md: 10px;
-  --hm-radius-lg: 16px;
-  --hm-container: 72rem;
+  --hm-radius-sm: 8px;
+  --hm-radius-md: 14px;
+  --hm-radius-lg: 22px;
+  --km-pill: 999px;
+  --km-space: 1;
+  --km-s1: calc(.5rem * var(--km-space));
+  --km-s2: calc(1rem * var(--km-space));
+  --km-s3: calc(1.5rem * var(--km-space));
+  --km-s4: calc(2.5rem * var(--km-space));
+  --km-s5: calc(4rem * var(--km-space));
+  --km-s6: calc(6rem * var(--km-space));
+  --km-container: 1200px;
+  --hm-container: var(--km-container);
   --km-gap: clamp(1rem, 3vw, 2rem);
-  --km-section: clamp(4rem, 9vw, 7rem);
+  --km-section: clamp(var(--km-s5), 9vw, var(--km-s6));
+}
+
+[data-km-density="compact"] { --km-space: .8; }
+
+@supports (color: oklch(from red l c h)) {
+  :root {
+    --km-on-primary: oklch(from var(--hm-primary) clamp(0.18, (0.62 - l) * 1000, 1) 0 0);
+    --km-on-secondary: oklch(from var(--km-secondary) clamp(0.18, (0.62 - l) * 1000, 1) 0 0);
+    --km-primary-ink: oklch(from var(--hm-primary) min(l, 0.45) c h);
+  }
 }
 
 :root[data-theme="dark"] {
-  --hm-bg: #0f1115;
-  --hm-text: #e8eaee;
-  --km-muted: #9aa1ad;
-  --km-line: #262a31;
-  --km-surface: #161920;
+  --hm-bg: #111613;
+  --km-surface: #1a211d;
+  --hm-text: #ece6dc;
+  --km-muted: #a9b2ab;
+  --km-line: #2c3530;
+  --km-ok: #7fd1a1;
+  --km-warn: #f0b46a;
+  --km-danger: #ff9a8f;
+  --km-band: var(--km-surface);
+  --km-primary-ink: #c9dfd2;
   color-scheme: dark;
 }
+@supports (color: oklch(from red l c h)) {
+  :root[data-theme="dark"] {
+    --km-primary-ink: oklch(from var(--hm-primary) max(l, 0.78) c h);
+    --km-band: color-mix(in oklch, var(--km-secondary) 14%, var(--hm-bg));
+  }
+}
 
-[data-km-density="compact"] { --km-section: clamp(2.5rem, 6vw, 4.5rem); }
+/* ---- element base ---- */
+body { font-family: var(--hm-font); font-size: var(--km-fs-base); color: var(--hm-text); background: var(--hm-bg); }
+h1, h2, h3, h4 { font-family: var(--hm-font-heading); font-weight: 750; letter-spacing: -.02em; line-height: 1.05; }
+a { color: var(--km-primary-ink); }
+:focus-visible { outline: 3px solid var(--km-primary-ink); outline-offset: 2px; }
+.hm-btn { background: var(--hm-primary); color: var(--km-on-primary); border-radius: var(--km-pill); font-weight: 600; }
+.hm-btn--secondary { background: transparent; color: var(--km-primary-ink); border: 2px solid currentColor; }
+:root[data-theme="dark"] .hm-btn:not(.hm-btn--secondary) { background: var(--km-primary-ink); color: #111613; }
+time, .km-num { font-variant-numeric: tabular-nums; }
 .hm-section { padding-block: var(--km-section); }
 
 /* ---- shell ---- */

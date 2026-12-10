@@ -25,6 +25,29 @@
         "title": "Spacing",
         "enum": ["comfortable", "compact"],
         "default": "comfortable"
+      },
+      "primary": {
+        "type": "string",
+        "title": "Primary colour",
+        "description": "Brand colour for the header button, buttons, links and focus rings, as #rrggbb. Leave empty for the studio default.",
+        "pattern": "^(#[0-9a-fA-F]{6})?$",
+        "maxLength": 7,
+        "default": ""
+      },
+      "secondary": {
+        "type": "string",
+        "title": "Secondary colour",
+        "description": "Accent for bands, badges and the offer chip, as #rrggbb. Leave empty for the studio default.",
+        "pattern": "^(#[0-9a-fA-F]{6})?$",
+        "maxLength": 7,
+        "default": ""
+      },
+      "crest": {
+        "type": "string",
+        "title": "Crest or mark",
+        "description": "Optional image beside the site name in the header. Leave empty to show the name only.",
+        "x-hm-field": "image",
+        "default": ""
       }
     }
   }
