@@ -3,7 +3,9 @@
 // Run the site first: scripts/dev-site.sh studio themes/kasumi --serve
 // Light and dark, 1440 and 390 wide. Fails on console errors, horizontal
 // overflow at 390, a plugin section that does not start at the header's left
-// edge at 390, and a focus ring that is not drawn.
+// edge at 390, a focus ring that is not drawn, and a booking-sheet radio or
+// checkbox that is not on its label's first text line, left of the text, in
+// normal case (text-field labels must still stack).
 import { createRequire } from 'node:module';
 import { readFileSync, mkdirSync } from 'node:fs';
 
@@ -23,6 +25,8 @@ const hosts = {
   'sheet-book': ['/book', 'main'],
   'sheet-waitlist': ['/book', 'main'],
   'sheet-cancel': ['/book', 'main'],
+  'sheet-pay': ['/book', 'main'],
+  'sheet-terms': ['/book', 'main'],
   account: ['/account', 'main'],
   pricing: ['/pricing', 'main'],
 };
@@ -59,6 +63,32 @@ for (const mode of ['light', 'dark']) {
       });
       if (ring === false) problems.push(`${where}: no focus ring`);
       if (ring === null) problems.push(`${where}: no plugin element in the page`);
+      const rows = await page.evaluate(() => {
+        const out = [];
+        for (const input of document.querySelectorAll('.cb-sheet label > input:is([type=radio],[type=checkbox])')) {
+          const label = input.parentElement;
+          const text = [...label.childNodes].find((n) => n.nodeType === 3 && n.textContent.trim());
+          if (!text) continue;
+          const r = document.createRange(); r.selectNodeContents(text);
+          const line = r.getClientRects()[0]; const box = input.getBoundingClientRect();
+          out.push({ name: label.textContent.trim().slice(0, 30), dy: Math.abs((box.top + box.bottom) / 2 - (line.top + line.bottom) / 2),
+            left: box.right <= line.left + 0.5, tt: getComputedStyle(label).textTransform });
+        }
+        for (const input of document.querySelectorAll('.cb-sheet label > input:is([type=text],[type=email])')) {
+          const text = [...input.parentElement.childNodes].find((n) => n.nodeType === 3 && n.textContent.trim());
+          if (!text) continue;
+          const r = document.createRange(); r.selectNodeContents(text);
+          out.push({ name: 'field ' + text.textContent.trim().slice(0, 20), stacked: input.getBoundingClientRect().top >= r.getClientRects()[0].bottom - 1 });
+        }
+        return out;
+      });
+      for (const o of rows) {
+        if ('stacked' in o) { if (!o.stacked) problems.push(`${where}: ${o.name}: input not under its label`); continue; }
+        if (o.dy > 12) problems.push(`${where}: ${o.name}: control ${Math.round(o.dy)}px off its text line`);
+        if (!o.left) problems.push(`${where}: ${o.name}: control not left of its text`);
+        if (o.tt !== 'none') problems.push(`${where}: ${o.name}: text-transform ${o.tt}`);
+      }
+      if ((id === 'sheet-pay' || id === 'sheet-terms') && !rows.some((o) => 'dy' in o)) problems.push(`${where}: no radio/checkbox label found`);
       if (w === 390 && sel === 'main') {
         const edges = await page.evaluate(() => {
           const cb = document.querySelector('main .cb');
