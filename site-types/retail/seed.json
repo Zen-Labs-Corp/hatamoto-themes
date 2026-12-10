@@ -786,6 +786,90 @@
           }
         }
       ]
+    },
+    {
+      "slug": "cart",
+      "name": "Cart",
+      "sections": [
+        {
+          "id": "cart",
+          "type": "content",
+          "content": {
+            "headline": "Cart",
+            "body": "<p>Online ordering is not available on this page right now. Please contact us.</p>"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "checkout",
+      "name": "Checkout",
+      "sections": [
+        {
+          "id": "checkout",
+          "type": "content",
+          "content": {
+            "headline": "Checkout",
+            "body": "<p>Online ordering is not available on this page right now. Please contact us.</p>"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "order",
+      "name": "Order",
+      "sections": [
+        {
+          "id": "order",
+          "type": "content",
+          "content": {
+            "headline": "Order",
+            "body": "<p>Online ordering is not available on this page right now. Please contact us.</p>"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "terms-of-sale",
+      "name": "Terms of sale",
+      "sections": [
+        {
+          "id": "terms",
+          "type": "content",
+          "content": {
+            "headline": "Terms of sale",
+            "body": "<p>This page is a template, not legal advice.</p><p>These terms apply to orders placed with Harrow Lane Goods. Prices are in pounds sterling and include VAT where it applies. A contract is made when we confirm your order by email.</p><p>We post within the United Kingdom, or you can collect your order from the shop.</p>"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "privacy",
+      "name": "Privacy",
+      "sections": [
+        {
+          "id": "privacy",
+          "type": "content",
+          "content": {
+            "headline": "Privacy",
+            "body": "<p>This page is a template, not legal advice.</p><p>We use your name, address and email only to take and deliver your order and to answer your questions. We do not sell your details. Write to hello@example.com to see or delete what we hold.</p>"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "withdrawal",
+      "name": "Withdrawal",
+      "sections": [
+        {
+          "id": "withdrawal",
+          "type": "content",
+          "content": {
+            "headline": "Withdrawal",
+            "body": "<p>This page is a template, not legal advice.</p><p>You may cancel an order within 14 days of receiving the goods, without giving a reason. Tell us by email, then send the goods back unused.</p><p>The right does not cover sealed goods that were opened after delivery, or goods made to your order.</p>"
+          }
+        }
+      ]
     }
   ],
   "entries": {
@@ -1207,9 +1291,101 @@
     ]
   },
   "menus": {
-    "header": [],
-    "footer": []
+    "header": [
+      {
+        "label": "Shop",
+        "archive": "product"
+      },
+      {
+        "label": "New in",
+        "url": "/#new-in"
+      },
+      {
+        "label": "Visit us",
+        "page": "visit"
+      },
+      {
+        "label": "About",
+        "page": "about"
+      },
+      {
+        "label": "Cart",
+        "page": "cart"
+      }
+    ],
+    "footer": [
+      {
+        "label": "Delivery and returns",
+        "page": "delivery-and-returns"
+      },
+      {
+        "label": "FAQ",
+        "page": "faq"
+      },
+      {
+        "label": "Contact",
+        "page": "contact"
+      },
+      {
+        "label": "Trade",
+        "page": "trade"
+      },
+      {
+        "label": "Terms of sale",
+        "page": "terms-of-sale"
+      },
+      {
+        "label": "Privacy",
+        "page": "privacy"
+      },
+      {
+        "label": "Withdrawal",
+        "page": "withdrawal"
+      }
+    ]
   },
   "screenshot": "/",
-  "shots": []
+  "shots": [
+    {
+      "name": "home",
+      "path": "/"
+    },
+    {
+      "name": "shop",
+      "path": "/shop"
+    },
+    {
+      "name": "category",
+      "path": "/category/kitchen"
+    },
+    {
+      "name": "product",
+      "path": "/products/waffle-tea-towel"
+    },
+    {
+      "name": "product-pickup",
+      "path": "/products/cast-iron-casserole"
+    },
+    {
+      "name": "cart",
+      "path": "/cart"
+    },
+    {
+      "name": "checkout",
+      "path": "/checkout"
+    },
+    {
+      "name": "order",
+      "path": "/order"
+    },
+    {
+      "name": "visit",
+      "path": "/visit"
+    },
+    {
+      "name": "not-found",
+      "path": "/no-such-page",
+      "status": 404
+    }
+  ]
 }
