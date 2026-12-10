@@ -319,10 +319,13 @@ if (await count(p, dsel) >= 2) {
   const o1 = await p.evaluate((q) => document.querySelector(q).open, dsel);
   await sm.click();
   ok(o1 && !(await p.evaluate((q) => document.querySelector(q).open, dsel)), 'blocks: details opens and closes');
-} else console.log('skip details: the pinned core drops <details> from stored HTML (needs the docs-blocks core)');
+} else ok(false, 'blocks: details survive the core sanitiser (core pin needs #622)');
 ok(await p.evaluate(() => { const b = document.querySelector('.hm-tabs__bar'); return b.scrollHeight <= b.clientHeight; }), 'blocks: tab bar does not overflow vertically');
 await contrast(p, 'light blocks');
 await csp(p, 'blocks');
+const fade = (pg) => pg.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => { const b = document.querySelector('.hm-tabs__bar'), c = getComputedStyle(b); r({ l: c.getPropertyValue('--kw-fl').trim(), rr: c.getPropertyValue('--kw-fr').trim(), m: String(c.maskImage || c.webkitMaskImage), over: b.scrollWidth > b.clientWidth }); }))));
+const f0 = await fade(p);
+ok(f0.over ? f0.rr !== '0px' : (f0.l === '0px' && f0.rr === '0px'), 'blocks 1440: tab bar fade only when it overflows (' + JSON.stringify(f0) + ')');
 await shot(p, 'blocks-1440');
 await p.context().close();
 p = await open({ scheme: 'dark', ping: false, search: false });
@@ -336,7 +339,41 @@ ok(await overflow(p) <= 0, 'blocks: no horizontal overflow at 390');
 ok(await p.evaluate(() => { const b = document.querySelector('.hm-tabs__bar'); return b.scrollWidth > b.clientWidth; }), 'blocks: the tab bar scrolls inside the block at 390');
 ok(await p.evaluate(() => [...document.querySelectorAll('.kw-prose pre')].every((e) => (e.scrollWidth > e.clientWidth) ? (e.tabIndex === 0 && e.getAttribute('role') === 'region' && !!e.getAttribute('aria-label')) : (!e.hasAttribute('tabindex') && !e.hasAttribute('role') && !e.hasAttribute('aria-label')))), 'blocks 390: scrolling code blocks are focusable and named, others plain');
 ok(await p.evaluate(() => { const n = [...document.querySelectorAll('.kw-prose pre[role=region]')].map((e) => e.getAttribute('aria-label')); return n.length >= 2 && new Set(n).size === n.length; }), 'blocks 390: scrolling code block names are unique');
+const f1 = await fade(p);
+ok(/gradient/.test(f1.m) && f1.l === '0px' && f1.rr !== '0px', 'blocks 390: tab bar fades on the right at rest (' + JSON.stringify(f1) + ')');
 await shot(p, 'blocks-390');
+await p.evaluate(() => { const b = document.querySelector('.hm-tabs__bar'); b.scrollLeft = b.scrollWidth; });
+const f2 = await fade(p);
+ok(f2.l !== '0px' && f2.rr === '0px', 'blocks 390: tab bar fades on the left at the end (' + JSON.stringify(f2) + ')');
+await p.locator('.hm-tabs').first().screenshot({ path: join(OUT, 'blocks-390-end.png') }); // the tab block, scrolled to its last tab
+await p.evaluate(() => { const b = document.querySelector('.hm-tabs__bar'); b.scrollLeft = 0; b.style.width = '4000px'; });
+const f3 = await fade(p);
+ok(!f3.over && f3.l === '0px' && f3.rr === '0px', 'blocks: a tab bar that fits shows no fade (' + JSON.stringify(f3) + ')');
+await p.context().close();
+
+// hash links into tabs
+p = await open({ ping: false, search: false });
+await go(p, '/docs/blocks');
+const hid = await p.evaluate(() => [...document.querySelectorAll('.hm-tabs__panel')].map((x) => (x.querySelector('h2[id],h3[id]') || {}).id || ''));
+const out = await p.evaluate(() => ([...document.querySelectorAll('.kw-prose h2[id]')].find((h) => !h.closest('.hm-tabs')) || {}).id);
+ok(hid[1] && hid[2] && out, 'blocks: headings with ids in tab 2 and 3 and outside the tabs (' + [hid[1], hid[2], out] + ')');
+const at = (i, id) => p.waitForFunction(([i, id]) => { const t = document.querySelectorAll('.hm-tabs__tab')[i], h = document.getElementById(id); if (!t || !h) return false; const r = h.getBoundingClientRect(); return t.getAttribute('aria-selected') === 'true' && !document.getElementById(t.getAttribute('aria-controls')).hidden && h.checkVisibility() && r.top >= 0 && r.top < innerHeight; }, [i, id], { timeout: 3000 }).then(() => true, () => false);
+await p.context().close();
+p = await open({ ping: false, search: false });
+await go(p, '/docs/blocks#' + hid[1]);
+ok(await at(1, hid[1]), 'blocks: a hash to a heading in tab 2 selects the tab and shows the heading on load');
+await p.evaluate((id) => { location.hash = '#' + id; }, hid[2]);
+ok(await at(2, hid[2]), 'blocks: a hash change to a heading in tab 3 selects the tab and shows the heading');
+await p.evaluate(() => { location.hash = '#%E0%A4%A'; }); // malformed: must not raise a pageerror (open() fails the run on one)
+await p.waitForTimeout(200);
+await p.context().close();
+p = await open({ w: 390, h: 844, ping: false, search: false });
+await go(p, '/docs/blocks#' + hid[2]);
+ok(await p.waitForFunction(() => { const t = document.querySelectorAll('.hm-tabs__tab')[2], b = t && t.parentElement, r = t && t.getBoundingClientRect(), q = b && b.getBoundingClientRect(); return t.getAttribute('aria-selected') === 'true' && r.left >= q.left && r.right <= q.right; }, null, { timeout: 3000 }).then(() => true, () => false), 'blocks 390: a hash into tab 3 brings the selected tab into the bar');
+await p.context().close();
+p = await open({ ping: false, search: false });
+await go(p, '/docs/blocks#' + out);
+ok(await p.evaluate(() => document.querySelectorAll('.hm-tabs__tab')[0].getAttribute('aria-selected') === 'true'), 'blocks: a hash outside the tabs keeps tab 1 selected');
 await p.context().close();
 
 // ---- 5. JS off (ISC-12, ISC-17, ISC-21) ----
@@ -347,6 +384,10 @@ ok(await count(p, '.hm-tabs__bar') === 0 && await count(p, '.hm-tabs button') ==
 ok(await count(p, '.hm-tabs__panel:visible') === 6 && await count(p, '.hm-tabs__label:visible') === 6, 'js-off: every tab panel and label is visible');
 ok(await p.evaluate(() => [...document.querySelectorAll('.hm-tabs__panel')].every((x) => x.firstElementChild.classList.contains('hm-tabs__label'))), 'js-off: each label opens its panel');
 await shot(p, 'blocks-nojs');
+await p.context().close();
+p = await open({ js: false, ping: false, search: false }); // a fresh page, so the hash is a real load
+await go(p, '/docs/blocks#' + hid[1]);
+ok(await count(p, '.hm-tabs__panel:visible') === 6 && await p.evaluate((id) => { const t = document.getElementById(id).getBoundingClientRect().top; return t >= 0 && t < innerHeight; }, hid[1]), 'js-off: a hash into a tab loads with every panel visible and the heading in view');
 await go(p, '/docs/configuration');
 ok(await count(p, '.kw-prose pre > code') >= 5, 'js-off: plain pre > code present');
 const dead = await p.evaluate(() => [...document.querySelectorAll('[data-kw-js],[data-kw-copy-md]')].filter((e) => e.checkVisibility()).map((e) => e.tagName + '.' + e.className));
