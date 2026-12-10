@@ -15,6 +15,7 @@ when present, replaces the type's seed for that theme.
 | `restaurant` | a harbour osteria | menu, opening hours, booking, team, news |
 | `hotel` | a 22-room courtyard hotel | room and offer types at `/rooms` and `/offers`, photo-led home, good-to-know facts, reviews, location, FAQ, policies; photos from Pexels (free to use, see `hotel/media/CREDITS.md`); the seeded room and offer schemas are the kit's contract fields merged over `like: post`, so they also carry post's fields and the archive path |
 | `publisher` | an independent publication on coffee roasting | 12 posts in 3 categories with free, members-only and paid posts (one cut each), an `episode` type at `/podcast` (the contract's schema merged over `like: post`, no audio), three authors, about, start here, recommendations |
+| `realty` | an independent estate and letting agency | `listing`, `agent` and `area` types at `/property`, `/team` and `/areas` (the contract's schemas merged over `like: post`): 14 homes for sale and to rent (available, reduced, under offer, sold STC, let agreed, sold, let) with galleries, floorplans and agent and area links, 3 agents, 3 area guides; synthetic images generated for this repository (see `realty/media/CREDITS.md`) |
 
 ## Format
 
@@ -68,6 +69,7 @@ created earlier in the seed (people, pages, posts, then `entries` in key order,
 so list referenced types first); an unknown slug stops the seed.
 
 All content is invented for the sample (names, companies, addresses on reserved
-example domains and numbers). Images are generated, or for `hotel` committed
-photos with their credits in `hotel/media/CREDITS.md`; nothing is fetched at
+example domains and numbers). Images are generated, or committed:
+photos for `hotel` (credits in `hotel/media/CREDITS.md`) and synthetic
+illustrations for `realty` (`realty/media/CREDITS.md`); nothing is fetched at
 seed time.
