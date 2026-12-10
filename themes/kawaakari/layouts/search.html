@@ -1,6 +1,6 @@
 {{define "content"}}<div class="kw-sp">
 <h1 class="kw-sp__title">{{t . "search"}}</h1>
-<form class="kw-sp__form" role="search" action="/search" method="get">
+<form class="kw-sp__form" role="search" aria-label="Search page" action="/search" method="get">
 <label class="hm-visually-hidden" for="kw-sp-q">Search the docs</label>
 <input id="kw-sp-q" class="kw-field" type="search" name="q" value="{{.Query}}" placeholder="Search the docs" autocomplete="off">
 {{with .SearchType}}<input type="hidden" name="type" value="{{.}}">

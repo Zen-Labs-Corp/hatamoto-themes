@@ -1,4 +1,4 @@
-{{define "header"}}{{with .Settings.announcement_text}}<div class="kw-ann">{{if $.Settings.announcement_url}}<a href="{{cta $.Settings.announcement_url}}">{{.}}</a>{{else}}{{.}}{{end}}</div>
+{{define "header"}}{{with .Settings.announcement_text}}<section class="kw-ann" aria-label="Announcement">{{if $.Settings.announcement_url}}<a href="{{cta $.Settings.announcement_url}}">{{.}}</a>{{else}}{{.}}{{end}}</section>
 {{end}}<header class="kw-hdr">
 <a class="kw-logo" href="/" aria-label="{{.Site.Name}}, home">{{if .Site.LogoURL}}<img src="{{imgsrc .Site.LogoURL}}" alt="" height="24">{{else}}<span class="kw-logo__mark" aria-hidden="true"></span>{{end}}<span>{{.Site.Name}}</span></a>
 {{with .Settings.version_label}}<span class="kw-ver">{{.}}</span>
