@@ -5,7 +5,7 @@
 {{end}}</div>
 {{end}}{{end}}{{else}}{{template "page-body" .}}{{end}}
 {{/* Browse by section: every top-level item with children, and every top-level label (no link) with the siblings that follow it up to the next label. */}}
-{{$nav := menu "sidebar"}}{{if $nav}}<section class="kw-secs" aria-labelledby="kw-secs-h"><h2 class="kw-secs__label" id="kw-secs-h">Browse by section</h2><ul>
+{{$nav := menu "sidebar"}}{{$cards := 0}}{{range $i, $it := $nav}}{{if $it.Children}}{{if and $it.Href (ne $it.Href "#")}}{{$cards = add $cards 1}}{{end}}{{else if or (eq $it.Href "") (eq $it.Href "#")}}{{$stop := false}}{{range $j, $x := $nav}}{{if and (gt $j $i) (not $stop)}}{{$stop = true}}{{if and (ne $x.Href "") (ne $x.Href "#")}}{{$cards = add $cards 1}}{{end}}{{end}}{{end}}{{end}}{{end}}{{if $cards}}<section class="kw-secs" aria-labelledby="kw-secs-h"><h2 class="kw-secs__label" id="kw-secs-h">Browse by section</h2><ul>
 {{range $i, $it := $nav}}{{if $it.Children}}{{$n := 0}}{{range $it.Children}}{{if and .Href (ne .Href "#")}}{{$n = add $n 1}}{{end}}{{range .Children}}{{if and .Href (ne .Href "#")}}{{$n = add $n 1}}{{end}}{{end}}{{end}}{{if and $it.Href (ne $it.Href "#")}}<li><a href="{{cta $it.Href}}"><b>{{$it.Label}}</b><span>{{$n}}</span></a></li>
 {{end}}{{else if or (eq $it.Href "") (eq $it.Href "#")}}{{$n := 0}}{{$href := ""}}{{$stop := false}}{{range $j, $x := $nav}}{{if and (gt $j $i) (not $stop)}}{{if or (eq $x.Href "") (eq $x.Href "#")}}{{$stop = true}}{{else}}{{if not $href}}{{$href = $x.Href}}{{end}}{{$n = add $n 1}}{{range $x.Children}}{{if and .Href (ne .Href "#")}}{{$n = add $n 1}}{{end}}{{end}}{{end}}{{end}}{{end}}{{if $href}}<li><a href="{{cta $href}}"><b>{{$it.Label}}</b><span>{{$n}}</span></a></li>
 {{end}}{{end}}{{end}}</ul></section>
