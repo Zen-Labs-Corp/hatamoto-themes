@@ -5,7 +5,10 @@
 // <section class="hm-section ..."></section> (what a block that prints nothing
 // leaves behind) after the first home section and fails when it is displayed,
 // when it is hidden with the preview marker on <html>, or when the background
-// of any other home section changes (the bands keep alternating).
+// of any other home section changes (the bands keep alternating). It also
+// compares the un-injected home with the 0.1.0 look: every even-position
+// section (the call to action included) sits on the band colour, every odd one
+// does not.
 import { createRequire } from 'node:module';
 import { mkdirSync } from 'node:fs';
 
@@ -27,6 +30,18 @@ for (const mode of ['light', 'dark']) {
     await page.goto(BASE + '/');
     const before = await page.evaluate(() => [...document.querySelectorAll('main > .hm-section')].map((s) => getComputedStyle(s).backgroundColor));
     if (before.length < 4) problems.push(`${where}: only ${before.length} home sections, the check would pass vacuously`);
+    const band = await page.evaluate(() => {
+      const p = document.createElement('div');
+      p.style.background = 'var(--km-band)';
+      document.body.append(p);
+      const c = getComputedStyle(p).backgroundColor;
+      p.remove();
+      return c;
+    });
+    before.forEach((bg, i) => {
+      const want = i % 2 === 1;
+      if ((bg === band) !== want) problems.push(`${where}: section ${i + 1} is ${bg}, ${want ? 'must be' : 'must not be'} the band ${band}`);
+    });
     const res = await page.evaluate(() => {
       const main = document.querySelector('main');
       const secs = main.querySelectorAll(':scope > .hm-section');

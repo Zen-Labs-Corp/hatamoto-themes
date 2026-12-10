@@ -29,7 +29,7 @@
 /* count only sections that show something, so a hidden empty block does not break the alternation */
 @supports selector(:nth-child(1 of a)) {
   .km-body.km-kind-home main > .hm-section:nth-of-type(even) { background: none; }
-  .km-body.km-kind-home main > .hm-section:not(.hm-section--cta):nth-child(even of section:not(:empty)) { background: var(--km-band); }
+  .km-body.km-kind-home main > .hm-section:nth-child(even of section:not(:empty)) { background: var(--km-band); }
 }
 .km-body.km-kind-home main > .hm-section--cta { background: transparent; }
 
