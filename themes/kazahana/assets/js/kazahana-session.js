@@ -23,9 +23,10 @@
     var acc = path(s.account_url) ? s.account_url : '/account';
     var out = path(s.signout_url) ? s.signout_url : acc;
     var saved = path(s.saved_url) ? s.saved_url : acc;
-    var name = typeof s.name === 'string' ? s.name.replace(/\s+/g, ' ').trim().slice(0, 60) : '';
+    var name = typeof s.name === 'string' ? s.name.replace(/\s+/g, ' ').trim() : '';
+    name = Array.from(name).slice(0, 60).join('');
     var a = document.querySelector('[data-kz-signin]');
-    if (a) { a.textContent = name || 'Account'; a.href = acc; if (name) a.title = name; }
+    if (a) { a.textContent = name || 'Account'; a.href = acc; if (name) { a.title = name; a.setAttribute('aria-label', 'Account (' + name + ')'); } }
     var l = document.querySelector('[data-kz-reader-label]');
     if (l) l.textContent = name ? 'Signed in as ' + name : 'Signed in';
     var n = document.querySelector('[data-kz-reader]');

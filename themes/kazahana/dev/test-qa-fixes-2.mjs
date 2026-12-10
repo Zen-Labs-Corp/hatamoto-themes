@@ -54,6 +54,8 @@ const checks = {
     const si = th.settings_schema?.properties?.show_intro;
     ok(si?.default === true && !/latest notes|above the newest post/i.test(si.description) && /below the front page stories/.test(si.description), 'l24: show_intro description is out of date');
     ok(!!th.settings_schema?.properties?.members_links, 'l24: members_links is gone');
+    ok(/Array\.from\(name\)\.slice\(0, 60\)/.test(js) && !/\.slice\(0, 60\)/.test(js.replace('Array.from(name).slice(0, 60)', '')), 'l24: the name is cut with slice on a string, not Array.from');
+    ok(/setAttribute\('aria-label', 'Account \(' \+ name \+ '\)'\)/.test(js), 'l24: the desktop link has no aria-label "Account (name)"');
     ok(!/innerHTML|insertAdjacentHTML|outerHTML|document\.write|eval\(/.test(js), 'l24: the session script writes markup');
     ok(js.includes('textContent') && !/<script|onerror|\bon\w+=/.test(js), 'l24: the session script does not use textContent');
     ok(!/https?:\/\//.test(js.replace(/\/\*[\s\S]*?\*\//g, '')), 'l24: the session script names a remote host');
@@ -178,6 +180,7 @@ async function rendered() {
   const json = (o, delay = 0) => async (route) => { if (delay) await new Promise((r) => setTimeout(r, delay)); await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(o) }); };
   const header = (page) => page.evaluate(() => ({
     si: document.querySelector('.kz-signin')?.textContent.trim(), siHref: document.querySelector('.kz-signin')?.getAttribute('href'),
+    aria: document.querySelector('.kz-signin')?.getAttribute('aria-label'),
     label: document.querySelector('[data-kz-reader-label]')?.textContent.trim(),
     chips: [...document.querySelectorAll('[data-kz-reader] a')].map((a) => [a.textContent.trim(), a.getAttribute('href')]),
     img: !!document.querySelector('.kz-header img[src="x"]'), html: document.querySelector('.kz-header').innerHTML,
@@ -201,6 +204,7 @@ async function rendered() {
 
   let h = await run('a-desktop', { stub: json(dana) });
   ok(h.si === 'Dana' && h.siHref === '/account', `a: slot is ${h.si} ${h.siHref}`);
+  ok(h.aria === 'Account (Dana)', 'a: aria-label is ' + h.aria);
   h = await run('a-mobile', { width: 390, stub: json(dana) });
   ok(h.label === 'Signed in as Dana', 'a: label is ' + h.label);
   ok(h.chips.map((c) => c[0]).join() === 'Account,Saved posts,Sign out', 'a: chips are ' + h.chips.map((c) => c[0]));
@@ -215,6 +219,8 @@ async function rendered() {
   ok(/^\/(?![\/\\])/.test(h.siHref), 'g: slot href is ' + h.siHref);
   h = await run('h', { stub: json({ signed_in: true, name: '<img src=x onerror=alert(1)>' }) });
   ok(!h.img && h.si.startsWith('<img'), 'h: the name was parsed as markup: ' + h.si);
+  h = await run('k', { stub: json({ signed_in: true, name: '\u{1F600}'.repeat(61) }) });
+  ok(Array.from(h.si).length === 60 && !/[\ud800-\udfff]/.test(h.si.replace(/[\ud800-\udbff][\udc00-\udfff]/g, '')), 'k: a long emoji name was cut inside a surrogate pair');
   signedOut('j', await run('j', { js: false, stub: json(dana) }));
 
   // i) no layout shift at 1440
