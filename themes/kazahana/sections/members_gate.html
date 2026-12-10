@@ -1,8 +1,8 @@
 {{/* The gate card at the cut of a paid or members-only post. The engine renders this section where the cut was and gives it the content level (paid, tiers or members), tiers and entity_id. Links only: checkout and sign-in belong to the members plugin. Tiers are slugs and never printed. */}}
-{{define "section-members_gate"}}{{$lvl := ""}}{{with .Content}}{{with .level}}{{$lvl = printf "%v" .}}{{end}}{{end}}{{$m := eq $lvl "members"}}<section class="kz-gate{{if $m}} kz-gate--members{{end}}" aria-labelledby="hm-kz-gate-h">
+{{define "section-members_gate"}}{{$p := ""}}{{with .Page}}{{with .Path}}{{$p = .}}{{end}}{{end}}{{$lvl := ""}}{{with .Content}}{{with .level}}{{$lvl = printf "%v" .}}{{end}}{{end}}{{$m := eq $lvl "members"}}<section class="kz-gate{{if $m}} kz-gate--members{{end}}" aria-labelledby="hm-kz-gate-h">
 <p class="kz-gate__tag">{{if $m}}<span class="kz-tag kz-tag--mem">Members</span>{{else}}<span class="kz-tag kz-tag--paid">{{template "kz-lock"}}Paid</span>{{end}}</p>
 <h2 id="hm-kz-gate-h">{{if $m}}Keep reading with a free membership{{else}}The rest of this post is for subscribers{{end}}</h2>
 <p>{{if $m}}Join free to read the rest of this post and get new posts by email.{{else}}Subscribe to read the full post and the whole archive.{{end}}</p>
-<p class="kz-gate__cta"><a class="kz-btn kz-btn--red kz-btn--lg" href="/subscribe">{{if $m}}Join free{{else}}See plans{{end}}</a></p>
-<p class="kz-gate__alt"><span>Already a reader? <a href="/signin">Sign in</a></span></p>
+<p class="kz-gate__cta"><a class="kz-btn kz-btn--red kz-btn--lg" href="/subscribe{{with $p}}?from={{.}}{{end}}">{{if $m}}Join free{{else}}See plans{{end}}</a></p>
+<p class="kz-gate__alt"><span>Already a reader? <a href="/signin{{with $p}}?from={{.}}{{end}}">Sign in</a></span></p>
 </section>{{end}}
