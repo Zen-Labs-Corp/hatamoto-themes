@@ -335,6 +335,7 @@ await go(p, '/docs/blocks');
 ok(await overflow(p) <= 0, 'blocks: no horizontal overflow at 390');
 ok(await p.evaluate(() => { const b = document.querySelector('.hm-tabs__bar'); return b.scrollWidth > b.clientWidth; }), 'blocks: the tab bar scrolls inside the block at 390');
 ok(await p.evaluate(() => [...document.querySelectorAll('.kw-prose pre')].every((e) => (e.scrollWidth > e.clientWidth) ? (e.tabIndex === 0 && e.getAttribute('role') === 'region' && !!e.getAttribute('aria-label')) : (!e.hasAttribute('tabindex') && !e.hasAttribute('role') && !e.hasAttribute('aria-label')))), 'blocks 390: scrolling code blocks are focusable and named, others plain');
+ok(await p.evaluate(() => { const n = [...document.querySelectorAll('.kw-prose pre[role=region]')].map((e) => e.getAttribute('aria-label')); return n.length >= 2 && new Set(n).size === n.length; }), 'blocks 390: scrolling code block names are unique');
 await shot(p, 'blocks-390');
 await p.context().close();
 
