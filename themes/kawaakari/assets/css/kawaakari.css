@@ -115,11 +115,11 @@ code, kbd, pre { font-family: var(--kw-mono); }
 a { color: var(--kw-accent-ink); }
 :focus-visible { outline: 2px solid var(--kw-accent); outline-offset: 2px; }
 
-/* Docs tools UI shows by default; the script hides it once the ping failed (data-doc-tools="0"). */
+/* Feedback form and Copy page pill show by default; the script hides them once the ping failed (data-doc-tools="0"). Markdown links and AI items need a successful ping. */
 [data-kw-js][hidden] { display: none !important; }
 html[data-doc-tools="0"] [data-needs-doc-tools]:not([open]) { display: none !important; }
-html:not(.kw-js) [data-kw-copy-md] { display: none; }
-html:not(.kw-js) .kw-split__more > summary { border-left: 0; }
+html:not(.kw-js) .kw-split { display: none; }
+html:not([data-doc-tools="1"]) [data-kw-md], html:not([data-doc-tools="1"]) [data-kw-ai] { display: none !important; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
