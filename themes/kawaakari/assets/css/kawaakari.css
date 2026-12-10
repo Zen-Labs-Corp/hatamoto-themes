@@ -132,7 +132,7 @@ html:not([data-doc-tools="1"]) [data-kw-md], html:not([data-doc-tools="1"]) [dat
 
 .kw-hdr { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; gap: 12px; height: 60px; padding-inline: var(--kw-gap); border-bottom: 1px solid var(--kw-line); background: color-mix(in srgb, var(--kw-paper) 88%, transparent); -webkit-backdrop-filter: saturate(1.4) blur(8px); backdrop-filter: saturate(1.4) blur(8px); }
 .kw-logo { display: inline-flex; align-items: center; gap: 9px; color: var(--kw-ink); font-weight: 600; font-size: 16px; letter-spacing: -.02em; text-decoration: none; }
-.kw-logo img { display: block; height: 24px; width: auto; }
+.kw-logo img { display: block; height: 24px; width: auto; max-width: min(200px, 45vw); object-fit: contain; object-position: left center; }
 :root[data-theme="dark"] .kw-logo__img--invert { filter: invert(1) hue-rotate(180deg); }
 .kw-logo__mark { position: relative; overflow: hidden; width: 22px; height: 22px; border-radius: var(--hm-radius-sm); background: var(--kw-inkblock); }
 .kw-logo__mark::after { content: ""; position: absolute; left: 3px; right: 3px; bottom: 6px; height: 2px; border-radius: 2px; background: var(--kw-accent); box-shadow: 0 0 8px 1px var(--kw-accent-glow); }
