@@ -62,9 +62,10 @@ over the accent setting.
 - **Docs tools.** The search dialog, the Copy page menu, the rail's Markdown link and the
   feedback form need the docs tools plugin. The theme asks `/p/doc-tools/ping` once, after the
   visitor's first interaction (never while the page loads), and keeps the answer for the session.
-  They show by default; after the first interaction the theme asks the ping once and hides them
-  when the plugin does not answer. Every search field stays a plain form to `/search`. With
-  JavaScript off the feedback form and the Markdown menu show; the Copy buttons need JavaScript.
+  The feedback form and the Copy page button show by default and hide when the plugin does not
+  answer; the Markdown links and the AI items show only after the plugin answered. The search
+  dialog opens only then too. Every search field stays a plain form to `/search`. With JavaScript
+  off the feedback form shows; Copy page and the Markdown links need JavaScript.
 - **Feedback.** The form posts to the plugin; the privacy line shows the retention days the plugin
   reports.
 - **Code highlighting** comes from the core `code.highlight` flag this theme declares. Older cores
