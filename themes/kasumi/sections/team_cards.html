@@ -1,0 +1,4 @@
+{{define "section-team_cards"}}{{$c := .Content}}{{$r := query (dict "schema" "instructor" "limit" (default 4 $c.limit))}}{{if $r.Items}}<div class="hm-container km-cards">
+{{template "km-section-head" dict "C" $c}}<div class="km-grid km-grid--people">{{range $r.Items}}{{template "km-person-card" dict "Item" . "H" 3}}
+{{end}}</div>
+{{template "km-section-more" dict "C" $c}}</div>{{end}}{{end}}

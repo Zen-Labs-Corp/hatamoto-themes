@@ -1,0 +1,14 @@
+{{/* Cards shared by the home sections, the class and team archives and the 404.
+   km-card is generic (class, person, later club and cowork types); the two
+   mappers turn a listing item into its arguments. Keep card markup here only. */}}
+{{define "km-card"}}<article class="km-card km-card--{{default "wide" .Shape}}">
+<a class="km-card__link" href="{{.URL}}">
+{{with .Image}}{{with imgsrc .}}<img class="km-card__img" src="{{.}}" alt="" loading="lazy" width="800" height="{{if eq (printf "%v" $.Shape) "portrait"}}1000{{else}}600{{end}}">
+{{end}}{{end}}{{with .Kicker}}<p class="km-card__kicker">{{.}}</p>
+{{end}}{{if eq (printf "%v" .H) "3"}}<h3 class="km-card__title">{{.Title}}</h3>{{else}}<h2 class="km-card__title">{{.Title}}</h2>{{end}}</a>
+{{with .Meta}}<ul class="km-card__meta">{{range .}}{{if .}}<li>{{.}}</li>{{end}}{{end}}</ul>
+{{end}}{{with .Intensity}}<p class="km-meter" data-km-level="{{.}}"><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span><span class="km-meter__text">Intensity {{.}} of 3</span></p>
+{{end}}{{with .Text}}<p class="km-card__text">{{.}}</p>
+{{end}}</article>{{end}}
+{{define "km-class-card"}}{{$a := .Item.Attrs}}{{$mins := ""}}{{with $a.duration_minutes}}{{$mins = printf "%v min" .}}{{end}}{{template "km-card" dict "URL" .Item.URL "Title" .Item.Title "Image" .Item.Image "Kicker" $a.category "Meta" (list $mins $a.level) "Text" (default .Item.Excerpt $a.summary) "H" .H "Shape" "wide" "Intensity" $a.intensity}}{{end}}
+{{define "km-person-card"}}{{$a := .Item.Attrs}}{{template "km-card" dict "URL" .Item.URL "Title" .Item.Title "Image" (default .Item.Image $a.photo) "Meta" (list $a.role) "H" .H "Shape" "portrait"}}{{end}}

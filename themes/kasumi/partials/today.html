@@ -1,0 +1,9 @@
+{{/* The class_today block: the plugin's rows through section-dispatch, then a
+   fallback link that CSS hides once the plugin printed its section. Without
+   the plugin the engine hands over a comment block: keep it and show the link. */}}
+{{define "km-today"}}<section {{if not .Comment}}{{hmsec .}} {{end}}class="hm-section hm-section--class_today km-today">
+<div class="hm-container">
+{{if .Comment}}{{.CommentHTML}}{{else}}{{template "section-dispatch" .}}{{end}}
+<p class="km-today__empty"><a href="/schedule">See this week's classes</a></p>
+</div>
+</section>{{end}}
