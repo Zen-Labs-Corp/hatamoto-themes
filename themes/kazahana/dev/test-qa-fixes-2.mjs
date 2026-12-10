@@ -1,0 +1,262 @@
+// Dev only. Tests for the 1.2.2 fixes (Free / Paid / Members tags, home order,
+// signed-in header).
+// Static, no server: node themes/kazahana/dev/test-qa-fixes-2.mjs [l22 l23 l24 l210]
+// Rendered: run scripts/dev-site.sh publisher themes/kazahana --serve, then
+//   node themes/kazahana/dev/test-qa-fixes-2.mjs [names] --base http://127.0.0.1:PORT
+// The header swap is tested against a stubbed /p/members/session: the served
+// page is rewritten to carry the session hook and script (the dev seed has
+// members_session off, as the dev site has no members plugin).
+import { readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+
+const T = (p) => readFileSync(new URL('../' + p, import.meta.url), 'utf8');
+const args = process.argv.slice(2);
+const bi = args.indexOf('--base');
+const BASE = bi >= 0 ? (args.splice(bi, 2)[1] || '').replace(/\/$/, '') : '';
+if (bi >= 0 && !BASE) { console.error('usage: test-qa-fixes-2.mjs [names] [--base http://127.0.0.1:PORT]'); process.exit(2); }
+const want = args.length ? args : ['l22', 'l23', 'l24', 'l210'];
+const fails = [];
+const ok = (c, m) => { if (!c) fails.push(m); };
+const define = (src, name) => (src.match(new RegExp('\\{\\{define "' + name + '"\\}\\}[\\s\\S]*?\\{\\{end\\}\\}\\n')) || [''])[0];
+
+const checks = {
+  l22() {
+    const k = T('partials/kazahana.html'), acc = define(k, 'kz-access'), s = T('layouts/single.html'), h = T('layouts/home.html');
+    ok(/\.Free[^}]*\}\}<span class="kz-tag kz-tag--free">Free<\/span>/.test(acc), 'l22: kz-access has no Free tag guarded by .Free');
+    ok(/and \.Free \(eq \$l ""\)/.test(acc), 'l22: Free is not limited to entries without an access level');
+    ok(/"Free" \$free/.test(s) && /\$free := eq \$e\.Schema "post"/.test(s), 'l22: single.html does not pass Free for Schema "post"');
+    ok(/\$free/.test((s.match(/\{\{if or \$e\.Categories[^}]*\}\}/) || [''])[0]), 'l22: single.html eyebrow does not open for a free post');
+    const lead = (h.match(/Lead story\{\{template "kz-access"[^}]*\}\}/) || [''])[0];
+    ok(lead && !/Free/.test(lead), 'l22: the lead call is missing or carries Free');
+    ok(/<li><p class="kz-eyebrow">[\s\S]*?template "kz-access" dict "A" \.Attrs "Free" \(eq \.Schema "post"\)/.test(h), 'l22: home section rows do not pass Free');
+  },
+  l23() {
+    const k = T('partials/kazahana.html');
+    const call = 'template "kz-access" dict "A" $it.Attrs "Free" (eq $it.Schema "post")';
+    const card = define(k, 'kz-card'), row = define(k, 'kz-row');
+    ok(card.includes(call), 'l23: kz-card has no kz-access call with Free');
+    ok(/<p class="kz-eyebrow">[\s\S]*?template "kz-access"[\s\S]*?<\/p>/.test(card), 'l23: kz-card tag is not in the eyebrow');
+    ok(row.includes(call), 'l23: kz-row has no kz-access call with Free');
+    ok(/\n<div>\{\{template "kz-access"/.test(row), 'l23: kz-row tag is not the first child of the body div');
+    const date = (row.match(/<span class="kz-row__date">[\s\S]*?<\/span>/) || [''])[0];
+    ok(date && !date.includes('kz-access'), 'l23: kz-row tag sits in the date column');
+  },
+  l24() {
+    const h = T('partials/header.html'), sc = T('partials/scripts.html'), js = T('assets/js/kazahana-session.js'), th = JSON.parse(T('theme.json'));
+    const cond = 'and .Settings.members_links .Settings.members_session';
+    ok((h.match(/data-kz-session=/g) || []).length === 1 && h.includes(`{{if ${cond}}} data-kz-session="/p/members/session"{{end}}`), 'l24: data-kz-session is not rendered once, under members_links and members_session');
+    for (const a of ['data-kz-signin', 'data-kz-reader-label', 'data-kz-reader']) ok(new RegExp(a + '[ >]').test(h), `l24: header lacks ${a}`);
+    ok(!/data-hm-/.test(h.replace(/data-hm-theme-toggle/g, '')), 'l24: header invents a data-hm-* attribute');
+    ok(sc.includes(`{{if ${cond}}}<script src="/theme/assets/js/kazahana-session.js" defer></script>`), 'l24: scripts.html does not load the session script under the same condition');
+    ok(th.settings_schema?.properties?.members_session?.type === 'boolean' && th.settings_schema.properties.members_session.default === true, 'l24: members_session is not a boolean defaulting to true');
+    ok(!!th.settings_schema?.properties?.members_links, 'l24: members_links is gone');
+    ok(!/innerHTML|insertAdjacentHTML|outerHTML|document\.write|eval\(/.test(js), 'l24: the session script writes markup');
+    ok(js.includes('textContent') && !/<script|onerror|\bon\w+=/.test(js), 'l24: the session script does not use textContent');
+    ok(!/https?:\/\//.test(js.replace(/\/\*[\s\S]*?\*\//g, '')), 'l24: the session script names a remote host');
+  },
+  l210() {
+    const h = T('layouts/home.html');
+    const band = h.indexOf('<div class="kz-band">'), intro = h.indexOf('"H1" false'), mast = h.indexOf('<p class="kz-mast">'), lead = h.indexOf('<article class="kz-lead');
+    const body = h.indexOf('{{template "page-body" .}}', h.indexOf('{{if $items}}{{if .Blocks}}'));
+    ok(mast > 0 && lead > mast, 'l210: mast is not before the lead');
+    ok(band > lead && body > band && intro > body, 'l210: order is not lead < band < page-body < intro');
+    ok(/\{\{if and \$items \(not \.Blocks\)\}\}<div class="kz-band">/.test(h), 'l210: kz-band is not limited to a page without blocks');
+    ok(/\$leadH1 := and \(not \$hero\) \(gt \$n 0\)/.test(h), 'l210: leadH1 depends on something else than hero and posts');
+    const top = (h.match(/\{\{if \$top\}\}[\s\S]*?\n<div class="kz-wrap">/) || [''])[0];
+    ok(/"H1" true/.test(top) && /kz-sr/.test(top), 'l210: the no-posts branch lost its intro h1 or kz-sr h1');
+  },
+};
+for (const n of want) { if (!checks[n]) { console.error('unknown check ' + n); process.exit(2); } checks[n](); }
+
+if (BASE) await rendered();
+
+async function rendered() {
+  const { chromium } = createRequire(new URL('../../../scripts/', import.meta.url))('playwright-core');
+  const browser = await chromium.launch({ executablePath: process.env.CHROME || '/usr/bin/google-chrome', args: ['--no-sandbox'] });
+  const FREE = '/blog/why-green-coffee-prices-moved-again', PAID = '/blog/what-a-15-kg-roaster-really-costs-to-run';
+  const ctxOpts = (width, extra = {}) => ({ viewport: { width, height: 900 }, ...extra });
+  const open = async (ctx, path, waitUntil = 'networkidle') => {
+    const page = await ctx.newPage();
+    const errs = [];
+    page.on('pageerror', (e) => errs.push(String(e)));
+    page.on('console', (m) => { if (m.type() === 'error' && !m.text().startsWith('Failed to load resource')) errs.push(m.text()); });
+    await page.goto(BASE + path, { waitUntil });
+    page.errs = errs;
+    return page;
+  };
+  const withCsp = (ctx) => ctx.addInitScript(() => {
+    window.__csp = [];
+    document.addEventListener('securitypolicyviolation', (e) => window.__csp.push(`${e.violatedDirective} ${e.blockedURI}`));
+  });
+
+  // Tags, order, headings, overflow.
+  for (const width of [1440, 390]) {
+    const ctx = await browser.newContext(ctxOpts(width));
+    const w = `@${width}: `;
+    for (const p of ['/', '/blog', '/category/markets', '/search?q=roast', FREE, PAID]) {
+      const page = await open(ctx, p);
+      ok(!(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)), `${w}${p} overflows horizontally`);
+      ok(!page.errs.length, `${w}${p} errors: ${page.errs.join(' | ')}`);
+      if (width === 1440) {
+        if (p === FREE) {
+          const t = await page.$eval('.kz-post-hd .kz-tag--free', (e) => e.textContent.trim()).catch(() => '');
+          ok(t === 'Free', `${p}: no Free tag in the post header (${t})`);
+        }
+        if (p === PAID) ok(!!(await page.$('.kz-post-hd .kz-tag--paid')), `${p}: no Paid tag in the post header`);
+        if (p === '/') {
+          const r = await page.evaluate(() => {
+            const q = (s) => document.querySelector(s), before = (a, b) => !!(a && b && a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
+            return {
+              leadFree: !!q('.kz-lead .kz-tag--free'),
+              rows: [...document.querySelectorAll('.kz-secrow li')].map((li) => li.querySelectorAll('.kz-tag').length),
+              order: before(q('.kz-mast'), q('.kz-lead')) && before(q('.kz-lead'), q('.kz-secrow')) && before(q('.kz-secrow'), q('.kz-band')) && before(q('.kz-band'), q('.kz-intro')),
+              h1: document.querySelectorAll('h1').length, h1lead: !!q('h1.kz-lead__title'), introH2: !!q('.kz-intro h2.kz-intro__title'),
+            };
+          });
+          ok(!r.leadFree, '/: the lead story carries a Free tag');
+          ok(r.rows.length > 0 && r.rows.every((n) => n === 1), '/: a section row has no tag or more than one: ' + r.rows);
+          ok(r.order, '/: order is not mast < lead < rows < band < intro');
+          ok(r.h1 === 1 && r.h1lead && r.introH2, `/: h1 count ${r.h1}, lead h1 ${r.h1lead}, intro h2 ${r.introH2}`);
+        }
+        if (p === '/blog') {
+          const tag = await page.evaluate(() => {
+            const o = {};
+            for (const s of ['what-a-15-kg-roaster-really-costs-to-run', '2027-roaster-margins-report', 'members-letter-this-quarters-cupping-notes', 'why-green-coffee-prices-moved-again']) {
+              const row = document.querySelector(`a[href$="/${s}"]`)?.closest('.kz-row');
+              o[s] = row ? [...row.querySelectorAll('.kz-tag')].map((t) => t.className.replace('kz-tag ', '')) : null;
+            }
+            return o;
+          });
+          const exp = { 'what-a-15-kg-roaster-really-costs-to-run': 'kz-tag--paid', '2027-roaster-margins-report': 'kz-tag--paid', 'members-letter-this-quarters-cupping-notes': 'kz-tag--mem', 'why-green-coffee-prices-moved-again': 'kz-tag--free' };
+          for (const [s, c] of Object.entries(exp)) ok(tag[s]?.length === 1 && tag[s][0] === c, `/blog: row ${s} has ${JSON.stringify(tag[s])}, want ${c}`);
+        }
+      }
+      await page.close();
+    }
+    if (width === 1440) {
+      const about = await open(ctx, '/about');
+      ok(!(await about.$('.kz-tag')), '/about shows a tag');
+      await about.close();
+    }
+    await ctx.close();
+  }
+
+  // Header default: signed-out markup, no hook, no session request.
+  {
+    const ctx = await browser.newContext(ctxOpts(1440));
+    let hit = false;
+    await ctx.route('**/p/members/session', (r) => { hit = true; r.abort(); });
+    const page = await open(ctx, '/');
+    const r = await page.evaluate(() => ({
+      si: document.querySelector('.kz-signin')?.textContent.trim(), href: document.querySelector('.kz-signin')?.getAttribute('href'),
+      chips: [...document.querySelectorAll('[data-kz-reader] a')].map((a) => a.textContent.trim()), hook: !!document.querySelector('[data-kz-session]'),
+      script: !!document.querySelector('script[src*="kazahana-session"]'),
+    }));
+    ok(r.si === 'Sign in' && r.href === '/signin', 'header: default Sign in link changed');
+    ok(r.chips.join() === 'Sign in,Account', 'header: default Reader chips are ' + r.chips);
+    ok(!r.hook && !r.script && !hit, 'header: hook, script or request present with members_session off');
+    await ctx.close();
+  }
+
+  // The swap, against a stub.
+  const hookOn = async (ctx) => ctx.route(BASE + '/**', async (route) => {
+    if (route.request().resourceType() !== 'document') return route.continue();
+    const r = await route.fetch();
+    const b = (await r.text()).replace('<header class="kz-header"', '<header class="kz-header" data-kz-session="/p/members/session"').replace('</body>', '<script src="/theme/assets/js/kazahana-session.js" defer></script></body>');
+    return route.fulfill({ response: r, body: b });
+  });
+  const json = (o, delay = 0) => async (route) => { if (delay) await new Promise((r) => setTimeout(r, delay)); await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(o) }); };
+  const header = (page) => page.evaluate(() => ({
+    si: document.querySelector('.kz-signin')?.textContent.trim(), siHref: document.querySelector('.kz-signin')?.getAttribute('href'),
+    label: document.querySelector('[data-kz-reader-label]')?.textContent.trim(),
+    chips: [...document.querySelectorAll('[data-kz-reader] a')].map((a) => [a.textContent.trim(), a.getAttribute('href')]),
+    img: !!document.querySelector('.kz-header img[src="x"]'), html: document.querySelector('.kz-header').innerHTML,
+  }));
+  const run = async (name, { width = 1440, js = true, stub, path = '/' }) => {
+    const ctx = await browser.newContext(ctxOpts(width, { javaScriptEnabled: js }));
+    await withCsp(ctx);
+    await hookOn(ctx);
+    await ctx.route('**/p/members/session', stub);
+    const page = await open(ctx, path);
+    if (js) await page.waitForTimeout(400);
+    const h = await header(page);
+    const csp = js ? await page.evaluate(() => window.__csp) : [];
+    ok(!csp.length, `${name}: CSP violations ${csp}`);
+    ok(!page.errs.length, `${name}: errors ${page.errs.join(' | ')}`);
+    await ctx.close();
+    return h;
+  };
+  const signedOut = (n, h) => { ok(h.si === 'Sign in' && h.siHref === '/signin', `${n}: slot is ${h.si} ${h.siHref}`); ok(h.chips.map((c) => c[0]).join() === 'Sign in,Account' && h.label === 'Reader', `${n}: menu changed ${h.chips} ${h.label}`); };
+  const dana = { signed_in: true, name: 'Dana', saved: 3, account_url: '/account', signout_url: '/account' };
+
+  let h = await run('a-desktop', { stub: json(dana) });
+  ok(h.si === 'Dana' && h.siHref === '/account', `a: slot is ${h.si} ${h.siHref}`);
+  h = await run('a-mobile', { width: 390, stub: json(dana) });
+  ok(h.label === 'Signed in as Dana', 'a: label is ' + h.label);
+  ok(h.chips.map((c) => c[0]).join() === 'Account,Saved posts,Sign out', 'a: chips are ' + h.chips.map((c) => c[0]));
+  h = await run('b', { stub: json({ signed_in: true }) });
+  ok(h.si === 'Account' && h.label === 'Signed in', `b: slot ${h.si}, label ${h.label}`);
+  signedOut('c', await run('c', { stub: json({ signed_in: false }) }));
+  signedOut('d', await run('d', { stub: (r) => r.fulfill({ status: 404, body: 'no' }) }));
+  signedOut('e', await run('e', { stub: (r) => r.fulfill({ status: 200, contentType: 'application/json', body: 'not json' }) }));
+  signedOut('f', await run('f', { stub: (r) => r.abort() }));
+  h = await run('g', { width: 390, stub: json({ signed_in: true, name: 'Dana', account_url: '//evil.example/x', signout_url: 'javascript:alert(1)', saved_url: 'https://evil.example' }) });
+  ok(h.chips.length === 3 && h.chips.every((c) => /^\/(?![\/\\])/.test(c[1])), 'g: a chip href is not a same-origin path: ' + JSON.stringify(h.chips));
+  ok(/^\/(?![\/\\])/.test(h.siHref), 'g: slot href is ' + h.siHref);
+  h = await run('h', { stub: json({ signed_in: true, name: '<img src=x onerror=alert(1)>' }) });
+  ok(!h.img && h.si.startsWith('<img'), 'h: the name was parsed as markup: ' + h.si);
+  signedOut('j', await run('j', { js: false, stub: json(dana) }));
+
+  // i) no layout shift at 1440
+  {
+    const ctx = await browser.newContext(ctxOpts(1440));
+    await hookOn(ctx);
+    await ctx.route('**/p/members/session', json(dana, 500));
+    const page = await open(ctx, '/', 'domcontentloaded');
+    const box = () => page.evaluate(() => ['.kz-brand', '.kz-icon', '.kz-mode', '.kz-act__sub'].map((s) => { const e = document.querySelector(s); const r = e && e.getBoundingClientRect(); return r && r.width ? [r.x, r.y, r.width, r.height] : null; }));
+    await page.evaluate(() => document.fonts.ready); // measure the swap, not the web fonts arriving
+    const before = await box();
+    ok(((await header(page)).si) === 'Sign in', 'i: swapped before the stub answered');
+    await page.waitForFunction(() => document.querySelector('.kz-signin')?.textContent.trim() === 'Dana', null, { timeout: 5000 });
+    const after = await box();
+    before.forEach((b, i) => ok(JSON.stringify(b) === 'null' ? after[i] === null : b.every((v, k) => Math.abs(v - after[i][k]) <= 0.5), `i: box ${i} moved ${b} -> ${after[i]}`));
+    ok(!(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)), 'i: overflow after the swap');
+    await ctx.close();
+    const c2 = await browser.newContext(ctxOpts(960));
+    await hookOn(c2);
+    await c2.route('**/p/members/session', json({ ...dana, name: 'A very long reader name that should be cut off by the slot' }));
+    const p2 = await open(c2, '/');
+    await p2.waitForTimeout(400);
+    ok(!(await p2.evaluate(() => document.documentElement.scrollWidth > innerWidth)), 'i: overflow at 960 with a long name');
+    await c2.close();
+  }
+
+  // Tag contrast, light and dark.
+  for (const mode of ['light', 'dark']) {
+    const ctx = await browser.newContext(ctxOpts(1440, { colorScheme: mode }));
+    if (mode === 'dark') await ctx.addInitScript(() => localStorage.setItem('hm-theme', 'dark'));
+    for (const p of ['/', '/blog', FREE, PAID]) {
+      const page = await open(ctx, p);
+      const bad = await page.evaluate(() => {
+        const lum = (c) => { const f = (v) => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }; return .2126 * f(c[0]) + .7152 * f(c[1]) + .0722 * f(c[2]); };
+        const parse = (s) => { const m = s.match(/(?:rgba?|color\(srgb)\(?([^)]+)\)/); if (!m) return null; const p = m[1].split(/[ ,/]+/).filter(Boolean).map(Number); const k = s.startsWith('color') ? 255 : 1; return [p[0] * k, p[1] * k, p[2] * k, p.length > 3 ? p[3] : 1]; };
+        const over = (f, b) => [0, 1, 2].map((i) => f[i] * f[3] + b[i] * (1 - f[3]));
+        const bgOf = (el) => { for (let n = el; n; n = n.parentElement) { const c = parse(getComputedStyle(n).backgroundColor); if (c && c[3] > 0) return c[3] === 1 ? c : over(c, bgOf(n.parentElement) || [255, 255, 255]); } return [255, 255, 255]; };
+        const out = [];
+        for (const el of document.querySelectorAll('span.kz-tag')) {
+          const fg = parse(getComputedStyle(el).color), bg = bgOf(el);
+          const f = over(fg, bg), [a, b] = [lum(f), lum(bg)], ratio = (Math.max(a, b) + .05) / (Math.min(a, b) + .05);
+          if (ratio < 4.5) out.push(`${el.className} ${ratio.toFixed(2)}`);
+        }
+        return out;
+      });
+      ok(!bad.length, `contrast ${mode} ${p}: ${bad.join(', ')}`);
+      await page.close();
+    }
+    await ctx.close();
+  }
+  await browser.close();
+}
+
+if (fails.length) { console.error(fails.map((f) => 'FAIL ' + f).join('\n')); process.exit(1); }
+console.log('ok', want.join(' '), BASE ? '+ rendered' : '');

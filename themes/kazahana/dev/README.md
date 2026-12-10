@@ -35,3 +35,7 @@ jq '.pages |= map(if .home then .sections = [] | .attributes = {"content": ""} e
   later, share row). `node themes/kazahana/dev/test-qa-fixes.mjs [f3 f5 f16 version]`
   reads the templates; add `--base http://127.0.0.1:PORT` against
   `scripts/dev-site.sh publisher themes/kazahana --serve` for the rendered checks.
+- `test-qa-fixes-2.mjs`: checks for the 1.2.2 fixes (Free / Paid / Members
+  tags, home order, signed-in header). `node themes/kazahana/dev/test-qa-fixes-2.mjs [l22 l23 l24 l210]`;
+  add `--base http://127.0.0.1:PORT` for the rendered checks, including the
+  header swap against a stubbed `/p/members/session`.
