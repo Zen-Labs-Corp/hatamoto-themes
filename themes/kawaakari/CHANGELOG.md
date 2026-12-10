@@ -2,7 +2,7 @@
 
 ## 0.1.2
 
-- Steps, tabs and collapsible boxes in docs: numbered steps on a rail, tabs you can switch with the mouse or the arrow keys (the theme script builds the tab bar from the panel labels), and bordered boxes that open and close. Without JavaScript every tab shows, each under its own label.
+- Steps, tabs and collapsible boxes in docs: numbered steps on a rail, tabs you can switch with the mouse or the arrow keys (the theme script builds the tab bar from the panel labels), and bordered boxes that open and close (on a Hatamoto core whose page content keeps details and summary; older cores show their text as plain paragraphs). Without JavaScript every tab shows, each under its own label.
 - The current page in the sidebar is marked with a neutral fill and bold text instead of a coloured bar; "On this page" loses its accent glow.
 - The theme script budget is 9216 bytes (was 8192) to fit the tabs.
 
