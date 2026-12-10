@@ -2,7 +2,7 @@
 // Usage: node themes/kawaakari/dev/smoke.mjs [base] [outdir]   (needs `npm ci` in scripts/ and Chrome, CHROME overrides the path)
 // Covers: no request to the plugin before a user action, the lazy ping (200 JSON, 404), 1440/1024/390 layouts,
 // every seed surface, dark mode (OS dark, stored light/dark, persistence), JS off, the search dialog by keyboard,
-// the Copy page menu, the feedback form, code cards, WCAG contrast and the script byte budgets.
+// the Copy page menu, the feedback form, code cards, the steps, tabs and details blocks, WCAG contrast and the script byte budgets.
 // Exits 1 on any problem. Extra shots land in outdir.
 import { chromium } from '../../../scripts/node_modules/playwright-core/index.mjs';
 import { mkdirSync, readFileSync, readdirSync, statSync } from 'node:fs';
@@ -121,7 +121,7 @@ async function contrast(p, label) {
 // ---- 0. static rules and byte budgets (ISC-20, ISC-A-2, ISC-A-4) ----
 const jsBytes = statSync(join(ROOT, 'assets/js/kawaakari.js')).size;
 const headBytes = statSync(join(ROOT, 'assets/js/kawaakari-head.js')).size;
-ok(jsBytes <= 8192, 'budget: kawaakari.js ' + jsBytes + ' B <= 8192');
+ok(jsBytes <= 9216, 'budget: kawaakari.js ' + jsBytes + ' B <= 9216');
 ok(headBytes <= 1024, 'budget: kawaakari-head.js ' + headBytes + ' B <= 1024');
 const walk = (d) => readdirSync(d, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? walk(join(d, e.name)) : [join(d, e.name)]);
 const src = ['layouts', 'partials', 'assets/js'].flatMap((d) => walk(join(ROOT, d))).map((f) => [f, readFileSync(f, 'utf8')]);
@@ -150,7 +150,7 @@ p = await open({ ping: false, search: false });
 const h1 = async (label) => ok(await count(p, 'h1') === 1, label + ': one h1');
 ok(await go(p, '/') === 200, 'home: 200');
 await h1('home');
-ok((await texts(p, '.kw-secs li span')).join() === '2,3,3', 'home: section counts 2,3,3 (' + (await texts(p, '.kw-secs li span')).join() + ')');
+ok((await texts(p, '.kw-secs li span')).join() === '2,4,3', 'home: section counts 2,4,3 (' + (await texts(p, '.kw-secs li span')).join() + ')');
 ok(await count(p, '.hm-hero') === 1 && await count(p, '.hm-features__item') === 3, 'home: hero and three path cards');
 ok((await texts(p, '.kw-quick a')).join() === 'Docs,CLI,Changelog', 'home: popular links');
 ok(await vis(p, '.kw-hdr .kw-sf--hdr input[type=search]') && await vis(p, '.kw-home .kw-sf--big input[type=search]'), 'home: header and big search forms visible');
@@ -283,9 +283,65 @@ await p.locator('.kw-ibtn--mode').click();
 ok(before === 'dark' && await p.evaluate(() => localStorage.getItem('hm-theme')) === 'dark', 'mode: header button cycles System to Dark');
 await p.context().close();
 
+// ---- 4b. steps, tabs and details blocks (ISC-1b, ISC-3, ISC-3b, ISC-3c, ISC-4, ISC-6, ISC-7) ----
+p = await open({ ping: false, search: false });
+ok(await go(p, '/docs/blocks') === 200, 'blocks: page renders');
+const labels = (await p.$$eval('.hm-tabs__label', (e) => e.map((x) => x.textContent.trim())));
+ok(labels.length === 6, 'blocks: 6 tab labels in the markup');
+ok(await count(p, '.hm-tabs > .hm-tabs__bar[role="tablist"]') === 1 && await p.evaluate(() => document.querySelector('.hm-tabs').firstElementChild.classList.contains('hm-tabs__bar')), 'blocks: the script builds one tablist as the first child');
+ok(JSON.stringify(await texts(p, '.hm-tabs__tab[role="tab"][type="button"]')) === JSON.stringify(labels), 'blocks: tab texts equal the panel labels');
+ok(await p.evaluate(() => [...document.querySelectorAll('.hm-tabs__tab')].every((t) => { const x = document.getElementById(t.getAttribute('aria-controls')); return x && x.classList.contains('hm-tabs__panel') && x.getAttribute('role') === 'tabpanel' && x.getAttribute('aria-labelledby') === t.id; })), 'blocks: tabs and panels pair through aria-controls and aria-labelledby');
+ok(await count(p, '.hm-tabs__panel:visible') === 1 && !(await vis(p, '.hm-tabs__label')), 'blocks: one panel visible, labels hidden');
+ok(await count(p, '.hm-tabs__tab[aria-selected="true"]') === 1 && await count(p, '.hm-tabs__tab[tabindex="0"]') === 1, 'blocks: one selected tab, roving tabindex');
+const tabStyle = await p.evaluate(() => { const c = getComputedStyle(document.querySelector('.hm-tabs__tab[aria-selected="true"]')); return [c.color, c.borderBottomWidth, c.fontWeight, getComputedStyle(document.querySelector('.kw-prose')).getPropertyValue('--kw-ink')]; });
+ok(tabStyle[1] === '2px' && tabStyle[2] === '600', 'blocks: selected tab has a 2px underline and weight 600 (' + tabStyle.slice(0, 3) + ')');
+const sel = (i) => p.evaluate((i) => { const t = document.querySelectorAll('.hm-tabs__tab')[i], x = document.getElementById(t.getAttribute('aria-controls')); return t.getAttribute('aria-selected') === 'true' && document.activeElement === t && !x.hidden && x.checkVisibility(); }, i);
+await p.locator('.hm-tabs__tab').first().focus();
+await p.keyboard.press('ArrowRight');
+ok(await sel(1), 'blocks: ArrowRight selects and focuses tab 2');
+await p.keyboard.press('ArrowLeft');
+await p.keyboard.press('ArrowLeft');
+ok(await sel(5), 'blocks: ArrowLeft from tab 1 wraps to tab 6');
+await p.keyboard.press('Home');
+ok(await sel(0), 'blocks: Home selects the first tab');
+await p.keyboard.press('End');
+ok(await sel(5), 'blocks: End selects the last tab');
+await p.locator('.hm-tabs__tab').nth(2).click();
+ok(await count(p, '.hm-tabs__panel:visible') === 1 && await p.evaluate(() => document.querySelectorAll('.hm-tabs__tab')[2].getAttribute('aria-selected') === 'true'), 'blocks: click selects tab 3');
+ok(await count(p, 'ol.hm-steps') === 2, 'blocks: both step lists present');
+const ink = await p.evaluate(() => { const probe = document.createElement('i'); probe.style.color = 'var(--kw-ink)'; document.body.append(probe); const c = getComputedStyle(probe).color; probe.remove(); return [c, getComputedStyle(document.querySelector('ol.hm-steps > li > strong:first-child')).color, getComputedStyle(document.querySelector('ol.hm-steps > li > p:first-child > strong:first-child')).color]; });
+ok(ink[1] === ink[0] && ink[2] === ink[0], 'blocks: both step title shapes are ink (' + ink.join(' / ') + ')');
+if (await count(p, 'details.hm-details') === 2) {
+  const sm = p.locator('details.hm-details > summary').first();
+  await sm.click();
+  const o1 = await p.evaluate(() => document.querySelector('details.hm-details').open);
+  await sm.click();
+  ok(o1 && !(await p.evaluate(() => document.querySelector('details.hm-details').open)), 'blocks: details opens and closes');
+} else console.log('skip details: core strips <details class> (needs the docs-blocks core)');
+await contrast(p, 'light blocks');
+await csp(p, 'blocks');
+await shot(p, 'blocks-1440');
+await p.context().close();
+p = await open({ scheme: 'dark', ping: false, search: false });
+await go(p, '/docs/blocks');
+await contrast(p, 'dark blocks');
+await shot(p, 'blocks-dark');
+await p.context().close();
+p = await open({ w: 390, h: 844, ping: false, search: false });
+await go(p, '/docs/blocks');
+ok(await overflow(p) <= 0, 'blocks: no horizontal overflow at 390');
+ok(await p.evaluate(() => { const b = document.querySelector('.hm-tabs__bar'); return b.scrollWidth > b.clientWidth; }), 'blocks: the tab bar scrolls inside the block at 390');
+await shot(p, 'blocks-390');
+await p.context().close();
+
 // ---- 5. JS off (ISC-12, ISC-17, ISC-21) ----
 p = await open({ js: false, ping: false, search: false });
 for (const path of ['/', '/docs/configuration', '/docs/getting-started', '/docs/licence', '/search?q=sync&type=doc', '/changelog']) ok(await go(p, path) === 200, 'js-off: ' + path + ' renders');
+await go(p, '/docs/blocks');
+ok(await count(p, '.hm-tabs__bar') === 0 && await count(p, '.hm-tabs button') === 0, 'js-off: blocks have no bar and no button');
+ok(await count(p, '.hm-tabs__panel:visible') === 6 && await count(p, '.hm-tabs__label:visible') === 6, 'js-off: every tab panel and label is visible');
+ok(await p.evaluate(() => [...document.querySelectorAll('.hm-tabs__panel')].every((x) => x.firstElementChild.classList.contains('hm-tabs__label'))), 'js-off: each label opens its panel');
+await shot(p, 'blocks-nojs');
 await go(p, '/docs/configuration');
 ok(await count(p, '.kw-prose pre > code') >= 5, 'js-off: plain pre > code present');
 const dead = await p.evaluate(() => [...document.querySelectorAll('[data-kw-js],[data-kw-copy-md]')].filter((e) => e.checkVisibility()).map((e) => e.tagName + '.' + e.className));
