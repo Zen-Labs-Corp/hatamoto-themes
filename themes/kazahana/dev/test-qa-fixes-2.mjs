@@ -51,6 +51,8 @@ const checks = {
     ok(!/data-hm-/.test(h.replace(/data-hm-theme-toggle/g, '')), 'l24: header invents a data-hm-* attribute');
     ok(sc.includes(`{{if ${cond}}}<script src="/theme/assets/js/kazahana-session.js" defer></script>`), 'l24: scripts.html does not load the session script under the same condition');
     ok(th.settings_schema?.properties?.members_session?.type === 'boolean' && th.settings_schema.properties.members_session.default === true, 'l24: members_session is not a boolean defaulting to true');
+    const si = th.settings_schema?.properties?.show_intro;
+    ok(si?.default === true && !/latest notes|above the newest post/i.test(si.description) && /below the front page stories/.test(si.description), 'l24: show_intro description is out of date');
     ok(!!th.settings_schema?.properties?.members_links, 'l24: members_links is gone');
     ok(!/innerHTML|insertAdjacentHTML|outerHTML|document\.write|eval\(/.test(js), 'l24: the session script writes markup');
     ok(js.includes('textContent') && !/<script|onerror|\bon\w+=/.test(js), 'l24: the session script does not use textContent');
