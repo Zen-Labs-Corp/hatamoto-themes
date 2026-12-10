@@ -133,12 +133,12 @@ let p = await open({ ping: false, search: false });
 ok(await go(p, '/docs/configuration') === 200, 'no-plugin: doc loads');
 await p.waitForTimeout(700);
 ok(p.hits.length === 0, 'no-plugin: no /p/doc-tools request while idle (' + p.hits.join(',') + ')');
-ok(!(await vis(p, '.kw-fb')) && !(await vis(p, '.kw-split')) && !(await vis(p, '[data-kw-ai]:not([hidden])')) , 'no-plugin: feedback, Copy page and AI links hidden');
+ok(await vis(p, '.kw-fb') && await vis(p, '.kw-split') && !(await vis(p, '[data-kw-ai]:not([hidden])')), 'no-plugin: feedback and Copy page show on first paint, AI links stay hidden');
 ok(await count(p, '[data-kw-js]:not([hidden])') > 0, 'no-plugin: JS unhides the mode controls');
 await csp(p, 'no-plugin');
 await arm(p);
 ok(p.hits.length === 1 && p.hits[0].endsWith('/ping'), 'no-plugin: one ping after the first interaction (' + p.hits.join(',') + ')');
-ok(await attr(p, 'data-doc-tools') === null && !(await vis(p, '.kw-fb')), 'no-plugin: ping 404 leaves doc-tools UI hidden');
+ok(await attr(p, 'data-doc-tools') === '0' && !(await vis(p, '.kw-fb')) && !(await vis(p, '.kw-split')) && !(await vis(p, '.kw-tools a[href*="/p/doc-tools/md"]')), 'no-plugin: ping 404 sets data-doc-tools=0 and hides the feedback form, Copy page and Markdown link');
 await p.keyboard.press('Control+k');
 await p.waitForTimeout(300);
 ok(!(await p.evaluate(() => document.getElementById('kw-search').open)), 'no-plugin: Ctrl K does not open the dialog');
@@ -287,8 +287,10 @@ p = await open({ js: false, ping: false, search: false });
 for (const path of ['/', '/docs/configuration', '/docs/getting-started', '/docs/licence', '/search?q=sync&type=doc', '/changelog']) ok(await go(p, path) === 200, 'js-off: ' + path + ' renders');
 await go(p, '/docs/configuration');
 ok(await count(p, '.kw-prose pre > code') >= 5, 'js-off: plain pre > code present');
-const dead = await p.evaluate(() => [...document.querySelectorAll('[data-kw-js],[data-needs-doc-tools]')].filter((e) => e.checkVisibility()).map((e) => e.tagName + '.' + e.className));
-ok(dead.length === 0, 'js-off: no dead buttons, no doc-tools UI ' + dead.join());
+const dead = await p.evaluate(() => [...document.querySelectorAll('[data-kw-js],[data-kw-copy-md]')].filter((e) => e.checkVisibility()).map((e) => e.tagName + '.' + e.className));
+ok(dead.length === 0, 'js-off: no dead buttons ' + dead.join());
+ok(await vis(p, 'form.kw-fb'), 'js-off: the feedback form shows');
+await shot(p, 'nojs-single-doc-1440');
 await go(p, '/');
 await p.locator('.kw-hdr .kw-sf--hdr input[type=search]').fill('sync');
 await p.keyboard.press('Enter');
@@ -334,7 +336,7 @@ ok(await count(p, '.kw-dlg__r') === 1, 'dialog: Reference tab filters to one res
 await p.locator('.kw-dlg__tabs button', { hasText: 'All' }).click();
 ok(await count(p, '.kw-dlg__r') === 3, 'dialog: All tab shows every result');
 await p.locator('#kw-search-q').focus();
-await p.keyboard.press('ArrowDown');
+ok((await p.locator('.kw-dlg__r[aria-selected="true"]').textContent()).includes('Install'), 'dialog: the first result is selected');
 await p.keyboard.press('ArrowDown');
 ok((await p.locator('.kw-dlg__r[aria-selected="true"]').textContent()).includes('CLI'), 'dialog: arrows move the selection');
 ok(await p.evaluate(() => document.getElementById('kw-search-q').getAttribute('aria-activedescendant') === document.querySelector('.kw-dlg__r[aria-selected="true"]').id), 'dialog: aria-activedescendant follows');
@@ -400,10 +402,41 @@ await shot(p, 'dialog-390', false);
 await p.keyboard.press('Escape');
 await p.context().close();
 
+// ---- 6b. Enter opens the first result, one Esc closes an empty dialog ----
+p = await open({ ping: 'ok', search: 'mixed' });
+await go(p, '/docs/overview');
+await arm(p);
+await p.keyboard.press('Control+k');
+await p.waitForSelector('#kw-search[open]');
+await p.keyboard.press('Escape');
+await p.waitForFunction(() => !document.getElementById('kw-search').open);
+ok(true, 'dialog: one Escape closes it when the field is empty');
+await p.keyboard.press('Control+k');
+await p.waitForSelector('#kw-search[open]');
+await p.keyboard.type('sync');
+await p.waitForFunction(() => document.querySelectorAll('.kw-dlg__r').length === 3);
+await p.keyboard.press('Enter');
+await p.waitForURL(/\/docs\/getting-started\/install$/);
+ok(true, 'dialog: Enter without an arrow key opens the first result');
+await p.context().close();
+
+// ---- 6c. Copy page is one row of 34-36 px at 1440 and 390, light and dark ----
+for (const w of [1440, 390]) for (const scheme of ['light', 'dark']) {
+  p = await open({ w, h: w === 390 ? 844 : 900, scheme, ping: 'ok' });
+  await go(p, '/docs/configuration');
+  await arm(p);
+  const [a, b] = await p.evaluate(() => [...document.querySelectorAll('.kw-split__main,.kw-split__more>summary')].map((e) => { const r = e.getBoundingClientRect(); return { top: r.top, height: r.height }; }));
+  const sw = await p.locator('.kw-split').evaluate((e) => e.getBoundingClientRect().width);
+  ok(Math.abs(a.top - b.top) < 1 && a.height >= 33 && a.height <= 36, 'copy pill ' + w + ' ' + scheme + ': one row, height ' + a.height + ' px');
+  if (w === 390) ok(sw < 300, 'copy pill 390 ' + scheme + ': not stretched (' + Math.round(sw) + ' px)');
+  await shot(p, 'single-doc-' + w + '-' + scheme);
+  await p.context().close();
+}
+
 // ---- 7. Copy page menu and feedback (ISC-18, ISC-19) ----
 p = await open({ ping: 'ok' });
 await go(p, '/docs/configuration');
-ok(!(await vis(p, '.kw-split')), 'copy menu: hidden until doc-tools answered');
+ok(await vis(p, '.kw-split'), 'copy menu: visible before doc-tools answered');
 await arm(p);
 ok(await vis(p, '.kw-split') && await vis(p, '.kw-tools a[href*="/p/doc-tools/md"]'), 'copy menu: Copy page and the rail Markdown link show');
 await p.locator('.kw-split__more summary').click();

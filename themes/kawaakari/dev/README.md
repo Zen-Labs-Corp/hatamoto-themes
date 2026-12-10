@@ -6,9 +6,9 @@ Development files, never packaged.
   in `scripts/dev-site.sh`. Same format, see `site-types/README.md`.
 - `site-type`: one line, the site type the theme is checked against
   (`business`, `blog`, `portfolio`, `docs`, `landing`, `restaurant`, `hotel`, `publisher`).
-- `smoke.mjs`: browser smoke test (156 checks): lazy doc-tools detection (ping 200 JSON and 404),
+- `smoke.mjs`: browser smoke test (about 190 checks): lazy doc-tools detection (ping 200 JSON and 404, blocks visible until a failed ping hides them),
   every seed surface at 1440, 1024 and 390, light and dark mode (OS dark, stored light or dark,
-  persistence), JS off, the search dialog by keyboard with stubbed `/p/doc-tools/` answers, the Copy
+  persistence), JS off, the Copy page pill height (34-36 px, one row, 1440 and 390, light and dark), the search dialog by keyboard (Enter opens the first result, Esc closes when empty) with stubbed `/p/doc-tools/` answers, the Copy
   page menu, the feedback form, code cards, WCAG contrast and the script byte budgets.
 
 Run it against a throwaway site:
@@ -23,4 +23,5 @@ any problem. Extra shots written to the output directory: `home-1440`, `doc-1440
 `section-1440`, `settings-1440`, `licence-1440`, `changelog-1440`, `search-1440`, `404-1440`,
 `home-dark`, `doc-dark`, `section-dark`, `search-dark`, `404-dark`, `dialog-1440`, `dialog-dark`,
 `dialog-390`, `menu-390`, `menu-390-jsoff`, `doc-390-toc`, `copy-menu`, `copy-menu-390`,
-`feedback-1440`, `feedback-390-no`.
+`feedback-1440`, `feedback-390-no`, `nojs-single-doc-1440`,
+`single-doc-1440-light`, `single-doc-1440-dark`, `single-doc-390-light`, `single-doc-390-dark`.
