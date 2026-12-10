@@ -1,4 +1,4 @@
-{{define "content"}}{{$first := ""}}{{with .Blocks}}{{$first = (index . 0).Type}}{{end}}{{$t := .Page.Name}}{{with .Entity}}{{$t = .Title}}{{end}}<article class="km-plugin-page">
+{{define "content"}}{{$first := ""}}{{with .Blocks}}{{$b := index . 0}}{{$first = $b.Type}}{{if and (eq $first "intro_offer") (not $b.Content.heading)}}{{$first = ""}}{{end}}{{end}}{{$t := .Page.Name}}{{with .Entity}}{{$t = .Title}}{{end}}<article class="km-plugin-page">
 {{if and (ne $first "hero") (ne $first "intro_offer")}}<header class="km-wrap km-plugin-page__head"><h1>{{$t}}</h1>
 {{with .Page.Description}}<p class="km-plugin-page__lede">{{.}}</p>
 {{end}}</header>

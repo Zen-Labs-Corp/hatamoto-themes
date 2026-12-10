@@ -1,3 +1,3 @@
-{{define "content"}}{{$first := ""}}{{with .Blocks}}{{$first = (index . 0).Type}}{{end}}{{if and (ne $first "hero") (ne $first "intro_offer")}}<h1 class="km-sr">{{.Site.Name}}</h1>
+{{define "content"}}{{$first := ""}}{{with .Blocks}}{{$b := index . 0}}{{$first = $b.Type}}{{if and (eq $first "intro_offer") (not $b.Content.heading)}}{{$first = ""}}{{end}}{{end}}{{if and (ne $first "hero") (ne $first "intro_offer")}}<h1 class="km-sr">{{.Site.Name}}</h1>
 {{end}}{{if .Blocks}}{{range .Blocks}}{{if eq .Type "class_today"}}{{template "km-today" .}}{{else}}{{template "section" .}}{{end}}
 {{end}}{{else}}{{template "page-body" .}}{{end}}{{end}}
