@@ -4,7 +4,7 @@
 
 - A tab bar that is wider than the page fades at the edge where more tabs wait, and the fade follows the scroll.
 - A link to a heading inside a tab opens that tab and scrolls to the heading, on load and when the address changes.
-- Collapsible boxes show on the Blocks page with the current core, and the smoke test now fails when they are missing.
+- Collapsible boxes (details) need Hatamoto core v1.5.2 or newer. The theme is now checked against that version.
 
 ## 0.1.3
 
