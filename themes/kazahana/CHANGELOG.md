@@ -6,6 +6,7 @@
 - Lists: the home page's recent notes, the archive by month, topic, author and search lists show the Paid, Members and Free tags.
 - Members: with "Sign in and account links" on, a signed-in reader sees their name in the header and Account, Saved posts and Sign out in the menu (new setting "Signed-in reader in the header", on by default; it needs a members plugin that answers /p/members/session). Without JavaScript or that address the Sign in links stay.
 - Home: the lead story comes first; the page's own content (such as a sign-up block) replaces the subscribe band below the rows, and the intro follows.
+- Home: builder sections on the Home page (a hero, columns, a call to action) now render after the lead story and the rows, not above them.
 
 ## 1.2.1
 

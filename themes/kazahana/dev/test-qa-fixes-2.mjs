@@ -64,6 +64,7 @@ const checks = {
     ok(band > lead && body > band && intro > body, 'l210: order is not lead < band < page-body < intro');
     ok(/\{\{if and \$items \(not \.Blocks\)\}\}<div class="kz-band">/.test(h), 'l210: kz-band is not limited to a page without blocks');
     ok(/\{\{if \$items\}\}\{\{if or \.Blocks \(and \.Body \(not \.Settings\.show_intro\)\)\}\}\{\{template "page-body" \.\}\}/.test(h), 'l210: with posts, page text is dropped when show_intro is off and there are no blocks');
+    ok(/builder sections on the Home page[^\n]*after the lead story/i.test(T('CHANGELOG.md').split('## 1.2.1')[0]), 'l210: the 1.2.2 CHANGELOG does not say builder sections render after the lead story');
     ok(/\$leadH1 := and \(not \$hero\) \(gt \$n 0\)/.test(h), 'l210: leadH1 depends on something else than hero and posts');
     const top = (h.match(/\{\{if \$top\}\}[\s\S]*?\n<div class="kz-wrap">/) || [''])[0];
     ok(/"H1" true/.test(top) && /kz-sr/.test(top), 'l210: the no-posts branch lost its intro h1 or kz-sr h1');
