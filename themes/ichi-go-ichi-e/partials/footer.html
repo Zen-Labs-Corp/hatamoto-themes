@@ -1,0 +1,17 @@
+{{define "footer"}}<footer class="ig-footer">
+<div class="ig-wrap">
+<div class="ig-footer__top">
+<p class="ig-footer__brand">{{.Site.Name}}{{with .Site.Tagline}}<span>{{.}}</span>{{end}}</p>
+{{if .Site.FooterNav}}<nav class="ig-footer__nav" aria-label="Footer">
+{{range .Site.FooterNav}}<div class="ig-footer__col">
+{{if .Children}}<p class="ig-footer__title">{{.Label}}</p>
+<ul>{{range .Children}}<li>{{template "nav-link" dict "Item" . "Path" (publicPath $.Path $.TrailingSlash)}}</li>{{end}}</ul>{{else}}<ul><li>{{template "nav-link" dict "Item" . "Path" (publicPath $.Path $.TrailingSlash)}}</li></ul>{{end}}
+</div>
+{{end}}</nav>
+{{end}}</div>
+{{if .Site.SocialLinks}}<ul class="ig-social">
+{{range .Site.SocialLinks}}<li><a href="{{cta .URL}}" target="_blank" rel="noopener noreferrer">{{.Label}}</a></li>
+{{end}}</ul>
+{{end}}<p class="ig-footer__legal">&copy; {{year}} {{.Site.Name}}</p>
+</div>
+</footer>{{end}}

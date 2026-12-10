@@ -1,0 +1,9 @@
+{{define "content"}}<section class="ig-wrap ig-listing">
+<header class="ig-listing__header">
+<h1>{{.Term.Name}}</h1>
+{{with .Term.Description}}<p class="ig-listing__lede">{{.}}</p>
+{{end}}{{template "term-chips" dict "Terms" (terms "category" 12) "Label" (t . "categories")}}</header>
+{{if .Items}}<div class="ig-grid">{{range .Items}}{{template "ig-product-card" .}}{{end}}</div>
+{{else}}<p class="hm-empty">{{t . "nothing_here_yet"}}</p>{{end}}
+{{template "pagination" .}}
+</section>{{end}}

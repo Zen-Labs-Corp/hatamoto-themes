@@ -1,0 +1,110 @@
+{
+  "name": "ichi-go-ichi-e",
+  "version": "0.1.0",
+  "description": "A catalogue-first, photo-led theme for small independent shops.",
+  "screenshot": "assets/screenshot.png",
+  "csp": {
+    "strictScripts": true
+  },
+  "builder": {
+    "tokens": true,
+    "parts": [
+      "header",
+      "footer",
+      "single",
+      "archive"
+    ]
+  },
+  "menus": {
+    "header": {
+      "title": "Main navigation",
+      "default": [
+        {
+          "label": "Shop",
+          "archive": "product"
+        },
+        {
+          "label": "New in",
+          "url": "/#new-in"
+        },
+        {
+          "label": "Visit us",
+          "url": "/visit"
+        },
+        {
+          "label": "About",
+          "url": "/about"
+        },
+        {
+          "label": "Cart",
+          "url": "/cart"
+        }
+      ]
+    },
+    "footer": {
+      "title": "Footer",
+      "default": [
+        {
+          "label": "Delivery and returns",
+          "url": "/delivery-and-returns"
+        },
+        {
+          "label": "FAQ",
+          "url": "/faq"
+        },
+        {
+          "label": "Contact",
+          "url": "/contact"
+        },
+        {
+          "label": "Trade",
+          "url": "/trade"
+        },
+        {
+          "label": "Terms of sale",
+          "url": "/terms-of-sale"
+        },
+        {
+          "label": "Privacy",
+          "url": "/privacy"
+        },
+        {
+          "label": "Withdrawal",
+          "url": "/withdrawal"
+        }
+      ]
+    }
+  },
+  "settings_schema": {
+    "type": "object",
+    "properties": {
+      "color_mode": {
+        "type": "string",
+        "title": "Colour mode",
+        "description": "What a first-time visitor sees. Visitors can still switch with the header toggle.",
+        "enum": [
+          "light",
+          "dark",
+          "auto"
+        ],
+        "default": "light"
+      },
+      "density": {
+        "type": "string",
+        "title": "Spacing",
+        "enum": [
+          "comfortable",
+          "compact"
+        ],
+        "default": "comfortable"
+      },
+      "currency_symbol": {
+        "type": "string",
+        "title": "Currency symbol",
+        "description": "Printed before every price. Match the currency set in the cart.",
+        "default": "£",
+        "maxLength": 4
+      }
+    }
+  }
+}

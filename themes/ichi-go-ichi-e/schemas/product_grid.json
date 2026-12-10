@@ -1,0 +1,13 @@
+{
+  "x-hm-section": {"title": "Product grid", "description": "A grid of product cards: the newest products, or the ones in one category. Shows nothing when there are no products", "example": {"anchor": "new-in", "heading": "New in", "linkLabel": "Shop all", "linkUrl": "/shop"}},
+  "type": "object",
+  "properties": {
+    "anchor": {"type": "string", "title": "Anchor id", "description": "Lets a menu link jump here, for example new-in for /#new-in", "pattern": "^[a-z][a-z0-9-]*$", "x-hm-field": "plaintext"},
+    "heading": {"type": "string", "title": "Heading", "x-hm-field": "plaintext"},
+    "linkLabel": {"type": "string", "title": "Link text", "x-hm-field": "plaintext"},
+    "linkUrl": {"type": "string", "title": "Link URL", "x-hm-field": "url"},
+    "term": {"type": "string", "title": "Category", "description": "A category slug such as kitchen. Empty means every product", "x-hm-field": "plaintext"},
+    "order": {"type": "string", "title": "Order", "description": "Manual follows the order set in the category, and needs a category", "enum": ["newest", "manual"], "default": "newest"},
+    "limit": {"type": "integer", "title": "How many products", "minimum": 1, "maximum": 24, "default": 8}
+  }
+}

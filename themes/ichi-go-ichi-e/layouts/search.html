@@ -1,0 +1,16 @@
+{{define "content"}}<section class="ig-wrap ig-listing">
+<header class="ig-listing__header">
+<h1>{{t . "search"}}</h1>
+<form class="ig-search" role="search" action="/search" method="get">
+<label class="hm-visually-hidden" for="ig-search-q">{{t . "search_site_label"}}</label>
+<input id="ig-search-q" class="ig-search__input" type="search" name="q" value="{{.Query}}" placeholder="{{t . "search"}}" autocomplete="off">
+{{with .SearchType}}<input type="hidden" name="type" value="{{.}}">
+{{end}}<button class="hm-btn" type="submit">{{t . "search"}}</button>
+</form>
+{{if .Query}}{{with .Pagination}}{{if gt .Total 0}}<p class="ig-listing__lede" role="status">{{if eq .Total 1}}{{t $ "search_results_one" .Total}}{{else}}{{t $ "search_results_other" .Total}}{{end}} &ldquo;{{$.Query}}&rdquo;</p>
+{{end}}{{end}}{{end}}</header>
+{{if not .Query}}<p class="hm-empty">{{t . "search_prompt"}}</p>
+{{else if eq .SearchType "product"}}{{if .Items}}<div class="ig-grid">{{range .Items}}{{template "ig-product-card" .}}{{end}}</div>
+{{template "pagination" .}}{{else}}<p class="hm-empty">{{t . "no_results_for"}} &ldquo;{{.Query}}&rdquo;.</p>{{end}}
+{{else}}{{template "post-list" .}}{{end}}
+</section>{{end}}

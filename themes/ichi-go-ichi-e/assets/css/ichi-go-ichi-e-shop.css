@@ -1,0 +1,37 @@
+/* Shop listing, category archive, search and the single product page. */
+
+.ig-listing { padding-block: clamp(1.5rem, 5vw, 3.5rem) 0; }
+.ig-listing__header { display: grid; gap: .75rem; margin-block-end: clamp(1.25rem, 3vw, 2rem); }
+.ig-listing__header h1 { margin: 0; font-size: clamp(1.9rem, 5vw, 3rem); }
+.ig-listing__lede { margin: 0; max-inline-size: 42rem; color: var(--ig-muted); }
+.ig-listing .hm-chips { margin: 0; }
+.ig-listing .hm-pagination { margin-block-start: 2.5rem; }
+.ig-listing .hm-empty { color: var(--ig-muted); }
+
+.ig-search { display: flex; gap: .5rem; max-inline-size: 32rem; }
+.ig-search__input { flex: 1; min-inline-size: 0; padding: .6rem .8rem; border: 1px solid var(--ig-line); border-radius: var(--hm-radius-md); background: var(--ig-card); color: var(--hm-text); font: inherit; }
+
+/* ---- single product: photos, then title, price, summary, buy box, details ---- */
+.ig-product { display: grid; gap: 1.25rem; padding-block: 1rem 0; }
+.ig-product > * { min-width: 0; }
+.ig-gallery { display: flex; gap: .5rem; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; border-radius: var(--hm-radius-md); }
+.ig-gallery img { flex: 0 0 100%; inline-size: 100%; block-size: auto; aspect-ratio: 4 / 5; object-fit: cover; scroll-snap-align: center; background: var(--ig-soft); }
+.ig-crumbs ol { display: flex; flex-wrap: wrap; gap: .25rem; list-style: none; margin: 0 0 .75rem; padding: 0; font-size: .9rem; color: var(--ig-muted); }
+.ig-crumbs li + li::before { content: "/"; margin-inline-end: .25rem; }
+.ig-crumbs a { color: inherit; }
+.ig-product__title { margin: 0 0 .5rem; font-size: clamp(1.8rem, 6vw, 2.6rem); }
+.ig-product__main .ig-price { font-size: 1.35rem; }
+.ig-product__summary { margin: .75rem 0 0; color: var(--ig-muted); }
+.ig-product__buy { margin-block: 1.5rem; padding: 1.25rem; border: 1px solid var(--ig-line); border-radius: var(--hm-radius-lg); background: var(--ig-card); }
+.ig-product__buy .cart { margin-block: 0; }
+.ig-prose { margin-block-start: 1.5rem; }
+.ig-prose > :first-child { margin-block-start: 0; }
+
+@media (min-width: 64rem) {
+  .ig-product { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 3rem; align-items: start; padding-block: 2.5rem 0; }
+  .ig-gallery { display: grid; grid-template-columns: 1fr 1fr; overflow: visible; }
+  .ig-gallery img:first-child { grid-column: 1 / -1; }
+  .ig-product__main { position: sticky; inset-block-start: 5rem; }
+}
+
+.ig-search--center { margin: 1.5rem auto; }

@@ -1,0 +1,110 @@
+/* The cart plugin's markup (cart-* classes, contract 16.3): buy box, cart, checkout,
+   pay, order, withdrawal and notices. The plugin links its own plugin.css after
+   this theme's bundle, so rules here use two classes (.ig-body .cart-x) to win. */
+
+:root {
+  --ig-warn-bg: #fdeccb;
+  --ig-warn-fg: #5c3a00;
+}
+:root[data-theme="dark"] {
+  --ig-warn-bg: #4a3510;
+  --ig-warn-fg: #ffe2a8;
+}
+
+/* page sections: the plugin prints no container, so the wrapper takes the gutter */
+.ig-body main > .hm-section[class*="hm-section--cart_"] { box-sizing: border-box; inline-size: min(100%, 52rem); margin-inline: auto; padding: clamp(1.5rem, 5vw, 3rem) var(--ig-gap); }
+.ig-body .ig-product__buy .hm-section { padding: 0; }
+.ig-body .cart { margin: 0; color: var(--hm-text); }
+.ig-body .cart + .cart { margin-block-start: 1.5rem; }
+.ig-body .cart h2 { margin: 0 0 1rem; font-size: clamp(1.4rem, 4vw, 1.8rem); }
+.ig-body .cart a:not(.cart-button) { color: var(--hm-primary); text-underline-offset: .2em; }
+.ig-body .cart p { margin: .5rem 0; }
+
+/* form controls, one look: used by the quantity, note, select and text inputs */
+.ig-body .cart :is(input[type="text"], input[type="number"], select) { box-sizing: border-box; min-block-size: 2.75rem; padding: .5rem .75rem; border: 1px solid var(--ig-muted); border-radius: var(--hm-radius-md); background: var(--ig-card); color: var(--hm-text); font: inherit; }
+.ig-body .cart :is(input, select, button, a):focus-visible { outline: 2px solid var(--hm-primary); outline-offset: 2px; }
+.ig-body .cart input[type="radio"], .ig-body .cart input[type="checkbox"] { inline-size: 1.15rem; block-size: 1.15rem; margin: 0; accent-color: var(--hm-primary); flex: none; }
+
+/* buttons: outline by default, filled for the main action of each step */
+.ig-body .cart-button { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; min-block-size: 2.75rem; padding: 0 1.25rem; border: 1px solid var(--hm-text); border-radius: 999px; background: transparent; color: var(--hm-text); font: 600 .95rem/1 var(--hm-font); text-decoration: none; cursor: pointer; }
+.ig-body .cart-button:hover { border-color: var(--hm-primary); color: var(--hm-primary); }
+.ig-body .cart-button[disabled] { opacity: 1; border-color: var(--ig-line); color: var(--ig-muted); cursor: not-allowed; }
+.ig-body :is(.cart-buy__add, .cart-lines > a.cart-button, .cart-methods button[value="pay"], .cart-pay a.cart-button, .cart-pay form .cart-button, .cart-withdraw .cart-button) { border-color: var(--hm-primary); background: var(--hm-primary); color: var(--ig-on-primary); }
+.ig-body :is(.cart-buy__add, .cart-lines > a.cart-button, .cart-methods button[value="pay"], .cart-pay a.cart-button, .cart-pay form .cart-button, .cart-withdraw .cart-button):hover { filter: brightness(.9); color: var(--ig-on-primary); }
+
+/* buy box. The theme prints the price above it, so the plugin's own price line stays out of the way */
+.ig-body .ig-product__buy .cart-buy__price { display: none; }
+.ig-body .cart-buy__price { font: 400 1.5rem/1.2 var(--hm-font-heading); margin: 0 0 .75rem; }
+.ig-body .cart-buy form { display: grid; gap: 1rem; justify-items: start; }
+.ig-body .cart-buy__variants { box-sizing: border-box; inline-size: 100%; min-inline-size: 0; display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; border: 0; }
+.ig-body .cart-buy__variants legend { padding: 0; margin-block-end: .5rem; font-weight: 600; }
+.ig-body .cart-buy__variants label { display: inline-flex; align-items: center; gap: .5rem; margin: 0; padding: .5rem .9rem; border: 1px solid var(--ig-muted); border-radius: 999px; background: var(--ig-card); cursor: pointer; }
+.ig-body .cart-buy__variants label:has(:checked) { border-color: var(--hm-primary); box-shadow: 0 0 0 1px var(--hm-primary); }
+.ig-body .cart-buy__variants label:has(:disabled) { color: var(--ig-muted); text-decoration: line-through; cursor: not-allowed; border-style: dashed; }
+.ig-body .cart-buy__variants label:has(:focus-visible) { outline: 2px solid var(--hm-primary); outline-offset: 2px; }
+.ig-body .cart-buy__stock { margin: 0; color: var(--ig-sale); font-weight: 600; }
+.ig-body .cart-buy__qty { inline-size: 5.5rem; }
+.ig-body .cart-buy__add { inline-size: 100%; min-block-size: 3rem; }
+.ig-body .cart-buy__rule { margin: 0 0 .25rem; color: var(--ig-muted); }
+.ig-body .cart-buy__incart { margin: 1rem 0 0; padding-block-start: 1rem; border-block-start: 1px solid var(--ig-line); color: var(--ig-muted); }
+.ig-body .cart-specs { inline-size: 100%; margin: 1rem 0; border-collapse: collapse; }
+.ig-body .cart-specs__row :is(th, td) { padding: .5rem .75rem .5rem 0; border-block-end: 1px solid var(--ig-line); text-align: start; vertical-align: top; }
+.ig-body .cart-specs__row th { color: var(--ig-muted); font-weight: 500; inline-size: 35%; }
+
+/* notices and the test-mode banner */
+.ig-body .cart-notice { padding: .75rem 1rem; border: 1px solid var(--ig-line); border-inline-start: 4px solid var(--hm-primary); border-radius: var(--hm-radius-md); background: var(--ig-card); }
+.ig-body p.cart-testmode { margin: 0 0 1.25rem; padding: .6rem 1rem; border-radius: var(--hm-radius-md); background: var(--ig-warn-bg); color: var(--ig-warn-fg); font-weight: 600; }
+
+/* cart lines */
+.ig-body .cart-line { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; padding: 1rem 0; border-block-end: 1px solid var(--ig-line); }
+.ig-body .cart-line > * { min-inline-size: 0; }
+.ig-body .cart-line > span:first-child { flex: 1 1 calc(100% - 6rem); font-weight: 600; }
+@media (min-width: 48rem) { .ig-body .cart-line > span:first-child { flex-basis: 12rem; } .ig-body .cart-line { gap: .5rem 1rem; } }
+.ig-body .cart-line > span:nth-child(2) { font-variant-numeric: tabular-nums; }
+.ig-body .cart-line > span:nth-child(3):not(.cart-line__qty) { padding: .1rem .6rem; border-radius: 999px; background: var(--ig-badge-bg); color: var(--ig-badge-fg); font-size: .8rem; font-weight: 600; }
+.ig-body .cart-line form { display: contents; }
+.ig-body .cart-line .cart-button { min-block-size: 2.5rem; padding-inline: .9rem; }
+.ig-body .cart-line__qty { min-inline-size: 1.5rem; text-align: center; font-variant-numeric: tabular-nums; font-weight: 600; }
+.ig-body .cart-lines > form { display: flex; flex-wrap: wrap; gap: .5rem; margin-block: 1.25rem; }
+.ig-body .cart-note { flex: 1 1 14rem; inline-size: auto; max-inline-size: 30rem; }
+.ig-body .cart-lines > a { margin-block-start: .5rem; }
+.ig-body .cart-lines > a:not(.cart-button) { margin-inline-start: 1rem; }
+
+/* summary, totals */
+.ig-body .cart-summary { display: grid; grid-template-columns: 1fr auto; gap: .4rem 0; margin: 1rem 0; font-variant-numeric: tabular-nums; }
+.ig-body .cart-summary dt { min-inline-size: 0; padding-inline-end: 1rem; }
+.ig-body .cart-summary dd { margin: 0; text-align: end; }
+.ig-body :is(.cart-pay, .cart-lines) .cart-summary dt:last-of-type, .ig-body :is(.cart-pay, .cart-lines) .cart-summary dt:last-of-type + dd { padding-block-start: .6rem; border-block-start: 1px solid var(--ig-line); font-weight: 700; }
+.ig-body .cart-gap { margin: .5rem 0; color: var(--ig-sale); font-weight: 600; }
+.ig-body .cart-total { margin: 1.25rem 0; padding-block: .9rem; border-block: 1px solid var(--ig-line); font-size: 1.1rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* checkout */
+.ig-body .cart-methods form { display: grid; gap: .75rem; justify-items: start; margin-block-end: 1.25rem; }
+.ig-body .cart-methods form > * { max-inline-size: 100%; }
+.ig-body .cart-method { box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .75rem; inline-size: 100%; }
+.ig-body .cart-ticks { position: relative; box-sizing: border-box; inline-size: 100%; padding-inline-start: 1.9rem; }
+.ig-body .cart-ticks input { position: absolute; inset-inline-start: 0; inset-block-start: .15em; }
+.ig-body .cart-method { padding: .9rem 1rem; border: 1px solid var(--ig-line); border-radius: var(--hm-radius-md); background: var(--ig-card); cursor: pointer; font-weight: 600; }
+.ig-body .cart-method:has(:checked) { border-color: var(--hm-primary); box-shadow: 0 0 0 1px var(--hm-primary); }
+.ig-body .cart-method:has(:focus-visible) { outline: 2px solid var(--hm-primary); outline-offset: 2px; }
+.ig-body .cart-method span { flex: 1 0 100%; padding-inline-start: 1.9rem; color: var(--ig-muted); font-weight: 400; font-size: .9rem; }
+.ig-body .cart-region { inline-size: 100%; max-inline-size: 20rem; }
+.ig-body .cart-methods label:not([class]) { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; font-weight: 600; }
+
+/* order */
+.ig-body .cart-steps { counter-reset: step; display: grid; gap: .5rem; margin: 1rem 0 1.5rem; padding: 0; list-style: none; }
+.ig-body .cart-step { counter-increment: step; display: flex; align-items: center; gap: .75rem; color: var(--ig-muted); }
+.ig-body .cart-step::before { content: counter(step); display: inline-grid; place-items: center; flex: none; inline-size: 1.75rem; block-size: 1.75rem; border: 1px solid var(--ig-muted); border-radius: 50%; font-size: .85rem; font-weight: 600; }
+.ig-body .cart-step.is-done { color: var(--ig-ok); }
+.ig-body .cart-step.is-done::before { content: "\2713"; border-color: var(--ig-ok); }
+.ig-body .cart-step.is-current { color: var(--hm-text); font-weight: 700; }
+.ig-body .cart-step.is-current::before { border-color: var(--hm-primary); background: var(--hm-primary); color: var(--ig-on-primary); }
+@media (min-width: 48rem) {
+  .ig-body .cart-steps { grid-auto-flow: column; grid-auto-columns: 1fr; }
+}
+.ig-body .cart-flag { display: inline-block; margin: .5rem 0; padding: .3rem .8rem; border: 1px solid var(--ig-ok); border-radius: 999px; color: var(--ig-ok); font-weight: 600; }
+.ig-body .cart-flag.is-address-check { border-color: var(--ig-sale); color: var(--ig-sale); }
+
+/* an availability badge outside a card */
+.cart-badge { display: inline-block; padding: .2rem .6rem; border-radius: 999px; background: var(--ig-badge-bg); color: var(--ig-badge-fg); font-size: .8rem; font-weight: 600; }
+.cart-badge.is-low { color: var(--ig-sale); }

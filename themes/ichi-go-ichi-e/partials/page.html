@@ -1,0 +1,3 @@
+{{/* Pages made of sections. Most print no <h1> of their own (their headings are h2), so a page without a hero gets its title as a visually hidden h1. A hero, a builder node holding an <h1 and a contact form with heading level 1 each print their own, so the hidden one is skipped. */}}
+{{define "ig-page"}}{{if .Blocks}}{{$hero := false}}{{range .Blocks}}{{if eq .Type "hero"}}{{$hero = true}}{{else if .Comment}}{{if contains (printf "%s" .CommentHTML) "<h1"}}{{$hero = true}}{{end}}{{else if and (eq .Type "contact_form") .Content.heading (eq (print .Content.heading_level) "1")}}{{$hero = true}}{{end}}{{end}}{{if not $hero}}<h1 class="hm-visually-hidden">{{if .Entity}}{{.Entity.Title}}{{else}}{{.Page.Name}}{{end}}</h1>
+{{end}}{{end}}{{template "page-body" .}}{{end}}
