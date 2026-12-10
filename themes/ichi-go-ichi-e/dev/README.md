@@ -6,3 +6,11 @@ Development files, never packaged.
   in `scripts/dev-site.sh`. Same format, see `site-types/README.md`.
 - `site-type`: one line, the site type the theme is checked against
   (`business`, `blog`, `portfolio`, `docs`, `landing`, `restaurant`, `hotel`, `publisher`, `realty`, `studio`, `retail`).
+
+## Shot scripts (not run by check.sh)
+
+Start a site first: `scripts/dev-site.sh retail themes/ichi-go-ichi-e --serve`.
+
+- `node themes/ichi-go-ichi-e/dev/shoot-dark.mjs <base> <outdir>`: every retail seed page in dark mode, 1440 and 390 wide.
+- `node themes/ichi-go-ichi-e/dev/shoot-cart.mjs <base> <outdir>`: `cart-fixture.html` (the cart plugin's markup, from its goldens) inside seed pages, light and dark, 1440 and 390 wide; checks focus rings and overflow.
+- `bash themes/ichi-go-ichi-e/dev/shoot-kit.sh [--serve]`: the retail seed with `product_grid` and `category_tiles` on the home page and a zero-price product, through a temporary `dev/seed.json` that is deleted on exit.
