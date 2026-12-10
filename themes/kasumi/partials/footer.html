@@ -1,14 +1,8 @@
 {{define "footer"}}<footer class="km-footer">
 <div class="km-wrap">
-<div class="km-footer__top">
-<p class="km-footer__brand">{{.Site.Name}}{{with .Site.Tagline}}<span>{{.}}</span>{{end}}</p>
-{{if .Site.FooterNav}}<nav class="km-footer__nav" aria-label="Footer">
-{{range .Site.FooterNav}}<div class="km-footer__col">
-{{if .Children}}<p class="km-footer__title">{{.Label}}</p>
-<ul>{{range .Children}}<li>{{template "nav-link" dict "Item" . "Path" $.Path}}</li>{{end}}</ul>{{else}}<ul><li>{{template "nav-link" dict "Item" . "Path" $.Path}}</li></ul>{{end}}
+{{template "km-footer-cols" .}}
 </div>
-{{end}}</nav>
-{{end}}</div>
+<div class="km-wrap km-footer__bottom">
 {{if .Site.SocialLinks}}<ul class="km-social">
 {{range .Site.SocialLinks}}<li><a href="{{cta .URL}}" target="_blank" rel="noopener noreferrer">{{.Label}}</a></li>
 {{end}}</ul>

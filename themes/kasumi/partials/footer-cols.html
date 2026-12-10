@@ -1,0 +1,16 @@
+{{define "km-footer-cols"}}{{$r := .}}<div class="km-footer__grid">
+<div class="km-footer__house">
+<p class="km-footer__brand">{{.Site.Name}}</p>
+{{with .Site.Tagline}}<p class="km-footer__tag">{{.}}</p>
+{{end}}{{if .Business}}{{with .Business.Address}}{{if or .Street .City}}<address class="km-footer__visit">{{with .Street}}<span>{{.}}</span>{{end}}{{if or .PostalCode .City}}<span>{{.PostalCode}} {{.City}}</span>{{end}}</address>
+{{end}}{{end}}{{with .Business.Phone}}<a class="km-footer__line" href="{{telHref .}}">{{.}}</a>
+{{end}}{{with .Business.Email}}<a class="km-footer__line" href="mailto:{{.}}">{{.}}</a>
+{{end}}{{else}}{{with .Site.Address}}{{if or .Street .City}}<address class="km-footer__visit">{{with .Street}}<span>{{.}}</span>{{end}}{{if or .PostalCode .City}}<span>{{.PostalCode}} {{.City}}</span>{{end}}</address>
+{{end}}{{end}}{{with .Site.Phone}}<a class="km-footer__line" href="{{telHref .}}">{{.}}</a>
+{{end}}{{end}}</div>
+{{if .Site.FooterNav}}<nav class="km-footer__nav" aria-label="Footer">
+{{$loose := false}}{{range .Site.FooterNav}}{{if not .Children}}{{$loose = true}}{{end}}{{end}}{{if $loose}}<div class="km-footer__group"><ul>{{range .Site.FooterNav}}{{if not .Children}}<li>{{template "nav-link" dict "Item" . "Path" $r.Path}}</li>{{end}}{{end}}</ul></div>
+{{end}}{{range .Site.FooterNav}}{{if .Children}}<div class="km-footer__group"><p class="km-footer__title">{{.Label}}</p>
+<ul>{{range .Children}}<li>{{template "nav-link" dict "Item" . "Path" $r.Path}}</li>{{end}}</ul></div>
+{{end}}{{end}}</nav>
+{{end}}</div>{{end}}
