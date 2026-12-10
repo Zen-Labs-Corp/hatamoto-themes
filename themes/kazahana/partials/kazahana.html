@@ -43,8 +43,8 @@
 {{if .Cats}}<nav class="kz-chips" aria-label="Browse topics">{{template "kz-topics" dict "Cats" .Cats "Path" $r.Path "Class" "kz-chip"}}</nav>{{end}}
 </div>
 </div></section>{{end}}
-{{/* kz-access: the Paid / Members tag of an entry or card; with "Free" true, a Free tag when the entry has no access level. Nothing for a public entry without Free, or when "access" is not a map. dict "A" .Attrs "Free" bool */}}
-{{define "kz-access"}}{{$l := ""}}{{with .A}}{{with .access}}{{if eq (printf "%T" .) "map[string]interface {}"}}{{$l = printf "%v" .level}}{{end}}{{end}}{{end}}{{if or (eq $l "paid") (eq $l "tiers")}}<span class="kz-tag kz-tag--paid">{{template "kz-lock"}}Paid</span>{{else if eq $l "members"}}<span class="kz-tag kz-tag--mem">Members</span>{{else if and .Free (eq $l "")}}<span class="kz-tag kz-tag--free">Free</span>{{end}}{{end}}
+{{/* kz-access: the Paid / Members tag of an entry or card; with "Free" true, a Free tag when the entry is public (no access, or level public). "access" as a bare string paid / members counts as that level, as in core; any other non-map value is gated and gets no tag. dict "A" .Attrs "Free" bool */}}
+{{define "kz-access"}}{{$l := ""}}{{with .A}}{{$a := .access}}{{$t := printf "%T" $a}}{{if eq $t "map[string]interface {}"}}{{with $a.level}}{{$l = printf "%v" .}}{{end}}{{else if eq $t "string"}}{{$l = $a}}{{else if ne $t "<nil>"}}{{$l = "?"}}{{end}}{{end}}{{if or (eq $l "paid") (eq $l "tiers")}}<span class="kz-tag kz-tag--paid">{{template "kz-lock"}}Paid</span>{{else if eq $l "members"}}<span class="kz-tag kz-tag--mem">Members</span>{{else if and .Free (or (eq $l "") (eq $l "public"))}}<span class="kz-tag kz-tag--free">Free</span>{{end}}{{end}}
 {{/* kz-lock: a drawn padlock, decorative */}}
 {{define "kz-lock"}}<svg class="kz-lock" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M6 10V8a6 6 0 1 1 12 0v2h1v11H5V10zm2 0h8V8a4 4 0 1 0-8 0z"/></svg>{{end}}
 {{/* kz-dur: an episode length from integer seconds: "38 min", "1 h 5 min", "45 s". dict "S" .Attrs.duration */}}

@@ -23,9 +23,11 @@ const checks = {
   l22() {
     const k = T('partials/kazahana.html'), acc = define(k, 'kz-access'), s = T('layouts/single.html'), h = T('layouts/home.html');
     ok(/\.Free[^}]*\}\}<span class="kz-tag kz-tag--free">Free<\/span>/.test(acc), 'l22: kz-access has no Free tag guarded by .Free');
-    ok(/and \.Free \(eq \$l ""\)/.test(acc), 'l22: Free is not limited to entries without an access level');
+    ok(/and \.Free \(or \(eq \$l ""\) \(eq \$l "public"\)\)/.test(acc), 'l22: Free is not limited to absent or public access');
+    ok(/else if ne \$t "<nil>"\}\}\{\{\$l = "\?"/.test(acc) && !/\{\{with \.access\}\}/.test(acc), 'l22: a non-map access value can still show Free');
+    ok(/eq \$l "members"\}\}<span class="kz-tag kz-tag--mem"/.test(acc) && /eq \$t "string"\}\}\{\{\$l = \$a/.test(acc), 'l22: a bare string access is not mapped to its tag');
+    ok(/\{\{\$acc := or \(eq \$l "paid"\)[^}]*\(and \$free \(or \(eq \$l ""\) \(eq \$l "public"\)\)\)\}\}\{\{if or \$e\.Categories \$acc\}\}/.test(s), 'l22: single.html eyebrow opens without a tag or category');
     ok(/"Free" \$free/.test(s) && /\$free := eq \$e\.Schema "post"/.test(s), 'l22: single.html does not pass Free for Schema "post"');
-    ok(/\$free/.test((s.match(/\{\{if or \$e\.Categories[^}]*\}\}/) || [''])[0]), 'l22: single.html eyebrow does not open for a free post');
     const lead = (h.match(/Lead story\{\{template "kz-access"[^}]*\}\}/) || [''])[0];
     ok(lead && !/Free/.test(lead), 'l22: the lead call is missing or carries Free');
     ok(/<li><p class="kz-eyebrow">[\s\S]*?template "kz-access" dict "A" \.Attrs "Free" \(eq \.Schema "post"\)/.test(h), 'l22: home section rows do not pass Free');
