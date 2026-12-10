@@ -6,6 +6,7 @@
 <div class="km-wrap km-entity__grid">
 <div class="km-entity__main">
 {{template "km-facts" (list $mins $a.level $int)}}
+<p class="km-entity__quick"><a class="hm-btn" href="/schedule?class={{with $e}}{{.Slug}}{{end}}">Book a class</a></p>
 {{with $e}}{{template "section-dispatch" dict "Type" "class_upcoming" "Content" (dict "class" .ID)}}{{end}}
 {{template "page-body" .}}
 {{with $a.gallery}}<div class="km-gallery">{{range .}}{{if and (ne . $feat) (not (contains $html .))}}{{with imgsrc .}}<img src="{{.}}" alt="" loading="lazy">{{end}}{{end}}{{end}}</div>
