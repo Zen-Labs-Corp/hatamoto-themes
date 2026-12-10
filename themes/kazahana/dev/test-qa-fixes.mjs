@@ -8,7 +8,8 @@ import { createRequire } from 'node:module';
 const T = (p) => readFileSync(new URL('../' + p, import.meta.url), 'utf8');
 const args = process.argv.slice(2);
 const bi = args.indexOf('--base');
-const BASE = bi >= 0 ? args.splice(bi, 2)[1].replace(/\/$/, '') : '';
+const BASE = bi >= 0 ? (args.splice(bi, 2)[1] || '').replace(/\/$/, '') : '';
+if (bi >= 0 && !BASE) { console.error('usage: test-qa-fixes.mjs [names] [--base http://127.0.0.1:PORT]'); process.exit(2); }
 const want = args.length ? args : ['f3', 'f5', 'f16', 'version'];
 const fails = [];
 const ok = (c, m) => { if (!c) fails.push(m); };
@@ -31,7 +32,8 @@ const checks = {
     ok(/template "kz-share"/.test(T('layouts/single.html')), 'f5: single.html does not call kz-share');
   },
   f16() {
-    ok(/template "section-dispatch"[^}]*"share_buttons"/.test(tpl()), 'f16: no share_buttons section-dispatch');
+    const call = (tpl().match(/template "section-dispatch"[^\n]*?\)\}\}/) || [''])[0];
+    for (const [re, what] of [[/"Type" "share_buttons"/, '"Type" "share_buttons"'], [/"Title" /, '"Title"'], [/"Content" \(dict "url" /, '"Content" (dict "url")'], [/"Page" \(dict "Path" /, '"Page" (dict "Path")']]) ok(re.test(call), `f16: section-dispatch call lacks ${what}`);
     for (const d of ['layouts', 'partials', 'sections']) {
       for (const f of readdirSync(new URL('../' + d, import.meta.url))) {
         ok(!/template "plugin\//.test(T(d + '/' + f)), `f16: ${d}/${f} calls a plugin partial`);
