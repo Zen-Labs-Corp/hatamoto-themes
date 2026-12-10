@@ -117,6 +117,6 @@ on(d,'keydown',e=>e.key==='Escape'&&$$('.kw-split__more[open]',m=>{m.open = fals
 $$('.hm-tabs',(w,x)=>{var P = [...w.children].filter(p=>p.classList.contains('hm-tabs__panel')),n = P.length,b = mk('div','hm-tabs__bar',''),q = 'kw-tab'+x+'-',T,sel = (i,f)=>T.forEach((t,j)=>{var y = j===i; t[S]('aria-selected',y); t.tabIndex = y?0:-1; P[j].hidden = !y; y&&f&&t.focus();}); if (!n) return; b[S]('role','tablist');
 T = P.map((p,i)=>{var l = p.querySelector(':scope > .hm-tabs__label'),t = mk('button','hm-tabs__tab',(l&&l.textContent.trim())||'Tab '+(i+1),{type: 'button',id: q+i+'t'}); t[S]('role','tab'); t[S]('aria-controls',p.id = q+i); p[S]('role','tabpanel'); p[S]('aria-labelledby',t.id); on(t,'click',()=>sel(i)); on(t,'keydown',e=>{if (e.altKey||e.ctrlKey||e.metaKey) return; var k = {ArrowRight: i+1,ArrowLeft: i+n-1,Home: 0,End: n-1}[e.key]; k!=null&&(e.preventDefault(),sel(k%n,1));}); b.append(t); return t;});
 w.prepend(b); sel(0); w.classList.add('kw-tabs-on');
-var h = ()=>{var e,i = -1; try {e = d.getElementById(decodeURIComponent(location.hash.slice(1))); i = P.findIndex(p=>p.contains(e));} catch (_) {} if (i>=0) {sel(i); e.scrollIntoView();}};
+var h = ()=>{var e,i = -1; try {e = d.getElementById(decodeURIComponent(location.hash.slice(1))); i = P.findIndex(p=>p.contains(e));} catch (_) {} if (i>=0) {sel(i); T[i].scrollIntoView({inline: 'center'}); e.scrollIntoView();}};
 h(); on(window,'hashchange',h);});
 })();
