@@ -1,0 +1,7 @@
+{{define "content"}}<section class="km-wrap km-error">
+<p class="km-error__code" aria-hidden="true">404</p>
+<h1>This class is not on the timetable</h1>
+{{$c := (query (dict "schema" "class" "limit" 3)).Items}}<p class="km-error__lede">The page may have moved.</p>
+<p class="km-error__actions"><a class="hm-btn" href="/">Back to the homepage</a>{{if $c}} <a class="hm-btn hm-btn--secondary" href="/schedule">See the schedule</a>{{end}}</p>
+{{if $c}}<div class="km-grid km-grid--cards">{{range $c}}{{template "km-class-card" dict "Item" . "H" 2}}{{end}}</div>{{end}}
+</section>{{end}}
