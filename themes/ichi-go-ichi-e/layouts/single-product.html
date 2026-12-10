@@ -1,7 +1,9 @@
+{{/* One gallery image: the first (N 0) loads eagerly, the rest lazily. */}}
+{{define "ig-photo"}}{{$p := .Src}}<img src="{{imgsrc $p}}"{{with srcset $p}} srcset="{{.}}" sizes="(min-width: 64rem) 40rem, 100vw"{{end}} alt="{{if .N}}{{.Title}}, photo {{add .N 1}}{{else}}{{.Title}}{{end}}" width="800" height="1000"{{if .N}} loading="lazy"{{else}} fetchpriority="high"{{end}}>
+{{end}}
 {{define "content"}}{{$e := .Entity}}{{$a := .Attrs}}{{$title := .Page.Name}}{{with $e}}{{$title = .Title}}{{end}}<article class="ig-wrap ig-product">
-{{$photos := $a.gallery}}{{if not $photos}}{{with $e}}{{with .Image}}{{$photos = list .}}{{end}}{{end}}{{end}}{{if $photos}}<div class="ig-gallery" role="region" aria-label="{{$title}}" tabindex="0">
-{{range $n, $p := $photos}}<img src="{{imgsrc $p}}"{{with srcset $p}} srcset="{{.}}" sizes="(min-width: 64rem) 40rem, 100vw"{{end}} alt="{{if $n}}{{$title}}, photo {{add $n 1}}{{else}}{{$title}}{{end}}" width="800" height="1000"{{if $n}} loading="lazy"{{else}} fetchpriority="high"{{end}}>
-{{end}}</div>
+{{$feat := ""}}{{with $e}}{{with .Image}}{{$feat = .}}{{end}}{{end}}{{if or $feat $a.gallery}}<div class="ig-gallery" role="region" aria-label="{{$title}}" tabindex="0">
+{{$n := 0}}{{if $feat}}{{template "ig-photo" dict "Src" $feat "Title" $title "N" $n}}{{$n = add $n 1}}{{end}}{{range $a.gallery}}{{if ne . $feat}}{{template "ig-photo" dict "Src" . "Title" $title "N" $n}}{{$n = add $n 1}}{{end}}{{end}}</div>
 {{end}}<div class="ig-product__main">
 {{if gt (len .Breadcrumb) 2}}<nav class="ig-crumbs" aria-label="{{t . "breadcrumb"}}"><ol>{{with index .Breadcrumb 1}}<li><a href="{{.URL}}">{{.Name}}</a></li>{{end}}{{with $e}}{{range .Categories}}<li><a href="{{.URL}}">{{.Name}}</a></li>{{end}}{{end}}</ol></nav>
 {{end}}<h1 class="ig-product__title">{{$title}}</h1>
