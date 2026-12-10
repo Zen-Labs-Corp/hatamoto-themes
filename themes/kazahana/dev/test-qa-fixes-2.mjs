@@ -25,7 +25,8 @@ const checks = {
     ok(/\.Free[^}]*\}\}<span class="kz-tag kz-tag--free">Free<\/span>/.test(acc), 'l22: kz-access has no Free tag guarded by .Free');
     ok(/and \.Free \(or \(eq \$l ""\) \(eq \$l "public"\)\)/.test(acc), 'l22: Free is not limited to absent or public access');
     ok(/else if ne \$t "<nil>"\}\}\{\{\$l = "\?"/.test(acc) && !/\{\{with \.access\}\}/.test(acc), 'l22: a non-map access value can still show Free');
-    ok(/eq \$l "members"\}\}<span class="kz-tag kz-tag--mem"/.test(acc) && /eq \$t "string"\}\}\{\{\$l = \$a/.test(acc), 'l22: a bare string access is not mapped to its tag');
+    ok(/eq \$l "members"\}\}<span class="kz-tag kz-tag--mem"/.test(acc) && /eq \$t "string"\}\}\{\{\$l = or \$a "\?"/.test(acc), 'l22: a bare string access is not mapped to its tag');
+    ok(/map\[string\]interface \{\}"\}\}\{\{\$l = "\?"\}\}\{\{with \$a\.level\}\}/.test(acc) && /map\[string\]interface \{\}"\}\}\{\{\$l = "\?"\}\}\{\{with \$a\.level\}\}/.test(s), 'l22: a map without a usable level can still show Free');
     ok(/\{\{\$acc := or \(eq \$l "paid"\)[^}]*\(and \$free \(or \(eq \$l ""\) \(eq \$l "public"\)\)\)\}\}\{\{if or \$e\.Categories \$acc\}\}/.test(s), 'l22: single.html eyebrow opens without a tag or category');
     ok(/"Free" \$free/.test(s) && /\$free := eq \$e\.Schema "post"/.test(s), 'l22: single.html does not pass Free for Schema "post"');
     const lead = (h.match(/Lead story\{\{template "kz-access"[^}]*\}\}/) || [''])[0];
@@ -62,7 +63,8 @@ const checks = {
   },
   l25() {
     const c = T('assets/css/kazahana.css'), r = (c.match(/\n\.kz-signin \{[^}]*\}/) || [''])[0];
-    ok(/flex: none/.test(r) && /min-inline-size: 8rem/.test(r) && !/[^-]inline-size: 8rem/.test(r.replace(/min-inline-size/, '')), 'l25: .kz-signin is not flex:none with min-inline-size 8rem and no fixed inline-size');
+    const sg = (r.match(/\.kz-signin \{[^}]*\}/) || [''])[0];
+    ok(/flex: none/.test(sg) && /[^-]inline-size: 8rem/.test(sg) && !/(min|max)-inline-size/.test(sg), 'l25: .kz-signin is not flex:none with a fixed inline-size 8rem and no min/max');
   },
   l210() {
     const h = T('layouts/home.html');
@@ -223,21 +225,24 @@ async function rendered() {
   ok(Array.from(h.si).length === 60 && !/[\ud800-\udfff]/.test(h.si.replace(/[\ud800-\udbff][\udc00-\udfff]/g, '')), 'k: a long emoji name was cut inside a surrogate pair');
   signedOut('j', await run('j', { js: false, stub: json(dana) }));
 
-  // i) no layout shift at 1440
-  {
-    const ctx = await browser.newContext(ctxOpts(1440));
+  // i) no layout shift when the slot swaps, short and long names, wide and narrow
+  for (const width of [1440, 960]) for (const name of ['Dana', 'Alexandra Whitfield-Moore']) {
+    const tag = `i@${width} ${name}`;
+    const ctx = await browser.newContext(ctxOpts(width));
     await hookOn(ctx);
-    await ctx.route('**/p/members/session', json(dana, 500));
+    await ctx.route('**/p/members/session', json({ ...dana, name }, 500));
     const page = await open(ctx, '/', 'domcontentloaded');
     const box = () => page.evaluate(() => ['.kz-brand', '.kz-icon', '.kz-mode', '.kz-act__sub'].map((s) => { const e = document.querySelector(s); const r = e && e.getBoundingClientRect(); return r && r.width ? [r.x, r.y, r.width, r.height] : null; }));
     await page.evaluate(() => document.fonts.ready); // measure the swap, not the web fonts arriving
     const before = await box();
-    ok(((await header(page)).si) === 'Sign in', 'i: swapped before the stub answered');
-    await page.waitForFunction(() => document.querySelector('.kz-signin')?.textContent.trim() === 'Dana', null, { timeout: 5000 });
+    ok(((await header(page)).si) === 'Sign in', `${tag}: swapped before the stub answered`);
+    await page.waitForFunction((n) => document.querySelector('.kz-signin')?.textContent.trim() === n, name, { timeout: 5000 });
     const after = await box();
-    before.forEach((b, i) => ok(JSON.stringify(b) === 'null' ? after[i] === null : b.every((v, k) => Math.abs(v - after[i][k]) <= 0.5), `i: box ${i} moved ${b} -> ${after[i]}`));
-    ok(!(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)), 'i: overflow after the swap');
+    before.forEach((b, i) => ok(b === null ? after[i] === null : after[i] !== null && b.every((v, k) => Math.abs(v - after[i][k]) <= 0.5), `${tag}: box ${i} moved ${b} -> ${after[i]}`));
+    ok(!(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)), `${tag}: overflow after the swap`);
     await ctx.close();
+  }
+  {
     const c2 = await browser.newContext(ctxOpts(960));
     await hookOn(c2);
     await c2.route('**/p/members/session', json({ ...dana, name: 'A very long reader name that should be cut off by the slot' }));
