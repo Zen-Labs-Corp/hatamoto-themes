@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.2
+
+- Steps, tabs and collapsible boxes in docs: numbered steps on a rail, tabs you can switch with the mouse or the arrow keys (the theme script builds the tab bar from the panel labels), and bordered boxes that open and close. Without JavaScript every tab shows, each under its own label.
+- The current page in the sidebar, the phone menu and "On this page" is marked with a neutral fill and bold text instead of a coloured bar.
+- The theme script budget is 9216 bytes (was 8192) to fit the tabs.
+
 ## 0.1.1
 
 - Copy page is one pill again at every width.
