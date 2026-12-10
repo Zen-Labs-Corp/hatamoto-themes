@@ -24,3 +24,10 @@ jq '.pages |= map(if .home then .sections = [] | .attributes = {"content": ""} e
     | .theme_settings = {"kazahana": {"show_intro": false, "members_links": true}}' \
   site-types/publisher/seed.json > themes/kazahana/dev/seed.json
 ```
+
+## Tests
+
+- `test-qa-fixes.mjs`: checks for the 1.2.1 fixes (gate links, Save for
+  later, share row). `node themes/kazahana/dev/test-qa-fixes.mjs [f3 f5 f16 version]`
+  reads the templates; add `--base http://127.0.0.1:PORT` against
+  `scripts/dev-site.sh publisher themes/kazahana --serve` for the rendered checks.

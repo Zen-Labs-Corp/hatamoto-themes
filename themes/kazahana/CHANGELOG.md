@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.1
+
+- Members: the gate card's "See plans" / "Join free" and "Sign in" links carry the post's path, so a reader returns to the post after paying or signing in.
+- Members: a "Save for later" button at the end of each post when "Sign in and account links" is on; it saves the post to the reader's account (signing in first when needed). Works without JavaScript.
+- Posts: a share row at the end of each post when the share-buttons plugin is installed; nothing shows without it.
+
 ## 1.2.0
 
 - Home: a masthead line, the newest post as the lead story, a row per section (category) with its three latest posts, and a pine signup band that needs no plugin.
