@@ -1,0 +1,7 @@
+{{/* A product card. ig-product-card takes a RelatedItem (archive under an h1: h2 title); ig-product-card-h takes dict "Item" . "H" 2|3 for a grid under an h2 (h3 title). The badge comes from the cart plugin's cart_availability section, dispatched by URL: with no such section installed it prints nothing. */}}
+{{define "ig-product-card-h"}}{{$i := .Item}}<article class="ig-card">
+<div class="ig-card__media">{{$img := $i.Image}}{{if not $img}}{{with $i.Attrs.gallery}}{{$img = index . 0}}{{end}}{{end}}{{with $img}}<img src="{{imgsrc .}}"{{with srcset .}} srcset="{{.}}" sizes="(min-width: 64rem) 18rem, (min-width: 48rem) 30vw, 50vw"{{end}} alt="" width="800" height="1000" loading="lazy">{{end}}{{template "section-dispatch" dict "Type" "cart_availability" "Content" (dict "product" $i.URL)}}</div>
+{{if eq .H 3}}<h3 class="ig-card__title"><a class="ig-card__link" href="{{$i.URL}}">{{$i.Title}}</a></h3>{{else}}<h2 class="ig-card__title"><a class="ig-card__link" href="{{$i.URL}}">{{$i.Title}}</a></h2>{{end}}
+{{template "ig-price" $i.Attrs}}
+</article>{{end}}
+{{define "ig-product-card"}}{{template "ig-product-card-h" (dict "Item" . "H" 2)}}{{end}}
