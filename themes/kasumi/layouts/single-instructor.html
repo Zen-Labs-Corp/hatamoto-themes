@@ -1,0 +1,15 @@
+{{define "content"}}{{$e := .Entity}}{{$a := .Attrs}}{{$title := .Page.Name}}{{$img := ""}}{{with $e}}{{$title = .Title}}{{$img = .Image}}{{end}}{{with $a.photo}}{{$img = .}}{{end}}
+<article class="km-entity km-entity--instructor">
+{{template "km-entity-hero" dict "Kicker" $a.role "Image" $img "Title" $title "Lede" $a.short_bio "Shape" "portrait"}}
+<div class="km-wrap km-entity__grid">
+<div class="km-entity__main">
+{{with $e}}{{template "section-dispatch" dict "Type" "class_teaches" "Content" (dict "instructor" .ID)}}{{end}}
+{{template "page-body" .}}
+</div>
+<aside class="km-entity__side">
+{{with $a.specialties}}<div class="km-bring"><h2>Teaches</h2><ul class="km-chips">{{range .}}<li>{{.}}</li>{{end}}</ul></div>
+{{end}}{{with $a.instagram}}<p class="km-entity__social"><a href="{{cta .}}" rel="noopener">Instagram</a></p>
+{{end}}<p class="km-entity__cta"><a class="hm-btn" href="/schedule">See the schedule</a></p>
+</aside>
+</div>
+</article>{{end}}

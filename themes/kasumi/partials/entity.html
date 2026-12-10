@@ -1,0 +1,21 @@
+{{/* Shared pieces of the single-<type> and archive-<type> layouts (class and
+   instructor now; club and cowork types reuse them). */}}
+{{define "km-entity-hero"}}<header class="km-entity__hero km-entity__hero--{{default "wide" .Shape}}">
+{{with .Image}}{{with imgsrc .}}<img class="km-entity__img" src="{{.}}" alt="" fetchpriority="high">
+{{end}}{{end}}<div class="km-entity__intro">
+{{with .Kicker}}<p class="km-entity__kicker">{{.}}</p>
+{{end}}<h1>{{.Title}}</h1>
+{{with .Lede}}<p class="km-entity__lede">{{.}}</p>
+{{end}}</div>
+</header>{{end}}
+{{define "km-facts"}}{{if .}}<ul class="km-facts">{{range .}}{{if .}}<li>{{.}}</li>{{end}}{{end}}</ul>
+{{end}}{{end}}
+{{define "km-listing"}}<section class="km-wrap km-listing">
+<header class="km-listing__head"><h1>{{.Root.Page.Name}}</h1>
+{{with .Root.Page.Description}}<p class="km-listing__lede">{{.}}</p>
+{{end}}</header>
+{{if .Root.Items}}<div class="km-grid {{if eq .Card "person"}}km-grid--people{{else}}km-grid--cards{{end}}">{{range .Root.Items}}{{if eq $.Card "person"}}{{template "km-person-card" dict "Item" . "H" 2}}{{else}}{{template "km-class-card" dict "Item" . "H" 2}}{{end}}
+{{end}}</div>
+{{else}}<p class="hm-empty">{{t .Root "nothing_here_yet"}}</p>
+{{end}}{{template "pagination" .Root}}
+</section>{{end}}
