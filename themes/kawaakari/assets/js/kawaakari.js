@@ -1,6 +1,6 @@
 (function () {
 var d = document,r = d.documentElement,mq = matchMedia('(prefers-color-scheme: dark)'),O = ['light','system','dark'],P,G = 'getAttribute',S = 'setAttribute';
-var on = (t,e,f,o)=>t.addEventListener(e,f,o),$ = s=>d.querySelector(s),$$ = (s,f)=>d.querySelectorAll(s).forEach(f),mk = (t,c,x,o)=>Object.assign(d.createElement(t),{className: c,textContent: x},o),cp = (b,p)=>p.then(()=>{var o = b.textContent; b.textContent = 'Copied'; setTimeout(()=>b.textContent = o,1500);},()=>{});
+var on = (t,e,f,o)=>t.addEventListener(e,f,o),$ = s=>d.querySelector(s),$$ = (s,f)=>d.querySelectorAll(s).forEach(f),mk = (t,c,x,o)=>Object.assign(d.createElement(t),{className: c,textContent: x},o),cp = (b,p)=>{var o = b.textContent,s = m=>{b.textContent = m; setTimeout(()=>b.textContent = o,1500);}; p.then(()=>s('Copied'),()=>s('Failed'));};
 $$('[data-kw-js][hidden]',e=>e.hidden = false);
 function st() {try {return localStorage.getItem('hm-theme');} catch (e) {return null;}}
 function cur() {return st()||'system';}
@@ -104,7 +104,7 @@ dt().then(ok=>{if (ok&&D.showModal) D.open||open('',t); else ([...d.querySelecto
 }
 $$('.kw-hit__snip',e=>mark(e,new URLSearchParams(location.search).get('q')||''));
 $$('.kw-fb [value=no]',b=>on(b,'click',e=>{var m = b.nextElementSibling; if (m&&!m.hidden&&!m.open) {e.preventDefault(); m.open = true; $('.kw-fb textarea').focus();}}));
-$$('[data-kw-copy-md]',b=>on(b,'click',()=>cp(b,fetch('/p/doc-tools/md?path=' + encodeURIComponent(location.pathname)).then(x=>x.text()).then(t=>navigator.clipboard.writeText(t)))));
+$$('[data-kw-copy-md]',b=>on(b,'click',()=>cp(b,dt().then(ok=>{if (!ok) throw 0; return fetch('/p/doc-tools/md?path=' + encodeURIComponent(location.pathname));}).then(x=>{if (!x.ok) throw 0; return x.text();}).then(t=>navigator.clipboard.writeText(t)))));
 $$('[data-kw-ai]',a=>{var u = ()=>a.href = {c: '//chatgpt.com/?q=',a: '//claude.ai/new?q='}[a[G]('data-kw-ai')] + encodeURIComponent('Read ' + (r[G]('data-doc-tools')==='1'?location.origin + '/p/doc-tools/md?path=' + location.pathname:location.href) + ' and help me with it.'); u(); a.target = '_blank'; a.rel = 'noopener'; on(a,'click',u);});
 $$('.kw-ibtn--search',a=>on(a,'click',e=>{e.preventDefault();dt().then(ok=>ok&&D.showModal?open('',a):location.href=a.href);}));
 on(d,'click',e=>$$('.kw-split__more[open]',m=>m.contains(e.target)||(m.open = false)));
