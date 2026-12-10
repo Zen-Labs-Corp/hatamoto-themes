@@ -2,8 +2,9 @@ Development files, never packaged.
 
 - `brief.md`: the design brief this theme was built from (site type, vibe,
   references, palette, fonts, must-haves).
-- `seed.json` (optional): replaces `site-types/<type>/seed.json` for this theme
-  in `scripts/dev-site.sh`. Same format, see `site-types/README.md`.
+- `seed.json`: replaces `site-types/<type>/seed.json` for this theme in `scripts/dev-site.sh`.
+  Same format, see `site-types/README.md`. Kawaakari ships one: the docs seed plus a `blocks`
+  page (steps, tabs, details).
 - `site-type`: one line, the site type the theme is checked against
   (`business`, `blog`, `portfolio`, `docs`, `landing`, `restaurant`, `hotel`, `publisher`).
 - `smoke.mjs`: browser smoke test (188 checks): lazy doc-tools detection (ping 200 JSON and 404, blocks visible until a failed ping hides them),
