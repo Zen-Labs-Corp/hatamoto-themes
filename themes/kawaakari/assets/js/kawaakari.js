@@ -51,7 +51,7 @@ if (navigator.clipboard) b.append(k = mk('button','kw-codebar__copy','Copy',{typ
 $$('.kw-prose h2[id],.kw-prose h3[id]',h=>{var a = mk('a','kw-anchor','#',{href: '#' + h.id}); a[S]('aria-label','Link to this section'); h.append(a);});
 function spy() {
 var id;
-$$('.kw-prose h2[id],.kw-prose h3[id]',h=>{if (h.getBoundingClientRect().top <= 110) id = h.id;});
+$$('.kw-prose h2[id],.kw-prose h3[id]',h=>{if (!h.closest('[hidden]')&&h.getBoundingClientRect().top <= 110) id = h.id;});
 $$('.kw-doc__toc a,.kw-mbar a',a=>a.hash==='#' + id?a[S]('aria-current','true'):a.removeAttribute('aria-current'));
 }
 if ($('.kw-doc__toc')) {on(window,'scroll',spy,{passive: true}); spy();}
@@ -109,4 +109,7 @@ $$('[data-kw-ai]',a=>{var u = ()=>a.href = {c: '//chatgpt.com/?q=',a: '//claude.
 $$('.kw-ibtn--search',a=>on(a,'click',e=>{e.preventDefault();dt().then(ok=>ok&&D.showModal?open('',a):location.href=a.href);}));
 on(d,'click',e=>$$('.kw-split__more[open]',m=>m.contains(e.target)||(m.open = false)));
 on(d,'keydown',e=>e.key==='Escape'&&$$('.kw-split__more[open]',m=>{m.open = false; m.firstChild.focus();}));
+$$('.hm-tabs',(w,x)=>{var P = [...w.children].filter(p=>p.classList.contains('hm-tabs__panel')),n = P.length,b = mk('div','hm-tabs__bar',''),q = 'kw-tab'+x+'-',T,sel = (i,f)=>T.forEach((t,j)=>{var y = j===i; t[S]('aria-selected',y); t.tabIndex = y?0:-1; P[j].hidden = !y; y&&f&&t.focus();}); if (!n) return; b[S]('role','tablist');
+T = P.map((p,i)=>{var l = p.querySelector(':scope > .hm-tabs__label'),t = mk('button','hm-tabs__tab',(l&&l.textContent.trim())||'Tab '+(i+1),{type: 'button',id: q+i+'t'}); t[S]('role','tab'); t[S]('aria-controls',p.id = q+i); p[S]('role','tabpanel'); p[S]('aria-labelledby',t.id); on(t,'click',()=>sel(i)); on(t,'keydown',e=>{if (e.altKey||e.ctrlKey||e.metaKey) return; var k = {ArrowRight: i+1,ArrowLeft: i+n-1,Home: 0,End: n-1}[e.key]; k!=null&&(e.preventDefault(),sel(k%n,1));}); b.append(t); return t;});
+w.prepend(b); sel(0); w.classList.add('kw-tabs-on');});
 })();
