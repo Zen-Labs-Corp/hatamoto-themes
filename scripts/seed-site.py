@@ -265,6 +265,25 @@ COMMENTS = []  # (entity id, comment list) in seed order
 now = datetime.datetime.now(datetime.timezone.utc).replace(hour=9, minute=0, second=0, microsecond=0)
 
 
+ENTITY_REF = re.compile(r"\{\{entity:([^}]+)\}\}")
+
+
+def refs(v, where):
+    # "{{entity:<slug>}}" in an entry's attributes becomes the id of an entry created
+    # earlier in this seed (people, pages, posts, then entries in JSON order).
+    if isinstance(v, str):
+        def one(m):
+            if m.group(1) not in IDS:
+                sys.exit(f"seed: {where}: unknown entity {m.group(1)} (create it earlier in the seed)")
+            return IDS[m.group(1)]
+        return ENTITY_REF.sub(one, v)
+    if isinstance(v, list):
+        return [refs(x, where) for x in v]
+    if isinstance(v, dict):
+        return {k: refs(x, where) for k, x in v.items()}
+    return v
+
+
 def create(schema, e):
     attrs = dict(e.get("attributes", {}))
     if "sections" in e:
@@ -274,6 +293,7 @@ def create(schema, e):
     for k in ("excerpt", "description", "featured_image", "category"):
         if e.get(k):
             attrs[k] = e[k]
+    attrs = refs(attrs, f"{schema} {e['name']}")
     slug = e.get("slug", "")
     if e.get("home"):
         # The wizard's "start empty" made the home page; replace its attributes.

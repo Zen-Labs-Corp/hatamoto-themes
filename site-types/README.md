@@ -15,6 +15,7 @@ when present, replaces the type's seed for that theme.
 | `restaurant` | a harbour osteria | menu, opening hours, booking, team, news |
 | `hotel` | a 22-room courtyard hotel | room and offer types at `/rooms` and `/offers`, photo-led home, good-to-know facts, reviews, location, FAQ, policies; photos from Pexels (free to use, see `hotel/media/CREDITS.md`); the seeded room and offer schemas are the kit's contract fields merged over `like: post`, so they also carry post's fields and the archive path |
 | `publisher` | an independent publication on coffee roasting | 12 posts in 3 categories with free, members-only and paid posts (one cut each), an `episode` type at `/podcast` (the contract's schema merged over `like: post`, no audio), three authors, about, start here, recommendations |
+| `realty` | an independent estate and letting agency | `listing`, `agent` and `area` types at `/properties` (detail `/property/{slug}`), `/team` and `/areas` (the contract's schemas merged over `like: post`): 14 homes for sale and to rent (available, reduced, under offer, sold STC, let agreed, sold, let) with galleries, floorplans and agent and area links, 3 agents, 3 area guides; synthetic images generated for this repository (see `realty/media/CREDITS.md`) |
 
 ## Format
 
@@ -48,7 +49,9 @@ when present, replaces the type's seed for that theme.
              "comments": [                                     // optional, on any page, post or entry:
                {"author": "...", "hours_ago": 20, "body": "<p>...</p>",  // turns comments on for the
                 "replies": [{"site_author": true, ...}]}]}],   // site; site_author = the owner's reply
-  "entries": {"doc": [{"name": "...", "slug": "...", "content": "...", "parent": "<slug>"}]},
+  "entries": {"doc": [{"name": "...", "slug": "...", "content": "...", "parent": "<slug>"}],
+              "listing": [{"name": "...", "attributes": {      // "{{entity:<slug>}}" in attributes becomes
+                "contact": ["{{entity:sarah-hale}}"]}}]},      // the id of an earlier entry (a reference)
   "menus": {                                                   // header, footer, sidebar
     "header": [{"label": "...", "page": "<slug>"},             // page, archive (schema slug), url
                {"label": "...", "archive": "post"},
@@ -61,7 +64,14 @@ when present, replaces the type's seed for that theme.
 }
 ```
 
-All content is invented for the sample (names, companies, addresses on reserved
-example domains and numbers). Images are generated, or for `hotel` committed
-photos with their credits in `hotel/media/CREDITS.md`; nothing is fetched at
+`{{entity:<slug>}}` inside an entry's attributes becomes the id of an entry
+created earlier in the seed (people, pages, posts, then `entries` in key order,
+so list referenced types first); an unknown slug stops the seed.
+
+All content is invented for the sample (names, companies, people, homes,
+addresses on reserved example domains and numbers). Where a sample uses the
+name of a real town, as `realty` does, it is only a fictional setting. Images
+are generated, or committed:
+photos for `hotel` (credits in `hotel/media/CREDITS.md`) and synthetic
+illustrations for `realty` (`realty/media/CREDITS.md`); nothing is fetched at
 seed time.
