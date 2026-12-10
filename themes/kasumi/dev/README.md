@@ -18,6 +18,8 @@ so the theme's own sections and the plugin page layout are exercised:
 - The pages `schedule`, `book`, `signin` and `account` are `class-booking-page`
   entries (same slug and content), so `single-class-booking-page` renders in
   `scripts/check.sh`. They still answer at `/schedule`, `/book`, `/signin`, `/account`.
+- The header menu item "Book a class" points at `schedule` (as the studio kit does), so
+  two header items share a path and `check-nav.mjs` can check that only one is current.
 
 Regenerate it from the repository root:
 
@@ -51,9 +53,20 @@ Run the dev site first (`scripts/dev-site.sh studio themes/kasumi --serve`, it p
 base URL and the owner login), then:
 
 - `node themes/kasumi/dev/shoot-class.mjs <base> <outdir>`: the class-booking fixture
-  (`class-fixture.html`) inside the seed pages, light and dark, 1440 and 390.
+  (`class-fixture.html`) inside the seed pages, light and dark, 1440 and 390. It also
+  checks the booking sheet's radio and checkbox rows (control on the first text line, left
+  of the text, normal case; text fields still stacked) on the `sheet-pay` and
+  `sheet-terms` templates, copied from the plugin's booking section.
 - `node themes/kasumi/dev/shoot-dark.mjs <base> <outdir>`: every seed page in dark mode.
 - `node themes/kasumi/dev/shoot-settings.mjs <base> <outdir>`: the colour settings (below).
+- `node themes/kasumi/dev/check-bands.mjs <base> <outdir>`: injects an empty block wrapper
+  into the home page; it must be hidden, still shown with the preview marker, and the bands
+  keep their colours.
+- `node themes/kasumi/dev/check-nav.mjs <base> <outdir>`: on `/schedule` exactly one header
+  and one menu-panel link is current ("Schedule"); on `/pricing` one.
+
+These scripts are dev only (not run by `scripts/check.sh` or CI); run them after a CSS or
+template change.
 
 The dev server reads the theme at start: after a CSS or template change, stop it
 and start it again before shooting.
