@@ -36,7 +36,7 @@ themes/<name>/              one theme; <name> = theme.json "name"
   dev/                      never packaged: the brief, the site type, an optional seed
 template/                   what scripts/new-theme.sh copies (a skin over the built-in theme)
 site-types/<type>/seed.json sample content per kind of site: business, blog, portfolio,
-                            docs, landing, restaurant, hotel, publisher, realty (format: site-types/README.md)
+                            docs, landing, restaurant, hotel, publisher, realty, studio (format: site-types/README.md)
 scripts/new-theme.sh        create themes/<name> from the template
 scripts/dev-site.sh         a throwaway local site with sample content and the theme, live reload
 scripts/check.sh            the full check of one theme, as CI runs it
