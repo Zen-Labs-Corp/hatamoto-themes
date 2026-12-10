@@ -1,5 +1,5 @@
-/* Kawaakari docs chrome: grid, sidebar, rail, prose, callouts, code cards, tables, next steps, pager, section cards.
-   Content classes produced by stored HTML (hm-callout*, hm-code*, hm-tok--*) and the core doc partials
+/* Kawaakari docs chrome: grid, sidebar, rail, prose, callouts, code cards, steps, tabs, details, tables, next steps, pager, section cards.
+   Content classes produced by stored HTML (hm-callout*, hm-code*, hm-tok--*, hm-steps, hm-tabs*, hm-details) and the core doc partials
    (hm-doc-nav*, hm-doc-cards*) are styled here; the layout itself uses kw-* classes only. */
 
 /* ---- grid: one column, two from 60rem (sidebar + article), three from 80rem (+ rail) ---- */
@@ -98,6 +98,31 @@
 .hm-tok--c { color: var(--kw-tok-c); font-style: italic; }
 .hm-tok--n { color: var(--kw-tok-n); }
 .hm-tok--f { color: var(--kw-tok-f); }
+
+/* ---- steps, tabs, details: ol.hm-steps, div.hm-tabs (the script builds .hm-tabs__bar and adds .kw-tabs-on), details.hm-details ---- */
+.kw-prose ol.hm-steps { list-style: none; counter-reset: kw-s; margin: 20px 0; padding: 0; }
+.kw-prose ol.hm-steps > li { counter-increment: kw-s; position: relative; min-width: 0; margin: 0 0 0 16px; padding: 0 0 26px 36px; border-left: 1px solid var(--kw-line); }
+.kw-prose ol.hm-steps > li:last-child { border-left-color: transparent; padding-bottom: 0; }
+.kw-prose ol.hm-steps > li::before { content: counter(kw-s); position: absolute; left: -17px; top: -3px; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--kw-ink); color: var(--kw-paper); font: 600 15px/1 var(--hm-font); }
+.kw-prose ol.hm-steps > li > strong:first-child, .kw-prose ol.hm-steps > li > p:first-child > strong:first-child { color: var(--kw-ink); font-weight: 600; }
+.kw-prose ol.hm-steps > li > strong:first-child + * { margin-top: 6px; }
+.kw-prose ol.hm-steps > li > p:first-child { margin-bottom: 6px; }
+.kw-prose ol.hm-steps > li > :last-child { margin-bottom: 0; }
+.kw-prose ol.hm-steps > li figure.hm-code, .kw-prose ol.hm-steps > li pre { margin: 12px 0; }
+.hm-tabs { margin: 20px 0; min-width: 0; }
+.hm-tabs__bar { display: flex; gap: 2px; overflow-x: auto; border-bottom: 1px solid var(--kw-line); scrollbar-width: thin; }
+.hm-tabs__tab { flex: none; margin-bottom: -1px; padding: 8px 14px; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--kw-ink-3); font: 500 14px var(--hm-font); white-space: nowrap; cursor: pointer; }
+.hm-tabs__tab:hover { color: var(--kw-ink); }
+.hm-tabs__tab[aria-selected="true"] { color: var(--kw-ink); border-bottom-color: var(--kw-ink); font-weight: 600; }
+.hm-tabs__panel { min-width: 0; }
+.kw-tabs-on > .hm-tabs__panel { padding-top: 10px; }
+.hm-tabs__panel[hidden], .kw-tabs-on .hm-tabs__label { display: none; }
+.kw-prose .hm-tabs__label { margin: 16px 0 6px; font-weight: 600; color: var(--kw-ink); }
+.kw-prose details.hm-details { margin: 10px 0; padding: 10px 14px; border: 1px solid var(--kw-line); border-radius: var(--hm-radius-md); background: var(--kw-paper); font-size: 15px; }
+.hm-details > summary { cursor: pointer; font-weight: 600; color: var(--kw-ink); }
+.hm-details[open] > summary { margin-bottom: 8px; }
+.kw-prose .hm-details p:last-child { margin-bottom: 0; }
+@media (max-width: 40rem) { .kw-prose ol.hm-steps > li { padding-left: 28px; } }
 
 /* ---- tables scroll inside the article ---- */
 .kw-prose table { display: block; width: max-content; min-width: 100%; max-width: 100%; margin: 18px 0; overflow-x: auto; border: 1px solid var(--kw-line); border-radius: var(--hm-radius-md); border-collapse: separate; border-spacing: 0; font-size: 14px; }
