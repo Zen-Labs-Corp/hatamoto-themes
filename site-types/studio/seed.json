@@ -1,0 +1,600 @@
+{
+ "owner": {
+  "email": "owner@example.com",
+  "name": "Maya Brandt",
+  "password": "theme-dev-password"
+ },
+ "site": {
+  "name": "Fernhill Studio",
+  "tagline": "Reformer pilates and yoga in two calm rooms",
+  "colour": "#4f6b5a"
+ },
+ "media": [
+  {
+   "name": "hero.png",
+   "w": 1600,
+   "h": 1000,
+   "colours": [
+    "#4f6b5a",
+    "#f3ece2",
+    "#c98b6b"
+   ],
+   "style": "arcs"
+  },
+  {
+   "name": "studio-1.png",
+   "w": 1600,
+   "h": 1000,
+   "colours": [
+    "#f3ece2",
+    "#4f6b5a",
+    "#2f3b34"
+   ],
+   "style": "stripes"
+  },
+  {
+   "name": "studio-2.png",
+   "w": 1600,
+   "h": 1000,
+   "colours": [
+    "#c98b6b",
+    "#f3ece2",
+    "#4f6b5a"
+   ],
+   "style": "grid"
+  },
+  {
+   "name": "class-reformer-foundations.png",
+   "w": 1200,
+   "h": 900,
+   "colours": [
+    "#4f6b5a",
+    "#f3ece2",
+    "#c98b6b"
+   ],
+   "style": "stripes"
+  },
+  {
+   "name": "class-reformer-strength.png",
+   "w": 1200,
+   "h": 900,
+   "colours": [
+    "#f3ece2",
+    "#4f6b5a",
+    "#2f3b34"
+   ],
+   "style": "dots"
+  },
+  {
+   "name": "class-mat-pilates.png",
+   "w": 1200,
+   "h": 900,
+   "colours": [
+    "#c98b6b",
+    "#f3ece2",
+    "#4f6b5a"
+   ],
+   "style": "grid"
+  },
+  {
+   "name": "class-slow-flow-yoga.png",
+   "w": 1200,
+   "h": 900,
+   "colours": [
+    "#4f6b5a",
+    "#f3ece2",
+    "#c98b6b"
+   ],
+   "style": "arcs"
+  },
+  {
+   "name": "class-vinyasa.png",
+   "w": 1200,
+   "h": 900,
+   "colours": [
+    "#c98b6b",
+    "#f3ece2",
+    "#4f6b5a"
+   ],
+   "style": "stripes"
+  },
+  {
+   "name": "class-barre.png",
+   "w": 1200,
+   "h": 900,
+   "colours": [
+    "#f3ece2",
+    "#4f6b5a",
+    "#2f3b34"
+   ],
+   "style": "dots"
+  },
+  {
+   "name": "class-yin.png",
+   "w": 1200,
+   "h": 900,
+   "colours": [
+    "#4f6b5a",
+    "#f3ece2",
+    "#c98b6b"
+   ],
+   "style": "grid"
+  },
+  {
+   "name": "maya-brandt.png",
+   "w": 800,
+   "h": 800,
+   "colours": [
+    "#4f6b5a",
+    "#f3ece2",
+    "#c98b6b"
+   ],
+   "style": "dots"
+  },
+  {
+   "name": "tom-ruiz.png",
+   "w": 800,
+   "h": 800,
+   "colours": [
+    "#f3ece2",
+    "#4f6b5a",
+    "#2f3b34"
+   ],
+   "style": "arcs"
+  },
+  {
+   "name": "ines-okafor.png",
+   "w": 800,
+   "h": 800,
+   "colours": [
+    "#c98b6b",
+    "#f3ece2",
+    "#4f6b5a"
+   ],
+   "style": "dots"
+  },
+  {
+   "name": "kai-lindqvist.png",
+   "w": 800,
+   "h": 800,
+   "colours": [
+    "#4f6b5a",
+    "#f3ece2",
+    "#c98b6b"
+   ],
+   "style": "arcs"
+  },
+  {
+   "name": "location.png",
+   "w": 1200,
+   "h": 900,
+   "colours": [
+    "#f3ece2",
+    "#4f6b5a",
+    "#2f3b34"
+   ],
+   "style": "grid"
+  }
+ ],
+ "schemas": [
+  {
+   "slug": "class",
+   "name": "Classes",
+   "like": "post",
+   "schema": {
+    "type": "object",
+    "title": "Class",
+    "description": "A class on the timetable, linked from sessions.",
+    "properties": {
+     "summary": {
+      "type": "string",
+      "title": "Summary",
+      "x-hm-field": "plaintext"
+     },
+     "duration_minutes": {
+      "type": "integer",
+      "title": "Length (minutes)",
+      "minimum": 5,
+      "maximum": 480,
+      "default": 50
+     },
+     "level": {
+      "type": "string",
+      "title": "Level",
+      "enum": [
+       "All levels",
+       "Beginner",
+       "Intermediate",
+       "Advanced"
+      ],
+      "default": "All levels"
+     },
+     "intensity": {
+      "type": "integer",
+      "title": "Intensity",
+      "description": "1 gentle, 2 moderate, 3 strong.",
+      "minimum": 1,
+      "maximum": 3,
+      "default": 2
+     },
+     "category": {
+      "type": "string",
+      "title": "Category",
+      "description": "Products that apply to a category match this text.",
+      "x-hm-field": "plaintext"
+     },
+     "what_to_bring": {
+      "type": "array",
+      "title": "What to bring",
+      "items": {
+       "type": "string"
+      },
+      "x-hm-field": "lines"
+     },
+     "gallery": {
+      "type": "array",
+      "title": "Gallery",
+      "items": {
+       "type": "string",
+       "x-hm-field": "image"
+      },
+      "maxItems": 12
+     }
+    },
+    "required": [
+     "duration_minutes"
+    ],
+    "x-hm-order": [
+     "summary",
+     "duration_minutes",
+     "level",
+     "intensity",
+     "category",
+     "what_to_bring",
+     "gallery"
+    ]
+   },
+   "settings": {
+    "url_pattern": "/classes/{slug}",
+    "archive_path": "/classes"
+   }
+  },
+  {
+   "slug": "instructor",
+   "name": "Instructors",
+   "like": "post",
+   "schema": {
+    "type": "object",
+    "title": "Instructor",
+    "description": "A person who teaches classes.",
+    "properties": {
+     "photo": {
+      "type": "string",
+      "title": "Photo",
+      "x-hm-field": "image"
+     },
+     "role": {
+      "type": "string",
+      "title": "Role",
+      "x-hm-field": "plaintext"
+     },
+     "short_bio": {
+      "type": "string",
+      "title": "Short bio",
+      "x-hm-field": "plaintext"
+     },
+     "specialties": {
+      "type": "array",
+      "title": "Specialties",
+      "items": {
+       "type": "string"
+      },
+      "x-hm-field": "lines"
+     },
+     "instagram": {
+      "type": "string",
+      "title": "Instagram",
+      "format": "uri",
+      "pattern": "^$|^https://(www\\.)?instagram\\.com/[A-Za-z0-9._]{1,30}/?$"
+     }
+    },
+    "x-hm-order": [
+     "photo",
+     "role",
+     "short_bio",
+     "specialties",
+     "instagram"
+    ]
+   },
+   "settings": {
+    "url_pattern": "/team/{slug}",
+    "archive_path": "/team"
+   }
+  },
+  {
+   "slug": "class-booking-page",
+   "name": "Booking pages",
+   "like": "post",
+   "schema": {
+    "type": "object",
+    "properties": {}
+   },
+   "settings": {
+    "url_pattern": "/{path}"
+   }
+  }
+ ],
+ "pages": [
+  {
+   "home": true,
+   "name": "Home",
+   "sections": [
+    {
+     "id": "hero",
+     "type": "hero",
+     "content": {
+      "headline": "Reformer pilates and yoga in two calm rooms.",
+      "eyebrow": "Fernhill Studio",
+      "heroImage": "{{media:hero.png}}",
+      "imageAlt": "An abstract pattern in sage and clay",
+      "layout": "split",
+      "primaryCta": "See the schedule",
+      "ctaUrl": "/schedule"
+     }
+    }
+   ]
+  }
+ ],
+ "entries": {
+  "class": [
+   {
+    "name": "Reformer Foundations",
+    "slug": "reformer-foundations",
+    "days_ago": 20,
+    "excerpt": "50 min · Studio 1 · Beginner · from €18",
+    "featured_image": "{{media:class-reformer-foundations.png}}",
+    "content": "<p>Your first weeks on the reformer: set-up, breath and the basic order of a class.</p><p>The class runs 50 minutes in Studio 1 (reformers). Arrive ten minutes early the first time so we can show you the room.</p><h2>What to bring</h2><ul><li>Grip socks</li><li>Water bottle</li></ul><figure><img src=\"{{media:studio-1.png}}\" alt=\"An abstract pattern standing in for the studio\"></figure>",
+    "attributes": {
+     "summary": "Your first weeks on the reformer: set-up, breath and the basic order of a class.",
+     "duration_minutes": 50,
+     "level": "Beginner",
+     "intensity": 1,
+     "category": "Reformer",
+     "what_to_bring": [
+      "Grip socks",
+      "Water bottle"
+     ],
+     "gallery": [
+      "{{media:studio-1.png}}"
+     ]
+    }
+   },
+   {
+    "name": "Reformer Strength",
+    "slug": "reformer-strength",
+    "days_ago": 19,
+    "excerpt": "50 min · Studio 1 · Intermediate · from €18",
+    "featured_image": "{{media:class-reformer-strength.png}}",
+    "content": "<p>A faster, heavier reformer class with longer holds and less rest between sets.</p><p>The class runs 50 minutes in Studio 1 (reformers). Arrive ten minutes early the first time so we can show you the room.</p><h2>What to bring</h2><ul><li>Grip socks</li><li>Water bottle</li></ul><figure><img src=\"{{media:studio-1.png}}\" alt=\"An abstract pattern standing in for the studio\"></figure>",
+    "attributes": {
+     "summary": "A faster, heavier reformer class with longer holds and less rest between sets.",
+     "duration_minutes": 50,
+     "level": "Intermediate",
+     "intensity": 3,
+     "category": "Reformer",
+     "what_to_bring": [
+      "Grip socks",
+      "Water bottle"
+     ],
+     "gallery": [
+      "{{media:studio-1.png}}"
+     ]
+    }
+   },
+   {
+    "name": "Mat Pilates",
+    "slug": "mat-pilates",
+    "days_ago": 18,
+    "excerpt": "50 min · Studio 2 · All levels · from €18",
+    "featured_image": "{{media:class-mat-pilates.png}}",
+    "content": "<p>Classic mat work: a steady, precise class for the deep core, hips and back.</p><p>The class runs 50 minutes in Studio 2 (mats). Arrive ten minutes early the first time so we can show you the room.</p><h2>What to bring</h2><ul><li>Water bottle</li><li>A small towel</li></ul><figure><img src=\"{{media:studio-2.png}}\" alt=\"An abstract pattern standing in for the studio\"></figure>",
+    "attributes": {
+     "summary": "Classic mat work: a steady, precise class for the deep core, hips and back.",
+     "duration_minutes": 50,
+     "level": "All levels",
+     "intensity": 2,
+     "category": "Mat",
+     "what_to_bring": [
+      "Water bottle",
+      "A small towel"
+     ],
+     "gallery": [
+      "{{media:studio-2.png}}"
+     ]
+    }
+   },
+   {
+    "name": "Slow Flow Yoga",
+    "slug": "slow-flow-yoga",
+    "days_ago": 17,
+    "excerpt": "60 min · Studio 2 · All levels · from €18",
+    "featured_image": "{{media:class-slow-flow-yoga.png}}",
+    "content": "<p>Long, gentle flows linked to the breath, with time to settle at the end.</p><p>The class runs 60 minutes in Studio 2 (mats). Arrive ten minutes early the first time so we can show you the room.</p><h2>What to bring</h2><ul><li>Water bottle</li><li>Comfortable clothes</li></ul><figure><img src=\"{{media:studio-2.png}}\" alt=\"An abstract pattern standing in for the studio\"></figure>",
+    "attributes": {
+     "summary": "Long, gentle flows linked to the breath, with time to settle at the end.",
+     "duration_minutes": 60,
+     "level": "All levels",
+     "intensity": 1,
+     "category": "Yoga",
+     "what_to_bring": [
+      "Water bottle",
+      "Comfortable clothes"
+     ],
+     "gallery": [
+      "{{media:studio-2.png}}"
+     ]
+    }
+   },
+   {
+    "name": "Vinyasa",
+    "slug": "vinyasa",
+    "days_ago": 16,
+    "excerpt": "60 min · Studio 2 · Intermediate · from €18",
+    "featured_image": "{{media:class-vinyasa.png}}",
+    "content": "<p>A strong, continuous flow that builds heat, balance and stamina.</p><p>The class runs 60 minutes in Studio 2 (mats). Arrive ten minutes early the first time so we can show you the room.</p><h2>What to bring</h2><ul><li>Water bottle</li><li>Comfortable clothes</li></ul><figure><img src=\"{{media:studio-2.png}}\" alt=\"An abstract pattern standing in for the studio\"></figure>",
+    "attributes": {
+     "summary": "A strong, continuous flow that builds heat, balance and stamina.",
+     "duration_minutes": 60,
+     "level": "Intermediate",
+     "intensity": 3,
+     "category": "Yoga",
+     "what_to_bring": [
+      "Water bottle",
+      "Comfortable clothes"
+     ],
+     "gallery": [
+      "{{media:studio-2.png}}"
+     ]
+    }
+   },
+   {
+    "name": "Barre",
+    "slug": "barre",
+    "days_ago": 15,
+    "excerpt": "45 min · Studio 2 · All levels · from €18",
+    "featured_image": "{{media:class-barre.png}}",
+    "content": "<p>Small, controlled movements at the barre for legs, seat and posture.</p><p>The class runs 45 minutes in Studio 2 (mats). Arrive ten minutes early the first time so we can show you the room.</p><h2>What to bring</h2><ul><li>Water bottle</li><li>A small towel</li></ul><figure><img src=\"{{media:studio-2.png}}\" alt=\"An abstract pattern standing in for the studio\"></figure>",
+    "attributes": {
+     "summary": "Small, controlled movements at the barre for legs, seat and posture.",
+     "duration_minutes": 45,
+     "level": "All levels",
+     "intensity": 2,
+     "category": "Mat",
+     "what_to_bring": [
+      "Water bottle",
+      "A small towel"
+     ],
+     "gallery": [
+      "{{media:studio-2.png}}"
+     ]
+    }
+   },
+   {
+    "name": "Yin",
+    "slug": "yin",
+    "days_ago": 14,
+    "excerpt": "75 min · Studio 2 · All levels · from €18",
+    "featured_image": "{{media:class-yin.png}}",
+    "content": "<p>Quiet floor poses held for minutes, with bolsters and blankets. An evening wind-down.</p><p>The class runs 75 minutes in Studio 2 (mats). Arrive ten minutes early the first time so we can show you the room.</p><h2>What to bring</h2><ul><li>Water bottle</li><li>Comfortable clothes</li></ul><figure><img src=\"{{media:studio-2.png}}\" alt=\"An abstract pattern standing in for the studio\"></figure>",
+    "attributes": {
+     "summary": "Quiet floor poses held for minutes, with bolsters and blankets. An evening wind-down.",
+     "duration_minutes": 75,
+     "level": "All levels",
+     "intensity": 1,
+     "category": "Yoga",
+     "what_to_bring": [
+      "Water bottle",
+      "Comfortable clothes"
+     ],
+     "gallery": [
+      "{{media:studio-2.png}}"
+     ]
+    }
+   }
+  ],
+  "instructor": [
+   {
+    "name": "Maya Brandt",
+    "slug": "maya-brandt",
+    "days_ago": 30,
+    "excerpt": "Founder and lead teacher · Reformer, Mat pilates",
+    "featured_image": "{{media:maya-brandt.png}}",
+    "content": "<p>Maya opened Fernhill after ten years of teaching and still leads the foundations classes. She likes clear cues and a room that is quiet enough to hear yourself breathe.</p>",
+    "attributes": {
+     "photo": "{{media:maya-brandt.png}}",
+     "role": "Founder and lead teacher",
+     "short_bio": "Maya opened Fernhill after ten years of teaching and still leads the foundations classes. She likes clear cues and a room that is quiet enough to hear yourself breathe.",
+     "specialties": [
+      "Reformer",
+      "Mat pilates"
+     ]
+    }
+   },
+   {
+    "name": "Tom Ruiz",
+    "slug": "tom-ruiz",
+    "days_ago": 29,
+    "excerpt": "Reformer teacher · Reformer strength, Barre",
+    "featured_image": "{{media:tom-ruiz.png}}",
+    "content": "<p>Tom teaches the strength classes. He came to pilates from rowing and is patient with anyone returning after an injury.</p>",
+    "attributes": {
+     "photo": "{{media:tom-ruiz.png}}",
+     "role": "Reformer teacher",
+     "short_bio": "Tom teaches the strength classes. He came to pilates from rowing and is patient with anyone returning after an injury.",
+     "specialties": [
+      "Reformer strength",
+      "Barre"
+     ]
+    }
+   },
+   {
+    "name": "Inès Okafor",
+    "slug": "ines-okafor",
+    "days_ago": 28,
+    "excerpt": "Yoga teacher · Slow flow, Yin",
+    "featured_image": "{{media:ines-okafor.png}}",
+    "content": "<p>Inès leads the slower yoga classes, with a lot of attention to breath and a good playlist for the last five minutes.</p>",
+    "attributes": {
+     "photo": "{{media:ines-okafor.png}}",
+     "role": "Yoga teacher",
+     "short_bio": "Inès leads the slower yoga classes, with a lot of attention to breath and a good playlist for the last five minutes.",
+     "specialties": [
+      "Slow flow",
+      "Yin"
+     ]
+    }
+   },
+   {
+    "name": "Kai Lindqvist",
+    "slug": "kai-lindqvist",
+    "days_ago": 27,
+    "excerpt": "Yoga and barre teacher · Vinyasa, Barre",
+    "featured_image": "{{media:kai-lindqvist.png}}",
+    "content": "<p>Kai teaches the energetic classes and keeps them playful. Expect plenty of balance work.</p>",
+    "attributes": {
+     "photo": "{{media:kai-lindqvist.png}}",
+     "role": "Yoga and barre teacher",
+     "short_bio": "Kai teaches the energetic classes and keeps them playful. Expect plenty of balance work.",
+     "specialties": [
+      "Vinyasa",
+      "Barre"
+     ]
+    }
+   }
+  ]
+ },
+ "menus": {
+  "header": [],
+  "footer": []
+ },
+ "screenshot": "/",
+ "shots": [
+  {
+   "name": "home",
+   "path": "/"
+  },
+  {
+   "name": "class",
+   "path": "/classes/reformer-foundations"
+  },
+  {
+   "name": "instructor",
+   "path": "/team/maya-brandt"
+  },
+  {
+   "name": "not-found",
+   "path": "/no-such-page",
+   "status": 404
+  }
+ ]
+}
