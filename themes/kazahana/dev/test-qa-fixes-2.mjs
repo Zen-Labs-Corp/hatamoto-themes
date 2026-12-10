@@ -14,7 +14,7 @@ const args = process.argv.slice(2);
 const bi = args.indexOf('--base');
 const BASE = bi >= 0 ? (args.splice(bi, 2)[1] || '').replace(/\/$/, '') : '';
 if (bi >= 0 && !BASE) { console.error('usage: test-qa-fixes-2.mjs [names] [--base http://127.0.0.1:PORT]'); process.exit(2); }
-const want = args.length ? args : ['l22', 'l23', 'l24', 'l210'];
+const want = args.length ? args : ['l22', 'l23', 'l24', 'l25', 'l210'];
 const fails = [];
 const ok = (c, m) => { if (!c) fails.push(m); };
 const define = (src, name) => (src.match(new RegExp('\\{\\{define "' + name + '"\\}\\}[\\s\\S]*?\\{\\{end\\}\\}\\n')) || [''])[0];
@@ -57,6 +57,10 @@ const checks = {
     ok(!/innerHTML|insertAdjacentHTML|outerHTML|document\.write|eval\(/.test(js), 'l24: the session script writes markup');
     ok(js.includes('textContent') && !/<script|onerror|\bon\w+=/.test(js), 'l24: the session script does not use textContent');
     ok(!/https?:\/\//.test(js.replace(/\/\*[\s\S]*?\*\//g, '')), 'l24: the session script names a remote host');
+  },
+  l25() {
+    const c = T('assets/css/kazahana.css'), r = (c.match(/\n\.kz-signin \{[^}]*\}/) || [''])[0];
+    ok(/flex: none/.test(r) && /min-inline-size: 8rem/.test(r) && !/[^-]inline-size: 8rem/.test(r.replace(/min-inline-size/, '')), 'l25: .kz-signin is not flex:none with min-inline-size 8rem and no fixed inline-size');
   },
   l210() {
     const h = T('layouts/home.html');
@@ -235,6 +239,15 @@ async function rendered() {
     await p2.waitForTimeout(400);
     ok(!(await p2.evaluate(() => document.documentElement.scrollWidth > innerWidth)), 'i: overflow at 960 with a long name');
     await c2.close();
+  }
+
+  // Sign in is never ellipsized just above the mobile breakpoint.
+  for (const width of [901, 930, 960]) {
+    const ctx = await browser.newContext(ctxOpts(width));
+    const page = await open(ctx, '/');
+    const cut = await page.evaluate(() => { const e = document.querySelector('.kz-signin'); return e ? e.scrollWidth > e.clientWidth : true; });
+    ok(!cut, `@${width}: the Sign in slot is cut off`);
+    await ctx.close();
   }
 
   // Tag contrast, light and dark.
