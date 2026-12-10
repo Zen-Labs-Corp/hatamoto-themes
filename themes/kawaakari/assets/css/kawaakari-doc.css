@@ -98,6 +98,8 @@
 .hm-tok--c { color: var(--kw-tok-c); font-style: italic; }
 .hm-tok--n { color: var(--kw-tok-n); }
 .hm-tok--f { color: var(--kw-tok-f); }
+/* Comment token wins over the built-in theme in both modes, whatever the bundle order. */
+:root .hm-tok--c, :root[data-theme="dark"] .hm-tok--c { color: var(--kw-tok-c); }
 
 /* ---- steps, tabs, details: ol.hm-steps, div.hm-tabs (the script builds .hm-tabs__bar and adds .kw-tabs-on), details.hm-details ---- */
 .kw-prose ol.hm-steps { list-style: none; counter-reset: kw-s; margin: 20px 0; padding: 0; }
