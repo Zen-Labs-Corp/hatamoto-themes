@@ -241,19 +241,13 @@ img, svg { max-width: 100%; }
 .kz-footer__base .kz-social { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; }
 
 /* ---- home ---- */
-.kz-intro { position: relative; display: grid; grid-template-columns: 1.1fr 1fr; gap: 2rem; margin-block-start: 2rem; padding: clamp(1.4rem, 3vw, 2.4rem); overflow: hidden; border-radius: var(--hm-radius-lg); background: var(--kz-pine); color: var(--kz-pine-ink); }
+.kz-intro { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; margin-block-start: 2rem; padding: clamp(1.4rem, 3vw, 2.4rem); overflow: hidden; border-radius: var(--hm-radius-lg); background: var(--kz-pine); color: var(--kz-pine-ink); }
 .kz-intro::after { content: ""; position: absolute; inset: auto -10% -60% auto; inline-size: 420px; block-size: 420px; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--kz-pine-ink) 12%, transparent), transparent 70%); pointer-events: none; }
 .kz-intro > * { position: relative; z-index: 1; min-inline-size: 0; }
 .kz-intro__title { margin: 0 0 .6rem; font-size: var(--kz-step-3); line-height: 1.08; overflow-wrap: anywhere; }
 .kz-intro__text { margin: 0; max-inline-size: 30rem; opacity: .85; }
 .kz-intro__text > * { margin: 0; }
 .kz-intro .kz-chips { margin-block-start: 1.2rem; }
-.kz-latest .kz-label { margin-block-end: .4rem; }
-.kz-latest ul { margin: 0; padding: 0; list-style: none; }
-.kz-latest li { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); gap: 1rem; padding-block: .75rem; border-block-start: 1px solid var(--kz-pine-line); }
-.kz-latest time, .kz-latest li > span { font: 500 .8rem/1.6 var(--kz-mono); opacity: .75; }
-.kz-latest a { font-size: 1.05rem; text-decoration: none; overflow-wrap: anywhere; }
-.kz-latest a:hover { text-decoration: underline; }
 
 .kz-eyebrow { margin: 0; color: var(--kz-muted); font: 600 .72rem/1.3 var(--kz-mono); letter-spacing: .1em; text-transform: uppercase; }
 .kz-eyebrow b { color: var(--kz-primary-text); font-weight: 600; }
@@ -423,7 +417,7 @@ mark { padding: 0 .15em; border-radius: 3px; background: color-mix(in srgb, var(
   .kz-header:has(.kz-menu[open]) :focus-visible { outline-color: var(--kz-pine-ink); }
   .kz-menu[open] summary { border-color: var(--kz-pine-ink); }
   .kz-footer__grid { grid-template-columns: 1fr 1fr; }
-  .kz-intro, .kz-lead, .kz-band { grid-template-columns: minmax(0, 1fr); }
+  .kz-lead, .kz-band { grid-template-columns: minmax(0, 1fr); }
   .kz-secrow { grid-template-columns: minmax(0, 1fr); gap: .6rem; }
   .kz-secrow ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .kz-lead__media { aspect-ratio: 3 / 2; order: -1; }

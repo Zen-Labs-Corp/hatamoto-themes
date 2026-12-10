@@ -35,6 +35,14 @@
 {{/* kz-pager: Newer / "Page x of y" / Older, only with more than one page. dict "Pg" .Pagination */}}
 {{define "kz-pager"}}{{with .Pg}}{{if gt .TotalPages 1}}<nav class="kz-pager" aria-label="Pagination">{{if .HasPrev}}<a class="kz-more" rel="prev" href="{{.PrevURL}}"><span aria-hidden="true">&larr;</span> Newer</a>{{else}}<span></span>{{end}}<span class="kz-pager__of">Page {{.Page}} of {{.TotalPages}}</span>{{if .HasNext}}<a class="kz-more" rel="next" href="{{.NextURL}}">Older <span aria-hidden="true">&rarr;</span></a>{{else}}<span></span>{{end}}</nav>{{end}}{{end}}{{end}}
 
+{{/* kz-home-intro: the pine intro of the home page; its title is the h1 only on a site with no posts (otherwise the lead story is). dict "Root" . "Cats" (terms) "H1" bool */}}
+{{define "kz-home-intro"}}{{$r := .Root}}<section class="kz-wrap"><div class="kz-intro">
+<div class="kz-intro__main">
+{{if .H1}}<h1 class="kz-intro__title">{{else}}<h2 class="kz-intro__title">{{end}}{{default $r.Site.Name $r.Site.Tagline}}{{if .H1}}</h1>{{else}}</h2>{{end}}
+{{if and $r.Body (not $r.Blocks)}}<div class="kz-intro__text">{{$r.Body}}</div>{{else}}{{with $r.Entity}}{{with .Excerpt}}<p class="kz-intro__text">{{.}}</p>{{end}}{{end}}{{end}}
+{{if .Cats}}<nav class="kz-chips" aria-label="Browse topics">{{template "kz-topics" dict "Cats" .Cats "Path" $r.Path "Class" "kz-chip"}}</nav>{{end}}
+</div>
+</div></section>{{end}}
 {{/* kz-access: the Paid / Members tag of an entry or card; with "Free" true, a Free tag when the entry has no access level. Nothing for a public entry without Free, or when "access" is not a map. dict "A" .Attrs "Free" bool */}}
 {{define "kz-access"}}{{$l := ""}}{{with .A}}{{with .access}}{{if eq (printf "%T" .) "map[string]interface {}"}}{{$l = printf "%v" .level}}{{end}}{{end}}{{end}}{{if or (eq $l "paid") (eq $l "tiers")}}<span class="kz-tag kz-tag--paid">{{template "kz-lock"}}Paid</span>{{else if eq $l "members"}}<span class="kz-tag kz-tag--mem">Members</span>{{else if and .Free (eq $l "")}}<span class="kz-tag kz-tag--free">Free</span>{{end}}{{end}}
 {{/* kz-lock: a drawn padlock, decorative */}}
