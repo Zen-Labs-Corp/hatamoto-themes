@@ -1,9 +1,9 @@
 # Changelog
 
-## Unreleased
+## 0.1.1
 
 - Copy page is one pill again at every width.
-- The feedback form shows without JavaScript and on first paint, Copy page on first paint with JavaScript; both hide when the docs tools plugin does not answer. Markdown links and AI items show only after it answered.
+- The feedback form shows without JavaScript and on first paint, Copy page on first paint with JavaScript; both hide when the docs tools plugin does not answer. Markdown links and prompt links show only after it answered.
 - Copy page waits for the plugin and shows Failed instead of copying an error page.
 - Home: no empty "Browse by section" when the sidebar menu has no sections.
 - Search dialog: the first result is selected, so Enter in the field opens it (never a stale result, and not from the filter tabs or links); Esc closes the dialog when the field is empty.
