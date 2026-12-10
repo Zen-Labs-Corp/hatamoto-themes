@@ -311,13 +311,15 @@ ok(await count(p, '.hm-tabs__panel:visible') === 1 && await p.evaluate(() => doc
 ok(await count(p, 'ol.hm-steps') === 2, 'blocks: both step lists present');
 const ink = await p.evaluate(() => { const probe = document.createElement('i'); probe.style.color = 'var(--kw-ink)'; document.body.append(probe); const c = getComputedStyle(probe).color; probe.remove(); return [c, getComputedStyle(document.querySelector('ol.hm-steps > li > strong:first-child')).color, getComputedStyle(document.querySelector('ol.hm-steps > li > p:first-child > strong:first-child')).color]; });
 ok(ink[1] === ink[0] && ink[2] === ink[0], 'blocks: both step title shapes are ink (' + ink.join(' / ') + ')');
-if (await count(p, 'details.hm-details') === 2) {
-  const sm = p.locator('details.hm-details > summary').first();
-  await sm.click();
-  const o1 = await p.evaluate(() => document.querySelector('details.hm-details').open);
-  await sm.click();
-  ok(o1 && !(await p.evaluate(() => document.querySelector('details.hm-details').open)), 'blocks: details opens and closes');
-} else console.log('skip details: core strips <details class> (needs the docs-blocks core)');
+const dsel = '.kw-prose details';
+ok(await count(p, dsel) >= 2, 'blocks: details present in the article');
+ok(await p.evaluate((q) => [...document.querySelectorAll(q)].every((d) => parseFloat(getComputedStyle(d).borderTopWidth) >= 1), dsel), 'blocks: details render as bordered boxes');
+const sm = p.locator(dsel + ' > summary').first();
+await sm.click();
+const o1 = await p.evaluate((q) => document.querySelector(q).open, dsel);
+await sm.click();
+ok(o1 && !(await p.evaluate((q) => document.querySelector(q).open, dsel)), 'blocks: details opens and closes');
+ok(await p.evaluate(() => { const b = document.querySelector('.hm-tabs__bar'); return b.scrollHeight <= b.clientHeight; }), 'blocks: tab bar does not overflow vertically');
 await contrast(p, 'light blocks');
 await csp(p, 'blocks');
 await shot(p, 'blocks-1440');
