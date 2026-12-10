@@ -1,7 +1,8 @@
 // Dev only. Checks that only one header link is marked as the current page.
 // Usage: node themes/kasumi/dev/check-nav.mjs <base> <outdir>
 // Run the site first: scripts/dev-site.sh studio themes/kasumi --serve
-// Needs the dev seed's duplicate menu item (two header items to /schedule).
+// Needs the dev seed's duplicate menu item ("Timetable", a second header item to /schedule),
+// and "Book a class" pointing at /book (the filled header button).
 // On /schedule and /pricing, exactly one .km-nav link and one .km-menu__panel
 // link carries aria-current="page", and it is the first item for that page.
 import { createRequire } from 'node:module';
@@ -30,6 +31,8 @@ for (const w of [1440, 390]) {
   await page.goto(BASE + '/schedule');
   const dup = await page.$$eval('.km-nav a[href="/schedule"]', (as) => as.length);
   if (dup < 2) problems.push('seed: the header needs two items to /schedule (dev/seed.json)');
+  const pill = await page.$eval('.km-nav a[href="/book"]', (a) => getComputedStyle(a).backgroundColor).catch(() => null);
+  if (!pill || pill === 'rgba(0, 0, 0, 0)') problems.push(`${w}: the header "Book a class" item must point at /book and be filled (got ${pill})`);
   console.log('ok  ', w);
   await ctx.close();
 }

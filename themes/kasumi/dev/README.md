@@ -9,7 +9,7 @@ Development files, never packaged.
 
 ## Dev seed
 
-`seed.json` is the studio seed (`site-types/studio/seed.json`) with two changes,
+`seed.json` is the studio seed (`site-types/studio/seed.json`) with these changes,
 so the theme's own sections and the plugin page layout are exercised:
 
 - `site.colour` is the kasumi default green, so the shots show the theme's own palette.
@@ -18,8 +18,9 @@ so the theme's own sections and the plugin page layout are exercised:
 - The pages `schedule`, `book`, `signin` and `account` are `class-booking-page`
   entries (same slug and content), so `single-class-booking-page` renders in
   `scripts/check.sh`. They still answer at `/schedule`, `/book`, `/signin`, `/account`.
-- The header menu item "Book a class" points at `schedule` (as the studio kit does), so
-  two header items share a path and `check-nav.mjs` can check that only one is current.
+- The header menu gets a second item, "Timetable", after "Schedule", pointing at `schedule`
+  too, so two header items share a path and `check-nav.mjs` can check that only one is
+  current. "Book a class" keeps pointing at `book` (the filled header button).
 
 Regenerate it from the repository root:
 
@@ -32,6 +33,7 @@ jq '
       {"id":"classes","type":"class_cards","content":{"eyebrow":"Classes","heading":"Find your class","linkLabel":"All classes","linkUrl":"/classes","limit":6}},
       {"id":"team","type":"team_cards","content":{"eyebrow":"Team","heading":"Who teaches","linkLabel":"Meet the team","linkUrl":"/team","limit":4}} ]
     + [ .[] | select(.type == "testimonials" or .type == "faq" or .type == "contact_info" or .type == "cta") ] )
+  | .menus.header |= (.[:1] + [{"label":"Timetable","page":"schedule"}] + .[1:])
   | . as $s
   | .entries["class-booking-page"] = [ $s.pages[] | select(.slug == "schedule" or .slug == "book" or .slug == "signin" or .slug == "account") ]
   | .pages |= map(select(.slug != "schedule" and .slug != "book" and .slug != "signin" and .slug != "account"))
