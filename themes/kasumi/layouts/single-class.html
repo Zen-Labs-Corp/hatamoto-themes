@@ -12,7 +12,7 @@
 {{end}}</div>
 <aside class="km-entity__side">
 <p class="km-entity__cta"><a class="hm-btn" href="/book">Book a class</a> <a class="hm-btn hm-btn--secondary" href="/schedule">See the schedule</a></p>
-{{with $a.what_to_bring}}{{if not (contains $body (index . 0))}}<div class="km-bring"><h2>Bring</h2><ul class="km-checklist">{{range .}}<li>{{.}}</li>{{end}}</ul></div>{{end}}
+{{with $a.what_to_bring}}{{if not (contains $body "What to bring")}}<div class="km-bring"><h2>Bring</h2><ul class="km-checklist">{{range .}}<li>{{.}}</li>{{end}}</ul></div>{{end}}
 {{end}}</aside>
 </div>
 </article>{{end}}
