@@ -80,15 +80,15 @@ if (i) pick(0);
 $('.kw-dlg__all').href = U||'/search?type=doc&q=' + encodeURIComponent(Q.value);
 }
 function find() {
-clearTimeout(W);
+clearTimeout(W); X&&X.abort(); I = -1; Q.removeAttribute('aria-activedescendant'); opts().forEach(e=>e[S]('aria-selected',false));
 W = setTimeout(()=>{
-var v = Q.value.trim(); X&&X.abort();
+var v = Q.value.trim();
 if (!v) {R = []; U = ''; return show();}
 X = new AbortController();
 fetch('/p/doc-tools/search?q=' + encodeURIComponent(v),{signal: X.signal}).then(x=>x.ok?x.json():{}).then(j=>{R = Array.isArray(j.results)?j.results:[]; U = j.all_url||''; show();},e=>{if (e.name!=='AbortError') {R = []; show();}});
 },120);
 }
-var open = (v,o)=>{H = o; Q.value = v; D.showModal(); show(); find();};
+var open = (v,o)=>{H = o; R = []; Q.value = v; D.showModal(); show(); find();};
 on(Q,'input',find);
 on(T,'click',e=>{var b = e.target.closest('button'); if (b) {F = b[G]('data-g'); show(); Q.focus();}});
 on(D,'keydown',e=>{var k = e.key; if (k==='ArrowDown'||k==='ArrowUp') {e.preventDefault(); pick(k==='ArrowDown'?I + 1:I < 1?-1:I - 1);} else if (k==='Enter'&&e.target===Q&&I >= 0) {e.preventDefault(); location.href = opts()[I].href;} else if (k==='Escape'&&!Q.value) {e.preventDefault(); D.close();}});
