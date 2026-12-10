@@ -1,7 +1,7 @@
 {{define "content"}}<section class="km-wrap km-error">
 <p class="km-error__code" aria-hidden="true">404</p>
-{{$c := (query (dict "schema" "class" "limit" 3)).Items}}<h1>{{if $c}}This class is not on the timetable{{else}}Page not found{{end}}</h1>
-<p class="km-error__lede">The page may have moved.</p>
+{{$c := (query (dict "schema" "class" "limit" 3)).Items}}<h1>Page not found</h1>
+<p class="km-error__lede">The page may have moved.{{if $c}} Looking for a class? Try the classes below or the schedule.{{end}}</p>
 <p class="km-error__actions"><a class="hm-btn" href="/">Back to the homepage</a>{{if $c}} <a class="hm-btn hm-btn--secondary" href="/schedule">See the schedule</a>{{end}}</p>
 {{if $c}}<div class="km-grid km-grid--cards">{{range $c}}{{template "km-class-card" dict "Item" . "H" 2}}{{end}}</div>{{end}}
 </section>{{end}}
