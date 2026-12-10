@@ -12,16 +12,20 @@ Development files, never packaged.
 
 `seed.json` is the publisher seed with the home page's builder sections
 emptied and its text blanked (the engine would otherwise keep its welcome
-hero and text), `show_intro` off and `members_links` on, so the shots and the
-registry screenshot show the theme's own front page (mast line, lead story,
-section rows, signup band) and the Sign in and Account links.
+hero and text), `show_intro` on, `members_links` on and `members_session`
+off. The shots and the registry screenshot show the theme's own front page
+(mast line, lead story, section rows, signup band, then the intro) and the
+Sign in and Account links. `members_session` is off because the dev site has
+no members plugin, so `/p/members/session` would answer 404 and fail the
+browser checks; `test-qa-fixes-2.mjs` covers the signed-in header with a
+stubbed endpoint.
 The photos are the publisher seed's: `scripts/dev-site.sh` passes
 `SEED_MEDIA_DIR=site-types/publisher` (a theme folder holds no symlinks).
 Regenerate:
 
 ```sh
 jq '.pages |= map(if .home then .sections = [] | .attributes = {"content": ""} else . end)
-    | .theme_settings = {"kazahana": {"show_intro": false, "members_links": true}}' \
+    | .theme_settings = {"kazahana": {"show_intro": true, "members_links": true, "members_session": false}}' \
   site-types/publisher/seed.json > themes/kazahana/dev/seed.json
 ```
 
