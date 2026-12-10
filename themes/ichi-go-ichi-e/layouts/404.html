@@ -6,9 +6,9 @@
 <form class="ig-search ig-search--center" role="search" action="/search" method="get">
 <label class="hm-visually-hidden" for="ig-search-q">{{t . "search_site_label"}}</label>
 <input id="ig-search-q" class="ig-search__input" type="search" name="q" placeholder="{{t . "search"}}" autocomplete="off">
-<input type="hidden" name="type" value="product">
-<button class="hm-btn" type="submit">{{t . "search"}}</button>
+{{if (query (dict "schema" "product" "limit" 1)).Items}}<input type="hidden" name="type" value="product">
+{{end}}<button class="hm-btn" type="submit">{{t . "search"}}</button>
 </form>
-<p><a class="hm-btn hm-btn--secondary" href="/shop">Back to the shop</a></p>
+<p><a class="hm-btn hm-btn--secondary" href="/">{{t . "back_to_home"}}</a></p>
 </div>
 </section>{{end}}
