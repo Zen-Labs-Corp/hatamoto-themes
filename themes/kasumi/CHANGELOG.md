@@ -4,7 +4,7 @@
 
 - Booking: on the pay step each pass or membership option shows its radio on the same line as its name, in normal case; the terms checkbox too.
 - Home: a block with nothing to show (no classes, no team, reviews not set up yet) no longer leaves an empty band; the bands still alternate.
-- Header: when two menu items point at the same page, only the first is marked as the current page.
+- Header: when two menu items point at the same page, only the first one (dropdown items included, up to three levels) is marked as the current page, in the bar and in the phone menu.
 
 ## 0.1.0
 

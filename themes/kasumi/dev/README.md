@@ -18,9 +18,11 @@ so the theme's own sections and the plugin page layout are exercised:
 - The pages `schedule`, `book`, `signin` and `account` are `class-booking-page`
   entries (same slug and content), so `single-class-booking-page` renders in
   `scripts/check.sh`. They still answer at `/schedule`, `/book`, `/signin`, `/account`.
-- The header menu gets a second item, "Timetable", after "Schedule", pointing at `schedule`
-  too, so two header items share a path and `check-nav.mjs` can check that only one is
-  current. "Book a class" keeps pointing at `book` (the filled header button).
+- The header menu is reordered so "Classes" comes first and gets one dropdown child,
+  "Timetable", which points at `schedule`, ahead of the top-level "Schedule". Two header
+  items share a path, the first one is a nested one, so `check-nav.mjs` can check that
+  only the first (in document order, across the whole tree) is current. "Book a class"
+  keeps pointing at `book` (the filled header button).
 
 Regenerate it from the repository root:
 
@@ -33,7 +35,7 @@ jq '
       {"id":"classes","type":"class_cards","content":{"eyebrow":"Classes","heading":"Find your class","linkLabel":"All classes","linkUrl":"/classes","limit":6}},
       {"id":"team","type":"team_cards","content":{"eyebrow":"Team","heading":"Who teaches","linkLabel":"Meet the team","linkUrl":"/team","limit":4}} ]
     + [ .[] | select(.type == "testimonials" or .type == "faq" or .type == "contact_info" or .type == "cta") ] )
-  | .menus.header |= (.[:1] + [{"label":"Timetable","page":"schedule"}] + .[1:])
+  | .menus.header |= ([ .[1] + {"children":[{"label":"Timetable","page":"schedule"}]}, .[0] ] + .[2:])
   | . as $s
   | .entries["class-booking-page"] = [ $s.pages[] | select(.slug == "schedule" or .slug == "book" or .slug == "signin" or .slug == "account") ]
   | .pages |= map(select(.slug != "schedule" and .slug != "book" and .slug != "signin" and .slug != "account"))
@@ -65,7 +67,9 @@ base URL and the owner login), then:
   into the home page; it must be hidden, still shown with the preview marker, and the bands
   keep their colours.
 - `node themes/kasumi/dev/check-nav.mjs <base> <outdir>`: on `/schedule` exactly one header
-  and one menu-panel link is current ("Schedule"); on `/pricing` one.
+  and one menu-panel link is current ("Timetable", the nested first match); on `/pricing` one.
+  The pre-pass in `partials/header.html` looks three menu levels deep; the seed only has a
+  nested child, not a grandchild.
 
 These scripts are dev only (not run by `scripts/check.sh` or CI); run them after a CSS or
 template change.
