@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.2.2
+
+- Posts: free posts show a green Free tag in the post header, in section rows on the home page and in post lists; the lead story stays untagged.
+- Lists: the home page's recent notes, the archive by month, topic, author and search lists show the Paid, Members and Free tags.
+- Members: with "Sign in and account links" on, a signed-in reader sees their name in the header and Account, Saved posts and Sign out in the menu (new setting "Signed-in reader in the header", on by default; it needs a members plugin that answers /p/members/session). Without JavaScript or that address the Sign in links stay.
+- Home: the lead story comes first; the page's own content (such as a sign-up block) replaces the subscribe band below the rows, and the intro follows.
+
 ## 1.2.1
 
 - Members: the gate card's "See plans" / "Join free" and "Sign in" links carry the post's path, so a reader returns to the post after paying or signing in.
