@@ -85,7 +85,7 @@ for (const mode of ['light', 'dark']) {
       });
       for (const o of rows) {
         if ('stacked' in o) { if (!o.stacked) problems.push(`${where}: ${o.name}: input not under its label`); continue; }
-        if (o.dy > 12) problems.push(`${where}: ${o.name}: control ${Math.round(o.dy)}px off its text line`);
+        if (o.dy > 4) problems.push(`${where}: ${o.name}: control ${Math.round(o.dy)}px off its text line`);
         if (!o.left) problems.push(`${where}: ${o.name}: control not left of its text`);
         if (o.tt !== 'none') problems.push(`${where}: ${o.name}: text-transform ${o.tt}`);
       }

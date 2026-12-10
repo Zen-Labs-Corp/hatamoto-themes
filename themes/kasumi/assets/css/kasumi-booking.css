@@ -24,7 +24,7 @@
 :where(.cb) :where(label) { display: grid; gap: .3rem; font-size: var(--km-fs-sm); font-weight: 600; }
 /* a radio or checkbox sits on its label's first line, text beside it */
 .cb label:has(> input:is([type="radio"], [type="checkbox"])) { display: flex; align-items: flex-start; gap: .6rem; min-block-size: 2.75rem; font-size: var(--km-fs-md); font-weight: 600; text-transform: none; letter-spacing: normal; cursor: pointer; }
-.cb label > input:is([type="radio"], [type="checkbox"]) { flex: none; inline-size: 1.1rem; block-size: 1.1rem; margin: calc((1lh - 1.1rem) / 2) 0 0; accent-color: var(--km-primary-ink); }
+.cb label > input:is([type="radio"], [type="checkbox"]) { flex: none; font: inherit; inline-size: 1.1rem; block-size: 1.1rem; margin: calc((1lh - 1.1rem) / 2) 0 0; accent-color: var(--km-primary-ink); }
 :where(.cb) :where(select, input:not([type="hidden"], [type="checkbox"], [type="radio"])) { box-sizing: border-box; inline-size: 100%; min-block-size: 2.75rem; padding: .5rem .8rem; font: inherit; font-weight: 400; color: var(--hm-text); background: var(--hm-bg); border: 1px solid var(--km-line); border-radius: var(--hm-radius-sm); }
 :where(.cb) :where(button) { min-block-size: 2.75rem; padding: .55em 1.4em; font: inherit; font-weight: 600; cursor: pointer; color: var(--km-on-primary); background: var(--hm-primary); border: 0; border-radius: var(--km-pill); }
 :root[data-theme="dark"] :where(.cb) :where(button) { color: #111613; background: var(--km-primary-ink); }
