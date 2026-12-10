@@ -94,6 +94,10 @@ img { max-width: 100%; }
 .ig-nav__sub { display: flex; gap: .25rem 1rem; padding-inline-start: .75rem; border-inline-start: 1px solid var(--ig-line); }
 .ig-nav a, .ig-nav span { color: var(--ig-muted); text-decoration: none; font-size: .95rem; }
 .ig-nav a:hover, .ig-nav a[aria-current="page"] { color: var(--hm-text); }
+/* Anchors clear the sticky header. */
+.ig-body main [id] { scroll-margin-top: 5rem; }
+/* A grid or tiles section with nothing to show (no products yet) prints no band. */
+.ig-body .hm-section:is(.hm-section--product_grid, .hm-section--category_tiles):not(:has(*)) { display: none; }
 .ig-header__end { display: flex; align-items: center; gap: .75rem; }
 .ig-mode { display: inline-grid; place-items: center; inline-size: 2.25rem; block-size: 2.25rem; border: 1px solid var(--ig-line); border-radius: 999px; background: none; color: var(--hm-text); cursor: pointer; }
 .ig-mode svg { inline-size: 1rem; block-size: 1rem; }
@@ -118,4 +122,5 @@ img { max-width: 100%; }
   .ig-nav__list { flex-wrap: nowrap; }
   .ig-nav__list li { flex: none; }
   .ig-header__end { margin-inline-start: auto; }
+  .ig-body main [id] { scroll-margin-top: 7.5rem; }
 }
