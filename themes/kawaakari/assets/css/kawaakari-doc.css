@@ -98,6 +98,8 @@
 .hm-tok--c { color: var(--kw-tok-c); font-style: italic; }
 .hm-tok--n { color: var(--kw-tok-n); }
 .hm-tok--f { color: var(--kw-tok-f); }
+/* Comment token wins over the built-in theme in both modes, whatever the bundle order. */
+:root .hm-tok--c, :root[data-theme="dark"] .hm-tok--c { color: var(--kw-tok-c); }
 
 /* ---- steps, tabs, details: ol.hm-steps, div.hm-tabs (the script builds .hm-tabs__bar and adds .kw-tabs-on), details.hm-details ---- */
 .kw-prose ol.hm-steps { list-style: none; counter-reset: kw-s; margin: 20px 0; padding: 0; }
@@ -113,7 +115,7 @@
 .hm-tabs__bar { display: flex; gap: 2px; overflow-x: auto; box-shadow: inset 0 -1px var(--kw-line); scrollbar-width: thin; }
 .hm-tabs__tab { flex: none; padding: 8px 14px; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--kw-ink-3); font: 500 14px var(--hm-font); white-space: nowrap; cursor: pointer; }
 .hm-tabs__tab:hover { color: var(--kw-ink); }
-.hm-tabs__tab:focus-visible { outline-offset: -2px; }
+.kw-prose pre:focus-visible, .hm-tabs__tab:focus-visible { outline-offset: -2px; }
 .hm-tabs__tab[aria-selected="true"] { color: var(--kw-ink); border-bottom-color: var(--kw-ink); font-weight: 600; }
 .hm-tabs__panel { min-width: 0; }
 .kw-tabs-on > .hm-tabs__panel { padding-top: 10px; }

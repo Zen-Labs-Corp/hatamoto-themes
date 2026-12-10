@@ -46,6 +46,7 @@ entity pages) come from the built-in theme, so every page keeps rendering.
 | Colour mode | `auto` | what a first visit shows: `light`, `dark` or `auto` (follows the system); visitors can switch with Light, System and Dark |
 | Spacing | `comfortable` | `compact` tightens the space between sections |
 | Accent colour | `#2F5BD3` | links, active items and highlights; a hex colour, empty uses the default |
+| Invert the logo in dark mode | off | turns a dark-ink logo (transparent background) light in dark mode; leave off when the logo already reads on both backgrounds |
 | Version label | empty | a chip next to the logo; empty hides it |
 | Announcement | empty | text of the bar above the header; empty hides the bar |
 | Announcement link | empty | makes the announcement a link |
@@ -53,6 +54,10 @@ entity pages) come from the built-in theme, so every page keeps rendering.
 | Edit link base | empty | joined with each page's source path to show "Edit this page"; empty hides it |
 | Copy page and AI menu | on | the Copy page menu and the "Use with AI" block in the rail |
 | Ctrl K and / open search | on | the keyboard shortcuts and the `Ctrl K` hint in the search fields |
+
+The header and footer show the logo set in **Settings > General** (a wide wordmark works, it is drawn 24 px
+high) and keep the site name for screen readers only: when a logo is set it replaces the visible name,
+like the built-in theme. Without a logo they show the small mark and the name.
 
 Colours, fonts and corners follow **Theme > Colours and fonts**; a primary colour set there wins
 over the accent setting.

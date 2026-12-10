@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.3
+
+- Code comments are darker in light and dark mode so they meet WCAG AA contrast.
+- Code blocks that scroll sideways can be reached with the keyboard and are named after their title.
+- Each search box has its own name, the announcement bar is a named region, and the search dialog shows a focus ring.
+- The header and footer show the site logo (a wordmark fits at 24 px high) with the site name kept for screen readers only (when a logo is set it replaces the visible name, like the built-in theme); the new setting "Invert the logo in dark mode" (off by default) lightens a dark-ink logo on the dark theme.
+- The theme script budget is 9728 bytes (was 9216).
+
 ## 0.1.2
 
 - Steps, tabs and collapsible boxes in docs: numbered steps on a rail, tabs you can switch with the mouse or the arrow keys (the theme script builds the tab bar from the panel labels), and bordered boxes that open and close (on a Hatamoto core whose page content keeps details and summary; older cores show their text as plain paragraphs). Without JavaScript every tab shows, each under its own label.

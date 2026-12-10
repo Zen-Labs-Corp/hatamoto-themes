@@ -41,10 +41,15 @@ function go() {E.forEach(e=>removeEventListener(e,go)); dt();}
 var E = ['pointerdown','pointermove','wheel','touchstart','keydown','focusin'];
 try {if (sessionStorage.getItem('kw-dt')) dt();} catch (e) {}
 E.forEach(e=>on(window,e,go,{once: true,passive: true}));
+var names = {};
 $$('.kw-prose pre>code',c=>{
 var p = c.parentNode,f = p.parentNode,l = (c.className.match(/language-(\w+)/)||[])[1],b = f.classList.contains('hm-code')&&f.querySelector('.hm-code__title'),k;
 if (!b) p.before(b = mk('div',''));
 b.classList.add('kw-codebar');
+var t = b.textContent.trim()||'Code sample' + (l?', ' + l:''),n = names[t] = (names[t]||0) + 1,ov = ()=>{
+if (p.scrollWidth>p.clientWidth) {p.tabIndex = 0; p[S]('role','region'); p[S]('aria-label',n>1?t + ' ' + n:t);} else ['tabindex','role','aria-label'].forEach(a=>p.removeAttribute(a));
+};
+window.ResizeObserver?new ResizeObserver(ov).observe(p):(ov(),on(window,'resize',ov));
 if (l) b.append(mk('span','kw-codebar__lang',l));
 if (navigator.clipboard) b.append(k = mk('button','kw-codebar__copy','Copy',{type: 'button',onclick: ()=>cp(k,navigator.clipboard.writeText(c.innerText))}));
 });
