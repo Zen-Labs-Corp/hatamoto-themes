@@ -91,7 +91,7 @@ fetch('/p/doc-tools/search?q=' + encodeURIComponent(v),{signal: X.signal}).then(
 var open = (v,o)=>{H = o; Q.value = v; D.showModal(); show(); find();};
 on(Q,'input',find);
 on(T,'click',e=>{var b = e.target.closest('button'); if (b) {F = b[G]('data-g'); show(); Q.focus();}});
-on(D,'keydown',e=>{var k = e.key; if (k==='ArrowDown'||k==='ArrowUp') {e.preventDefault(); pick(k==='ArrowDown'?I + 1:I < 1?-1:I - 1);} else if (k==='Enter'&&I >= 0) {e.preventDefault(); location.href = opts()[I].href;} else if (k==='Escape'&&!Q.value) {e.preventDefault(); D.close();}});
+on(D,'keydown',e=>{var k = e.key; if (k==='ArrowDown'||k==='ArrowUp') {e.preventDefault(); pick(k==='ArrowDown'?I + 1:I < 1?-1:I - 1);} else if (k==='Enter'&&e.target===Q&&I >= 0) {e.preventDefault(); location.href = opts()[I].href;} else if (k==='Escape'&&!Q.value) {e.preventDefault(); D.close();}});
 on(D,'click',e=>e.target===D&&D.close());
 on(D,'close',()=>H&&H.focus());
 $$('[data-kw-search] input[type=search]',i=>{var f = e=>dt().then(ok=>{if (ok&&D.showModal&&!D.open) {open(e.type==='input'?i.value:'',i); i.value = '';}}); on(i,'click',f); on(i,'input',f);});
