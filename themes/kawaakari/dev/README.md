@@ -6,7 +6,7 @@ Development files, never packaged.
   in `scripts/dev-site.sh`. Same format, see `site-types/README.md`.
 - `site-type`: one line, the site type the theme is checked against
   (`business`, `blog`, `portfolio`, `docs`, `landing`, `restaurant`, `hotel`, `publisher`).
-- `smoke.mjs`: browser smoke test (about 190 checks): lazy doc-tools detection (ping 200 JSON and 404, blocks visible until a failed ping hides them),
+- `smoke.mjs`: browser smoke test (182 checks): lazy doc-tools detection (ping 200 JSON and 404, blocks visible until a failed ping hides them),
   every seed surface at 1440, 1024 and 390, light and dark mode (OS dark, stored light or dark,
   persistence), JS off, the Copy page pill height (34-36 px, one row, 1440 and 390, light and dark), the search dialog by keyboard (Enter opens the first result, Esc closes when empty) with stubbed `/p/doc-tools/` answers, the Copy
   page menu, the feedback form, code cards, WCAG contrast and the script byte budgets.
