@@ -4,20 +4,21 @@
 
 /* ---- pricing: core section ---- */
 .km-body .hm-pricing__tiers { display: grid; gap: var(--km-s3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); list-style: none; padding: 0; margin: 0; }
-.km-body .hm-pricing__tier { background: var(--hm-bg); border: 1px solid var(--km-line); border-radius: var(--hm-radius-md); padding: var(--km-s3); }
+.km-body .hm-pricing__tier { display: flex; flex-direction: column; background: var(--hm-bg); border: 1px solid var(--km-line); border-radius: var(--hm-radius-md); padding: var(--km-s3); }
 .km-body .hm-pricing__tier--popular { border: 2px solid var(--km-primary-ink); background: var(--km-band); }
 .km-body .hm-pricing__badge { background: var(--hm-primary); color: var(--km-on-primary); border-radius: var(--km-pill); }
 :root[data-theme="dark"] .km-body .hm-pricing__badge { background: var(--km-primary-ink); color: #111613; }
 .km-body .hm-pricing__price { font-family: var(--hm-font-heading); font-size: var(--km-fs-2xl); font-weight: 800; font-variant-numeric: tabular-nums; }
 .km-body .hm-pricing__period, .km-body .hm-pricing__description { color: var(--km-muted); font-family: var(--hm-font); font-size: var(--km-fs-base); font-weight: 400; }
-.km-body .hm-pricing__cta { justify-content: center; text-align: center; }
+.km-body .hm-pricing__description { flex-grow: 1; }
+.km-body .hm-pricing__cta { justify-content: center; text-align: center; margin-block-start: auto; }
 
 /* ---- pricing: plugin (.cb-pricing / .cb-product): same card language ---- */
 .cb-product { background: var(--hm-bg); border: 1px solid var(--km-line); border-radius: var(--hm-radius-md); }
 .cb-product:is(.is-selected, [aria-current], :has(input:checked)) { border: 2px solid var(--km-primary-ink); background: var(--km-band); }
 .cb-product h3 { font-size: var(--km-fs-lg); }
 .cb-product strong { font-family: var(--hm-font-heading); font-size: var(--km-fs-xl); font-variant-numeric: tabular-nums; }
-.cb-product form { margin-block-start: var(--km-s1); }
+.cb-product form { margin-block-start: auto; padding-block-start: var(--km-s1); }
 .cb-product button { inline-size: 100%; }
 
 /* ---- core sections ---- */
