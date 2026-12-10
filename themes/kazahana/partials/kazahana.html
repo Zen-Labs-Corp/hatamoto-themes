@@ -14,14 +14,14 @@
 {{/* kz-card: a recent-note card (3:2 image, or a frost tile with the category name). dict "Item" . "Site" .Site.Name (optional, printed when the entry has no author) */}}
 {{define "kz-card"}}{{$it := .Item}}<article class="kz-card">
 <a class="kz-card__media" href="{{$it.URL}}" tabindex="-1" aria-hidden="true">{{if $it.Image}}<img src="{{imgsrc $it.Image}}"{{with srcset $it.Image}} srcset="{{.}}" sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw"{{end}} alt="" loading="lazy" decoding="async">{{else}}<span class="kz-card__tile">{{default "Note" $it.Category}}</span>{{end}}</a>
-<p class="kz-eyebrow">{{with $it.Category}}<b>{{.}}</b>{{end}}{{if not $it.PublishedAt.IsZero}}{{if $it.Category}} &middot; {{end}}<time datetime="{{formatDate $it.PublishedAt "2006-01-02"}}">{{formatDate $it.PublishedAt "2 Jan"}}</time>{{end}}</p>
+<p class="kz-eyebrow">{{with $it.Category}}<b>{{.}}</b>{{end}}{{if not $it.PublishedAt.IsZero}}{{if $it.Category}} &middot; {{end}}<time datetime="{{formatDate $it.PublishedAt "2006-01-02"}}">{{formatDate $it.PublishedAt "2 Jan"}}</time>{{end}}{{template "kz-access" dict "A" $it.Attrs "Free" (eq $it.Schema "post")}}</p>
 <h3><a href="{{$it.URL}}">{{$it.Title}}</a></h3>
 {{with $it.Excerpt}}<p class="kz-card__text">{{.}}</p>{{end}}
 {{$by := default .Site $it.Author}}{{if or $by $it.ReadingTime}}<p class="kz-card__by">{{with $by}}{{.}}{{end}}{{with $it.ReadingTime}}{{if $by}} &middot; {{end}}{{.}} min read{{end}}</p>{{end}}
 </article>{{end}}
 {{/* kz-row: a dated row (mono date, title, excerpt, optional thumbnail at the right). dict "Item" . "Level" 2|3 "Thumb" bool */}}
 {{define "kz-row"}}{{$it := .Item}}<article class="kz-row{{if .Thumb}} kz-row--thumb{{end}}"><span class="kz-row__date">{{if not $it.PublishedAt.IsZero}}<time datetime="{{formatDate $it.PublishedAt "2006-01-02"}}">{{formatDate $it.PublishedAt "2 Jan 2006"}}</time>{{end}}</span>
-<div>{{if eq .Level 2}}<h2><a href="{{$it.URL}}">{{$it.Title}}</a></h2>{{else}}<h3><a href="{{$it.URL}}">{{$it.Title}}</a></h3>{{end}}{{with $it.Excerpt}}<p>{{.}}</p>{{end}}</div>
+<div>{{template "kz-access" dict "A" $it.Attrs "Free" (eq $it.Schema "post")}}{{if eq .Level 2}}<h2><a href="{{$it.URL}}">{{$it.Title}}</a></h2>{{else}}<h3><a href="{{$it.URL}}">{{$it.Title}}</a></h3>{{end}}{{with $it.Excerpt}}<p>{{.}}</p>{{end}}</div>
 {{if .Thumb}}{{with $it.Image}}<a class="kz-row__thumb" href="{{$it.URL}}" tabindex="-1" aria-hidden="true"><img src="{{imgsrc .}}"{{with srcset .}} srcset="{{.}}" sizes="120px"{{end}} alt="" loading="lazy" decoding="async"></a>{{else}}<span class="kz-row__thumb kz-row__thumb--none" aria-hidden="true"></span>{{end}}{{end}}</article>{{end}}
 {{/* kz-pagehead: the top of a listing page, with the one h1. dict "Eyebrow" "" "Title" "" "Lede" "" "Total" .Pagination "One" "" "Many" "" (nouns of the count, optional) */}}
 {{define "kz-pagehead"}}<header class="kz-pagehead"><div><p class="kz-eyebrow">{{.Eyebrow}}</p><h1>{{.Title}}</h1>{{with .Lede}}<p class="kz-pagehead__lede">{{.}}</p>{{end}}</div>{{with .Total}}{{if .Total}}<p class="kz-pagehead__count">{{template "kz-count" dict "N" .Total "One" $.One "Many" $.Many}}</p>{{end}}{{end}}</header>{{end}}
@@ -35,8 +35,16 @@
 {{/* kz-pager: Newer / "Page x of y" / Older, only with more than one page. dict "Pg" .Pagination */}}
 {{define "kz-pager"}}{{with .Pg}}{{if gt .TotalPages 1}}<nav class="kz-pager" aria-label="Pagination">{{if .HasPrev}}<a class="kz-more" rel="prev" href="{{.PrevURL}}"><span aria-hidden="true">&larr;</span> Newer</a>{{else}}<span></span>{{end}}<span class="kz-pager__of">Page {{.Page}} of {{.TotalPages}}</span>{{if .HasNext}}<a class="kz-more" rel="next" href="{{.NextURL}}">Older <span aria-hidden="true">&rarr;</span></a>{{else}}<span></span>{{end}}</nav>{{end}}{{end}}{{end}}
 
-{{/* kz-access: the Paid / Members tag of an entry or card, nothing when public or when "access" is not a map. dict "A" .Attrs */}}
-{{define "kz-access"}}{{$l := ""}}{{with .A}}{{with .access}}{{if eq (printf "%T" .) "map[string]interface {}"}}{{$l = printf "%v" .level}}{{end}}{{end}}{{end}}{{if or (eq $l "paid") (eq $l "tiers")}}<span class="kz-tag kz-tag--paid">{{template "kz-lock"}}Paid</span>{{else if eq $l "members"}}<span class="kz-tag kz-tag--mem">Members</span>{{end}}{{end}}
+{{/* kz-home-intro: the pine intro of the home page; its title is the h1 only on a site with no posts (otherwise the lead story is). dict "Root" . "Cats" (terms) "H1" bool */}}
+{{define "kz-home-intro"}}{{$r := .Root}}<section class="kz-wrap"><div class="kz-intro">
+<div class="kz-intro__main">
+{{if .H1}}<h1 class="kz-intro__title">{{else}}<h2 class="kz-intro__title">{{end}}{{default $r.Site.Name $r.Site.Tagline}}{{if .H1}}</h1>{{else}}</h2>{{end}}
+{{if and $r.Body (not $r.Blocks)}}<div class="kz-intro__text">{{$r.Body}}</div>{{else}}{{with $r.Entity}}{{with .Excerpt}}<p class="kz-intro__text">{{.}}</p>{{end}}{{end}}{{end}}
+{{if .Cats}}<nav class="kz-chips" aria-label="Browse topics">{{template "kz-topics" dict "Cats" .Cats "Path" $r.Path "Class" "kz-chip"}}</nav>{{end}}
+</div>
+</div></section>{{end}}
+{{/* kz-access: the Paid / Members tag of an entry or card; with "Free" true, a Free tag when the entry is public (no access, or level public). "access" as a bare string paid / members counts as that level, as in core; any other non-map value is gated and gets no tag. dict "A" .Attrs "Free" bool */}}
+{{define "kz-access"}}{{$l := ""}}{{with .A}}{{$a := .access}}{{$t := printf "%T" $a}}{{if eq $t "map[string]interface {}"}}{{$l = "?"}}{{with $a.level}}{{$l = printf "%v" .}}{{end}}{{else if eq $t "string"}}{{$l = or $a "?"}}{{else if ne $t "<nil>"}}{{$l = "?"}}{{end}}{{end}}{{if or (eq $l "paid") (eq $l "tiers")}}<span class="kz-tag kz-tag--paid">{{template "kz-lock"}}Paid</span>{{else if eq $l "members"}}<span class="kz-tag kz-tag--mem">Members</span>{{else if and .Free (or (eq $l "") (eq $l "public"))}}<span class="kz-tag kz-tag--free">Free</span>{{end}}{{end}}
 {{/* kz-lock: a drawn padlock, decorative */}}
 {{define "kz-lock"}}<svg class="kz-lock" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M6 10V8a6 6 0 1 1 12 0v2h1v11H5V10zm2 0h8V8a4 4 0 1 0-8 0z"/></svg>{{end}}
 {{/* kz-dur: an episode length from integer seconds: "38 min", "1 h 5 min", "45 s". dict "S" .Attrs.duration */}}
