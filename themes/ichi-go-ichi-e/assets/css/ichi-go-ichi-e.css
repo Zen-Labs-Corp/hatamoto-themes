@@ -24,6 +24,7 @@
   --ig-ok: #2f6a45;
   --ig-badge-bg: #e8dfd2;
   --ig-badge-fg: #5a4a3e;
+  --ig-on-primary: #fff;
   /* the default theme's names, so its sections follow this palette */
   --hm-sumi: var(--hm-text);
   --hm-hai: var(--ig-muted);
@@ -58,13 +59,18 @@
   --ig-ok: #7fcf9c;
   --ig-badge-bg: #3a3027;
   --ig-badge-fg: #cfc3b5;
+  --ig-on-primary: #17120e;
   color-scheme: dark;
 }
 
 body { font-family: var(--hm-font); background: var(--hm-bg); color: var(--hm-text); }
 h1, h2, h3 { font-family: var(--hm-font-heading); font-weight: 400; letter-spacing: -.005em; line-height: 1.15; text-wrap: balance; }
 img { max-width: 100%; }
+.hm-container { padding-inline: var(--ig-gap); }
 :focus-visible { outline: 2px solid var(--hm-primary); outline-offset: 2px; }
+.hm-btn { color: var(--ig-on-primary); }
+.hm-btn--secondary { color: var(--hm-text); }
+.hm-btn--secondary:hover { border-color: var(--hm-primary); }
 .ig-money::before { content: var(--ig-currency); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
