@@ -161,7 +161,7 @@
 .kw-pop a, .kw-pop button { display: block; padding: 9px 10px; border: 0; border-radius: var(--hm-radius-sm); background: none; color: var(--kw-ink); font: inherit; font-size: 13.5px; text-align: left; text-decoration: none; cursor: pointer; }
 .kw-pop a:hover, .kw-pop button:hover { background: var(--kw-paper-3); }
 .kw-pop hr { margin: 4px 6px; border: 0; border-top: 1px solid var(--kw-line); }
-@media (max-width: 40rem) { .kw-head { flex-direction: column; } .kw-pop { right: auto; left: 0; } }
+@media (max-width: 40rem) { .kw-head { flex-direction: column; } .kw-pop { right: auto; left: 0; } .kw-head .kw-split { align-self: flex-start; } }
 
 /* ---- feedback ---- */
 .kw-fb { margin-top: 48px; padding: 18px 0 0; border-top: 1px solid var(--kw-line); font-size: 14px; color: var(--kw-ink-2); }
@@ -182,6 +182,3 @@
 .kw-tools { margin-top: 26px; padding-top: 18px; border-top: 1px solid var(--kw-line); }
 .kw-tools .kw-toc__title { padding-left: 0; }
 .kw-doc__toc .kw-tools a { padding: 4px 0; }
-/* the doc-tools reveal rule reverts to the browser default, so restore the layout of the elements it shows */
-html[data-doc-tools="1"] .kw-split[data-needs-doc-tools] { display: flex !important; }
-html[data-doc-tools="1"] .kw-doc__toc .kw-tools a[data-needs-doc-tools] { display: block !important; }
