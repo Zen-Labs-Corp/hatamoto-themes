@@ -3,7 +3,7 @@
 <article class="kz-article{{if and $post .Settings.drop_cap}} kz-article--cap{{end}}">
 <div class="kz-wrap kz-top-of-post">
 <header class="kz-post-hd">
-{{if $post}}{{$acc := false}}{{with $.Attrs.access}}{{$acc = true}}{{end}}{{if or $e.Categories $acc}}<p class="kz-eyebrow">{{range $i, $c := $e.Categories}}{{if $i}} / {{end}}<b><a href="{{$c.URL}}">{{$c.Name}}</a></b>{{end}}{{if $acc}}{{if $e.Categories}} {{end}}{{template "kz-access" dict "A" $.Attrs}}{{end}}</p>{{end}}{{end}}
+{{if $post}}{{$acc := false}}{{with $.Attrs.access}}{{$acc = true}}{{end}}{{$free := eq $e.Schema "post"}}{{if or $e.Categories $acc $free}}<p class="kz-eyebrow">{{range $i, $c := $e.Categories}}{{if $i}} / {{end}}<b><a href="{{$c.URL}}">{{$c.Name}}</a></b>{{end}}{{if or $acc $free}}{{if $e.Categories}} {{end}}{{template "kz-access" dict "A" $.Attrs "Free" $free}}{{end}}</p>{{end}}{{end}}
 <h1>{{$e.Title}}</h1>
 {{with $e.Excerpt}}<p class="kz-dek">{{.}}</p>{{end}}
 {{if $post}}<p class="kz-byline">{{with $e.Author}}<span>By {{if .URL}}<a href="{{.URL}}">{{.Name}}</a>{{else}}<b>{{.Name}}</b>{{end}}</span>{{else}}<span>By <b>{{$.Site.Name}}</b></span>{{end}}{{if not $e.PublishedAt.IsZero}}<time datetime="{{formatDate $e.PublishedAt "2006-01-02"}}">{{formatDate $e.PublishedAt "2 January 2006"}}</time>{{end}}{{if $m}}<span>{{$m}} min read</span>{{end}}</p>{{end}}
