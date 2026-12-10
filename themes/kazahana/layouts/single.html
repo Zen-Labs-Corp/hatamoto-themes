@@ -16,6 +16,7 @@
 <div class="kz-post__main">
 {{if .Body}}<div class="kz-prose hm-prose">{{$b.HTML}}</div>{{end}}
 {{with .Blocks}}{{range .}}{{template "section" .}}{{end}}{{end}}
+{{if $post}}{{template "kz-share" .}}{{end}}
 {{if $post}}{{with $e.Tags}}<div class="kz-tags"><h2 class="kz-label">Tags</h2><div class="kz-chips">{{range .}}<a class="kz-chip" href="{{.URL}}">{{.Name}}</a>{{end}}</div></div>{{end}}
 {{with $e.Author}}<aside class="kz-author" aria-label="About the author">{{with .Avatar}}<img class="kz-ava kz-ava--img" src="{{imgsrc .}}" alt="" width="52" height="52" loading="lazy" decoding="async">{{else}}<span class="kz-ava" aria-hidden="true"></span>{{end}}
 <div><p class="kz-author__name">{{if .URL}}<a href="{{.URL}}">{{.Name}}</a>{{else}}{{.Name}}{{end}}</p>{{with .JobTitle}}<p class="kz-author__job">{{.}}</p>{{end}}{{with .Bio}}<p class="kz-author__bio">{{.}}</p>{{end}}</div></aside>{{end}}{{end}}
