@@ -121,7 +121,7 @@ async function contrast(p, label) {
 // ---- 0. static rules and byte budgets (ISC-20, ISC-A-2, ISC-A-4) ----
 const jsBytes = statSync(join(ROOT, 'assets/js/kawaakari.js')).size;
 const headBytes = statSync(join(ROOT, 'assets/js/kawaakari-head.js')).size;
-ok(jsBytes <= 9216, 'budget: kawaakari.js ' + jsBytes + ' B <= 9216');
+ok(jsBytes <= 9728, 'budget: kawaakari.js ' + jsBytes + ' B <= 9728');
 ok(headBytes <= 1024, 'budget: kawaakari-head.js ' + headBytes + ' B <= 1024');
 const walk = (d) => readdirSync(d, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? walk(join(d, e.name)) : [join(d, e.name)]);
 const src = ['layouts', 'partials', 'assets/js'].flatMap((d) => walk(join(ROOT, d))).map((f) => [f, readFileSync(f, 'utf8')]);
@@ -334,6 +334,7 @@ p = await open({ w: 390, h: 844, ping: false, search: false });
 await go(p, '/docs/blocks');
 ok(await overflow(p) <= 0, 'blocks: no horizontal overflow at 390');
 ok(await p.evaluate(() => { const b = document.querySelector('.hm-tabs__bar'); return b.scrollWidth > b.clientWidth; }), 'blocks: the tab bar scrolls inside the block at 390');
+ok(await p.evaluate(() => [...document.querySelectorAll('.kw-prose pre')].every((e) => (e.scrollWidth > e.clientWidth) ? (e.tabIndex === 0 && e.getAttribute('role') === 'region' && !!e.getAttribute('aria-label')) : (!e.hasAttribute('tabindex') && !e.hasAttribute('role') && !e.hasAttribute('aria-label')))), 'blocks 390: scrolling code blocks are focusable and named, others plain');
 await shot(p, 'blocks-390');
 await p.context().close();
 

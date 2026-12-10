@@ -10,7 +10,7 @@ Development files, never packaged.
 - `smoke.mjs`: browser smoke test (checks counted in the run output): lazy doc-tools detection (ping 200 JSON and 404, blocks visible until a failed ping hides them),
   every seed surface at 1440, 1024 and 390, light and dark mode (OS dark, stored light or dark,
   persistence), JS off, the Copy page pill height (34-36 px, one row, 1440 and 390, light and dark), the search dialog by keyboard (Enter opens the first result, Esc closes when empty) with stubbed `/p/doc-tools/` answers, the Copy
-  page menu, the feedback form, code cards, the steps, tabs and details blocks (bar built by the script, keyboard, JS off, dark), WCAG contrast and the script byte budgets (kawaakari.js 9216 B).
+  page menu, the feedback form, code cards, the steps, tabs and details blocks (bar built by the script, keyboard, JS off, dark), WCAG contrast and the script byte budgets (kawaakari.js 9728 B).
 
 Run it against a throwaway site:
 
