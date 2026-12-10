@@ -74,7 +74,7 @@ img { max-width: 100%; }
 .hm-btn--secondary:hover { border-color: var(--hm-primary); }
 .ig-money::before { content: var(--ig-currency); }
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  *, *::before, *::after { animation-duration: .01ms; animation-iteration-count: 1; transition-duration: .01ms; scroll-behavior: auto; }
 }
 
 [data-ig-density="compact"] { --ig-section: clamp(2.5rem, 6vw, 4.5rem); }
@@ -86,8 +86,12 @@ img { max-width: 100%; }
 .ig-header { position: sticky; top: 0; z-index: 20; background: var(--hm-bg); border-bottom: 1px solid var(--ig-line); }
 .ig-header__inner { display: flex; align-items: center; gap: 1.5rem; min-height: 4rem; }
 .ig-brand { display: inline-flex; align-items: center; gap: .5rem; color: var(--hm-text); text-decoration: none; font-family: var(--hm-font-heading); font-size: 1.2rem; }
-.ig-nav { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; margin-inline-start: auto; }
-.ig-nav a { color: var(--ig-muted); text-decoration: none; font-size: .95rem; }
+.ig-nav { margin-inline-start: auto; }
+.ig-nav__list, .ig-nav__sub { list-style: none; margin: 0; padding: 0; }
+.ig-nav__list { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; }
+.ig-nav__list li { display: flex; align-items: baseline; gap: .25rem 1rem; }
+.ig-nav__sub { display: flex; gap: .25rem 1rem; padding-inline-start: .75rem; border-inline-start: 1px solid var(--ig-line); }
+.ig-nav a, .ig-nav span { color: var(--ig-muted); text-decoration: none; font-size: .95rem; }
 .ig-nav a:hover, .ig-nav a[aria-current="page"] { color: var(--hm-text); }
 .ig-header__end { display: flex; align-items: center; gap: .75rem; }
 .ig-mode { display: inline-grid; place-items: center; inline-size: 2.25rem; block-size: 2.25rem; border: 1px solid var(--ig-line); border-radius: 999px; background: none; color: var(--hm-text); cursor: pointer; }
@@ -109,6 +113,8 @@ img { max-width: 100%; }
 
 @media (max-width: 720px) {
   .ig-header__inner { flex-wrap: wrap; padding-block: .75rem; gap: .75rem; }
-  .ig-nav { order: 3; inline-size: 100%; margin: 0; overflow-x: auto; flex-wrap: nowrap; padding-bottom: .25rem; }
+  .ig-nav { order: 3; inline-size: 100%; margin: 0; overflow-x: auto; padding-bottom: .25rem; }
+  .ig-nav__list { flex-wrap: nowrap; }
+  .ig-nav__list li { flex: none; }
   .ig-header__end { margin-inline-start: auto; }
 }

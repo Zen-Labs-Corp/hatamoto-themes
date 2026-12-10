@@ -5,7 +5,7 @@
 {{if .Site.FooterNav}}<nav class="ig-footer__nav" aria-label="Footer">
 {{range .Site.FooterNav}}<div class="ig-footer__col">
 {{if .Children}}<p class="ig-footer__title">{{.Label}}</p>
-<ul>{{range .Children}}<li>{{template "nav-link" dict "Item" . "Path" $.Path}}</li>{{end}}</ul>{{else}}<ul><li>{{template "nav-link" dict "Item" . "Path" $.Path}}</li></ul>{{end}}
+<ul>{{range .Children}}<li>{{template "nav-link" dict "Item" . "Path" (publicPath $.Path $.TrailingSlash)}}</li>{{end}}</ul>{{else}}<ul><li>{{template "nav-link" dict "Item" . "Path" (publicPath $.Path $.TrailingSlash)}}</li></ul>{{end}}
 </div>
 {{end}}</nav>
 {{end}}</div>
