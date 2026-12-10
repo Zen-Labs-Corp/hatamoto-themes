@@ -56,7 +56,8 @@ entity pages) come from the built-in theme, so every page keeps rendering.
 | Ctrl K and / open search | on | the keyboard shortcuts and the `Ctrl K` hint in the search fields |
 
 The header and footer show the logo set in **Settings > General** (a wide wordmark works, it is drawn 24 px
-high) and keep the site name for screen readers. Without a logo they show the small mark and the name.
+high) and keep the site name for screen readers only: when a logo is set it replaces the visible name,
+like the built-in theme. Without a logo they show the small mark and the name.
 
 Colours, fonts and corners follow **Theme > Colours and fonts**; a primary colour set there wins
 over the accent setting.
