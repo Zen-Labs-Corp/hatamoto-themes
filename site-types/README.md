@@ -48,7 +48,9 @@ when present, replaces the type's seed for that theme.
              "comments": [                                     // optional, on any page, post or entry:
                {"author": "...", "hours_ago": 20, "body": "<p>...</p>",  // turns comments on for the
                 "replies": [{"site_author": true, ...}]}]}],   // site; site_author = the owner's reply
-  "entries": {"doc": [{"name": "...", "slug": "...", "content": "...", "parent": "<slug>"}]},
+  "entries": {"doc": [{"name": "...", "slug": "...", "content": "...", "parent": "<slug>"}],
+              "listing": [{"name": "...", "attributes": {      // "{{entity:<slug>}}" in attributes becomes
+                "contact": ["{{entity:sarah-hale}}"]}}]},      // the id of an earlier entry (a reference)
   "menus": {                                                   // header, footer, sidebar
     "header": [{"label": "...", "page": "<slug>"},             // page, archive (schema slug), url
                {"label": "...", "archive": "post"},
@@ -60,6 +62,10 @@ when present, replaces the type's seed for that theme.
             {"name": "not-found", "path": "/nope", "status": 404}]
 }
 ```
+
+`{{entity:<slug>}}` inside an entry's attributes becomes the id of an entry
+created earlier in the seed (people, pages, posts, then `entries` in key order,
+so list referenced types first); an unknown slug stops the seed.
 
 All content is invented for the sample (names, companies, addresses on reserved
 example domains and numbers). Images are generated, or for `hotel` committed
