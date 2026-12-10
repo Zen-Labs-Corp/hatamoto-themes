@@ -57,10 +57,11 @@ const checks = {
   l210() {
     const h = T('layouts/home.html');
     const band = h.indexOf('<div class="kz-band">'), intro = h.indexOf('"H1" false'), mast = h.indexOf('<p class="kz-mast">'), lead = h.indexOf('<article class="kz-lead');
-    const body = h.indexOf('{{template "page-body" .}}', h.indexOf('{{if $items}}{{if .Blocks}}'));
+    const body = h.indexOf('{{template "page-body" .}}', h.indexOf('{{if $items}}{{if or .Blocks'));
     ok(mast > 0 && lead > mast, 'l210: mast is not before the lead');
     ok(band > lead && body > band && intro > body, 'l210: order is not lead < band < page-body < intro');
     ok(/\{\{if and \$items \(not \.Blocks\)\}\}<div class="kz-band">/.test(h), 'l210: kz-band is not limited to a page without blocks');
+    ok(/\{\{if \$items\}\}\{\{if or \.Blocks \(and \.Body \(not \.Settings\.show_intro\)\)\}\}\{\{template "page-body" \.\}\}/.test(h), 'l210: with posts, page text is dropped when show_intro is off and there are no blocks');
     ok(/\$leadH1 := and \(not \$hero\) \(gt \$n 0\)/.test(h), 'l210: leadH1 depends on something else than hero and posts');
     const top = (h.match(/\{\{if \$top\}\}[\s\S]*?\n<div class="kz-wrap">/) || [''])[0];
     ok(/"H1" true/.test(top) && /kz-sr/.test(top), 'l210: the no-posts branch lost its intro h1 or kz-sr h1');

@@ -31,7 +31,7 @@
 <div class="kz-band__act">{{template "kz-sub" dict "Root" . "Class" "kz-btn kz-btn--lg kz-btn--pine"}}</div>
 </div>
 {{end}}</div>
-{{/* with posts: the page's blocks (the kit's members_signup) take the band's place, outside .kz-wrap because builder sections are full-bleed; then the intro, then the archive */}}{{if $items}}{{if .Blocks}}{{template "page-body" .}}{{end}}{{if and .Settings.show_intro (not $hero)}}{{template "kz-home-intro" dict "Root" . "Cats" $cats "H1" false}}{{end}}{{end}}
+{{/* with posts: the page's blocks (the kit's members_signup), or its plain text when the intro is off, take the band's place, outside .kz-wrap because builder sections are full-bleed; then the intro, then the archive */}}{{if $items}}{{if or .Blocks (and .Body (not .Settings.show_intro))}}{{template "page-body" .}}{{end}}{{if and .Settings.show_intro (not $hero)}}{{template "kz-home-intro" dict "Root" . "Cats" $cats "H1" false}}{{end}}{{end}}
 <div class="kz-wrap">{{if and (not $shown) (gt $n 4)}}<section aria-labelledby="hm-kz-archive-h">
 <div class="kz-sh"><h2 id="hm-kz-archive-h">From the archive</h2><a class="kz-more" href="{{cta $arch}}">Browse all <span aria-hidden="true">&rarr;</span></a></div>
 <div class="kz-list">{{range $i, $it := $items}}{{if ge $i 4}}{{template "kz-row" dict "Item" $it "Level" 3}}{{end}}{{end}}</div>
