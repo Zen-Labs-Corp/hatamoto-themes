@@ -5,6 +5,7 @@
 - Code comments are darker in light and dark mode so they meet WCAG AA contrast.
 - Code blocks that scroll sideways can be reached with the keyboard and are named after their title.
 - Each search box has its own name, the announcement bar is a named region, and the search dialog shows a focus ring.
+- The header and footer show the site logo (a wordmark fits at 24 px high) with the site name kept for screen readers; the new setting "Invert the logo in dark mode" (off by default) lightens a dark-ink logo on the dark theme.
 - The theme script budget is 9728 bytes (was 9216).
 
 ## 0.1.2

@@ -1,6 +1,6 @@
 {{define "footer"}}<footer class="kw-ftr">
 <div class="kw-ftr__grid">
-<div class="kw-ftr__brand"><a class="kw-logo" href="/"><span class="kw-logo__mark" aria-hidden="true"></span><span>{{.Site.Name}}</span></a>{{with .Site.Tagline}}<p>{{.}}</p>{{end}}</div>
+<div class="kw-ftr__brand"><a class="kw-logo" href="/">{{if .Site.LogoURL}}<img src="{{imgsrc .Site.LogoURL}}" alt="" height="24"{{if .Settings.logo_dark_invert}} class="kw-logo__img--invert"{{end}}>{{else}}<span class="kw-logo__mark" aria-hidden="true"></span>{{end}}<span{{if .Site.LogoURL}} class="hm-visually-hidden"{{end}}>{{.Site.Name}}</span></a>{{with .Site.Tagline}}<p>{{.}}</p>{{end}}</div>
 {{$n := 0}}{{$flat := false}}{{range .Site.FooterNav}}{{if .Children}}{{if lt $n 3}}{{$n = add $n 1}}<nav class="kw-ftr__col" aria-label="{{.Label}}"><h2 class="kw-ftr__title">{{.Label}}</h2>
 <ul>{{range .Children}}<li>{{template "nav-link" dict "Item" . "Path" $.Path}}</li>{{end}}</ul></nav>
 {{end}}{{else}}{{$flat = true}}{{end}}{{end}}{{if and $flat (lt $n 3)}}<nav class="kw-ftr__col" aria-label="{{t . "nav_footer"}}">

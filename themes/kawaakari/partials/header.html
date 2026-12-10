@@ -1,6 +1,6 @@
 {{define "header"}}{{with .Settings.announcement_text}}<section class="kw-ann" aria-label="Announcement">{{if $.Settings.announcement_url}}<a href="{{cta $.Settings.announcement_url}}">{{.}}</a>{{else}}{{.}}{{end}}</section>
 {{end}}<header class="kw-hdr">
-<a class="kw-logo" href="/" aria-label="{{.Site.Name}}, home">{{if .Site.LogoURL}}<img src="{{imgsrc .Site.LogoURL}}" alt="" height="24">{{else}}<span class="kw-logo__mark" aria-hidden="true"></span>{{end}}<span>{{.Site.Name}}</span></a>
+<a class="kw-logo" href="/" aria-label="{{.Site.Name}}, home">{{if .Site.LogoURL}}<img src="{{imgsrc .Site.LogoURL}}" alt="" height="24"{{if .Settings.logo_dark_invert}} class="kw-logo__img--invert"{{end}}>{{else}}<span class="kw-logo__mark" aria-hidden="true"></span>{{end}}<span{{if .Site.LogoURL}} class="hm-visually-hidden"{{end}}>{{.Site.Name}}</span></a>
 {{with .Settings.version_label}}<span class="kw-ver">{{.}}</span>
 {{end}}{{if .Site.Nav}}<nav class="kw-nav" aria-label="{{t . "nav_primary"}}">{{range .Site.Nav}}{{template "nav-link" dict "Item" . "Path" $.Path}}{{end}}</nav>
 {{end}}{{template "kw-search-form" dict "Variant" "hdr" "Settings" .Settings}}
