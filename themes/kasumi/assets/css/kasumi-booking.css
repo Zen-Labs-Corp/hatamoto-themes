@@ -5,9 +5,9 @@
    plugin prints no classes on nav, form, link or input elements: style by
    element under .cb. */
 
-.km-plugin-page__head { padding-block: var(--km-s5) 0; max-inline-size: 40rem; }
+.km-plugin-page__head { padding-block: var(--km-s5) 0; }
 .km-plugin-page__head h1 { margin: 0; font-size: var(--km-fs-hero); font-weight: 800; }
-.km-plugin-page__lede { margin: .75rem 0 0; color: var(--km-muted); font-size: var(--km-fs-md); }
+.km-plugin-page__lede { max-inline-size: 40rem; margin: .75rem 0 0; color: var(--km-muted); font-size: var(--km-fs-md); }
 
 /* a plain body under the title lines up with it */
 .km-plugin-page .hm-page-body { inline-size: min(100% - 2 * var(--km-gap), var(--hm-container)); max-inline-size: none; padding: var(--km-s3) 0 0; }
@@ -50,16 +50,19 @@
 .cb-row > strong { grid-column: 2; grid-row: 1; font-weight: 700; font-size: var(--km-fs-md); }
 .cb-row > .cb-spaces { grid-column: 3; grid-row: 1; justify-self: end; font-weight: 700; font-size: var(--km-fs-sm); color: var(--km-ok); }
 .cb-row > .cb-spaces.cb-full { color: var(--km-warn); }
-.cb-row > small { grid-column: 2; }
+/* on a phone the meta line runs under the time and the name, full width, so
+   "Studio 1" never breaks; the button sits under it */
+.cb-row > small { grid-column: 2 / -1; }
 .cb-row > small:nth-of-type(1) { grid-row: 2; }
 .cb-row > small:nth-of-type(2) { grid-row: 3; }
-.cb-row > a { grid-column: 3; grid-row: 2; justify-self: end; display: inline-flex; align-items: center; min-block-size: 2.75rem; padding-inline: 1.2rem; border-radius: var(--km-pill); background: var(--hm-primary); color: var(--km-on-primary); font-weight: 600; text-decoration: none; }
+.cb-row > a { grid-column: 2 / -1; grid-row: 4; justify-self: start; margin-block-start: .35rem; display: inline-flex; align-items: center; min-block-size: 2.75rem; padding-inline: 1.2rem; border-radius: var(--km-pill); background: var(--hm-primary); color: var(--km-on-primary); font-weight: 600; text-decoration: none; }
 :root[data-theme="dark"] .cb-row > a { background: var(--km-primary-ink); color: #111613; }
 .cb-row > a:hover { filter: brightness(1.12); }
 @media (min-width: 720px) {
   .cb-row { grid-template-columns: 5rem minmax(0, 1fr) 6rem auto; }
   .cb-row > .cb-spaces { grid-column: 3; grid-row: 1 / span 2; align-self: center; justify-self: start; }
-  .cb-row > a { grid-column: 4; grid-row: 1 / span 2; align-self: center; }
+  .cb-row > small { grid-column: 2; }
+  .cb-row > a { grid-column: 4; grid-row: 1 / span 2; align-self: center; justify-self: end; margin-block-start: 0; }
 }
 .cb-row.is-full { border-inline-start: 4px solid var(--km-warn); padding-inline-start: calc(var(--km-s2) - 3px); }
 .cb-row.is-waitlist > a { background: transparent; color: var(--km-primary-ink); border: 2px solid currentColor; }

@@ -74,11 +74,14 @@
 
 [data-km-density="compact"] { --km-space: .8; }
 
+/* white or black text, whichever contrasts more: the crossover for a grey is l .564 */
 @supports (color: oklch(from red l c h)) {
   :root {
-    --km-on-primary: oklch(from var(--hm-primary) clamp(0.18, (0.62 - l) * 1000, 1) 0 0);
-    --km-on-secondary: oklch(from var(--km-secondary) clamp(0.18, (0.62 - l) * 1000, 1) 0 0);
+    --km-on-primary: oklch(from var(--hm-primary) clamp(0.05, (0.564 - l) * 1000, 1) 0 0);
+    --km-on-secondary: oklch(from var(--km-secondary) clamp(0.05, (0.564 - l) * 1000, 1) 0 0);
     --km-primary-ink: oklch(from var(--hm-primary) min(l, 0.45) c h);
+    /* a dark secondary still gives a light band, so dark text stays readable on it */
+    --km-band: oklch(from var(--km-secondary) max(l, 0.88) c h);
   }
 }
 
@@ -93,6 +96,18 @@
   --km-danger: #ff9a8f;
   --km-band: var(--km-surface);
   --km-primary-ink: #c9dfd2;
+  /* the built-in theme's dark block sets its own names with the same weight; restate them */
+  --hm-sumi: var(--hm-text);
+  --hm-sumi-soft: var(--hm-text);
+  --hm-hai: var(--km-muted);
+  --hm-label: var(--km-muted);
+  --hm-hair: var(--km-line);
+  --hm-shiro: var(--km-surface);
+  --hm-kinu: var(--km-surface);
+  --hm-kasumi: var(--km-surface);
+  --ht-surface-2: var(--km-surface);
+  --hm-focus: var(--km-primary-ink);
+  --hm-shu: var(--km-primary-ink);
   color-scheme: dark;
 }
 @supports (color: oklch(from red l c h)) {

@@ -44,3 +44,8 @@
 .km-error__lede { margin: .75rem 0 0; color: var(--km-muted); font-size: var(--km-fs-md); }
 .km-error__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; margin: var(--km-s3) 0 var(--km-s4); }
 .km-error .km-grid { text-align: start; }
+
+/* headings inside prose keep the text colour (the prose colour is the muted one) */
+.km-body :is(.hm-prose, .hm-html-body) :is(h1, h2, h3, h4) { color: var(--hm-text); }
+/* links in page and entry bodies: the readable ink, light and dark */
+.km-body .hm-entry a:not(.hm-btn) { color: var(--km-primary-ink); }

@@ -44,3 +44,38 @@ Field types the templates rely on:
   integer 1-3, `category` string, `what_to_bring` and `gallery` arrays.
 - instructor: `photo` image URL, `role` string, `short_bio` string, `specialties`
   array, `instagram` URL.
+
+## Fixture and shot scripts
+
+Run the dev site first (`scripts/dev-site.sh studio themes/kasumi --serve`, it prints the
+base URL and the owner login), then:
+
+- `node themes/kasumi/dev/shoot-class.mjs <base> <outdir>`: the class-booking fixture
+  (`class-fixture.html`) inside the seed pages, light and dark, 1440 and 390.
+- `node themes/kasumi/dev/shoot-dark.mjs <base> <outdir>`: every seed page in dark mode.
+- `node themes/kasumi/dev/shoot-settings.mjs <base> <outdir>`: the colour settings (below).
+
+The dev server reads the theme at start: after a CSS or template change, stop it
+and start it again before shooting.
+
+## Colour settings (primary, secondary, crest)
+
+`shoot-settings.mjs` logs in as the owner, saves each case through the theme settings form
+(primary `#7a1f5c` + secondary `#2b4c7e` + a crest image; a very light primary `#e8d9c4`; a
+mid-grey primary `#7a7a7a`; a gold primary with a pale secondary), then for the home page and a
+class page, light and dark, 1440 and 390 wide:
+
+- shoots a PNG per case, page, mode and width;
+- measures in the page, with `getComputedStyle`, the text and background of the header CTA,
+  buttons, secondary buttons, a link, the plugin's `.cb` button, the hero, the secondary-colour
+  chips, the footer and a band, and the focus ring against its surroundings (text needs 4.5:1,
+  rings 3:1);
+- exits 1 when a pair fails, a value does not repaint, or the crest is missing;
+- clears the three settings and checks the studio defaults (`#1f3a2e`, `#e8d9c4`, no crest)
+  are back.
+
+It writes `RESULTS.md` next to the shots. Text on the two colours is computed in
+`assets/css/kasumi.css` (`--km-on-primary`, `--km-on-secondary`: white or near-black, whichever
+contrasts more; the switch is at oklch lightness 0.564, where white and black text give the same
+contrast on a grey), and the section band is the secondary colour lightened to at least 0.88, so
+dark text stays readable on it whatever the owner picks.

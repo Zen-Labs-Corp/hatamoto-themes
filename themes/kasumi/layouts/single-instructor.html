@@ -1,6 +1,7 @@
 {{define "content"}}{{$e := .Entity}}{{$a := .Attrs}}{{$title := .Page.Name}}{{$img := ""}}{{with $e}}{{$title = .Title}}{{$img = .Image}}{{end}}{{with $a.photo}}{{$img = .}}{{end}}
+{{$lede := $a.short_bio}}{{if and $lede (contains (plainText .Body) $lede)}}{{$lede = ""}}{{end}}
 <article class="km-entity km-entity--instructor">
-{{template "km-entity-hero" dict "Kicker" $a.role "Image" $img "Title" $title "Lede" $a.short_bio "Shape" "portrait"}}
+{{template "km-entity-hero" dict "Kicker" $a.role "Image" $img "Title" $title "Lede" $lede "Shape" "portrait"}}
 <div class="km-wrap km-entity__grid">
 <div class="km-entity__main">
 {{with $e}}{{template "section-dispatch" dict "Type" "class_teaches" "Content" (dict "instructor" .ID)}}{{end}}
