@@ -1,0 +1,56 @@
+/* Kasumi class and instructor pages, archives. */
+.km-listing { padding-block: var(--km-s5) 0; }
+.km-listing__head { margin-block-end: var(--km-s4); max-inline-size: 40rem; }
+.km-listing__head h1 { margin: 0; font-size: var(--km-fs-hero); font-weight: 800; }
+.km-listing__lede { margin: .75rem 0 0; color: var(--km-muted); font-size: var(--km-fs-md); }
+
+.km-entity { padding-block: var(--km-s3) 0; }
+.km-entity__hero { display: grid; gap: var(--km-s3); inline-size: min(100% - 2 * var(--km-gap), var(--hm-container)); margin-inline: auto; }
+.km-entity__img { inline-size: 100%; aspect-ratio: 16 / 9; max-block-size: 34rem; object-fit: cover; border-radius: var(--hm-radius-lg); background: var(--km-surface); }
+.km-entity__intro { display: grid; gap: .75rem; align-content: center; }
+.km-entity__kicker { margin: 0; justify-self: start; padding: .2em .8em; border-radius: var(--km-pill); background: var(--km-secondary); color: var(--km-on-secondary); font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
+:root[data-theme="dark"] .km-entity__kicker { background: var(--km-band); color: var(--hm-text); }
+.km-entity__intro h1 { margin: 0; font-size: var(--km-fs-hero); font-weight: 800; text-wrap: balance; }
+.km-entity__lede { margin: 0; max-inline-size: 38rem; color: var(--km-muted); font-size: var(--km-fs-md); }
+@media (min-width: 900px) {
+  .km-entity__hero--portrait { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; }
+  .km-entity__hero--portrait .km-entity__img { aspect-ratio: 4 / 5; }
+}
+@media (max-width: 640px) {
+  .km-entity__hero--wide { inline-size: 100%; }
+  .km-entity__hero--wide .km-entity__img { border-radius: 0; }
+  .km-entity__hero--wide .km-entity__intro { padding-inline: var(--km-gap); }
+  .km-entity__hero--portrait .km-entity__img { aspect-ratio: 4 / 5; max-block-size: 70svh; }
+}
+
+.km-entity__grid { display: grid; gap: var(--km-s4); padding-block: var(--km-s4) 0; align-items: start; }
+@media (min-width: 900px) { .km-entity__grid { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); } }
+.km-entity__main { min-inline-size: 0; }
+.km-entity__main :where(h2, h3) { font-weight: 800; }
+.km-entity__main .hm-page-body { max-inline-size: none; padding: 0; }
+.km-entity__main .hm-prose { color: var(--hm-text); }
+.km-entity__main figure { margin: var(--km-s3) 0; }
+.km-entity__main :where(img) { max-inline-size: 100%; block-size: auto; border-radius: var(--hm-radius-md); }
+.km-entity__side { display: grid; gap: var(--km-s2); }
+.km-entity__cta { margin: 0; display: flex; flex-wrap: wrap; gap: .6rem; }
+.km-entity__quick { margin: 0 0 var(--km-s3); }
+@media (min-width: 900px) { .km-entity__quick { display: none; } }
+.km-entity__social { margin: 0; }
+
+.km-facts { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 var(--km-s3); padding: 0; list-style: none; }
+.km-facts li { padding: .35em .9em; border-radius: var(--km-pill); background: var(--km-surface); border: 1px solid var(--km-line); font-size: var(--km-fs-sm); font-weight: 600; }
+
+.km-bring { padding: var(--km-s3); border: 1px solid var(--km-line); border-radius: var(--hm-radius-md); background: var(--km-surface); }
+.km-bring h2 { margin: 0 0 .75rem; font-size: var(--km-fs-lg); }
+.km-checklist { margin: 0; padding: 0; list-style: none; display: grid; gap: .5rem; }
+.km-checklist li { padding-inline-start: 1.6rem; position: relative; }
+.km-checklist li::before { content: ""; position: absolute; inset-inline-start: .1rem; top: .45em; inline-size: .8rem; block-size: .45rem; border-inline-start: 2px solid var(--km-primary-ink); border-block-end: 2px solid var(--km-primary-ink); transform: rotate(-45deg); }
+.km-chips { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: .5rem; }
+.km-chips li { padding: .3em .85em; border-radius: var(--km-pill); background: var(--hm-bg); border: 1px solid var(--km-line); font-size: var(--km-fs-sm); font-weight: 600; }
+
+.km-gallery { display: grid; gap: var(--km-s2); grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr)); margin-block-start: var(--km-s3); }
+.km-gallery img { inline-size: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+
+/* plugin lines: spacing only here, colours with the other .cb styles */
+.km-entity .cb-upcoming, .km-entity .cb-teaches { margin-block: 0 var(--km-s3); }
+.km-gallery:empty { display: none; }

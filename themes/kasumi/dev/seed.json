@@ -1,0 +1,1527 @@
+{
+  "owner": {
+    "email": "owner@example.com",
+    "name": "Maya Brandt",
+    "password": "theme-dev-password"
+  },
+  "site": {
+    "name": "Fernhill Studio",
+    "tagline": "Reformer pilates and yoga in two calm rooms",
+    "colour": "#1f3a2e"
+  },
+  "media": [
+    {
+      "name": "hero.png",
+      "w": 1600,
+      "h": 1000,
+      "colours": [
+        "#4f6b5a",
+        "#f3ece2",
+        "#c98b6b"
+      ],
+      "style": "arcs"
+    },
+    {
+      "name": "studio-1.png",
+      "w": 1600,
+      "h": 1000,
+      "colours": [
+        "#f3ece2",
+        "#4f6b5a",
+        "#2f3b34"
+      ],
+      "style": "stripes"
+    },
+    {
+      "name": "studio-2.png",
+      "w": 1600,
+      "h": 1000,
+      "colours": [
+        "#c98b6b",
+        "#f3ece2",
+        "#4f6b5a"
+      ],
+      "style": "grid"
+    },
+    {
+      "name": "class-reformer-foundations.png",
+      "w": 1200,
+      "h": 900,
+      "colours": [
+        "#4f6b5a",
+        "#f3ece2",
+        "#c98b6b"
+      ],
+      "style": "stripes"
+    },
+    {
+      "name": "class-reformer-strength.png",
+      "w": 1200,
+      "h": 900,
+      "colours": [
+        "#f3ece2",
+        "#4f6b5a",
+        "#2f3b34"
+      ],
+      "style": "dots"
+    },
+    {
+      "name": "class-mat-pilates.png",
+      "w": 1200,
+      "h": 900,
+      "colours": [
+        "#c98b6b",
+        "#f3ece2",
+        "#4f6b5a"
+      ],
+      "style": "grid"
+    },
+    {
+      "name": "class-slow-flow-yoga.png",
+      "w": 1200,
+      "h": 900,
+      "colours": [
+        "#4f6b5a",
+        "#f3ece2",
+        "#c98b6b"
+      ],
+      "style": "arcs"
+    },
+    {
+      "name": "class-vinyasa.png",
+      "w": 1200,
+      "h": 900,
+      "colours": [
+        "#c98b6b",
+        "#f3ece2",
+        "#4f6b5a"
+      ],
+      "style": "stripes"
+    },
+    {
+      "name": "class-barre.png",
+      "w": 1200,
+      "h": 900,
+      "colours": [
+        "#f3ece2",
+        "#4f6b5a",
+        "#2f3b34"
+      ],
+      "style": "dots"
+    },
+    {
+      "name": "class-yin.png",
+      "w": 1200,
+      "h": 900,
+      "colours": [
+        "#4f6b5a",
+        "#f3ece2",
+        "#c98b6b"
+      ],
+      "style": "grid"
+    },
+    {
+      "name": "maya-brandt.png",
+      "w": 800,
+      "h": 800,
+      "colours": [
+        "#4f6b5a",
+        "#f3ece2",
+        "#c98b6b"
+      ],
+      "style": "dots"
+    },
+    {
+      "name": "tom-ruiz.png",
+      "w": 800,
+      "h": 800,
+      "colours": [
+        "#f3ece2",
+        "#4f6b5a",
+        "#2f3b34"
+      ],
+      "style": "arcs"
+    },
+    {
+      "name": "ines-okafor.png",
+      "w": 800,
+      "h": 800,
+      "colours": [
+        "#c98b6b",
+        "#f3ece2",
+        "#4f6b5a"
+      ],
+      "style": "dots"
+    },
+    {
+      "name": "kai-lindqvist.png",
+      "w": 800,
+      "h": 800,
+      "colours": [
+        "#4f6b5a",
+        "#f3ece2",
+        "#c98b6b"
+      ],
+      "style": "arcs"
+    },
+    {
+      "name": "location.png",
+      "w": 1200,
+      "h": 900,
+      "colours": [
+        "#f3ece2",
+        "#4f6b5a",
+        "#2f3b34"
+      ],
+      "style": "grid"
+    }
+  ],
+  "schemas": [
+    {
+      "slug": "class",
+      "name": "Classes",
+      "like": "post",
+      "schema": {
+        "type": "object",
+        "title": "Class",
+        "description": "A class on the timetable, linked from sessions.",
+        "properties": {
+          "summary": {
+            "type": "string",
+            "title": "Summary",
+            "x-hm-field": "plaintext"
+          },
+          "duration_minutes": {
+            "type": "integer",
+            "title": "Length (minutes)",
+            "minimum": 5,
+            "maximum": 480,
+            "default": 50
+          },
+          "level": {
+            "type": "string",
+            "title": "Level",
+            "enum": [
+              "All levels",
+              "Beginner",
+              "Intermediate",
+              "Advanced"
+            ],
+            "default": "All levels"
+          },
+          "intensity": {
+            "type": "integer",
+            "title": "Intensity",
+            "description": "1 gentle, 2 moderate, 3 strong.",
+            "minimum": 1,
+            "maximum": 3,
+            "default": 2
+          },
+          "category": {
+            "type": "string",
+            "title": "Category",
+            "description": "Products that apply to a category match this text.",
+            "x-hm-field": "plaintext"
+          },
+          "what_to_bring": {
+            "type": "array",
+            "title": "What to bring",
+            "items": {
+              "type": "string"
+            },
+            "x-hm-field": "lines"
+          },
+          "gallery": {
+            "type": "array",
+            "title": "Gallery",
+            "items": {
+              "type": "string",
+              "x-hm-field": "image"
+            },
+            "maxItems": 12
+          }
+        },
+        "required": [
+          "duration_minutes"
+        ],
+        "x-hm-order": [
+          "summary",
+          "duration_minutes",
+          "level",
+          "intensity",
+          "category",
+          "what_to_bring",
+          "gallery"
+        ]
+      },
+      "settings": {
+        "url_pattern": "/classes/{slug}",
+        "archive_path": "/classes"
+      }
+    },
+    {
+      "slug": "instructor",
+      "name": "Instructors",
+      "like": "post",
+      "schema": {
+        "type": "object",
+        "title": "Instructor",
+        "description": "A person who teaches classes.",
+        "properties": {
+          "photo": {
+            "type": "string",
+            "title": "Photo",
+            "x-hm-field": "image"
+          },
+          "role": {
+            "type": "string",
+            "title": "Role",
+            "x-hm-field": "plaintext"
+          },
+          "short_bio": {
+            "type": "string",
+            "title": "Short bio",
+            "x-hm-field": "plaintext"
+          },
+          "specialties": {
+            "type": "array",
+            "title": "Specialties",
+            "items": {
+              "type": "string"
+            },
+            "x-hm-field": "lines"
+          },
+          "instagram": {
+            "type": "string",
+            "title": "Instagram",
+            "format": "uri",
+            "pattern": "^$|^https://(www\\.)?instagram\\.com/[A-Za-z0-9._]{1,30}/?$"
+          }
+        },
+        "x-hm-order": [
+          "photo",
+          "role",
+          "short_bio",
+          "specialties",
+          "instagram"
+        ]
+      },
+      "settings": {
+        "url_pattern": "/team/{slug}",
+        "archive_path": "/team"
+      }
+    },
+    {
+      "slug": "class-booking-page",
+      "name": "Booking pages",
+      "like": "post",
+      "schema": {
+        "type": "object",
+        "properties": {}
+      },
+      "settings": {
+        "url_pattern": "/{path}"
+      }
+    }
+  ],
+  "pages": [
+    {
+      "home": true,
+      "name": "Home",
+      "sections": [
+        {
+          "id": "offer",
+          "type": "intro_offer",
+          "content": {
+            "eyebrow": "New here?",
+            "heading": "Your first three classes, EUR 39",
+            "text": "Small classes, clear teaching, two calm rooms. Beginners welcome.",
+            "price": "EUR 39",
+            "image": "{{media:hero.png}}",
+            "imageAlt": "",
+            "ctaLabel": "Start here",
+            "ctaUrl": "/new-here",
+            "secondaryLabel": "See the schedule",
+            "secondaryUrl": "/schedule"
+          }
+        },
+        {
+          "id": "today",
+          "type": "class_today",
+          "content": {
+            "title": "Today"
+          }
+        },
+        {
+          "id": "classes",
+          "type": "class_cards",
+          "content": {
+            "eyebrow": "Classes",
+            "heading": "Find your class",
+            "linkLabel": "All classes",
+            "linkUrl": "/classes",
+            "limit": 6
+          }
+        },
+        {
+          "id": "team",
+          "type": "team_cards",
+          "content": {
+            "eyebrow": "Team",
+            "heading": "Who teaches",
+            "linkLabel": "Meet the team",
+            "linkUrl": "/team",
+            "limit": 4
+          }
+        },
+        {
+          "id": "reviews",
+          "type": "testimonials",
+          "content": {
+            "heading": "What members say",
+            "variant": "grid",
+            "testimonials": [
+              {
+                "quote": "Three classes in and I'm hooked. The teachers notice everything and never make you feel behind.",
+                "name": "Lea V.",
+                "title": "Member since spring",
+                "rating": 5
+              },
+              {
+                "quote": "Twelve people at most on the reformers, so someone always adjusts my form. My back has not felt this good in years.",
+                "name": "Omar D.",
+                "title": "Reformer Strength",
+                "rating": 5
+              },
+              {
+                "quote": "Yin on a Thursday evening is the best hour of my week.",
+                "name": "Hannah P.",
+                "title": "Member",
+                "rating": 5
+              }
+            ]
+          }
+        },
+        {
+          "id": "faq",
+          "type": "faq",
+          "content": {
+            "heading": "Questions we hear often",
+            "variant": "accordion",
+            "faqs": [
+              {
+                "question": "Do I need experience?",
+                "answer": "<p>Not at all. Foundations and Slow Flow are made for first classes, and we show you the equipment before you start.</p>"
+              },
+              {
+                "question": "What should I wear?",
+                "answer": "<p>Something you can move in, and grip socks for the reformer. You can buy socks at the desk.</p>"
+              },
+              {
+                "question": "Can I cancel a booking?",
+                "answer": "<p>Yes, up to 12 hours before the class. After that the class is used from your pack.</p>"
+              },
+              {
+                "question": "Do you have showers?",
+                "answer": "<p>We have two changing rooms and a shower, but no towels. Bring your own.</p>"
+              }
+            ]
+          }
+        },
+        {
+          "id": "visit",
+          "type": "contact_info",
+          "content": {
+            "heading": "Visit us",
+            "variant": "card",
+            "address": {
+              "street": "4 Orchard Lane",
+              "city": "Fernhill",
+              "postal_code": "00000",
+              "country": "France"
+            },
+            "phone": "+33 1 99 00 00 00",
+            "email": "hello@example.com",
+            "hours": [
+              {
+                "day": "Monday to Friday",
+                "open": "06:30",
+                "close": "20:30"
+              },
+              {
+                "day": "Saturday and Sunday",
+                "open": "08:00",
+                "close": "13:00"
+              }
+            ]
+          }
+        },
+        {
+          "id": "cta",
+          "type": "cta",
+          "content": {
+            "headline": "Ready for a first class?",
+            "subheadline": "<p>Three classes for €39, to find out what suits you.</p>",
+            "buttonText": "See the schedule",
+            "buttonUrl": "/schedule",
+            "backgroundStyle": "dark"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "classes",
+      "name": "Classes",
+      "description": "Seven classes in two rooms.",
+      "sections": [
+        {
+          "id": "hero",
+          "type": "hero",
+          "content": {
+            "headline": "Seven classes, two rooms",
+            "eyebrow": "Classes",
+            "subheadline": "<p>Reformers in Studio 1, mats in Studio 2. Reformer classes are capped at twelve people, mat classes at twenty.</p>"
+          }
+        },
+        {
+          "id": "all-classes",
+          "type": "features",
+          "content": {
+            "eyebrow": "Classes",
+            "heading": "Pick a class",
+            "variant": "cards",
+            "columns": 3,
+            "features": [
+              {
+                "title": "Reformer Foundations",
+                "description": "50 min · Studio 1 · Beginner",
+                "badge": "Reformer",
+                "link": "/classes/reformer-foundations",
+                "linkText": "About the class"
+              },
+              {
+                "title": "Reformer Strength",
+                "description": "50 min · Studio 1 · Intermediate",
+                "badge": "Reformer",
+                "link": "/classes/reformer-strength",
+                "linkText": "About the class"
+              },
+              {
+                "title": "Mat Pilates",
+                "description": "50 min · Studio 2 · All levels",
+                "badge": "Mat",
+                "link": "/classes/mat-pilates",
+                "linkText": "About the class"
+              },
+              {
+                "title": "Slow Flow Yoga",
+                "description": "60 min · Studio 2 · All levels",
+                "badge": "Yoga",
+                "link": "/classes/slow-flow-yoga",
+                "linkText": "About the class"
+              },
+              {
+                "title": "Vinyasa",
+                "description": "60 min · Studio 2 · Intermediate",
+                "badge": "Yoga",
+                "link": "/classes/vinyasa",
+                "linkText": "About the class"
+              },
+              {
+                "title": "Barre",
+                "description": "45 min · Studio 2 · All levels",
+                "badge": "Mat",
+                "link": "/classes/barre",
+                "linkText": "About the class"
+              },
+              {
+                "title": "Yin",
+                "description": "75 min · Studio 2 · All levels",
+                "badge": "Yoga",
+                "link": "/classes/yin",
+                "linkText": "About the class"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "pricing",
+      "name": "Pricing",
+      "description": "Prices for classes, packs and memberships.",
+      "sections": [
+        {
+          "id": "hero",
+          "type": "hero",
+          "content": {
+            "headline": "Simple prices",
+            "eyebrow": "Pricing",
+            "subheadline": "<p>No joining fee. Packs last six months, memberships can be paused.</p>"
+          }
+        },
+        {
+          "id": "prices",
+          "type": "pricing",
+          "content": {
+            "heading": "Ways to book",
+            "subheading": "All prices in euros, tax included.",
+            "variant": "cards",
+            "tiers": [
+              {
+                "name": "Intro",
+                "price": "39",
+                "currency": "€",
+                "billingPeriod": "3 classes",
+                "description": "For your first weeks. One per person.",
+                "features": [
+                  "Any three classes",
+                  "Valid for 30 days",
+                  "Grip socks included"
+                ],
+                "ctaText": "Start with the intro",
+                "ctaLink": "/new-here"
+              },
+              {
+                "name": "Drop-in",
+                "price": "18",
+                "currency": "€",
+                "billingPeriod": "per class",
+                "description": "One class, when you want it.",
+                "features": [
+                  "Any class",
+                  "Book up to 14 days ahead"
+                ],
+                "ctaText": "See the schedule",
+                "ctaLink": "/schedule"
+              },
+              {
+                "name": "10-class pack",
+                "price": "150",
+                "currency": "€",
+                "billingPeriod": "10 classes",
+                "description": "Our most popular way to book.",
+                "features": [
+                  "Any class",
+                  "Valid for six months",
+                  "Share with a friend"
+                ],
+                "ctaText": "Book a class",
+                "ctaLink": "/book",
+                "isPopular": true,
+                "badgeText": "Popular"
+              },
+              {
+                "name": "Unlimited",
+                "price": "129",
+                "currency": "€",
+                "billingPeriod": "per month",
+                "description": "As many classes as you like.",
+                "features": [
+                  "Any class",
+                  "Pause for up to two months",
+                  "Cancel with 30 days' notice"
+                ],
+                "ctaText": "Book a class",
+                "ctaLink": "/book"
+              }
+            ]
+          }
+        },
+        {
+          "id": "faq",
+          "type": "faq",
+          "content": {
+            "heading": "Questions we hear often",
+            "variant": "accordion",
+            "faqs": [
+              {
+                "question": "Do packs expire?",
+                "answer": "<p>Yes, after six months. If you are ill or away, write to us and we will extend it.</p>"
+              },
+              {
+                "question": "Can I share a pack?",
+                "answer": "<p>Yes. Anyone you book in can use a class from your pack.</p>"
+              },
+              {
+                "question": "Is there a student price?",
+                "answer": "<p>Not yet. Ask at the desk about off-peak classes.</p>"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "new-here",
+      "name": "New here?",
+      "description": "What to expect at your first class.",
+      "sections": [
+        {
+          "id": "hero",
+          "type": "hero",
+          "content": {
+            "headline": "New here? 3 classes for €39",
+            "eyebrow": "Welcome",
+            "subheadline": "<p>A gentle way to find out what suits you.</p>"
+          }
+        },
+        {
+          "id": "steps",
+          "type": "process_steps",
+          "content": {
+            "eyebrow": "Your first week",
+            "heading": "What happens",
+            "layout": "list",
+            "steps": [
+              {
+                "number": "01",
+                "title": "Pick a class",
+                "description": "Reformer Foundations and Slow Flow Yoga are made for first classes."
+              },
+              {
+                "number": "02",
+                "title": "Book your place",
+                "description": "Choose a time on the schedule. We keep classes small, so book a few days ahead."
+              },
+              {
+                "number": "03",
+                "title": "Arrive ten minutes early",
+                "description": "We show you the room and set up the equipment for your height."
+              },
+              {
+                "number": "04",
+                "title": "Move",
+                "description": "Tell the teacher about injuries or worries. They will give you options."
+              }
+            ]
+          }
+        },
+        {
+          "id": "faq",
+          "type": "faq",
+          "content": {
+            "heading": "Questions we hear often",
+            "variant": "accordion",
+            "faqs": [
+              {
+                "question": "Do I need experience?",
+                "answer": "<p>Not at all. Foundations and Slow Flow are made for first classes, and we show you the equipment before you start.</p>"
+              },
+              {
+                "question": "What should I wear?",
+                "answer": "<p>Something you can move in, and grip socks for the reformer. You can buy socks at the desk.</p>"
+              },
+              {
+                "question": "Can I cancel a booking?",
+                "answer": "<p>Yes, up to 12 hours before the class. After that the class is used from your pack.</p>"
+              },
+              {
+                "question": "Do you have showers?",
+                "answer": "<p>We have two changing rooms and a shower, but no towels. Bring your own.</p>"
+              }
+            ]
+          }
+        },
+        {
+          "id": "cta",
+          "type": "cta",
+          "content": {
+            "headline": "Ready when you are",
+            "subheadline": "<p>Three classes for €39, valid for 30 days.</p>",
+            "buttonText": "Book a class",
+            "buttonUrl": "/book",
+            "backgroundStyle": "dark"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "team",
+      "name": "Team",
+      "description": "The teachers at Fernhill Studio.",
+      "sections": [
+        {
+          "id": "hero",
+          "type": "hero",
+          "content": {
+            "headline": "Meet the teachers",
+            "eyebrow": "Team",
+            "subheadline": "<p>Four teachers, each with a different way of looking after a room.</p>"
+          }
+        },
+        {
+          "id": "teachers",
+          "type": "team",
+          "content": {
+            "heading": "The teachers",
+            "variant": "cards",
+            "columns": 4,
+            "showBios": true,
+            "members": [
+              {
+                "name": "Maya Brandt",
+                "title": "Founder and lead teacher",
+                "photo": "{{media:maya-brandt.png}}",
+                "bio": "Maya opened Fernhill after ten years of teaching and still leads the foundations classes. She likes clear cues and a room that is quiet enough to hear yourself breathe."
+              },
+              {
+                "name": "Tom Ruiz",
+                "title": "Reformer teacher",
+                "photo": "{{media:tom-ruiz.png}}",
+                "bio": "Tom teaches the strength classes. He came to pilates from rowing and is patient with anyone returning after an injury."
+              },
+              {
+                "name": "Ines Okafor",
+                "title": "Yoga teacher",
+                "photo": "{{media:ines-okafor.png}}",
+                "bio": "Ines leads the slower yoga classes, with a lot of attention to breath and a good playlist for the last five minutes."
+              },
+              {
+                "name": "Kai Lindqvist",
+                "title": "Yoga and barre teacher",
+                "photo": "{{media:kai-lindqvist.png}}",
+                "bio": "Kai teaches the energetic classes and keeps them playful. Expect plenty of balance work."
+              }
+            ]
+          }
+        },
+        {
+          "id": "profiles",
+          "type": "features",
+          "content": {
+            "eyebrow": "Profiles",
+            "heading": "Read more",
+            "variant": "cards",
+            "columns": 4,
+            "features": [
+              {
+                "title": "Maya Brandt",
+                "description": "Founder and lead teacher",
+                "link": "/team/maya-brandt",
+                "linkText": "About Maya"
+              },
+              {
+                "title": "Tom Ruiz",
+                "description": "Reformer teacher",
+                "link": "/team/tom-ruiz",
+                "linkText": "About Tom"
+              },
+              {
+                "title": "Ines Okafor",
+                "description": "Yoga teacher",
+                "link": "/team/ines-okafor",
+                "linkText": "About Ines"
+              },
+              {
+                "title": "Kai Lindqvist",
+                "description": "Yoga and barre teacher",
+                "link": "/team/kai-lindqvist",
+                "linkText": "About Kai"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "private-sessions",
+      "name": "Private sessions",
+      "description": "One-to-one and small group sessions.",
+      "sections": [
+        {
+          "id": "hero",
+          "type": "hero",
+          "content": {
+            "headline": "Private sessions",
+            "eyebrow": "One to one",
+            "subheadline": "<p>A teacher, a room and an hour for you or a small group.</p>"
+          }
+        },
+        {
+          "id": "options",
+          "type": "features",
+          "content": {
+            "heading": "Ways to book privately",
+            "variant": "cards",
+            "columns": 3,
+            "features": [
+              {
+                "title": "One to one",
+                "description": "€70 for 55 minutes, on the reformer or the mat."
+              },
+              {
+                "title": "Two or three people",
+                "description": "€95 for 55 minutes. Good for friends or a post-natal group."
+              },
+              {
+                "title": "Studio hire",
+                "description": "A whole room for your own teacher, by the hour outside class times."
+              }
+            ]
+          }
+        },
+        {
+          "id": "cta",
+          "type": "cta",
+          "content": {
+            "headline": "Tell us what you need",
+            "subheadline": "<p>Write to us and we will suggest a teacher and a time.</p>",
+            "buttonText": "Get in touch",
+            "buttonUrl": "/contact",
+            "backgroundStyle": "dark"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "waiver",
+      "name": "Waiver",
+      "description": "The health and liability waiver.",
+      "content": "<p><strong>This is sample text; have a lawyer check this before you use it.</strong></p><h2>Health declaration</h2><p>By booking you confirm that you are fit to exercise, or have asked a doctor. Tell your teacher before class about injuries, pregnancy or anything else we should know.</p><h2>Taking part</h2><p>You take part at your own risk and may stop or change any movement at any time. Our teachers will always offer an easier option.</p>"
+    },
+    {
+      "slug": "about",
+      "name": "About",
+      "description": "The story of Fernhill Studio.",
+      "sections": [
+        {
+          "id": "hero",
+          "type": "hero",
+          "content": {
+            "headline": "A small studio on purpose",
+            "eyebrow": "About",
+            "subheadline": "<p>Two rooms, twelve reformers, twenty mats and teachers you get to know.</p>"
+          }
+        },
+        {
+          "id": "studio-one",
+          "type": "overview",
+          "content": {
+            "eyebrow": "Studio 1",
+            "headline": "Twelve reformers",
+            "body": "<p>The reformer room is warm, bright and a little bit hushed. Every machine is serviced each month and set up for you before class.</p>",
+            "image": "{{media:studio-1.png}}"
+          }
+        },
+        {
+          "id": "studio-two",
+          "type": "overview",
+          "content": {
+            "eyebrow": "Studio 2",
+            "headline": "Twenty mats",
+            "body": "<p>The second room has a sprung floor, a barre along one wall and enough bolsters and blocks for yin.</p>",
+            "image": "{{media:studio-2.png}}"
+          }
+        },
+        {
+          "id": "numbers",
+          "type": "stats",
+          "content": {
+            "heading": "Fernhill in numbers",
+            "variant": "bordered",
+            "columns": 3,
+            "stats": [
+              {
+                "value": "2",
+                "label": "rooms"
+              },
+              {
+                "value": "7",
+                "label": "classes"
+              },
+              {
+                "value": "12",
+                "label": "people at most per reformer class"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "location",
+      "name": "Location",
+      "description": "Where to find Fernhill Studio.",
+      "sections": [
+        {
+          "id": "hero",
+          "type": "hero",
+          "content": {
+            "headline": "Finding Fernhill",
+            "eyebrow": "Location"
+          }
+        },
+        {
+          "id": "directions",
+          "type": "content",
+          "content": {
+            "layout": "stack",
+            "body": "<p>4 Orchard Lane, Fernhill. We are a five-minute walk from the market square. There is bike parking in the courtyard and a bus stop at the corner.</p><p>The door is the green one on the left. Ring the bell if you arrive before the teacher opens.</p>"
+          }
+        },
+        {
+          "id": "the-door",
+          "type": "overview",
+          "content": {
+            "eyebrow": "The building",
+            "headline": "The green door on Orchard Lane",
+            "body": "<p>Look for the green door between the bakery and the bike shop.</p>",
+            "image": "{{media:location.png}}",
+            "imageAlt": "Illustration of the Fernhill Studio street entrance"
+          }
+        },
+        {
+          "id": "find-us",
+          "type": "contact_info",
+          "content": {
+            "heading": "Visit us",
+            "variant": "card",
+            "address": {
+              "street": "4 Orchard Lane",
+              "city": "Fernhill",
+              "postal_code": "00000",
+              "country": "France"
+            },
+            "phone": "+33 1 99 00 00 00",
+            "email": "hello@example.com",
+            "hours": [
+              {
+                "day": "Monday to Friday",
+                "open": "06:30",
+                "close": "20:30"
+              },
+              {
+                "day": "Saturday and Sunday",
+                "open": "08:00",
+                "close": "13:00"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "faq",
+      "name": "FAQ",
+      "description": "Answers to common questions.",
+      "sections": [
+        {
+          "id": "hero",
+          "type": "hero",
+          "content": {
+            "headline": "Questions and answers",
+            "eyebrow": "FAQ"
+          }
+        },
+        {
+          "id": "questions",
+          "type": "faq",
+          "content": {
+            "heading": "Questions we hear often",
+            "variant": "accordion",
+            "faqs": [
+              {
+                "question": "Do I need experience?",
+                "answer": "<p>Not at all. Foundations and Slow Flow are made for first classes, and we show you the equipment before you start.</p>"
+              },
+              {
+                "question": "What should I wear?",
+                "answer": "<p>Something you can move in, and grip socks for the reformer. You can buy socks at the desk.</p>"
+              },
+              {
+                "question": "Can I cancel a booking?",
+                "answer": "<p>Yes, up to 12 hours before the class. After that the class is used from your pack.</p>"
+              },
+              {
+                "question": "Do you have showers?",
+                "answer": "<p>We have two changing rooms and a shower, but no towels. Bring your own.</p>"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "policies",
+      "name": "Policies",
+      "description": "Cancellation, late arrival and house rules.",
+      "content": "<p><strong>This is sample text; have a lawyer check this before you use it.</strong></p><h2>Cancelling</h2><p>You can cancel up to 12 hours before a class. After that the class is taken from your pack or charged at the drop-in price.</p><h2>Late arrival</h2><p>The door closes five minutes after the start so the class is not disturbed. We cannot admit you after that.</p><h2>House rules</h2><p>Phones on silent, shoes at the door and a wipe-down for the equipment you used.</p>"
+    },
+    {
+      "slug": "contact",
+      "name": "Contact",
+      "description": "Get in touch with the studio.",
+      "sections": [
+        {
+          "id": "hero",
+          "type": "hero",
+          "content": {
+            "headline": "Say hello",
+            "eyebrow": "Contact",
+            "subheadline": "<p>Questions about classes, private sessions or your first visit? Write or call.</p>"
+          }
+        },
+        {
+          "id": "details",
+          "type": "contact_info",
+          "content": {
+            "heading": "Visit us",
+            "variant": "card",
+            "address": {
+              "street": "4 Orchard Lane",
+              "city": "Fernhill",
+              "postal_code": "00000",
+              "country": "France"
+            },
+            "phone": "+33 1 99 00 00 00",
+            "email": "hello@example.com",
+            "hours": [
+              {
+                "day": "Monday to Friday",
+                "open": "06:30",
+                "close": "20:30"
+              },
+              {
+                "day": "Saturday and Sunday",
+                "open": "08:00",
+                "close": "13:00"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "privacy",
+      "name": "Privacy",
+      "description": "How we handle your data.",
+      "content": "<p><strong>This is sample text; have a lawyer check this before you use it.</strong></p><h2>What we keep</h2><p>We keep your name, email and booking history so we can run your classes. We do not sell or share them for advertising.</p><h2>Your rights</h2><p>You can ask to see, correct or delete your data at any time by writing to hello@example.com.</p>"
+    }
+  ],
+  "entries": {
+    "class": [
+      {
+        "name": "Reformer Foundations",
+        "slug": "reformer-foundations",
+        "days_ago": 20,
+        "excerpt": "50 min · Studio 1 · Beginner · from €18",
+        "featured_image": "{{media:class-reformer-foundations.png}}",
+        "content": "<p>Your first weeks on the reformer: set-up, breath and the basic order of a class.</p><p>The class runs 50 minutes in Studio 1 (reformers). Arrive ten minutes early the first time so we can show you the room.</p><h2>What to bring</h2><ul><li>Grip socks</li><li>Water bottle</li></ul><figure><img src=\"{{media:studio-1.png}}\" alt=\"An abstract pattern standing in for the studio\"></figure>",
+        "attributes": {
+          "summary": "Your first weeks on the reformer: set-up, breath and the basic order of a class.",
+          "duration_minutes": 50,
+          "level": "Beginner",
+          "intensity": 1,
+          "category": "Reformer",
+          "what_to_bring": [
+            "Grip socks",
+            "Water bottle"
+          ],
+          "gallery": [
+            "{{media:studio-1.png}}"
+          ]
+        }
+      },
+      {
+        "name": "Reformer Strength",
+        "slug": "reformer-strength",
+        "days_ago": 19,
+        "excerpt": "50 min · Studio 1 · Intermediate · from €18",
+        "featured_image": "{{media:class-reformer-strength.png}}",
+        "content": "<p>A faster, heavier reformer class with longer holds and less rest between sets.</p><p>The class runs 50 minutes in Studio 1 (reformers). Arrive ten minutes early the first time so we can show you the room.</p><h2>What to bring</h2><ul><li>Grip socks</li><li>Water bottle</li></ul><figure><img src=\"{{media:studio-1.png}}\" alt=\"An abstract pattern standing in for the studio\"></figure>",
+        "attributes": {
+          "summary": "A faster, heavier reformer class with longer holds and less rest between sets.",
+          "duration_minutes": 50,
+          "level": "Intermediate",
+          "intensity": 3,
+          "category": "Reformer",
+          "what_to_bring": [
+            "Grip socks",
+            "Water bottle"
+          ],
+          "gallery": [
+            "{{media:studio-1.png}}"
+          ]
+        }
+      },
+      {
+        "name": "Mat Pilates",
+        "slug": "mat-pilates",
+        "days_ago": 18,
+        "excerpt": "50 min · Studio 2 · All levels · from €18",
+        "featured_image": "{{media:class-mat-pilates.png}}",
+        "content": "<p>Classic mat work: a steady, precise class for the deep core, hips and back.</p><p>The class runs 50 minutes in Studio 2 (mats). Arrive ten minutes early the first time so we can show you the room.</p><h2>What to bring</h2><ul><li>Water bottle</li><li>A small towel</li></ul><figure><img src=\"{{media:studio-2.png}}\" alt=\"An abstract pattern standing in for the studio\"></figure>",
+        "attributes": {
+          "summary": "Classic mat work: a steady, precise class for the deep core, hips and back.",
+          "duration_minutes": 50,
+          "level": "All levels",
+          "intensity": 2,
+          "category": "Mat",
+          "what_to_bring": [
+            "Water bottle",
+            "A small towel"
+          ],
+          "gallery": [
+            "{{media:studio-2.png}}"
+          ]
+        }
+      },
+      {
+        "name": "Slow Flow Yoga",
+        "slug": "slow-flow-yoga",
+        "days_ago": 17,
+        "excerpt": "60 min · Studio 2 · All levels · from €18",
+        "featured_image": "{{media:class-slow-flow-yoga.png}}",
+        "content": "<p>Long, gentle flows linked to the breath, with time to settle at the end.</p><p>The class runs 60 minutes in Studio 2 (mats). Arrive ten minutes early the first time so we can show you the room.</p><h2>What to bring</h2><ul><li>Water bottle</li><li>Comfortable clothes</li></ul><figure><img src=\"{{media:studio-2.png}}\" alt=\"An abstract pattern standing in for the studio\"></figure>",
+        "attributes": {
+          "summary": "Long, gentle flows linked to the breath, with time to settle at the end.",
+          "duration_minutes": 60,
+          "level": "All levels",
+          "intensity": 1,
+          "category": "Yoga",
+          "what_to_bring": [
+            "Water bottle",
+            "Comfortable clothes"
+          ],
+          "gallery": [
+            "{{media:studio-2.png}}"
+          ]
+        }
+      },
+      {
+        "name": "Vinyasa",
+        "slug": "vinyasa",
+        "days_ago": 16,
+        "excerpt": "60 min · Studio 2 · Intermediate · from €18",
+        "featured_image": "{{media:class-vinyasa.png}}",
+        "content": "<p>A strong, continuous flow that builds heat, balance and stamina.</p><p>The class runs 60 minutes in Studio 2 (mats). Arrive ten minutes early the first time so we can show you the room.</p><h2>What to bring</h2><ul><li>Water bottle</li><li>Comfortable clothes</li></ul><figure><img src=\"{{media:studio-2.png}}\" alt=\"An abstract pattern standing in for the studio\"></figure>",
+        "attributes": {
+          "summary": "A strong, continuous flow that builds heat, balance and stamina.",
+          "duration_minutes": 60,
+          "level": "Intermediate",
+          "intensity": 3,
+          "category": "Yoga",
+          "what_to_bring": [
+            "Water bottle",
+            "Comfortable clothes"
+          ],
+          "gallery": [
+            "{{media:studio-2.png}}"
+          ]
+        }
+      },
+      {
+        "name": "Barre",
+        "slug": "barre",
+        "days_ago": 15,
+        "excerpt": "45 min · Studio 2 · All levels · from €18",
+        "featured_image": "{{media:class-barre.png}}",
+        "content": "<p>Small, controlled movements at the barre for legs, seat and posture.</p><p>The class runs 45 minutes in Studio 2 (mats). Arrive ten minutes early the first time so we can show you the room.</p><h2>What to bring</h2><ul><li>Water bottle</li><li>A small towel</li></ul><figure><img src=\"{{media:studio-2.png}}\" alt=\"An abstract pattern standing in for the studio\"></figure>",
+        "attributes": {
+          "summary": "Small, controlled movements at the barre for legs, seat and posture.",
+          "duration_minutes": 45,
+          "level": "All levels",
+          "intensity": 2,
+          "category": "Mat",
+          "what_to_bring": [
+            "Water bottle",
+            "A small towel"
+          ],
+          "gallery": [
+            "{{media:studio-2.png}}"
+          ]
+        }
+      },
+      {
+        "name": "Yin",
+        "slug": "yin",
+        "days_ago": 14,
+        "excerpt": "75 min · Studio 2 · All levels · from €18",
+        "featured_image": "{{media:class-yin.png}}",
+        "content": "<p>Quiet floor poses held for minutes, with bolsters and blankets. An evening wind-down.</p><p>The class runs 75 minutes in Studio 2 (mats). Arrive ten minutes early the first time so we can show you the room.</p><h2>What to bring</h2><ul><li>Water bottle</li><li>Comfortable clothes</li></ul><figure><img src=\"{{media:studio-2.png}}\" alt=\"An abstract pattern standing in for the studio\"></figure>",
+        "attributes": {
+          "summary": "Quiet floor poses held for minutes, with bolsters and blankets. An evening wind-down.",
+          "duration_minutes": 75,
+          "level": "All levels",
+          "intensity": 1,
+          "category": "Yoga",
+          "what_to_bring": [
+            "Water bottle",
+            "Comfortable clothes"
+          ],
+          "gallery": [
+            "{{media:studio-2.png}}"
+          ]
+        }
+      }
+    ],
+    "instructor": [
+      {
+        "name": "Maya Brandt",
+        "slug": "maya-brandt",
+        "days_ago": 30,
+        "excerpt": "Founder and lead teacher · Reformer, Mat pilates",
+        "featured_image": "{{media:maya-brandt.png}}",
+        "content": "<p>Maya opened Fernhill after ten years of teaching and still leads the foundations classes. She likes clear cues and a room that is quiet enough to hear yourself breathe.</p>",
+        "attributes": {
+          "photo": "{{media:maya-brandt.png}}",
+          "role": "Founder and lead teacher",
+          "short_bio": "Maya opened Fernhill after ten years of teaching and still leads the foundations classes. She likes clear cues and a room that is quiet enough to hear yourself breathe.",
+          "specialties": [
+            "Reformer",
+            "Mat pilates"
+          ]
+        }
+      },
+      {
+        "name": "Tom Ruiz",
+        "slug": "tom-ruiz",
+        "days_ago": 29,
+        "excerpt": "Reformer teacher · Reformer strength, Barre",
+        "featured_image": "{{media:tom-ruiz.png}}",
+        "content": "<p>Tom teaches the strength classes. He came to pilates from rowing and is patient with anyone returning after an injury.</p>",
+        "attributes": {
+          "photo": "{{media:tom-ruiz.png}}",
+          "role": "Reformer teacher",
+          "short_bio": "Tom teaches the strength classes. He came to pilates from rowing and is patient with anyone returning after an injury.",
+          "specialties": [
+            "Reformer strength",
+            "Barre"
+          ]
+        }
+      },
+      {
+        "name": "Ines Okafor",
+        "slug": "ines-okafor",
+        "days_ago": 28,
+        "excerpt": "Yoga teacher · Slow flow, Yin",
+        "featured_image": "{{media:ines-okafor.png}}",
+        "content": "<p>Ines leads the slower yoga classes, with a lot of attention to breath and a good playlist for the last five minutes.</p>",
+        "attributes": {
+          "photo": "{{media:ines-okafor.png}}",
+          "role": "Yoga teacher",
+          "short_bio": "Ines leads the slower yoga classes, with a lot of attention to breath and a good playlist for the last five minutes.",
+          "specialties": [
+            "Slow flow",
+            "Yin"
+          ]
+        }
+      },
+      {
+        "name": "Kai Lindqvist",
+        "slug": "kai-lindqvist",
+        "days_ago": 27,
+        "excerpt": "Yoga and barre teacher · Vinyasa, Barre",
+        "featured_image": "{{media:kai-lindqvist.png}}",
+        "content": "<p>Kai teaches the energetic classes and keeps them playful. Expect plenty of balance work.</p>",
+        "attributes": {
+          "photo": "{{media:kai-lindqvist.png}}",
+          "role": "Yoga and barre teacher",
+          "short_bio": "Kai teaches the energetic classes and keeps them playful. Expect plenty of balance work.",
+          "specialties": [
+            "Vinyasa",
+            "Barre"
+          ]
+        }
+      }
+    ],
+    "class-booking-page": [
+      {
+        "slug": "schedule",
+        "name": "Schedule",
+        "description": "The weekly timetable at Fernhill Studio.",
+        "sections": [
+          {
+            "id": "hero",
+            "type": "hero",
+            "content": {
+              "headline": "The week at Fernhill",
+              "eyebrow": "Schedule",
+              "subheadline": "<p>Pick a class and book your place.</p>"
+            }
+          },
+          {
+            "id": "timetable",
+            "type": "content",
+            "content": {
+              "layout": "stack",
+              "body": "<p>The live timetable appears here once class booking is installed. Until then, this is a typical week.</p><h2>A typical week</h2><ul><li><strong>Monday</strong>: Reformer Foundations 07:00, Mat Pilates 12:15, Vinyasa 18:30</li><li><strong>Tuesday</strong>: Reformer Strength 07:00, Barre 18:30</li><li><strong>Wednesday</strong>: Slow Flow Yoga 09:00, Reformer Foundations 18:30</li><li><strong>Thursday</strong>: Mat Pilates 07:00, Yin 19:30</li><li><strong>Friday</strong>: Reformer Strength 07:00, Vinyasa 12:15</li><li><strong>Saturday</strong>: Reformer Foundations 09:00, Slow Flow Yoga 10:30</li><li><strong>Sunday</strong>: Yin 10:00</li></ul>"
+            }
+          },
+          {
+            "id": "cta",
+            "type": "cta",
+            "content": {
+              "headline": "Not sure where to start?",
+              "subheadline": "<p>Reformer Foundations and Slow Flow Yoga are made for first classes.</p>",
+              "buttonText": "New here? Start here",
+              "buttonUrl": "/new-here",
+              "backgroundStyle": "dark"
+            }
+          }
+        ]
+      },
+      {
+        "slug": "signin",
+        "name": "Sign in",
+        "description": "Sign in to book and manage classes.",
+        "content": "<p>The sign-in form appears here once class booking is installed.</p>"
+      },
+      {
+        "slug": "account",
+        "name": "My account",
+        "description": "Your bookings and packs.",
+        "content": "<p>Your bookings, packs and receipts appear here once class booking is installed.</p>"
+      },
+      {
+        "slug": "book",
+        "name": "Book a class",
+        "description": "Book a class at Fernhill Studio.",
+        "content": "<p>The booking steps appear here once class booking is installed. In the meantime, write to <a href=\"mailto:hello@example.com\">hello@example.com</a>.</p>"
+      }
+    ]
+  },
+  "menus": {
+    "header": [
+      {
+        "label": "Schedule",
+        "page": "schedule"
+      },
+      {
+        "label": "Classes",
+        "page": "classes"
+      },
+      {
+        "label": "Pricing",
+        "page": "pricing"
+      },
+      {
+        "label": "Team",
+        "page": "team"
+      },
+      {
+        "label": "New here",
+        "page": "new-here"
+      },
+      {
+        "label": "Book a class",
+        "page": "book"
+      }
+    ],
+    "footer": [
+      {
+        "label": "Location",
+        "page": "location"
+      },
+      {
+        "label": "Private sessions",
+        "page": "private-sessions"
+      },
+      {
+        "label": "FAQ",
+        "page": "faq"
+      },
+      {
+        "label": "Policies",
+        "page": "policies"
+      },
+      {
+        "label": "Contact",
+        "page": "contact"
+      },
+      {
+        "label": "Privacy",
+        "page": "privacy"
+      },
+      {
+        "label": "My account",
+        "page": "account"
+      }
+    ]
+  },
+  "screenshot": "/",
+  "shots": [
+    {
+      "name": "home",
+      "path": "/"
+    },
+    {
+      "name": "schedule",
+      "path": "/schedule"
+    },
+    {
+      "name": "classes",
+      "path": "/classes"
+    },
+    {
+      "name": "pricing",
+      "path": "/pricing"
+    },
+    {
+      "name": "new-here",
+      "path": "/new-here"
+    },
+    {
+      "name": "team",
+      "path": "/team"
+    },
+    {
+      "name": "private-sessions",
+      "path": "/private-sessions"
+    },
+    {
+      "name": "signin",
+      "path": "/signin"
+    },
+    {
+      "name": "account",
+      "path": "/account"
+    },
+    {
+      "name": "book",
+      "path": "/book"
+    },
+    {
+      "name": "waiver",
+      "path": "/waiver"
+    },
+    {
+      "name": "about",
+      "path": "/about"
+    },
+    {
+      "name": "location",
+      "path": "/location"
+    },
+    {
+      "name": "faq",
+      "path": "/faq"
+    },
+    {
+      "name": "policies",
+      "path": "/policies"
+    },
+    {
+      "name": "contact",
+      "path": "/contact"
+    },
+    {
+      "name": "privacy",
+      "path": "/privacy"
+    },
+    {
+      "name": "class",
+      "path": "/classes/reformer-foundations"
+    },
+    {
+      "name": "instructor",
+      "path": "/team/maya-brandt"
+    },
+    {
+      "name": "not-found",
+      "path": "/no-such-page",
+      "status": 404
+    }
+  ]
+}

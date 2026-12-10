@@ -1,0 +1,42 @@
+/* Kasumi home: photo hero (intro_offer), today strip, sand bands. */
+
+/* intro_offer: full-bleed photo, deep-green scrim, headline bottom-left */
+.km-offer { position: relative; isolation: isolate; display: flex; align-items: flex-end; min-height: 72svh; overflow: hidden; background: var(--hm-primary); color: var(--km-on-primary); }
+.km-offer__img { position: absolute; inset: 0; z-index: -2; inline-size: 100%; block-size: 100%; object-fit: cover; }
+.km-offer::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, color-mix(in oklch, var(--hm-primary) 88%, transparent), transparent 70%); }
+.km-offer--plain::after { display: none; }
+.km-offer__body { padding-block: var(--km-s5) var(--km-s4); display: grid; gap: var(--km-s2); justify-items: start; }
+.km-offer__eyebrow { margin: 0; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; font-size: var(--km-fs-sm); }
+.km-offer__title { margin: 0; max-inline-size: 16ch; font-size: var(--km-fs-hero); font-weight: 800; color: inherit; text-wrap: balance; }
+.km-offer__price { margin: 0; padding: .3em .9em; border-radius: var(--km-pill); background: var(--km-secondary); color: var(--km-on-secondary); font-family: var(--hm-font-heading); font-weight: 800; font-size: var(--km-fs-lg); font-variant-numeric: tabular-nums; }
+.km-offer__text { margin: 0; max-inline-size: 38rem; font-size: var(--km-fs-md); }
+.km-offer__actions { margin: var(--km-s1) 0 0; display: flex; flex-wrap: wrap; gap: .75rem; }
+.km-body .km-offer .hm-btn:not(.hm-btn--secondary) { background: var(--km-secondary); color: var(--km-on-secondary); }
+.km-body .km-offer .hm-btn--secondary { background: transparent; color: var(--km-on-primary); border-color: currentColor; }
+.km-offer :focus-visible { outline-color: var(--km-on-primary); }
+:root[data-theme="dark"] .km-offer { background: var(--km-surface); color: #ece6dc; }
+:root[data-theme="dark"] .km-offer::after { background: linear-gradient(to top, #111613e6, transparent 70%); }
+:root[data-theme="dark"] .km-body .km-offer .hm-btn:not(.hm-btn--secondary) { background: var(--km-primary-ink); color: #111613; }
+:root[data-theme="dark"] .km-offer :focus-visible { outline-color: #ece6dc; }
+:root[data-theme="dark"] .km-body .km-offer .hm-btn--secondary { color: #ece6dc; }
+@media (max-width: 640px) { .km-offer { min-height: 80svh; } }
+
+/* the intro hero is the first block: no section padding around it */
+.km-body .hm-section--intro_offer { padding: 0; }
+
+/* sand bands: every other home section */
+.km-body.km-kind-home main > .hm-section:nth-of-type(even) { background: var(--km-band); }
+.km-body.km-kind-home main > .hm-section--cta { background: transparent; }
+
+/* section heads shared by the theme's sections */
+.km-head { margin-block-end: var(--km-s3); max-inline-size: 40rem; }
+.km-head__eyebrow { margin: 0 0 .4rem; font-weight: 700; font-size: var(--km-fs-sm); text-transform: uppercase; letter-spacing: .08em; color: var(--km-primary-ink); }
+.km-head__heading { margin: 0; font-size: var(--km-fs-2xl); font-weight: 800; }
+.km-head__intro { margin: .75rem 0 0; color: var(--km-muted); font-size: var(--km-fs-md); }
+.km-more { margin: var(--km-s3) 0 0; }
+
+/* today strip: rows are styled in kasumi-booking.css */
+.km-today .cb > h2 { margin-block-start: 0; }
+.km-today__empty { margin: 0; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: var(--km-s2) var(--km-s3); border: 1px dashed var(--km-line); border-radius: var(--hm-radius-md); background: var(--hm-bg); }
+.km-today__empty a { padding: .5em 1.1em; border-radius: var(--km-pill); border: 2px solid currentColor; font-weight: 600; text-decoration: none; }
+.km-today:has(.cb) .km-today__empty { display: none; }

@@ -1,0 +1,202 @@
+/* Kasumi: the theme's own stylesheet.
+   The engine bundles assets/css/base.css, then every other assets/css/*.css
+   (sorted), then assets/css/sections/*.css, across the theme AND the built-in
+   default theme it falls back to. So this file restyles the default's markup
+   (hm-* classes) and styles this theme's own (km-* classes).
+   Rules: only --hm-* tokens for colour, type and radius, so Theme > Colours and
+   fonts keeps working; no request to another host (fonts live in
+   assets/fonts/, added with scripts/add-font.sh). */
+
+/* ---- fonts (self-hosted, OFL-1.1, assets/fonts/*/LICENSE.txt) ---- */
+@font-face { font-family: "Archivo"; src: url("/theme/assets/fonts/archivo/archivo-latin-wght-italic.woff2") format("woff2"); font-weight: 100 900; font-style: italic; font-display: swap; }
+@font-face { font-family: "Archivo"; src: url("/theme/assets/fonts/archivo/archivo-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "DM Sans"; src: url("/theme/assets/fonts/dm-sans/dm-sans-latin-wght-italic.woff2") format("woff2"); font-weight: 100 900; font-style: italic; font-display: swap; }
+@font-face { font-family: "DM Sans"; src: url("/theme/assets/fonts/dm-sans/dm-sans-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+
+/* The owner's Theme > Colours and fonts block and the primary/secondary
+   settings (printed after this file by layouts/base.html) override the
+   --hm-* values below; --km-* values derive from them. */
+:root {
+  /* ---- palette (light) ---- */
+  --hm-primary: #1f3a2e;
+  --km-secondary: #e8d9c4;
+  --hm-accent: var(--km-secondary);
+  --hm-bg: #fbf8f3;
+  --km-surface: #f3ede4;
+  --hm-text: #1a1f1c;
+  --km-muted: #55605a;
+  --km-line: #dcd3c6;
+  --km-ok: #1e6b43;
+  --km-warn: #8a4b00;
+  --km-danger: #a3261f;
+  /* text on the two brand colours: static fallbacks, computed below */
+  --km-on-primary: #fff;
+  --km-on-secondary: #1a1f1c;
+  --km-primary-ink: var(--hm-primary);
+  --km-band: var(--km-secondary);
+  /* the default theme's names, so its sections follow this palette */
+  --hm-sumi: var(--hm-text);
+  --hm-hai: var(--km-muted);
+  --hm-label: var(--km-muted);
+  --hm-hair: var(--km-line);
+  --hm-shiro: var(--km-surface);
+  --hm-kasumi: var(--km-surface);
+  --hm-shu: var(--hm-primary);
+
+  /* ---- type ---- */
+  --hm-font: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --hm-font-heading: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --km-fs-sm: .875rem;
+  --km-fs-base: 1rem;
+  --km-fs-md: 1.125rem;
+  --km-fs-lg: 1.375rem;
+  --km-fs-xl: 1.75rem;
+  --km-fs-2xl: 2.375rem;
+  --km-fs-hero: clamp(2.5rem, 6vw, 4.5rem);
+
+  /* ---- shape and rhythm ---- */
+  --hm-radius-sm: 8px;
+  --hm-radius-md: 14px;
+  --hm-radius-lg: 22px;
+  --km-pill: 999px;
+  --km-space: 1;
+  --km-s1: calc(.5rem * var(--km-space));
+  --km-s2: calc(1rem * var(--km-space));
+  --km-s3: calc(1.5rem * var(--km-space));
+  --km-s4: calc(2.5rem * var(--km-space));
+  --km-s5: calc(4rem * var(--km-space));
+  --km-s6: calc(6rem * var(--km-space));
+  --km-container: 1200px;
+  --hm-container: var(--km-container);
+  --km-gap: clamp(1rem, 3vw, 2rem);
+  --km-section: clamp(var(--km-s5), 9vw, var(--km-s6));
+}
+
+[data-km-density="compact"] { --km-space: .8; }
+
+/* white or black text, whichever contrasts more: the crossover for a grey is l .564 */
+@supports (color: oklch(from red l c h)) {
+  :root {
+    --km-on-primary: oklch(from var(--hm-primary) clamp(0.05, (0.564 - l) * 1000, 1) 0 0);
+    --km-on-secondary: oklch(from var(--km-secondary) clamp(0.05, (0.564 - l) * 1000, 1) 0 0);
+    --km-primary-ink: oklch(from var(--hm-primary) min(l, 0.45) c h);
+    /* a dark secondary still gives a light band, so dark text stays readable on it */
+    --km-band: oklch(from var(--km-secondary) max(l, 0.88) c h);
+  }
+}
+
+:root[data-theme="dark"] {
+  --hm-bg: #111613;
+  --km-surface: #1a211d;
+  --hm-text: #ece6dc;
+  --km-muted: #a9b2ab;
+  --km-line: #2c3530;
+  --km-ok: #7fd1a1;
+  --km-warn: #f0b46a;
+  --km-danger: #ff9a8f;
+  --km-band: var(--km-surface);
+  --km-primary-ink: #c9dfd2;
+  /* the built-in theme's dark block sets its own names with the same weight; restate them */
+  --hm-sumi: var(--hm-text);
+  --hm-sumi-soft: var(--hm-text);
+  --hm-hai: var(--km-muted);
+  --hm-label: var(--km-muted);
+  --hm-hair: var(--km-line);
+  --hm-shiro: var(--km-surface);
+  --hm-kinu: var(--km-surface);
+  --hm-kasumi: var(--km-surface);
+  --ht-surface-2: var(--km-surface);
+  --hm-focus: var(--km-primary-ink);
+  --hm-shu: var(--km-primary-ink);
+  color-scheme: dark;
+}
+@supports (color: oklch(from red l c h)) {
+  :root[data-theme="dark"] {
+    --km-primary-ink: oklch(from var(--hm-primary) max(l, 0.78) c h);
+    --km-band: color-mix(in oklch, var(--km-secondary) 14%, var(--hm-bg));
+  }
+}
+
+/* ---- element base ---- */
+body { font-family: var(--hm-font); font-size: var(--km-fs-base); color: var(--hm-text); background: var(--hm-bg); }
+h1, h2, h3, h4 { font-family: var(--hm-font-heading); font-weight: 750; letter-spacing: -.02em; line-height: 1.05; }
+h1, h2, h3, h4, .km-card__title { overflow-wrap: anywhere; }
+a { color: var(--km-primary-ink); }
+:focus-visible { outline: 3px solid var(--km-primary-ink); outline-offset: 2px; }
+.hm-btn { background: var(--hm-primary); color: var(--km-on-primary); border-radius: var(--km-pill); font-weight: 600; }
+.hm-btn--secondary { background: transparent; color: var(--km-primary-ink); border: 2px solid currentColor; }
+:root[data-theme="dark"] .hm-btn:not(.hm-btn--secondary) { background: var(--km-primary-ink); color: #111613; }
+time, .km-num { font-variant-numeric: tabular-nums; }
+.hm-section { padding-block: var(--km-section); }
+
+/* ---- shell ---- */
+.km-wrap { width: min(100% - 2 * var(--km-gap), var(--hm-container)); margin-inline: auto; }
+.km-sr { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.km-header { background: var(--hm-bg); border-bottom: 1px solid var(--km-line); }
+.km-header__inner { display: flex; align-items: center; gap: 1.5rem; min-height: 4.5rem; }
+.km-brand { display: inline-flex; align-items: center; gap: .6rem; color: var(--hm-text); text-decoration: none; font-family: var(--hm-font-heading); font-weight: 800; font-size: var(--km-fs-md); letter-spacing: -.02em; }
+.km-brand__crest { inline-size: 36px; block-size: 36px; border-radius: 50%; object-fit: cover; }
+.km-brand__logo { block-size: 32px; inline-size: auto; }
+.km-nav { display: flex; align-items: center; gap: .25rem 1.5rem; margin-inline-start: auto; }
+.km-nav a { color: var(--hm-text); text-decoration: none; font-weight: 500; padding-block: .25rem; border-bottom: 2px solid transparent; }
+.km-nav a:hover { border-bottom-color: var(--km-line); }
+.km-nav a[aria-current] { border-bottom-color: var(--km-primary-ink); }
+.km-header__end { display: flex; align-items: center; gap: .75rem; }
+.km-brand + .km-header__end { margin-inline-start: auto; }
+
+/* the one filled action: the header button, or a nav link to /book */
+.km-cta, .km-nav a[href="/book"], .km-nav a[href^="/book?"], .km-menu__panel a[href="/book"], .km-menu__panel a[href^="/book?"] {
+  background: var(--hm-primary); color: var(--km-on-primary); border-radius: var(--km-pill); padding: .55em 1.1em; font-weight: 600; text-decoration: none; border-bottom: 0;
+}
+:root[data-theme="dark"] :is(.km-cta, .km-nav a[href="/book"], .km-nav a[href^="/book?"], .km-menu__panel a[href="/book"], .km-menu__panel a[href^="/book?"]) { background: var(--km-primary-ink); color: #111613; }
+.km-nav a[href="/book"]:hover { border-bottom: 0; filter: brightness(1.12); }
+
+.km-mode[hidden] { display: none; }
+.km-mode { display: inline-grid; place-items: center; inline-size: 2.5rem; block-size: 2.5rem; border: 1px solid var(--km-line); border-radius: var(--km-pill); background: none; color: var(--hm-text); cursor: pointer; }
+.km-mode svg { inline-size: 1.05rem; block-size: 1.05rem; }
+.km-sun, [data-theme="dark"] .km-moon { display: none; }
+[data-theme="dark"] .km-sun { display: block; }
+
+/* dropdowns */
+.km-drop { position: relative; }
+.km-drop__toggle { cursor: pointer; font-weight: 500; list-style: none; }
+.km-drop__toggle::-webkit-details-marker { display: none; }
+.km-drop__toggle::after { content: " \25BE"; }
+.km-drop__list { position: absolute; inset-inline-start: 0; top: 100%; z-index: 30; min-inline-size: 13rem; margin: .5rem 0 0; padding: .5rem; list-style: none; background: var(--hm-bg); border: 1px solid var(--km-line); border-radius: var(--hm-radius-md); }
+.km-drop__list a { display: block; padding: .4rem .6rem; }
+.km-drop__sub { list-style: none; padding-inline-start: 1rem; }
+
+/* mobile menu: <details>, no script */
+.km-menu { display: none; position: relative; }
+.km-menu__toggle { cursor: pointer; list-style: none; font-weight: 600; padding: .55em 1.1em; border: 1px solid var(--km-line); border-radius: var(--km-pill); min-block-size: 2.5rem; display: inline-flex; align-items: center; }
+.km-menu__toggle::-webkit-details-marker { display: none; }
+.km-menu__panel { position: absolute; inset-inline-end: 0; top: calc(100% + .75rem); z-index: 30; inline-size: min(22rem, calc(100vw - 2rem)); display: grid; gap: .25rem; padding: 1rem; background: var(--hm-bg); border: 1px solid var(--km-line); border-radius: var(--hm-radius-md); box-shadow: 0 12px 32px color-mix(in srgb, var(--hm-text) 14%, transparent); }
+.km-menu__panel a { display: flex; align-items: center; min-block-size: 48px; color: var(--hm-text); text-decoration: none; font-weight: 500; }
+.km-menu__panel a[aria-current] { color: var(--km-primary-ink); font-weight: 700; }
+.km-menu__panel a.km-cta, .km-menu__panel a[href="/book"] { justify-content: center; margin-block-start: .5rem; }
+.km-menu__group { margin: .5rem 0 0; font-weight: 700; }
+.km-menu__sub { padding-inline-start: 1rem; display: grid; }
+@media (max-width: 900px) {
+  .km-nav, .km-header__end > .km-cta { display: none; }
+  .km-menu { display: block; }
+  .km-header__inner { min-height: 4rem; gap: 1rem; }
+}
+
+/* footer */
+.km-footer { margin-block-start: var(--km-section); padding-block: var(--km-s5) var(--km-s3); background: var(--hm-primary); color: var(--km-on-primary); font-size: var(--km-fs-sm); }
+:root[data-theme="dark"] .km-footer { background: var(--km-surface); color: var(--hm-text); border-top: 1px solid var(--km-line); }
+.km-footer a { color: inherit; text-decoration: none; }
+.km-footer a:hover { text-decoration: underline; }
+.km-footer :focus-visible { outline-color: currentColor; }
+.km-footer__grid { display: grid; gap: var(--km-s4); grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); }
+.km-footer__house { display: grid; gap: .35rem; align-content: start; }
+.km-footer__brand { margin: 0; font-family: var(--hm-font-heading); font-weight: 800; font-size: var(--km-fs-lg); letter-spacing: -.02em; }
+.km-footer__tag { margin: 0 0 .5rem; }
+.km-footer__visit { display: grid; font-style: normal; }
+.km-footer__nav { display: contents; }
+.km-footer__group ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
+.km-footer__title { margin: 0 0 .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; font-size: .75rem; }
+.km-footer__bottom { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-block-start: var(--km-s4); padding-block-start: var(--km-s2); border-top: 1px solid color-mix(in srgb, currentColor 25%, transparent); }
+.km-social { display: flex; flex-wrap: wrap; gap: 1rem; list-style: none; padding: 0; margin: 0; }
+.km-footer__legal { margin: 0; }

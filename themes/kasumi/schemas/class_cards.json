@@ -1,0 +1,12 @@
+{
+  "x-hm-section": {"title": "Class cards", "description": "Photo cards for the published classes, with category, length, level and an intensity meter. Shows nothing when the site has no classes", "example": {"heading": "Find your class", "linkLabel": "All classes", "linkUrl": "/classes"}},
+  "type": "object",
+  "properties": {
+    "eyebrow": {"type": "string", "title": "Kicker", "x-hm-field": "plaintext"},
+    "heading": {"type": "string", "title": "Heading", "x-hm-field": "plaintext"},
+    "intro": {"type": "string", "title": "Intro", "x-hm-field": "plaintext"},
+    "linkLabel": {"type": "string", "title": "Link text", "x-hm-field": "plaintext"},
+    "linkUrl": {"type": "string", "title": "Link URL", "x-hm-field": "url"},
+    "limit": {"type": "integer", "title": "How many classes", "minimum": 1, "maximum": 12, "default": 6}
+  }
+}

@@ -1,0 +1,8 @@
+{{define "km-section-head"}}{{$c := .C}}{{if or $c.eyebrow $c.heading $c.intro}}<header class="km-head">
+{{with $c.eyebrow}}<p class="km-head__eyebrow" {{hmf "eyebrow"}}>{{.}}</p>
+{{end}}{{with $c.heading}}<h2 class="km-head__heading" {{hmf "heading"}}>{{.}}</h2>
+{{end}}{{with $c.intro}}<p class="km-head__intro" {{hmf "intro"}}>{{.}}</p>
+{{end}}</header>
+{{end}}{{end}}
+{{define "km-section-more"}}{{$c := .C}}{{with $c.linkUrl}}{{$u := .}}{{with $c.linkLabel}}<p class="km-more"><a class="hm-btn hm-btn--secondary" href="{{cta $u}}" {{hmf "linkLabel"}}>{{.}}</a></p>
+{{end}}{{end}}{{end}}

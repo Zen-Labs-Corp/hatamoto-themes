@@ -1,0 +1,19 @@
+{{define "content"}}{{$e := .Entity}}{{$a := .Attrs}}{{$title := .Page.Name}}{{$feat := ""}}{{with $e}}{{$title = .Title}}{{with .Image}}{{$feat = .}}{{end}}{{end}}
+{{$html := printf "%v" .Body}}{{$body := plainText .Body}}{{$lede := $a.summary}}{{if and $lede (contains $body $lede)}}{{$lede = ""}}{{end}}
+{{$mins := ""}}{{with $a.duration_minutes}}{{$mins = printf "%v min" .}}{{end}}{{$int := ""}}{{with $a.intensity}}{{$int = printf "Intensity %v of 3" .}}{{end}}
+<article class="km-entity km-entity--class">
+{{template "km-entity-hero" dict "Kicker" $a.category "Image" $feat "Title" $title "Lede" $lede "Shape" "wide"}}
+<div class="km-wrap km-entity__grid">
+<div class="km-entity__main">
+{{template "km-facts" (list $mins $a.level $int)}}
+<p class="km-entity__quick"><a class="hm-btn" href="/schedule?class={{with $e}}{{.ID}}{{end}}">Book a class</a></p>
+{{with $e}}{{template "section-dispatch" dict "Type" "class_upcoming" "Content" (dict "class" .ID)}}{{end}}
+{{template "page-body" .}}
+{{with $a.gallery}}<div class="km-gallery">{{range .}}{{if and (ne . $feat) (not (contains $html .))}}{{with imgsrc .}}<img src="{{.}}" alt="" loading="lazy">{{end}}{{end}}{{end}}</div>
+{{end}}</div>
+<aside class="km-entity__side">
+<p class="km-entity__cta"><a class="hm-btn" href="/book">Book a class</a> <a class="hm-btn hm-btn--secondary" href="/schedule">See the schedule</a></p>
+{{with $a.what_to_bring}}{{if not (contains $body "What to bring")}}<div class="km-bring"><h2>Bring</h2><ul class="km-checklist">{{range .}}<li>{{.}}</li>{{end}}</ul></div>{{end}}
+{{end}}</aside>
+</div>
+</article>{{end}}

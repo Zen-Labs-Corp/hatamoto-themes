@@ -1,0 +1,52 @@
+/* Kasumi pages: pricing (core pricing section and the plugin's .cb-pricing),
+   the core sections the studio pages lean on, and the 404. The .km-body prefix
+   beats the built-in theme's section styles, which load later. */
+
+/* ---- pricing: core section ---- */
+.km-body .hm-pricing__tiers { display: grid; gap: var(--km-s3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); list-style: none; padding: 0; margin: 0; }
+.km-body .hm-pricing__tier { display: flex; flex-direction: column; background: var(--hm-bg); border: 1px solid var(--km-line); border-radius: var(--hm-radius-md); padding: var(--km-s3); }
+.km-body .hm-pricing__tier--popular { border: 2px solid var(--km-primary-ink); background: var(--km-band); }
+.km-body .hm-pricing__badge { background: var(--hm-primary); color: var(--km-on-primary); border-radius: var(--km-pill); }
+:root[data-theme="dark"] .km-body .hm-pricing__badge { background: var(--km-primary-ink); color: #111613; }
+.km-body .hm-pricing__price { font-family: var(--hm-font-heading); font-size: var(--km-fs-2xl); font-weight: 800; font-variant-numeric: tabular-nums; }
+.km-body .hm-pricing__period, .km-body .hm-pricing__description { color: var(--km-muted); font-family: var(--hm-font); font-size: var(--km-fs-base); font-weight: 400; }
+.km-body .hm-pricing__description { flex-grow: 1; }
+.km-body .hm-pricing__cta { justify-content: center; text-align: center; margin-block-start: auto; }
+
+/* ---- pricing: plugin (.cb-pricing / .cb-product): same card language ---- */
+.cb-product { background: var(--hm-bg); border: 1px solid var(--km-line); border-radius: var(--hm-radius-md); }
+.cb-product:is(.is-selected, [aria-current], :has(input:checked)) { border: 2px solid var(--km-primary-ink); background: var(--km-band); }
+.cb-product h3 { font-size: var(--km-fs-lg); }
+.cb-product strong { font-family: var(--hm-font-heading); font-size: var(--km-fs-xl); font-variant-numeric: tabular-nums; }
+.cb-product form { margin-block-start: auto; padding-block-start: var(--km-s1); }
+.cb-product button { inline-size: 100%; }
+
+/* ---- core sections ---- */
+.km-body .hm-process__marker { display: inline-grid; place-items: center; inline-size: 2.5rem; block-size: 2.5rem; border-radius: 50%; border: 1px solid var(--km-primary-ink); color: var(--km-primary-ink); font-variant-numeric: tabular-nums; }
+.km-body .hm-faq__item { border-bottom: 1px solid var(--km-line); }
+.km-body .hm-faq__question { font-weight: 600; }
+
+/* cta: the deep-green band, with the button turned round */
+.km-body .hm-cta--dark, .km-body .hm-cta--tinted { background: var(--hm-primary); color: var(--km-on-primary); border: 0; border-radius: var(--hm-radius-lg); }
+.km-body .hm-cta--dark h2, .km-body .hm-cta--tinted h2, .km-body .hm-cta--dark .hm-cta__subheadline, .km-body .hm-cta--tinted .hm-cta__subheadline { color: inherit; }
+.km-body .hm-cta--dark .hm-btn, .km-body .hm-cta--tinted .hm-btn { background: var(--km-on-primary); color: var(--hm-primary); }
+.km-body .hm-cta--dark :focus-visible, .km-body .hm-cta--tinted :focus-visible { outline-color: currentColor; }
+:root[data-theme="dark"] .km-body :is(.hm-cta--dark, .hm-cta--tinted) { background: var(--km-surface); color: var(--hm-text); border: 1px solid var(--km-line); }
+:root[data-theme="dark"] .km-body :is(.hm-cta--dark, .hm-cta--tinted) .hm-btn { background: var(--km-primary-ink); color: #111613; }
+
+.km-body .hm-stats__number { font-family: var(--hm-font-heading); font-weight: 800; font-variant-numeric: tabular-nums; }
+.km-body .hm-contact-info__hours dd { font-variant-numeric: tabular-nums; }
+
+/* ---- 404 ---- */
+.km-error { padding-block: var(--km-s5) 0; text-align: center; }
+.km-error__code { margin: 0; font-family: var(--hm-font-heading); font-weight: 800; font-size: clamp(6rem, 22vw, 14rem); line-height: .85; letter-spacing: -.04em; color: var(--km-secondary); }
+:root[data-theme="dark"] .km-error__code { color: var(--km-band); }
+.km-error h1 { margin: var(--km-s2) 0 0; font-size: var(--km-fs-2xl); font-weight: 800; text-wrap: balance; }
+.km-error__lede { margin: .75rem 0 0; color: var(--km-muted); font-size: var(--km-fs-md); }
+.km-error__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; margin: var(--km-s3) 0 var(--km-s4); }
+.km-error .km-grid { text-align: start; }
+
+/* headings inside prose keep the text colour (the prose colour is the muted one) */
+.km-body :is(.hm-prose, .hm-html-body) :is(h1, h2, h3, h4) { color: var(--hm-text); }
+/* links in page and entry bodies: the readable ink, light and dark */
+.km-body .hm-entry a:not(.hm-btn) { color: var(--km-primary-ink); }

@@ -1,0 +1,106 @@
+/* Kasumi booking: styles for the class-booking plugin's hooks (.cb, .cb-schedule,
+   .cb-day, .cb-row, .cb-spaces, .cb-full, .cb-upcoming, .cb-teaches, the states
+   is-full / is-waitlist / is-cancelled) and, defensively, the parts the plugin
+   has not shipped yet (.cb-sheet, .cb-account, .cb-pricing, .cb-product). The
+   plugin prints no classes on nav, form, link or input elements: style by
+   element under .cb. */
+
+.km-plugin-page__head { padding-block: var(--km-s5) 0; }
+.km-plugin-page__head h1 { margin: 0; font-size: var(--km-fs-hero); font-weight: 800; }
+.km-plugin-page__lede { max-inline-size: 40rem; margin: .75rem 0 0; color: var(--km-muted); font-size: var(--km-fs-md); }
+
+/* a plain body under the title lines up with it */
+.km-plugin-page .hm-page-body { inline-size: min(100% - 2 * var(--km-gap), var(--hm-container)); max-inline-size: none; padding: var(--km-s3) 0 0; }
+
+/* the plugin's sections carry no container of their own */
+.cb { box-sizing: border-box; display: grid; gap: var(--km-s2); font-family: var(--hm-font); color: var(--hm-text); }
+.hm-section > .cb { inline-size: min(100% - 2 * var(--km-gap), var(--hm-container)); margin-inline: auto; }
+.cb h2 { margin: 0; font-size: var(--km-fs-xl); font-weight: 800; }
+.cb h3 { margin: 0; font-size: var(--km-fs-lg); font-weight: 800; }
+.cb :is(p, ul, dl) { margin: 0; }
+
+/* plain form elements: low specificity so a site can restyle them */
+:where(.cb) :where(label) { display: grid; gap: .3rem; font-size: var(--km-fs-sm); font-weight: 600; }
+:where(.cb) :where(select, input:not([type="hidden"], [type="checkbox"], [type="radio"])) { box-sizing: border-box; inline-size: 100%; min-block-size: 2.75rem; padding: .5rem .8rem; font: inherit; font-weight: 400; color: var(--hm-text); background: var(--hm-bg); border: 1px solid var(--km-line); border-radius: var(--hm-radius-sm); }
+:where(.cb) :where(button) { min-block-size: 2.75rem; padding: .55em 1.4em; font: inherit; font-weight: 600; cursor: pointer; color: var(--km-on-primary); background: var(--hm-primary); border: 0; border-radius: var(--km-pill); }
+:root[data-theme="dark"] :where(.cb) :where(button) { color: #111613; background: var(--km-primary-ink); }
+.cb small { color: var(--km-muted); font-size: var(--km-fs-sm); }
+.cb small:empty, .cb-spaces:empty { display: none; }
+.cb :where(a) { color: var(--km-primary-ink); }
+.cb a:focus-visible, .cb button:focus-visible, .cb select:focus-visible, .cb input:focus-visible { outline: 3px solid var(--km-primary-ink); outline-offset: 2px; }
+
+/* day tabs: scroll inside their own nav */
+.cb-schedule nav { min-inline-size: 0; }
+.cb-schedule nav ul { display: flex; gap: .5rem; margin: -4px; padding: 4px 4px .5rem; list-style: none; overflow-x: auto; scroll-snap-type: x proximity; }
+.cb-schedule nav li { flex: none; scroll-snap-align: start; }
+.cb-schedule nav a { display: inline-flex; align-items: center; min-block-size: 2.75rem; padding-inline: 1.1rem; border: 1px solid var(--km-line); border-radius: var(--km-pill); color: var(--hm-text); font-weight: 600; text-decoration: none; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.cb-schedule nav a:hover { border-color: var(--km-primary-ink); }
+.cb-schedule nav a[aria-current="date"] { background: var(--hm-primary); border-color: var(--hm-primary); color: var(--km-on-primary); }
+:root[data-theme="dark"] .cb-schedule nav a[aria-current="date"] { background: var(--km-primary-ink); border-color: var(--km-primary-ink); color: #111613; }
+
+/* filters: stacked on a phone, one line on a desktop */
+.cb-schedule form { display: grid; gap: var(--km-s2); }
+@media (min-width: 720px) { .cb-schedule form { grid-template-columns: repeat(3, minmax(0, 1fr)) auto; align-items: end; } }
+
+/* days and rows */
+.cb-day { display: grid; gap: var(--km-s1); }
+.cb-day > ul, .cb-schedule > ul { display: grid; gap: var(--km-s1); margin: 0; padding: 0; list-style: none; }
+.cb-row { display: grid; grid-template-columns: 4.25rem minmax(0, 1fr) auto; column-gap: var(--km-s2); row-gap: .15rem; align-items: center; padding: var(--km-s2); background: var(--km-surface); border: 1px solid var(--km-line); border-radius: var(--hm-radius-md); }
+.cb-row > time { grid-column: 1; grid-row: 1 / span 2; align-self: start; font-family: var(--hm-font-heading); font-size: var(--km-fs-lg); font-weight: 700; line-height: 1.2; }
+.cb-row > strong { grid-column: 2; grid-row: 1; font-weight: 700; font-size: var(--km-fs-md); }
+.cb-row > .cb-spaces { grid-column: 3; grid-row: 1; justify-self: end; font-weight: 700; font-size: var(--km-fs-sm); color: var(--km-ok); }
+.cb-row > .cb-spaces.cb-full { color: var(--km-warn); }
+/* on a phone the meta line runs under the time and the name, full width, so
+   "Studio 1" never breaks; the button sits under it */
+.cb-row > small { grid-column: 2 / -1; }
+.cb-row > small:nth-of-type(1) { grid-row: 2; }
+.cb-row > small:nth-of-type(2) { grid-row: 3; }
+.cb-row > a { grid-column: 2 / -1; grid-row: 4; justify-self: start; margin-block-start: .35rem; display: inline-flex; align-items: center; min-block-size: 2.75rem; padding-inline: 1.2rem; border-radius: var(--km-pill); background: var(--hm-primary); color: var(--km-on-primary); font-weight: 600; text-decoration: none; }
+:root[data-theme="dark"] .cb-row > a { background: var(--km-primary-ink); color: #111613; }
+.cb-row > a:hover { filter: brightness(1.12); }
+@media (min-width: 720px) {
+  .cb-row { grid-template-columns: 5rem minmax(0, 1fr) 6rem auto; }
+  .cb-row > .cb-spaces { grid-column: 3; grid-row: 1 / span 2; align-self: center; justify-self: start; }
+  .cb-row > small { grid-column: 2; }
+  .cb-row > a { grid-column: 4; grid-row: 1 / span 2; align-self: center; justify-self: end; margin-block-start: 0; }
+}
+.cb-row.is-full { border-inline-start: 4px solid var(--km-warn); padding-inline-start: calc(var(--km-s2) - 3px); }
+.cb-row.is-waitlist > a { background: transparent; color: var(--km-primary-ink); border: 2px solid currentColor; }
+:root[data-theme="dark"] .cb-row.is-waitlist > a { background: transparent; color: var(--km-primary-ink); }
+.cb-row.is-cancelled { color: var(--km-muted); background: transparent; border-style: dashed; }
+.cb-row.is-cancelled > strong { text-decoration: line-through; font-weight: 500; }
+.cb-row.is-cancelled > .cb-spaces { color: var(--km-muted); }
+
+/* home strip: no days, no filters, a tighter list */
+.km-today .cb-schedule { gap: var(--km-s2); }
+.km-today .cb-row { background: var(--hm-bg); padding: var(--km-s1) var(--km-s2); }
+.km-today .cb-schedule > p:last-child a { font-weight: 700; text-decoration: none; }
+.km-today .cb-schedule > p:last-child a::after { content: " \2192"; }
+
+/* the plugin's one-line notes on class and instructor pages */
+.cb-upcoming, .cb-teaches { padding: .75rem 1rem; border-radius: var(--hm-radius-sm); background: var(--km-band); font-size: var(--km-fs-sm); }
+
+/* booking sheet (guessed shape): a bordered panel, first heading is the title bar */
+.cb-sheet { padding: var(--km-s3); border: 1px solid var(--km-line); border-radius: var(--hm-radius-lg); background: var(--km-surface); }
+.hm-section > .cb-sheet { inline-size: min(100% - 2 * var(--km-gap), 34rem); }
+.cb-sheet > h2:first-child { padding-block-end: var(--km-s2); border-block-end: 1px solid var(--km-line); font-size: var(--km-fs-lg); }
+.cb-sheet form { display: grid; gap: var(--km-s2); }
+.cb-sheet label { text-transform: uppercase; letter-spacing: .06em; font-size: .75rem; }
+.cb-sheet input[type="email"] { min-block-size: 3rem; text-transform: none; letter-spacing: normal; }
+.cb-sheet form button { inline-size: 100%; min-block-size: 3rem; }
+.cb-sheet [role="alert"] { padding: var(--km-s2); border: 2px solid var(--km-warn); border-radius: var(--hm-radius-md); }
+.cb-sheet [role="alert"] strong { color: var(--km-warn); }
+.cb-sheet > p > a:only-child { display: flex; align-items: center; justify-content: center; min-block-size: 3rem; border: 2px solid currentColor; border-radius: var(--km-pill); font-weight: 600; text-decoration: none; }
+
+/* account (guessed shape): summary box, upcoming rows */
+.cb-account > dl { display: grid; grid-template-columns: 1fr auto; gap: .5rem var(--km-s2); padding: var(--km-s3); border-radius: var(--hm-radius-md); background: var(--km-surface); border: 1px solid var(--km-line); }
+.cb-account dt { color: var(--km-muted); }
+.cb-account dd { margin: 0; font-weight: 700; text-align: end; font-variant-numeric: tabular-nums; }
+.cb-account > ul { display: grid; gap: var(--km-s1); padding: 0; list-style: none; }
+.cb-account > ul > li { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem var(--km-s2); padding: var(--km-s2); border: 1px solid var(--km-line); border-radius: var(--hm-radius-md); background: var(--km-surface); }
+.cb-account > ul > li a { margin-inline-start: auto; font-weight: 600; }
+.cb-account > p { display: flex; flex-wrap: wrap; gap: .5rem var(--km-s3); }
+
+/* pricing (guessed shape): base layout only, the look is in kasumi-pages.css */
+.cb-pricing > ul { display: grid; gap: var(--km-s3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); margin: 0; padding: 0; list-style: none; }
+.cb-product { display: flex; flex-direction: column; gap: var(--km-s1); padding: var(--km-s3); }

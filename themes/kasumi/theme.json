@@ -1,0 +1,130 @@
+{
+  "name": "kasumi",
+  "version": "0.1.0",
+  "description": "Photo-led, calm and bold theme for yoga, pilates and boutique fitness studios: timetable, classes, team and pricing, ready for class booking.",
+  "screenshot": "assets/screenshot.png",
+  "csp": {
+    "strictScripts": true
+  },
+  "builder": {
+    "tokens": true,
+    "parts": [
+      "header",
+      "footer",
+      "single",
+      "archive"
+    ]
+  },
+  "menus": {
+    "header": {
+      "title": "Main navigation",
+      "default": [
+        {
+          "label": "Schedule",
+          "url": "/schedule"
+        },
+        {
+          "label": "Classes",
+          "archive": "class"
+        },
+        {
+          "label": "Pricing",
+          "url": "/pricing"
+        },
+        {
+          "label": "Team",
+          "archive": "instructor"
+        },
+        {
+          "label": "New here",
+          "url": "/new-here"
+        },
+        {
+          "label": "Book a class",
+          "url": "/book"
+        }
+      ]
+    },
+    "footer": {
+      "title": "Footer",
+      "default": [
+        {
+          "label": "Location",
+          "url": "/location"
+        },
+        {
+          "label": "Private sessions",
+          "url": "/private-sessions"
+        },
+        {
+          "label": "FAQ",
+          "url": "/faq"
+        },
+        {
+          "label": "Policies",
+          "url": "/policies"
+        },
+        {
+          "label": "Contact",
+          "url": "/contact"
+        },
+        {
+          "label": "Privacy",
+          "url": "/privacy"
+        },
+        {
+          "label": "My account",
+          "url": "/account"
+        }
+      ]
+    }
+  },
+  "settings_schema": {
+    "type": "object",
+    "properties": {
+      "color_mode": {
+        "type": "string",
+        "title": "Colour mode",
+        "description": "What a first-time visitor sees. Visitors can still switch with the header toggle.",
+        "enum": [
+          "light",
+          "dark",
+          "auto"
+        ],
+        "default": "light"
+      },
+      "density": {
+        "type": "string",
+        "title": "Spacing",
+        "enum": [
+          "comfortable",
+          "compact"
+        ],
+        "default": "comfortable"
+      },
+      "primary": {
+        "type": "string",
+        "title": "Primary colour",
+        "description": "Brand colour for the header button, buttons, links and focus rings, as #rrggbb. Leave empty for the studio default.",
+        "pattern": "^(#[0-9a-fA-F]{6})?$",
+        "maxLength": 7,
+        "default": ""
+      },
+      "secondary": {
+        "type": "string",
+        "title": "Secondary colour",
+        "description": "Accent for bands, badges and the offer chip, as #rrggbb. Leave empty for the studio default.",
+        "pattern": "^(#[0-9a-fA-F]{6})?$",
+        "maxLength": 7,
+        "default": ""
+      },
+      "crest": {
+        "type": "string",
+        "title": "Crest or mark",
+        "description": "Optional image beside the site name in the header. Leave empty to show the name only.",
+        "x-hm-field": "image",
+        "default": ""
+      }
+    }
+  }
+}

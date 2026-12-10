@@ -1,0 +1,10 @@
+{{define "section-intro_offer"}}{{$c := .Content}}<div class="km-offer{{if not $c.image}} km-offer--plain{{end}}">
+{{with $c.image}}{{with imgsrc .}}<img class="km-offer__img" src="{{.}}" alt="{{$c.imageAlt}}" fetchpriority="high">
+{{end}}{{end}}<div class="km-wrap km-offer__body">
+{{with $c.eyebrow}}<p class="km-offer__eyebrow" {{hmf "eyebrow"}}>{{.}}</p>
+{{end}}{{with $c.heading}}<h1 class="km-offer__title" {{hmf "heading"}}>{{.}}</h1>
+{{end}}{{with $c.price}}<p class="km-offer__price" {{hmf "price"}}>{{.}}</p>
+{{end}}{{with $c.text}}<p class="km-offer__text" {{hmf "text"}}>{{.}}</p>
+{{end}}<p class="km-offer__actions">{{with $c.ctaUrl}}{{$u := .}}{{with $c.ctaLabel}}<a class="hm-btn" href="{{cta $u}}" {{hmf "ctaLabel"}}>{{.}}</a>{{end}}{{end}}{{with $c.secondaryUrl}}{{$u := .}}{{with $c.secondaryLabel}} <a class="hm-btn hm-btn--secondary" href="{{cta $u}}" {{hmf "secondaryLabel"}}>{{.}}</a>{{end}}{{end}}</p>
+</div>
+</div>{{end}}
