@@ -367,6 +367,10 @@ ok(await at(2, hid[2]), 'blocks: a hash change to a heading in tab 3 selects the
 await p.evaluate(() => { location.hash = '#%E0%A4%A'; }); // malformed: must not raise a pageerror (open() fails the run on one)
 await p.waitForTimeout(200);
 await p.context().close();
+p = await open({ w: 390, h: 844, ping: false, search: false });
+await go(p, '/docs/blocks#' + hid[2]);
+ok(await p.waitForFunction(() => { const t = document.querySelectorAll('.hm-tabs__tab')[2], b = t && t.parentElement, r = t && t.getBoundingClientRect(), q = b && b.getBoundingClientRect(); return t.getAttribute('aria-selected') === 'true' && r.left >= q.left && r.right <= q.right; }, null, { timeout: 3000 }).then(() => true, () => false), 'blocks 390: a hash into tab 3 brings the selected tab into the bar');
+await p.context().close();
 p = await open({ ping: false, search: false });
 await go(p, '/docs/blocks#' + out);
 ok(await p.evaluate(() => document.querySelectorAll('.hm-tabs__tab')[0].getAttribute('aria-selected') === 'true'), 'blocks: a hash outside the tabs keeps tab 1 selected');
@@ -380,8 +384,10 @@ ok(await count(p, '.hm-tabs__bar') === 0 && await count(p, '.hm-tabs button') ==
 ok(await count(p, '.hm-tabs__panel:visible') === 6 && await count(p, '.hm-tabs__label:visible') === 6, 'js-off: every tab panel and label is visible');
 ok(await p.evaluate(() => [...document.querySelectorAll('.hm-tabs__panel')].every((x) => x.firstElementChild.classList.contains('hm-tabs__label'))), 'js-off: each label opens its panel');
 await shot(p, 'blocks-nojs');
-await p.goto(BASE + '/docs/blocks#' + hid[1]); // same document as the load above, so goto returns no response
-ok(await count(p, '.hm-tabs__panel:visible') === 6, 'js-off: a hash into a tab loads with every panel visible');
+await p.context().close();
+p = await open({ js: false, ping: false, search: false }); // a fresh page, so the hash is a real load
+await go(p, '/docs/blocks#' + hid[1]);
+ok(await count(p, '.hm-tabs__panel:visible') === 6 && await p.evaluate((id) => { const t = document.getElementById(id).getBoundingClientRect().top; return t >= 0 && t < innerHeight; }, hid[1]), 'js-off: a hash into a tab loads with every panel visible and the heading in view');
 await go(p, '/docs/configuration');
 ok(await count(p, '.kw-prose pre > code') >= 5, 'js-off: plain pre > code present');
 const dead = await p.evaluate(() => [...document.querySelectorAll('[data-kw-js],[data-kw-copy-md]')].filter((e) => e.checkVisibility()).map((e) => e.tagName + '.' + e.className));
