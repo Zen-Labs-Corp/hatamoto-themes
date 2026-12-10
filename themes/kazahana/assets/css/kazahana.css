@@ -384,6 +384,13 @@ mark { padding: 0 .15em; border-radius: 3px; background: color-mix(in srgb, var(
 .kz-tags { margin-block-start: 2rem; }
 .kz-tags .kz-label { margin-block-end: .6rem; }
 .kz-tags .kz-chip { border-color: var(--kz-edge); }
+.kz-share { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-block-start: 2rem; padding-block-start: 1rem; border-block-start: 1px solid var(--kz-line); }
+.kz-share:not(:has(a, button)) { display: none; }
+.kz-share .share-buttons-section { display: contents; }
+.kz-share .share-buttons__list { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
+.kz-share .share-buttons__link, .kz-save .kz-chip { display: inline-flex; align-items: center; gap: .4rem; min-block-size: 2.75rem; padding-block: 0; border: 1px solid var(--kz-edge); border-radius: 99px; color: inherit; font: inherit; font-size: .85rem; background: none; cursor: pointer; text-decoration: none; }
+.kz-share .share-buttons__link { padding-inline: .8rem; }
+.kz-save { margin: 0; }
 .kz-author { display: flex; align-items: center; gap: 1rem; margin-block-start: 2rem; padding-block: 1.2rem; border-block-start: 1px solid var(--kz-line); }
 .kz-ava { flex: none; display: grid; place-items: center; inline-size: 3.2rem; block-size: 3.2rem; border-radius: 50%; background: var(--kz-pine); }
 .kz-ava::after { content: ""; inline-size: .7rem; block-size: .7rem; border-radius: 50%; background: var(--kz-pine-soft); }
