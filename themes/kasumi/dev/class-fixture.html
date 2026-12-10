@@ -1,0 +1,110 @@
+<!-- Dev only, never packaged. The structure of the class-booking plugin's page
+     sections (class_schedule, class_today, class_upcoming, class_teaches),
+     markup of the plugin's sections, contract hooks only: every class and
+     element kept, content invented. Each template is wrapped the way the engine
+     wraps a page block. Re-copy when the plugin changes. shoot-class.mjs swaps
+     one template into a seed page. The cb-sheet, cb-account and cb-pricing
+     templates are the shape of a later plugin part, guessed; re-copy when the
+     plugin ships it. -->
+<template id="today">
+<section class="cb cb-schedule" aria-label="Today"><h2>Today</h2><ul>
+<li class="cb-row"><time datetime="2030-06-12T07:00">07:00</time> <strong>Reformer Foundations</strong> <span class="cb-spaces">3 left</span> <a href="/book?session=1">Book</a> <small>50 min · Maya · Studio 1</small></li>
+<li class="cb-row is-full is-waitlist"><time datetime="2030-06-12T09:00">09:00</time> <strong>Slow Flow Yoga</strong> <span class="cb-spaces cb-full">Full</span> <a href="/book?session=2&amp;step=waitlist">Waitlist</a> <small>60 min · Ines · Studio 2</small></li>
+<li class="cb-row"><time datetime="2030-06-12T12:15">12:15</time> <strong>Mat Pilates</strong> <span class="cb-spaces">8 left</span> <a href="/book?session=3">Book</a> <small>50 min · Kai · Studio 2</small></li>
+<li class="cb-row"><time datetime="2030-06-12T18:30">18:30</time> <strong>Vinyasa</strong> <span class="cb-spaces">12 left</span> <a href="/book?session=4">Book</a> <small>60 min · Ines · Studio 2</small></li>
+</ul><p><a href="/schedule">Full schedule</a></p></section>
+</template>
+
+<template id="today-empty">
+<section class="cb cb-schedule" aria-label="Today"><h2>Today</h2><p>No more classes today</p><p><a href="/schedule">Full schedule</a></p></section>
+</template>
+
+<template id="schedule">
+<section class="hm-section hm-section--class_schedule"><section class="cb cb-schedule" aria-label="Class schedule"><h2>This week</h2>
+<nav aria-label="Days"><ul>
+<li><a href="/schedule?day=2030-06-10">Mon 10</a></li><li><a href="/schedule?day=2030-06-11">Tue 11</a></li><li><a href="/schedule?day=2030-06-12" aria-current="date">Wed 12</a></li><li><a href="/schedule?day=2030-06-13">Thu 13</a></li><li><a href="/schedule?day=2030-06-14">Fri 14</a></li><li><a href="/schedule?day=2030-06-15">Sat 15</a></li><li><a href="/schedule?day=2030-06-16">Sun 16</a></li>
+</ul></nav>
+<form method="get" action="/schedule">
+<label>Class <select name="class"><option value="">All classes</option><option value="reformer-foundations">Reformer Foundations</option><option value="vinyasa">Vinyasa</option></select></label>
+<label>Instructor <select name="instructor"><option value="">Everyone</option><option value="maya-brandt">Maya Brandt</option><option value="ines-okafor">Ines Okafor</option></select></label>
+<label>Time <select name="time"><option value="">Any time</option><option value="morning">Morning</option><option value="evening">Evening</option></select></label>
+<input type="hidden" name="week" value="2030-06-10"><button type="submit">Show</button>
+</form>
+<div class="cb-day"><h3>Wednesday 12 June</h3><ul>
+<li class="cb-row"><time datetime="2030-06-12T07:00">07:00</time> <strong>Reformer Foundations</strong> <span class="cb-spaces">3 left</span> <a href="/book?session=1">Book</a> <small>50 min · Maya · Studio 1</small></li>
+<li class="cb-row is-full is-waitlist"><time datetime="2030-06-12T09:00">09:00</time> <strong>Slow Flow Yoga</strong> <span class="cb-spaces cb-full">Full</span> <a href="/book?session=2&amp;step=waitlist">Waitlist</a> <small>60 min · Ines · Studio 2</small></li>
+<li class="cb-row is-full"><time datetime="2030-06-12T12:15">12:15</time> <strong>Mat Pilates</strong> <span class="cb-spaces cb-full">Full</span> <small>50 min · Kai · Studio 2</small> <small>Booking opens Mon 22 Dec</small></li>
+<li class="cb-row is-cancelled"><time datetime="2030-06-12T17:00">17:00</time> <strong>Barre</strong> <span class="cb-spaces">Cancelled</span> <small>45 min · Kai · Studio 2</small></li>
+<li class="cb-row"><time datetime="2030-06-12T05:45">05:45</time> <strong>Early Reformer</strong> <span class="cb-spaces"></span> <small>50 min · Tom · Studio 1</small></li>
+</ul></div>
+<div class="cb-day"><h3>Thursday 13 June</h3><ul>
+<li class="cb-row"><time datetime="2030-06-13T07:00">07:00</time> <strong>Mat Pilates</strong> <span class="cb-spaces">10 left</span> <a href="/book?session=5">Book</a> <small>50 min · Kai · Studio 2</small></li>
+<li class="cb-row"><time datetime="2030-06-13T19:30">19:30</time> <strong>Yin</strong> <span class="cb-spaces">6 left</span> <a href="/book?session=6">Book</a> <small>75 min · Ines · Studio 2</small></li>
+</ul></div>
+<p><a href="/schedule?week=2030-06-03">Previous week</a> <a href="/schedule?week=2030-06-17">Next week</a> <a href="/schedule">All classes</a></p>
+</section></section>
+</template>
+
+<template id="schedule-empty">
+<section class="hm-section hm-section--class_schedule"><section class="cb cb-schedule" aria-label="Class schedule"><h2>This week</h2>
+<nav aria-label="Days"><ul><li><a href="/schedule?day=2030-06-12" aria-current="date">Wed 12</a></li><li><a href="/schedule?day=2030-06-13">Thu 13</a></li></ul></nav>
+<form method="get" action="/schedule">
+<label>Class <select name="class"><option value="">All classes</option><option value="barre" selected>Barre</option></select></label>
+<label>Instructor <select name="instructor"><option value="">Everyone</option><option value="tom-ruiz" selected>Tom Ruiz</option></select></label>
+<label>Time <select name="time"><option value="">Any time</option><option value="morning" selected>Morning</option></select></label>
+<button type="submit">Show</button>
+</form>
+<p>No classes match these filters. <a href="/schedule">Show everything</a></p>
+<div class="cb-day"><h3>Wednesday 12 June</h3><p>No classes this day</p></div>
+</section></section>
+</template>
+
+<template id="upcoming">
+<p class="cb cb-upcoming">Next sessions: Wed 07:00, Thu 07:00, Sat 09:00 <a href="/schedule">See the schedule</a></p>
+</template>
+
+<template id="teaches">
+<p class="cb cb-teaches">Teaches this week: Reformer Foundations Wed 07:00, Mat Pilates Fri 12:15</p>
+</template>
+
+<!-- Shapes of later plugin parts, guessed: re-copy when the plugin ships them. -->
+<template id="sheet-book">
+<section class="hm-section hm-section--class_book"><section class="cb cb-sheet"><h2>Book a spot</h2>
+<p><strong>Reformer Foundations</strong><br>Wed 12 June, 07:00<br><small>Maya · Studio 1 · 3 spots left</small></p>
+<form method="post" action="/p/class-booking/signin"><label>Email <input type="email" name="email" placeholder="you@example.com" required></label>
+<button type="submit">Email me a link</button></form>
+<p><small>Free cancellation until 12 hours before the class.</small></p></section></section>
+</template>
+
+<template id="sheet-waitlist">
+<section class="hm-section hm-section--class_book"><section class="cb cb-sheet"><h2>Slow Flow Yoga is full</h2>
+<p><strong>Slow Flow Yoga</strong><br>Wed 12 June, 09:00<br><small>Ines · Studio 2</small></p>
+<form method="post" action="/p/class-booking/waitlist/join"><button type="submit">Join the waitlist (you're 2nd)</button></form>
+<p><small>We email you when a spot opens. You are not charged until you book it.</small></p></section></section>
+</template>
+
+<template id="sheet-cancel">
+<section class="hm-section hm-section--class_book"><section class="cb cb-sheet"><h2>Cancel this booking</h2>
+<p><strong>Reformer Foundations</strong><br>Wed 12 June, 07:00</p>
+<p role="alert"><strong>This is inside the 12-hour window.</strong> The class will still be used from your pack.</p>
+<form method="post" action="/p/class-booking/cancel"><button type="submit">Cancel anyway</button></form>
+<p><a href="/account">Keep my spot</a></p></section></section>
+</template>
+
+<template id="account">
+<section class="hm-section hm-section--class_account"><section class="cb cb-account"><h2>My account</h2>
+<dl><dt>Membership</dt><dd>8 a month</dd><dt>Renews</dt><dd>1 Jan, EUR 119</dd><dt>Classes left this month</dt><dd>5</dd></dl>
+<h3>Upcoming</h3>
+<ul><li><strong>Reformer Foundations</strong> <time datetime="2030-06-12T07:00">Wed 12 June, 07:00</time> <a href="/book?step=cancel&amp;session=1">Cancel</a></li>
+<li><strong>Vinyasa</strong> <time datetime="2030-06-14T18:30">Fri 14 June, 18:30</time> <a href="/book?step=cancel&amp;session=7">Cancel</a></li></ul>
+<p><a href="/account#past">Past classes</a> <a href="/account#receipts">Receipts</a> <a href="/account#manage">Manage or cancel membership</a></p></section></section>
+</template>
+
+<template id="pricing">
+<section class="hm-section hm-section--class_pricing"><section class="cb cb-pricing"><h2>Passes and memberships</h2>
+<ul>
+<li class="cb-product"><h3>Intro: 3 classes</h3><p><strong>EUR 39</strong></p><p><small>Valid 3 weeks. One per new member.</small></p><form method="post" action="/p/class-booking/checkout"><button type="submit">Pay EUR 39</button></form></li>
+<li class="cb-product is-selected"><h3>Drop-in</h3><p><strong>EUR 22</strong></p><p><small>One class, no expiry.</small></p><form method="post" action="/p/class-booking/checkout"><button type="submit">Pay EUR 22</button></form></li>
+<li class="cb-product"><h3>10 classes</h3><p><strong>EUR 190</strong></p><p><small>Valid 6 months.</small></p><form method="post" action="/p/class-booking/checkout"><button type="submit">Pay EUR 190</button></form></li>
+</ul></section></section>
+</template>
