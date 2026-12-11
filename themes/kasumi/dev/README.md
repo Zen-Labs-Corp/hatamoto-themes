@@ -18,6 +18,8 @@ so the theme's own sections and the plugin page layout are exercised:
   block shows one tile per category (`"display": "kinds"`).
 - The `classes` page keeps its hero and then a `class_cards` list (ruled rows grouped by
   category) in place of the studio seed's `features` block.
+- The `team` page keeps its hero and then a `team_cards` block (portrait tiles) in place
+  of the studio seed's `team` and `features` blocks.
 - The pages `schedule`, `book`, `signin` and `account` are `class-booking-page`
   entries (same slug and content), so `single-class-booking-page` renders in
   `scripts/check.sh`. They still answer at `/schedule`, `/book`, `/signin`, `/account`.
@@ -39,6 +41,7 @@ jq '
       {"id":"team","type":"team_cards","content":{"eyebrow":"Team","heading":"Who teaches","linkLabel":"Meet the team","linkUrl":"/team","limit":4}} ]
     + [ .[] | select(.type == "testimonials" or .type == "faq" or .type == "contact_info" or .type == "cta") ] )
   | (.pages[] | select(.slug == "classes") | .sections) |= ([ .[] | select(.id == "hero") ] + [ {"id":"list","type":"class_cards","content":{"limit":12}} ])
+  | (.pages[] | select(.slug == "team") | .sections) |= ([ .[] | select(.id == "hero") ] + [ {"id":"people","type":"team_cards","content":{"limit":12}} ])
   | .menus.header |= ([ .[1] + {"children":[{"label":"Timetable","page":"schedule"}]}, .[0] ] + .[2:])
   | . as $s
   | .entries["class-booking-page"] = [ $s.pages[] | select(.slug == "schedule" or .slug == "book" or .slug == "signin" or .slug == "account") ]
