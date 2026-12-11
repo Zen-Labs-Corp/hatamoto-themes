@@ -64,7 +64,7 @@ are chosen. Fonts and corners follow **Theme > Colours and fonts**.
 | Section | Fields | Notes |
 | --- | --- | --- |
 | `intro_offer` | eyebrow, heading, price, text, image, imageAlt, ctaLabel, ctaUrl, secondaryLabel, secondaryUrl, accent, facts, offerHeading, offerText | the home hero: a split headline with facts and the live board, then the offer band; `accent` highlights words of the heading, `facts` is the row of facts, `offerHeading` and `offerText` set the band; every new prop is optional |
-| `class_cards` | eyebrow, heading, intro, linkLabel, linkUrl, limit | cards for the latest classes; shows nothing when there are no classes |
+| `class_cards` | eyebrow, heading, intro, linkLabel, linkUrl, limit, display | the latest classes as ruled rows grouped by category (`display` empty or `list`) or one tile per category (`kinds`); shows nothing when there are no classes |
 | `team_cards` | eyebrow, heading, intro, linkLabel, linkUrl, limit | portrait cards for the team; shows nothing when there are no instructors |
 
 The class-booking plugin's `class_schedule`, `class_today`, `class_upcoming` and
@@ -86,7 +86,6 @@ A child theme or a later variation can reuse these (all in `partials/`):
 | `km-brand` | the header brand: optional crest and the name or logo |
 | `km-footer-cols` | footer columns from the footer menu (a flat menu becomes one column) |
 | `km-section-head` | eyebrow, heading, intro and a link above a section |
-| `km-listing` | an archive: title, lede, card grid and pagination |
 | `km-today` | the home "today" strip with its empty state |
 
 ## Fonts

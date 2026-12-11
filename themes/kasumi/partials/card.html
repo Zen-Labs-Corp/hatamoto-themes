@@ -17,7 +17,7 @@
 {{/* A ruled index row for a class: number, thumbnail, tagged title, length, labelled meter and level, summary. Args: Item, N (row number), H (heading level, 2, 3 or 4). */}}
 {{define "km-class-row"}}{{$a := .Item.Attrs}}<a class="km-row" href="{{.Item.URL}}">
 <span class="km-row__no km-mono">{{printf "%02d" .N}}</span>
-<span class="km-row__th">{{template "km-frame" dict "Image" .Item.Image "Ratio" "32"}}</span>
+<div class="km-row__th">{{template "km-frame" dict "Image" .Item.Image "Ratio" "32"}}</div>
 <span class="km-row__name">{{with $a.category}}<span class="km-swatch km-cap" data-km-swatch="{{template "km-tint" .}}">{{.}}</span>{{end}}{{if eq (printf "%v" .H) "3"}}<h3 class="km-row__title">{{.Item.Title}}</h3>{{else if eq (printf "%v" .H) "2"}}<h2 class="km-row__title">{{.Item.Title}}</h2>{{else}}<h4 class="km-row__title">{{.Item.Title}}</h4>{{end}}</span>
 <span class="km-row__len km-mono">{{with $a.duration_minutes}}{{.}} min{{end}}</span>
 <span class="km-row__lvl">{{with $a.intensity}}{{template "km-meter" .}}{{end}}{{with $a.level}}<span class="km-mono">{{.}}</span>{{end}}</span>
