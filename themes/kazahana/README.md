@@ -43,7 +43,7 @@ page keeps rendering.
 | Drop cap (`drop_cap`) | on/off | on | A large red first letter on posts. |
 | Topics in the header (`header_topics`) | on/off | on | Your categories in the menu row under the site name. |
 | Dateline (`header_dateline`) | on/off | on | The issue line under the site name: the post count, the date of the latest post and the site tagline. |
-| Sign in and account links (`members_links`) | on/off | off | Sign in next to Subscribe, and Sign in and Account in the menu and footer. Turn on when a members plugin serves `/signin` and `/account`. |
+| Sign in and account links (`members_links`) | on/off | off | Sign in next to Subscribe, and Sign in and Account in the menu and footer. Subscribe then goes to `/subscribe`. Turn on when a members plugin serves `/signin`, `/account` and `/subscribe`. |
 | Signed-in reader in the header (`members_session`) | on/off | on | With Sign in and account links on, a signed-in reader sees their name and Account, Saved posts and Sign out. Needs a members plugin that answers `/p/members/session`. |
 | Colour mode (`color_mode`) | `light`, `dark`, `auto` | `auto` | What a first visit shows; `auto` follows the system. Visitors can still switch with the header toggle. |
 | Spacing (`density`) | `comfortable`, `compact` | `comfortable` | `compact` tightens the space between sections. |
@@ -58,8 +58,8 @@ strip when you set it to Start here). It is empty until you add items.
 
 ## Subscribe
 
-The Subscribe button in the header, the subscribe block on the front page, the about card and the
-footer all lead to the same place: the site's own header button (Site settings) when it is set,
+The Subscribe button in the header, the subscribe block on the front page, and the about card
+all lead to the same place: the site's own header button (Site settings) when it is set,
 then `/subscribe` when Sign in and account links is on, otherwise the feed at `/feed.xml`.
 The theme prints no sign-up form. With a members plugin, add its sign-up section to any
 page and the theme styles it.
