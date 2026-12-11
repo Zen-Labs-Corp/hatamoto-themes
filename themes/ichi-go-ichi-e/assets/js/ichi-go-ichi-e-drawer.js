@@ -27,7 +27,7 @@
   function count(d) {
     links().forEach(function (a) {
       var c = a.querySelector('.ig-count');
-      if (!c) { c = document.createElement('span'); c.className = 'ig-count'; a.appendChild(c); }
+      if (!c) { c = document.createElement('span'); c.className = 'ig-count'; a.appendChild(document.createTextNode(' ')); a.appendChild(c); }
       c.textContent = d.count > 0 ? String(d.count) : '';
       c.hidden = !(d.count > 0);
       // Menu links keep their own text as the name (the digit is read after it); only the
