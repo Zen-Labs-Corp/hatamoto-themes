@@ -39,5 +39,5 @@ Young Serif for headings and prices, EB Garamond for text, both OFL-1.1 and ship
 
 Must: no JavaScript needed, sharp corners, no shadows, hours from the business profile with
 a fallback to the site hours, every table-booking section styled, winery-ready neutral names
-(an empty age-overlay hook, a separate product-card partial).
+(an empty age-gate hook, a separate product-card partial).
 Out of scope for 0.1.0: a drawn map, an Instagram feed, an "open now" computation, photos.
