@@ -25,7 +25,7 @@
   --km-surface: #ebe9e3;
   --hm-text: #151515;
   --km-muted: #5f5e5a;
-  --km-line: #d6d4cd;
+  --km-line: #d3d1ca;
   --km-rule: var(--hm-text);
   --km-rule-w: 1.5px;
   --km-tint-0: #c9c3ee;
@@ -38,7 +38,7 @@
   --km-on-primary: #fff;
   --km-on-secondary: #151515;
   --km-primary-ink: var(--hm-primary);
-  --km-accent-ink: #b8381a;
+  --km-accent-ink: #b23a18;
   --km-band: #ebe9e3;
   /* the default theme's names, so its sections follow this palette */
   --hm-sumi: var(--hm-text);
@@ -53,6 +53,9 @@
   --hm-font: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
   --km-mono: "IBM Plex Mono", ui-monospace, monospace;
   --hm-font-heading: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --km-fs-label: .75rem;
+  --km-fs-meta: .8125rem;
+  --km-fs-lede: 1.25rem;
   --km-fs-sm: .875rem;
   --km-fs-base: 1rem;
   --km-fs-md: 1.125rem;
@@ -75,7 +78,8 @@
   --km-s6: calc(6rem * var(--km-space));
   --km-container: 1440px;
   --hm-container: var(--km-container);
-  --km-gap: clamp(1rem, 3vw, 2rem);
+  --km-pad: clamp(20px, 4vw, 56px);
+  --km-gap: var(--km-pad);
   --km-section: clamp(var(--km-s5), 9vw, var(--km-s6));
 }
 
@@ -128,20 +132,23 @@
 }
 
 /* ---- element base ---- */
-body { font-family: var(--hm-font); font-size: var(--km-fs-base); color: var(--hm-text); background: var(--hm-bg); }
+html { font-size: 100%; scroll-padding-top: 80px; }
+body { font-family: var(--hm-font); font-size: 1.0625rem; line-height: 1.55; font-variation-settings: "wdth" 100; -webkit-font-smoothing: antialiased; color: var(--hm-text); background: var(--hm-bg); }
+@media (max-width: 900px) { body { font-size: 1rem; } }
 h1, h2, h3, h4 { font-family: var(--hm-font-heading); font-weight: 750; letter-spacing: -.02em; line-height: 1.05; }
 .km-cond { font-variation-settings: "wdth" 62; font-weight: 800; letter-spacing: -.01em; line-height: .88; text-transform: uppercase; }
-.km-mono { font-family: var(--km-mono); font-size: .8125rem; letter-spacing: .02em; }
-.km-cap { font-family: var(--km-mono); font-size: .75rem; text-transform: uppercase; letter-spacing: .08em; }
+.km-mono { font-family: var(--km-mono); font-size: var(--km-fs-meta); letter-spacing: .02em; font-variant-numeric: tabular-nums; }
+.km-cap { font-family: var(--km-mono); font-size: var(--km-fs-label); text-transform: uppercase; letter-spacing: .08em; }
 h1, h2, h3, h4, .km-card__title { overflow-wrap: anywhere; }
 a { color: var(--km-primary-ink); }
 :focus-visible { outline: 3px solid var(--km-primary-ink); outline-offset: 2px; }
-.hm-btn { display: inline-flex; align-items: center; gap: .6rem; min-block-size: 44px; padding: 0 18px; border: var(--km-rule-w) solid var(--hm-primary); border-radius: 0; background: var(--hm-primary); color: var(--km-on-primary); font-weight: 600; text-decoration: none; }
-.hm-btn:hover { background: var(--km-secondary); border-color: var(--km-secondary); color: var(--km-on-secondary); }
+.hm-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-block-size: 44px; padding: 0 18px; border: var(--km-rule-w) solid var(--hm-primary); border-radius: 0; background: var(--hm-primary); color: var(--km-on-primary); font-size: .9375rem; font-weight: 600; white-space: nowrap; text-decoration: none; }
+.hm-btn:hover { background: var(--km-secondary); border-color: var(--hm-text); color: var(--km-on-secondary); }
 .hm-btn--secondary { background: transparent; color: var(--hm-text); border-color: currentColor; }
 .hm-btn--secondary:hover { background: var(--hm-text); border-color: var(--hm-text); color: var(--hm-bg); }
 :root[data-theme="dark"] .hm-btn:not(.hm-btn--secondary) { background: var(--km-primary-ink); border-color: var(--km-primary-ink); color: var(--hm-bg); }
 :root[data-theme="dark"] .hm-btn:not(.hm-btn--secondary):hover { background: var(--km-secondary); border-color: var(--km-secondary); color: var(--km-on-secondary); }
+.km-arrow::after { content: " \2192"; font-family: var(--km-mono); }
 time, .km-num { font-variant-numeric: tabular-nums; }
 .hm-section { padding-block: var(--km-section); border-block-end: var(--km-rule-w) solid var(--km-rule); }
 .km-body :where(.hm-section *) { box-shadow: none; }
@@ -151,6 +158,7 @@ time, .km-num { font-variant-numeric: tabular-nums; }
 
 /* ---- shell ---- */
 .km-wrap { width: min(100% - 2 * var(--km-gap), var(--hm-container)); margin-inline: auto; }
+.km-body .hm-container { padding-inline: var(--km-pad); }
 .km-sr { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 .km-header { position: sticky; top: 0; z-index: 20; background: var(--hm-bg); border-block-end: var(--km-rule-w) solid var(--km-rule); }
