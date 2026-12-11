@@ -237,7 +237,7 @@ time, .km-num { font-variant-numeric: tabular-nums; }
   .km-menu__panel a.km-cta::after, .km-menu__panel a[href="/book"]::after, .km-menu__panel a[href^="/book?"]::after { content: " \2192"; font-size: 1rem; white-space: pre; }
   .km-menu__panel :focus-visible, .km-menu[open] > .km-menu__toggle:focus-visible { outline-color: var(--hm-bg); }
   /* without script the page behind the open sheet would stay in the tab order: take it out */
-  body:has(.km-menu[open]) :is(main, footer, .km-status, .km-brand, .km-mode) { visibility: hidden; }
+  body:has(.km-menu[open]) :is(main, footer, .km-status, .km-brand, .km-mode, .hm-skip) { visibility: hidden; }
   .km-menu__group { font-family: var(--km-mono); font-size: var(--km-fs-label); text-transform: uppercase; letter-spacing: .08em; margin-block: 16px 0; }
 }
 
