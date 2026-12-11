@@ -11,7 +11,8 @@
 .km-body .hm-pricing__tier:first-child { padding-inline-start: 0; }
 .km-body .hm-pricing__tier:last-child { border-inline-end: 0; }
 .km-body .hm-pricing__tier--popular { background: var(--hm-text); color: var(--hm-bg); padding-inline-start: 24px; border-inline-end: 0; }
-.km-body .hm-pricing__badge { order: 0; background: none; padding: 0; color: var(--km-secondary); font-family: var(--km-mono); font-size: var(--km-fs-label); text-transform: uppercase; letter-spacing: .08em; }
+.km-body .hm-pricing__badge { order: 0; display: inline-flex; align-items: center; gap: 8px; background: none; padding: 0; color: inherit; font-family: var(--km-mono); font-size: var(--km-fs-label); text-transform: uppercase; letter-spacing: .08em; }
+.km-body .hm-pricing__badge::before { content: ""; inline-size: 8px; block-size: 8px; background: var(--km-secondary); }
 .km-body .hm-pricing__name { order: 1; margin: 0; font-family: var(--km-mono); font-size: var(--km-fs-label); font-weight: 500; text-transform: uppercase; letter-spacing: .08em; }
 .km-body .hm-pricing__price { order: 2; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 6px; margin: 0; font-family: var(--hm-font); font-size: 1.25rem; font-weight: 600; font-variant-numeric: tabular-nums; }
 .km-body .hm-pricing__currency { font-size: 1.25rem; }
@@ -26,6 +27,10 @@
 .km-body .hm-pricing__tier--popular .hm-pricing__cta { background: var(--km-secondary); border-color: var(--km-secondary); color: var(--km-on-secondary); }
 .km-body .hm-pricing__tier--popular .hm-pricing__cta:hover { background: var(--hm-bg); border-color: var(--hm-bg); color: var(--hm-text); }
 .km-body .hm-pricing__tier--popular :focus-visible { outline-color: var(--hm-bg); }
+:root[data-theme="dark"] .km-body .hm-pricing__tier .hm-pricing__cta.hm-btn { background: transparent; border-color: currentColor; color: inherit; }
+:root[data-theme="dark"] .km-body .hm-pricing__tier .hm-pricing__cta.hm-btn:hover { background: var(--hm-text); border-color: var(--hm-text); color: var(--hm-bg); }
+:root[data-theme="dark"] .km-body .hm-pricing__tier--popular .hm-pricing__cta.hm-btn { background: var(--km-secondary); border-color: var(--km-secondary); color: var(--km-on-secondary); }
+:root[data-theme="dark"] .km-body .hm-pricing__tier--popular .hm-pricing__cta.hm-btn:hover { background: var(--hm-bg); border-color: var(--hm-bg); color: var(--hm-text); }
 /* the pricing page reads as one run: tiers, compare table, questions */
 .km-body .km-page > .hm-section:is(.hm-section--pricing, .hm-section--faq) { border-block: 0; }
 .km-body .km-page > .hm-section--pricing { padding-block: 40px 0; }
