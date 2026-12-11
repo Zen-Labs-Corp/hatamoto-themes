@@ -119,6 +119,11 @@
 .ita-footer__legal p { margin: 0; }
 .ita-social { display: flex; flex-wrap: wrap; gap: 4px 20px; }
 
+/* no hours: the link columns take the room the hours would have had */
+@media (min-width: 1081px) {
+  .ita-footer__grid--nohours .ita-footer__nav { grid-column: 2 / -1; }
+}
+
 @media (max-width: 1080px) {
   .ita-visit__inner { grid-template-columns: 1fr; gap: 40px; }
   .ita-footer__grid { grid-template-columns: 1fr 1fr; gap: 40px 24px; }

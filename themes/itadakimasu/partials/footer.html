@@ -1,5 +1,5 @@
 {{define "footer"}}{{$phone := .Site.Phone}}{{$email := ""}}{{$hours := .Site.Hours}}{{with .Business}}{{with .Phone}}{{$phone = .}}{{end}}{{with .Email}}{{$email = .}}{{end}}{{if or .OpeningHours .SpecialHours .Hours}}{{$hours = "yes"}}{{end}}{{end}}<footer class="ita-footer">
-<div class="ita-wrap ita-footer__grid">
+<div class="ita-wrap ita-footer__grid{{if not $hours}} ita-footer__grid--nohours{{end}}">
 <div class="ita-footer__house">
 <p class="ita-footer__mark">{{.Site.Name}}</p>
 {{template "ita-address" .}}{{with $phone}}<p><a href="{{telHref .}}">{{.}}</a></p>
