@@ -28,6 +28,6 @@
 {{with related . 3}}<section class="kz-morefrom" aria-labelledby="hm-kz-more-h"><h2 id="hm-kz-more-h">More from {{$.Site.Name}}</h2><div class="kz-rows">{{range .}}{{template "kz-row" dict "Item" . "Level" 3 "Thumb" true "Site" $.Site.Name}}{{end}}</div></section>{{end}}{{end}}
 </div></div>
 </div>
-{{if $post}}<nav class="kz-mbar" aria-label="Post actions">{{with .Comments}}<a class="kz-pill" href="#hm-comments">{{template "kz-ico-comment"}}Comments</a>{{end}}{{template "kz-sub" dict "Root" $ "Class" "kz-btn kz-btn--accent"}}</nav>{{end}}
+{{if eq $e.Schema "post"}}<nav class="kz-mbar" aria-label="Post actions">{{with .Comments}}<a class="kz-pill" href="#hm-comments">{{template "kz-ico-comment"}}Comments</a>{{end}}{{template "kz-sub" dict "Root" $ "Class" "kz-btn kz-btn--accent"}}</nav>{{end}}
 </article>
 {{else}}{{template "page-body" .}}{{end}}{{end}}
