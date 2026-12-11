@@ -13,8 +13,8 @@ Development files, never packaged.
 so the theme's own sections and the plugin page layout are exercised:
 
 - `site.colour` is the kasumi default ink, so the shots show the theme's own palette.
-- Home sections: `intro_offer`, `class_today`, `class_cards`, `team_cards`, then the
-  studio seed's `testimonials`, `faq`, `contact_info` and `cta` blocks. The `class_cards`
+- Home sections: `intro_offer`, `class_today`, `class_cards`, `process_steps`,
+  `team_cards`, then the studio seed's `contact_info` block. The `class_cards`
   block shows one tile per category (`"display": "kinds"`).
 - The `classes` page keeps its hero and then a `class_cards` list (ruled rows grouped by
   category) in place of the studio seed's `features` block.
@@ -37,9 +37,10 @@ jq '
   | (.pages[] | select(.home == true) | .sections) |= (
     [ {"id":"offer","type":"intro_offer","content":{"eyebrow":"Reformer pilates and yoga · first floor","heading":"Two rooms. Six reformers.","accent":"No mirrors.","text":"Small classes and clear teaching, in a studio quiet enough to hear yourself breathe.","facts":[{"value":"6 · 12","label":"max per class"},{"value":"21","label":"classes a week"},{"value":"07:00","label":"first class"}],"price":"3 for 39","offerHeading":"New here? Your first three classes are EUR 39.","offerText":"Any class, either room, valid for 30 days. One intro offer per person.","image":"{{media:hero.png}}","imageAlt":"","ctaLabel":"Start here","ctaUrl":"/new-here","secondaryLabel":"All prices","secondaryUrl":"/pricing"}},
       {"id":"today","type":"class_today","content":{"title":"Today"}},
-      {"id":"classes","type":"class_cards","content":{"eyebrow":"Classes","heading":"Find your class","linkLabel":"All classes","linkUrl":"/classes","display":"kinds","limit":12}},
-      {"id":"team","type":"team_cards","content":{"eyebrow":"Team","heading":"Who teaches","linkLabel":"Meet the team","linkUrl":"/team","limit":4}} ]
-    + [ .[] | select(.type == "testimonials" or .type == "faq" or .type == "contact_info" or .type == "cta") ] )
+      {"id":"classes","type":"class_cards","content":{"heading":"What we teach","linkLabel":"All classes","linkUrl":"/classes","display":"kinds","limit":12}},
+      {"id":"first-class","type":"process_steps","content":{"heading":"Your first class","steps":[{"number":"1","title":"Book online","description":"<p>Pick any class on the schedule. Your first three are one offer, no account needed to look around.</p>"},{"number":"2","title":"Arrive ten minutes early","description":"<p>We show you the room, set up your equipment and answer questions before anyone else arrives.</p>"},{"number":"3","title":"Stay after","description":"<p>Ask the teacher anything. Most people stay for a tea and leave with a plan for the week.</p>"}]}},
+      {"id":"team","type":"team_cards","content":{"heading":"The teachers","linkLabel":"All teachers","linkUrl":"/team","limit":4}} ]
+    + [ .[] | select(.type == "contact_info") | .content.heading = "Visit" ] )
   | (.pages[] | select(.slug == "classes") | .sections) |= ([ .[] | select(.id == "hero") ] + [ {"id":"list","type":"class_cards","content":{"limit":12}} ])
   | (.pages[] | select(.slug == "team") | .sections) |= ([ .[] | select(.id == "hero") ] + [ {"id":"people","type":"team_cards","content":{"limit":12}} ])
   | .menus.header |= ([ .[1] + {"children":[{"label":"Timetable","page":"schedule"}]}, .[0] ] + .[2:])

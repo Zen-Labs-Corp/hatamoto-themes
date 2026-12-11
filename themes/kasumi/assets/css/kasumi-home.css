@@ -46,18 +46,11 @@
 /* the intro hero is the first block: no section padding around it */
 .km-body .hm-section--intro_offer { padding: 0; }
 
-/* sand bands: every other home section */
-.km-body.km-kind-home main > .hm-section:nth-of-type(even) { background: var(--km-band); }
-/* count only sections that show something, so a hidden empty block does not break the alternation */
-@supports selector(:nth-child(1 of a)) {
-  .km-body.km-kind-home main > .hm-section:nth-of-type(even) { background: none; }
-  .km-body.km-kind-home main > .hm-section:nth-child(even of section:not(:empty)) { background: var(--km-band); }
-}
-.km-body.km-kind-home main > .hm-section--cta { background: transparent; }
+/* no alternating bands: every section is paper with a rule under it (the band colour is hover and today tint only) */
 
 /* section heads shared by the theme's sections */
 .km-head { margin-block-end: var(--km-s3); max-inline-size: 40rem; }
-.km-head__eyebrow { margin: 0 0 .4rem; font-weight: 700; font-size: var(--km-fs-sm); text-transform: uppercase; letter-spacing: .08em; color: var(--km-primary-ink); }
+.km-head__eyebrow { margin: 0 0 .4rem; font-family: var(--km-mono); font-weight: 500; font-size: var(--km-fs-label); text-transform: uppercase; letter-spacing: .08em; color: var(--hm-text); }
 .km-head__heading { margin: 0; font-size: var(--km-fs-2xl); font-weight: 800; }
 .km-head__intro { margin: .75rem 0 0; color: var(--km-muted); font-size: var(--km-fs-md); }
 .km-more { margin: var(--km-s3) 0 0; }
