@@ -1,0 +1,112 @@
+{
+  "name": "itadakimasu",
+  "version": "0.1.0",
+  "description": "A type-led theme for independent restaurants and cafes: dated menus, booking, private dining and gift cards.",
+  "screenshot": "assets/screenshot.png",
+  "csp": {
+    "strictScripts": true
+  },
+  "builder": {
+    "tokens": true,
+    "parts": [
+      "header",
+      "footer",
+      "single",
+      "archive"
+    ]
+  },
+  "settings_schema": {
+    "type": "object",
+    "properties": {
+      "color_mode": {
+        "type": "string",
+        "title": "Colour mode",
+        "description": "What a first-time visitor sees. Visitors can still switch with the header toggle.",
+        "enum": [
+          "light",
+          "dark",
+          "auto"
+        ],
+        "default": "light"
+      },
+      "density": {
+        "type": "string",
+        "title": "Spacing",
+        "enum": [
+          "comfortable",
+          "compact"
+        ],
+        "default": "comfortable"
+      },
+      "palette": {
+        "type": "string",
+        "title": "Palette",
+        "description": "Preset accent and paper colours. A primary colour set in Colours and fonts still wins.",
+        "enum": [
+          "rust",
+          "claret"
+        ],
+        "default": "rust"
+      },
+      "heading_font": {
+        "type": "string",
+        "title": "Heading font",
+        "description": "Display uses Young Serif for headings; Text uses the body serif.",
+        "enum": [
+          "display",
+          "text"
+        ],
+        "default": "display"
+      },
+      "booking_url": {
+        "type": "string",
+        "title": "Booking link",
+        "description": "Where the Book buttons point when the header has no call-to-action item.",
+        "default": "/reserve"
+      },
+      "book_label": {
+        "type": "string",
+        "title": "Booking label",
+        "default": "Book a table"
+      },
+      "phone_bar": {
+        "type": "boolean",
+        "title": "Phone Book bar",
+        "description": "A fixed bar with Book, Menu and Call buttons at the bottom of small screens.",
+        "default": true
+      },
+      "service_note": {
+        "type": "string",
+        "title": "Service line",
+        "description": "A short line under the header, for example today's service or a closure. Empty prints nothing.",
+        "default": ""
+      },
+      "sold_out": {
+        "type": "string",
+        "title": "Sold-out items",
+        "description": "Strike sold-out menu items through, or hide them.",
+        "enum": [
+          "strike",
+          "hide"
+        ],
+        "default": "strike"
+      },
+      "menu_stamp": {
+        "type": "string",
+        "title": "Menu date stamp",
+        "description": "The dated stamp on a menu.",
+        "enum": [
+          "show",
+          "hide"
+        ],
+        "default": "show"
+      },
+      "visit_path": {
+        "type": "string",
+        "title": "Visit page path",
+        "description": "The page that also prints opening hours, address and directions.",
+        "default": "/visit"
+      }
+    }
+  }
+}
