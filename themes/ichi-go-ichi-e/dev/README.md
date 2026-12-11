@@ -12,6 +12,7 @@ Development files, never packaged.
 Start a site first: `scripts/dev-site.sh retail themes/ichi-go-ichi-e --serve`.
 
 - `node themes/ichi-go-ichi-e/dev/shoot-dark.mjs <base> <outdir>`: every retail seed page in dark mode, 1440 and 390 wide.
+- `bash themes/ichi-go-ichi-e/dev/check-classes.sh`: fails when the CSS, templates, fixture or shot scripts use a `cart-*` class that is not in the cart plugin's contract, or a template names a `plugin_cart_*` function. Needs no site.
 - `node themes/ichi-go-ichi-e/dev/shoot-cart.mjs <base> <outdir>`: `cart-fixture.html` (the cart plugin's markup, from its goldens) inside seed pages, light and dark, 1440 and 390 wide; checks focus rings and overflow.
 - `node themes/ichi-go-ichi-e/dev/check-filter.mjs <base>`: the phone filter sheet with its script: focus moves in, Tab never reaches the page behind, Escape closes and returns focus to the Filter button; also the no-script fallback.
 - `node themes/ichi-go-ichi-e/dev/check-header.mjs <base> [outdir]`: gives the phone header a 33 character name and a header button, then fails when the menu, search, mode toggle or button leave the screen at 390 or 320 wide (writes header shots). Also fails when a pinned buy bar covers the open menu sheet on a product page.
