@@ -152,6 +152,51 @@
 </section></section>
 </template>
 
+<template id="signin">
+<section class="hm-section hm-section--class_signin"><section class="cb cb-sheet cb-signin" aria-label="Sign in">
+<h2>Sign in</h2>
+<form method="post" action="/p/class-booking/signin">
+<input type="hidden" name="ft" value="x">
+<input type="hidden" name="next" value="/account">
+<label>Email <input type="email" name="email" placeholder="you@example.com" autocomplete="email" required></label>
+<p class="cb-hp" hidden><label>Leave this empty <input type="text" name="website" autocomplete="off"></label></p>
+<p>We email you a sign-in link. No password.</p>
+<button type="submit">Email me a link</button>
+</form>
+<p>The link works once and for 15 minutes.</p>
+</section></section>
+</template>
+
+<template id="sheet-signin">
+<section class="hm-section hm-section--class_book"><section class="cb cb-sheet" aria-label="Book a spot">
+<h2>Book a spot</h2> <a href="/schedule">Close</a>
+<p><strong>Vinyasa</strong></p>
+<p>Wed 12 June, 18:30</p>
+<p>60 min · Ines · Studio 2</p>
+<form method="post" action="/p/class-booking/signin">
+<input type="hidden" name="ft" value="x">
+<input type="hidden" name="next" value="/book?session=4">
+<label>Email <input type="email" name="email" placeholder="you@example.com" autocomplete="email" required></label>
+<p class="cb-hp" hidden><label>Leave this empty <input type="text" name="website" autocomplete="off"></label></p>
+<p>We email you a sign-in link. No password.</p>
+<button type="submit">Email me a link</button>
+</form>
+<p>Free cancellation until 12 hours before the class.</p>
+</section></section>
+</template>
+
+<template id="sheet-booked">
+<section class="hm-section hm-section--class_book"><section class="cb cb-sheet is-booked" aria-label="You're booked">
+<h2>You're booked</h2>
+<p>See you Wednesday, Sam.</p>
+<p><strong>Reformer Foundations</strong> Wed 07:00  Studio 1 · Maya</p>
+<p>Credits left 7 of 10</p>
+<p><a href="/p/class-booking/ics/x">Add to calendar</a> <a href="/account">My account</a></p>
+<p>Arrive 10 minutes early for your first class.</p>
+<p>Reminder email the day before. Cancel free until Tue 19:00.</p>
+</section></section>
+</template>
+
 <template id="account">
 <section class="hm-section hm-section--class_account"><section class="cb cb-account" aria-label="My account">
 <h2>My account <span>Alex Example</span></h2>
