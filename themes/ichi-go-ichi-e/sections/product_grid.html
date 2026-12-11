@@ -2,6 +2,6 @@
 {{define "section-product_grid"}}{{$c := .Content}}{{$lim := default 8 $c.limit}}{{$r := ""}}
 {{if $c.term}}{{if eq (printf "%v" $c.order) "manual"}}{{$r = query (dict "schema" "product" "term" (printf "category:%s" $c.term) "order" "manual" "limit" $lim)}}{{else}}{{$r = query (dict "schema" "product" "term" (printf "category:%s" $c.term) "limit" $lim)}}{{end}}{{else}}{{$r = query (dict "schema" "product" "limit" $lim)}}{{end}}
 {{if $r.Items}}<div class="hm-container ig-pgrid"{{with $c.anchor}}{{if ne . $.ID}} id="{{.}}"{{end}}{{end}}>
-<header class="ig-pgrid__head">{{with $c.heading}}<h2 class="ig-pgrid__heading" {{hmf "heading"}}>{{.}}</h2>{{end}}{{with $c.linkUrl}}{{$u := .}}{{with $c.linkLabel}}<a class="ig-pgrid__link" href="{{cta $u}}" {{hmf "linkLabel"}}>{{.}}</a>{{end}}{{end}}</header>
+<header class="ig-sechead">{{with $c.heading}}<h2 {{hmf "heading"}}>{{.}}</h2>{{end}}{{with $c.linkUrl}}{{$u := .}}{{with $c.linkLabel}}<a class="ig-sechead__link" href="{{cta $u}}" {{hmf "linkLabel"}}>{{.}}</a>{{end}}{{end}}</header>
 <div class="ig-grid">{{range $r.Items}}{{template "ig-product-card-h" (dict "Item" . "H" 3)}}{{end}}</div>
 </div>{{end}}{{end}}

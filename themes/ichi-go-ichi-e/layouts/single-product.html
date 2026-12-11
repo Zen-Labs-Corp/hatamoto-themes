@@ -1,18 +1,28 @@
 {{/* One gallery image: the first (N 0) loads eagerly, the rest lazily. */}}
 {{define "ig-photo"}}{{$p := .Src}}<img src="{{imgsrc $p}}"{{with srcset $p}} srcset="{{.}}" sizes="(min-width: 64rem) 40rem, 100vw"{{end}} alt="{{if .N}}{{.Title}}, photo {{add .N 1}}{{else}}{{.Title}}{{end}}" width="800" height="1000"{{if .N}} loading="lazy"{{else}} fetchpriority="high"{{end}}>
 {{end}}
-{{define "content"}}{{$e := .Entity}}{{$a := .Attrs}}{{$title := .Page.Name}}{{with $e}}{{$title = .Title}}{{end}}<article class="ig-wrap ig-product">
-{{$feat := ""}}{{with $e}}{{with .Image}}{{$feat = .}}{{end}}{{end}}{{if or $feat $a.gallery}}<div class="ig-gallery" role="region" aria-label="{{$title}}" tabindex="0">
-{{$n := 0}}{{if $feat}}{{template "ig-photo" dict "Src" $feat "Title" $title "N" $n}}{{$n = add $n 1}}{{end}}{{range $a.gallery}}{{if ne . $feat}}{{template "ig-photo" dict "Src" . "Title" $title "N" $n}}{{$n = add $n 1}}{{end}}{{end}}</div>
+{{define "content"}}{{$e := .Entity}}{{$a := .Attrs}}{{$title := .Page.Name}}{{with $e}}{{$title = .Title}}{{end}}{{$cat := ""}}{{with $e}}{{range .Categories}}{{if not $cat}}{{$cat = .}}{{end}}{{end}}{{end}}
+{{if gt (len .Breadcrumb) 2}}<nav class="ig-wrap ig-crumbs" aria-label="{{t . "breadcrumb"}}"><ol>{{with index .Breadcrumb 1}}<li><a href="{{.URL}}">{{.Name}}</a></li>{{end}}{{with $e}}{{range .Categories}}<li><a href="{{.URL}}">{{.Name}}</a></li>{{end}}{{end}}</ol></nav>
+{{end}}<article class="ig-wrap ig-product">
+{{$feat := ""}}{{with $e}}{{with .Image}}{{$feat = .}}{{end}}{{end}}{{$count := 0}}{{if $feat}}{{$count = 1}}{{end}}{{range $a.gallery}}{{if ne . $feat}}{{$count = add $count 1}}{{end}}{{end}}{{if $count}}<div class="ig-gallery" role="region" aria-label="{{$title}}" tabindex="0">
+{{$n := 0}}{{if $feat}}<figure class="ig-gallery__item">{{template "ig-photo" dict "Src" $feat "Title" $title "N" $n}}<span class="ig-gallery__count" aria-hidden="true">{{add $n 1}} / {{$count}}</span></figure>{{$n = add $n 1}}{{end}}{{range $a.gallery}}{{if ne . $feat}}<figure class="ig-gallery__item">{{template "ig-photo" dict "Src" . "Title" $title "N" $n}}<span class="ig-gallery__count" aria-hidden="true">{{add $n 1}} / {{$count}}</span></figure>{{$n = add $n 1}}{{end}}{{end}}</div>
 {{end}}<div class="ig-product__main">
-{{if gt (len .Breadcrumb) 2}}<nav class="ig-crumbs" aria-label="{{t . "breadcrumb"}}"><ol>{{with index .Breadcrumb 1}}<li><a href="{{.URL}}">{{.Name}}</a></li>{{end}}{{with $e}}{{range .Categories}}<li><a href="{{.URL}}">{{.Name}}</a></li>{{end}}{{end}}</ol></nav>
+{{with $cat}}<p class="ig-label ig-product__cat">{{.Name}}</p>
 {{end}}<h1 class="ig-product__title">{{$title}}</h1>
-{{template "ig-price" $a}}
-{{with $a.summary}}<p class="ig-product__summary">{{.}}</p>
+{{if or $a.variants (ne (printf "%v" $a.price) "<nil>")}}<div class="ig-ticket ig-ticket--big"><span class="ig-ticket__name">Price</span><span class="ig-ticket__dots" aria-hidden="true"></span>{{template "ig-price" $a}}</div>
+{{end}}{{with $a.summary}}<p class="ig-product__summary">{{.}}</p>
 {{end}}{{$buy := false}}{{range .Blocks}}{{if eq .Type "cart_buy"}}{{$buy = true}}{{end}}{{end}}{{if $buy}}<div class="ig-product__buy">{{range .Blocks}}{{if eq .Type "cart_buy"}}{{template "section" .}}{{end}}{{end}}</div>
-{{end}}{{if .Body}}<div class="hm-prose ig-prose">{{.Body}}</div>
-{{else}}{{with $a.details}}<div class="hm-prose ig-prose">{{sanitisedHTML .}}</div>
-{{end}}{{end}}</div>
+{{end}}{{$det := ""}}{{if .Body}}{{$det = .Body}}{{else}}{{with $a.details}}{{$det = sanitisedHTML .}}{{end}}{{end}}{{$facts := false}}{{range $a.specs}}{{if eq (printf "%T" .) "map[string]interface {}"}}{{if and .label .value}}{{$facts = true}}{{end}}{{end}}{{end}}{{$note := ""}}{{with $.Settings}}{{with .product_note}}{{$note = .}}{{end}}{{end}}
+{{if or $det $facts $note}}<div class="ig-accs">
+{{with $det}}<details class="ig-acc" open><summary>Details</summary><div class="hm-prose ig-prose">{{.}}</div></details>
+{{end}}{{if $facts}}<details class="ig-acc"><summary>Facts</summary><table class="ig-facts">{{range $a.specs}}{{if eq (printf "%T" .) "map[string]interface {}"}}{{if and .label .value}}<tr><th scope="row">{{.label}}</th><td>{{.value}}</td></tr>{{end}}{{end}}{{end}}</table></details>
+{{end}}{{with $note}}<details class="ig-acc"><summary>Delivery and returns</summary><p class="ig-acc__note">{{.}}</p></details>
+{{end}}</div>
+{{end}}</div>
 </article>
+{{$self := ""}}{{with $e}}{{$self = .URL}}{{end}}{{$rel := ""}}{{if $cat}}{{$rel = (query (dict "schema" "product" "term" (printf "category:%s" $cat.Slug) "limit" 5)).Items}}{{else}}{{$rel = related . 4}}{{end}}{{$shown := 0}}{{range $rel}}{{if and (ne .URL $self) (lt $shown 4)}}{{$shown = add $shown 1}}{{end}}{{end}}
+{{if $shown}}<section class="ig-wrap ig-goes" aria-labelledby="ig-goes-h"><header class="ig-sechead"><h2 id="ig-goes-h">Goes with</h2>{{with $cat}}<a class="ig-sechead__link" href="{{.URL}}">All {{lower .Name}}</a>{{end}}</header>
+<div class="ig-grid">{{$n := 0}}{{range $rel}}{{if and (ne .URL $self) (lt $n 4)}}{{template "ig-product-card-h" (dict "Item" . "H" 3)}}{{$n = add $n 1}}{{end}}{{end}}</div></section>
+{{end}}
 {{range .Blocks}}{{if ne .Type "cart_buy"}}{{template "section" .}}
 {{end}}{{end}}{{end}}

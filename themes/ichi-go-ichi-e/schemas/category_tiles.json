@@ -1,7 +1,9 @@
 {
-  "x-hm-section": {"title": "Category tiles", "description": "A tile for each product category, with the photo of its first product. Shows nothing until there are categories", "example": {"heading": "Shop by category"}},
+  "x-hm-section": {"title": "Category index", "description": "The product categories as one sentence with counts, each category's description under it, and an optional photo. Shows nothing until there are categories", "example": {"heading": "Shop by what it is for"}},
   "type": "object",
   "properties": {
-    "heading": {"type": "string", "title": "Heading", "x-hm-field": "plaintext"}
+    "heading": {"type": "string", "title": "Heading", "x-hm-field": "plaintext"},
+    "image": {"type": "string", "title": "Photo", "x-hm-field": "image"},
+    "imageAlt": {"type": "string", "title": "Photo description", "x-hm-field": "plaintext"}
   }
 }

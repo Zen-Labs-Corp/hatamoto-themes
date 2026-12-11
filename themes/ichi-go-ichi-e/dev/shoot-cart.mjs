@@ -65,7 +65,7 @@ for (const mode of ['light', 'dark']) {
           const sec = document.querySelector('main > .hm-section');
           const cart = sec && sec.querySelector('.cart');
           const hd = document.querySelector('.ig-header__inner');
-          return cart && hd ? [Math.round(cart.getBoundingClientRect().left), Math.round(hd.getBoundingClientRect().left)] : null;
+          return cart && hd ? [Math.round(cart.getBoundingClientRect().left), Math.round(hd.getBoundingClientRect().left + parseFloat(getComputedStyle(hd).paddingLeft))] : null;
         });
         if (edges && edges[0] !== edges[1]) problems.push(`${where}: side padding ${edges[0]}px, header ${edges[1]}px`);
       }

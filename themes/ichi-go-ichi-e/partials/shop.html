@@ -1,0 +1,27 @@
+{{/* The shop and category pages. Takes dict "V" <the page view> "Current" <"all" or the category's URL>. A head with the collection index, a filter rail (a sheet on phones: the aside is shown by :target, opened by #filter and closed by #ig-results, no JS), the count, a sort and the grid. Filters are what core offers: categories are links to the category pages, sort is a GET form. With ?sort=price|-price|name|new the products come from query (own pager, ?sort=x&page=N); any other value is ignored. */}}
+{{define "ig-shop"}}{{$v := .V}}{{$cur := .Current}}
+{{$sort := queryParam $v "sort"}}{{$order := ""}}{{$sortv := ""}}
+{{if eq $sort "price"}}{{$order = "attr:price"}}{{$sortv = "price"}}{{else if eq $sort "-price"}}{{$order = "-attr:price"}}{{$sortv = "-price"}}{{else if eq $sort "name"}}{{$order = "name"}}{{$sortv = "name"}}{{else if eq $sort "new"}}{{$order = "-published_at"}}{{$sortv = "new"}}{{end}}
+{{$items := $v.Items}}{{$total := len $items}}{{$pg := 1}}{{$lim := 12}}{{$pages := 1}}
+{{with $v.Pagination}}{{$total = .Total}}{{$pg = .Page}}{{$pages = .TotalPages}}{{end}}
+{{$r := ""}}{{if $order}}{{$q := dict "schema" "product" "order" $order "page" (pageNum $v)}}{{with $v.Term}}{{$q = dict "schema" "product" "order" $order "page" (pageNum $v) "term" (printf "category:%s" .Slug)}}{{end}}{{$r = query $q}}{{$items = $r.Items}}{{$total = $r.Total}}{{$pg = $r.Page}}{{$lim = $r.Limit}}{{$pages = $r.Pages}}{{end}}
+{{$title := ""}}{{$desc := ""}}{{with $v.Term}}{{$title = .Name}}{{$desc = .Description}}{{else}}{{with $v.Page}}{{$title = .Name}}{{$desc = .Description}}{{end}}{{end}}
+<header class="ig-wrap ig-collhead"><h1 class="hm-visually-hidden">{{$title}}</h1>
+{{template "ig-index" (dict "Page" $v "Current" $cur "Size" "shop" "AllURL" (localeURL $v "/shop"))}}
+{{with $desc}}<p class="ig-collhead__lead ig-lead">{{.}}</p>{{end}}</header>
+<div class="ig-wrap ig-coll">
+<aside id="filter" class="ig-filters" aria-label="Filter and sort"><a class="ig-filters__close" href="#ig-results">Close</a>
+<div class="ig-filters__body">
+{{$ts := terms "category" 12 "manual"}}{{if $ts}}<h2 class="ig-label">Category</h2>
+<ul class="ig-filters__list">{{range $ts}}<li><a href="{{.URL}}"{{if eq $cur .URL}} aria-current="page"{{end}}>{{.Name}} <span>{{.Count}}</span></a></li>{{end}}</ul>{{end}}
+<form class="ig-sort" method="get"><h2 class="ig-label"><label for="ig-sort">Sort by</label></h2>
+<select id="ig-sort" name="sort"><option value="new"{{if eq $sortv "new"}} selected{{end}}>New in</option><option value="price"{{if eq $sortv "price"}} selected{{end}}>Price, low to high</option><option value="-price"{{if eq $sortv "-price"}} selected{{end}}>Price, high to low</option><option value="name"{{if eq $sortv "name"}} selected{{end}}>Name, A to Z</option></select>
+<button class="hm-btn" type="submit">Sort</button></form>
+</div></aside>
+<section id="ig-results" class="ig-results" aria-label="Products">
+<div class="ig-toolbar"><p class="ig-toolbar__count" role="status">{{$total}} {{if eq $total 1}}product{{else}}products{{end}}</p><a class="ig-filterbtn" href="#filter">Filter and sort</a></div>
+{{if $items}}<div class="ig-grid ig-grid--shop">{{range $items}}{{template "ig-product-card" .}}{{end}}</div>
+<div class="ig-pager"><p class="ig-pager__count">Showing {{add (mul (sub $pg 1) $lim) (len $items)}} of {{$total}}</p>
+{{if $r}}{{if gt $pages 1}}<nav class="hm-pagination" aria-label="{{t $v "pager_label"}}"><ul>{{if gt $pg 1}}<li><a rel="prev" href="?sort={{$sortv}}&amp;page={{sub $pg 1}}">{{t $v "pager_previous"}}</a></li>{{end}}{{if lt $pg $pages}}<li><a rel="next" href="?sort={{$sortv}}&amp;page={{add $pg 1}}">{{t $v "pager_next"}}</a></li>{{end}}</ul></nav>{{end}}{{else}}{{template "pagination" $v}}{{end}}</div>
+{{else}}<p class="hm-empty">{{t $v "nothing_here_yet"}}</p>{{end}}
+</section></div>{{end}}

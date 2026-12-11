@@ -1,0 +1,4 @@
+{{/* The collection index: every category as one sentence with counts ("Everything 17, Kitchen 4, ..."). Takes dict "Page" $ "Current" <term URL, "all" or ""> "Size" "d1"|"shop"|"menu" and optionally "AllURL" (the shop link; default: /shop for the page's locale). Prints nothing without categories. Counts come from terms, which count every kind of entry in a category. */}}
+{{define "ig-index"}}{{$ts := terms "category" 12 "manual"}}{{if $ts}}{{$all := query (dict "schema" "product" "limit" 1)}}{{$url := .AllURL}}{{if not $url}}{{$url = localeURL .Page "/shop"}}{{end}}{{$cur := .Current}}
+<p class="ig-index ig-index--{{.Size}}"><a href="{{$url}}"{{if eq $cur "all"}} aria-current="page"{{end}}>Everything<sup>{{$all.Total}}</sup></a>{{range $ts}}, <a href="{{.URL}}"{{if eq $cur .URL}} aria-current="page"{{end}}>{{.Name}}<sup>{{.Count}}</sup></a>{{end}}</p>
+{{end}}{{end}}

@@ -1,17 +1,23 @@
 {{define "footer"}}<footer class="ig-footer">
 <div class="ig-wrap">
 <div class="ig-footer__top">
-<p class="ig-footer__brand">{{.Site.Name}}{{with .Site.Tagline}}<span>{{.}}</span>{{end}}</p>
+<div class="ig-footer__about">
+<p class="ig-footer__brand">{{.Site.Name}}</p>
+{{with .Site.Tagline}}<p class="ig-footer__tag">{{.}}</p>
+{{end}}{{$h := ""}}{{$s := ""}}{{with .Business}}{{$h = .Hours}}{{with .Address}}{{$s = .Street}}{{end}}{{end}}{{if not $h}}{{$h = .Site.Hours}}{{end}}{{if not $s}}{{with .Site.Address}}{{$s = .Street}}{{end}}{{end}}{{if or $s $h}}<p class="ig-footer__shop">{{with $s}}{{.}}{{end}}{{if and $s $h}}<br>{{end}}{{with $h}}{{.}}{{end}}</p>
+{{end}}</div>
 {{if .Site.FooterNav}}<nav class="ig-footer__nav" aria-label="Footer">
 {{range .Site.FooterNav}}<div class="ig-footer__col">
-{{if .Children}}<p class="ig-footer__title">{{.Label}}</p>
+{{if .Children}}<p class="ig-footer__title ig-label">{{.Label}}</p>
 <ul>{{range .Children}}<li>{{template "nav-link" dict "Item" . "Path" (publicPath $.Path $.TrailingSlash)}}</li>{{end}}</ul>{{else}}<ul><li>{{template "nav-link" dict "Item" . "Path" (publicPath $.Path $.TrailingSlash)}}</li></ul>{{end}}
 </div>
 {{end}}</nav>
 {{end}}</div>
+<div class="ig-footer__base">
+<p class="ig-footer__legal">&copy; {{year}} {{.Site.Name}}</p>
 {{if .Site.SocialLinks}}<ul class="ig-social">
 {{range .Site.SocialLinks}}<li><a href="{{cta .URL}}" target="_blank" rel="noopener noreferrer">{{.Label}}</a></li>
 {{end}}</ul>
-{{end}}<p class="ig-footer__legal">&copy; {{year}} {{.Site.Name}}</p>
+{{end}}</div>
 </div>
 </footer>{{end}}

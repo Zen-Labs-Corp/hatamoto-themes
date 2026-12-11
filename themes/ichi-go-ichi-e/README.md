@@ -5,9 +5,10 @@ A catalogue-first, photo-led theme for small independent shops.
 ![Ichi-go Ichi-e](assets/screenshot.png)
 
 A theme for [Hatamoto](https://hatamoto.dev), built for the retail site type: a shop of up to a few
-hundred products. It is photo-led, with warm paper and terracotta colours in light and dark, Young
-Serif headings and DM Sans text (both self-hosted, OFL-1.1). It never needs the cart plugin: it
-styles the plugin's pages when the plugin is installed and stays quiet when it is not.
+hundred products. It is photo-led, on warm paper with one brown accent, with Libre Caslon Display
+headings, Libre Caslon Text italic notes and Instrument Sans text (all self-hosted, OFL-1.1). It never
+needs the cart plugin: it styles the plugin's pages when the plugin is installed and stays quiet when it
+is not.
 
 ## Install
 
@@ -28,40 +29,70 @@ page keeps rendering.
 
 | Setting | Default | What it does |
 | --- | --- | --- |
-| Colour mode | `light` | what a first visit shows: `light`, `dark` or `auto` (follows the system); visitors can still switch |
+| Colour mode | `light` | what a first visit shows: `light`, `dark` or `auto` (follows the system); visitors can still switch. Dark is off by default |
 | Spacing | `comfortable` | `compact` tightens the space between sections |
 | Currency symbol | `£` | printed before every price; set it to the currency chosen in the cart |
+| Shop line | empty | the line above the header, parts separated by ` · `, for example `Free UK delivery over £50 · Collect in shop`. Phones show the first part. Empty: opening hours and street from the site settings |
+| Delivery note on product pages | empty | a short line about posting, collecting and returns, shown under "Delivery and returns" on every product page. Empty hides it |
 
-Colours, fonts and corners follow **Theme > Colours and fonts**.
+Colours, fonts and corners follow **Theme > Colours and fonts**; the accent is the primary colour.
+
+## Photos
+
+Every product photo is shown in a 4:5 portrait frame on a paper-2 well, cropped to fill, with square
+corners and no shadow. Shoot or crop to 4:5 (for example 1600 x 2000 px) and a mixed set of photos
+still looks like one shelf.
+
+- The first photo shows the product on its own. The second shows it in use.
+- Category and shopfront photos are 4:5 as well; the home statement photo is 5:4 on a desktop and 4:5 on a phone.
+- A product with no photo shows the empty well, so the grid keeps its rhythm.
 
 ## What it styles
 
-- **Shop:** the product archive at `/shop`, category archives and product search results, as one
-  card grid. A card shows the photo, name and price: "from" the lowest variant price when variant
-  prices differ, and the compare-at price struck through.
-- **Product page:** photos you swipe (no script), breadcrumb, title, price and summary, then the
-  cart plugin's buy box, then the details. A product with no buy box leaves no gap.
+- **Shop:** the product archive at `/shop` and category archives. The head prints the category index
+  with counts; a filter rail (a sheet on phones, no script) lists the categories and offers a sort
+  order (newest, price, name). Search shows product cards, then any page hits. A card shows the photo,
+  name and price ticket: "from" the lowest variant price when variant prices differ, and the
+  compare-at price struck through.
+- **Product page:** photos in a stack on a desktop and a swipe row with a counter on a phone, title,
+  price ticket and summary, then the cart plugin's buy box, which on a phone is pinned to the bottom
+  of the first screen and settles into the page once you scroll past the summary. Below: Details, Facts (the cart's spec table), Delivery and returns (the setting above),
+  and "Goes with" from the same category. A product with no buy box leaves no gap.
 - **Cart plugin pages:** the buy box, cart, checkout, payment, order and withdrawal pages, and the
   test-mode banner, in light and dark. The theme styles the plugin's `cart-*` class names and
   works without the plugin. The buy box's own price line is hidden because the theme prints the
   price above it.
-- **Home and information pages:** the built-in sections, the builder's query loop (an Instagram
-  strip) and the core contact form (a newsletter) are styled. Pages made of sections get their
+- **Home and information pages:** the built-in sections are styled: a `hero` with layout `split`
+  is the home statement, `contact_info` is the visit block, `faq` is an accordion. A page that is in
+  the footer menu gets that menu as a help menu beside the text. Pages made of sections get their
   title as a visually hidden `h1` when no hero supplies one.
 - **Availability badges:** cards ask the cart plugin for a `cart_availability` section, by product
   URL. "Sold out" and "Only N left" show once the plugin provides that section; until then
   cards print nothing extra.
+
+Layout changes at 1080 px (the filter rail becomes a sheet, the menu becomes a sheet) and at 760 px
+(one column, buy bar, swipe gallery).
+
+## Answers to the design questions
+
+- The header says "Cart" with no number: a number cannot be printed on a cached page yet.
+- The dated delivery promise on the product page is hidden until the cart exposes a cut-off time and working days.
+- The label stays "Cart", to match the plugin's pages.
+- Dark mode stays as a setting, off by default, with a warm palette that meets AA contrast.
+
+Not built yet: account and gift card links, shop facets for colour, price and availability, "open today"
+in the hours (pages are cached, so hours print as plain text).
 
 ## Sections
 
 | Section | Props |
 | --- | --- |
 | `product_grid` | `anchor` (an element id, for menu links such as `/#new-in`), `heading`, `linkLabel`, `linkUrl`, `term` (a category slug; empty means every product), `order` (`newest` or `manual`; manual needs a term), `limit` (1 to 24, default 8). Shows nothing when there are no products. |
-| `category_tiles` | `heading`. One tile per category, with the photo of its first product. Shows nothing without categories. |
+| `category_tiles` | `heading`, `image` and `imageAlt` (an optional 4:5 photo). The categories as one sentence with counts, each category's description under it. Shows nothing without categories. |
 
 ## Credits
 
-Young Serif and DM Sans, both SIL OFL-1.1, self-hosted (`assets/fonts/*/LICENSE.txt`).
+Libre Caslon Display, Libre Caslon Text and Instrument Sans, each by their Project Authors, all SIL OFL-1.1, self-hosted (`assets/fonts/*/LICENSE.txt`). The sample photos in the screenshot are generated patterns, not photographs.
 
 ## Develop
 

@@ -1,1 +1,5 @@
-{{define "content"}}{{if and .Entity (not .Blocks)}}{{template "article" .}}{{else}}{{template "ig-page" .}}{{end}}{{end}}
+{{define "content"}}{{$pos := navPos (menu "footer") .Path}}{{if $pos.Current}}<div class="ig-wrap ig-infopage">
+<nav class="ig-helpnav" aria-label="Help"><ul>{{template "nav-items" dict "Items" (menu "footer") "Path" (publicPath .Path .TrailingSlash)}}</ul></nav>
+<div class="ig-infopage__body">{{template "ig-page-body" .}}</div></div>
+{{else}}{{template "ig-page-body" .}}{{end}}{{end}}
+{{define "ig-page-body"}}{{if and .Entity (not .Blocks)}}{{template "article" .}}{{else}}{{template "ig-page" .}}{{end}}{{end}}

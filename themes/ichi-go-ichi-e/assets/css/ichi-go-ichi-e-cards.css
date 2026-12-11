@@ -1,27 +1,34 @@
 /* Product cards: archive, category, search and the product_grid section. */
 
-.ig-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem var(--ig-gap); list-style: none; margin: 0; padding: 0; }
-@media (min-width: 48rem) { .ig-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (min-width: 64rem) { .ig-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.ig-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px var(--ig-gut); list-style: none; margin: 0; padding: 0; }
+@media (min-width: 761px) { .ig-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1081px) { .ig-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 48px; } }
 
 .ig-card { position: relative; min-width: 0; }
-.ig-card__media { position: relative; aspect-ratio: 4 / 5; overflow: hidden; border-radius: var(--hm-radius-md); background: var(--ig-soft); }
-.ig-card__media img { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; transition: transform .4s ease; }
-.ig-card:hover .ig-card__media img { transform: scale(1.03); }
-.ig-card__title { margin: .75rem 0 .15rem; font-size: 1.05rem; line-height: 1.3; }
+.ig-card__media { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; background: var(--ig-paper-2); margin-block-end: 14px; }
+.ig-card__media img { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; }
+.ig-card__flag { position: absolute; inset-block-start: 14px; inset-inline-start: 0; padding: 5px 10px 5px 12px; background: var(--hm-bg); color: var(--hm-text); font: 600 12px/1.2 var(--hm-font); letter-spacing: .08em; text-transform: uppercase; }
+.ig-card__title { margin: 0; font: 500 var(--ig-t15)/1.35 var(--hm-font); }
 .ig-card__link { color: var(--hm-text); text-decoration: none; }
 /* the whole card is the link */
 .ig-card__link::after { content: ""; position: absolute; inset: 0; }
 .ig-card__link:focus-visible { outline: none; }
-.ig-card:has(.ig-card__link:focus-visible) { outline: 2px solid var(--hm-primary); outline-offset: 4px; border-radius: var(--hm-radius-md); }
+.ig-card:has(.ig-card__link:focus-visible) { outline: 2px solid var(--hm-primary); outline-offset: 4px; }
+.ig-card__sub { margin: 4px 0 0; font-size: var(--ig-t13); color: var(--ig-ink-2); }
+
+/* price ticket: name ..... price */
+.ig-ticket { display: flex; align-items: baseline; gap: 6px; font-size: var(--ig-t15); }
+.ig-ticket > :first-child { flex: 0 1 auto; min-inline-size: 0; }
+.ig-ticket__dots { flex: 1 1 1ch; min-inline-size: 1ch; border-bottom: 1.5px dotted var(--ig-ink-2); opacity: .7; transform: translateY(-.28em); }
+.ig-ticket .ig-price { flex: 0 0 auto; white-space: nowrap; }
+.ig-ticket--big { font-size: var(--ig-t28); font-family: var(--hm-font-heading); }
+.ig-ticket--big .ig-price { font-size: var(--ig-t28); }
 
 .ig-price { margin: 0; font-variant-numeric: tabular-nums; color: var(--hm-text); }
-.ig-price__from { color: var(--ig-muted); font-size: .8em; letter-spacing: .04em; text-transform: uppercase; }
-.ig-price--sale .ig-money:first-of-type { color: var(--ig-sale); font-weight: 600; }
-.ig-price__was { color: var(--ig-muted); font-size: .9em; }
+.ig-price__from { color: var(--ig-ink-2); font-size: .8em; letter-spacing: .04em; text-transform: uppercase; }
+.ig-price__was { margin-inline-start: 6px; color: var(--ig-ink-2); font-size: .92em; }
 
-/* the cart plugin's availability badge, over the photo, with its own solid background */
-.ig-card .cart-badge { position: absolute; inset-block-start: .6rem; inset-inline-start: .6rem; z-index: 1; padding: .2rem .6rem; border-radius: 999px; background: var(--ig-badge-bg); color: var(--ig-badge-fg); font-size: .8rem; font-weight: 600; }
-.ig-card .cart-badge.is-low { background: var(--ig-card); color: var(--ig-sale); }
-
-@media (prefers-reduced-motion: reduce) { .ig-card:hover .ig-card__media img { transform: none; } }
+/* the cart plugin's availability badge: an italic note under the ticket; accent only when stock is low */
+.ig-card .cart-badge { display: block; margin: 4px 0 0; padding: 0; background: none; border: 0; border-radius: 0; color: var(--ig-ink-2); font: italic 400 var(--ig-t13)/1.4 var(--ig-note-font); }
+.ig-card .cart-badge.is-low { color: var(--hm-primary); }
+.ig-card .cart-badge.is-sold-out { color: var(--hm-text); }
