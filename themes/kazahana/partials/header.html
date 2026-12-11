@@ -1,4 +1,4 @@
-{{define "header"}}{{$cats := terms "category" 12}}{{$arch := default "/blog" .Settings.archive_url}}{{$topics := and $.Settings.header_topics $cats}}{{$v := "inner"}}{{if eq .Kind "home"}}{{$v = "home"}}{{else if eq .Kind "single"}}{{$v = "bar"}}{{end}}<header class="kz-header kz-np kz-np--{{$v}}"{{if and .Settings.members_links .Settings.members_session}} data-kz-session="/p/members/session"{{end}}>
+{{define "header"}}{{$cats := terms "category" 12}}{{$arch := default "/blog" .Settings.archive_url}}{{$topics := and $.Settings.header_topics $cats}}{{$v := "inner"}}{{if eq .Kind "home"}}{{$v = "home"}}{{else if and (eq .Kind "single") .Entity (ne .Entity.Schema "page")}}{{$v = "bar"}}{{end}}<header class="kz-header kz-np kz-np--{{$v}}"{{if and .Settings.members_links .Settings.members_session}} data-kz-session="/p/members/session"{{end}}>
 <div class="kz-wrap kz-np__top">
 <div class="kz-np__left">{{template "kz-tile" .}}
 <a class="kz-icon" href="/search" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a>

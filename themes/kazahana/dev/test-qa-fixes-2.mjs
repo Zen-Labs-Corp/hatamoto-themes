@@ -342,14 +342,18 @@ async function rendered() {
     // 12 topics and 8 menu items (dev seed): the menu row wraps instead of running off the left edge.
     for (const width of [1024, 1440]) {
       const ctx = await browser.newContext(ctxOpts(width));
-      for (const p of ['/', FREE]) {
+      for (const p of ['/', '/blog', '/about', '/signin', FREE]) {
         const page = await open(ctx, p);
         const r = await page.evaluate(() => {
-          const links = [...document.querySelectorAll('.kz-np__nav a')].map((a) => a.getBoundingClientRect());
+          const links = [...document.querySelectorAll('.kz-np__nav a')].map((a) => a.getBoundingClientRect()).filter((b) => b.width > 0);
           return { n: links.length, left: Math.min(...links.map((b) => b.left)), right: Math.max(...links.map((b) => b.right)), over: document.documentElement.scrollWidth > innerWidth };
         });
-        ok(r.n >= 18, `l31 @${width}${p}: only ${r.n} menu links, the seed no longer proves a long menu`);
-        ok(r.left >= 0 && r.right <= width && !r.over, `l31 @${width}${p}: menu row leaves the viewport ${JSON.stringify(r)}`);
+        if (p === FREE) {
+          ok(r.n === 0, `l31 @${width}${p}: a post shows the menu row (${r.n} links), it gets the bar alone`);
+        } else {
+          ok(r.n >= 18, `l31 @${width}${p}: only ${r.n} visible menu links; a page and a listing show the menu row`);
+          ok(r.left >= 0 && r.right <= width && !r.over, `l31 @${width}${p}: menu row leaves the viewport ${JSON.stringify(r)}`);
+        }
         if (p === FREE) {
           const t = await page.$eval('.kz-prose table', (e) => e.getBoundingClientRect().width).catch(() => 0);
           ok(t >= 900, `l31 @${width}: the table is ${t}px wide, want the 920px breakout`);
