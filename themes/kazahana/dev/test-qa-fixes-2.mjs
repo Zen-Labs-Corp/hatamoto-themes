@@ -397,6 +397,24 @@ async function rendered() {
     }
     await ctx.close();
   }
+  if (want.includes('l31')) {
+    // margin notes never run under a wide table or figure
+    const ctx = await browser.newContext(ctxOpts(1440));
+    const page = await open(ctx, FREE);
+    const hit = await page.evaluate(() => {
+      const r = (e) => e.getBoundingClientRect(), out = [];
+      // worst case: the wide table directly follows the paragraph that carries the first note
+      document.querySelector('.kz-mn')?.closest('p')?.after(document.querySelector('.kz-prose table'));
+      for (const n of document.querySelectorAll('.kz-mn')) for (const w of document.querySelectorAll('.kz-prose :is(table, figure, .hm-gallery)')) {
+        const a = r(n), b = r(w);
+        if (a.width && a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top) out.push(`${n.textContent.slice(0, 12)} over ${w.tagName}`);
+      }
+      return { n: document.querySelectorAll('.kz-mn').length, out };
+    });
+    ok(hit.n >= 2, 'l31 @1440: the post has no margin notes to test with');
+    ok(!hit.out.length, `l31 @1440: a margin note overlaps a wide block: ${hit.out.join('; ')}`);
+    await ctx.close();
+  }
   await browser.close();
 }
 
