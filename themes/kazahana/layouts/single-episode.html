@@ -1,22 +1,28 @@
 {{/* One episode: season and number, byline with the host, a native audio player only when the entry has audio, the show notes, an optional transcript as a plain disclosure. */}}
 {{define "content"}}{{if .Entity}}{{$e := .Entity}}{{$a := .Attrs}}{{$b := docBody .Body}}{{$arch := ""}}{{if hasSuffix $e.URL (printf "/%s" $e.Slug)}}{{$arch = trimSuffix $e.URL (printf "/%s" $e.Slug)}}{{end}}
 <article class="kz-article kz-ep">
-<div class="kz-wrap"><header class="kz-ep-hd"><div>
-<p class="kz-eyebrow"><b>{{with $a.season}}Season {{.}}{{if $a.episode_number}}, episode {{$a.episode_number}}{{end}}{{else}}{{with $a.episode_number}}Episode {{.}}{{else}}Episode{{end}}{{end}}</b></p>
+<div class="kz-wrap">
+<header class="kz-post-hd kz-col">
+<p class="kz-eyebrow"><a href="{{default "/podcast" $arch}}"><b>Podcast</b></a>{{with $a.season}}<span class="kz-sep"></span>Season {{.}}{{if $a.episode_number}}<span class="kz-sep"></span>Episode {{$a.episode_number}}{{end}}{{else}}{{with $a.episode_number}}<span class="kz-sep"></span>Episode {{.}}{{end}}{{end}}</p>
 <h1>{{$e.Title}}</h1>
 {{with $e.Excerpt}}<p class="kz-dek">{{.}}</p>{{end}}
-<p class="kz-byline"><span>Hosted by {{with $e.Author}}{{if .URL}}<a href="{{.URL}}">{{.Name}}</a>{{else}}<b>{{.Name}}</b>{{end}}{{else}}<b>{{$.Site.Name}}</b>{{end}}</span>{{if not $e.PublishedAt.IsZero}}<time datetime="{{formatDate $e.PublishedAt "2006-01-02"}}">{{formatDate $e.PublishedAt "2 January 2006"}}</time>{{end}}{{with $a.duration}}<span>{{template "kz-dur" dict "S" .}}</span>{{end}}</p>
-</div>{{with $e.Image}}<figure class="kz-ep-hd__media"><img src="{{imgsrc .}}"{{with srcset .}} srcset="{{.}}" sizes="(max-width: 900px) 14rem, 20rem"{{end}} alt="{{with $a.featured_image_alt}}{{.}}{{end}}" fetchpriority="high"></figure>{{end}}</header>
-{{with $a.audio}}{{$src := cta .}}<figure class="kz-player"><figcaption class="kz-label">Listen</figcaption><audio controls preload="none" src="{{$src}}"></audio><p><a class="kz-more" href="{{$src}}" download>Download the episode</a></p></figure>{{end}}
+<div class="kz-post__by"><span class="kz-ava" aria-hidden="true">{{with $e.Author}}{{with .Avatar}}<img src="{{imgsrc .}}" alt="" width="40" height="40">{{else}}{{initial .Name}}{{end}}{{else}}{{initial $.Site.Name}}{{end}}</span>
+<div>{{with $e.Author}}<p class="kz-who">{{if .URL}}<a href="{{.URL}}">{{.Name}}</a>{{else}}{{.Name}}{{end}}</p>{{else}}<p class="kz-who">{{$.Site.Name}}</p>{{end}}
+<p class="kz-meta">{{if not $e.PublishedAt.IsZero}}<time datetime="{{formatDate $e.PublishedAt "2006-01-02"}}">{{formatDate $e.PublishedAt "2 January 2006"}}</time>{{end}}{{with $a.duration}}{{template "kz-dur" dict "S" .}}{{end}}</p></div>
+{{with .Comments}}<p class="kz-pills"><a class="kz-pill" href="#hm-comments">{{template "kz-ico-comment"}}{{if $.CommentCount}}{{$.CommentCount}}<span class="kz-sr"> comments</span>{{else}}Comment{{end}}</a></p>{{end}}</div>
+{{with $a.audio}}{{$src := cta .}}<figure class="kz-player">{{with $e.Image}}<img class="kz-player__art" src="{{imgsrc .}}" alt="" width="72" height="72">{{end}}<div><figcaption class="kz-label">Listen</figcaption><audio controls preload="none" src="{{$src}}"></audio><p><a class="kz-more" href="{{$src}}" download>Download the episode</a></p></div></figure>{{end}}
+</header>
 </div>
-<div class="kz-wrap kz-post"><div></div><div class="kz-post__main">
+<div class="kz-wrap"><div class="kz-ep-body kz-col">
 {{if .Body}}<div class="kz-prose hm-prose">{{$b.HTML}}</div>{{end}}
 {{with $a.transcript}}<details class="kz-tr"><summary>Read the transcript</summary><div class="kz-prose kz-tr__body">{{sanitisedHTML .}}</div></details>{{end}}
 {{with .Blocks}}{{range .}}{{template "section" .}}{{end}}{{end}}
 {{with $e.Author}}<aside class="kz-author" aria-label="About the host">{{with .Avatar}}<img class="kz-ava kz-ava--img" src="{{imgsrc .}}" alt="" width="52" height="52" loading="lazy" decoding="async">{{else}}<span class="kz-ava" aria-hidden="true"></span>{{end}}
 <div><p class="kz-author__name">{{if .URL}}<a href="{{.URL}}">{{.Name}}</a>{{else}}{{.Name}}{{end}}</p>{{with .JobTitle}}<p class="kz-author__job">{{.}}</p>{{end}}{{with .Bio}}<p class="kz-author__bio">{{.}}</p>{{end}}</div></aside>{{end}}
 {{template "kz-comments" .}}
+{{$all := query (dict "schema" "episode" "limit" 100 "order" "-published_at")}}{{$older := ""}}{{$newer := ""}}{{$seen := false}}{{range $all.Items}}{{if eq .URL $e.URL}}{{$seen = true}}{{else if $seen}}{{if not $older}}{{$older = .}}{{end}}{{else}}{{$newer = .}}{{end}}{{end}}
+{{if and $seen (or $older $newer)}}<nav class="kz-pn" aria-label="More episodes">{{with $older}}<a rel="prev" href="{{.URL}}"><small>&larr; Previous episode</small><span>{{.Title}}</span></a>{{else}}<span></span>{{end}}{{with $newer}}<a rel="next" href="{{.URL}}"><small>Next episode &rarr;</small><span>{{.Title}}</span></a>{{end}}</nav>{{end}}
 {{with $arch}}<p class="kz-ep__all"><a class="kz-more" href="{{.}}">All episodes <span aria-hidden="true">&rarr;</span></a></p>{{end}}
-</div><div></div></div>
+</div></div>
 </article>
 {{else}}{{template "page-body" .}}{{end}}{{end}}

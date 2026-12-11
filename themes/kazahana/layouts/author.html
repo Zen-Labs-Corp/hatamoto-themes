@@ -1,8 +1,11 @@
 {{define "content"}}<div class="kz-wrap kz-listing">
-{{with .Author}}<header class="kz-au">{{with .Avatar}}<img class="kz-au__ava" src="{{imgsrc .}}" alt="" width="112" height="112">{{else}}<span class="kz-au__ava kz-au__ava--initial" aria-hidden="true">{{initial .Name}}</span>{{end}}
-<div><p class="kz-eyebrow">Author</p><h1>{{.Name}}</h1>
-{{with .JobTitle}}<p class="kz-pagehead__lede kz-pagehead__job">{{.}}</p>{{end}}{{with .Bio}}<p class="kz-pagehead__lede">{{.}}</p>{{end}}
+{{with .Author}}{{$slug := .Slug}}<header class="kz-au">{{with .Avatar}}<img class="kz-au__ava" src="{{imgsrc .}}" alt="" width="88" height="88">{{else}}<span class="kz-au__ava kz-au__ava--initial" aria-hidden="true">{{initial .Name}}</span>{{end}}
+<div>{{with .JobTitle}}<p class="kz-eyebrow"><b>{{.}}</b></p>{{end}}<h1>{{.Name}}</h1>
+{{with .Bio}}<p class="kz-au__bio">{{.}}</p>{{end}}
 {{with .Links}}<ul class="kz-chips" aria-label="Find {{$.Author.Name}} elsewhere">{{range .}}<li><a class="kz-chip" href="{{.URL}}" rel="me noopener">{{.Label}}</a></li>{{end}}</ul>{{end}}</div>
-{{with $.Pagination}}{{if .Total}}<p class="kz-pagehead__count">{{template "kz-count" dict "N" .Total "One" "post" "Many" "posts"}}</p>{{end}}{{end}}</header>{{end}}
-{{if .Items}}{{template "kz-list" dict "Root" . "Empty" ""}}{{end}}
+{{template "kz-sub" dict "Root" $ "Class" "kz-btn kz-au__sub"}}</header>
+<h2 class="kz-au__tab"><span>Posts{{with $.Pagination}}{{if .Total}} ({{.Total}}){{end}}{{end}}</span></h2>
+{{if $.Items}}{{template "kz-list" dict "Root" $ "Empty" ""}}{{else}}<p class="kz-empty">No posts yet.</p>{{end}}
+{{if $slug}}{{$eps := query (dict "schema" "episode" "author" $slug "limit" 6)}}{{with $eps.Items}}<section class="kz-au__pod" aria-labelledby="hm-kz-au-pod"><h2 class="kz-label" id="hm-kz-au-pod">On the podcast</h2>
+<ol class="kz-eps">{{range .}}{{template "kz-eprow" dict "Item" . "Level" 3}}{{end}}</ol></section>{{end}}{{end}}{{end}}
 </div>{{end}}
