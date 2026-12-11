@@ -341,12 +341,19 @@ def create(schema, e):
     print(schema, e["name"])
 
 
+def as_bool(v):
+    # JSON booleans pass through; the strings "false", "0", "no" and "off" (any case) are false.
+    if isinstance(v, str):
+        return v.strip().lower() not in ("", "false", "0", "no", "off")
+    return bool(v)
+
+
 # Optional "people": author profiles that are not users (person entities, /author/<slug>).
 for p in S.get("people", []):
     attrs = {k: p[k] for k in ("job_title", "short_bio", "bio", "photo") if p.get(k)}
     attrs["public"] = p.get("public", True)
     if "on_team" in p:
-        attrs["on_team"] = bool(p["on_team"])
+        attrs["on_team"] = as_bool(p["on_team"])
     create("person", {"name": p["name"], "slug": p["slug"], "attributes": attrs})
 
 # The owner's own author profile: the person linked to the owner's user (made by the profile step).
@@ -354,9 +361,11 @@ OWNER_PERSON = "(select entity_id from hatamoto_user_people where user_id = (sel
 o = S["owner"]
 oattrs = {k: o[k] for k in ("job_title", "short_bio", "bio") if o.get(k)}
 if "on_team" in o:
-    oattrs["on_team"] = bool(o["on_team"])
+    oattrs["on_team"] = as_bool(o["on_team"])
 if o.get("photo"):
     oattrs["photo"] = o["photo"]
+if oattrs and sql(f"select count(*) from hatamoto_entities where id = {OWNER_PERSON}", o["email"]) != "1":
+    print("seed: warning: the owner has no linked person; the owner profile and photo are not applied", file=sys.stderr)
 if oattrs:
     sql(f"update hatamoto_entities set attributes = attributes || :'v2'::jsonb where id = {OWNER_PERSON}",
         o["email"], json.dumps(oattrs))
