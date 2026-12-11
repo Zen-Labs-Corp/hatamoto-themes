@@ -75,6 +75,8 @@
 .kz-gate .kz-gate__cta { margin: 20px 0 0; }
 .kz-gate .kz-btn { text-decoration: none; }
 .kz-gate .kz-btn--accent { color: var(--kz-accent-ink); }
+/* .kz-prose a:not(...) is more specific than the line above: keep the button text on the accent */
+.kz-prose .kz-gate a.kz-btn--accent { color: var(--kz-accent-ink); text-decoration: none; }
 .kz-gate .kz-gate__alt { margin: 14px 0 0; font: 450 var(--kz-t15)/1.4 var(--kz-sans); }
 .kz-gate__alt a { color: var(--hm-text); font-weight: 600; text-decoration-color: var(--kz-primary); text-underline-offset: 3px; }
 /* picker: one form, radios and :has, no JS. Scoped to .kz-gate--picker, except .kz-field (the rail email field reuses it) */
