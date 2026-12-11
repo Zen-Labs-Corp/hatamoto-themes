@@ -377,6 +377,26 @@ async function rendered() {
       await ctx.close();
     }
   }
+  if (want.includes('l31')) {
+    // phone targets: 44px high (and wide, for the icon-like ones)
+    const ctx = await browser.newContext(ctxOpts(390));
+    const author = await (await open(ctx, FREE)).$eval('.kz-who a', (a) => a.getAttribute('href')).catch(() => '');
+    for (const p of ['/', '/blog', '/category/markets', FREE, author].filter(Boolean)) {
+      const page = await open(ctx, p);
+      const small = await page.evaluate(() => {
+        const out = [];
+        for (const e of document.querySelectorAll('.kz-mode, .kz-np__right .kz-btn, .kz-chip, .kz-months__nav a, .kz-footer li a, .hm-comment__actions a, .kz-more')) {
+          const b = e.getBoundingClientRect();
+          if (!b.width || !b.height) continue;
+          if (b.height < 43.5 || (e.matches('.kz-mode, .hm-comment__actions a') && b.width < 43.5)) out.push(`${e.className || e.tagName} "${e.textContent.trim().slice(0, 16)}" ${Math.round(b.width)}x${Math.round(b.height)}`);
+        }
+        return [...new Set(out)];
+      });
+      ok(!small.length, `l31 @390${p}: targets under 44px: ${small.join('; ')}`);
+      await page.close();
+    }
+    await ctx.close();
+  }
   await browser.close();
 }
 
