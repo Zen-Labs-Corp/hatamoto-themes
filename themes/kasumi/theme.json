@@ -155,6 +155,21 @@
         "title": "Show “Powered by Hatamoto CMS”",
         "description": "The link to hatamoto.dev after the copyright in the footer. Turn it off to hide it.",
         "default": true
+      },
+      "status": {
+        "type": "string",
+        "title": "Status bar",
+        "description": "One short line shown above the header on every page (opening changes, pitch status). Leave empty for no bar.",
+        "maxLength": 140,
+        "x-hm-field": "plaintext",
+        "default": ""
+      },
+      "status_url": {
+        "type": "string",
+        "title": "Status bar link",
+        "description": "Optional page the status line links to.",
+        "x-hm-field": "url",
+        "default": ""
       }
     }
   }

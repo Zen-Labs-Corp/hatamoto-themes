@@ -172,7 +172,12 @@ time, .km-num { font-variant-numeric: tabular-nums; }
 .km-brand { display: inline-flex; align-items: center; gap: .6rem; color: var(--hm-text); text-decoration: none; font-family: var(--hm-font-heading); font-weight: 800; font-size: var(--km-fs-md); letter-spacing: -.02em; }
 .km-brand__name { font-variation-settings: "wdth" 62; font-weight: 800; text-transform: uppercase; font-size: 1.625rem; line-height: 1; letter-spacing: -.01em; }
 .km-brand__name::after { content: "."; color: var(--km-secondary); }
-.km-brand__crest { inline-size: 36px; block-size: 36px; border-radius: 0; object-fit: cover; }
+.km-brand__crest { inline-size: 34px; block-size: 40px; border-radius: 0; object-fit: contain; }
+.km-status { background: var(--km-secondary); color: var(--km-on-secondary); border-block-end: var(--km-rule-w) solid var(--km-rule); }
+.km-status__inner { display: flex; align-items: center; min-block-size: 40px; font-weight: 600; font-size: .9375rem; }
+.km-status p { margin: 0; }
+.km-status a { color: inherit; }
+.km-status :focus-visible { outline-color: currentColor; }
 .km-brand__logo { block-size: 32px; inline-size: auto; }
 .km-nav { display: flex; align-items: center; gap: .25rem 1.5rem; margin-inline-start: auto; }
 .km-nav a { color: var(--hm-text); text-decoration: none; font-weight: 500; padding-block: .25rem; border-bottom: 2px solid transparent; }
