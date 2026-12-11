@@ -14,7 +14,7 @@
 {{end}}{{end}}
 {{define "header"}}{{template "ig-shopline" .}}<header class="ig-header">
 <div class="ig-wrap ig-header__inner">
-<details class="ig-menu"><summary class="ig-iconbtn" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg></summary>
+<details class="ig-menu"><summary class="ig-iconbtn" aria-label="Menu"><svg class="ig-burger" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg><svg class="ig-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></summary>
 <div class="ig-menu__sheet">
 {{if .Site.Nav}}<nav class="ig-menu__nav" aria-label="Menu"><ul class="ig-menu__list">{{template "ig-nav-items" dict "Items" .Site.Nav "Path" (publicPath .Path .TrailingSlash)}}</ul></nav>
 {{end}}{{template "ig-index" dict "Page" . "Current" "" "Size" "menu"}}{{template "ig-menu-shop" .}}</div>
