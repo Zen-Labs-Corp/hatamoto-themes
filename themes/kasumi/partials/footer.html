@@ -1,12 +1,17 @@
 {{define "footer"}}<footer class="km-footer">
 <div class="km-wrap">
 {{template "km-footer-cols" .}}
-<p class="km-footer__word" aria-hidden="true">{{.Site.Name}}</p>
-</div>
-<div class="km-wrap km-footer__bottom km-mono">
-{{if .Site.SocialLinks}}<ul class="km-social">
+{{$n := len .Site.Name}}<p class="km-footer__word km-footer__word--{{if le $n 8}}s{{else if le $n 13}}m{{else}}l{{end}}" aria-hidden="true">{{.Site.Name}}</p>
+{{$adr := .Site.Address}}{{$mail := ""}}{{if .Business}}{{$adr = .Business.Address}}{{$mail = .Business.Email}}{{end}}<div class="km-footer__bottom km-mono">
+<p class="km-footer__legal">&copy; {{year}} {{.Site.Name}}{{with $adr}}{{if or .Street .City}} &middot; {{with .Street}}{{.}}{{end}}{{if and .Street .City}}, {{end}}{{with .City}}{{.}}{{end}}{{end}}{{end}}{{with .Site.Tagline}} &middot; {{.}}{{end}}{{if ne (printf "%v" $.Settings.show_credit) "false"}} &middot; <a class="km-credit" href="https://hatamoto.dev">Powered by Hatamoto CMS</a>{{end}}</p>
+{{if or .Site.SocialLinks $mail}}<ul class="km-social">
 {{range .Site.SocialLinks}}<li><a href="{{cta .URL}}" target="_blank" rel="noopener noreferrer">{{.Label}}</a></li>
+{{end}}{{with $mail}}<li><a href="mailto:{{.}}">{{.}}</a></li>
 {{end}}</ul>
-{{end}}<p class="km-footer__legal">&copy; {{year}} {{.Site.Name}}{{if ne (printf "%v" $.Settings.show_credit) "false"}} &middot; <a class="km-credit" href="https://hatamoto.dev">Powered by Hatamoto CMS</a>{{end}}</p>
+{{end}}</div>
 </div>
-</footer>{{end}}
+</footer>
+{{/* bottom action bar, phone only: the first nav item and the header button (or the first /book link); drawn only when both exist */}}
+{{$left := ""}}{{$ll := ""}}{{range .Site.Nav}}{{if and (not $left) (not .NoLink)}}{{$left = .Href}}{{$ll = .Label}}{{end}}{{end}}
+{{$right := ""}}{{$rl := ""}}{{with .Site.HeaderCTA}}{{$right = .URL}}{{$rl = .Label}}{{else}}{{range $.Site.Nav}}{{if and (not $right) (not .NoLink) (hasPrefix .Href "/book")}}{{$right = .Href}}{{$rl = .Label}}{{end}}{{end}}{{end}}
+{{if and $left $right (ne $left $right)}}<nav class="km-bar" aria-label="Quick actions"><a href="{{cta $left}}">{{$ll}}</a><a href="{{cta $right}}">{{$rl}}</a></nav>{{end}}{{end}}
