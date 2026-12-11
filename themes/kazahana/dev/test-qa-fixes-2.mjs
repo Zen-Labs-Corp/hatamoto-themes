@@ -95,6 +95,7 @@ const checks = {
   l33() {
     const h = T('layouts/home.html'), sg = T('layouts/single.html'), ep = T('layouts/single-episode.html');
     ok(/\{\{if eq \$mr "off"\}\}<h2 class="kz-sr">/.test(h), 'l33: home.html has no heading for the list when most_read is off (h1 jumps to h3)');
+    ok(!/index \(split \.Name " "\) 0/.test(sg) && /All posts by \{\{\.Name\}\}/.test(sg), 'l33: the author button cuts the name to its first word');
   },
   l30() {
     const js = T('assets/js/kazahana-notes.js'), sc = T('partials/scripts.html');

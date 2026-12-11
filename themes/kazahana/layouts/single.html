@@ -17,7 +17,7 @@
 {{if $post}}{{template "kz-share" .}}{{end}}
 {{if $post}}{{with $e.Tags}}<div class="kz-tags"><h2 class="kz-label">Tags</h2><div class="kz-chips">{{range .}}<a class="kz-chip" href="{{.URL}}">{{.Name}}</a>{{end}}</div></div>{{end}}
 {{with $e.Author}}<aside class="kz-author" aria-label="About the author"><span class="kz-ava kz-ava--md" aria-hidden="true">{{with .Avatar}}<img src="{{imgsrc .}}" alt="" width="56" height="56" loading="lazy" decoding="async">{{else}}{{initial .Name}}{{end}}</span>
-<div><p class="kz-author__name">{{if .URL}}<a href="{{.URL}}">{{.Name}}</a>{{else}}{{.Name}}{{end}}</p>{{with .JobTitle}}<p class="kz-author__job">{{.}}</p>{{end}}{{with .Bio}}<p class="kz-author__bio">{{.}}</p>{{end}}</div>{{if .URL}}<a class="kz-btn kz-btn--quiet" href="{{.URL}}">All posts by {{index (split .Name " ") 0}}</a>{{end}}</aside>{{end}}{{end}}
+<div><p class="kz-author__name">{{if .URL}}<a href="{{.URL}}">{{.Name}}</a>{{else}}{{.Name}}{{end}}</p>{{with .JobTitle}}<p class="kz-author__job">{{.}}</p>{{end}}{{with .Bio}}<p class="kz-author__bio">{{.}}</p>{{end}}</div>{{if .URL}}<a class="kz-btn kz-btn--quiet" href="{{.URL}}">All posts by {{.Name}}</a>{{end}}</aside>{{end}}{{end}}
 {{template "kz-comments" .}}
 {{if $post}}{{$all := query (dict "schema" "post" "limit" 100 "order" "-published_at")}}{{$older := ""}}{{$newer := ""}}{{$seen := false}}
 {{range $all.Items}}{{if eq .URL $e.URL}}{{$seen = true}}{{else if $seen}}{{if not $older}}{{$older = .}}{{end}}{{else}}{{$newer = .}}{{end}}{{end}}
