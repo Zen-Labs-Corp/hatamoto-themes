@@ -12,7 +12,7 @@ Development files, never packaged.
 `seed.json` is the studio seed (`site-types/studio/seed.json`) with these changes,
 so the theme's own sections and the plugin page layout are exercised:
 
-- `site.colour` is the kasumi default green, so the shots show the theme's own palette.
+- `site.colour` is the kasumi default ink, so the shots show the theme's own palette.
 - Home sections: `intro_offer`, `class_today`, `class_cards`, `team_cards`, then the
   studio seed's `testimonials`, `faq`, `contact_info` and `cta` blocks.
 - The pages `schedule`, `book`, `signin` and `account` are `class-booking-page`
@@ -28,7 +28,7 @@ Regenerate it from the repository root:
 
 ```sh
 jq '
-  .site.colour = "#1f3a2e"
+  .site.colour = "#151515"
   | (.pages[] | select(.home == true) | .sections) |= (
     [ {"id":"offer","type":"intro_offer","content":{"eyebrow":"New here?","heading":"Your first three classes, EUR 39","text":"Small classes, clear teaching, two calm rooms. Beginners welcome.","price":"EUR 39","image":"{{media:hero.png}}","imageAlt":"","ctaLabel":"Start here","ctaUrl":"/new-here","secondaryLabel":"See the schedule","secondaryUrl":"/schedule"}},
       {"id":"today","type":"class_today","content":{"title":"Today"}},
@@ -90,7 +90,7 @@ class page, light and dark, 1440 and 390 wide:
   chips, the footer and a band, and the focus ring against its surroundings (text needs 4.5:1,
   rings 3:1);
 - exits 1 when a pair fails, a value does not repaint, or the crest is missing;
-- clears the three settings and checks the studio defaults (`#1f3a2e`, `#e8d9c4`, no crest)
+- clears the three settings and checks the studio defaults (`#151515`, `#e4512b`, no crest)
   are back.
 
 It writes `RESULTS.md` next to the shots. Text on the two colours is computed in

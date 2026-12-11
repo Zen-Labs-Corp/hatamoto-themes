@@ -17,22 +17,28 @@
    --hm-* values below; --km-* values derive from them. */
 :root {
   /* ---- palette (light) ---- */
-  --hm-primary: #1f3a2e;
-  --km-secondary: #e8d9c4;
+  --hm-primary: #151515;
+  --km-secondary: #e4512b;
   --hm-accent: var(--km-secondary);
-  --hm-bg: #fbf8f3;
-  --km-surface: #f3ede4;
-  --hm-text: #1a1f1c;
-  --km-muted: #55605a;
-  --km-line: #dcd3c6;
-  --km-ok: #1e6b43;
-  --km-warn: #8a4b00;
+  --hm-bg: #f3f2ee;
+  --km-surface: #ebe9e3;
+  --hm-text: #151515;
+  --km-muted: #5f5e5a;
+  --km-line: #d6d4cd;
+  --km-rule: var(--hm-text);
+  --km-rule-w: 1.5px;
+  --km-tint-0: #c9c3ee;
+  --km-tint-1: #e9ddc7;
+  --km-tint-2: #b9c7a5;
+  --km-ok: var(--hm-text);
+  --km-warn: #b8381a;
   --km-danger: #a3261f;
   /* text on the two brand colours: static fallbacks, computed below */
   --km-on-primary: #fff;
-  --km-on-secondary: #1a1f1c;
+  --km-on-secondary: #151515;
   --km-primary-ink: var(--hm-primary);
-  --km-band: var(--km-secondary);
+  --km-accent-ink: #b8381a;
+  --km-band: #ebe9e3;
   /* the default theme's names, so its sections follow this palette */
   --hm-sumi: var(--hm-text);
   --hm-hai: var(--km-muted);
@@ -55,10 +61,10 @@
   --km-fs-hero: clamp(2.5rem, 6vw, 4.5rem);
 
   /* ---- shape and rhythm ---- */
-  --hm-radius-sm: 8px;
-  --hm-radius-md: 14px;
-  --hm-radius-lg: 22px;
-  --km-pill: 999px;
+  --hm-radius-sm: 0;
+  --hm-radius-md: 0;
+  --hm-radius-lg: 0;
+  --km-pill: 0;
   --km-space: 1;
   --km-s1: calc(.5rem * var(--km-space));
   --km-s2: calc(1rem * var(--km-space));
@@ -66,7 +72,7 @@
   --km-s4: calc(2.5rem * var(--km-space));
   --km-s5: calc(4rem * var(--km-space));
   --km-s6: calc(6rem * var(--km-space));
-  --km-container: 1200px;
+  --km-container: 1440px;
   --hm-container: var(--km-container);
   --km-gap: clamp(1rem, 3vw, 2rem);
   --km-section: clamp(var(--km-s5), 9vw, var(--km-s6));
@@ -80,22 +86,25 @@
     --km-on-primary: oklch(from var(--hm-primary) clamp(0.05, (0.564 - l) * 1000, 1) 0 0);
     --km-on-secondary: oklch(from var(--km-secondary) clamp(0.05, (0.564 - l) * 1000, 1) 0 0);
     --km-primary-ink: oklch(from var(--hm-primary) min(l, 0.45) c h);
-    /* a dark secondary still gives a light band, so dark text stays readable on it */
-    --km-band: oklch(from var(--km-secondary) max(l, 0.88) c h);
+    --km-accent-ink: oklch(from var(--km-secondary) min(l, 0.5) c h);
   }
 }
 
 :root[data-theme="dark"] {
-  --hm-bg: #111613;
-  --km-surface: #1a211d;
-  --hm-text: #ece6dc;
-  --km-muted: #a9b2ab;
-  --km-line: #2c3530;
-  --km-ok: #7fd1a1;
+  --hm-bg: #151515;
+  --km-surface: #1f1f1e;
+  --hm-text: #f3f2ee;
+  --km-muted: #a9a7a1;
+  --km-line: #3a3a38;
+  --km-ok: var(--hm-text);
   --km-warn: #f0b46a;
   --km-danger: #ff9a8f;
-  --km-band: var(--km-surface);
-  --km-primary-ink: #c9dfd2;
+  --km-band: #1f1f1e;
+  --km-primary-ink: #f3f2ee;
+  --km-accent-ink: #f07a58;
+  --km-tint-0: color-mix(in oklch, #c9c3ee 22%, #151515);
+  --km-tint-1: color-mix(in oklch, #e9ddc7 22%, #151515);
+  --km-tint-2: color-mix(in oklch, #b9c7a5 22%, #151515);
   /* the built-in theme's dark block sets its own names with the same weight; restate them */
   --hm-sumi: var(--hm-text);
   --hm-sumi-soft: var(--hm-text);
@@ -113,21 +122,28 @@
 @supports (color: oklch(from red l c h)) {
   :root[data-theme="dark"] {
     --km-primary-ink: oklch(from var(--hm-primary) max(l, 0.78) c h);
-    --km-band: color-mix(in oklch, var(--km-secondary) 14%, var(--hm-bg));
+    --km-accent-ink: oklch(from var(--km-secondary) max(l, 0.7) c h);
   }
 }
 
 /* ---- element base ---- */
 body { font-family: var(--hm-font); font-size: var(--km-fs-base); color: var(--hm-text); background: var(--hm-bg); }
 h1, h2, h3, h4 { font-family: var(--hm-font-heading); font-weight: 750; letter-spacing: -.02em; line-height: 1.05; }
+.km-cond { font-variation-settings: "wdth" 62; font-weight: 800; letter-spacing: -.01em; line-height: .88; text-transform: uppercase; }
+.km-mono { font-family: var(--km-mono); font-size: .8125rem; letter-spacing: .02em; }
+.km-cap { font-family: var(--km-mono); font-size: .75rem; text-transform: uppercase; letter-spacing: .08em; }
 h1, h2, h3, h4, .km-card__title { overflow-wrap: anywhere; }
 a { color: var(--km-primary-ink); }
 :focus-visible { outline: 3px solid var(--km-primary-ink); outline-offset: 2px; }
-.hm-btn { background: var(--hm-primary); color: var(--km-on-primary); border-radius: var(--km-pill); font-weight: 600; }
-.hm-btn--secondary { background: transparent; color: var(--km-primary-ink); border: 2px solid currentColor; }
-:root[data-theme="dark"] .hm-btn:not(.hm-btn--secondary) { background: var(--km-primary-ink); color: #111613; }
+.hm-btn { display: inline-flex; align-items: center; gap: .6rem; min-block-size: 44px; padding: 0 18px; border: var(--km-rule-w) solid var(--hm-primary); border-radius: 0; background: var(--hm-primary); color: var(--km-on-primary); font-weight: 600; text-decoration: none; }
+.hm-btn:hover { background: var(--km-secondary); border-color: var(--km-secondary); color: var(--km-on-secondary); }
+.hm-btn--secondary { background: transparent; color: var(--hm-text); border-color: currentColor; }
+.hm-btn--secondary:hover { background: var(--hm-text); border-color: var(--hm-text); color: var(--hm-bg); }
+:root[data-theme="dark"] .hm-btn:not(.hm-btn--secondary) { background: var(--km-primary-ink); border-color: var(--km-primary-ink); color: var(--hm-bg); }
+:root[data-theme="dark"] .hm-btn:not(.hm-btn--secondary):hover { background: var(--km-secondary); border-color: var(--km-secondary); color: var(--km-on-secondary); }
 time, .km-num { font-variant-numeric: tabular-nums; }
-.hm-section { padding-block: var(--km-section); }
+.hm-section { padding-block: var(--km-section); border-block-end: var(--km-rule-w) solid var(--km-rule); }
+.km-body :where(.hm-section *) { box-shadow: none; }
 /* a block that printed nothing (no classes, no team, reviews without a place) leaves an
    empty wrapper: no band for it on the site; previews and the editor canvas still show it */
 :root:not([data-hm-preview]) .hm-section:empty { display: none; }
@@ -152,7 +168,7 @@ time, .km-num { font-variant-numeric: tabular-nums; }
 .km-cta, .km-nav a[href="/book"], .km-nav a[href^="/book?"], .km-menu__panel a[href="/book"], .km-menu__panel a[href^="/book?"] {
   background: var(--hm-primary); color: var(--km-on-primary); border-radius: var(--km-pill); padding: .55em 1.1em; font-weight: 600; text-decoration: none; border-bottom: 0;
 }
-:root[data-theme="dark"] :is(.km-cta, .km-nav a[href="/book"], .km-nav a[href^="/book?"], .km-menu__panel a[href="/book"], .km-menu__panel a[href^="/book?"]) { background: var(--km-primary-ink); color: #111613; }
+:root[data-theme="dark"] :is(.km-cta, .km-nav a[href="/book"], .km-nav a[href^="/book?"], .km-menu__panel a[href="/book"], .km-menu__panel a[href^="/book?"]) { background: var(--km-primary-ink); color: var(--hm-bg); }
 .km-nav a[href="/book"]:hover { border-bottom: 0; filter: brightness(1.12); }
 
 .km-mode[hidden] { display: none; }

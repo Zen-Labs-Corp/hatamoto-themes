@@ -143,7 +143,7 @@ const back = await page.evaluate(() => {
   return { primary: r.getPropertyValue('--hm-primary').trim(), secondary: r.getPropertyValue('--km-secondary').trim(), crest: !!document.querySelector('.km-brand__crest') };
 });
 md.push('## cleared', '', `--hm-primary \`${back.primary}\`, --km-secondary \`${back.secondary}\`, crest ${back.crest ? 'shown' : 'none'}`);
-if (back.primary.toLowerCase() !== '#1f3a2e' || back.secondary.toLowerCase() !== '#e8d9c4' || back.crest) problems.push(`defaults did not return: ${JSON.stringify(back)}`);
+if (back.primary.toLowerCase() !== '#151515' || back.secondary.toLowerCase() !== '#e4512b' || back.crest) problems.push(`defaults did not return: ${JSON.stringify(back)}`);
 await browser.close();
 md.push('', problems.length ? '## Problems\n\n' + problems.map((p) => `- ${p}`).join('\n') : 'No problems.');
 writeFileSync(`${OUT}/RESULTS.md`, md.join('\n') + '\n');
