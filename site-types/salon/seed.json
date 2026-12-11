@@ -1,0 +1,1119 @@
+{
+ "owner": {
+  "email": "owner@example.com",
+  "name": "Rowan Ellis",
+  "password": "theme-dev-password"
+ },
+ "site": {
+  "name": "Linden Row",
+  "tagline": "Hair, beauty and a small spa",
+  "colour": "#5b6b4f"
+ },
+ "media": [
+  {
+   "name": "hero-salon.jpg",
+   "file": "media/hero-salon.jpg"
+  },
+  {
+   "name": "salon-floor.jpg",
+   "file": "media/salon-floor.jpg"
+  },
+  {
+   "name": "wash-basins.jpg",
+   "file": "media/wash-basins.jpg"
+  },
+  {
+   "name": "gift-voucher.jpg",
+   "file": "media/gift-voucher.jpg"
+  },
+  {
+   "name": "colour-bowl.jpg",
+   "file": "media/colour-bowl.jpg"
+  },
+  {
+   "name": "foils.jpg",
+   "file": "media/foils.jpg"
+  },
+  {
+   "name": "cutting.jpg",
+   "file": "media/cutting.jpg"
+  },
+  {
+   "name": "barber-fade.jpg",
+   "file": "media/barber-fade.jpg"
+  },
+  {
+   "name": "facial.jpg",
+   "file": "media/facial.jpg"
+  },
+  {
+   "name": "brows.jpg",
+   "file": "media/brows.jpg"
+  },
+  {
+   "name": "massage.jpg",
+   "file": "media/massage.jpg"
+  },
+  {
+   "name": "spa-room.jpg",
+   "file": "media/spa-room.jpg"
+  },
+  {
+   "name": "team-priya.jpg",
+   "file": "media/team-priya.jpg"
+  },
+  {
+   "name": "team-mia.jpg",
+   "file": "media/team-mia.jpg"
+  },
+  {
+   "name": "team-sam.jpg",
+   "file": "media/team-sam.jpg"
+  },
+  {
+   "name": "team-kit.jpg",
+   "file": "media/team-kit.jpg"
+  },
+  {
+   "name": "team-elif.jpg",
+   "file": "media/team-elif.jpg"
+  },
+  {
+   "name": "team-jo.jpg",
+   "file": "media/team-jo.jpg"
+  }
+ ],
+ "schemas": [
+  {
+   "slug": "service",
+   "name": "Services",
+   "like": "post",
+   "settings": {
+    "url_pattern": "/services/{slug}",
+    "archive_path": "/services"
+   },
+   "schema": {
+    "type": "object",
+    "title": "Service",
+    "description": "A service clients can book, with its time and price.",
+    "properties": {
+     "image": {
+      "type": "string",
+      "title": "Image",
+      "x-hm-field": "image"
+     },
+     "summary": {
+      "type": "string",
+      "title": "Summary",
+      "x-hm-field": "plaintext"
+     },
+     "category": {
+      "type": "string",
+      "title": "Category",
+      "description": "Groups the menu, for example Basics or Extras."
+     },
+     "duration_minutes": {
+      "type": "integer",
+      "title": "Duration (minutes)",
+      "description": "A multiple of 5.",
+      "minimum": 5,
+      "maximum": 600
+     },
+     "price_from": {
+      "type": "number",
+      "title": "Price from",
+      "minimum": 0
+     },
+     "price_to": {
+      "type": "number",
+      "title": "Price to",
+      "minimum": 0
+     },
+     "price_note": {
+      "type": "string",
+      "title": "Price note",
+      "description": "Shown beside the price, for example: by length.",
+      "x-hm-field": "plaintext"
+     },
+     "aftercare": {
+      "type": "array",
+      "title": "Aftercare",
+      "items": {
+       "type": "string"
+      },
+      "x-hm-field": "lines"
+     },
+     "order": {
+      "type": "integer",
+      "title": "Order",
+      "minimum": 0
+     }
+    },
+    "required": [
+     "duration_minutes"
+    ],
+    "x-hm-order": [
+     "image",
+     "summary",
+     "category",
+     "duration_minutes",
+     "price_from",
+     "price_to",
+     "price_note",
+     "aftercare",
+     "order"
+    ]
+   }
+  },
+  {
+   "slug": "team-member",
+   "name": "Team",
+   "like": "post",
+   "settings": {
+    "url_pattern": "/team/{slug}",
+    "archive_path": "/team"
+   },
+   "schema": {
+    "type": "object",
+    "title": "Team member",
+    "description": "A person clients can book.",
+    "properties": {
+     "photo": {
+      "type": "string",
+      "title": "Photo",
+      "x-hm-field": "image"
+     },
+     "role": {
+      "type": "string",
+      "title": "Role"
+     },
+     "specialities": {
+      "type": "array",
+      "title": "Specialities",
+      "items": {
+       "type": "string"
+      },
+      "x-hm-field": "lines"
+     },
+     "days_in": {
+      "type": "string",
+      "title": "Days in",
+      "x-hm-field": "plaintext"
+     },
+     "order": {
+      "type": "integer",
+      "title": "Order",
+      "minimum": 0
+     }
+    },
+    "x-hm-order": [
+     "photo",
+     "role",
+     "specialities",
+     "days_in",
+     "order"
+    ]
+   }
+  }
+ ],
+ "pages": [
+  {
+   "home": true,
+   "name": "Home",
+   "description": "Linden Row, a hair and beauty salon with a small spa. Services, team and gift vouchers.",
+   "sections": [
+    {
+     "id": "hero",
+     "type": "hero",
+     "content": {
+      "eyebrow": "Hair, beauty and a small spa",
+      "headline": "Time in the chair that is actually yours",
+      "subheadline": "<p>Six people, two treatment rooms and a calm floor. Colour, cuts, facials and massage, booked online or by phone.</p>",
+      "primaryCta": "Book an appointment",
+      "ctaUrl": "/appointments",
+      "secondaryCta": "See the menu",
+      "secondaryCtaUrl": "/services",
+      "layout": "split",
+      "heroImage": "{{media:hero-salon.jpg}}",
+      "imageAlt": "A bright salon with a row of black styling chairs at ring-lit mirrors and two magenta chairs by a white sculpted wall"
+     }
+    },
+    {
+     "id": "menu",
+     "type": "features",
+     "content": {
+      "eyebrow": "Menu",
+      "heading": "A few favourites",
+      "variant": "cards",
+      "columns": 4,
+      "features": [
+       {
+        "title": "Root colour",
+        "description": "1 h 30",
+        "badge": "from £68",
+        "link": "/services/root-colour",
+        "linkText": "See the service"
+       },
+       {
+        "title": "Cut and finish",
+        "description": "1 h",
+        "badge": "£52 to £64",
+        "link": "/services/cut-and-finish",
+        "linkText": "See the service"
+       },
+       {
+        "title": "Signature facial",
+        "description": "1 h",
+        "badge": "£75",
+        "link": "/services/signature-facial",
+        "linkText": "See the service"
+       },
+       {
+        "title": "Spa afternoon",
+        "description": "3 h",
+        "badge": "£140",
+        "link": "/services/spa-afternoon-for-one",
+        "linkText": "See the service"
+       }
+      ]
+     }
+    },
+    {
+     "id": "team",
+     "type": "features",
+     "content": {
+      "eyebrow": "Team",
+      "heading": "Who you will meet",
+      "variant": "minimal",
+      "columns": 3,
+      "features": [
+       {
+        "title": "Priya",
+        "description": "Senior stylist",
+        "link": "/team/priya"
+       },
+       {
+        "title": "Mia",
+        "description": "Stylist",
+        "link": "/team/mia"
+       },
+       {
+        "title": "Sam",
+        "description": "Barber",
+        "link": "/team/sam"
+       },
+       {
+        "title": "Kit",
+        "description": "Colourist",
+        "link": "/team/kit"
+       },
+       {
+        "title": "Elif",
+        "description": "Spa therapist",
+        "link": "/team/elif"
+       },
+       {
+        "title": "Jo",
+        "description": "Beauty therapist",
+        "link": "/team/jo"
+       }
+      ]
+     }
+    },
+    {
+     "id": "reviews",
+     "type": "testimonials",
+     "content": {
+      "variant": "grid",
+      "testimonials": [
+       {
+        "quote": "My roots are exactly the right shade and the patch test was done in ten minutes. No fuss.",
+        "name": "Hannah",
+        "company": "Colour client",
+        "rating": 5
+       },
+       {
+        "quote": "The cleanest fade I have had in years, and Sam remembered how I like the top.",
+        "name": "Leo",
+        "company": "Cuts client",
+        "rating": 5
+       },
+       {
+        "quote": "Booked a facial on a whim and stayed for the spa afternoon. Very quiet, very kind.",
+        "name": "Amira",
+        "company": "Spa client",
+        "rating": 5
+       }
+      ]
+     }
+    },
+    {
+     "id": "vouchers",
+     "type": "cta",
+     "content": {
+      "headline": "Gift vouchers",
+      "subheadline": "£25, £50, £100, or a named treatment.",
+      "buttonText": "Buy a voucher",
+      "buttonUrl": "/gift-vouchers",
+      "backgroundStyle": "tinted"
+     }
+    }
+   ]
+  },
+  {
+   "slug": "gallery",
+   "name": "Gallery",
+   "description": "Photos of the salon, the chairs and the treatment rooms.",
+   "content": "<h2>The salon</h2><figure><img src=\"{{media:hero-salon.jpg}}\" alt=\"A bright salon with a row of black styling chairs at ring-lit mirrors and two magenta chairs by a white sculpted wall\"></figure><figure><img src=\"{{media:salon-floor.jpg}}\" alt=\"Black styling chairs at round ring-lit mirrors, with pendant lights and orange seating behind\"></figure><figure><img src=\"{{media:wash-basins.jpg}}\" alt=\"Three black backwash chairs with white basins under industrial lighting, with colour shelves behind\"></figure><h2>At work</h2><figure><img src=\"{{media:foils.jpg}}\" alt=\"A hand lifting a section of hair with a tail comb beside foil highlights, a client blurred behind\"></figure><figure><img src=\"{{media:cutting.jpg}}\" alt=\"Hands holding a section of long blonde hair with a green comb and scissors\"></figure><figure><img src=\"{{media:barber-fade.jpg}}\" alt=\"The side of a head with a skin fade, clippers at the temple\"></figure><h2>The spa</h2><figure><img src=\"{{media:facial.jpg}}\" alt=\"A client with cleanser on her face while a therapist in black gloves cradles her jaw\"></figure><figure><img src=\"{{media:spa-room.jpg}}\" alt=\"A treatment bed with a folded teal towel in front of warm wooden blinds, a basin at the right\"></figure>"
+  },
+  {
+   "slug": "gift-vouchers",
+   "name": "Gift vouchers",
+   "description": "Gift vouchers for Linden Row: three amounts or a named treatment.",
+   "content": "<p>Give time in the chair or a quiet hour in the spa. A voucher is sent by email with a code you can forward or print, and can be used on any service.</p><figure><img src=\"{{media:gift-voucher.jpg}}\" alt=\"A gift wrapped in kraft paper with a pink paper ribbon and gold curls, with confetti on a white table\"></figure><h2>Choose a voucher</h2><ul><li><strong>£25</strong> for a brow shape and tint or a skin fade</li><li><strong>£50</strong> for a cut and finish</li><li><strong>£100</strong> for a signature facial and a brow shape</li><li><strong>A treatment</strong>, such as a spa afternoon for one at £140</li></ul><h2>Good to know</h2><p>Codes look like <code>LR-XXXX-XXXX</code> (an example, not a real code). Vouchers are valid for twelve months. Redeem one when you book, or give the code at the desk.</p><p><a href=\"/voucher\">Buy a voucher</a></p>"
+  },
+  {
+   "slug": "new-clients",
+   "name": "New clients",
+   "description": "What to expect at your first visit to Linden Row.",
+   "sections": [
+    {
+     "id": "title",
+     "type": "hero",
+     "content": {
+      "headline": "New to Linden Row?"
+     }
+    },
+    {
+     "id": "steps",
+     "type": "features",
+     "content": {
+      "eyebrow": "Your first visit",
+      "heading": "What to expect",
+      "variant": "minimal",
+      "columns": 3,
+      "features": [
+       {
+        "title": "Book online",
+        "description": "Pick a service and a person, or leave it to us. A 25% deposit holds the slot."
+       },
+       {
+        "title": "Patch test for colour",
+        "description": "Free, ten minutes, at least 48 hours before your first colour."
+       },
+       {
+        "title": "Come as you are",
+        "description": "Arrive five minutes early. We offer tea, and a robe for spa treatments."
+       },
+       {
+        "title": "Consultation first",
+        "description": "Every appointment starts with a short chat about what you want."
+       },
+       {
+        "title": "Change of plan",
+        "description": "Move or cancel free up to 48 hours before."
+       },
+       {
+        "title": "Access",
+        "description": "Step-free entrance and a wide treatment room on the ground floor."
+       }
+      ]
+     }
+    },
+    {
+     "id": "cta",
+     "type": "cta",
+     "content": {
+      "headline": "Ready when you are",
+      "subheadline": "Choose a service and a time that suits you.",
+      "buttonText": "Book an appointment",
+      "buttonUrl": "/appointments",
+      "backgroundStyle": "tinted"
+     }
+    }
+   ]
+  },
+  {
+   "slug": "visit",
+   "name": "Visit",
+   "description": "Where Linden Row is, when it is open and how to get in touch.",
+   "sections": [
+    {
+     "id": "title",
+     "type": "hero",
+     "content": {
+      "headline": "Visit Linden Row"
+     }
+    },
+    {
+     "id": "intro",
+     "type": "content",
+     "content": {
+      "layout": "essay",
+      "eyebrow": "Visit",
+      "headline": "Twelve Linden Row",
+      "asideText": "Example address",
+      "body": "<p>This is an example address for a sample site; no real salon is here. Step-free entrance, two treatment rooms and a small waiting area with tea. Open Tuesday to Saturday; closed Sunday and Monday.</p>"
+     }
+    },
+    {
+     "id": "find-us",
+     "type": "contact_info",
+     "content": {
+      "heading": "Find us",
+      "variant": "card",
+      "address": {
+       "street": "12 Linden Row",
+       "country": "United Kingdom"
+      },
+      "phone": "07700 900123",
+      "email": "hello@example.com",
+      "showMap": false,
+      "hours": [
+       {
+        "day": "Tuesday to Friday",
+        "open": "9:00",
+        "close": "19:00"
+       },
+       {
+        "day": "Saturday",
+        "open": "9:00",
+        "close": "17:00"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "slug": "about",
+   "name": "About",
+   "description": "The story of Linden Row and the people who run it.",
+   "sections": [
+    {
+     "id": "title",
+     "type": "hero",
+     "content": {
+      "headline": "About Linden Row"
+     }
+    },
+    {
+     "id": "intro",
+     "type": "content",
+     "content": {
+      "layout": "essay",
+      "eyebrow": "About",
+      "headline": "A small salon with a quiet floor",
+      "asideText": "Since 2018",
+      "body": "<p>Rowan opened Linden Row with two chairs and a borrowed basin. It is still small on purpose: six people, two treatment rooms and appointments long enough to do the job properly.</p><p>We use professional colour and skincare lines, and we tell you what things cost before we start.</p>"
+     }
+    },
+    {
+     "id": "floor",
+     "type": "overview",
+     "content": {
+      "eyebrow": "The floor",
+      "headline": "Light, calm and not too loud",
+      "body": "<p>Ring-lit mirrors, backwash chairs you can actually lie back in, and a spa corridor with the music turned down.</p>",
+      "image": "{{media:salon-floor.jpg}}"
+     }
+    },
+    {
+     "id": "cta",
+     "type": "cta",
+     "content": {
+      "headline": "Come and see us",
+      "subheadline": "Book a cut, a colour or a quiet hour in the spa.",
+      "buttonText": "Book an appointment",
+      "buttonUrl": "/appointments",
+      "backgroundStyle": "tinted"
+     }
+    }
+   ]
+  },
+  {
+   "slug": "careers",
+   "name": "Careers",
+   "description": "Working at Linden Row: how we hire and how to introduce yourself.",
+   "sections": [
+    {
+     "id": "title",
+     "type": "hero",
+     "content": {
+      "headline": "Work with us"
+     }
+    },
+    {
+     "id": "intro",
+     "type": "content",
+     "content": {
+      "layout": "essay",
+      "eyebrow": "Careers",
+      "headline": "We hire slowly",
+      "asideText": "Join the team",
+      "body": "<p>We are a team of six and we grow when a good person comes along, not on a schedule. We hire stylists, colourists, barbers and therapists, and we take a trainee when we can mentor one well.</p><p>Send a short note and a link to your work to <a href=\"mailto:jobs@example.com\">jobs@example.com</a>. We reply to everyone.</p>"
+     }
+    },
+    {
+     "id": "offer",
+     "type": "features",
+     "content": {
+      "eyebrow": "What we offer",
+      "heading": "Working here",
+      "variant": "minimal",
+      "columns": 3,
+      "features": [
+       {
+        "title": "Four-day weeks",
+        "description": "Everyone works four days and has three off."
+       },
+       {
+        "title": "Paid training",
+        "description": "A yearly budget and paid days for courses."
+       },
+       {
+        "title": "Your own diary",
+        "description": "You choose your hours inside the opening times."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "slug": "faq",
+   "name": "FAQ",
+   "description": "Questions clients ask before they book.",
+   "sections": [
+    {
+     "id": "title",
+     "type": "hero",
+     "content": {
+      "headline": "Questions before you book"
+     }
+    },
+    {
+     "id": "faq",
+     "type": "faq",
+     "content": {
+      "heading": "Asked before booking",
+      "variant": "accordion",
+      "faqs": [
+       {
+        "question": "Do I need a patch test?",
+        "answer": "For colour, yes, once. It is free, takes ten minutes and must be at least 48 hours before your appointment."
+       },
+       {
+        "question": "How do I pay?",
+        "answer": "A 25% deposit when you book, the rest at the desk after your appointment. Card and contactless."
+       },
+       {
+        "question": "Can I move my appointment?",
+        "answer": "Yes, free up to 48 hours before. After that a no-show fee of £20 applies."
+       },
+       {
+        "question": "Can I choose who I see?",
+        "answer": "Yes. Pick a person when you book, or choose any available and we will match you."
+       },
+       {
+        "question": "Do you do men's cuts?",
+        "answer": "Yes. Sam is our barber, and every stylist cuts for all hair types."
+       },
+       {
+        "question": "Do you sell gift vouchers?",
+        "answer": "Yes, at £25, £50 and £100, or for a named treatment."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "slug": "policies",
+   "name": "Policies",
+   "description": "Deposits, changes, patch tests and no-show fees at Linden Row.",
+   "content": "<h2>Deposits</h2><p>We take a 25% deposit when you book. It comes off the price on the day.</p><h2>Changes and cancellations</h2><p>Move or cancel free up to 48 hours before your appointment. Inside 48 hours the deposit is kept.</p><h2>No-shows</h2><p>A no-show or a cancellation on the day is charged a £20 fee.</p><h2>Patch tests</h2><p>Colour clients need a free ten-minute patch test at least 48 hours before the first appointment. We cannot colour without one.</p><h2>Lateness</h2><p>If you are more than fifteen minutes late we may need to shorten or move the appointment.</p><h2>Gift vouchers</h2><p>Vouchers are valid for twelve months and are not refundable for cash.</p>"
+  },
+  {
+   "slug": "contact",
+   "name": "Contact",
+   "description": "Phone, email and the address of Linden Row.",
+   "sections": [
+    {
+     "id": "title",
+     "type": "hero",
+     "content": {
+      "headline": "Contact us"
+     }
+    },
+    {
+     "id": "contact",
+     "type": "contact_info",
+     "content": {
+      "heading": "Talk to us",
+      "variant": "card",
+      "address": {
+       "street": "12 Linden Row",
+       "country": "United Kingdom"
+      },
+      "phone": "07700 900123",
+      "email": "hello@example.com",
+      "showMap": false,
+      "hours": [
+       {
+        "day": "Tuesday to Friday",
+        "open": "9:00",
+        "close": "19:00"
+       },
+       {
+        "day": "Saturday",
+        "open": "9:00",
+        "close": "17:00"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "slug": "privacy",
+   "name": "Privacy",
+   "description": "How the sample salon Linden Row handles client data.",
+   "content": "<p>This page describes the sample data handling of Linden Row, an invented salon.</p><h2>What we keep</h2><p>When you book we keep your name, email address, phone number and the services you booked. For colour we also keep your patch test date and formulas.</p><h2>Why</h2><p>To run your appointment, send reminders and look after you next time.</p><h2>How long</h2><p>Two years after your last visit, then we delete it. You can ask us to delete it sooner at <a href=\"mailto:hello@example.com\">hello@example.com</a>.</p>"
+  }
+ ],
+ "entries": {
+  "service": [
+   {
+    "name": "Root colour",
+    "slug": "root-colour",
+    "days_ago": 20,
+    "excerpt": "1 h 30 · from £68 · patch test needed",
+    "featured_image": "{{media:colour-bowl.jpg}}",
+    "content": "<p>A fresh colour at the regrowth, blended into the length so there is no line.</p><h2>Before you come</h2><p>A free ten-minute patch test is needed at least 48 hours before your first colour.</p><h2>Aftercare</h2><ul><li>Wait 48 hours before washing</li><li>Use a colour-safe shampoo</li><li>Book your next root colour in six weeks</li></ul><p><a href=\"/appointments\">Book root colour</a></p>",
+    "attributes": {
+     "image": "{{media:colour-bowl.jpg}}",
+     "summary": "A fresh colour at the regrowth, blended into the length so there is no line.",
+     "category": "Colour",
+     "duration_minutes": 90,
+     "price_from": 68,
+     "aftercare": [
+      "Wait 48 hours before washing",
+      "Use a colour-safe shampoo",
+      "Book your next root colour in six weeks"
+     ],
+     "order": 1,
+     "price_note": "patch test needed"
+    }
+   },
+   {
+    "name": "Full head highlights",
+    "slug": "full-head-highlights",
+    "days_ago": 19,
+    "excerpt": "2 h 30 · from £120 · price by hair length",
+    "featured_image": "{{media:foils.jpg}}",
+    "content": "<p>Foil highlights across the whole head for lift and depth, toned to the shade you choose.</p><h2>Before you come</h2><p>We start with a consultation and a patch test if it is your first colour.</p><h2>Aftercare</h2><ul><li>Use a purple shampoo once a week</li><li>Rinse in cool water</li><li>Deep condition every fortnight</li></ul><p><a href=\"/appointments\">Book full head highlights</a></p>",
+    "attributes": {
+     "image": "{{media:foils.jpg}}",
+     "summary": "Foil highlights across the whole head for lift and depth, toned to the shade you choose.",
+     "category": "Colour",
+     "duration_minutes": 150,
+     "price_from": 120,
+     "aftercare": [
+      "Use a purple shampoo once a week",
+      "Rinse in cool water",
+      "Deep condition every fortnight"
+     ],
+     "order": 2,
+     "price_note": "by hair length"
+    }
+   },
+   {
+    "name": "Cut and finish",
+    "slug": "cut-and-finish",
+    "days_ago": 18,
+    "excerpt": "1 h · £52 to £64 · stylist or senior",
+    "featured_image": "{{media:cutting.jpg}}",
+    "content": "<p>A consultation, a wash, a cut shaped to how you wear your hair, and a blow-dry to finish.</p><h2>Before you come</h2><p>Come with dry hair if you can, and bring a photo if you have one.</p><h2>Aftercare</h2><ul><li>Trim every eight weeks to keep the shape</li><li>Use a heat protector when styling</li></ul><p><a href=\"/appointments\">Book cut and finish</a></p>",
+    "attributes": {
+     "image": "{{media:cutting.jpg}}",
+     "summary": "A consultation, a wash, a cut shaped to how you wear your hair, and a blow-dry to finish.",
+     "category": "Cuts",
+     "duration_minutes": 60,
+     "price_from": 52,
+     "aftercare": [
+      "Trim every eight weeks to keep the shape",
+      "Use a heat protector when styling"
+     ],
+     "order": 3,
+     "price_to": 64,
+     "price_note": "stylist or senior"
+    }
+   },
+   {
+    "name": "Skin fade",
+    "slug": "skin-fade",
+    "days_ago": 17,
+    "excerpt": "40 min · from £28",
+    "featured_image": "{{media:barber-fade.jpg}}",
+    "content": "<p>A clean skin fade with the top cut to length and a sharp neckline.</p><h2>Before you come</h2><p>No need to wash first. Tell us the length you want on top.</p><h2>Aftercare</h2><ul><li>Moisturise the scalp</li><li>Book again in three to four weeks</li></ul><p><a href=\"/appointments\">Book skin fade</a></p>",
+    "attributes": {
+     "image": "{{media:barber-fade.jpg}}",
+     "summary": "A clean skin fade with the top cut to length and a sharp neckline.",
+     "category": "Cuts",
+     "duration_minutes": 40,
+     "price_from": 28,
+     "aftercare": [
+      "Moisturise the scalp",
+      "Book again in three to four weeks"
+     ],
+     "order": 4
+    }
+   },
+   {
+    "name": "Signature facial",
+    "slug": "signature-facial",
+    "days_ago": 16,
+    "excerpt": "1 h · £75",
+    "featured_image": "{{media:facial.jpg}}",
+    "content": "<p>A deep cleanse, exfoliation, massage and a mask chosen for your skin, in a quiet room.</p><h2>Before you come</h2><p>Arrive without heavy make-up if you can. Tell us about any allergies.</p><h2>Aftercare</h2><ul><li>Avoid strong acids for two days</li><li>Wear sun protection</li></ul><p><a href=\"/appointments\">Book signature facial</a></p>",
+    "attributes": {
+     "image": "{{media:facial.jpg}}",
+     "summary": "A deep cleanse, exfoliation, massage and a mask chosen for your skin, in a quiet room.",
+     "category": "Beauty",
+     "duration_minutes": 60,
+     "price_from": 75,
+     "aftercare": [
+      "Avoid strong acids for two days",
+      "Wear sun protection"
+     ],
+     "order": 5
+    }
+   },
+   {
+    "name": "Brow shape and tint",
+    "slug": "brow-shape-and-tint",
+    "days_ago": 15,
+    "excerpt": "30 min · £24 · patch test needed",
+    "featured_image": "{{media:brows.jpg}}",
+    "content": "<p>Brows shaped to your face and tinted to a natural shade.</p><h2>Before you come</h2><p>A free patch test is needed at least 48 hours before your first tint.</p><h2>Aftercare</h2><ul><li>Keep brows dry for 24 hours</li><li>Brush them up each morning</li></ul><p><a href=\"/appointments\">Book brow shape and tint</a></p>",
+    "attributes": {
+     "image": "{{media:brows.jpg}}",
+     "summary": "Brows shaped to your face and tinted to a natural shade.",
+     "category": "Beauty",
+     "duration_minutes": 30,
+     "price_from": 24,
+     "aftercare": [
+      "Keep brows dry for 24 hours",
+      "Brush them up each morning"
+     ],
+     "order": 6
+    }
+   },
+   {
+    "name": "Deep tissue massage",
+    "slug": "deep-tissue-massage",
+    "days_ago": 14,
+    "excerpt": "1 h · £70 · Room 2",
+    "featured_image": "{{media:massage.jpg}}",
+    "content": "<p>A firm, slow massage that works on the shoulders, back and neck, in treatment Room 2.</p><h2>Before you come</h2><p>Eat lightly beforehand and tell us about any injuries.</p><h2>Aftercare</h2><ul><li>Drink water through the day</li><li>Rest if you can</li></ul><p><a href=\"/appointments\">Book deep tissue massage</a></p>",
+    "attributes": {
+     "image": "{{media:massage.jpg}}",
+     "summary": "A firm, slow massage that works on the shoulders, back and neck, in treatment Room 2.",
+     "category": "Spa",
+     "duration_minutes": 60,
+     "price_from": 70,
+     "aftercare": [
+      "Drink water through the day",
+      "Rest if you can"
+     ],
+     "order": 7,
+     "price_note": "in Room 2"
+    }
+   },
+   {
+    "name": "Spa afternoon for one",
+    "slug": "spa-afternoon-for-one",
+    "days_ago": 13,
+    "excerpt": "3 h · £140",
+    "featured_image": "{{media:spa-room.jpg}}",
+    "content": "<p>Three hours in the spa: a facial, a back massage and tea in the quiet room.</p><h2>Before you come</h2><p>Arrive ten minutes early. Robes and slippers are provided.</p><h2>Aftercare</h2><ul><li>Drink water through the day</li><li>Leave time to rest afterwards</li></ul><p><a href=\"/appointments\">Book spa afternoon for one</a></p>",
+    "attributes": {
+     "image": "{{media:spa-room.jpg}}",
+     "summary": "Three hours in the spa: a facial, a back massage and tea in the quiet room.",
+     "category": "Spa",
+     "duration_minutes": 180,
+     "price_from": 140,
+     "aftercare": [
+      "Drink water through the day",
+      "Leave time to rest afterwards"
+     ],
+     "order": 8
+    }
+   }
+  ],
+  "team-member": [
+   {
+    "name": "Priya",
+    "slug": "priya",
+    "days_ago": 30,
+    "excerpt": "Senior stylist · Colour, Highlights, Cuts",
+    "featured_image": "{{media:team-priya.jpg}}",
+    "content": "<p>Priya has cut and coloured hair for fifteen years and leads the floor. She likes a clear consultation and a cut that grows out well.</p><p><a href=\"/appointments\">Book with Priya</a></p>",
+    "attributes": {
+     "photo": "{{media:team-priya.jpg}}",
+     "role": "Senior stylist",
+     "specialities": [
+      "Colour",
+      "Highlights",
+      "Cuts"
+     ],
+     "days_in": "Tue, Wed, Fri, Sat",
+     "order": 1
+    }
+   },
+   {
+    "name": "Mia",
+    "slug": "mia",
+    "days_ago": 29,
+    "excerpt": "Stylist · Cuts, Blow-dry",
+    "featured_image": "{{media:team-mia.jpg}}",
+    "content": "<p>Mia does cuts and blow-dries and is happy with long, thick or curly hair. She is the person to ask for a finish that lasts.</p><p><a href=\"/appointments\">Book with Mia</a></p>",
+    "attributes": {
+     "photo": "{{media:team-mia.jpg}}",
+     "role": "Stylist",
+     "specialities": [
+      "Cuts",
+      "Blow-dry",
+      "Long hair"
+     ],
+     "days_in": "Tue to Thu",
+     "order": 2
+    }
+   },
+   {
+    "name": "Sam",
+    "slug": "sam",
+    "days_ago": 28,
+    "excerpt": "Barber · Fades, Beard trims",
+    "featured_image": "{{media:team-sam.jpg}}",
+    "content": "<p>Sam is our barber. Skin fades, scissor cuts and beard shapes, and a quick turnaround on a lunch break.</p><p><a href=\"/appointments\">Book with Sam</a></p>",
+    "attributes": {
+     "photo": "{{media:team-sam.jpg}}",
+     "role": "Barber",
+     "specialities": [
+      "Skin fades",
+      "Beard trims",
+      "Short cuts"
+     ],
+     "days_in": "Wed to Sat",
+     "order": 3
+    }
+   },
+   {
+    "name": "Kit",
+    "slug": "kit",
+    "days_ago": 27,
+    "excerpt": "Colourist · Root colour, Gloss",
+    "featured_image": "{{media:team-kit.jpg}}",
+    "content": "<p>Kit mixes colour and makes it look easy. Root colour, gloss and toning for people who want a natural result.</p><p><a href=\"/appointments\">Book with Kit</a></p>",
+    "attributes": {
+     "photo": "{{media:team-kit.jpg}}",
+     "role": "Colourist",
+     "specialities": [
+      "Root colour",
+      "Gloss",
+      "Toning"
+     ],
+     "days_in": "Tue, Thu, Fri",
+     "order": 4
+    }
+   },
+   {
+    "name": "Elif",
+    "slug": "elif",
+    "days_ago": 26,
+    "excerpt": "Spa therapist · Facials, Massage",
+    "featured_image": "{{media:team-elif.jpg}}",
+    "content": "<p>Elif looks after the spa. Facials and deep tissue massage in Rooms 1 and 2, with plenty of time and tea after.</p><p><a href=\"/appointments\">Book with Elif</a></p>",
+    "attributes": {
+     "photo": "{{media:team-elif.jpg}}",
+     "role": "Spa therapist",
+     "specialities": [
+      "Facials",
+      "Deep tissue massage",
+      "Spa afternoons"
+     ],
+     "days_in": "Wed to Sat (Rooms 1 and 2)",
+     "order": 5
+    }
+   },
+   {
+    "name": "Jo",
+    "slug": "jo",
+    "days_ago": 25,
+    "excerpt": "Beauty therapist · Brows, Lashes",
+    "featured_image": "{{media:team-jo.jpg}}",
+    "content": "<p>Jo does brows, lashes and waxing, quickly and gently, and explains what she is doing as she goes.</p><p><a href=\"/appointments\">Book with Jo</a></p>",
+    "attributes": {
+     "photo": "{{media:team-jo.jpg}}",
+     "role": "Beauty therapist",
+     "specialities": [
+      "Brow shape and tint",
+      "Lash lift",
+      "Waxing"
+     ],
+     "days_in": "Tue, Fri, Sat",
+     "order": 6
+    }
+   }
+  ]
+ },
+ "menus": {
+  "header": [
+   {
+    "label": "Services",
+    "archive": "service"
+   },
+   {
+    "label": "Team",
+    "archive": "team-member"
+   },
+   {
+    "label": "Gallery",
+    "page": "gallery"
+   },
+   {
+    "label": "Gift vouchers",
+    "page": "gift-vouchers"
+   },
+   {
+    "label": "Visit",
+    "page": "visit"
+   },
+   {
+    "label": "Book",
+    "url": "/appointments"
+   }
+  ],
+  "footer": [
+   {
+    "label": "New clients",
+    "page": "new-clients"
+   },
+   {
+    "label": "Policies",
+    "page": "policies"
+   },
+   {
+    "label": "FAQ",
+    "page": "faq"
+   },
+   {
+    "label": "About",
+    "page": "about"
+   },
+   {
+    "label": "Careers",
+    "page": "careers"
+   },
+   {
+    "label": "Contact",
+    "page": "contact"
+   },
+   {
+    "label": "Privacy",
+    "page": "privacy"
+   },
+   {
+    "label": "Manage my booking",
+    "url": "/my-appointment"
+   },
+   {
+    "label": "Visit",
+    "children": [
+     {
+      "label": "12 Linden Row",
+      "page": "visit"
+     },
+     {
+      "label": "07700 900123",
+      "url": "tel:+447700900123"
+     },
+     {
+      "label": "Tue-Fri 9-19, Sat 9-17, Sun-Mon closed",
+      "page": "visit"
+     }
+    ]
+   }
+  ]
+ },
+ "screenshot": "/",
+ "shots": [
+  {
+   "name": "home",
+   "path": "/"
+  },
+  {
+   "name": "services",
+   "path": "/services"
+  },
+  {
+   "name": "service",
+   "path": "/services/root-colour"
+  },
+  {
+   "name": "team",
+   "path": "/team"
+  },
+  {
+   "name": "team-member",
+   "path": "/team/priya"
+  },
+  {
+   "name": "gallery",
+   "path": "/gallery"
+  },
+  {
+   "name": "gift-vouchers",
+   "path": "/gift-vouchers"
+  },
+  {
+   "name": "new-clients",
+   "path": "/new-clients"
+  },
+  {
+   "name": "visit",
+   "path": "/visit"
+  },
+  {
+   "name": "policies",
+   "path": "/policies"
+  },
+  {
+   "name": "contact",
+   "path": "/contact"
+  },
+  {
+   "name": "about",
+   "path": "/about"
+  },
+  {
+   "name": "careers",
+   "path": "/careers"
+  },
+  {
+   "name": "faq",
+   "path": "/faq"
+  },
+  {
+   "name": "privacy",
+   "path": "/privacy"
+  },
+  {
+   "name": "not-found",
+   "path": "/no-such-page",
+   "status": 404
+  }
+ ]
+}
