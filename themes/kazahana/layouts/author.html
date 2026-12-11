@@ -3,7 +3,7 @@
 <div>{{with .JobTitle}}<p class="kz-eyebrow"><b>{{.}}</b></p>{{end}}<h1>{{.Name}}</h1>
 {{with .Bio}}<p class="kz-au__bio">{{.}}</p>{{end}}
 {{with .Links}}<ul class="kz-chips" aria-label="Find {{$.Author.Name}} elsewhere">{{range .}}<li><a class="kz-chip" href="{{.URL}}" rel="me noopener">{{.Label}}</a></li>{{end}}</ul>{{end}}</div>
-{{template "kz-sub" dict "Root" $ "Class" "kz-btn kz-au__sub"}}</header>
+{{$first := index (split .Name " ") 0}}{{if or (not $first) (eq $first "The") (eq $first "A") (eq $first "An")}}{{$first = .Name}}{{end}}{{template "kz-sub" dict "Root" $ "Class" "kz-btn kz-au__sub" "Mail" (printf "Get %s's posts by email" $first)}}</header>
 <h2 class="kz-au__tab"><span>Posts{{with $.Pagination}}{{if .Total}} ({{.Total}}){{end}}{{end}}</span></h2>
 {{if $.Items}}{{template "kz-list" dict "Root" $ "Empty" ""}}{{else}}<p class="kz-empty">No posts yet.</p>{{end}}
 {{if $slug}}{{$eps := query (dict "schema" "episode" "author" $slug "limit" 6)}}{{with $eps.Items}}<section class="kz-au__pod" aria-labelledby="hm-kz-au-pod"><h2 class="kz-label" id="hm-kz-au-pod">On the podcast</h2>

@@ -111,6 +111,9 @@ const checks = {
     ok(!/\.kz-player \{[^}]*margin-inline: calc\(-1/.test(T('assets/css/publisher.css')), 'l34: the phone audio box bleeds past the text margins');
     const ar = T('layouts/archive.html');
     ok(/template "kz-search"/.test(ar) && ar.indexOf('template "kz-search"') > ar.indexOf('template "kz-pagehead"') && ar.indexOf('template "kz-search"') < ar.indexOf('template "kz-filter"'), 'l34: archive.html has no search field between the page head and the topic chips');
+    const sub = define(T('partials/kazahana.html'), 'kz-sub'), aul = T('layouts/author.html');
+    ok(/\$mail := \.Root\.Settings\.members_links/.test(sub) && /\$mail = true/.test(sub) && /\{\{if and \$mail \.Mail\}\}\{\{\$l = \.Mail\}\}/.test(sub), 'l34: kz-sub does not use its Mail wording only when the target is email');
+    ok(/"Mail" \(printf "Get %s's posts by email" \$first\)/.test(aul) && /eq \$first "The"/.test(aul) && /\(not \$first\)/.test(aul), 'l34: the author button wording does not guard an empty name or a leading The');
     ok(pn > end && au > pn && cm > au, 'l34: the post order is not subscribe card < prev/next < author < comments');
   },
   l30() {
@@ -547,6 +550,13 @@ async function rendered() {
         return form && { action: form.getAttribute('action'), method: form.method, name: form.querySelector('input').name, label: form.querySelector('label').textContent.trim(), chips: document.querySelectorAll('.kz-filter .kz-chip').length, js: !!document.querySelector('main script') };
       });
       ok(f && f.action === '/search' && f.method === 'get' && f.name === 'q' && f.label === 'Search' && f.chips >= 2 && !f.js, `l34: the archive search form is wrong ${JSON.stringify(f)}`);
+      await ctx.close();
+    }
+    {
+      const ctx = await browser.newContext(ctxOpts(1440));
+      const page = await open(ctx, '/author/tomas-reyes');
+      const t = await page.evaluate(() => (document.querySelector('.kz-au__sub') || {}).textContent);
+      ok(t === "Get Tomas's posts by email", `l34: the author button reads "${t}"`);
       await ctx.close();
     }
   }
