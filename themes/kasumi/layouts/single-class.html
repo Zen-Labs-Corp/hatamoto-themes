@@ -7,7 +7,7 @@
 {{end}}<h1 class="km-chero__title">{{$title}}</h1>
 {{with $lede}}<p class="km-lede">{{.}}</p>
 {{end}}<p class="km-actions"><a class="hm-btn" href="/schedule{{with $e}}?class={{.ID}}{{end}}">Book a class</a> <a class="hm-btn hm-btn--secondary" href="/schedule">See the schedule</a></p></div>
-<dl class="km-sheet">{{with $mins}}<dt>Length</dt><dd>{{.}}</dd>{{end}}{{with $a.level}}<dt>Level</dt><dd>{{.}}</dd>{{end}}{{with $a.intensity}}<dt>Intensity</dt><dd><span class="km-meter" data-km-level="{{.}}"><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span><span class="km-sr">{{.}} of 3</span></span></dd>{{end}}{{with $a.what_to_bring}}{{if not (contains $body "What to bring")}}<dt>Bring</dt><dd>{{join . ", "}}</dd>{{end}}{{end}}</dl>
+<dl class="km-sheet">{{with $mins}}<dt>Length</dt><dd>{{.}}</dd>{{end}}{{with $a.level}}<dt>Level</dt><dd>{{.}}</dd>{{end}}{{with $a.intensity}}<dt>Intensity</dt><dd>{{template "km-meter" .}}</dd>{{end}}{{with $a.what_to_bring}}{{if not (contains $body "What to bring")}}<dt>Bring</dt><dd>{{join . ", "}}</dd>{{end}}{{end}}</dl>
 </div></header>
 <div class="km-wrap km-cbody">
 <div class="km-entity__main">
