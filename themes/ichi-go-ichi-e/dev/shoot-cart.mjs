@@ -88,6 +88,8 @@ for (const mode of ['light', 'dark']) {
       if (w === 390 && id.startsWith('buy-')) {
         const h = await page.evaluate(() => document.querySelector('.ig-product__buy').getBoundingClientRect().height);
         if (h > 450) problems.push(`${where}: pinned buy bar is ${Math.round(h)}px of 900`);
+        const add = await page.evaluate(() => { const b = document.querySelector('.ig-product__buy .cart-buy__add').getBoundingClientRect(); return [b.top, b.bottom, innerHeight]; });
+        if (add[0] < 0 || add[1] > add[2]) problems.push(`${where}: Add to cart is outside the viewport (${Math.round(add[0])}-${Math.round(add[1])} of ${add[2]})`);
       }
       if (AXE) {
         await page.evaluate(AXE);

@@ -75,8 +75,10 @@
   .ig-product__summary { margin-block-start: 16px; }
   /* the buy box is pinned to the bottom of the screen until its own place in the page
      (just after the summary) scrolls into view, then it scrolls with the content */
-  .ig-product__buy { position: sticky; inset-block-end: 0; z-index: 40; max-block-size: 50vh; max-block-size: 50dvh; overflow-y: auto; overscroll-behavior: contain; margin: 28px calc(-1 * var(--ig-gut)) 0; padding: 12px var(--ig-gut) calc(12px + env(safe-area-inset-bottom)); background: var(--ig-paper-3); border-block-start: 1px solid var(--hm-text); }
+  .ig-product__buy { position: sticky; inset-block-end: 0; z-index: 40; max-block-size: 50vh; max-block-size: 50dvh; overflow-y: auto; margin: 28px calc(-1 * var(--ig-gut)) 0; padding: 12px var(--ig-gut) calc(12px + env(safe-area-inset-bottom)); background: var(--ig-paper-3); border-block-start: 1px solid var(--hm-text); }
   .ig-body .ig-product__buy .cart-buy form { gap: 8px 10px; }
+  /* the price pairs sit below the button, so Add to cart is in view without scrolling the bar */
+  .ig-body .ig-product__buy .cart-pairs { order: 1; }
   .ig-body .ig-product__buy .cart-buy__variants { flex-wrap: nowrap; overflow-x: auto; gap: 6px; padding-block-end: 2px; }
   .ig-body .ig-product__buy .cart-buy__variants legend { float: none; }
   .ig-body .ig-product__buy .cart-buy__variants label { flex: none; padding-block: 6px; }
