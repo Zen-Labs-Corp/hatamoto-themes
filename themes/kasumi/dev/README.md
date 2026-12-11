@@ -45,6 +45,7 @@ jq '
   | (.pages[] | select(.slug == "team") | .sections) |= ([ .[] | select(.id == "hero") ] + [ {"id":"people","type":"team_cards","content":{"limit":12}} ])
   | (.entries.instructor[] | select(.slug == "maya-brandt") | .content) += "<blockquote><p>Nobody gets lost at the back of the room. With six machines I can see every foot on every footbar.</p></blockquote>"
   | (.pages[] | select(.slug == "pricing") | .sections) |= (map(if .id == "prices" then .content.tiers |= map(.features |= map({text: .})) else . end) | .[0:2] + [ {"id":"compare","type":"content","content":{"layout":"stack","headline":"Compare","body":"<table><thead><tr><th></th><th>Intro</th><th>Drop-in</th><th>10-class pack</th><th>Unlimited</th></tr></thead><tbody><tr><th>Price</th><td>EUR 39</td><td>EUR 18</td><td>EUR 150</td><td>EUR 129 a month</td></tr><tr><th>Classes</th><td>3</td><td>1</td><td>10</td><td>Unlimited</td></tr><tr><th>Valid</th><td>30 days</td><td>On the day</td><td>6 months</td><td>Rolling monthly</td></tr><tr><th>Book ahead</th><td>14 days</td><td>14 days</td><td>14 days</td><td>14 days</td></tr><tr><th>Share with a friend</th><td>No</td><td>No</td><td>Yes</td><td>No</td></tr></tbody></table>"}} ] + .[2:])
+  | (.pages[] | select(.slug == "location") | .sections) |= ([ .[] | select(.id == "hero") ] + [ .[] | select(.type == "contact_info") ] + [ .[] | select(.type == "overview") ] + [ .[] | select(.type == "content") ])
   | (.pages[] | select(.slug == "new-here") | .sections[] | select(.id == "steps") | .content.steps) |= [
       {"number":"01","title":"Pick a class","description":"Reformer Foundations and Slow Flow Yoga are made for first classes. Choose a time on the schedule and book a few days ahead."},
       {"number":"02","title":"Arrive ten minutes early","description":"We show you the room and set up the equipment for your height."},
@@ -60,6 +61,7 @@ jq '
 
 - The pricing page's `pricing` block gets feature objects, followed by a `content` block holding a compare `<table>`;
   `new-here` has three steps and a `cta` headline for the offer band.
+- The `location` page orders its blocks hero, `contact_info`, `overview`, `content`, so the details sit beside the photo from 900px.
 - `maya-brandt` has a quote in the body (styled as the pull quote on teacher pages);
   `shots` gain the six class pages and the four teacher pages.
 

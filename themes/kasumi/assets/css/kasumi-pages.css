@@ -73,11 +73,31 @@
 }
 /* contact_info on the home page: each block a hairline row; the full visit band is in the visit-page rules */
 .km-body .hm-contact-info__body > * { padding-block: 14px; border-block-end: 1px solid var(--km-line); }
-.km-body .hm-contact-info__heading { margin: 0 0 var(--km-s3); font-variation-settings: "wdth" 62; font-weight: 800; text-transform: uppercase; line-height: .88; letter-spacing: -.01em; font-size: clamp(3rem, 7vw, 6.5rem); }
+.km-body .hm-contact-info__heading { margin: 0 0 var(--km-s3); font-variation-settings: "wdth" 62; font-weight: 800; text-transform: uppercase; line-height: .88; letter-spacing: -.01em; font-size: clamp(2.5rem, 5vw, 4rem); }
 .km-body .hm-contact-info__address { font-style: normal; }
 .km-body .hm-contact-info__line { display: block; }
-.km-body .hm-overview__media { border: var(--km-rule-w) solid var(--km-rule); }
+.km-body .hm-overview__media { box-sizing: border-box; min-inline-size: 0; border: var(--km-rule-w) solid var(--km-rule); }
 .km-body .hm-overview__image { display: block; inline-size: 100%; }
+.km-body .hm-contact-info .hm-contact-info__body { gap: 0; border: 0; border-radius: 0; background: none; padding: 0; }
+.km-body .hm-contact-info__body > :first-child { border-block-start: var(--km-rule-w) solid var(--km-rule); }
+.km-body .hm-contact-info__hours dt { color: var(--km-muted); font-family: var(--km-mono); font-size: var(--km-fs-label); font-weight: 500; text-transform: uppercase; letter-spacing: .06em; }
+.km-body .hm-contact-info__hours dd { margin: 0; }
+.km-body .hm-contact-info__channels { margin: 0; padding-inline: 0; list-style: none; }
+/* visit page: contact details beside a framed photo, one ruled row */
+.km-body .hm-overview--with-image { display: flex; flex-direction: column; align-items: stretch; gap: 20px; }
+.km-body .hm-overview--with-image .hm-overview__main { inline-size: 100%; text-align: start; }
+.km-body .hm-overview--with-image .hm-overview__media { order: -1; }
+.km-body .hm-overview--with-image .hm-overview__image { aspect-ratio: 3 / 2; max-inline-size: 100%; block-size: auto; object-fit: cover; }
+.km-body .hm-overview__eyebrow { margin: 0 0 4px; font-family: var(--km-mono); font-size: var(--km-fs-label); text-transform: uppercase; letter-spacing: .08em; color: var(--km-muted); }
+.km-body .hm-overview__headline { margin: 0 0 8px; font-size: 1.5rem; }
+@media (min-width: 900px) {
+  .km-body .km-page:has(> .hm-section--contact_info + .hm-section--overview) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); }
+  .km-body .km-page:has(> .hm-section--contact_info + .hm-section--overview) > * { grid-column: 1 / -1; }
+  .km-body .km-page > .hm-section--contact_info:has(+ .hm-section--overview) { grid-column: 1; }
+  .km-body .km-page > .hm-section--contact_info + .hm-section--overview { grid-column: 2; border-inline-start: var(--km-rule-w) solid var(--km-rule); padding-inline: 40px var(--km-pad); }
+  .km-body .km-page > .hm-section--contact_info:has(+ .hm-section--overview), .km-body .km-page > .hm-section--contact_info + .hm-section--overview { padding-block: 48px; }
+  .km-body .km-page > .hm-section--contact_info + .hm-section--overview .hm-container { padding-inline: 0; margin-inline: 0; max-inline-size: none; }
+}
 /* faq: ruled rows, +/- marker, no boxes */
 .km-body .hm-faq { max-inline-size: none; }
 .km-body .hm-faq__subheading { margin: 0 0 var(--km-s3); color: var(--km-muted); }
