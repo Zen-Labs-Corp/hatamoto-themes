@@ -3,7 +3,7 @@
 ## 1.3.0
 
 - New look, in the style of a newsletter publication: Newsreader for text and headlines, Schibsted Grotesk for menus, labels and forms, a warmer paper colour and a quieter, softer dark mode. The accent still follows your colour setting.
-- Header: the site name is set as a nameplate over a double rule, with the issue line, the Subscribe button and your menu and topics under it. Post pages get a slimmer bar. On phones the menu and topics become one scrolling line.
+- Header: the site name is set as a nameplate over a double rule, with the issue line, the Subscribe button and your menu and topics under it. Post pages get a slim bar alone; their menu and topics are behind the Menu button. Other pages keep the menu row. On phones the menu and topics become one scrolling line.
 - Home: the newest post is the lead story, then a Most read strip, a Latest and Top switch, post rows with a short summary, a subscribe block after the third row, and a side column with the about card, Start here, the latest episode and who writes it. The side column drops below the posts on small screens.
 - New setting "Most read on the front page": the posts read most in the last 30 days (default), the links of a new "Start here" menu, or off, which also removes the Top switch.
 - New menu location "Start here", shown in the side column and, if you choose it, in the Most read strip. It has no items until you add some.
