@@ -82,6 +82,7 @@
 
 /* ---- visit block ---- */
 .ita-visit { border-bottom: 1px solid var(--ita-rule); }
+.ita-visit:not(:has(.ita-visit__hours > *, .ita-visit__where > *)) { display: none; }
 .ita-visit__inner { display: grid; grid-template-columns: 1fr 1fr; gap: 48px 64px; padding-block: 64px; align-items: start; }
 .ita-visit__inner > * { min-inline-size: 0; }
 .ita-visit__where p { margin: 12px 0 0; }
