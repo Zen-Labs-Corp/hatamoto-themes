@@ -60,7 +60,7 @@ for (const w of [1440, 390]) {
   await page.goto(BASE + PAGE, { waitUntil: 'networkidle' });
   const link = w === 1440 ? '.ig-nav a[href$="/cart"]' : '.ig-cartbtn';
   const labels = await page.evaluate(() => [...document.querySelectorAll('.ig-header a[href$="/cart"]')].map((a) => `${a.getAttribute('aria-label') || ''}|${a.querySelector('.ig-count')?.textContent || ''}`));
-  want(labels.length > 0 && labels.every((l) => l.endsWith('|3') && (l.startsWith('Cart, 3 items') || l.startsWith('|'))), `${w}: count: ${JSON.stringify(labels)}`);
+  want(labels.length > 0 && labels.every((l) => l.endsWith('|3') && (l.startsWith('Cart, 3') || l.startsWith('|'))), `${w}: count: ${JSON.stringify(labels)}`);
   await page.locator(link).first().focus();
   await page.keyboard.press('Enter');
   await page.waitForSelector('dialog.ig-drawer[open]');

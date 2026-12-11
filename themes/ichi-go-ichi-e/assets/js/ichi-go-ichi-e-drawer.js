@@ -30,7 +30,12 @@
       if (!c) { c = document.createElement('span'); c.className = 'ig-count'; a.appendChild(c); }
       c.textContent = d.count > 0 ? String(d.count) : '';
       c.hidden = !(d.count > 0);
-      a.setAttribute('aria-label', d.count > 0 ? 'Cart, ' + d.count + (d.count === 1 ? ' item' : ' items') : 'Cart');
+      // Menu links keep their own text as the name (the digit is read after it); only the
+      // icon button, which has no text, gets a name: the menu item's label, then the count.
+      if (a.classList.contains('ig-cartbtn')) {
+        var n = a.getAttribute('data-name') || 'Cart';
+        a.setAttribute('aria-label', d.count > 0 ? n + ', ' + d.count : n);
+      }
     });
   }
   function el(tag, cls, text) {
