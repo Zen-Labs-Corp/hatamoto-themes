@@ -35,7 +35,7 @@ Regenerate it from the repository root:
 jq '
   .site.colour = "#151515"
   | (.pages[] | select(.home == true) | .sections) |= (
-    [ {"id":"offer","type":"intro_offer","content":{"eyebrow":"New here?","heading":"Your first three classes, EUR 39","text":"Small classes, clear teaching, two calm rooms. Beginners welcome.","price":"EUR 39","image":"{{media:hero.png}}","imageAlt":"","ctaLabel":"Start here","ctaUrl":"/new-here","secondaryLabel":"See the schedule","secondaryUrl":"/schedule"}},
+    [ {"id":"offer","type":"intro_offer","content":{"eyebrow":"Reformer pilates and yoga · first floor","heading":"Two rooms. Six reformers.","accent":"No mirrors.","text":"Small classes and clear teaching, in a studio quiet enough to hear yourself breathe.","facts":[{"value":"6 · 12","label":"max per class"},{"value":"21","label":"classes a week"},{"value":"07:00","label":"first class"}],"price":"3 for 39","offerHeading":"New here? Your first three classes are EUR 39.","offerText":"Any class, either room, valid for 30 days. One intro offer per person.","image":"{{media:hero.png}}","imageAlt":"","ctaLabel":"Start here","ctaUrl":"/new-here","secondaryLabel":"All prices","secondaryUrl":"/pricing"}},
       {"id":"today","type":"class_today","content":{"title":"Today"}},
       {"id":"classes","type":"class_cards","content":{"eyebrow":"Classes","heading":"Find your class","linkLabel":"All classes","linkUrl":"/classes","display":"kinds","limit":12}},
       {"id":"team","type":"team_cards","content":{"eyebrow":"Team","heading":"Who teaches","linkLabel":"Meet the team","linkUrl":"/team","limit":4}} ]
