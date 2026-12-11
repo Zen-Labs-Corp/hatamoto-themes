@@ -24,9 +24,9 @@
 <p class="kz-meta">{{template "kz-access" dict "A" $it.Attrs "Free" (eq $it.Schema "post")}}{{if not $it.PublishedAt.IsZero}}<time datetime="{{formatDate $it.PublishedAt "2006-01-02"}}">{{formatDate $it.PublishedAt "2 Jan"}}</time>{{end}}{{with default .Site $it.Author}}<span>{{.}}</span>{{end}}{{with $it.ReadingTime}}<span>{{.}} min</span>{{end}}</p></div>
 {{with $img}}<a class="kz-row__thumb" href="{{$it.URL}}" tabindex="-1" aria-hidden="true"><img src="{{imgsrc .}}"{{with srcset .}} srcset="{{.}}" sizes="(max-width: 720px) 76px, 168px"{{end}} alt="" loading="lazy" decoding="async"></a>{{end}}</article>{{end}}
 {{/* kz-pagehead: the top of a listing page, with the one h1. dict "Eyebrow" "" "Title" "" "Lede" "" "Total" .Pagination "One" "" "Many" "" (nouns of the count, optional) */}}
-{{define "kz-pagehead"}}<header class="kz-pagehead"><div><p class="kz-eyebrow">{{.Eyebrow}}</p><h1>{{.Title}}</h1>{{with .Lede}}<p class="kz-pagehead__lede">{{.}}</p>{{end}}</div>{{with .Total}}{{if .Total}}<p class="kz-pagehead__count">{{template "kz-count" dict "N" .Total "One" $.One "Many" $.Many}}</p>{{end}}{{end}}</header>{{end}}
-{{/* kz-count: "3 notes"; optional nouns "One" and "Many" ("1 episode"). dict "N" 3 */}}
-{{define "kz-count"}}{{.N}} {{if eq .N 1}}{{default "note" .One}}{{else}}{{default "notes" .Many}}{{end}}{{end}}
+{{define "kz-pagehead"}}<header class="kz-pagehead"><p class="kz-eyebrow">{{.Eyebrow}}</p><h1>{{.Title}}</h1>{{with .Lede}}<p class="kz-pagehead__lede">{{.}}</p>{{end}}{{with .Total}}{{if .Total}}<p class="kz-pagehead__count">{{template "kz-count" dict "N" .Total "One" $.One "Many" $.Many}}</p>{{end}}{{end}}</header>{{end}}
+{{/* kz-count: "3 posts"; optional nouns "One" and "Many" ("1 episode"). dict "N" 3 */}}
+{{define "kz-count"}}{{.N}} {{if eq .N 1}}{{default "post" .One}}{{else}}{{default "posts" .Many}}{{end}}{{end}}
 {{/* kz-filter: the "All" + topics bar of a listing; the current one is filled. dict "Cats" (terms) "Path" "" "Archive" "" */}}
 {{define "kz-filter"}}{{if .Cats}}<nav class="kz-chips kz-filter" aria-label="Filter by topic"><a class="kz-chip" href="{{cta .Archive}}"{{if eq .Path .Archive}} aria-current="page"{{end}}>All</a>{{template "kz-topics" dict "Cats" .Cats "Path" .Path "Class" "kz-chip"}}</nav>{{end}}{{end}}
 {{/* kz-list: rows, the pager and the empty state of a listing. dict "Root" . "Empty" "" */}}

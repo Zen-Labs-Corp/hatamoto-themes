@@ -170,21 +170,16 @@
 .kz-au .kz-chips { margin: 1rem 0 0; padding: 0; list-style: none; }
 .kz-au .kz-pagehead__count { margin-block-start: .6rem; }
 
-/* ---- archive by month ---- */
-.kz-months { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: var(--kz-gap); margin-block-start: 1.2rem; }
-.kz-months__nav { position: sticky; inset-block-start: 1rem; align-self: start; }
-.kz-months__nav ol { margin: 0; padding: 0; list-style: none; border-inline-start: 1px solid var(--kz-line); }
-.kz-months__nav a { display: flex; justify-content: space-between; align-items: center; gap: .5rem; min-block-size: 2rem; padding: .2rem .8rem; font-size: .9rem; text-decoration: none; }
-.kz-months__nav a:hover { text-decoration: underline; }
-.kz-months__nav span { color: var(--kz-muted); font: 500 .75rem/1 var(--kz-mono); }
-.kz-months__h { margin: 1.6rem 0 .2rem; padding-block-end: .4rem; border-block-end: 1px solid var(--hm-text); font-size: var(--kz-step-2); line-height: 1.1; }
-.kz-months__groups > .kz-months__h:first-child { margin-block-start: 0; }
+/* ---- archive by month: a row of month chips, then a label before each group ---- */
+.kz-months__nav { margin-block-end: 16px; }
+.kz-months__nav ol { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.kz-months__nav a { gap: 8px; }
+.kz-months__nav span { color: var(--kz-ink-2); font: 600 12px/1 var(--kz-sans); font-variant-numeric: tabular-nums; }
 .kz-months__groups { min-inline-size: 0; }
+.kz-months__h { margin: 28px 0 0; color: var(--kz-primary-text); font: 600 var(--kz-t13)/1.4 var(--kz-sans); letter-spacing: .06em; text-transform: uppercase; }
+.kz-months__groups > .kz-months__h:first-child { margin-block-start: 16px; }
+.kz-months__h + .kz-row { padding-block-start: 14px; }
 @media (max-width: 900px) {
-  .kz-months { grid-template-columns: minmax(0, 1fr); }
-  .kz-months__nav { position: static; }
-  .kz-months__nav ol { display: flex; flex-wrap: wrap; gap: .3rem; border: 0; }
-  .kz-months__nav a { border: 1px solid var(--kz-line); border-radius: 99px; }
   .kz-au { grid-template-columns: 7rem minmax(0, 1fr); }
   .kz-au .kz-pagehead__count { grid-column: 1 / -1; }
 }
