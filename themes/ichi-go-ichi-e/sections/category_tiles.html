@@ -1,6 +1,8 @@
-{{/* Props: heading. One tile per category that holds products, with the photo of its first product. Prints nothing without categories. */}}
+{{/* Props: heading, image, imageAlt (a photo beside the sentence; leave empty for none). The categories as one sentence with counts, each category's description as a note under it. Prints nothing without categories. */}}
 {{define "section-category_tiles"}}{{$c := .Content}}{{$ts := terms "category" 12 "manual"}}
-{{if $ts}}<div class="hm-container ig-tiles">
-{{with $c.heading}}<h2 class="ig-tiles__heading" {{hmf "heading"}}>{{.}}</h2>{{end}}
-<ul class="ig-tiles__list">{{range $ts}}{{$q := query (dict "schema" "product" "term" (printf "category:%s" .Slug) "limit" 1)}}<li class="ig-tile"><a class="ig-tile__link" href="{{.URL}}">{{range $q.Items}}{{$img := .Image}}{{if not $img}}{{with .Attrs.gallery}}{{$img = index . 0}}{{end}}{{end}}{{with $img}}<img class="ig-tile__img" src="{{imgsrc .}}"{{with srcset .}} srcset="{{.}}" sizes="(min-width: 64rem) 18rem, 50vw"{{end}} alt="" loading="lazy">{{end}}{{end}}<span class="ig-tile__name">{{.Name}}</span></a></li>{{end}}</ul>
+{{if $ts}}<div class="hm-container ig-ixblock">
+{{with $c.heading}}<header class="ig-sechead"><h2 {{hmf "heading"}}>{{.}}</h2></header>{{end}}
+<div class="ig-ixblock__grid{{if not $c.image}} ig-ixblock__grid--solo{{end}}"><div class="ig-ixblock__text">{{template "ig-index" (dict "Page" $.Page "Current" "" "Size" "d1")}}
+<dl class="ig-ixblock__notes">{{range $ts}}{{$t := .}}{{with .Description}}<div><dt><a href="{{$t.URL}}">{{$t.Name}}</a></dt><dd>{{.}}</dd></div>{{end}}{{end}}</dl></div>
+{{with $c.image}}{{with imgsrc .}}<figure class="ig-ixblock__photo"><img src="{{.}}" alt="{{$c.imageAlt}}" loading="lazy" width="800" height="1000"></figure>{{end}}{{end}}</div>
 </div>{{end}}{{end}}
