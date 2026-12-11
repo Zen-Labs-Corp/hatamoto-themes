@@ -10,7 +10,7 @@
 <div>{{with $e.Author}}<p class="kz-who">{{if .URL}}<a href="{{.URL}}">{{.Name}}</a>{{else}}{{.Name}}{{end}}</p>{{else}}<p class="kz-who">{{$.Site.Name}}</p>{{end}}
 <p class="kz-meta">{{if not $e.PublishedAt.IsZero}}<time datetime="{{formatDate $e.PublishedAt "2006-01-02"}}">{{formatDate $e.PublishedAt "2 January 2006"}}</time>{{end}}{{with $a.duration}}{{template "kz-dur" dict "S" .}}{{end}}</p></div>
 {{with .Comments}}<p class="kz-pills"><a class="kz-pill" href="#hm-comments">{{template "kz-ico-comment"}}{{if $.CommentCount}}{{$.CommentCount}}<span class="kz-sr"> comments</span>{{else}}Comment{{end}}</a></p>{{end}}</div>
-{{with $a.audio}}{{$src := cta .}}<figure class="kz-player">{{with $e.Image}}<img class="kz-player__art" src="{{imgsrc .}}" alt="" width="72" height="72">{{end}}<div><figcaption class="kz-label">Listen</figcaption><audio controls preload="none" src="{{$src}}"></audio><p><a class="kz-more" href="{{$src}}" download>Download the episode</a></p></div></figure>{{end}}
+{{with $a.audio}}{{$src := cta .}}<div class="kz-player">{{with $e.Image}}<img class="kz-player__art" src="{{imgsrc .}}" alt="" width="72" height="72">{{end}}<div><p class="kz-label">Listen</p><audio controls preload="none" src="{{$src}}"></audio><p><a class="kz-more" href="{{$src}}" download>Download the episode</a></p></div></div>{{else}}{{with $e.Image}}<img class="kz-ep-art" src="{{imgsrc .}}" alt="" width="96" height="96">{{end}}{{end}}
 </header>
 </div>
 <div class="kz-wrap"><div class="kz-ep-body kz-col">

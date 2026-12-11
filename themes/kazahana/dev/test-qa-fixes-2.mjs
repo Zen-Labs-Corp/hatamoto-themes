@@ -97,6 +97,7 @@ const checks = {
     ok(/\{\{if eq \$mr "off"\}\}<h2 class="kz-sr">/.test(h), 'l33: home.html has no heading for the list when most_read is off (h1 jumps to h3)');
     ok(!/index \(split \.Name " "\) 0/.test(sg) && /All posts by \{\{\.Name\}\}/.test(sg), 'l33: the author button cuts the name to its first word');
     ok(/\{\{if eq \$e\.Schema "post"\}\}<nav class="kz-mbar"/.test(sg), 'l33: the phone action bar is not limited to posts');
+    ok(!/<figure class="kz-player">/.test(ep) && !/figcaption/.test(ep) && /\{\{else\}\}\{\{with \$e\.Image\}\}<img class="kz-ep-art"/.test(ep), 'l33: an episode without audio drops its image, or the player figure has a misplaced figcaption');
   },
   l30() {
     const js = T('assets/js/kazahana-notes.js'), sc = T('partials/scripts.html');
