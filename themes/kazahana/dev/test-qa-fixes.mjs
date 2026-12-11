@@ -17,7 +17,7 @@ const tpl = () => T('layouts/single.html') + T('partials/kazahana.html');
 
 const checks = {
   f3() {
-    const g = T('sections/members_gate.html'), fx = T('dev/publisher-fixture.html');
+    const g = T('partials/kazahana-gate.html'), fx = T('dev/publisher-fixture.html');
     ok(/href="\/subscribe[^"]*from=\{\{/.test(g), 'f3: gate /subscribe link has no from=');
     ok(/href="\/signin[^"]*from=\{\{/.test(g), 'f3: gate /signin link has no from=');
     ok(!/href="\/(subscribe|signin)"/.test(g), 'f3: a bare /subscribe or /signin href is left in the gate');
