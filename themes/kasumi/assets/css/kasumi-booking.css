@@ -114,20 +114,69 @@
 /* the plugin's one-line notes on class and instructor pages */
 .cb-upcoming, .cb-teaches { padding: .75rem 1rem; border-radius: 0; background: var(--km-band); font-size: var(--km-fs-sm); }
 
-/* booking sheet: a bordered panel, first heading is the title bar (the pay and terms
-   steps are the plugin's real markup, the other steps a guessed shape) */
-.cb-sheet { padding: var(--km-s3); border: 1px solid var(--km-line); border-radius: var(--hm-radius-lg); background: var(--km-surface); }
-.hm-section > .cb-sheet { inline-size: min(100% - 2 * var(--km-gap), 34rem); }
-.cb-sheet > h2:first-child { padding-block-end: var(--km-s2); border-block-end: 1px solid var(--km-line); font-size: var(--km-fs-lg); }
-.cb-sheet form { display: grid; gap: var(--km-s2); }
-.cb-sheet label:not(:has(> input:is([type="radio"], [type="checkbox"]))) { text-transform: uppercase; letter-spacing: .06em; font-size: .75rem; }
-.cb-sheet input[type="email"] { min-block-size: 3rem; text-transform: none; letter-spacing: normal; }
-.cb-sheet form > p:has(> label > input[type="radio"]) { display: grid; gap: .15rem; }
-.cb-sheet form > p:has(> label > input[type="radio"]) small { padding-inline-start: calc(1.1rem + .6rem); }
-.cb-sheet form button { inline-size: 100%; min-block-size: 3rem; }
-.cb-sheet [role="alert"] { padding: var(--km-s2); border: 2px solid var(--km-warn); border-radius: var(--hm-radius-md); }
+/* booking sheet: summary | form. The head lines sit in the left column, the form in the right one
+   (the plugin's markup order is kept; only the grid places things). */
+.cb-sheet { display: block; padding: 40px 0 72px; border: 0; border-radius: 0; background: none; }
+.hm-section:has(> .cb-sheet) { padding-block: 0; }
+.hm-section > .cb-sheet { inline-size: min(100% - 2 * var(--km-gap), var(--hm-container)); }
+.cb-sheet > :where(h2, p, a) { margin: 0; }
+.cb-sheet > h2:first-child { font-family: var(--km-mono); font-size: var(--km-fs-label); font-weight: 500; font-variation-settings: normal; text-transform: uppercase; letter-spacing: .08em; line-height: 1.4; }
+.cb-sheet > h2 + a { display: inline-block; margin-block: 4px 16px; font-family: var(--km-mono); font-size: var(--km-fs-label); text-transform: uppercase; letter-spacing: .08em; }
+.cb-sheet:not(.is-booked) > p:has(> strong:only-child) { margin-block: 8px 24px; font-variation-settings: "wdth" 62; font-weight: 800; text-transform: uppercase; line-height: .88; letter-spacing: -.01em; font-size: clamp(2.5rem, 7vw, 4.5rem); }
+.cb-sheet:not(.is-booked) > p:has(> strong:only-child) > strong { font-weight: inherit; }
+.cb-sheet > p:not(:has(> strong:only-child)):not(:last-child) { padding-block: 12px; border-block-end: 1px solid var(--km-line); font-weight: 500; }
+.cb-sheet > p:has(> strong:only-child) + p { border-block-start: var(--km-rule-w) solid var(--km-rule); }
+.cb-sheet > p:last-child:not(:has(> a:only-child)), .cb-sheet > form + p:not(:has(> a:only-child)) { padding-block-start: 14px; color: var(--km-muted); font-family: var(--km-mono); font-size: .8125rem; }
+.cb-sheet form { display: flex; flex-wrap: wrap; gap: 16px 12px; }
+.cb-sheet form > :where(:not(button)) { flex: 1 1 100%; margin: 0; }
+.cb-sheet form > p:not(:has(label)) { color: var(--km-muted); font-family: var(--km-mono); font-size: .8125rem; }
+.cb-sheet form > p:not(:has(label)) a { color: inherit; }
+.cb-sheet label:not(:has(> input:is([type="radio"], [type="checkbox"]))) { font-family: var(--km-mono); font-size: var(--km-fs-label); font-weight: 500; text-transform: uppercase; letter-spacing: .06em; }
+.cb-sheet :is(input[type="email"], input[type="text"]) { box-sizing: border-box; min-block-size: 48px; padding: 12px; border: var(--km-rule-w) solid var(--km-rule); border-radius: 0; background: var(--hm-bg); color: var(--hm-text); font: inherit; font-size: 1.0625rem; font-weight: 400; text-transform: none; letter-spacing: normal; }
+.cb-sheet form > button { flex: 0 0 auto; min-block-size: 52px; padding-inline: 24px; }
+.cb-sheet form > button:only-of-type { flex: 1 1 100%; }
+.cb-sheet form > button[name="pay"] { background: transparent; border-color: var(--km-rule); color: var(--hm-text); }
+.cb-sheet form > button[name="pay"]:hover { background: var(--hm-text); border-color: var(--hm-text); color: var(--hm-bg); }
+:root[data-theme="dark"] .cb-sheet form > button[name="pay"] { background: transparent; border-color: var(--km-rule); color: var(--hm-text); }
+:root[data-theme="dark"] .cb-sheet form > button[name="pay"]:hover { background: var(--hm-text); border-color: var(--hm-text); color: var(--hm-bg); }
+/* pay options: bordered rows, the checked one tinted with a thick accent edge */
+.cb-sheet form > p:has(> label > input[type="radio"]) { display: grid; gap: .15rem; flex: 1 1 100%; margin-block-start: -1.5px; padding: 16px 18px; border: var(--km-rule-w) solid var(--km-rule); background: none; }
+.cb-sheet form > p:has(> label > input[type="radio"]):has(input:checked) { padding-inline-start: calc(18px - 4.5px); border-inline-start: 6px solid var(--km-secondary); background: var(--km-band); }
+.cb-sheet form > p:has(> label > input[type="radio"]) small { padding-inline-start: calc(1.1rem + .6rem); font-family: var(--km-mono); font-size: .8125rem; color: var(--km-muted); }
+.cb-sheet [role="alert"] { padding: var(--km-s2); border: var(--km-rule-w) solid var(--km-warn); border-radius: 0; }
 .cb-sheet [role="alert"] strong { color: var(--km-warn); }
-.cb-sheet > p > a:only-child { display: flex; align-items: center; justify-content: center; min-block-size: 3rem; border: 2px solid currentColor; border-radius: var(--km-pill); font-weight: 600; text-decoration: none; }
+.cb-sheet > p > a:only-child { display: inline-flex; align-items: center; min-block-size: 44px; padding-inline: 20px; border: var(--km-rule-w) solid currentColor; font-weight: 600; text-decoration: none; color: var(--hm-text); }
+.cb-sheet > p > a:only-child:hover { background: var(--hm-text); border-color: var(--hm-text); color: var(--hm-bg); }
+/* signin page: condensed heading, the form beside it */
+.cb-sheet.cb-signin > h2:first-child { margin: 0 0 16px; font-family: var(--hm-font); font-weight: 800; font-variation-settings: "wdth" 62; text-transform: uppercase; letter-spacing: -.01em; line-height: .88; font-size: clamp(2.5rem, 7vw, 4.5rem); }
+/* booked: cap, a giant greeting, ruled details, buttons */
+.cb-sheet.is-booked > p:first-of-type:not(:last-child):not(:empty) { margin-block: 8px 24px; padding: 0; border: 0; font-variation-settings: "wdth" 62; font-weight: 800; text-transform: uppercase; line-height: .88; letter-spacing: -.01em; font-size: clamp(2.5rem, 7vw, 4.5rem); }
+.cb-sheet.is-booked > p:first-of-type + p { border-block-start: var(--km-rule-w) solid var(--km-rule); }
+.cb-sheet.is-booked > p:has(> a + a) { display: flex; flex-wrap: wrap; gap: 12px; padding-block: 20px; border: 0; }
+.cb-sheet.is-booked > p > a { display: inline-flex; align-items: center; min-block-size: 52px; padding-inline: 24px; border: var(--km-rule-w) solid var(--km-rule); font-weight: 600; text-decoration: none; color: var(--hm-text); }
+.cb-sheet.is-booked > p > a:first-child { background: var(--hm-text); color: var(--hm-bg); }
+.cb-sheet.is-booked > p > a:hover { background: var(--km-secondary); border-color: var(--km-secondary); color: var(--km-on-secondary); }
+/* waitlist: the heading is the class name */
+.cb-sheet.is-waitlist > h2:first-child { font-family: var(--hm-font); font-size: clamp(2.5rem, 7vw, 4.5rem); font-weight: 800; font-variation-settings: "wdth" 62; letter-spacing: -.01em; line-height: .88; margin-block-end: 16px; }
+.cb-sheet .cb-full { color: var(--km-accent-ink); font-family: var(--km-mono); font-size: var(--km-fs-label); letter-spacing: .08em; text-decoration: underline 3px var(--km-secondary); text-underline-offset: 4px; }
+/* cancel: the rule is a panel, accent when it is a late cancel */
+.cb-sheet:has(input[name="late"]) > p:nth-of-type(2) { margin-block: 16px; padding: 20px 24px; border: var(--km-rule-w) solid var(--km-rule); font-size: 1.125rem; font-weight: 600; }
+.cb-sheet:has(input[name="late"][value="1"]) > p:nth-of-type(2) { background: var(--km-secondary); color: var(--km-on-secondary); }
+.cb-sheet:has(input[name="late"]) > p:nth-of-type(1) { margin-block-start: 8px; font-size: 1.5rem; font-weight: 600; line-height: 1.2; border-block-start: var(--km-rule-w) solid var(--km-rule); }
+@media (min-width: 900px) {
+  .cb-sheet { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); column-gap: 64px; align-items: start; align-content: start; }
+  .cb-sheet > * { grid-column: 1; }
+  .cb-sheet > form { grid-column: 2; grid-row: 1 / span 12; }
+  .cb-sheet:has(input[name="late"]) > p:nth-of-type(2) { grid-column: 2; grid-row: 1 / span 3; margin-block-start: 0; }
+  .cb-sheet:has(input[name="late"]) > form { grid-row: 4; }
+  .cb-sheet:has(input[name="late"]) > p:last-child { grid-column: 2; grid-row: 5; }
+  .cb-sheet.is-booked, .cb-sheet:not(:has(form)) { display: block; }
+  .cb-sheet.is-booked > *, .cb-sheet:not(:has(form)) > * { max-inline-size: 60rem; }
+}
+@media (max-width: 899px) {
+  .cb-sheet > form { margin-block-start: 24px; }
+  .cb-sheet form > button { min-block-size: 52px; }
+}
 
 /* account (guessed shape): summary box, upcoming rows */
 .cb-account > dl { display: grid; grid-template-columns: 1fr auto; gap: .5rem var(--km-s2); padding: var(--km-s3); border-radius: var(--hm-radius-md); background: var(--km-surface); border: 1px solid var(--km-line); }
