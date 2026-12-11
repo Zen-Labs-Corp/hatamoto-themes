@@ -58,6 +58,12 @@
 @media (min-width: 900px) { .km-grid--cards > :last-child:nth-child(3n+1) { grid-column: 1 / -1; } }
 
 /* class_cards: groups of rows, or one tile per category */
+/* a section link sits on the heading row, right aligned (below the heading on phones) */
+.km-cards { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; }
+.km-cards > * { grid-column: 1 / -1; }
+.km-cards > .km-head { grid-column: 1; grid-row: 1; }
+.km-cards > .km-more { grid-column: 2; grid-row: 1; margin: 0 0 var(--km-s3); }
+@media (max-width: 900px) { .km-cards > .km-more { grid-column: 1; grid-row: 2; justify-self: start; margin-block-start: 0; } }
 .km-cards > .km-head { display: block; max-inline-size: none; margin-block-end: var(--km-s3); }
 .km-cards > .km-head .km-head__heading { font-variation-settings: "wdth" 62; font-weight: 800; text-transform: uppercase; line-height: .88; letter-spacing: -.01em; font-size: clamp(3rem, 7vw, 6.5rem); }
 .km-group + .km-group { margin-block-start: var(--km-s4); }
