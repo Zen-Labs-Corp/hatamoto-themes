@@ -1,0 +1,39 @@
+{{/* ita-entry: one page for an entry that carries facts and lines (a dated list, an experience, a private room). Every attribute is optional and guarded. Takes the page context. */}}
+{{define "ita-entry"}}{{$e := .Entity}}{{$a := .Attrs}}{{$up := dict "menu" (dict "URL" "/menu" "Label" "Menu") "experience" (dict "URL" "/experiences" "Label" "Experiences") "space" (dict "URL" "/private-dining" "Label" "Private dining")}}<article class="ita-entry ita-entry--{{with $e}}{{.Schema}}{{end}}">
+<div class="ita-wrap">
+{{with $e}}{{with index $up .Schema}}<p class="ita-crumb"><a href="{{.URL}}">{{.Label}}</a></p>
+{{end}}{{end}}<div class="ita-entry__top">
+<div class="ita-entry__intro">
+<h1>{{if $e}}{{$e.Title}}{{else}}{{.Page.Name}}{{end}}</h1>
+{{with $e}}{{with .Excerpt}}<p class="ita-lede">{{.}}</p>
+{{end}}{{end}}{{with $a.summary}}{{if not (and $e $e.Excerpt)}}<p class="ita-lede">{{.}}</p>
+{{end}}{{end}}<div class="ita-entry__actions">
+{{with $e}}{{template "section-dispatch" dict "Type" "book_button" "Content" (dict "entity" .Slug)}}{{if eq .Schema "space"}}{{template "section-dispatch" dict "Type" "enquire_button" "Content" (dict "entity" .Slug)}}{{end}}{{end}}</div>
+</div>
+{{with $e}}{{with .Image}}{{with imgsrc .}}<figure class="ita-r32"><img src="{{.}}" alt="" loading="eager"></figure>
+{{end}}{{end}}{{end}}</div>
+{{if or $a.price_per_person $a.guests_min $a.guests_max $a.duration_minutes $a.seated $a.standing $a.minimum_spend $a.served $a.valid_on}}<dl class="ita-facts">
+{{with $a.price_per_person}}<div><dt>Per person</dt><dd class="ita-num">{{.}}</dd></div>
+{{end}}{{if or $a.guests_min $a.guests_max}}<div><dt>Guests</dt><dd class="ita-num">{{if and $a.guests_min $a.guests_max}}{{$a.guests_min}} to {{$a.guests_max}}{{else}}{{or $a.guests_min $a.guests_max}}{{end}}</dd></div>
+{{end}}{{with $a.duration_minutes}}<div><dt>Duration</dt><dd class="ita-num">{{.}} min</dd></div>
+{{end}}{{with $a.seated}}<div><dt>Seated</dt><dd class="ita-num">{{.}}</dd></div>
+{{end}}{{with $a.standing}}<div><dt>Standing</dt><dd class="ita-num">{{.}}</dd></div>
+{{end}}{{with $a.minimum_spend}}<div><dt>Minimum spend</dt><dd class="ita-num">{{.}}</dd></div>
+{{end}}{{with $a.served}}<div><dt>Served</dt><dd>{{.}}</dd></div>
+{{end}}{{with $a.valid_on}}<div><dt>Valid on</dt><dd><time datetime="{{.}}">{{.}}</time></dd></div>
+{{end}}</dl>
+{{end}}{{with $a.items}}{{$sec := ""}}<div class="ita-card ita-lines">
+{{range .}}{{$s := printf "%v" (or .section "")}}{{if ne $s $sec}}{{$sec = $s}}{{if $s}}<h2 class="ita-lines__head">{{$s}}</h2>
+{{end}}{{end}}<div class="ita-line{{if .sold_out}} ita-line--out{{end}}">
+<p class="ita-line__name">{{.name}}</p>
+<p class="ita-line__price ita-price">{{if .sold_out}}<span class="ita-line__out">sold out</span>{{else}}{{.price}}{{end}}</p>
+{{with .description}}<p class="ita-line__note">{{.}}</p>
+{{end}}{{if or .diets .allergens}}<p class="ita-line__tags">{{range $i, $d := .diets}}{{if $i}}, {{end}}{{replace $d "_" " "}}{{end}}{{if and .diets .allergens}}. {{end}}{{with .allergens}}Contains {{range $i, $d := .}}{{if $i}}, {{end}}{{replace $d "_" " "}}{{end}}{{end}}</p>
+{{end}}</div>
+{{end}}</div>
+{{end}}{{with .Body}}<div class="ita-entry__body hm-prose">{{.}}</div>
+{{end}}{{with $a.includes}}<div class="ita-entry__includes"><h2>Included</h2>
+<ul>{{range .}}<li>{{.}}</li>{{end}}</ul></div>
+{{end}}{{with $a.notes}}<p class="ita-entry__notes">{{.}}</p>
+{{end}}</div>
+</article>{{end}}
