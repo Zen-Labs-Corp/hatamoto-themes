@@ -1,0 +1,216 @@
+/* Itadakimasu: the built-in theme's sections and article pages, skinned.
+   The engine bundles assets/css/sections/*.css AFTER this file, so every rule
+   here that has to beat a section's own sheet is written as `.hm-section X`
+   (one class more). Never targets the seed's order (:nth-child): any section
+   can sit anywhere. Colour only through the tokens in itadakimasu.css. */
+
+/* ---- wrap and bands: bottom rule, never alternating fills ---- */
+.hm-container { max-width: var(--ita-max); padding-inline: var(--ita-pad); }
+.hm-section { padding-block: 96px; border-top: 0; border-bottom: 1px solid var(--ita-rule); }
+.hm-section:last-child { border-bottom-color: transparent; }
+.hm-section.hm-section--hero { padding-block: 64px 96px; }
+.hm-section.hm-section--cta, .hm-section.hm-section--contact_info { padding-block: 96px; }
+
+/* ---- buttons: flat, sharp, accent fill; secondary is an ink outline ---- */
+.hm-btn {
+  min-height: 48px; padding: 0 24px; gap: 10px; justify-content: center;
+  border-radius: var(--hm-radius-sm); border: 1px solid var(--hm-primary);
+  background: var(--hm-primary); color: var(--ita-on-accent);
+  font: 500 18px/1 var(--hm-font); letter-spacing: .02em; transition: none;
+}
+.hm-btn:hover { filter: brightness(1.08); text-decoration: none; }
+.hm-section .hm-btn--secondary { background: transparent; color: var(--hm-text); border-color: var(--hm-text); }
+.hm-section .hm-btn--secondary:hover { filter: none; background: var(--hm-surface); }
+
+/* ---- shared headings and labels ---- */
+.hm-section :is(.hm-hero__eyebrow, .hm-overview__eyebrow, .hm-content__eyebrow, .hm-section-head__eyebrow) {
+  margin: 0 0 18px; font: 500 14px/1.3 var(--hm-font); letter-spacing: .09em; text-transform: uppercase; color: var(--hm-muted);
+}
+.hm-section :is(.hm-features__header, .hm-testimonials__header, .hm-team__header) {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 24px; max-width: none; margin-bottom: 40px;
+}
+.hm-section :is(.hm-features__header, .hm-testimonials__header, .hm-team__header) h2 { margin: 0; }
+.hm-section :is(.hm-features__subheading, .hm-testimonials__subheading, .hm-team__subheading, .hm-overview__subheading, .hm-faq__subheading) {
+  margin: 0; max-width: 46ch; font-size: 19px; color: var(--hm-muted);
+}
+.hm-prose, .hm-html-body { color: var(--hm-text); }
+.hm-prose, .hm-entry { line-height: 1.5; font-size: 19px; max-width: 62ch; }
+.hm-prose a, .hm-entry a { color: inherit; }
+.hm-prose h2, .hm-prose h3, .hm-entry h2, .hm-entry h3 { margin: 1.4em 0 .5em; }
+.hm-prose h2, .hm-entry h2 { font-size: 32px; }
+.hm-prose img, .hm-entry img, .hm-html-body img { border-radius: 0; }
+.hm-prose blockquote { border-left: 2px solid var(--hm-primary); color: var(--hm-text); font-style: italic; }
+.hm-prose hr, .hm-entry hr { border-top-color: var(--ita-rule); }
+
+/* ---- hero: a statement, left-aligned, no full-screen picture ---- */
+.hm-section .hm-hero { gap: 64px; align-items: start; }
+.hm-section .hm-hero--split { grid-template-columns: 5fr 7fr; }
+.hm-section .hm-hero--centered { text-align: left; justify-items: start; }
+.hm-section .hm-hero--centered .hm-hero__body { max-width: 48rem; }
+.hm-section .hm-hero--centered .hm-hero__headline, .hm-section .hm-hero--centered .hm-hero__subheadline { margin-inline: 0; }
+.hm-section .hm-hero__headline { max-width: 14ch; margin: 0 0 24px; font-size: 64px; line-height: 1.02; letter-spacing: -.012em; text-wrap: balance; }
+.hm-section .hm-hero__subheadline { max-width: 34ch; margin-top: 0; font-size: 21px; line-height: 1.45; color: var(--hm-text); }
+.hm-section .hm-hero__subheadline > :last-child { margin-bottom: 0; }
+.hm-section .hm-hero__actions { margin-top: 36px; gap: 12px; }
+.hm-section .hm-hero__image { aspect-ratio: 3 / 2; object-fit: cover; border: 0; border-radius: 0; background: var(--ita-tint); }
+.hm-section .hm-hero__strip-label { font: 500 14px/1.3 var(--hm-font); letter-spacing: .09em; color: var(--hm-muted); }
+.hm-section .hm-hero__strip-items li { font-size: 17px; }
+.hm-section .hm-hero__chip { border-radius: 0; background: var(--hm-surface); font-family: var(--hm-font); font-size: 17px; color: var(--hm-text); }
+
+/* ---- overview: a story column, optional picture, facts as a ruled list ---- */
+.hm-section .hm-overview { gap: 64px; align-items: start; }
+.hm-section .hm-overview--with-image { grid-template-columns: 7fr 5fr; }
+.hm-section .hm-overview__headline { margin: 0 0 18px; font-size: 52px; line-height: 1.04; }
+.hm-section .hm-overview__subheading { margin-bottom: 18px; font-size: 21px; font-style: italic; }
+.hm-section .hm-overview__items { list-style: none; margin: 28px 0 0; padding: 0; max-width: 62ch; border-top: 1px solid var(--hm-text); }
+.hm-section .hm-overview__item { margin: 0; padding: 10px 0; border-bottom: 1px dotted var(--ita-field); font-variant-numeric: lining-nums tabular-nums; }
+.hm-section .hm-overview__item + .hm-overview__item { margin-top: 0; }
+.hm-section .hm-overview__image { aspect-ratio: 4 / 5; object-fit: cover; border-radius: 0; background: var(--ita-tint); }
+
+/* ---- features: ruled columns, no boxes ---- */
+.hm-section .hm-features__list { gap: 40px; background: none; border: 0; }
+.hm-section .hm-features--bento .hm-features__list { border-radius: 0; }
+.hm-section .hm-features__item { padding: 20px 0 0; background: none; border-top: 1px solid var(--hm-text); }
+.hm-section .hm-features--bento .hm-features__item { min-height: 0; }
+.hm-section .hm-features__item:hover { background: none; }
+.hm-section .hm-features__title { margin: 0 0 8px; font-size: 28px; line-height: 1.1; }
+.hm-section .hm-features__description { margin: 0 0 14px; color: var(--hm-muted); font-style: italic; font-size: 19px; }
+.hm-section .hm-features__link { font-weight: 500; }
+.hm-section .hm-features__link::after { content: " \2192"; font-family: Georgia, serif; }
+.hm-section .hm-features__number, .hm-section .hm-features__category, .hm-section .hm-features__badge {
+  font: 500 14px/1.3 var(--hm-font); letter-spacing: .09em; text-transform: uppercase; color: var(--hm-muted);
+}
+.hm-section .hm-features--bento .hm-features__badge { position: static; display: inline-block; margin-inline-start: 8px; padding: 0; border: 0; border-radius: 0; background: none; }
+.hm-section .hm-features__tags { margin-top: 8px; padding-top: 0; font: 400 16px/1.4 var(--hm-font); color: var(--hm-muted); }
+.hm-section .hm-features__icon { margin-bottom: 10px; }
+.hm-section .hm-features--centered :is(.hm-features__header, .hm-features__item) { text-align: left; margin-inline: 0; }
+
+/* ---- testimonials: three quotes in the display face ---- */
+.hm-section .hm-testimonials__list { gap: 48px; }
+.hm-section .hm-testimonials__item, .hm-section .hm-testimonials--featured .hm-testimonials__item { padding: 0; border: 0; background: none; text-align: left; }
+.hm-section .hm-testimonials--featured .hm-testimonials__list { max-width: none; margin: 0; }
+.hm-section .hm-testimonials__rating { margin: 0 0 10px; font-size: 15px; color: var(--hm-muted); letter-spacing: 0; }
+.hm-section .hm-testimonials__quote, .hm-section .hm-testimonials--featured .hm-testimonials__quote {
+  margin: 0 0 18px; font: 400 26px/1.25 var(--hm-font-heading); letter-spacing: -.005em; color: var(--hm-text);
+}
+.hm-section .hm-testimonials__author { gap: 12px; }
+.hm-section .hm-testimonials--featured .hm-testimonials__author { justify-content: flex-start; }
+.hm-section .hm-testimonials__avatar { border-radius: 0; }
+.hm-section .hm-testimonials__name { font-style: italic; font-weight: 400; color: var(--hm-text); }
+.hm-section .hm-testimonials__role { font-size: 16px; color: var(--hm-muted); font-style: italic; }
+.hm-section .hm-testimonials__person { font-size: 16px; }
+
+/* ---- contact_info: hours as a ruled table ---- */
+.hm-section .hm-contact-info__heading { margin-bottom: 40px; font-size: 52px; line-height: 1.04; }
+.hm-section .hm-contact-info__body { gap: 28px 64px; align-items: start; }
+.hm-section .hm-contact-info--card .hm-contact-info__body { padding: 28px; border: 1px solid var(--ita-rule); border-radius: 0; background: var(--hm-surface); }
+.hm-section .hm-contact-info__address { font-size: 19px; line-height: 1.5; }
+.hm-section .hm-contact-info__channels { margin: 0; padding: 0; list-style: none; font-variant-numeric: lining-nums tabular-nums; }
+.hm-section .hm-contact-info__channels li + li { margin-top: 4px; }
+.hm-section .hm-contact-info__hours { max-width: 36rem; border-top: 1px solid var(--hm-text); }
+.hm-section .hm-contact-info__hours-row { max-width: none; padding: 9px 0; border-bottom: 1px solid var(--ita-rule); }
+.hm-section .hm-contact-info__hours dt { font-weight: 500; }
+.hm-section .hm-contact-info__hours dd { color: var(--hm-text); text-align: right; font-variant-numeric: lining-nums tabular-nums; }
+.hm-section .hm-contact-info__map iframe { border-radius: 0; }
+@media (min-width: 61rem) {
+  .hm-section .hm-contact-info__body:has(.hm-contact-info__hours) { grid-template-columns: 1fr 1fr; }
+  .hm-section .hm-contact-info__body:has(.hm-contact-info__hours) .hm-contact-info__hours { grid-column: 1; grid-row: 1 / span 3; }
+  .hm-section .hm-contact-info__body:has(.hm-contact-info__hours) > :not(.hm-contact-info__hours) { grid-column: 2; }
+}
+
+/* ---- cta: a plain band, text left, one button ---- */
+.hm-section .hm-cta { padding-block: 0; text-align: left; }
+.hm-section .hm-cta__headline { max-width: 20ch; margin: 0; font-size: 52px; line-height: 1.04; }
+.hm-section .hm-cta__subheadline { max-width: 52ch; margin: 18px 0 0; font-size: 21px; color: var(--hm-text); }
+.hm-section .hm-cta__actions { margin: 28px 0 0; }
+.hm-section :is(.hm-cta--tinted, .hm-cta--kasumi) { padding: 48px; border: 1px solid var(--ita-rule); border-radius: 0; background: var(--hm-surface); }
+.hm-section .hm-cta--dark { padding: 48px; border-radius: 0; background: var(--hm-text); color: var(--hm-bg); }
+.hm-section .hm-cta--dark :is(h2, .hm-cta__subheadline) { color: var(--hm-bg); }
+.hm-section .hm-cta--dark .hm-btn { background: var(--hm-bg); border-color: var(--hm-bg); color: var(--hm-text); }
+.hm-section .hm-cta--split { padding-block: 0; }
+.hm-section .hm-cta--split .hm-cta__actions { margin: 0; }
+
+/* ---- content: one readable column on the left ---- */
+.hm-section .hm-content { max-width: var(--ita-max); }
+.hm-section .hm-content__headline { margin: 0 0 24px; font-size: 52px; line-height: 1.04; }
+.hm-section .hm-content__body, .hm-section .hm-content--essay .hm-prose { max-width: 62ch; font-size: 19px; line-height: 1.5; }
+.hm-section .hm-content--essay { grid-template-columns: 16rem minmax(0, 62ch); gap: 48px 64px; }
+.hm-section .hm-content__glyph { font-family: var(--hm-font-heading); color: var(--hm-primary); }
+.hm-section .hm-content__aside-text { font-family: var(--hm-font); font-size: 16px; font-style: italic; color: var(--hm-muted); }
+.hm-section .hm-content--essay .hm-prose code, .hm-prose code { border-radius: 0; background: var(--hm-surface); }
+
+/* ---- faq: ruled details, the marker is a plus or a minus in words' reach ---- */
+.hm-section .hm-faq { max-width: var(--ita-max); }
+.hm-section .hm-faq > :is(.hm-faq__heading, .hm-faq__subheading, .hm-faq__list) { max-width: 52rem; }
+.hm-section .hm-faq__heading { margin-bottom: 28px; font-size: 40px; }
+.hm-section .hm-faq__list { border-top: 1px solid var(--hm-text); }
+.hm-section .hm-faq__item, .hm-section .hm-faq--cards .hm-faq__item { padding: 0; border: 0; border-bottom: 1px solid var(--ita-rule); border-radius: 0; }
+.hm-section .hm-faq__question {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 24px; padding: 16px 0;
+  font: 400 24px/1.25 var(--hm-font-heading); list-style: none; cursor: pointer;
+}
+.hm-section .hm-faq__question::-webkit-details-marker { display: none; }
+.hm-section .hm-faq__question::after { content: "+"; flex: none; font-family: var(--hm-font); font-size: 28px; line-height: 1; color: var(--hm-primary); }
+.hm-section .hm-faq__item[open] > .hm-faq__question::after { content: "\2212"; }
+.hm-section .hm-faq__answer { margin: 0 0 20px; color: var(--hm-text); }
+.hm-section .hm-faq__answer > :last-child { margin-bottom: 0; }
+
+/* ---- team: ruled columns ---- */
+.hm-section .hm-team__list { gap: 40px; }
+.hm-section .hm-team__member, .hm-section .hm-team--cards .hm-team__member { padding: 20px 0 0; border: 0; border-top: 1px solid var(--hm-text); border-radius: 0; background: none; }
+.hm-section .hm-team__photo { aspect-ratio: 4 / 5; margin-bottom: 14px; border-radius: 0; background: var(--ita-tint); }
+.hm-section .hm-team--centered .hm-team__photo { width: 100%; height: auto; margin-inline: 0; border-radius: 0; }
+.hm-section .hm-team--centered :is(.hm-team__member, .hm-team__header) { text-align: left; margin-inline: 0; }
+.hm-section .hm-team--centered .hm-team__social { justify-content: flex-start; }
+.hm-section .hm-team__name { margin: 0 0 2px; font-size: 22px; }
+.hm-section .hm-team__title { margin: 0 0 8px; font-style: italic; color: var(--hm-muted); }
+.hm-section .hm-team__bio { font-size: 18px; }
+
+/* ---- articles and archives ---- */
+.hm-article { max-width: var(--ita-max); padding-top: 64px; padding-bottom: 96px; }
+.hm-article > * { max-width: 62rem; }
+.hm-page-body { max-width: var(--ita-max); }
+.hm-comments, .hm-related { max-width: var(--ita-max); }
+.hm-comments > * { max-width: 46rem; }
+.hm-article__title { font-size: 64px; line-height: 1.02; letter-spacing: -.01em; }
+.hm-article__lede { max-width: 34ch; font-size: 21px; line-height: 1.45; color: var(--hm-text); }
+.hm-article__image { margin: 0 0 40px; }
+.hm-article__image img { border-radius: 0; }
+.hm-article__footer { border-top-color: var(--ita-rule); }
+.hm-listing { padding-top: 64px; padding-bottom: 96px; }
+.hm-listing__title { font-size: 64px; line-height: 1.02; }
+.hm-listing__eyebrow { font: 500 14px/1.3 var(--hm-font); letter-spacing: .09em; color: var(--hm-muted); }
+.hm-listing__lede { max-width: 34ch; font-size: 21px; color: var(--hm-text); }
+.hm-meta, .hm-meta a { font-size: 16px; color: var(--hm-muted); }
+.hm-cards { gap: 48px 40px; }
+.hm-card { border: 0; border-top: 1px solid var(--hm-text); border-radius: 0; background: none; padding-top: 16px; }
+.hm-card:hover { border-color: var(--hm-text); transform: none; }
+.hm-card__media { margin-bottom: 14px; background: var(--ita-tint); }
+.hm-card__body { padding: 0; }
+.hm-card__title { font-size: 28px; line-height: 1.1; font-weight: 400; letter-spacing: -.005em; }
+.hm-card__cat { font: 500 14px/1.3 var(--hm-font); letter-spacing: .09em; color: var(--hm-muted); }
+.hm-card__excerpt { font-size: 19px; color: var(--hm-muted); font-style: italic; }
+.hm-chip { border-radius: 0; font-size: 15px; }
+.hm-pagination a, .hm-pagination span { border-radius: 0; }
+.hm-author-box { border-radius: 0; background: var(--hm-surface); border-color: var(--ita-rule); }
+.hm-avatar { border-radius: 0; }
+
+/* ---- phone ---- */
+@media (max-width: 1080px) {
+  .hm-section .hm-hero--split, .hm-section .hm-overview--with-image { grid-template-columns: 1fr; gap: 40px; }
+  .hm-section .hm-content--essay { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 760px) {
+  .hm-section { padding-block: 64px; }
+  .hm-section.hm-section--hero { padding-block: 40px 64px; }
+  .hm-section .hm-hero__headline, .hm-article__title, .hm-listing__title { font-size: 40px; }
+  .hm-section :is(.hm-overview__headline, .hm-contact-info__heading, .hm-cta__headline, .hm-content__headline) { font-size: 34px; }
+  .hm-section .hm-hero__subheadline, .hm-section .hm-cta__subheadline { font-size: 19px; }
+  .hm-section :is(.hm-features__header, .hm-testimonials__header, .hm-team__header) { display: block; margin-bottom: 28px; }
+  .hm-section :is(.hm-features__header, .hm-testimonials__header, .hm-team__header) :is(h2) { margin-bottom: 8px; }
+  .hm-section .hm-features__title { font-size: 26px; }
+  .hm-section .hm-testimonials__quote { font-size: 24px; }
+  .hm-section .hm-faq__question { font-size: 21px; }
+  .hm-section :is(.hm-cta--tinted, .hm-cta--kasumi, .hm-cta--dark) { padding: 28px; }
+  .hm-card__title { font-size: 26px; }
+}
