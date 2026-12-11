@@ -12,22 +12,31 @@ Development files, never packaged.
 
 `seed.json` is the publisher seed with the home page's builder sections
 emptied and its text blanked (the engine would otherwise keep its welcome
-hero and text), `show_intro` on, `members_links` on and `members_session`
-off. The shots and the registry screenshot show the theme's own front page
-(mast line, lead story, section rows, signup band, then the intro) and the
-Sign in and Account links. `members_session` is off because the dev site has
-no members plugin, so `/p/members/session` would answer 404 and fail the
-browser checks; `test-qa-fixes-2.mjs` covers the signed-in header with a
-stubbed endpoint.
+hero and text), `show_intro` on, `members_links` on, `members_session` off,
+`drop_cap` off and `most_read` on `views`. The shots and the registry
+screenshot show the theme's own front page (nameplate, lead story, most
+read, post list with the inline subscribe, side rail) and the Sign in and
+Account links. `members_session` is off because the dev site has no members
+plugin, so `/p/members/session` would answer 404 and fail the browser
+checks; `test-qa-fixes-2.mjs` covers the signed-in header with a stubbed
+endpoint.
 The photos are the publisher seed's: `scripts/dev-site.sh` passes
 `SEED_MEDIA_DIR=site-types/publisher` (a theme folder holds no symlinks).
-Regenerate:
+Regenerate the base:
 
 ```sh
 jq '.pages |= map(if .home then .sections = [] | .attributes = {"content": ""} else . end)
-    | .theme_settings = {"kazahana": {"show_intro": true, "members_links": true, "members_session": false}}' \
+    | .theme_settings = {"kazahana": {"show_intro": true, "members_links": true, "members_session": false, "drop_cap": false, "most_read": "views"}}' \
   site-types/publisher/seed.json > themes/kazahana/dev/seed.json
 ```
+
+The rest is edited by hand after that: the first post carries two footnotes,
+a pull quote, a table, a list and a rule (they feed the margin notes in
+`assets/js/kazahana-notes.js`) and three comments with an owner reply; the
+`start` menu has three post links; the `subscribe`, `signin`, `welcome`,
+`account`, `authors` and `support` pages are plain text pages, each also in
+`shots`. `publisher-fixture.html` stands in for the members plugin's markup
+and the gate card on those pages.
 
 ## Tests
 
@@ -36,6 +45,6 @@ jq '.pages |= map(if .home then .sections = [] | .attributes = {"content": ""} e
   reads the templates; add `--base http://127.0.0.1:PORT` against
   `scripts/dev-site.sh publisher themes/kazahana --serve` for the rendered checks.
 - `test-qa-fixes-2.mjs`: checks for the 1.2.2 fixes (Free / Paid / Members
-  tags, home order, signed-in header). `node themes/kazahana/dev/test-qa-fixes-2.mjs [l22 l23 l24 l210]`;
+  tags, home order, signed-in header) and the margin notes script (l30). `node themes/kazahana/dev/test-qa-fixes-2.mjs [l22 l23 l24 l25 l210 l30]`;
   add `--base http://127.0.0.1:PORT` for the rendered checks, including the
   header swap against a stubbed `/p/members/session`.

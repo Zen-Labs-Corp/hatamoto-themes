@@ -64,42 +64,50 @@
 /* Kazahana tokens */
 .hm-comments {
   --c-ink: var(--kz-ink);
-  --c-muted: var(--kz-muted);
-  --c-line: var(--kz-line);
+  --c-muted: var(--kz-ink-2);
+  --c-line: var(--kz-hair);
+  --c-line-strong: var(--kz-edge);
   --c-accent: var(--kz-primary);
   --c-link: var(--kz-primary-text);
   --c-field: var(--kz-surface);
-  --c-soft: var(--kz-surface);
+  --c-soft: var(--kz-tint);
   --c-radius: var(--hm-radius-sm);
-  --c-body: var(--hm-font);
-  --c-body-size: 1.0625rem;
-  --c-title: 500 2rem/1.15 var(--hm-font-heading);
-  --c-label: 600 .7rem/1 var(--kz-mono);
-  --c-label-track: .1em;
-  --c-label-case: uppercase;
-  --c-label-ink: var(--kz-muted);
-  --c-btn-bg: var(--hm-text);
-  --c-btn-ink: var(--hm-bg);
+  --c-body: var(--kz-sans);
+  --c-body-size: 1rem;
+  --c-title: 600 1.75rem/1.2 var(--kz-serif);
+  --c-label: 600 .8125rem/1.2 var(--kz-sans);
+  --c-label-ink: var(--kz-ink-2);
+  --c-btn-bg: var(--kz-primary);
+  --c-btn-ink: var(--kz-accent-ink);
   --c-btn-radius: var(--hm-radius-sm);
-  --c-btn-font: 600 .875rem/1 var(--hm-font);
-  --c-btn-pad: .8rem 1.2rem;
-  --c-count: 600 .72rem/1.3 var(--kz-mono);
-  --c-count-track: .1em;
+  --c-btn-font: 600 .9375rem/1 var(--kz-sans);
+  --c-btn-pad: .85rem 1.3rem;
+  --c-count: 600 .8125rem/1.3 var(--kz-sans);
+  --c-count-track: .06em;
   --c-count-case: uppercase;
-  --c-count-ink: var(--kz-muted);
-  --c-meta: 400 .75rem/1.3 var(--kz-mono);
-  --c-author: 500 1.15rem/1.2 var(--hm-font-heading);
-  --c-badge-bg: transparent;
-  --c-badge-border: 1px solid currentColor;
-  --c-badge-ink: var(--kz-primary-text);
-  --c-badge-font: 600 .625rem/1 var(--kz-mono);
-  --c-thread: var(--kz-primary);
-  --c-action: 600 .72rem/1 var(--kz-mono);
-  --c-action-track: .1em;
-  --c-action-case: uppercase;
+  --c-count-ink: var(--kz-ink-2);
+  --c-meta: 450 .875rem/1.3 var(--kz-sans);
+  --c-author: 600 .9375rem/1.2 var(--kz-sans);
+  --c-badge-bg: var(--kz-primary);
+  --c-badge-border: 0;
+  --c-badge-ink: var(--kz-accent-ink);
+  --c-badge-font: 650 .6875rem/1 var(--kz-sans);
+  --c-thread: var(--kz-hair-2);
+  --c-action: 600 .875rem/1 var(--kz-sans);
 }
 
 /* Kazahana */
-.kz-comments { margin-block-start: 3rem; padding-block-start: 2.25rem; border-block-start: 1px solid var(--kz-line); }
+.kz-comments { margin-block-start: 0; padding-block: 36px 24px; border-block-start: 0; }
+.kz-comments .hm-comments__title { margin-block-end: 4px; }
 .kz-comments .hm-comments__count b, .kz-comments .hm-comments__count { font-weight: 600; }
-.kz-comments .hm-comments__list--nested { border-inline-start-width: 1px; }
+.kz-comments .hm-comments__count { margin-block-end: 0; padding-block-start: 1rem; border-block-start: 0; }
+.kz-comments .hm-form { margin-block-end: 1.5rem; }
+.kz-comments .hm-comments__list { gap: 0; }
+.kz-comments .hm-comments__list > .hm-comment { padding-block: 1.25rem; border-block-start: 1px solid var(--kz-hair); }
+.kz-comments .hm-comments__list--nested { gap: 0; margin-block-start: 1.25rem; padding-inline-start: 1.25rem; border-inline-start-width: 1px; }
+.kz-comments .hm-comments__list--nested > .hm-comment { padding-block: 1rem 0; }
+.kz-comments .hm-comment__actions a { display: inline-block; padding-block: .35rem; }
+@media (max-width: 719px) {
+  .kz-comments .hm-form__submit, .kz-comments .hm-comment__actions a, .kz-comments .hm-comment__edit summary { min-block-size: 44px; box-sizing: border-box; }
+  .kz-comments .hm-comment__actions a, .kz-comments .hm-comment__edit summary { display: inline-flex; align-items: center; }
+}

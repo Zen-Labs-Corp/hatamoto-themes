@@ -1,3 +1,4 @@
 {{define "scripts"}}{{if .JSHref}}<script src="{{.JSHref}}" defer></script>
 {{end}}{{if and .Settings.members_links .Settings.members_session}}<script src="/theme/assets/js/kazahana-session.js" defer></script>
+{{end}}{{if .Entity}}<script src="/theme/assets/js/kazahana-notes.js" defer></script>
 {{end}}{{end}}

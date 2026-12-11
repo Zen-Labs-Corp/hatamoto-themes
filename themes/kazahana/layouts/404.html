@@ -1,7 +1,5 @@
-{{define "content"}}<section class="kz-wrap kz-nf">
-<span class="kz-nf__code" aria-hidden="true">404</span>
-<h1>This page is under the snow</h1>
-<p>The link may be old, or the note was moved. Try a search, or start from the journal.</p>
-{{template "kz-search" dict "Class" "kz-nf__search" "Placeholder" "Search the journal" "Button" "Search"}}
-<p class="kz-nf__back"><a class="kz-more" href="{{cta (default "/blog" .Settings.archive_url)}}">Back to the journal <span aria-hidden="true">&rarr;</span></a></p>
-</section>{{end}}
+{{define "content"}}<div class="kz-wrap kz-listing">
+{{template "kz-pagehead" dict "Eyebrow" "404" "Title" "Page not found" "Lede" "The link may be old, or the page has moved. Try a search, or go back to the front page."}}
+{{template "kz-search" dict "Placeholder" "Search posts and pages" "Button" "Search"}}
+<p class="kz-nf__back"><a class="kz-more" href="/">Back to the front page <span aria-hidden="true">&rarr;</span></a></p>
+</div>{{end}}

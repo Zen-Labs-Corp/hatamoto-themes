@@ -26,7 +26,7 @@ const fixtures = {
   'account-member': ['/about', 'main', 'replace'],
   'signup': ['/about', 'main', 'replace'],
   'pricing': ['/about', 'main', 'replace'],
-  player: ['/podcast/the-price-of-a-pound', '.kz-article > .kz-wrap', 'append'],
+  player: ['/podcast/the-price-of-a-pound', '.kz-post-hd', 'append'],
 };
 
 const photoPage = await (await fetch(BASE + '/blog/why-green-coffee-prices-moved-again')).text();
@@ -52,7 +52,7 @@ const probe = () => {
     return [255, 255, 255];
   };
   const out = [];
-  const sel = 'p, li, a, h1, h2, h3, small, span.kz-tag, .kz-eyebrow, .kz-meta, figcaption, summary, label, button';
+  const sel = 'p, li, a, h1, h2, h3, small, span.kz-tag, .kz-eyebrow, .kz-label, .kz-meta, .kz-dek, figcaption, summary, label, button';
   for (const el of document.querySelectorAll(sel)) {
     const r = el.getBoundingClientRect();
     if (!r.width || !r.height) continue;
