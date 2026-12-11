@@ -11,7 +11,7 @@
 .ig-body .cart p { margin: .5rem 0; }
 
 /* form controls, one look: used by the quantity, note, select and text inputs */
-.ig-body .cart :is(input[type="text"], input[type="number"], select) { box-sizing: border-box; min-block-size: 48px; padding: .5rem .75rem; border: 1px solid var(--ig-rule); border-radius: var(--hm-radius-sm); background: var(--ig-paper-3); font-size: var(--ig-t15); color: var(--hm-text); font: inherit; }
+.ig-body .cart :is(input[type="text"], input[type="number"], input[type="email"], input:not([type]), select) { box-sizing: border-box; min-block-size: 48px; padding: .5rem .75rem; border: 1px solid var(--ig-rule); border-radius: var(--hm-radius-sm); background: var(--ig-paper-3); font-size: var(--ig-t15); color: var(--hm-text); font: inherit; }
 .ig-body .cart :is(input, select, button, a):focus-visible { outline: 2px solid var(--hm-primary); outline-offset: 2px; }
 .ig-body .cart input[type="radio"], .ig-body .cart input[type="checkbox"] { inline-size: 1.15rem; block-size: 1.15rem; margin: 0; accent-color: var(--hm-primary); flex: none; }
 
@@ -59,6 +59,24 @@
 .ig-body .cart-lines > a { margin-block-start: .5rem; }
 .ig-body .cart-lines > a:not(.cart-button) { margin-inline-start: 1rem; }
 
+/* cart 0.2 and 0.3 on /cart: the discount and gift card box. Two columns from 1080px when the box
+   is there (lines left, box right); a single column without it (D14) */
+.ig-body .cart-code { padding: 26px; border: 1px solid var(--ig-rule); background: var(--ig-paper-3); }
+.ig-body .cart-code form { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: end; margin: 0 0 16px; }
+.ig-body .cart-code form:last-child { margin-block-end: 0; }
+.ig-body .cart-code form label { display: grid; gap: 6px; min-inline-size: 0; font-weight: 500; }
+.ig-body .cart-code form input[type="text"] { inline-size: 100%; }
+.ig-body .cart-code .cart-code__applied { align-items: center; padding: 10px 12px; border: 1px dashed var(--hm-primary); font-size: var(--ig-t15); }
+.ig-body .cart-code .cart-gc { padding-block-start: 16px; border-block-start: 1px solid var(--ig-rule); }
+@media (min-width: 1080px) {
+  .ig-body main > .hm-section--cart_lines:has(> .cart-code) { inline-size: min(100%, calc(var(--ig-max) + 2 * var(--ig-gut))); display: grid; grid-template-columns: minmax(0, 8fr) minmax(18rem, 4fr); column-gap: 64px; align-items: start; }
+  .ig-body .hm-section--cart_lines > .cart-code { position: sticky; inset-block-start: 24px; margin: 0; }
+}
+/* phones: the Checkout link stays in reach (D8) */
+@media (max-width: 760px) {
+  .ig-body .cart-lines > a.cart-button { position: sticky; inset-block-end: 12px; inline-size: 100%; z-index: 5; }
+}
+
 /* summary, totals */
 .ig-body .cart-summary { display: grid; grid-template-columns: 1fr auto; gap: .4rem 0; margin: 1rem 0; padding: 16px 20px; border: 1px solid var(--ig-rule); background: var(--ig-paper-3); font-size: var(--ig-t15); font-variant-numeric: tabular-nums; }
 .ig-body .cart-summary dt { display: flex; align-items: baseline; min-inline-size: 0; }
@@ -79,18 +97,25 @@
 .ig-body .cart-method:has(:focus-visible) { outline: 2px solid var(--hm-primary); outline-offset: 2px; }
 .ig-body .cart-method span { flex: 1 0 100%; padding-inline-start: 1.9rem; color: var(--ig-ink-2); font-weight: 400; font-size: var(--ig-t15); }
 .ig-body .cart-region { inline-size: 100%; max-inline-size: 20rem; }
+.ig-body .cart-email { display: grid; gap: 6px; inline-size: 100%; max-inline-size: 28rem; font-weight: 500; }
+.ig-body .cart-email input { inline-size: 100%; }
+.ig-body .cart-remind { position: relative; box-sizing: border-box; inline-size: 100%; padding-inline-start: 1.9rem; color: var(--ig-ink-2); }
+.ig-body .cart-remind input { position: absolute; inset-inline-start: 0; inset-block-start: .15em; }
+.ig-body .cart-postcode { inline-size: 12rem; max-inline-size: 100%; }
 .ig-body .cart-methods label:not([class]) { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; font-weight: 500; }
 
-/* order: the steps bar is a ruled row of small labels */
-.ig-body .cart-steps { display: grid; margin: 1rem 0 1.5rem; padding: 0; list-style: none; border-block-start: 1px solid var(--hm-text); }
-.ig-body .cart-step { display: flex; align-items: center; gap: .75rem; min-block-size: 44px; border-block-end: 1px solid var(--ig-rule); color: var(--ig-ink-2); font: 600 var(--ig-t13)/1.2 var(--hm-font); letter-spacing: .12em; text-transform: uppercase; }
-.ig-body .cart-step.is-done { color: var(--hm-text); }
-.ig-body .cart-step.is-done::before { content: "\2713"; }
-.ig-body .cart-step.is-current { color: var(--hm-text); box-shadow: inset 0 -2px var(--hm-text); }
-.ig-body .cart-step.is-current::before { content: "\2192"; }
+/* order timeline (mockup .timeline): a 3px bar per step, ink once done or current. Phones stack
+   the steps with the bar on the inline-start edge */
+.ig-body .cart-steps { display: grid; margin: 1rem 0 1.5rem; padding: 0; list-style: none; }
+.ig-body .cart-step { position: relative; padding: 10px 0 10px 16px; color: var(--ig-ink-2); font-size: var(--ig-t15); }
+.ig-body .cart-step::before { content: ""; position: absolute; inset: 0 auto 0 0; inline-size: 3px; background: var(--ig-rule); }
+.ig-body .cart-step:is(.is-done, .is-current) { color: var(--hm-text); font-weight: 600; }
+.ig-body .cart-step:is(.is-done, .is-current)::before { background: var(--hm-text); }
+.ig-body .cart-step > :is(span, time, a) { display: block; font-size: var(--ig-t13); font-weight: 400; color: var(--ig-ink-2); }
 @media (min-width: 48rem) {
-  .ig-body .cart-steps { grid-auto-flow: column; grid-auto-columns: 1fr; }
-  .ig-body .cart-step { padding-inline-end: 12px; }
+  .ig-body .cart-steps { grid-auto-flow: column; grid-auto-columns: 1fr; border-block-start: 1px solid var(--ig-rule); }
+  .ig-body .cart-step { padding: 16px 16px 0 0; }
+  .ig-body .cart-step::before { inset: -1px 0 auto 0; inline-size: auto; block-size: 3px; }
 }
 .ig-body .cart-flag { display: inline-block; margin: .5rem 0; padding: 4px 10px; border: 1px solid var(--hm-text); border-radius: var(--hm-radius-sm); color: var(--hm-text); font: 600 var(--ig-t13)/1.4 var(--hm-font); }
 .ig-body .cart-flag.is-address-check { border-style: dashed; }
