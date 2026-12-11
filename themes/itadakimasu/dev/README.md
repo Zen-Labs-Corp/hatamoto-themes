@@ -6,8 +6,9 @@ Development files, never packaged.
   `scripts/dev-site.sh`. Same format, see `site-types/README.md`.
 - `site-type`: one line, the site type the theme is checked against
   (`restaurant`).
-- `tb-fixture.html`: an invented shape of the table-booking plugin's sections
-  and partials, one `<template id>` per piece.
+- `tb-fixture.html`: the table-booking plugin's sections and partials, one
+  `<template id>` per piece (`menu_board` is the plugin's real markup, the rest
+  an invented shape).
 - `shoot-tb.mjs`, `shoot-dark.mjs`, `business-hours.mjs`: the dev scripts below.
 
 ## Dev seed
@@ -54,6 +55,7 @@ scripts/dev-site.sh restaurant themes/itadakimasu --serve
 | `node themes/itadakimasu/dev/shoot-tb.mjs <base> build/shots/itadakimasu-tb` | puts each piece of `tb-fixture.html` into `main` of a seed page and shoots it light and dark at 1440 and 390; fails on a console error, overflow at 390, a missing focus outline, or an empty plugin section that takes room |
 | `node themes/itadakimasu/dev/business-hours.mjs <base> site-types/restaurant/seed.json` | sets a business profile through the API and checks that the footer and `/visit` print its hours and closures |
 
-`tb-fixture.html` is the plugin's markup as the theme assumes it; the plugin
-ships no sections yet. When it does, copy its markup into the fixture and
-adjust `assets/css/itadakimasu-tb.css`.
+`tb-fixture.html` is the plugin's markup as the theme assumes it, except
+`menu_board`, which is the plugin's real markup. When the plugin ships more
+sections, copy their markup into the fixture and adjust
+`assets/css/itadakimasu-tb.css`.

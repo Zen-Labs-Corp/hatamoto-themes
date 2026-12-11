@@ -19,7 +19,7 @@ const page0 = await (await fetch(BASE + '/experiences/tasting-menu')).text();
 const photo = (page0.match(/src="(\/media\/[^"]+)"/) || [])[1] || '';
 const browser = await chromium.launch({ executablePath: process.env.CHROME || '/usr/bin/google-chrome', args: ['--no-sandbox'] });
 const problems = [];
-const noFocus = new Set(['tb_notice', 'plugin-absent', 'tb_enquiry_sent', 'tb_gift_thanks']); // nothing to focus
+const noFocus = new Set(['tb_notice', 'menu_key', 'plugin-absent', 'tb_enquiry_sent', 'tb_gift_thanks']); // nothing to focus
 
 for (const mode of ['light', 'dark']) {
   for (const w of [1440, 390]) {

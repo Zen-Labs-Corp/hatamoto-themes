@@ -39,12 +39,11 @@ the page paints.
 | Spacing | `comfortable` | `compact` tightens the space between sections |
 | Palette | `rust` | `rust` or `claret`: preset accent and paper colours |
 | Heading font | `display` | `display` is Young Serif, `text` sets headings in the body serif |
-| Booking link | `/reserve` | where the Book buttons point when the header menu has no call-to-action item |
+| Booking link | `/reserve` | where the Book buttons point when the header menu has no call-to-action item; empty removes the Book buttons |
 | Booking label | `Book a table` | the text of the Book buttons |
 | Phone Book bar | on | the fixed Book, Menu and Call bar on small screens (never shown on booking pages) |
 | Service line | empty | a short line under the header, such as today's service or a closure |
 | Sold-out items | `strike` | `strike` crosses sold-out items through and says so in words, `hide` removes them |
-| Menu date stamp | `show` | the dated stamp on a menu |
 | Visit page path | `/visit` | the page that also prints hours, address and directions |
 
 Colours, fonts and corners follow **Theme > Colours and fonts**; a primary colour set
@@ -82,19 +81,21 @@ and `enquire_button` partials are styled by `assets/css/itadakimasu-tb.css`. The
 ships no section with those names, never names a plugin function, and a section whose
 plugin is absent prints nothing and takes no room.
 
-The plugin did not publish its markup when this theme was written, so the styles hang on
-the section wrapper (`.hm-section--<type>`), on bare elements (`form`, `fieldset`,
-`input`, `select`, `textarea`, `dl`) and on an assumed set of classes from the plugin's
-`tb-` prefix: `tb-flow`, `tb-main`, `tb-aside`, `tb-steps`, `tb-q`, `tb-dates`,
-`tb-date`, `tb-stepper`, `tb-seg`, `tb-times`, `tb-time`, `tb-form`, `tb-field`,
-`tb-field--full`, `tb-check`, `tb-chit`, `tb-notes`, `tb-btn`, `tb-board`, `tb-tabs`,
-`tb-filter`, `tb-diet`, `tb-card`, `tb-group`, `tb-dish`, `tb-xrow`, `tb-space`,
-`tb-facts`, `tb-giftcta`, `tb-amounts`, `tb-code`, `tb-bbox`, `tb-notice`, plus the
-contract's state classes `tb-is-soldout` and `tb-is-held`. Full and held times, sold-out
-items and closed days are always said in words as well as styled. `dev/tb-fixture.html`
-holds one invented example of each piece and `dev/shoot-tb.mjs` shoots them light and
-dark; when the plugin ships its sections, copy its markup into the fixture and adjust
-the stylesheet.
+The `menu_board` section is styled against the plugin's real markup (`tb-tabs`, `tb-tab`,
+`tb-chips`, `tb-panel`, `tb-sec`, `tb-item`, `tb-notice`) and the theme sets the plugin's
+`--tb-radius`, `--tb-border`, `--tb-photo-radius`, `--tb-board-width` and
+`--tb-board-padding` hooks. The other sections hang on the section wrapper
+(`.hm-section--<type>`), on bare elements (`form`, `fieldset`, `input`, `select`,
+`textarea`, `dl`) and on an assumed set of classes from the plugin's `tb-` prefix:
+`tb-flow`, `tb-main`, `tb-aside`, `tb-steps`, `tb-q`, `tb-dates`, `tb-date`,
+`tb-stepper`, `tb-seg`, `tb-times`, `tb-time`, `tb-form`, `tb-field`, `tb-field--full`,
+`tb-check`, `tb-chit`, `tb-notes`, `tb-btn`, `tb-xrow`, `tb-space`, `tb-facts`,
+`tb-giftcta`, `tb-amounts`, `tb-code`, `tb-bbox`, plus the contract's state classes
+`tb-is-soldout` and `tb-is-held`. Full and held times, sold-out items and closed days
+are always said in words as well as styled. `dev/tb-fixture.html` holds one example of
+each piece (the menu board is a copy of the plugin's markup) and `dev/shoot-tb.mjs`
+shoots them light and dark; when the plugin ships more of its sections, copy their
+markup into the fixture and adjust the stylesheet.
 
 ## Hooks for the sibling wine theme
 

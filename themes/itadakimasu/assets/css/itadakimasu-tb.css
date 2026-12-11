@@ -142,67 +142,37 @@
 .hm-section .tb-bbox--small .tb-bbox__title { margin-bottom: 8px; font-size: 24px; }
 .hm-section .tb-bbox--small .tb-btn { margin-top: 16px; }
 
-/* ---- menu board ---- */
-.hm-section .tb-tabs { display: flex; border-bottom: 1px solid var(--ita-rule); overflow-x: auto; }
-.hm-section .tb-tabs a { flex: none; padding: 14px 22px; border-bottom: 2px solid transparent; font-size: 19px; text-decoration: none; white-space: nowrap; }
-.hm-section .tb-tabs a[aria-current] { border-bottom-color: var(--hm-text); font-weight: 500; }
-.hm-section .tb-tabs a:hover { background: var(--hm-surface); }
-.hm-section .tb-tabs small { margin-left: 6px; font-size: 15px; font-style: italic; color: var(--hm-muted); }
-.hm-section .tb-filter { position: absolute; opacity: 0; pointer-events: none; }
-.hm-section .tb-diet { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 24px 0 8px; }
-.hm-section .tb-diet .tb-label { margin-right: 8px; }
-.hm-section .tb-diet label { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--ita-field); border-radius: var(--hm-radius-sm); background: var(--hm-surface); font-size: 17px; cursor: pointer; }
-.hm-section .tb-filter:nth-of-type(1):checked ~ .tb-diet label:nth-of-type(1),
-.hm-section .tb-filter:nth-of-type(2):checked ~ .tb-diet label:nth-of-type(2),
-.hm-section .tb-filter:nth-of-type(3):checked ~ .tb-diet label:nth-of-type(3),
-.hm-section .tb-filter:nth-of-type(4):checked ~ .tb-diet label:nth-of-type(4),
-.hm-section .tb-filter:nth-of-type(5):checked ~ .tb-diet label:nth-of-type(5),
-.hm-section .tb-filter:nth-of-type(6):checked ~ .tb-diet label:nth-of-type(6) { background: var(--hm-text); border-color: var(--hm-text); color: var(--hm-bg); }
-.hm-section .tb-filter:nth-of-type(1):focus-visible ~ .tb-diet label:nth-of-type(1),
-.hm-section .tb-filter:nth-of-type(2):focus-visible ~ .tb-diet label:nth-of-type(2),
-.hm-section .tb-filter:nth-of-type(3):focus-visible ~ .tb-diet label:nth-of-type(3),
-.hm-section .tb-filter:nth-of-type(4):focus-visible ~ .tb-diet label:nth-of-type(4),
-.hm-section .tb-filter:nth-of-type(5):focus-visible ~ .tb-diet label:nth-of-type(5),
-.hm-section .tb-filter:nth-of-type(6):focus-visible ~ .tb-diet label:nth-of-type(6) { outline: 2px solid var(--hm-text); outline-offset: 2px; }
-.hm-section .tb-filter[value="vegan"]:checked ~ .tb-board__grid .tb-dish:not(.tb-diet-vegan),
-.hm-section .tb-filter[value="vegetarian"]:checked ~ .tb-board__grid .tb-dish:not(.tb-diet-vegetarian, .tb-diet-vegan),
-.hm-section .tb-filter[value="gluten_free"]:checked ~ .tb-board__grid .tb-dish:not(.tb-diet-gluten_free),
-.hm-section .tb-filter[value="vegan"]:checked ~ .tb-board__grid .tb-group:not(:has(.tb-diet-vegan)),
-.hm-section .tb-filter[value="vegetarian"]:checked ~ .tb-board__grid .tb-group:not(:has(.tb-diet-vegetarian, .tb-diet-vegan)),
-.hm-section .tb-filter[value="gluten_free"]:checked ~ .tb-board__grid .tb-group:not(:has(.tb-diet-gluten_free)) { display: none; }
-.hm-section .tb-board__grid { display: grid; grid-template-columns: minmax(0, 680px) minmax(0, 1fr); gap: 72px; align-items: start; padding-top: 16px; }
-.hm-section .tb-board__side { position: sticky; top: 24px; display: flex; flex-direction: column; gap: 28px; }
-.hm-section .tb-card { padding: 40px 48px 36px; border: 1px solid var(--ita-rule); background: var(--hm-surface); }
-.hm-section .tb-card__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 16px; padding-bottom: 14px; border-bottom: 1px solid var(--hm-text); }
-.hm-section .tb-card__head h2 { font-size: 40px; line-height: 1; }
-.hm-section .tb-stamp { margin: 0; font-size: 16px; font-style: italic; color: var(--hm-muted); text-align: right; }
-.hm-section .tb-stamp b { font-style: normal; font-weight: 600; color: var(--hm-primary); }
-[data-ita-stamp="hide"] .hm-section .tb-stamp { display: none; }
-.hm-section .tb-group { margin-top: 28px; }
-.hm-section .tb-group h3 { margin-bottom: 6px; font-size: 28px; line-height: 1.1; }
-.hm-section .tb-group h3 .tb-cap { margin-left: 10px; vertical-align: 4px; }
-.hm-section .tb-dish { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 24px; padding: 12px 0; border-bottom: 1px dotted var(--ita-rule); }
-.hm-section .tb-dish:last-child { border-bottom: 0; }
-.hm-section .tb-dish p { margin: 0; }
-.hm-section .tb-dish__name, .hm-section .tb-dish__price { font-size: 21px; font-weight: 500; line-height: 1.25; }
-.hm-section .tb-dish__price { text-align: right; font-variant-numeric: lining-nums tabular-nums; }
-.hm-section .tb-dish__note { grid-column: 1; margin-top: 2px; font-size: 17px; font-style: italic; line-height: 1.35; color: var(--hm-muted); }
-.hm-section .tb-dish__tags { grid-column: 1 / -1; margin-top: 4px; font-size: 15px; color: var(--hm-muted); }
-.hm-section .tb-dish__tags abbr { margin-right: 8px; font-weight: 600; letter-spacing: .08em; text-decoration: none; color: var(--hm-text); }
-.hm-section .tb-dish.tb-is-soldout .tb-dish__name { text-decoration: line-through; text-decoration-thickness: 1px; color: var(--hm-muted); }
-.hm-section .tb-dish.tb-is-soldout .tb-dish__price { font: 500 14px/1.9 var(--hm-font); letter-spacing: .09em; text-transform: uppercase; color: var(--hm-primary); }
-[data-ita-soldout="hide"] .hm-section .tb-dish.tb-is-soldout { display: none; }
-.hm-section .tb-card__foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px; margin-top: 26px; font-size: 16px; }
-.hm-section .tb-card__foot span { font-style: italic; color: var(--hm-muted); }
-.hm-section .tb-notice { padding: 20px 24px; border: 3px double var(--hm-text); background: var(--hm-surface); font-size: 17px; }
+/* ---- menu board: the plugin's own markup (tb-tabs, tb-panel, tb-sec, tb-item) ---- */
+:root { --tb-radius: var(--hm-radius-sm); --tb-border: var(--ita-field); --tb-photo-radius: 0; --tb-board-width: 760px; --tb-board-padding: 0; }
+.hm-section .tb-tabs { flex-wrap: nowrap; gap: 0; border-bottom: 1px solid var(--ita-rule); overflow-x: auto; }
+.hm-section .tb-tab { flex: none; padding: 14px 22px; border: 0; border-bottom: 2px solid transparent; border-radius: 0; font-size: 19px; white-space: nowrap; }
+.hm-section .tb-tab:hover { background: var(--hm-surface); border-bottom-color: var(--hm-text); }
+.hm-section .tb-tab:focus-visible, .hm-section .tb-chip:has(input:focus-visible) { outline-color: var(--hm-text); }
+.hm-section .tb-chips { margin: 24px 0 8px; }
+.hm-section .tb-chip { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; background: var(--hm-surface); font-size: 17px; }
+.hm-section .tb-chip:has(input:checked) { border-width: 1px; background: var(--hm-text); border-color: var(--hm-text); color: var(--hm-bg); font-weight: 400; }
+.hm-section .tb-panel { margin-top: 24px; padding: 40px 48px 36px; border: 1px solid var(--ita-rule); background: var(--hm-surface); }
+.hm-section .tb-panel > h2 { margin-bottom: 0; padding-bottom: 14px; border-bottom: 1px solid var(--hm-text); font-size: 40px; line-height: 1; }
+.hm-section .tb-meta { margin-top: 12px; font-size: 16px; font-style: italic; color: var(--hm-muted); opacity: 1; }
+.hm-section .tb-panel .tb-notes { display: block; margin-top: 8px; border: 0; font-size: 17px; color: var(--hm-muted); }
+.hm-section .tb-sec { margin-top: 28px; }
+.hm-section .tb-sec__name { margin-bottom: 6px; font-size: 28px; line-height: 1.1; }
+.hm-section .tb-item { column-gap: 24px; padding: 12px 0; border-top: 0; border-bottom: 1px dotted var(--ita-rule); }
+.hm-section .tb-item:last-child { border-bottom: 0; }
+.hm-section .tb-item__name, .hm-section .tb-item__price { font-size: 21px; font-weight: 500; line-height: 1.25; }
+.hm-section .tb-item__price { font-variant-numeric: lining-nums tabular-nums; }
+.hm-section .tb-item__desc { margin-top: 2px; font-size: 17px; font-style: italic; line-height: 1.35; color: var(--hm-muted); opacity: 1; }
+.hm-section .tb-item__tags { margin-top: 4px; font-size: 15px; color: var(--hm-muted); opacity: 1; }
+.hm-section .tb-soldout { font: 500 14px/1.9 var(--hm-font); letter-spacing: .09em; text-transform: uppercase; color: var(--hm-primary); }
+.hm-section .tb-is-soldout .tb-item__name { text-decoration-thickness: 1px; color: var(--hm-muted); opacity: 1; }
+.hm-section .tb-is-soldout .tb-item__price { opacity: 1; color: var(--hm-muted); }
+[data-ita-soldout="hide"] .hm-section .tb-item.tb-is-soldout { display: none; }
+.hm-section .tb-board > .tb-notice { margin-top: 28px; padding: 20px 24px; border: 3px double var(--hm-text); background: var(--hm-surface); font-size: 17px; }
 .hm-section .tb-notice h4 { margin: 0 0 8px; font-family: var(--hm-font); }
 .hm-section .tb-notice p { margin: 0 0 8px; }
 .hm-section .tb-notice > :last-child { margin-bottom: 0; }
-.hm-section .tb-notice--inline { margin-top: 34px; }
-.hm-section .tb-checked { font-style: italic; color: var(--hm-muted); }
-.hm-section .tb-key { margin: 10px 0 0; padding: 0; columns: 2; column-gap: 20px; list-style: none; font-size: 16px; }
-.hm-section .tb-key li { break-inside: avoid; padding: 2px 0; }
-.hm-section .tb-key b { display: inline-block; min-width: 30px; font-weight: 600; letter-spacing: .06em; }
+.hm-section .tb-checked { font-style: italic; color: var(--hm-muted); opacity: 1; }
+.hm-section .tb-key__list { column-gap: 20px; font-size: 16px; }
 
 /* ---- experiences and private rooms ---- */
 .hm-section .tb-xrow { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(0, 3fr); gap: 40px; align-items: start; padding: 36px 0; border-top: 1px solid var(--ita-rule); }
@@ -248,8 +218,7 @@
 
 /* ---- 1080 and down ---- */
 @media (max-width: 1080px) {
-  .hm-section .tb-flow, .hm-section .tb-board__grid { grid-template-columns: minmax(0, 1fr); gap: 40px; }
-  .hm-section .tb-board__side { position: static; }
+  .hm-section .tb-flow { grid-template-columns: minmax(0, 1fr); gap: 40px; }
   .hm-section .tb-chit { max-width: 520px; }
 }
 
@@ -272,13 +241,11 @@
   .hm-section .tb-giftpage .tb-gift .tb-chit__big { font-size: 64px; }
   .hm-section .tb-code { font-size: 24px; letter-spacing: .03em; }
   .hm-section .tb-giftpage__foot { flex-direction: column; align-items: flex-start; }
-  .hm-section .tb-card { margin-inline: calc(var(--ita-pad) * -1); padding: 24px 20px 22px; border-inline: 0; }
-  .hm-section .tb-card__head { flex-direction: column; align-items: flex-start; }
-  .hm-section .tb-card__head h2 { font-size: 34px; }
-  .hm-section .tb-stamp { text-align: left; }
-  .hm-section .tb-dish__name, .hm-section .tb-dish__price { font-size: 19px; }
+  .hm-section .tb-panel { margin-inline: calc(var(--ita-pad) * -1); padding: 24px 20px 22px; border-inline: 0; }
+  .hm-section .tb-panel > h2 { font-size: 34px; }
+  .hm-section .tb-item__name, .hm-section .tb-item__price { font-size: 19px; }
   .hm-section .tb-tabs { margin-inline: calc(var(--ita-pad) * -1); padding-inline: var(--ita-pad); }
-  .hm-section .tb-tabs a { padding: 14px 16px; font-size: 18px; }
+  .hm-section .tb-tab { padding: 14px 16px; font-size: 18px; }
   .hm-section .tb-xrow, .hm-section .tb-space, .hm-section .tb-giftcta { grid-template-columns: minmax(0, 1fr); gap: 20px; }
   .hm-section .tb-xrow { padding: 28px 0; }
   .hm-section .tb-xrow h3 { font-size: 28px; }
@@ -289,9 +256,9 @@
 
 /* ---- print: the slip and the card print as they look ---- */
 @media print {
-  .hm-section :is(.tb-btn, .tb-steps, .tb-aside-note, .tb-tabs, .tb-diet, .tb-bbox, .tb-acts, .tb-actions) { display: none !important; }
+  .hm-section :is(.tb-btn, .tb-steps, .tb-aside-note, .tb-tabs, .tb-chips, .tb-bbox, .tb-acts, .tb-actions) { display: none !important; }
   .hm-section .tb-chit { max-width: none; border-color: currentColor; background: none; }
   .hm-section .tb-chit::before, .hm-section .tb-chit::after { display: none; }
-  .hm-section .tb-flow, .hm-section .tb-board__grid { display: block; }
-  .hm-section .tb-card { border: 0; padding: 0; background: none; }
+  .hm-section .tb-flow { display: block; }
+  .hm-section .tb-panel { display: block; border: 0; padding: 0; background: none; }
 }
