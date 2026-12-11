@@ -36,6 +36,30 @@ for (const w of [390, 320]) {
   await page.screenshot({ path: `${OUT}/header-${w}.png`, clip: { x: 0, y: 0, width: w, height: 160 } });
   console.log(w, rects.map((r) => `${r.s} ${r.left.toFixed(0)}..${r.right.toFixed(0)}`).join(' | '));
 }
+
+// the open menu sheet must lie over the pinned buy bar on a product page
+{
+  const page = await (await browser.newContext({ viewport: { width: 390, height: 600 } })).newPage();
+  await page.goto(BASE + (process.env.PRODUCT || '/products/waffle-tea-towel'), { waitUntil: 'networkidle' });
+  // the cart plugin is not in the dev site: pin a stand-in bar of the same class, about 170px tall
+  await page.evaluate(() => {
+    const d = document.createElement('div');
+    d.className = 'ig-product__buy'; d.style.minHeight = '170px'; d.textContent = 'Add to cart';
+    document.querySelector('.ig-product__main').append(d);
+    window.scrollTo(0, 0);
+  });
+  await page.click('.ig-menu > summary');
+  const top = await page.evaluate(() => {
+    const b = document.querySelector('.ig-product__buy').getBoundingClientRect();
+    const s = document.querySelector('.ig-menu__sheet').getBoundingClientRect();
+    const y = Math.min(s.bottom, b.bottom) - 4 > b.top ? Math.max(b.top, s.top) + 4 : -1;
+    const el = document.elementFromPoint(195, Math.min(s.bottom - 2, innerHeight - 2));
+    return { overlap: s.bottom > b.top, covered: !el || !el.closest('.ig-menu__sheet'), at: el && el.className, y };
+  });
+  console.log('menu over buy bar:', JSON.stringify(top));
+  if (!top.overlap) problems.push('product page: the menu sheet does not reach the buy bar (test proves nothing)');
+  else if (top.covered) problems.push('product page: the buy bar covers the open menu sheet (' + top.at + ')');
+}
 await browser.close();
 if (problems.length) { console.error(problems.join('\n')); process.exit(1); }
 console.log('check-header: OK');

@@ -6,8 +6,8 @@
 .ig-shopline__part + .ig-shopline__part::before { content: "/"; margin-inline-end: 24px; color: var(--ig-rule); }
 .ig-shopline__part:first-child { color: var(--hm-text); }
 
-/* ---- header ---- */
-.ig-header { position: sticky; top: 0; z-index: 20; background: var(--hm-bg); border-bottom: 1px solid var(--ig-rule); }
+/* ---- header ---- (z-index above the pinned buy bar, 40, so the open menu sheet covers it; below the filter sheet, 60) */
+.ig-header { position: sticky; top: 0; z-index: 50; background: var(--hm-bg); border-bottom: 1px solid var(--ig-rule); }
 .ig-header__inner { display: flex; align-items: center; gap: 40px; min-height: 76px; }
 .ig-brand { display: inline-flex; flex-direction: column; align-items: flex-start; color: var(--hm-text); text-decoration: none; white-space: nowrap; }
 .ig-brand__name { font: 400 26px/1 var(--hm-font-heading); letter-spacing: -.005em; }
