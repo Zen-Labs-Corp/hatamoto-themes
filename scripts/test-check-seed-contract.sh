@@ -10,14 +10,14 @@ mkdir -p "$tmp/types/fx" "$tmp/c"
 
 cat >"$tmp/base-seed.json" <<'JSON'
 {"schemas":[
- {"slug":"thing","name":"Thing","like":"post","settings":{"url_pattern":"/things/{slug}"},
+ {"slug":"thing","name":"Thing","description":"A thing.","like":"post","settings":{"url_pattern":"/things/{slug}"},
   "schema":{"type":"object","required":["b","a"],"x-hm-order":["a","b"],
    "properties":{"a":{"type":"string"},"b":{"type":"number"}}}},
  {"slug":"other","name":"Other","like":"post","settings":{},"schema":{"type":"object","properties":{}}}
 ]}
 JSON
 cat >"$tmp/base-contract.json" <<'JSON'
-{"slug":"thing","name":"Thing","settings":{"url_pattern":"/things/{slug}"},
+{"slug":"thing","name":"Thing","description":"A thing.","settings":{"url_pattern":"/things/{slug}"},
  "schema":{"x-hm-order":["a","b"],"properties":{"b":{"type":"number"},"a":{"type":"string"}},
   "required":["a","b"],"type":"object"}}
 JSON
@@ -54,7 +54,11 @@ mutate '.schemas[0].schema.required |= reverse'
 expect key-order-insensitive 0 "" fx "$tmp/c"
 
 reset
-expect unmatched-seed-slug-skipped 0 "^OK thing" fx "$tmp/c"
+expect seed-only-type-skipped 0 "^OK thing" fx "$tmp/c"
+
+reset
+mutate '.schemas[0].description="Other."'
+expect description-differs 1 "A thing" fx "$tmp/c"
 
 reset
 mutate '.schemas[0].schema.properties.a.type="integer"'
@@ -81,3 +85,19 @@ expect one-arg 2 "usage" fx
 expect missing-contract-dir 2 "no contract dir" fx "$tmp/nope"
 mkdir "$tmp/empty"
 expect empty-contract-dir 2 "no \*.json" fx "$tmp/empty"
+
+reset
+expect missing-seed 2 "no seed" nofx "$tmp/c"
+
+reset
+echo '{not json' >"$tmp/c/thing.json"
+expect malformed-contract 2 "bad json: .*thing.json" fx "$tmp/c"
+
+reset
+echo '{not json' >"$tmp/types/fx/seed.json"
+expect malformed-seed 2 "bad json: .*seed.json" fx "$tmp/c"
+
+reset
+mutate '.schema.required="a"' contract
+mutate '.schemas[0].schema.required="a"'
+expect jq-failure-not-ok 1 "FAIL thing: jq failed" fx "$tmp/c"
