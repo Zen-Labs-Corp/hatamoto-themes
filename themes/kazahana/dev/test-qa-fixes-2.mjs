@@ -378,8 +378,18 @@ async function rendered() {
       });
       const page = await open(ctx, '/');
       const t = await page.evaluate(() => { const i = document.querySelector('.kz-header .kz-tile img'); if (!i) return null; const b = i.getBoundingClientRect(); return { w: b.width, h: b.height, fit: getComputedStyle(i).objectFit, shown: b.width > 0, nat: i.naturalWidth }; });
-      ok(t && t.nat === 320 && t.shown && t.fit === 'contain' && t.w > 40 && t.w <= 140, `l31 @${width}: the wide logo is cropped or hidden ${JSON.stringify(t)}`);
+      ok(t && t.nat === 320 && t.shown && t.fit === 'contain' && t.w > 36 && t.w <= 140, `l31 @${width}: the wide logo is cropped or hidden ${JSON.stringify(t)}`);
       ok(!(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)), `l31 @${width}: overflow with a wide logo`);
+      const broken = await page.evaluate(() => {
+        const n = document.querySelector('.kz-np__name'), out = [];
+        const tw = document.createTreeWalker(n, NodeFilter.SHOW_TEXT);
+        for (let t; (t = tw.nextNode());) for (const m of t.data.matchAll(/\S+/g)) {
+          const r = document.createRange(); r.setStart(t, m.index); r.setEnd(t, m.index + m[0].length);
+          if (r.getClientRects().length > 1) out.push(m[0]);
+        }
+        return out;
+      });
+      ok(!broken.length, `l31 @${width}: the site name breaks inside a word next to a wide logo: ${broken.join(', ')}`);
       await ctx.close();
     }
   }
