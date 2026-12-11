@@ -7,89 +7,100 @@
    Colours and fonts keeps working; no request to another host (fonts live in
    assets/fonts/, added with scripts/add-font.sh). */
 
-/* Fonts: EB Garamond (headings, masthead, quotes) and Schibsted Grotesk (body), both OFL-1.1 */
-@font-face { font-family: "EB Garamond"; src: url("/theme/assets/fonts/eb-garamond/eb-garamond-latin-wght-normal.woff2") format("woff2"); font-weight: 400 800; font-style: normal; font-display: swap; }
-@font-face { font-family: "EB Garamond"; src: url("/theme/assets/fonts/eb-garamond/eb-garamond-latin-wght-italic.woff2") format("woff2"); font-weight: 400 800; font-style: italic; font-display: swap; }
+/* Fonts: Newsreader (text, headlines, the nameplate; wght + opsz axes) and Schibsted Grotesk (interface, meta, labels), both OFL-1.1 */
+@font-face { font-family: "Newsreader"; src: url("/theme/assets/fonts/newsreader/newsreader-latin-standard-normal.woff2") format("woff2"); font-weight: 200 800; font-style: normal; font-display: swap; }
+@font-face { font-family: "Newsreader"; src: url("/theme/assets/fonts/newsreader/newsreader-latin-standard-italic.woff2") format("woff2"); font-weight: 200 800; font-style: italic; font-display: swap; }
 @font-face { font-family: "Schibsted Grotesk"; src: url("/theme/assets/fonts/schibsted-grotesk/schibsted-grotesk-latin-wght-normal.woff2") format("woff2"); font-weight: 400 900; font-style: normal; font-display: swap; }
 
 /* ---- tokens ----
    --kz-* hold the palette. --hm-* point at them, so the owner's Theme > Colours
-   and fonts (printed after this file) replaces paper, ink, primary and fonts. */
+   and fonts (printed after this file) replaces paper, ink, primary and fonts.
+   One accent per site: --hm-primary. */
 :root {
   /* palette (light) */
-  --kz-paper: #f4f5f2;
+  --kz-paper: #fbfaf6;
   --kz-surface: #ffffff;
-  --kz-ink: #1a2123;
-  --kz-muted: #5c6769;
-  --kz-line: #d3d9d7;
-  --kz-edge: #77817f;                     /* borders of controls: 3:1 on paper and surface */
-  --kz-primary-ink: #ffffff;
-  --kz-pine: #1e3833;
-  --kz-pine-ink: #eef3f1;
-  --kz-frost: #e3ebe8;
-  --kz-code: #eceeeb;
-  --kz-pine-soft: #f0907d;                /* red on pine, for current items */
-  --kz-pine-line: color-mix(in srgb, var(--kz-pine-ink) 28%, transparent);
+  --kz-ink: #1b1a17;
+  --kz-ink-2: #5e5950;
+  --kz-hair: #e4dfd5;
+  --kz-hair-2: #d3cdc1;
+  --kz-accent-ink: #ffffff;
+  --kz-tint: color-mix(in srgb, var(--kz-primary) 7%, var(--kz-paper));
+  --kz-edge: color-mix(in srgb, var(--kz-ink) 52%, var(--kz-paper));   /* borders of controls: 3:1 on paper and surface */
+  --kz-focus: var(--kz-ink);
+  --kz-ok: #2c6b4f;
+  --kz-gold: #7a5a12;
+  --kz-gold-bg: #f3ead2;
 
   /* the engine's names */
-  --hm-primary: #b5382a;                  /* camellia red; the owner's primary colour replaces this */
+  --hm-primary: #b3283a;                  /* camellia; the owner's primary colour replaces this */
   --hm-bg: var(--kz-paper);
   --hm-text: var(--kz-ink);
   --kz-primary: var(--hm-primary);
-  --kz-primary-text: color-mix(in srgb, var(--hm-primary) 85%, #000);  /* small red text on paper and surface */
+  --kz-primary-text: color-mix(in srgb, var(--hm-primary) 85%, #000);  /* small accent text on paper and surface */
   /* the default theme's names, so its sections follow this palette */
   --hm-sumi: var(--hm-text);
-  --hm-hai: var(--kz-muted);
-  --hm-label: var(--kz-muted);
-  --hm-hair: var(--kz-line);
+  --hm-hai: var(--kz-ink-2);
+  --hm-label: var(--kz-ink-2);
+  --hm-hair: var(--kz-hair);
   --hm-shiro: var(--kz-surface);
-  --hm-kasumi: var(--kz-frost);
+  --hm-kasumi: var(--kz-tint);
   --hm-shu: var(--hm-primary);
 
-  /* type */
-  --hm-font: "Schibsted Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --hm-font-heading: "EB Garamond", Garamond, "Times New Roman", serif;
-  --kz-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  /* type: Newsreader for reading, Schibsted Grotesk for the interface */
+  --hm-font: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --hm-font-heading: "Newsreader", Georgia, "Times New Roman", serif;
+  --kz-serif: var(--hm-font-heading);
+  --kz-sans: var(--hm-font);
+  --kz-mono: var(--kz-sans);              /* labels and numbers use the sans; code keeps the system monospace */
+  --kz-t13: .8125rem; --kz-t15: .9375rem; --kz-t17: 1.0625rem; --kz-t20: 1.25rem; --kz-t22: 1.375rem;
+  --kz-t28: 1.75rem; --kz-t36: 2.25rem; --kz-t48: 3rem; --kz-t64: 4rem;
 
   /* shape and rhythm */
-  --hm-radius-sm: 6px;
-  --hm-radius-md: 14px;
-  --hm-radius-lg: 22px;
-  --hm-container: 77.5rem;
+  --hm-radius-sm: 3px;
+  --hm-radius-md: 3px;
+  --hm-radius-lg: 3px;
+  --kz-col: 680px;
+  --kz-wide: 920px;
+  --kz-wrap: 1200px;
+  --kz-gutter: 220px;
+  --kz-s1: 8px; --kz-s2: 16px; --kz-s3: 24px; --kz-s4: 40px; --kz-s5: 64px; --kz-s6: 96px;
+  --hm-container: 75rem;
   --kz-gap: clamp(1rem, 2.5vw, 2rem);
   --kz-section: clamp(3rem, 7vw, 5.5rem);
-  --kz-measure: 40rem;
+  --kz-measure: 42.5rem;
   --kz-step--1: .875rem;
   --kz-step-1: 1.25rem;
   --kz-step-2: 1.6rem;
   --kz-step-3: 2.2rem;
   --kz-step-4: clamp(2.4rem, 6vw, 3.2rem);
   --kz-step-5: clamp(2.6rem, 6vw, 4.6rem);
-  /* 1.2: focus ring, success, gold (members tag) */
-  --kz-focus: #1e3833;
-  --kz-ok: #2c6b4f;
-  --kz-gold: #7a5a12;
-  --kz-gold-bg: #f3ead2;
+
+  /* names of the 1.2 palette, kept until the blocks that use them are redrawn */
+  --kz-muted: var(--kz-ink-2);
+  --kz-line: var(--kz-hair);
+  --kz-primary-ink: var(--kz-accent-ink);
+  --kz-frost: var(--kz-tint);
+  --kz-code: color-mix(in srgb, var(--kz-ink) 6%, var(--kz-paper));
+  --kz-pine: #1f1d1a;
+  --kz-pine-ink: #ece8e0;
+  --kz-pine-soft: #e36a7b;
+  --kz-pine-line: color-mix(in srgb, var(--kz-pine-ink) 28%, transparent);
 }
 
 /* palette (dark): the toggle, a saved choice, the owner's dark default, and
    no-JS auto through the system preference */
 :root[data-theme="dark"],
 :root[data-kz-mode="dark"]:not([data-theme]):not([data-kz-js]) {
-  --kz-paper: #0f1314;
-  --kz-surface: #161b1c;
-  --kz-ink: #e6ebe9;
-  --kz-muted: #97a3a2;
-  --kz-line: #2a3334;
-  --kz-edge: #66726f;
-  --kz-primary-ink: #1a0d0a;
-  --kz-pine: #1b2f2b;
-  --kz-pine-ink: #e6efec;
-  --kz-frost: #1c2526;
-  --kz-code: #1b2122;
-  --kz-primary: color-mix(in srgb, var(--hm-primary) 45%, #ff9a85);  /* about #ec7a64 for the default red */
+  --kz-paper: #141311;
+  --kz-surface: #1c1b18;
+  --kz-ink: #ece8e0;
+  --kz-ink-2: #a9a398;
+  --kz-hair: #2e2c27;
+  --kz-hair-2: #3d3a34;
+  --kz-accent-ink: #141311;
+  --kz-primary: color-mix(in srgb, var(--hm-primary) 20%, #e8788a);  /* about #e36a7b for the default accent */
   --kz-primary-text: var(--kz-primary);
-  --kz-focus: #f2b3a6;
   --kz-ok: #7fd0a8;
   --kz-gold: #e8cd86;
   --kz-gold-bg: #2b2616;
@@ -99,20 +110,15 @@
 }
 @media (prefers-color-scheme: dark) {
   :root[data-kz-mode="auto"]:not([data-theme]):not([data-kz-js]) {
-    --kz-paper: #0f1314;
-    --kz-surface: #161b1c;
-    --kz-ink: #e6ebe9;
-    --kz-muted: #97a3a2;
-    --kz-line: #2a3334;
-  --kz-edge: #66726f;
-    --kz-primary-ink: #1a0d0a;
-    --kz-pine: #1b2f2b;
-    --kz-pine-ink: #e6efec;
-    --kz-frost: #1c2526;
-    --kz-code: #1b2122;
-    --kz-primary: color-mix(in srgb, var(--hm-primary) 45%, #ff9a85);
+    --kz-paper: #141311;
+    --kz-surface: #1c1b18;
+    --kz-ink: #ece8e0;
+    --kz-ink-2: #a9a398;
+    --kz-hair: #2e2c27;
+    --kz-hair-2: #3d3a34;
+    --kz-accent-ink: #141311;
+    --kz-primary: color-mix(in srgb, var(--hm-primary) 20%, #e8788a);
     --kz-primary-text: var(--kz-primary);
-    --kz-focus: #f2b3a6;
     --kz-ok: #7fd0a8;
     --kz-gold: #e8cd86;
     --kz-gold-bg: #2b2616;
@@ -122,13 +128,13 @@
   }
 }
 
-[data-kz-density="compact"] { --kz-section: clamp(2.5rem, 6vw, 4.5rem); }
-.hm-section { padding-block: var(--kz-section); }
-
 /* ---- base ---- */
 html { -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--hm-bg); color: var(--hm-text); font-family: var(--hm-font); font-size: 1.0625rem; line-height: 1.6; -webkit-font-smoothing: antialiased; }
-h1, h2, h3, h4 { font-family: var(--hm-font-heading); font-weight: 500; }
+body { margin: 0; background: var(--hm-bg); color: var(--hm-text); font-family: var(--kz-serif); font-size: var(--kz-t20); line-height: 1.62; font-optical-sizing: auto; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, h4 { font-family: var(--kz-serif); font-weight: 600; letter-spacing: -.01em; }
+/* the interface speaks Grotesk; reading text stays Newsreader */
+button, input, select, textarea, .kz-header, .kz-footer, .kz-label, .kz-btn, .kz-chip, .kz-meta, .kz-byline, .kz-share, .kz-tags, .kz-pager, .kz-filter, .kz-eyebrow, .kz-toc, .kz-pn small { font-family: var(--kz-sans); }
+@media (max-width: 719px) { body { font-size: 1.125rem; line-height: 1.65; } }
 a { color: inherit; }
 img, svg { max-width: 100%; }
 :focus-visible { outline: 3px solid var(--kz-focus); outline-offset: 3px; border-radius: 3px; }
@@ -137,21 +143,23 @@ img, svg { max-width: 100%; }
 ::selection { background: color-mix(in srgb, var(--kz-primary) 25%, transparent); }
 .kz-sr { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .kz-wrap { width: min(100% - 2 * var(--kz-gap), var(--hm-container)); margin-inline: auto; }
-.kz-label { margin: 0 0 .9rem; font: 600 .7rem/1 var(--kz-mono); letter-spacing: .1em; text-transform: uppercase; opacity: .7; }
+.kz-label { margin: 0 0 .9rem; color: var(--kz-ink-2); font: 600 var(--kz-t13)/1.4 var(--kz-sans); letter-spacing: .06em; text-transform: uppercase; }
 
 /* buttons, chips, search */
-.kz-btn { display: inline-flex; align-items: center; gap: .4rem; padding: .65rem 1rem; border: 1px solid var(--hm-text); border-radius: var(--hm-radius-sm); background: none; color: var(--hm-text); font: 600 .875rem/1 var(--hm-font); text-decoration: none; cursor: pointer; min-block-size: 2.75rem; }
-.kz-btn--lg { padding: .95rem 1.4rem; font-size: 1rem; }
-.kz-btn--red { background: var(--kz-primary); border-color: var(--kz-primary); color: var(--kz-primary-ink); }
-.kz-btn--red:hover { background: var(--kz-primary-text); border-color: var(--kz-primary-text); }
+.kz-btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; padding: 0 1.25rem; border: 1px solid var(--hm-text); border-radius: var(--hm-radius-sm); background: none; color: var(--hm-text); font: 600 var(--kz-t15)/1 var(--kz-sans); text-decoration: none; cursor: pointer; min-block-size: 2.75rem; }
+.kz-btn--lg { min-block-size: 3.25rem; padding-inline: 1.6rem; font-size: var(--kz-t17); }
+.kz-btn--accent, .kz-btn--red { background: var(--kz-primary); border-color: var(--kz-primary); color: var(--kz-accent-ink); }
+.kz-btn--accent:hover, .kz-btn--red:hover { background: var(--kz-primary-text); border-color: var(--kz-primary-text); }
+.kz-btn--quiet { border-color: var(--kz-hair-2); }
+.kz-btn--quiet:hover { border-color: var(--hm-text); }
 .kz-btn--pine { background: var(--kz-pine-ink); border-color: var(--kz-pine-ink); color: var(--kz-pine); }
-.kz-tag { display: inline-flex; align-items: center; gap: .35rem; font: 600 .68rem/1 var(--kz-mono); letter-spacing: .08em; text-transform: uppercase; padding: .3rem .5rem; border-radius: 4px; border: 1px solid currentColor; }
+.kz-tag { display: inline-flex; align-items: center; gap: .35rem; font: 600 var(--kz-t13)/1 var(--kz-sans); letter-spacing: .06em; text-transform: uppercase; padding: .3rem .5rem; border-radius: var(--hm-radius-sm); border: 1px solid currentColor; }
 .kz-tag--paid { color: var(--kz-primary-text); }
 .kz-tag--mem { color: var(--kz-gold); background: var(--kz-gold-bg); border-color: transparent; }
 .kz-tag--free { color: var(--kz-ok); }
 .kz-lock { inline-size: .8em; block-size: .8em; }
 .kz-chips { display: flex; flex-wrap: wrap; gap: .5rem; }
-.kz-chip { padding: .45rem .8rem; border: 1px solid currentColor; border-radius: 99px; font-size: .85rem; text-decoration: none; opacity: .9; }
+.kz-chip { padding: .45rem .8rem; border: 1px solid currentColor; border-radius: var(--hm-radius-sm); font-size: var(--kz-t15); text-decoration: none; opacity: .9; }
 .kz-chip:hover, .kz-chip[aria-current] { opacity: 1; background: color-mix(in srgb, currentColor 14%, transparent); }
 .kz-search { display: flex; gap: .5rem; }
 .kz-search label { flex: 1; min-inline-size: 0; }
@@ -169,7 +177,7 @@ img, svg { max-width: 100%; }
 .kz-top { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1rem; padding-block: 1.1rem; }
 .kz-dateline { margin: 0; color: var(--kz-muted); font-size: .875rem; min-inline-size: 0; }
 .kz-dateline time + .kz-dateline__tag::before { content: "\2013"; margin-inline: .5em; }
-.kz-brand { display: inline-flex; align-items: center; gap: .5rem; margin: 0; color: var(--hm-text); font: italic 600 2rem/1 var(--hm-font-heading); letter-spacing: -.01em; text-decoration: none; min-inline-size: 0; }
+.kz-brand { display: inline-flex; align-items: center; gap: .5rem; margin: 0; color: var(--hm-text); font: italic 560 2rem/1 var(--kz-serif); letter-spacing: -.01em; text-decoration: none; min-inline-size: 0; }
 .kz-brand__name { overflow-wrap: anywhere; }
 .kz-brand img { block-size: 2.25rem; inline-size: auto; }
 .kz-dot { flex: none; inline-size: .55rem; block-size: .55rem; border-radius: 50%; background: var(--kz-primary); }
@@ -359,7 +367,7 @@ mark { padding: 0 .15em; border-radius: 3px; background: color-mix(in srgb, var(
 .kz-toc a { display: block; margin-inline-start: -1px; padding: .25rem 0 .25rem .8rem; border-inline-start: 2px solid transparent; text-decoration: none; overflow-wrap: anywhere; }
 .kz-toc a:hover, .kz-toc a:focus-visible { border-inline-start-color: var(--kz-primary); color: var(--hm-text); }
 
-.kz-prose { color: var(--hm-text); font-size: 1.1rem; line-height: 1.72; overflow-wrap: break-word; }
+.kz-prose { color: var(--hm-text); font-size: 1em; line-height: 1.72; overflow-wrap: break-word; }
 .kz-prose :is(h2, h3, p, li, td, th) { color: inherit; }
 .kz-article--cap .kz-prose > p:first-child::first-letter { float: left; margin: .35rem .5rem 0 0; color: var(--kz-primary-text); font: 500 4.2rem/.8 var(--hm-font-heading); }
 .kz-prose h2 { clear: left; margin: 2.4rem 0 .6rem; font-size: 2rem; line-height: 1.15; }
@@ -371,9 +379,9 @@ mark { padding: 0 .15em; border-radius: 3px; background: color-mix(in srgb, var(
 .kz-prose table { inline-size: 100%; margin: 1.4rem 0; border-collapse: collapse; font-size: .95rem; }
 .kz-prose th { padding: .5rem; border-block-end: 1px solid var(--hm-text); font-weight: 600; text-align: start; }
 .kz-prose td { padding: .5rem; border-block-end: 1px solid var(--kz-line); }
-.kz-prose td:not(:first-child), .kz-prose th:not(:first-child) { text-align: end; font-family: var(--kz-mono); font-size: .88rem; }
-.kz-prose pre { max-inline-size: 100%; margin: 1.4rem 0; padding: 1rem; overflow-x: auto; border: 1px solid var(--kz-line); border-radius: var(--hm-radius-sm); background: var(--kz-code); font: .85rem/1.6 var(--kz-mono); }
-.kz-prose :not(pre) > code { padding: .1em .35em; border-radius: 4px; background: var(--kz-code); font-family: var(--kz-mono); font-size: .88em; }
+.kz-prose td:not(:first-child), .kz-prose th:not(:first-child) { text-align: end; font-family: var(--kz-sans); font-variant-numeric: tabular-nums; font-size: .88rem; }
+.kz-prose pre { max-inline-size: 100%; margin: 1.4rem 0; padding: 1rem; overflow-x: auto; border: 1px solid var(--kz-line); border-radius: var(--hm-radius-sm); background: var(--kz-code); font: .85rem/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.kz-prose :not(pre) > code { padding: .1em .35em; border-radius: 4px; background: var(--kz-code); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .88em; }
 .kz-prose a { text-decoration-color: var(--kz-primary); text-underline-offset: 3px; }
 .kz-prose img { block-size: auto; border-radius: var(--hm-radius-md); }
 .kz-tags { margin-block-start: 2rem; }
