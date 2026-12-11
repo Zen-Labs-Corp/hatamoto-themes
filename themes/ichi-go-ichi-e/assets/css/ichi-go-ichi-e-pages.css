@@ -1,0 +1,39 @@
+/* Info pages (visit, delivery and returns, about, FAQ): help nav beside the text, rates table, FAQ accordion. */
+
+/* ---- help nav: the footer menu, shown on every page that is in it ---- */
+.ig-infopage { display: grid; grid-template-columns: 240px minmax(0, 680px); gap: 80px; padding-block-start: 40px; }
+.ig-helpnav ul { list-style: none; margin: 0; padding: 0; border-block-start: 1px solid var(--hm-text); }
+.ig-helpnav ul ul { border: 0; padding-inline-start: 16px; }
+.ig-helpnav a { display: flex; align-items: center; min-height: 44px; border-block-end: 1px solid var(--ig-rule); color: var(--hm-text); text-decoration: none; font-size: var(--ig-t15); }
+.ig-helpnav a:hover { text-decoration: underline; text-underline-offset: .25em; }
+.ig-helpnav a[aria-current="page"] { font-weight: 600; border-block-end-color: var(--hm-text); }
+.ig-infopage__body { min-width: 0; }
+.ig-infopage__body .hm-section { padding-block: 0 var(--ig-sec); }
+.ig-infopage__body .hm-container, .ig-infopage__body .hm-article { padding-inline: 0; max-inline-size: none; }
+.ig-infopage__body h1 { font-size: var(--ig-t40); margin: 0 0 24px; }
+.ig-infopage__body h2 { font-size: var(--ig-t28); line-height: 1.2; margin: 48px 0 16px; }
+.ig-infopage__body > :first-child h2:first-child { margin-block-start: 0; }
+@media (max-width: 1080px) {
+  .ig-infopage { grid-template-columns: minmax(0, 1fr); gap: 32px; padding-block-start: 24px; }
+}
+
+/* ---- prose tables are rates tables ---- */
+.ig-body .hm-prose table { width: 100%; border-collapse: collapse; margin: 8px 0 20px; font-size: var(--ig-t15); font-variant-numeric: tabular-nums; }
+.ig-body .hm-prose th { text-align: left; padding: 10px 12px 10px 0; border-block-end: 1px solid var(--hm-text); font: 600 var(--ig-t13)/1.3 var(--hm-font); letter-spacing: .12em; text-transform: uppercase; }
+.ig-body .hm-prose td { padding: 12px 12px 12px 0; border-block-end: 1px solid var(--ig-rule); vertical-align: top; }
+@media (max-width: 760px) { .ig-body .hm-prose table { display: block; overflow-x: auto; } }
+
+/* ---- FAQ: the core accordion, ruled rows with a drawn plus and minus ---- */
+.ig-body .hm-faq__list, .ig-body .hm-faq__items { border-block-start: 1px solid var(--hm-text); }
+.ig-body .hm-faq .hm-faq__item { border: 0; border-block-end: 1px solid var(--ig-rule); border-radius: 0; background: none; padding: 0; }
+.ig-body .hm-faq__question { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 52px; padding: 0; list-style: none; cursor: pointer; font: 500 var(--ig-t15)/1.4 var(--hm-font); color: var(--hm-text); }
+.ig-body .hm-faq__question::-webkit-details-marker { display: none; }
+.ig-body .hm-faq__question::marker { content: ""; }
+.ig-body .hm-faq__question::after { content: "+"; flex: none; font: 300 22px/1 var(--hm-font); }
+.ig-body .hm-faq .hm-faq__item[open] .hm-faq__question::after { content: "\2212"; }
+.ig-body .hm-faq__answer { padding: 0 0 20px; font-size: var(--ig-t15); line-height: 1.6; color: var(--hm-text); }
+.ig-body .hm-faq__answer > :first-child { margin-block-start: 0; }
+.ig-body .hm-faq__answer > :last-child { margin-block-end: 0; }
+
+/* ---- a photo in a content section sits in a 4:5 well on paper-2 ---- */
+.ig-body .hm-content__body img { display: block; inline-size: min(100%, 460px); aspect-ratio: 4 / 5; object-fit: cover; background: var(--ig-paper-2); border-radius: 0; }
