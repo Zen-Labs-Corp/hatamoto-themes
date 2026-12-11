@@ -97,15 +97,14 @@
 .km-tile > .km-frame { margin-block-end: 16px; }
 .km-portrait .km-frame__im { position: relative; }
 .km-portrait__ini { position: absolute; inset-inline-start: 14px; inset-block-end: 8px; font-size: 6rem; color: var(--hm-text); }
-.km-tile__name { margin: 0; font-size: 2.5rem; line-height: .95; }
+.km-tile > .km-tile__name { margin: 0; font-size: 1.375rem; font-variation-settings: "wdth" 100; font-weight: 700; line-height: 1.2; letter-spacing: -.01em; text-transform: none; }
 .km-tile__role { margin: 8px 0 0; color: var(--km-muted); font-size: .9375rem; }
 .km-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 0; padding: 0; list-style: none; }
-.km-tags li { padding: 3px 7px; border: 1px solid var(--km-rule); font-size: .6875rem; }
+.km-tags li { padding: 3px 7px; border: 1px solid var(--km-rule); font-size: .6875rem; text-transform: uppercase; letter-spacing: .06em; }
 @media (max-width: 900px) {
   .km-team { grid-template-columns: repeat(2, 1fr); column-gap: 24px; }
   .km-tile:nth-child(even)::before { inset-inline-start: -12px; }
   .km-tile:nth-child(odd)::before { display: none; }
-  .km-tile__name { font-size: 1.875rem; }
   .km-tags li:nth-child(n+3) { display: none; }
   .km-portrait__ini { font-size: 4.5rem; }
 }
