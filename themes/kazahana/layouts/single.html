@@ -1,34 +1,33 @@
 {{define "content"}}{{if and .Entity (not (and .Blocks (or (not .Body) (eq .SchemaSlug "page"))))}}{{$e := .Entity}}{{$b := docBody .Body}}{{$post := ne $e.Schema "page"}}{{$m := readingTime .Body}}
-{{$h2 := 0}}{{range $b.TOC}}{{if eq .Level 2}}{{$h2 = add $h2 1}}{{end}}{{end}}
 <article class="kz-article{{if and $post .Settings.drop_cap}} kz-article--cap{{end}}">
-<div class="kz-wrap kz-top-of-post">
-<header class="kz-post-hd">
+<div class="kz-wrap">
+<header class="kz-post-hd kz-col">
 {{if $post}}{{$l := ""}}{{$a := $.Attrs.access}}{{$t := printf "%T" $a}}{{if eq $t "map[string]interface {}"}}{{$l = "?"}}{{with $a.level}}{{$l = printf "%v" .}}{{end}}{{else if eq $t "string"}}{{$l = or $a "?"}}{{else if ne $t "<nil>"}}{{$l = "?"}}{{end}}{{$free := eq $e.Schema "post"}}{{$acc := or (eq $l "paid") (eq $l "tiers") (eq $l "members") (and $free (or (eq $l "") (eq $l "public")))}}{{if or $e.Categories $acc}}<p class="kz-eyebrow">{{range $i, $c := $e.Categories}}{{if $i}} / {{end}}<b><a href="{{$c.URL}}">{{$c.Name}}</a></b>{{end}}{{if $acc}}{{if $e.Categories}} {{end}}{{template "kz-access" dict "A" $.Attrs "Free" $free}}{{end}}</p>{{end}}{{end}}
 <h1>{{$e.Title}}</h1>
 {{with $e.Excerpt}}<p class="kz-dek">{{.}}</p>{{end}}
-{{if $post}}<p class="kz-byline">{{with $e.Author}}<span>By {{if .URL}}<a href="{{.URL}}">{{.Name}}</a>{{else}}<b>{{.Name}}</b>{{end}}</span>{{else}}<span>By <b>{{$.Site.Name}}</b></span>{{end}}{{if not $e.PublishedAt.IsZero}}<time datetime="{{formatDate $e.PublishedAt "2006-01-02"}}">{{formatDate $e.PublishedAt "2 January 2006"}}</time>{{end}}{{if $m}}<span>{{$m}} min read</span>{{end}}</p>{{end}}
+{{if $post}}<div class="kz-post__by"><span class="kz-ava" aria-hidden="true">{{with $e.Author}}{{with .Avatar}}<img src="{{imgsrc .}}" alt="" width="40" height="40">{{else}}{{initial .Name}}{{end}}{{else}}{{initial $.Site.Name}}{{end}}</span>
+<div>{{with $e.Author}}<p class="kz-who">{{if .URL}}<a href="{{.URL}}">{{.Name}}</a>{{else}}{{.Name}}{{end}}</p>{{else}}<p class="kz-who">{{$.Site.Name}}</p>{{end}}
+<p class="kz-meta">{{if not $e.PublishedAt.IsZero}}<time datetime="{{formatDate $e.PublishedAt "2006-01-02"}}">{{formatDate $e.PublishedAt "2 January 2006"}}</time>{{end}}{{if $m}}<span>{{$m}} min read</span>{{end}}</p></div>
+{{with .Comments}}<p class="kz-pills"><a class="kz-pill" href="#hm-comments">{{template "kz-ico-comment"}}{{if $.CommentCount}}{{$.CommentCount}}<span class="kz-sr"> comments</span>{{else}}Comment{{end}}</a></p>{{end}}</div>{{end}}
 </header>
-{{with $e.Image}}<figure class="kz-hero"><img src="{{imgsrc .}}"{{with srcset .}} srcset="{{.}}" sizes="(min-width: 1280px) 1240px, 100vw"{{end}} alt="{{with $e.Attributes.featured_image_alt}}{{.}}{{end}}" fetchpriority="high"></figure>{{end}}
-</div>
-<div class="kz-wrap kz-post">
-{{if ge $h2 2}}<aside class="kz-toc" aria-label="On this page"><p class="kz-label">On this page</p>
-<ol>{{range $b.TOC}}{{if eq .Level 2}}<li><a href="#{{.ID}}">{{.Text}}</a></li>{{end}}{{end}}</ol></aside>{{else}}<div></div>{{end}}
-<div class="kz-post__main">
+{{with $e.Image}}<figure class="kz-cover kz-wide"><img src="{{imgsrc .}}"{{with srcset .}} srcset="{{.}}" sizes="(min-width: 960px) 920px, 100vw"{{end}} alt="{{with $e.Attributes.featured_image_alt}}{{.}}{{end}}" fetchpriority="high"></figure>{{end}}
+<div class="kz-post"><div class="kz-post__main kz-col">
 {{if .Body}}<div class="kz-prose hm-prose">{{$b.HTML}}</div>{{end}}
 {{with .Blocks}}{{range .}}{{template "section" .}}{{end}}{{end}}
 {{if $post}}{{template "kz-share" .}}{{end}}
 {{if $post}}{{with $e.Tags}}<div class="kz-tags"><h2 class="kz-label">Tags</h2><div class="kz-chips">{{range .}}<a class="kz-chip" href="{{.URL}}">{{.Name}}</a>{{end}}</div></div>{{end}}
-{{with $e.Author}}<aside class="kz-author" aria-label="About the author">{{with .Avatar}}<img class="kz-ava kz-ava--img" src="{{imgsrc .}}" alt="" width="52" height="52" loading="lazy" decoding="async">{{else}}<span class="kz-ava" aria-hidden="true"></span>{{end}}
-<div><p class="kz-author__name">{{if .URL}}<a href="{{.URL}}">{{.Name}}</a>{{else}}{{.Name}}{{end}}</p>{{with .JobTitle}}<p class="kz-author__job">{{.}}</p>{{end}}{{with .Bio}}<p class="kz-author__bio">{{.}}</p>{{end}}</div></aside>{{end}}{{end}}
+{{with $e.Author}}<aside class="kz-author" aria-label="About the author"><span class="kz-ava kz-ava--md" aria-hidden="true">{{with .Avatar}}<img src="{{imgsrc .}}" alt="" width="56" height="56" loading="lazy" decoding="async">{{else}}{{initial .Name}}{{end}}</span>
+<div><p class="kz-author__name">{{if .URL}}<a href="{{.URL}}">{{.Name}}</a>{{else}}{{.Name}}{{end}}</p>{{with .JobTitle}}<p class="kz-author__job">{{.}}</p>{{end}}{{with .Bio}}<p class="kz-author__bio">{{.}}</p>{{end}}</div>{{if .URL}}<a class="kz-btn kz-btn--quiet" href="{{.URL}}">All posts by {{index (split .Name " ") 0}}</a>{{end}}</aside>{{end}}{{end}}
 {{template "kz-comments" .}}
 {{if $post}}{{$all := query (dict "schema" "post" "limit" 100 "order" "-published_at")}}{{$older := ""}}{{$newer := ""}}{{$seen := false}}
 {{range $all.Items}}{{if eq .URL $e.URL}}{{$seen = true}}{{else if $seen}}{{if not $older}}{{$older = .}}{{end}}{{else}}{{$newer = .}}{{end}}{{end}}
 {{if $seen}}<nav class="kz-pn" aria-label="More notes">
 {{with $older}}<a rel="prev" href="{{.URL}}"><small>&larr; Older</small><span>{{.Title}}</span></a>{{end}}
 {{with $newer}}<a rel="next" href="{{.URL}}"><small>Newer &rarr;</small><span>{{.Title}}</span></a>{{else}}<a href="{{cta (default "/blog" .Settings.archive_url)}}"><small>Newer &rarr;</small><span>Back to the journal</span></a>{{end}}
-</nav>{{end}}{{end}}
+</nav>{{end}}
+{{with related . 3}}<section class="kz-morefrom" aria-labelledby="hm-kz-more-h"><h2 id="hm-kz-more-h">More from {{$.Site.Name}}</h2><div class="kz-rows">{{range .}}{{template "kz-row" dict "Item" . "Level" 3 "Thumb" true "Site" $.Site.Name}}{{end}}</div></section>{{end}}{{end}}
+</div></div>
 </div>
-<div></div>
-</div>
+{{if $post}}<nav class="kz-mbar" aria-label="Post actions">{{with .Comments}}<a class="kz-pill" href="#hm-comments">{{template "kz-ico-comment"}}Comments</a>{{end}}{{template "kz-sub" dict "Root" $ "Class" "kz-btn kz-btn--accent"}}</nav>{{end}}
 </article>
 {{else}}{{template "page-body" .}}{{end}}{{end}}
