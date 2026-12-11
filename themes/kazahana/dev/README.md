@@ -48,3 +48,20 @@ and the gate card on those pages.
   tags, home order, signed-in header) and the margin notes script (l30). `node themes/kazahana/dev/test-qa-fixes-2.mjs [l22 l23 l24 l25 l210 l30]`;
   add `--base http://127.0.0.1:PORT` for the rendered checks, including the
   header swap against a stubbed `/p/members/session`.
+
+## Gate render harness
+
+The gate section only renders with an access provider plugin, which the dev
+site does not install. `gate-render/main.go` (stdlib only, no `go.mod`)
+parses `partials/*.html` and `sections/*.html` with stub template funcs and
+executes `section-members_gate` (or `kz-home-intro`) on the JSON cases in
+`gate-cases.json`; whole numbers are converted to `int`, as core passes them.
+
+```sh
+go run themes/kazahana/dev/gate-render/main.go themes/kazahana \
+  themes/kazahana/dev/gate-cases.json /tmp/kzg
+```
+
+Each case lands in `/tmp/kzg/<name>.html`; a failing case is reported and the
+exit code is 1. `gate-golden/` holds the 1.3.0 gate output, which the fallback
+(no plans, members level, malformed data) must keep byte for byte.
