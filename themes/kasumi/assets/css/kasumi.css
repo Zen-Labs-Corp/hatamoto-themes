@@ -168,10 +168,10 @@ time, .km-num { font-variant-numeric: tabular-nums; }
 
 .km-header { position: sticky; top: 0; z-index: 20; background: var(--hm-bg); border-block-end: var(--km-rule-w) solid var(--km-rule); }
 :target, #main-content { scroll-margin-block-start: 5rem; }
-.km-header__inner { display: flex; align-items: center; gap: 1.5rem; min-height: 68px; }
+.km-header__inner { display: flex; align-items: center; gap: 28px; min-height: 68px; }
 .km-brand { display: inline-flex; align-items: center; gap: .6rem; color: var(--hm-text); text-decoration: none; font-family: var(--hm-font-heading); font-weight: 800; font-size: var(--km-fs-md); letter-spacing: -.02em; }
 .km-brand__name { font-variation-settings: "wdth" 62; font-weight: 800; text-transform: uppercase; font-size: 1.625rem; line-height: 1; letter-spacing: -.01em; }
-.km-brand__name::after { content: "."; color: var(--km-secondary); }
+.km-brand__name::after { content: "."; color: var(--km-accent-large); }
 .km-brand__crest { inline-size: 34px; block-size: 40px; border-radius: 0; object-fit: contain; }
 .km-status { background: var(--km-secondary); color: var(--km-on-secondary); border-block-end: var(--km-rule-w) solid var(--km-rule); }
 .km-status__inner { display: flex; align-items: center; min-block-size: 40px; font-weight: 600; font-size: .9375rem; }
@@ -179,19 +179,21 @@ time, .km-num { font-variant-numeric: tabular-nums; }
 .km-status a { color: inherit; }
 .km-status :focus-visible { outline-color: currentColor; }
 .km-brand__logo { block-size: 32px; inline-size: auto; }
-.km-nav { display: flex; align-items: center; gap: .25rem 1.5rem; margin-inline-start: auto; }
-.km-nav a { color: var(--hm-text); text-decoration: none; font-weight: 500; padding-block: .25rem; border-bottom: 2px solid transparent; }
-.km-nav a:hover { border-bottom-color: var(--km-line); }
-.km-nav a[aria-current] { border-bottom: 3px solid var(--km-secondary); }
+.km-nav { display: flex; align-items: center; gap: 0 24px; margin-inline-start: auto; font-size: .9375rem; }
+@media (max-width: 1100px) { .km-nav { gap: 0 16px; font-size: .875rem; } }
+.km-nav a { position: relative; color: var(--hm-text); text-decoration: none; font-weight: 500; padding-block: 22px; }
+.km-nav a:hover { text-decoration: underline; text-underline-offset: 6px; }
+.km-nav a[aria-current]::after { content: ""; position: absolute; inset-inline: 0; inset-block-end: -1.5px; block-size: 4px; background: var(--km-secondary); }
 .km-header__end { display: flex; align-items: center; gap: .75rem; }
 .km-brand + .km-header__end { margin-inline-start: auto; }
 
 /* the one filled action: the header button, or a nav link to /book */
 .km-cta, .km-nav a[href="/book"], .km-nav a[href^="/book?"], .km-menu__panel a[href="/book"], .km-menu__panel a[href^="/book?"] {
-  background: var(--hm-primary); color: var(--km-on-primary); border-radius: var(--km-pill); padding: 0 18px; min-block-size: 44px; display: inline-flex; align-items: center; font-weight: 600; text-decoration: none; border-bottom: 0;
+  background: var(--hm-primary); color: var(--km-on-primary); border-radius: var(--km-pill); padding: 0 18px; min-block-size: 44px; display: inline-flex; align-items: center; font-weight: 600; text-decoration: none; border-bottom: 0; white-space: nowrap;
 }
-:root[data-theme="dark"] :is(.km-cta, .km-nav a[href="/book"], .km-nav a[href^="/book?"], .km-menu__panel a[href="/book"], .km-menu__panel a[href^="/book?"]) { background: var(--km-primary-ink); color: var(--hm-bg); }
-.km-nav a[href="/book"]:hover { border-bottom: 0; filter: brightness(1.12); }
+.km-cta::after, .km-nav a[href="/book"]::after, .km-nav a[href^="/book?"]::after { content: " \2192"; position: static; inset: auto; block-size: auto; background: none; font-family: var(--km-mono); white-space: pre; }
+:root[data-theme="dark"] :is(.km-cta, .km-nav a[href="/book"], .km-nav a[href^="/book?"]) { background: var(--km-primary-ink); color: var(--hm-bg); }
+.km-nav a[href="/book"]:hover { text-decoration: none; filter: brightness(1.12); }
 
 .km-mode[hidden] { display: none; }
 .km-mode { display: inline-grid; place-items: center; inline-size: 2.5rem; block-size: 2.5rem; border: 1px solid var(--km-line); border-radius: var(--km-pill); background: none; color: var(--hm-text); cursor: pointer; }
@@ -210,7 +212,10 @@ time, .km-num { font-variant-numeric: tabular-nums; }
 
 /* mobile menu: <details>, no script */
 .km-menu { display: none; position: relative; }
-.km-menu__toggle { cursor: pointer; list-style: none; font-weight: 600; padding: .55em 1.1em; border: 1px solid var(--km-line); border-radius: var(--km-pill); min-block-size: 2.5rem; display: inline-flex; align-items: center; }
+.km-menu__toggle { cursor: pointer; list-style: none; font-weight: 600; padding: 0 18px; border: var(--km-rule-w) solid var(--km-rule); border-radius: 0; min-block-size: 44px; min-inline-size: 88px; justify-content: center; display: inline-flex; align-items: center; }
+.km-menu__close { display: none; }
+.km-menu[open] .km-menu__open { display: none; }
+.km-menu[open] .km-menu__close { display: inline; }
 .km-menu__toggle::-webkit-details-marker { display: none; }
 .km-menu__panel { position: absolute; inset-inline-end: 0; top: calc(100% + .75rem); z-index: 30; inline-size: min(22rem, calc(100vw - 2rem)); display: grid; gap: .25rem; padding: 1rem; background: var(--hm-bg); border: var(--km-rule-w) solid var(--km-rule); border-radius: 0; }
 .km-menu__panel a { display: flex; align-items: center; min-block-size: 48px; color: var(--hm-text); text-decoration: none; font-weight: 500; }
@@ -221,7 +226,17 @@ time, .km-num { font-variant-numeric: tabular-nums; }
 @media (max-width: 900px) {
   .km-nav, .km-header__end > .km-cta { display: none; }
   .km-menu { display: block; }
-  .km-header__inner { min-height: 4rem; gap: 1rem; }
+  .km-header__inner { min-height: 60px; gap: 12px; }
+  /* the phone menu: a full-screen ink sheet over the page; the button stays on top and reads Close */
+  .km-menu[open] > .km-menu__toggle { position: fixed; inset-block-start: 8px; inset-inline-end: var(--km-pad); z-index: 51; background: var(--hm-text); color: var(--hm-bg); border-color: var(--hm-bg); }
+  .km-menu__panel { position: fixed; inset: 0; z-index: 50; inline-size: auto; display: flex; flex-direction: column; gap: 0; padding: 76px var(--km-pad) 24px; overflow: auto; background: var(--hm-text); color: var(--hm-bg); border: 0; }
+  .km-menu__panel a { justify-content: space-between; min-block-size: 64px; font-size: 2.75rem; font-variation-settings: "wdth" 62; font-weight: 800; text-transform: uppercase; color: inherit; border-block-end: 1px solid color-mix(in srgb, currentColor 20%, transparent); }
+  .km-menu__panel a::after { content: "\2192"; font-family: var(--km-mono); font-size: 1.25rem; font-variation-settings: normal; }
+  .km-menu__panel a[aria-current] { color: inherit; text-decoration: underline; text-decoration-thickness: 4px; text-decoration-color: var(--km-secondary); text-underline-offset: 6px; }
+  .km-menu__panel a.km-cta, .km-menu__panel a[href="/book"], .km-menu__panel a[href^="/book?"] { margin-block-start: auto; min-block-size: 52px; border: 0; font: 600 1rem var(--hm-font); text-transform: none; background: var(--km-secondary); color: var(--km-on-secondary); justify-content: center; }
+  .km-menu__panel a.km-cta::after, .km-menu__panel a[href="/book"]::after, .km-menu__panel a[href^="/book?"]::after { content: " \2192"; font-size: 1rem; white-space: pre; }
+  .km-menu__panel :focus-visible, .km-menu__toggle:focus-visible { outline-color: var(--km-secondary); }
+  .km-menu__group { font-family: var(--km-mono); font-size: var(--km-fs-label); text-transform: uppercase; letter-spacing: .08em; margin-block: 16px 0; }
 }
 
 /* footer */
