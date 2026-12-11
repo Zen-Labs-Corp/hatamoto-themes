@@ -18,6 +18,7 @@ when present, replaces the type's seed for that theme.
 | `realty` | an independent estate and letting agency | `listing`, `agent` and `area` types at `/properties` (detail `/property/{slug}`), `/team` and `/areas` (the contract's schemas merged over `like: post`): 14 homes for sale and to rent (available, reduced, under offer, sold STC, let agreed, sold, let) with galleries, floorplans and agent and area links, 3 agents, 3 area guides; synthetic images generated for this repository (see `realty/media/CREDITS.md`) |
 | `studio` | a two-room reformer pilates and yoga studio | `class` and `instructor` types at `/classes` and `/team` (the contract's schemas merged over `like: post`, plus the `class-booking-page` type), pages at the kit's 17 slugs incl. schedule, pricing, new here, book, sign in, account (plain pages: the plugin's sections appear once it is installed), waiver and policies; generated images (see `studio/media/CREDITS.md`) |
 | `retail` | a small homeware and larder shop with one street shop | a `product` content type at `/products` with its archive at `/shop` (the cart contract's fields merged over `like: page`), 16 products in 4 categories with variants, a pickup-only and an age-confirm product, category archive, cart, checkout and order pages with the fallback text the plugin replaces, visit us, delivery, legal templates |
+| `salon` | a hair and beauty salon with a small spa | `service` and `team-member` types at `/services` and `/team` (the contract's schemas merged over `like: post`), 8 services in 4 categories with time and from price, 6 team members, gift vouchers, new clients, visit, policies, FAQ, careers and the other plain pages (booking pages come with the plugin); photos from Pexels, free to use (see `salon/media/CREDITS.md`) |
 
 ## Format
 
@@ -75,6 +76,6 @@ addresses on reserved example domains and numbers). Where a sample uses the
 name of a real town, as `realty` does, it is only a fictional setting. Images
 are generated, or committed: photos for `hotel` (credits in
 `hotel/media/CREDITS.md`), synthetic illustrations for `realty`
-(`realty/media/CREDITS.md`) and generated images for `studio`
-(`studio/media/CREDITS.md`); nothing is fetched at
-seed time.
+(`realty/media/CREDITS.md`), generated images for `studio`
+(`studio/media/CREDITS.md`) and photos for `salon`
+(`salon/media/CREDITS.md`); nothing is fetched at seed time.
