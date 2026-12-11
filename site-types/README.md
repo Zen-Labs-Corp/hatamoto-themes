@@ -3,7 +3,9 @@
 Each folder holds `seed.json`, the sample content `scripts/dev-site.sh` puts on a
 fresh local site so a theme is designed and checked against realistic pages. A
 theme picks its type in `themes/<name>/dev/site-type`; `themes/<name>/dev/seed.json`,
-when present, replaces the type's seed for that theme.
+when present, replaces the type's seed for that theme. `DEV_SITE_SEED=<file>
+scripts/dev-site.sh <type> ...` seeds that file instead of either default; its
+media resolve next to it and in `site-types/<type>`.
 
 | Type | The sample site | Pages it exercises |
 |---|---|---|
@@ -88,6 +90,6 @@ name of a real town, as `realty` does, it is only a fictional setting. Images
 are generated, or committed: photos for `hotel` (credits in
 `hotel/media/CREDITS.md`), synthetic illustrations for `realty`
 (`realty/media/CREDITS.md`), generated images for `studio`
-(`studio/media/CREDITS.md`) and `restaurant` (no files) photos for `salon`
+(`studio/media/CREDITS.md`), `restaurant` (no files), photos for `salon`
 (`salon/media/CREDITS.md`) and photos for `publisher`
 (`publisher/media/CREDITS.md`); nothing is fetched at seed time.
