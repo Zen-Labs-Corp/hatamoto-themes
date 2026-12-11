@@ -3,86 +3,151 @@
 @font-face { font-family: "EB Garamond"; src: url("/theme/assets/fonts/eb-garamond/eb-garamond-latin-wght-italic.woff2") format("woff2"); font-weight: 400 800; font-style: italic; font-display: swap; }
 @font-face { font-family: "EB Garamond"; src: url("/theme/assets/fonts/eb-garamond/eb-garamond-latin-wght-normal.woff2") format("woff2"); font-weight: 400 800; font-style: normal; font-display: swap; }
 
-/* Itadakimasu: the theme's own stylesheet.
-   The engine bundles assets/css/base.css, then every other assets/css/*.css
-   (sorted), then assets/css/sections/*.css, across the theme AND the built-in
-   default theme it falls back to. So this file restyles the default's markup
-   (hm-* classes) and styles this theme's own (ita-* classes).
-   Rules: only --hm-* tokens for colour, type and radius, so Theme > Colours and
-   fonts keeps working; no request to another host (fonts live in
-   assets/fonts/, added with scripts/add-font.sh). */
+/* Itadakimasu: tokens, type and the base rules. The engine bundles
+   assets/css/base.css, then every other assets/css/*.css (sorted), across this
+   theme AND the built-in default it falls back to, so this file restyles the
+   default's markup (hm-* classes) and the sibling files add the sections
+   (-sections), chrome (-chrome), owned pages (-pages) and the booking plugin's
+   markup (-tb).
+   Colour, type and radius go through --hm-* so Theme > Colours and fonts keeps
+   working: the owner's values are printed after this sheet. */
 
 :root {
-  /* ---- palette (light) ---- */
-  --hm-primary: #1f5f8b;          /* the owner's primary colour replaces this */
-  --hm-bg: #ffffff;
-  --hm-text: #16181d;
-  --ita-muted: #5d636e;
-  --ita-line: #e4e6ea;
-  --ita-surface: #f6f7f9;
-  /* the default theme's names, so its sections follow this palette */
-  --hm-sumi: var(--hm-text);
-  --hm-hai: var(--ita-muted);
-  --hm-label: var(--ita-muted);
-  --hm-hair: var(--ita-line);
-  --hm-shiro: var(--ita-surface);
-  --hm-kasumi: var(--ita-surface);
-  --hm-shu: var(--hm-primary);
+  /* ---- palette: warm paper, ink, one accent (light, rust preset) ---- */
+  --hm-bg: #f4efe6;
+  --hm-surface: #fbf8f2;
+  --hm-text: #1f2421;
+  --hm-muted: #5e5a52;
+  --hm-primary: #9a3412;
+  --ita-on-accent: #fff8f0;
+  --ita-rule: #d3cabb;            /* hairlines, decorative */
+  --ita-field: #8a8070;           /* control borders, 3:1 on paper */
+  --ita-tint: #ede5d7;            /* empty image boxes */
 
   /* ---- type ---- */
-  --hm-font: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
-  --hm-font-heading: var(--hm-font);
+  --hm-font: "EB Garamond", Garamond, Georgia, serif;
+  --hm-font-heading: "Young Serif", Georgia, serif;
 
-  /* ---- shape and rhythm ---- */
-  --hm-radius-sm: 6px;
-  --hm-radius-md: 10px;
-  --hm-radius-lg: 16px;
-  --hm-container: 72rem;
-  --ita-gap: clamp(1rem, 3vw, 2rem);
-  --ita-section: clamp(4rem, 9vw, 7rem);
+  /* ---- shape: sharp, flat ---- */
+  --hm-radius-sm: 2px;
+  --hm-radius-md: 2px;
+  --hm-radius-lg: 0;
+
+  /* ---- rhythm ---- */
+  --ita-pad: clamp(20px, 5vw, 64px);
+  --ita-max: 1320px;
+  --hm-container: 1320px;
 }
 
-:root[data-theme="dark"] {
-  --hm-bg: #0f1115;
-  --hm-text: #e8eaee;
-  --ita-muted: #9aa1ad;
-  --ita-line: #262a31;
-  --ita-surface: #161920;
+/* Claret preset (the sibling winery look). */
+:root[data-ita-palette="claret"] {
+  --hm-bg: #f2f0e9;
+  --hm-surface: #faf9f5;
+  --hm-text: #1e211c;
+  --hm-muted: #5a5d53;
+  --hm-primary: #6e1f30;
+  --ita-on-accent: #fbf6f3;
+  --ita-rule: #cbc9bc;
+  --ita-field: #85806f;
+  --ita-tint: #e7e4da;
+}
+
+/* Dark: derived from the same hues. Set by the head script (colour mode
+   setting or the header toggle) as data-theme="dark" on <html>. */
+:root[data-theme="dark"],
+:root[data-theme="dark"][data-ita-palette="claret"] {
+  --hm-bg: #171a18;
+  --hm-surface: #1f2321;
+  --hm-text: #ede6d8;
+  --hm-muted: #a9a294;
+  --hm-primary: #e8815a;
+  --ita-on-accent: #1a0e08;
+  --ita-rule: #3a3f3b;
+  --ita-field: #7c8279;
+  --ita-tint: #262b28;
   color-scheme: dark;
 }
+:root[data-theme="dark"][data-ita-palette="claret"] {
+  --hm-primary: #e3919f;
+  --ita-on-accent: #1a0a0e;
+}
 
-[data-ita-density="compact"] { --ita-section: clamp(2.5rem, 6vw, 4.5rem); }
-.hm-section { padding-block: var(--ita-section); }
+/* The built-in theme's own names follow this palette, so every hm-* section
+   and partial it supplies is skinned without being overridden. Repeated for
+   dark because the default's dark block sets them with higher specificity. */
+:root,
+:root[data-theme="dark"] {
+  --hm-sumi: var(--hm-text);
+  --hm-sumi-soft: var(--hm-text);
+  --hm-hai: var(--hm-muted);
+  --hm-label: var(--hm-muted);
+  --hm-hair: var(--ita-rule);
+  --hm-shiro: var(--hm-surface);
+  --hm-kasumi: var(--hm-surface);
+  --hm-kinu: var(--ita-tint);
+  --hm-shu: var(--hm-primary);
+  --hm-shu-dark: var(--hm-primary);
+  --hm-focus: var(--hm-text);
+}
 
-/* ---- shell ---- */
-.ita-wrap { width: min(100% - 2 * var(--ita-gap), var(--hm-container)); margin-inline: auto; }
+[data-ita-heading="text"] { --hm-font-heading: var(--hm-font); }
 
-.ita-header { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--hm-bg) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--ita-line); }
-.ita-header__inner { display: flex; align-items: center; gap: 1.5rem; min-height: 4rem; }
-.ita-brand { display: inline-flex; align-items: center; gap: .5rem; color: var(--hm-text); text-decoration: none; font-weight: 650; letter-spacing: -.01em; }
-.ita-nav { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; margin-inline-start: auto; }
-.ita-nav a { color: var(--ita-muted); text-decoration: none; font-size: .95rem; }
-.ita-nav a:hover, .ita-nav a[aria-current="page"] { color: var(--hm-text); }
-.ita-header__end { display: flex; align-items: center; gap: .75rem; }
-.ita-mode { display: inline-grid; place-items: center; inline-size: 2.25rem; block-size: 2.25rem; border: 1px solid var(--ita-line); border-radius: 999px; background: none; color: var(--hm-text); cursor: pointer; }
-.ita-mode svg { inline-size: 1rem; block-size: 1rem; }
-.ita-sun, [data-theme="dark"] .ita-moon { display: none; }
-[data-theme="dark"] .ita-sun { display: block; }
+/* ---- base type ---- */
+body {
+  font-family: var(--hm-font);
+  font-size: 19px;
+  line-height: 1.5;
+  font-variant-numeric: oldstyle-nums proportional-nums;
+  -webkit-font-smoothing: antialiased;
+}
+img { display: block; max-width: 100%; height: auto; }
+p { margin: 0 0 .8em; }
+h1, h2, h3, h4, h5, h6 { margin: 0; font-family: var(--hm-font-heading); font-weight: 400; letter-spacing: -.005em; }
+h1 { font-size: 64px; line-height: 1.02; letter-spacing: -.01em; }
+h2 { font-size: 40px; line-height: 1.1; }
+h3 { font-size: 28px; line-height: 1.1; }
+h4 { font-size: 20px; line-height: 1.2; }
+/* Young Serif has one weight: never fake bold, never caps. */
+strong, b { font-weight: 600; }
+.ita-num, time, th, td, .ita-price { font-variant-numeric: lining-nums tabular-nums; }
 
-.ita-footer { margin-block-start: var(--ita-section); padding-block: 3rem 2rem; border-top: 1px solid var(--ita-line); color: var(--ita-muted); font-size: .9rem; }
-.ita-footer__top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2rem; }
-.ita-footer__brand { margin: 0; color: var(--hm-text); font-weight: 650; }
-.ita-footer__brand span { display: block; margin-top: .25rem; color: var(--ita-muted); font-weight: 400; }
-.ita-footer__nav { display: flex; flex-wrap: wrap; gap: 2rem 3rem; }
-.ita-footer__nav ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .4rem; }
-.ita-footer__title { margin: 0 0 .5rem; color: var(--hm-text); font-weight: 600; }
-.ita-footer a { color: inherit; text-decoration: none; }
-.ita-footer a:hover { color: var(--hm-text); }
-.ita-social { display: flex; gap: 1rem; list-style: none; padding: 0; margin: 2rem 0 0; }
-.ita-footer__legal { margin: 2rem 0 0; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { text-decoration-color: var(--hm-primary); }
+:focus-visible { outline: 2px solid var(--hm-text); outline-offset: 2px; }
+.hm-skip:focus-visible { outline-offset: -2px; }
 
-@media (max-width: 720px) {
-  .ita-header__inner { flex-wrap: wrap; padding-block: .75rem; gap: .75rem; }
-  .ita-nav { order: 3; inline-size: 100%; margin: 0; overflow-x: auto; flex-wrap: nowrap; padding-bottom: .25rem; }
-  .ita-header__end { margin-inline-start: auto; }
+/* ---- utilities ---- */
+.ita-wrap { width: 100%; max-width: var(--ita-max); margin-inline: auto; padding-inline: var(--ita-pad); }
+.ita-cap { font: 500 14px/1.3 var(--hm-font); letter-spacing: .09em; text-transform: uppercase; }
+.ita-mute { color: var(--hm-muted); }
+.ita-sr { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+hr { border: 0; border-top: 1px solid var(--ita-rule); margin: 0; }
+
+/* ---- figures: a tint box stands in when there is no picture ---- */
+figure { margin: 0; }
+figure img { inline-size: 100%; object-fit: cover; background: var(--ita-tint); }
+figcaption { margin-top: 10px; font: italic 16px/1.4 var(--hm-font); color: var(--hm-muted); }
+.ita-r32 img { aspect-ratio: 3 / 2; }
+.ita-r45 img { aspect-ratio: 4 / 5; }
+.ita-r169 img { aspect-ratio: 16 / 9; }
+.ita-r219 img { aspect-ratio: 21 / 9; }
+
+/* ---- arrows are drawn in CSS: the latin font subset has no U+2192 ---- */
+.ita-arrow::after { content: "\2192"; font-family: Georgia, serif; }
+
+/* ---- phone ---- */
+@media (max-width: 760px) {
+  body { font-size: 18px; }
+  h1 { font-size: 40px; }
+  h2 { font-size: 32px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+}
+
+@media print {
+  .ita-header, .ita-service, .ita-pbar, .ita-footer, .hm-skip, .ita-mode { display: none !important; }
+  body { background: #fff; color: #000; font-size: 12pt; }
+  a { text-decoration: none; }
 }
