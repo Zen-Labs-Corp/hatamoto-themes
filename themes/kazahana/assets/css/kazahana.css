@@ -172,7 +172,8 @@ img, svg { max-width: 100%; }
 .kz-np__left, .kz-np__right { display: flex; align-items: center; gap: 14px; min-inline-size: 0; }
 .kz-np__right { justify-content: flex-end; }
 .kz-tile { flex: none; display: grid; place-items: center; inline-size: 40px; block-size: 40px; overflow: hidden; border-radius: var(--hm-radius-sm); background: var(--kz-primary); color: var(--kz-accent-ink); font: italic 600 19px/1 var(--kz-serif); letter-spacing: -.02em; }
-.kz-tile img { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; }
+.kz-tile:has(img) { inline-size: auto; max-inline-size: 140px; background: none; }
+.kz-tile img { display: block; inline-size: auto; max-inline-size: 140px; block-size: 40px; object-fit: contain; }
 .kz-np__name { min-inline-size: 0; font: italic 560 clamp(2.25rem, 4.5vw, 4rem)/1 var(--kz-serif); font-variation-settings: "opsz" 72; letter-spacing: -.025em; text-align: center; text-wrap: balance; overflow-wrap: anywhere; color: var(--hm-text); }
 .kz-np__name i { font-style: normal; color: var(--kz-primary); }
 .kz-icon, .kz-mode { display: inline-grid; place-items: center; flex: none; inline-size: 40px; block-size: 40px; box-sizing: border-box; border: 0; border-radius: var(--hm-radius-sm); background: none; color: var(--kz-ink-2); cursor: pointer; }
@@ -529,7 +530,8 @@ mark { padding: 0 .15em; border-radius: 3px; background: color-mix(in srgb, var(
   .kz-row h2, .kz-row h3 { font-size: 20px; }
   .kz-row .kz-dek { font-size: 16px; }
   .kz-np__top { grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; padding-block: 10px; }
-  .kz-np__left .kz-icon, .kz-np__left .kz-tile, .kz-np .kz-signin { display: none; }
+  .kz-np__left .kz-icon, .kz-np__left .kz-tile:not(:has(img)), .kz-np .kz-signin { display: none; }
+  .kz-np__left .kz-tile img { max-inline-size: 72px; }
   .kz-np__name, .kz-np--inner .kz-np__name, .kz-np--bar .kz-np__name { font-size: 25px; text-align: start; font-variation-settings: "opsz" 24; letter-spacing: -.015em; }
   .kz-np__right { gap: 8px; }
   .kz-np__right .kz-btn { min-block-size: 40px; padding-inline: 14px; font-size: 14px; }

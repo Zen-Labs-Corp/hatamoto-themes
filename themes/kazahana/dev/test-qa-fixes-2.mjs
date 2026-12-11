@@ -359,6 +359,24 @@ async function rendered() {
       await ctx.close();
     }
   }
+  if (want.includes('l31')) {
+    // a wide logo (320x80) stays whole in the tile and stays visible on a phone
+    const logo = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAUAAAABQCAIAAADnUzvSAAABB0lEQVR4nO3TQQ0AIBDAsJODBmxjEA98yJImFbDP5qwNRM33AuCZgSHMwBBmYAgzMIQZGMIMDGEGhjADQ5iBIczAEGZgCDMwhBkYwgwMYQaGMANDmIEhzMAQZmAIMzCEGRjCDAxhBoYwA0OYgSHMwBBmYAgzMIQZGMIMDGEGhjADQ5iBIczAEGZgCDMwhBkYwgwMYQaGMANDmIEhzMAQZmAIMzCEGRjCDAxhBoYwA0OYgSHMwBBmYAgzMIQZGMIMDGEGhjADQ5iBIczAEGZgCDMwhBkYwgwMYQaGMANDmIEhzMAQZmAIMzCEGRjCDAxhBoYwA0OYgSHMwBBmYAgzMIQZGMIMDGEXyYg6VfwUbBwAAAAASUVORK5CYII=', 'base64');
+    for (const width of [1440, 390]) {
+      const ctx = await browser.newContext(ctxOpts(width));
+      await ctx.route(BASE + '/__logo.png', (r) => r.fulfill({ status: 200, contentType: 'image/png', body: logo }));
+      await ctx.route(BASE + '/', async (route) => {
+        const r = await route.fetch();
+        const b = (await r.text()).replace(/(<a class="kz-tile"[^>]*>)[\s\S]*?<\/a>/, '$1<img src="/__logo.png" alt="" width="40" height="40"></a>');
+        return route.fulfill({ response: r, body: b });
+      });
+      const page = await open(ctx, '/');
+      const t = await page.evaluate(() => { const i = document.querySelector('.kz-header .kz-tile img'); if (!i) return null; const b = i.getBoundingClientRect(); return { w: b.width, h: b.height, fit: getComputedStyle(i).objectFit, shown: b.width > 0, nat: i.naturalWidth }; });
+      ok(t && t.nat === 320 && t.shown && t.fit === 'contain' && t.w > 40 && t.w <= 140, `l31 @${width}: the wide logo is cropped or hidden ${JSON.stringify(t)}`);
+      ok(!(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)), `l31 @${width}: overflow with a wide logo`);
+      await ctx.close();
+    }
+  }
   await browser.close();
 }
 
