@@ -85,7 +85,7 @@ A child theme or a later variation can reuse these (all in `partials/`):
 
 ## Fonts
 
-Archivo (headings) and DM Sans (text), both SIL Open Font License 1.1, self-hosted in
+Archivo (text and headings) and IBM Plex Mono (labels), both SIL Open Font License 1.1, self-hosted in
 `assets/fonts/` with their licences. Nothing loads from another host.
 
 ## Develop

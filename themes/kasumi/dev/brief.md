@@ -21,7 +21,7 @@
   for links on the light background, lifted in dark; static fallbacks first (`#fff`, `#1a1f1c`,
   `var(--hm-primary)`) outside `@supports`.
 - **Fonts (Fontsource ids, OFL-1.1, self-hosted with `scripts/add-font.sh`, variable wght):**
-  headings `archivo` (700-800, tight tracking -0.02em, line-height 1.05); body `dm-sans`
+  headings `archivo` (700-800, tight tracking -0.02em, line-height 1.05); labels `ibm-plex-mono`
   (400/500/600). Tabular numerals (`font-variant-numeric: tabular-nums`) for times and prices.
 - **Type scale:** 0.875 / 1 / 1.125 / 1.375 / 1.75 / 2.375 / clamp(2.5rem, 6vw, 4.5rem) rem.
 - **Shape:** radius sm 8px, md 14px, lg 22px; buttons are pills (999px); cards md; photos lg.

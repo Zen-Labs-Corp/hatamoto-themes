@@ -7,11 +7,10 @@
    fonts keeps working; no request to another host (fonts live in
    assets/fonts/, added with scripts/add-font.sh). */
 
-/* ---- fonts (self-hosted, OFL-1.1, assets/fonts/*/LICENSE.txt) ---- */
-@font-face { font-family: "Archivo"; src: url("/theme/assets/fonts/archivo/archivo-latin-wght-italic.woff2") format("woff2"); font-weight: 100 900; font-style: italic; font-display: swap; }
-@font-face { font-family: "Archivo"; src: url("/theme/assets/fonts/archivo/archivo-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
-@font-face { font-family: "DM Sans"; src: url("/theme/assets/fonts/dm-sans/dm-sans-latin-wght-italic.woff2") format("woff2"); font-weight: 100 900; font-style: italic; font-display: swap; }
-@font-face { font-family: "DM Sans"; src: url("/theme/assets/fonts/dm-sans/dm-sans-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+/* Archivo (wght 100-900, wdth 62-125) and IBM Plex Mono, OFL-1.1, assets/fonts/*/LICENSE.txt */
+@font-face { font-family: "Archivo"; src: url("/theme/assets/fonts/archivo/archivo-latin-standard-normal.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-style: normal; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; src: url("/theme/assets/fonts/ibm-plex-mono/ibm-plex-mono-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; src: url("/theme/assets/fonts/ibm-plex-mono/ibm-plex-mono-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
 
 /* The owner's Theme > Colours and fonts block and the primary/secondary
    settings (printed after this file by layouts/base.html) override the
@@ -44,7 +43,8 @@
   --hm-shu: var(--hm-primary);
 
   /* ---- type ---- */
-  --hm-font: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --hm-font: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --km-mono: "IBM Plex Mono", ui-monospace, monospace;
   --hm-font-heading: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
   --km-fs-sm: .875rem;
   --km-fs-base: 1rem;
