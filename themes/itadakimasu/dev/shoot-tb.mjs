@@ -19,7 +19,7 @@ const page0 = await (await fetch(BASE + '/experiences/tasting-menu')).text();
 const photo = (page0.match(/src="(\/media\/[^"]+)"/) || [])[1] || '';
 const browser = await chromium.launch({ executablePath: process.env.CHROME || '/usr/bin/google-chrome', args: ['--no-sandbox'] });
 const problems = [];
-const noFocus = new Set(['tb_notice', 'plugin-absent', 'experience_cards', 'space_cards', 'tb_enquiry_sent', 'tb_gift_thanks']); // nothing to focus
+const noFocus = new Set(['tb_notice', 'plugin-absent', 'tb_enquiry_sent', 'tb_gift_thanks']); // nothing to focus
 
 for (const mode of ['light', 'dark']) {
   for (const w of [1440, 390]) {
@@ -48,8 +48,8 @@ for (const mode of ['light', 'dark']) {
           ring = await page.evaluate(() => {
             const a = document.activeElement;
             if (!a || !a.closest('main')) return null;
-            const s = getComputedStyle(a);
-            return s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) > 0;
+            // a hidden radio shows its ring on the tile (label) around it
+            return [a, a.closest('label')].some((el) => { if (!el) return false; const s = getComputedStyle(el); return s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) > 0; });
           });
         }
         if (ring !== true) problems.push(`${where}: no visible focus outline in main`);

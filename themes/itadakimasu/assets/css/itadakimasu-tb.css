@@ -1,0 +1,297 @@
+/* Itadakimasu: the table-booking plugin's sections and partials. The plugin
+   prints its own markup (class prefix tb-, state classes tb-is-soldout and
+   tb-is-held) inside the engine's section wrapper, so everything here hangs on
+   `.hm-section--<type>` or `.tb-*` and styles bare form controls by element.
+   Layout rules stay inside a plugin section. Colour only through the tokens;
+   status is always a word as well (closed, full, held, sold out). */
+
+/* ---- the plugin's wrappers: a width, a rhythm, and nothing when empty ---- */
+.hm-section:is(.hm-section--booking_widget, .hm-section--menu_board, .hm-section--experience_cards, .hm-section--space_cards, .hm-section--giftcard_cta, .hm-section--tb_slots, .hm-section--tb_details, .hm-section--tb_confirmed, .hm-section--tb_manage, .hm-section--tb_enquiry, .hm-section--tb_enquiry_sent, .hm-section--tb_gift_buy, .hm-section--tb_gift_thanks, .hm-section--tb_gift_balance, .hm-section--tb_gift_card, .hm-section--tb_notice) {
+  box-sizing: border-box; width: 100%; max-width: var(--ita-max); margin-inline: auto; padding-inline: var(--ita-pad);
+}
+.hm-section:is(.hm-section--booking_widget, .hm-section--menu_board, .hm-section--experience_cards, .hm-section--space_cards, .hm-section--giftcard_cta, .hm-section--tb_slots, .hm-section--tb_details, .hm-section--tb_confirmed, .hm-section--tb_manage, .hm-section--tb_enquiry, .hm-section--tb_enquiry_sent, .hm-section--tb_gift_buy, .hm-section--tb_gift_thanks, .hm-section--tb_gift_balance, .hm-section--tb_gift_card, .hm-section--tb_notice):not(:has(*)) { display: none; }
+.hm-section:is(.hm-section--tb_slots, .hm-section--tb_details, .hm-section--tb_confirmed, .hm-section--tb_manage, .hm-section--tb_enquiry, .hm-section--tb_enquiry_sent, .hm-section--tb_gift_buy, .hm-section--tb_gift_thanks, .hm-section--tb_gift_balance, .hm-section--tb_gift_card) { padding-block: 32px 96px; border-bottom: 0; }
+.hm-section:is(.hm-section--booking_widget, .hm-section--tb_notice) { padding-block: 40px; }
+.hm-section:is(.hm-section--menu_board, .hm-section--experience_cards, .hm-section--space_cards) { padding-block: 24px 96px; }
+.hm-section--giftcard_cta { padding-block: 72px; }
+.hm-section [class^="tb-"] { box-sizing: border-box; }
+
+/* ---- labels and small text ---- */
+.hm-section .tb-label, .hm-section .tb-field > span, .hm-section .tb-notice h4, .hm-section .tb-notes h4, .hm-section .tb-cap { font: 500 14px/1.3 var(--hm-font); letter-spacing: .09em; text-transform: uppercase; }
+.hm-section .tb-label, .hm-section .tb-field > span, .hm-section .tb-cap { color: var(--hm-muted); }
+.hm-section .tb-intro, .hm-section .tb-hint, .hm-section .tb-sub { color: var(--hm-muted); }
+.hm-section .tb-hint, .hm-section .tb-pay-note { margin: 10px 0 0; font-size: 16px; font-style: italic; color: var(--hm-muted); }
+.hm-section .tb-lede { max-width: 34ch; margin: 24px 0 0; font-size: 21px; line-height: 1.4; }
+.hm-section .tb-intro { margin: 0 0 24px; max-width: 62ch; }
+.hm-section .tb-terms { margin: 14px 0 0; font-size: 16px; font-style: italic; color: var(--hm-muted); }
+.hm-section .tb-terms b { font-style: normal; font-weight: 600; color: var(--hm-text); }
+.hm-section .tb-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 28px 0 0; }
+.hm-section .tb-quote { font-size: 22px; font-style: italic; }
+.hm-section .tb-ref { font-family: var(--hm-font-heading); font-size: 26px; letter-spacing: .04em; }
+
+/* ---- buttons (also the book_button and enquire_button partials) ---- */
+.tb-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 24px; box-sizing: border-box; border: 1px solid var(--hm-primary); border-radius: var(--hm-radius-sm); background: var(--hm-primary); color: var(--ita-on-accent); font: 500 18px/1 var(--hm-font); letter-spacing: .02em; text-decoration: none; cursor: pointer; }
+.tb-btn:hover { filter: brightness(1.08); text-decoration: none; }
+.tb-btn--line { background: transparent; border-color: var(--hm-text); color: var(--hm-text); }
+.tb-btn--line:hover { filter: none; background: var(--hm-surface); }
+.tb-btn--ink { background: var(--hm-text); border-color: var(--hm-text); color: var(--hm-bg); }
+.tb-btn--wide { width: 100%; }
+.tb-btn--arrow::after, .hm-section .tb-arrow::after { content: "\2192"; font-family: Georgia, serif; }
+.hm-section .tb-arrow { text-decoration-thickness: 1px; }
+
+/* ---- form controls: bare elements and tb-field alike ---- */
+.hm-section :is(input:not([type=radio], [type=checkbox], [type=hidden]), select, textarea) {
+  box-sizing: border-box; width: 100%; min-height: 50px; padding: 10px 14px; border: 1px solid var(--ita-field); border-radius: var(--hm-radius-sm);
+  background: var(--hm-bg); color: var(--hm-text); font: 400 18px/1.3 var(--hm-font); accent-color: var(--hm-text);
+}
+.hm-section textarea { min-height: 96px; resize: vertical; }
+.hm-section :is(input, select, textarea):focus-visible { outline: 2px solid var(--hm-text); outline-offset: 1px; }
+.hm-section [aria-invalid="true"], .hm-section .tb-is-error :is(input, select, textarea) { border: 2px solid var(--hm-primary); }
+.hm-section .tb-error { font-size: 16px; font-weight: 600; color: var(--hm-primary); }
+.hm-section .tb-error::before { content: "Error: "; }
+.hm-section .tb-field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.hm-section .tb-fields { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+.hm-section .tb-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 16px; }
+.hm-section .tb-form .tb-field--full, .hm-section .tb-form > .tb-hint { grid-column: 1 / -1; }
+.hm-section .tb-form .tb-hint { margin: -6px 0 0; }
+.hm-section .tb-check { display: flex; align-items: flex-start; gap: 12px; min-height: 44px; font-size: 17px; }
+.hm-section .tb-check input { flex: none; inline-size: 22px; block-size: 22px; margin: 3px 0 0; accent-color: var(--hm-text); }
+.hm-section .tb-code-input { font-family: var(--hm-font-heading); letter-spacing: .06em; font-variant-numeric: lining-nums; }
+
+/* ---- the choosers: radios hidden inside their own tile, tile shows state ---- */
+.hm-section :is(.tb-date, .tb-time, .tb-seg label, .tb-amounts label) { position: relative; cursor: pointer; }
+.hm-section :is(.tb-date, .tb-time, .tb-seg label, .tb-amounts label) > input { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; min-height: 0; margin: 0; opacity: 0; cursor: inherit; }
+.hm-section :is(.tb-date, .tb-time, .tb-seg label, .tb-amounts label):has(input:focus-visible) { outline: 2px solid var(--hm-text); outline-offset: 2px; }
+.hm-section .tb-q { min-width: 0; margin: 34px 0 0; padding: 0; border: 0; }
+.hm-section .tb-q > .tb-label, .hm-section legend.tb-label { display: block; margin: 0 0 12px; padding: 0; }
+.hm-section .tb-q > p:has(.tb-btn) { margin-top: 12px; }
+.hm-section .tb-q + .tb-form { margin-top: 34px; }
+.hm-section .tb-q--row { display: flex; flex-wrap: wrap; gap: 28px 40px; }
+.hm-section .tb-q--row > * { min-width: 0; }
+.hm-section .tb-q--row > div > .tb-label { display: block; margin-bottom: 12px; }
+.hm-section .tb-seg-wrap { min-width: 0; margin: 0; padding: 0; border: 0; }
+
+.hm-section .tb-dates { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(58px, 1fr); gap: 6px; overflow-x: auto; padding: 3px; margin: -3px; }
+.hm-section .tb-date { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 64px; padding: 6px 4px; border: 1px solid var(--ita-field); background: var(--hm-surface); text-align: center; }
+.hm-section .tb-date b { font: 500 22px/1.1 var(--hm-font); font-variant-numeric: lining-nums; }
+.hm-section .tb-date span { font-size: 15px; color: var(--hm-muted); }
+.hm-section .tb-date em { font-size: 14px; font-style: normal; }
+.hm-section .tb-date:has(input:checked) { background: var(--hm-text); border-color: var(--hm-text); color: var(--hm-bg); }
+.hm-section .tb-date:has(input:checked) span { color: inherit; }
+
+.hm-section .tb-times { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+.hm-section .tb-time { display: flex; align-items: center; justify-content: center; min-height: 48px; border: 1px solid var(--ita-field); background: var(--hm-surface); font: 500 18px/1 var(--hm-font); font-variant-numeric: lining-nums tabular-nums; }
+.hm-section .tb-time:has(input:checked) { background: var(--hm-primary); border-color: var(--hm-primary); color: var(--ita-on-accent); }
+.hm-section .tb-slots h4 { margin: 0 0 14px; font-size: 20px; }
+.hm-section .tb-is-soldout:is(.tb-date, .tb-time) { background: transparent; border-color: var(--ita-rule); color: var(--hm-muted); text-decoration: line-through; text-decoration-thickness: 1px; cursor: default; }
+.hm-section .tb-is-soldout em { text-decoration: none; display: block; }
+.hm-section .tb-is-held:is(.tb-time) { background: transparent; border-style: dashed; color: var(--hm-muted); cursor: default; flex-direction: column; gap: 2px; font-size: 17px; }
+.hm-section .tb-is-held:is(.tb-time)::after { content: "held"; font: italic 400 13px/1 var(--hm-font); }
+
+.hm-section .tb-stepper { display: inline-flex; align-items: center; border: 1px solid var(--ita-field); background: var(--hm-surface); }
+.hm-section .tb-stepper :is(button, output) { display: flex; align-items: center; justify-content: center; min-inline-size: 52px; min-block-size: 52px; font: 400 22px/1 var(--hm-font); font-variant-numeric: lining-nums; }
+.hm-section .tb-stepper button { padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
+.hm-section .tb-stepper output { min-inline-size: 64px; border-inline: 1px solid var(--ita-field); font-weight: 500; }
+.hm-section .tb-seg { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--ita-field); }
+.hm-section .tb-seg label { display: flex; align-items: center; min-height: 48px; padding: 0 20px; background: var(--hm-surface); font-size: 18px; }
+.hm-section .tb-seg label + label { border-inline-start: 1px solid var(--ita-field); }
+.hm-section .tb-seg label:has(input:checked) { background: var(--hm-text); color: var(--hm-bg); }
+
+/* ---- steps ---- */
+.hm-section .tb-steps { display: flex; margin: 0 0 32px; padding: 0; border-bottom: 1px solid var(--ita-rule); list-style: none; font-size: 17px; overflow-x: auto; overflow-y: hidden; }
+.hm-section .tb-steps li { flex: none; margin-right: 32px; padding: 12px 0; color: var(--hm-muted); white-space: nowrap; }
+.hm-section .tb-steps li:last-child { margin-right: 0; }
+.hm-section .tb-steps b { margin-right: 6px; font: 400 17px/1 var(--hm-font-heading); }
+.hm-section .tb-steps [aria-current="step"] { box-shadow: inset 0 -2px 0 var(--hm-text); color: var(--hm-text); }
+.hm-section .tb-steps .tb-is-done { color: var(--hm-text); }
+.hm-section .tb-steps .tb-is-done::after { content: " \2713"; font-family: Georgia, serif; }
+
+/* ---- the flow page: steps and form on the left, the chit on the right ---- */
+.hm-section .tb-flow { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 72px; align-items: start; }
+.hm-section .tb-main, .hm-section .tb-aside { min-width: 0; }
+.hm-section .tb-aside-note { margin: 28px 0 0; padding-left: 16px; border-left: 2px solid var(--hm-primary); font-size: 17px; }
+.hm-section .tb-notes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 36px; border-top: 1px solid var(--hm-text); border-bottom: 1px solid var(--ita-rule); }
+.hm-section .tb-notes > div { padding: 22px 28px 22px 0; }
+.hm-section .tb-notes > div + div { padding-left: 28px; border-left: 1px solid var(--ita-rule); }
+.hm-section .tb-notes h4 { margin: 0 0 8px; font-family: var(--hm-font); }
+.hm-section .tb-notes p { margin: 0; font-size: 17px; }
+
+/* ---- the chit: a slip with scalloped top and bottom edges ---- */
+.hm-section .tb-chit { position: relative; max-width: 440px; padding: 34px 30px 30px; border-inline: 1px solid var(--ita-rule); background: var(--hm-surface); }
+.hm-section .tb-chit::before, .hm-section .tb-chit::after { content: ""; position: absolute; left: -1px; right: -1px; height: 12px; background: radial-gradient(circle at 8px 0, transparent 6px, var(--hm-surface) 6.5px) repeat-x; background-size: 16px 12px; }
+.hm-section .tb-chit::before { top: -12px; transform: scaleY(-1); }
+.hm-section .tb-chit::after { bottom: -12px; }
+.hm-section .tb-chit__who { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 16px; padding-bottom: 10px; border-bottom: 1px solid var(--hm-text); font-size: 16px; }
+.hm-section .tb-chit__who b { font: 400 20px/1.2 var(--hm-font-heading); }
+.hm-section .tb-chit__big { margin: 4px 0 10px; font: 400 40px/1.05 var(--hm-font-heading); font-variant-numeric: lining-nums; }
+.hm-section .tb-chit dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 18px; margin: 14px 0; font-size: 18px; }
+.hm-section .tb-chit dt { color: var(--hm-muted); }
+.hm-section .tb-chit dd { margin: 0; text-align: right; font-variant-numeric: lining-nums tabular-nums; overflow-wrap: anywhere; }
+.hm-section .tb-chit .tb-terms { padding-top: 12px; border-top: 1px dotted var(--hm-text); }
+.hm-section .tb-chit .tb-btn { margin-top: 8px; }
+.hm-section .tb-acts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.hm-section .tb-totals { margin: 18px 0 0; font-size: 18px; font-variant-numeric: lining-nums tabular-nums; }
+.hm-section .tb-totals > * { display: flex; justify-content: space-between; margin: 0; padding: 8px 0; border-bottom: 1px solid var(--ita-rule); }
+.hm-section .tb-totals .tb-grand { border-top: 1px solid var(--hm-text); border-bottom: 0; padding-top: 12px; font-size: 22px; font-weight: 600; }
+
+/* ---- booking box ---- */
+.hm-section .tb-bbox { max-width: 560px; padding: 28px; border: 1px solid var(--ita-rule); background: var(--hm-surface); }
+.hm-section .tb-bbox__title { margin: 0 0 18px; font-size: 28px; }
+.hm-section .tb-bbox .tb-terms { margin-top: 14px; }
+.hm-section .tb-bbox--small { max-width: none; padding: 20px; }
+.hm-section .tb-bbox--small .tb-bbox__title { margin-bottom: 8px; font-size: 24px; }
+.hm-section .tb-bbox--small .tb-btn { margin-top: 16px; }
+
+/* ---- menu board ---- */
+.hm-section .tb-tabs { display: flex; border-bottom: 1px solid var(--ita-rule); overflow-x: auto; }
+.hm-section .tb-tabs a { flex: none; padding: 14px 22px; border-bottom: 2px solid transparent; font-size: 19px; text-decoration: none; white-space: nowrap; }
+.hm-section .tb-tabs a[aria-current] { border-bottom-color: var(--hm-text); font-weight: 500; }
+.hm-section .tb-tabs a:hover { background: var(--hm-surface); }
+.hm-section .tb-tabs small { margin-left: 6px; font-size: 15px; font-style: italic; color: var(--hm-muted); }
+.hm-section .tb-filter { position: absolute; opacity: 0; pointer-events: none; }
+.hm-section .tb-diet { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 24px 0 8px; }
+.hm-section .tb-diet .tb-label { margin-right: 8px; }
+.hm-section .tb-diet label { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--ita-field); border-radius: var(--hm-radius-sm); background: var(--hm-surface); font-size: 17px; cursor: pointer; }
+.hm-section .tb-filter:nth-of-type(1):checked ~ .tb-diet label:nth-of-type(1),
+.hm-section .tb-filter:nth-of-type(2):checked ~ .tb-diet label:nth-of-type(2),
+.hm-section .tb-filter:nth-of-type(3):checked ~ .tb-diet label:nth-of-type(3),
+.hm-section .tb-filter:nth-of-type(4):checked ~ .tb-diet label:nth-of-type(4),
+.hm-section .tb-filter:nth-of-type(5):checked ~ .tb-diet label:nth-of-type(5),
+.hm-section .tb-filter:nth-of-type(6):checked ~ .tb-diet label:nth-of-type(6) { background: var(--hm-text); border-color: var(--hm-text); color: var(--hm-bg); }
+.hm-section .tb-filter:nth-of-type(1):focus-visible ~ .tb-diet label:nth-of-type(1),
+.hm-section .tb-filter:nth-of-type(2):focus-visible ~ .tb-diet label:nth-of-type(2),
+.hm-section .tb-filter:nth-of-type(3):focus-visible ~ .tb-diet label:nth-of-type(3),
+.hm-section .tb-filter:nth-of-type(4):focus-visible ~ .tb-diet label:nth-of-type(4),
+.hm-section .tb-filter:nth-of-type(5):focus-visible ~ .tb-diet label:nth-of-type(5),
+.hm-section .tb-filter:nth-of-type(6):focus-visible ~ .tb-diet label:nth-of-type(6) { outline: 2px solid var(--hm-text); outline-offset: 2px; }
+.hm-section .tb-filter[value="vegan"]:checked ~ .tb-board__grid .tb-dish:not(.tb-diet-vegan),
+.hm-section .tb-filter[value="vegetarian"]:checked ~ .tb-board__grid .tb-dish:not(.tb-diet-vegetarian, .tb-diet-vegan),
+.hm-section .tb-filter[value="gluten_free"]:checked ~ .tb-board__grid .tb-dish:not(.tb-diet-gluten_free),
+.hm-section .tb-filter[value="vegan"]:checked ~ .tb-board__grid .tb-group:not(:has(.tb-diet-vegan)),
+.hm-section .tb-filter[value="vegetarian"]:checked ~ .tb-board__grid .tb-group:not(:has(.tb-diet-vegetarian, .tb-diet-vegan)),
+.hm-section .tb-filter[value="gluten_free"]:checked ~ .tb-board__grid .tb-group:not(:has(.tb-diet-gluten_free)) { display: none; }
+.hm-section .tb-board__grid { display: grid; grid-template-columns: minmax(0, 680px) minmax(0, 1fr); gap: 72px; align-items: start; padding-top: 16px; }
+.hm-section .tb-board__side { position: sticky; top: 24px; display: flex; flex-direction: column; gap: 28px; }
+.hm-section .tb-card { padding: 40px 48px 36px; border: 1px solid var(--ita-rule); background: var(--hm-surface); }
+.hm-section .tb-card__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 16px; padding-bottom: 14px; border-bottom: 1px solid var(--hm-text); }
+.hm-section .tb-card__head h2 { font-size: 40px; line-height: 1; }
+.hm-section .tb-stamp { margin: 0; font-size: 16px; font-style: italic; color: var(--hm-muted); text-align: right; }
+.hm-section .tb-stamp b { font-style: normal; font-weight: 600; color: var(--hm-primary); }
+[data-ita-stamp="hide"] .hm-section .tb-stamp { display: none; }
+.hm-section .tb-group { margin-top: 28px; }
+.hm-section .tb-group h3 { margin-bottom: 6px; font-size: 28px; line-height: 1.1; }
+.hm-section .tb-group h3 .tb-cap { margin-left: 10px; vertical-align: 4px; }
+.hm-section .tb-dish { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 24px; padding: 12px 0; border-bottom: 1px dotted var(--ita-rule); }
+.hm-section .tb-dish:last-child { border-bottom: 0; }
+.hm-section .tb-dish p { margin: 0; }
+.hm-section .tb-dish__name, .hm-section .tb-dish__price { font-size: 21px; font-weight: 500; line-height: 1.25; }
+.hm-section .tb-dish__price { text-align: right; font-variant-numeric: lining-nums tabular-nums; }
+.hm-section .tb-dish__note { grid-column: 1; margin-top: 2px; font-size: 17px; font-style: italic; line-height: 1.35; color: var(--hm-muted); }
+.hm-section .tb-dish__tags { grid-column: 1 / -1; margin-top: 4px; font-size: 15px; color: var(--hm-muted); }
+.hm-section .tb-dish__tags abbr { margin-right: 8px; font-weight: 600; letter-spacing: .08em; text-decoration: none; color: var(--hm-text); }
+.hm-section .tb-dish.tb-is-soldout .tb-dish__name { text-decoration: line-through; text-decoration-thickness: 1px; color: var(--hm-muted); }
+.hm-section .tb-dish.tb-is-soldout .tb-dish__price { font: 500 14px/1.9 var(--hm-font); letter-spacing: .09em; text-transform: uppercase; color: var(--hm-primary); }
+[data-ita-soldout="hide"] .hm-section .tb-dish.tb-is-soldout { display: none; }
+.hm-section .tb-card__foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px; margin-top: 26px; font-size: 16px; }
+.hm-section .tb-card__foot span { font-style: italic; color: var(--hm-muted); }
+.hm-section .tb-notice { padding: 20px 24px; border: 3px double var(--hm-text); background: var(--hm-surface); font-size: 17px; }
+.hm-section .tb-notice h4 { margin: 0 0 8px; font-family: var(--hm-font); }
+.hm-section .tb-notice p { margin: 0 0 8px; }
+.hm-section .tb-notice > :last-child { margin-bottom: 0; }
+.hm-section .tb-notice--inline { margin-top: 34px; }
+.hm-section .tb-checked { font-style: italic; color: var(--hm-muted); }
+.hm-section .tb-key { margin: 10px 0 0; padding: 0; columns: 2; column-gap: 20px; list-style: none; font-size: 16px; }
+.hm-section .tb-key li { break-inside: avoid; padding: 2px 0; }
+.hm-section .tb-key b { display: inline-block; min-width: 30px; font-weight: 600; letter-spacing: .06em; }
+
+/* ---- experiences and private rooms ---- */
+.hm-section .tb-xrow { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(0, 3fr); gap: 40px; align-items: start; padding: 36px 0; border-top: 1px solid var(--ita-rule); }
+.hm-section .tb-xrow:last-child { border-bottom: 1px solid var(--ita-rule); }
+.hm-section .tb-xrow h3 { margin-bottom: 10px; font-size: 32px; line-height: 1.1; }
+.hm-section .tb-xrow p { margin: 0; }
+.hm-section .tb-xrow ul { margin: 12px 0 0; padding: 0; list-style: none; font-size: 17px; }
+.hm-section .tb-xrow li { padding: 3px 0; }
+.hm-section .tb-xrow li::before { content: "\2014\00a0"; color: var(--hm-muted); }
+.hm-section .tb-xrow figure, .hm-section .tb-space figure { margin: 0; min-width: 0; }
+.hm-section :is(.tb-xrow, .tb-space) figure img { display: block; inline-size: 100%; aspect-ratio: 3 / 2; object-fit: cover; background: var(--ita-tint); }
+.hm-section .tb-xrow .tb-price, .hm-section .tb-price { margin: 0 0 24px; font: 400 32px/1 var(--hm-font-heading); font-variant-numeric: lining-nums; }
+.hm-section .tb-price small { display: block; margin-top: 8px; font: italic 400 16px/1.3 var(--hm-font); color: var(--hm-muted); }
+.hm-section .tb-space { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 64px; align-items: start; }
+.hm-section .tb-space + .tb-space { margin-top: 64px; padding-top: 64px; border-top: 1px solid var(--ita-rule); }
+.hm-section .tb-space h2 { font-size: 40px; }
+.hm-section .tb-space .tb-sub { margin: 8px 0 24px; font-style: italic; }
+.hm-section .tb-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); margin: 0 0 24px; border-top: 1px solid var(--hm-text); }
+.hm-section .tb-facts > div { padding: 16px 12px 18px 0; border-bottom: 1px solid var(--ita-rule); }
+.hm-section .tb-facts > div + div { padding-left: 20px; border-left: 1px solid var(--ita-rule); }
+.hm-section .tb-facts dt { font: 500 14px/1.2 var(--hm-font); letter-spacing: .09em; text-transform: uppercase; color: var(--hm-muted); }
+.hm-section .tb-facts dd { margin: 6px 0 0; font: 400 34px/1 var(--hm-font-heading); font-variant-numeric: lining-nums; }
+
+/* ---- gift cards ---- */
+.hm-section .tb-giftcta { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 64px; align-items: center; }
+.hm-section .tb-giftcta h2 { margin-bottom: 16px; }
+.hm-section .tb-amounts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 24px 0 0; padding: 0; list-style: none; }
+.hm-section .tb-q .tb-amounts { margin-top: 0; }
+.hm-section .tb-amounts > * { display: flex; align-items: center; justify-content: center; min-height: 64px; border: 1px solid var(--ita-field); background: var(--hm-surface); font: 400 26px/1 var(--hm-font-heading); font-variant-numeric: lining-nums; }
+.hm-section .tb-amounts label span { pointer-events: none; }
+.hm-section .tb-amounts > label:has(input:checked) { background: var(--hm-text); border-color: var(--hm-text); color: var(--hm-bg); }
+.hm-section .tb-amounts .tb-amounts__other, .hm-section .tb-amounts > li:last-child { font: 400 19px/1 var(--hm-font); }
+.hm-section .tb-gift { max-width: 520px; }
+.hm-section .tb-gift .tb-chit__big { font-size: 72px; }
+.hm-section .tb-code { margin: 16px 0; padding: 12px 16px; border: 1px dashed var(--hm-text); font: 400 30px/1.2 var(--hm-font-heading); letter-spacing: .06em; text-align: center; font-variant-numeric: lining-nums; overflow-wrap: anywhere; }
+.hm-section .tb-giftpage { display: grid; justify-items: center; gap: 28px; padding-top: 24px; }
+.hm-section .tb-giftpage > * { min-width: 0; margin: 0; }
+.hm-section .tb-giftpage .tb-gift { width: 100%; }
+.hm-section .tb-giftpage .tb-gift .tb-chit__big { font-size: 88px; }
+.hm-section .tb-giftpage__foot { display: flex; align-items: center; gap: 20px; }
+.hm-section .tb-giftpage__foot .tb-terms { margin: 0; padding: 0; border: 0; }
+.hm-section .tb-qr { flex: none; inline-size: 112px; block-size: 112px; border: 6px solid var(--hm-surface); outline: 1px solid var(--hm-text); background: conic-gradient(from 90deg at 30% 30%, var(--hm-text) 25%, transparent 0) 0 0 / 28px 28px, repeating-linear-gradient(90deg, var(--hm-text) 0 7px, transparent 7px 14px), var(--hm-surface); }
+
+/* ---- 1080 and down ---- */
+@media (max-width: 1080px) {
+  .hm-section .tb-flow, .hm-section .tb-board__grid { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .hm-section .tb-board__side { position: static; }
+  .hm-section .tb-chit { max-width: 520px; }
+}
+
+/* ---- phone ---- */
+@media (max-width: 760px) {
+  .hm-section:is(.hm-section--tb_slots, .hm-section--tb_details, .hm-section--tb_confirmed, .hm-section--tb_manage, .hm-section--tb_enquiry, .hm-section--tb_enquiry_sent, .hm-section--tb_gift_buy, .hm-section--tb_gift_thanks, .hm-section--tb_gift_balance, .hm-section--tb_gift_card) { padding-block: 24px 56px; }
+  .hm-section:is(.hm-section--menu_board, .hm-section--experience_cards, .hm-section--space_cards) { padding-block: 16px 56px; }
+  .hm-section--giftcard_cta { padding-block: 48px; }
+  .hm-section .tb-lede { font-size: 19px; }
+  .hm-section .tb-bbox { padding: 20px; }
+  .hm-section .tb-fields { grid-template-columns: 1fr 1fr; }
+  .hm-section .tb-fields .tb-field:first-child { grid-column: 1 / -1; }
+  .hm-section .tb-form { grid-template-columns: minmax(0, 1fr); }
+  .hm-section .tb-times { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .hm-section .tb-notes { grid-template-columns: minmax(0, 1fr); }
+  .hm-section .tb-notes > div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--ita-rule); }
+  .hm-section .tb-chit { max-width: none; padding: 30px 22px 26px; }
+  .hm-section .tb-chit__big { font-size: 34px; }
+  .hm-section .tb-gift .tb-chit__big { font-size: 56px; }
+  .hm-section .tb-giftpage .tb-gift .tb-chit__big { font-size: 64px; }
+  .hm-section .tb-code { font-size: 24px; letter-spacing: .03em; }
+  .hm-section .tb-giftpage__foot { flex-direction: column; align-items: flex-start; }
+  .hm-section .tb-card { margin-inline: calc(var(--ita-pad) * -1); padding: 24px 20px 22px; border-inline: 0; }
+  .hm-section .tb-card__head { flex-direction: column; align-items: flex-start; }
+  .hm-section .tb-card__head h2 { font-size: 34px; }
+  .hm-section .tb-stamp { text-align: left; }
+  .hm-section .tb-dish__name, .hm-section .tb-dish__price { font-size: 19px; }
+  .hm-section .tb-tabs { margin-inline: calc(var(--ita-pad) * -1); padding-inline: var(--ita-pad); }
+  .hm-section .tb-tabs a { padding: 14px 16px; font-size: 18px; }
+  .hm-section .tb-xrow, .hm-section .tb-space, .hm-section .tb-giftcta { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .hm-section .tb-xrow { padding: 28px 0; }
+  .hm-section .tb-xrow h3 { font-size: 28px; }
+  .hm-section .tb-space h2 { font-size: 32px; }
+  .hm-section .tb-amounts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hm-section .tb-facts dd { font-size: 28px; }
+}
+
+/* ---- print: the slip and the card print as they look ---- */
+@media print {
+  .hm-section :is(.tb-btn, .tb-steps, .tb-aside-note, .tb-tabs, .tb-diet, .tb-bbox, .tb-acts, .tb-actions) { display: none !important; }
+  .hm-section .tb-chit { max-width: none; border-color: currentColor; background: none; }
+  .hm-section .tb-chit::before, .hm-section .tb-chit::after { display: none; }
+  .hm-section .tb-flow, .hm-section .tb-board__grid { display: block; }
+  .hm-section .tb-card { border: 0; padding: 0; background: none; }
+}
