@@ -1,0 +1,133 @@
+{{/* The gate at the cut: plan picker when core sends plans, the plain 1.3.0 card otherwise. The first region (CONTRACT) is the only place that reads core gate data (.Content keys other than level, and the plan maps); everything after it gets normalised values. Keys: THEMES.md, Gated entries and the cut. Prices are core's display strings in major units (monthly_major, yearly_major, yearly_per_month_major); the minor-unit keys monthly and yearly are never read, and nothing here does arithmetic on money. */}}
+
+{{/* ==== CONTRACT region start ==== */}}
+{{/* kz-gate: dot is the section context. Picker when the level is not members and some plan has id, name and free false; otherwise the 1.3.0 card. */}}
+{{define "kz-gate" -}}
+{{- $p := "" -}}{{with .Page}}{{with .Path}}{{$p = .}}{{end}}{{end -}}
+{{- $lvl := "" -}}{{$plans := list -}}{{$min := 0 -}}{{$co := "" -}}{{$su := "" -}}{{$cur := "" -}}{{$in := false -}}
+{{- with .Content}}
+  {{- with .level}}{{$lvl = printf "%v" .}}{{end -}}
+  {{- with .plans}}{{if eq (printf "%T" .) "[]interface {}"}}{{$plans = .}}{{end}}{{end -}}
+  {{- with .remainder_minutes}}{{$min = atoi (printf "%v" .)}}{{end -}}
+  {{- with .checkout_action}}{{$v := printf "%v" .}}{{if hasPrefix $v "/p/"}}{{with cta $v}}{{$co = .}}{{end}}{{end}}{{end -}}
+  {{- with .signup_action}}{{$v := printf "%v" .}}{{if hasPrefix $v "/p/"}}{{with cta $v}}{{$su = .}}{{end}}{{end}}{{end -}}
+  {{- if eq (printf "%v" .signed_in) "true"}}{{$in = true}}{{end -}}
+  {{- with .viewer_plan}}{{$cur = printf "%v" .}}{{$in = true}}{{end -}}
+{{- end -}}
+{{- $r1 := -1 -}}{{$r2 := -1 -}}{{$r3 := -1 -}}{{$hasFree := false -}}{{$both := false -}}{{$anyM := false -}}{{$anyY := false -}}
+{{- range $i, $pl := $plans -}}
+  {{- if eq (printf "%T" $pl) "map[string]interface {}" -}}
+    {{- $id := "" -}}{{$name := "" -}}{{$free := false -}}{{$rec := false -}}{{$pm := false -}}{{$py := false -}}
+    {{- with $pl.id}}{{$id = printf "%v" .}}{{end -}}
+    {{- with $pl.name}}{{$name = printf "%v" .}}{{end -}}
+    {{- if eq (printf "%v" $pl.free) "true"}}{{$free = true}}{{end -}}
+    {{- if eq (printf "%v" $pl.recommended) "true"}}{{$rec = true}}{{end -}}
+    {{- with $pl.monthly_major}}{{$pm = true}}{{end -}}
+    {{- with $pl.yearly_major}}{{$py = true}}{{end -}}
+    {{- if and $id $name -}}
+      {{- if $free}}{{$hasFree = true}}
+      {{- else -}}
+        {{- if lt $r3 0}}{{$r3 = $i}}{{end -}}
+        {{- if ne $id $cur}}{{if lt $r2 0}}{{$r2 = $i}}{{end}}{{if and $rec (lt $r1 0)}}{{$r1 = $i}}{{end}}{{end -}}
+        {{- if $pm}}{{$anyM = true}}{{end}}{{if $py}}{{$anyY = true}}{{end}}{{if and $pm $py}}{{$both = true}}{{end -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- $sel := $r1 -}}{{if lt $sel 0}}{{$sel = $r2}}{{end}}{{if lt $sel 0}}{{$sel = $r3}}{{end -}}
+{{- $m := eq $lvl "members" -}}
+{{- if and (not $m) (ge $sel 0) -}}
+  {{- $g := dict "Path" $p "Plans" $plans "Rec" $sel "Min" $min "Checkout" $co "Signup" $su "In" $in "Cur" $cur "HasFree" $hasFree "Both" $both "AnyM" $anyM "AnyY" $anyY -}}
+  {{- template "kz-gate-head" (dict "G" $g "N" $sel "P" (index $plans $sel)) -}}
+{{- else -}}
+  {{- template "kz-gate-basic" (dict "Path" $p "Members" $m) -}}
+{{- end -}}
+{{- end}}
+
+{{/* kz-gate-head: dict "G" picker dict, "N" index and "P" raw plan of the pre-selected plan. Reads its name for the cut label and the heading, then prints the picker. */}}
+{{define "kz-gate-head" -}}
+{{- $name := "" -}}{{with .P.name}}{{$name = printf "%v" .}}{{end -}}
+{{- template "kz-gate-picker" (dict "G" .G "Name" $name) -}}
+{{- end}}
+
+{{/* kz-gate-plan: dict "P" raw plan, "N" 0-based index, "G" picker dict. Reads only: id, name (string), free, recommended (bool), trial_days (int), features (list of strings), summary (string), currency (ISO code), monthly_major, yearly_major, yearly_per_month_major (major-unit strings), yearly_months_free (int). Never the minor-unit keys monthly and yearly. */}}
+{{define "kz-gate-plan" -}}
+{{- $pl := .P -}}{{$id := "" -}}{{$name := "" -}}{{$free := false -}}{{$tr := 0 -}}{{$feat := list -}}{{$sum := "" -}}{{$ccy := "" -}}{{$m := "" -}}{{$y := "" -}}{{$ppm := "" -}}{{$mfree := 0 -}}
+{{- if eq (printf "%T" $pl) "map[string]interface {}" -}}
+  {{- with $pl.id}}{{$id = printf "%v" .}}{{end -}}
+  {{- with $pl.name}}{{$name = printf "%v" .}}{{end -}}
+  {{- if eq (printf "%v" $pl.free) "true"}}{{$free = true}}{{end -}}
+  {{- with $pl.trial_days}}{{$tr = atoi (printf "%v" .)}}{{end -}}
+  {{- with $pl.features}}{{if eq (printf "%T" .) "[]interface {}"}}{{$feat = .}}{{end}}{{end -}}
+  {{- with $pl.summary}}{{$sum = printf "%v" .}}{{end -}}
+  {{- with $pl.currency}}{{$ccy = printf "%v" .}}{{end -}}
+  {{- with $pl.monthly_major}}{{$m = printf "%v" .}}{{end -}}
+  {{- with $pl.yearly_major}}{{$y = printf "%v" .}}{{end -}}
+  {{- with $pl.yearly_per_month_major}}{{$ppm = printf "%v" .}}{{end -}}
+  {{- with $pl.yearly_months_free}}{{$mfree = atoi (printf "%v" .)}}{{end -}}
+{{- end -}}
+{{- if and $id $name -}}
+  {{- $pm := $m -}}{{$pmu := "a month" -}}{{if not $pm}}{{$pm = $y}}{{$pmu = "a year"}}{{end -}}
+  {{- $py := $y -}}{{$pyu := "a year" -}}{{if not $py}}{{$py = $m}}{{$pyu = "a month"}}{{end -}}
+  {{- if not $y}}{{$ppm = ""}}{{end -}}
+  {{- if not (and $m $y)}}{{$mfree = 0}}{{end -}}
+  {{- template "kz-gate-plan-row" (dict "N" .N "Id" $id "Name" $name "Free" $free "Cur" $ccy "Pm" $pm "Pmu" $pmu "Py" $py "Pyu" $pyu "Ppm" ($ppm) "MFree" $mfree "Trial" $tr "Feat" $feat "Summary" $sum "Checked" (eq .N .G.Rec) "Current" (and .G.Cur (eq $id .G.Cur)) "G" .G) -}}
+{{- end -}}
+{{- end}}
+
+{{/* kz-gate-label: dict "P" raw plan, "N" index, "G" picker dict. One button label for a paid plan at position 0 to 3 (shown by CSS while that plan is checked). Reads id, name, free, trial_days. */}}
+{{define "kz-gate-label" -}}
+{{- $pl := .P -}}{{$id := "" -}}{{$name := "" -}}{{$free := false -}}{{$tr := 0 -}}
+{{- if eq (printf "%T" $pl) "map[string]interface {}" -}}
+  {{- with $pl.id}}{{$id = printf "%v" .}}{{end -}}
+  {{- with $pl.name}}{{$name = printf "%v" .}}{{end -}}
+  {{- if eq (printf "%v" $pl.free) "true"}}{{$free = true}}{{end -}}
+  {{- with $pl.trial_days}}{{$tr = atoi (printf "%v" .)}}{{end -}}
+{{- end -}}
+{{- if and $id $name (not $free) (lt .N 4) -}}
+  {{- template "kz-gate-label-text" (dict "N" .N "Trial" $tr "Upgrade" (ne .G.Cur "")) -}}
+{{- end -}}
+{{- end}}
+{{/* ==== CONTRACT region end ==== */}}
+
+{{/* kz-gate-basic: the 1.3.0 card (links only), kept byte for byte. dict "Path" "Members" */}}
+{{define "kz-gate-basic"}}{{$p := .Path}}{{$m := .Members}}<p class="kz-cut"><span>The cut &middot; {{if $m}}the rest is for members{{else}}the rest is for paid subscribers{{end}}</span></p>
+<section class="kz-gate{{if $m}} kz-gate--members{{end}}" aria-labelledby="hm-kz-gate-h">
+<p class="kz-gate__tag">{{if $m}}<span class="kz-tag kz-tag--mem">Members</span>{{else}}<span class="kz-tag kz-tag--paid">{{template "kz-lock"}}Paid</span>{{end}}</p>
+<h2 id="hm-kz-gate-h">{{if $m}}Keep reading with a free membership{{else}}The rest of this post is for subscribers{{end}}</h2>
+<p>{{if $m}}Join free to read the rest of this post and get new posts by email.{{else}}Subscribe to read the full post and the whole archive.{{end}}</p>
+<p class="kz-gate__cta"><a class="kz-btn kz-btn--accent kz-btn--lg" href="/subscribe{{with $p}}?from={{.}}{{end}}">{{if $m}}Join free{{else}}See plans{{end}}</a></p>
+<p class="kz-gate__alt"><span>Already a reader? <a href="/signin{{with $p}}?from={{.}}{{end}}">Sign in</a></span></p>
+</section>{{end}}
+
+{{/* kz-gate-label-text: dict "N" "Trial" "Upgrade" */}}
+{{define "kz-gate-label-text"}}<span class="kz-go__l kz-go--{{.N}}">{{if .Upgrade}}Upgrade{{else if .Trial}}Start {{.Trial}} day{{if ne .Trial 1}}s{{end}} free{{else}}Continue to checkout{{end}}</span>{{end}}
+
+{{/* kz-gate-picker: dict "G" (see kz-gate) "Name" (the pre-selected plan). One form: billing fieldset, plans fieldset, action row. Radios and CSS only (:checked, :has), both prices are in the markup. */}}
+{{define "kz-gate-picker"}}{{$g := .G}}<p class="kz-cut"><span>The cut &middot; {{if $g.Min}}{{$g.Min}} more minute{{if ne $g.Min 1}}s{{end}} for {{.Name}} readers{{else}}the rest is for {{.Name}} readers{{end}}</span></p>
+<section class="kz-gate kz-gate--picker" aria-labelledby="hm-kz-gate-h">
+<h2 id="hm-kz-gate-h">{{if $g.Cur}}Upgrade to {{.Name}} to keep reading{{else}}Keep reading with {{.Name}}{{end}}</h2>
+{{if $g.Checkout}}<form class="kz-picker" method="post" action="{{$g.Checkout}}">
+<input type="hidden" name="from" value="{{$g.Path}}"><input type="hidden" name="source" value="{{$g.Path}}"><input type="hidden" name="page" value="{{$g.Path}}">{{else}}<div class="kz-picker kz-picker--info">{{end}}
+{{if $g.Both}}<fieldset class="kz-bill"><legend class="kz-sr">Billing</legend>
+<input class="kz-bill__in" type="radio" name="interval" id="hm-kz-int-m" value="month"><label for="hm-kz-int-m">Monthly</label>
+<input class="kz-bill__in" type="radio" name="interval" id="hm-kz-int-y" value="year" checked><label for="hm-kz-int-y">Yearly</label></fieldset>
+{{else if $g.AnyY}}<input type="hidden" name="interval" value="year">{{else if $g.AnyM}}<input type="hidden" name="interval" value="month">{{end}}
+<fieldset class="kz-plans"><legend class="kz-sr">Plans</legend>
+{{range $i, $pl := $g.Plans}}{{template "kz-gate-plan" (dict "P" $pl "N" $i "G" $g)}}{{end}}</fieldset>
+<div class="kz-gate__act">{{if $g.Checkout}}{{if not $g.In}}<label class="kz-field" for="hm-kz-gate-email"><span class="kz-sr">Your email</span><input type="email" name="email" id="hm-kz-gate-email" autocomplete="email" required placeholder="Your email"></label>{{end}}
+<button class="kz-btn kz-btn--accent kz-btn--lg kz-go" type="submit">{{range $i, $pl := $g.Plans}}{{template "kz-gate-label" (dict "P" $pl "N" $i "G" $g)}}{{end}}<span class="kz-go__l kz-go--def">{{if $g.Cur}}Upgrade{{else}}Continue to checkout{{end}}</span></button>
+{{if and $g.HasFree $g.Signup (not $g.In)}}<button class="kz-btn kz-btn--accent kz-btn--lg kz-go-free" type="submit" formaction="{{$g.Signup}}">Join free</button>{{end}}
+{{else}}<a class="kz-btn kz-btn--accent kz-btn--lg" href="/subscribe{{with $g.Path}}?from={{.}}{{end}}">See plans</a>{{end}}
+{{if not $g.In}}<p class="kz-gate__alt"><span>Already a subscriber? <a href="/signin{{with $g.Path}}?from={{.}}{{end}}">Sign in</a></span></p>{{end}}</div>
+<p class="kz-gate__fine">Cancel any time from your account.</p>
+{{if $g.Checkout}}</form>{{else}}</div>{{end}}</section>{{end}}
+
+{{/* kz-gate-plan-row: one plan, a label around a real radio. Both prices are printed, CSS shows one. */}}
+{{define "kz-gate-plan-row"}}{{$g := .G}}<label class="kz-plan kz-plan--{{.N}}{{if .Free}} kz-plan--free{{end}}{{if .Current}} kz-plan--cur{{end}}"><input type="radio" name="tier" value="{{.Id}}"{{if .Checked}} checked{{end}}{{if or .Current (not $g.Checkout) (and .Free (or $g.In (not $g.Signup)))}} disabled{{end}}>
+<span class="kz-plan__name">{{.Name}}</span><span class="kz-plan__price">{{if .Free}}Free{{else}}{{with .Pm}}<span class="kz-pm">{{template "kz-gate-money" (dict "Cur" $.Cur "Amt" .)}} <small>{{$.Pmu}}</small></span>{{end}}{{with .Py}}<span class="kz-py">{{template "kz-gate-money" (dict "Cur" $.Cur "Amt" .)}} <small>{{$.Pyu}}</small>{{with $.MFree}} <span class="kz-badge">{{.}} month{{if ne . 1}}s{{end}} free</span>{{end}}</span>{{end}}{{end}}</span>
+<span class="kz-plan__per">{{with .Ppm}}<span class="kz-py">{{template "kz-gate-money" (dict "Cur" $.Cur "Amt" .)}} a month, billed yearly</span> {{end}}{{with .Summary}}{{.}} {{end}}{{if .Current}}<span class="kz-badge">Your plan</span>{{else if .Trial}}<span class="kz-badge">{{.Trial}} day{{if ne .Trial 1}}s{{end}} free</span>{{end}}</span>
+{{with .Feat}}<ul class="kz-plan__feat">{{range .}}<li>{{.}}</li>{{end}}</ul>{{end}}</label>{{end}}
+
+{{/* kz-gate-money: labelling only, no arithmetic. dict "Cur" (ISO code) "Amt" (major-unit string from core) */}}
+{{define "kz-gate-money"}}{{$c := upper .Cur}}{{if eq $c "EUR"}}€{{.Amt}}{{else if eq $c "USD"}}${{.Amt}}{{else if eq $c "GBP"}}£{{.Amt}}{{else if eq $c "JPY"}}¥{{.Amt}}{{else if $c}}{{.Amt}} {{$c}}{{else}}{{.Amt}}{{end}}{{end}}
