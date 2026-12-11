@@ -4,6 +4,8 @@
    box is styled in ichi-go-ichi-e-cart.css. */
 
 .ig-body .cart-dl { margin: 1.5rem 0; padding: 0; list-style: none; border-block-start: 1px solid var(--hm-text); }
+.ig-body .cart-dl li > * { min-inline-size: 0; }
+.ig-body .cart-dl .cart-button { max-inline-size: 100%; overflow-wrap: anywhere; text-align: center; }
 .ig-body .cart-dl li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding-block: 14px; border-block-end: 1px solid var(--ig-rule); color: var(--ig-ink-2); font-size: var(--ig-t15); }
 
 .ig-body :is(.cart-lookup, .hm-section--cart_gift_card .cart-gc) form { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: end; max-inline-size: 32rem; }
