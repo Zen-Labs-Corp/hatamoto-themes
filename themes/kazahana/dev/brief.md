@@ -36,3 +36,8 @@
   site's existing subscribe/RSS target or are hidden when none), series/paths, JS beyond the
   template's, author images.
 
+## 1.3 direction
+
+Version 1.3 restyles the theme as a newsletter publication: Newsreader and Schibsted Grotesk,
+a nameplate header, post rows with a dek and access marks, margin notes, the cut and gate card.
+The details are in the CHANGELOG under 1.3.0; the sections above describe the first design.
