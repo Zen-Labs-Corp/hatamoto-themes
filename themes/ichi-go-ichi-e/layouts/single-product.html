@@ -12,9 +12,17 @@
 {{if or $a.variants (ne (printf "%v" $a.price) "<nil>")}}<div class="ig-ticket ig-ticket--big"><span class="ig-ticket__name">Price</span><span class="ig-ticket__dots" aria-hidden="true"></span>{{template "ig-price" $a}}</div>
 {{end}}{{with $a.summary}}<p class="ig-product__summary">{{.}}</p>
 {{end}}{{$buy := false}}{{range .Blocks}}{{if eq .Type "cart_buy"}}{{$buy = true}}{{end}}{{end}}{{if $buy}}<div class="ig-product__buy">{{range .Blocks}}{{if eq .Type "cart_buy"}}{{template "section" .}}{{end}}{{end}}</div>
-{{end}}{{if .Body}}<div class="hm-prose ig-prose">{{.Body}}</div>
-{{else}}{{with $a.details}}<div class="hm-prose ig-prose">{{sanitisedHTML .}}</div>
-{{end}}{{end}}</div>
+{{end}}{{$det := ""}}{{if .Body}}{{$det = .Body}}{{else}}{{with $a.details}}{{$det = sanitisedHTML .}}{{end}}{{end}}{{$facts := false}}{{range $a.specs}}{{if eq (printf "%T" .) "map[string]interface {}"}}{{if and .label .value}}{{$facts = true}}{{end}}{{end}}{{end}}{{$note := ""}}{{with $.Settings}}{{with .product_note}}{{$note = .}}{{end}}{{end}}
+{{if or $det $facts $note}}<div class="ig-accs">
+{{with $det}}<details class="ig-acc" open><summary>Details</summary><div class="hm-prose ig-prose">{{.}}</div></details>
+{{end}}{{if $facts}}<details class="ig-acc"><summary>Facts</summary><table class="ig-facts">{{range $a.specs}}{{if eq (printf "%T" .) "map[string]interface {}"}}{{if and .label .value}}<tr><th scope="row">{{.label}}</th><td>{{.value}}</td></tr>{{end}}{{end}}{{end}}</table></details>
+{{end}}{{with $note}}<details class="ig-acc"><summary>Delivery and returns</summary><p class="ig-acc__note">{{.}}</p></details>
+{{end}}</div>
+{{end}}</div>
 </article>
+{{$self := ""}}{{with $e}}{{$self = .URL}}{{end}}{{$rel := ""}}{{if $cat}}{{$rel = (query (dict "schema" "product" "term" (printf "category:%s" $cat.Slug) "limit" 5)).Items}}{{else}}{{$rel = related . 4}}{{end}}{{$shown := 0}}{{range $rel}}{{if and (ne .URL $self) (lt $shown 4)}}{{$shown = add $shown 1}}{{end}}{{end}}
+{{if $shown}}<section class="ig-wrap ig-goes" aria-labelledby="ig-goes-h"><header class="ig-sechead"><h2 id="ig-goes-h">Goes with</h2>{{with $cat}}<a class="ig-sechead__link" href="{{.URL}}">All {{lower .Name}}</a>{{end}}</header>
+<div class="ig-grid">{{$n := 0}}{{range $rel}}{{if and (ne .URL $self) (lt $n 4)}}{{template "ig-product-card-h" (dict "Item" . "H" 3)}}{{$n = add $n 1}}{{end}}{{end}}</div></section>
+{{end}}
 {{range .Blocks}}{{if ne .Type "cart_buy"}}{{template "section" .}}
 {{end}}{{end}}{{end}}

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Dev only. Shoots the retail site type with a kit-shaped home page (split hero,
 # the theme's own product_grid and category_tiles, contact_info), the shop_line and
-# product_note settings, extra shots (search, delivery, about, faq, sorted shop,
+# product_note settings, three facts on the tea towel, extra shots (search, delivery, about, faq, sorted shop,
 # shop page 2) and a product with a zero price and no photo. Writes a temporary dev/seed.json, which
 # dev-site.sh prefers over the site type's seed, and deletes it on exit.
 # Usage: bash themes/ichi-go-ichi-e/dev/shoot-kit.sh [--serve]   (from the repo root)
@@ -30,6 +30,8 @@ home['sections'] = blocks = [b for b in blocks if b.get('id') != 'reviews' and b
 # a grid on an unknown category must print nothing
 blocks.append({'type': 'product_grid', 'id': 'unknown', 'content': {'heading': 'Nothing here', 'term': 'no-such-category'}})
 s['entries']['product'].append({'name': 'Bare product', 'slug': 'bare-product', 'days_ago': 0, 'category_slug': 'gifts', 'description': 'No price, no photo.', 'attributes': {'price': 0}})
+towel = next(p for p in s['entries']['product'] if p['slug'] == 'waffle-tea-towel')
+towel['attributes']['specs'] = [{'label': 'Size', 'value': '50 x 70 cm'}, {'label': 'Material', 'value': 'Cotton'}, {'label': 'Care', 'value': 'Wash at 40'}]
 s['theme_settings'] = {'ichi-go-ichi-e': {
     'shop_line': 'Tuesday to Saturday, 10:00 to 18:00 · 14 Harrow Lane · Free UK delivery over £50 · Collect in shop, free',
     'product_note': 'Posted within two working days. Collect from the shop for free. 30 days to change your mind.'}}
