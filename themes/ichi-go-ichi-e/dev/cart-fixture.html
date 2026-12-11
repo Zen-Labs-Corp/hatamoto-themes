@@ -222,6 +222,213 @@
 </section>
 </template>
 
+<!-- cart 0.2 to 0.4: the contract's section 30 samples, verbatim apart from the example
+     comments, plus sibling rows or values of the same shape where a list needs length. -->
+<template id="buy-opt">
+<div class="ig-product__buy">
+<section class="hm-section hm-section--cart_buy">
+<div class="cart cart-buy">
+  <form method="post" action="/p/cart/add">
+    <input type="hidden" name="entry" value="42">
+    <fieldset class="cart-opt">
+      <div class="cart-opt__group">
+        <span>Colour</span>
+        <label class="cart-opt__value"><input type="radio" name="o1" value="Red" checked> Red</label>
+        <label class="cart-opt__value is-unavailable"><input type="radio" name="o1" value="Blue" disabled> Blue</label>
+      </div>
+      <div class="cart-opt__group">
+        <span>Size</span>
+        <label class="cart-opt__value"><input type="radio" name="o2" value="S"> S</label>
+        <label class="cart-opt__value"><input type="radio" name="o2" value="M" checked> M</label>
+        <label class="cart-opt__value is-unavailable"><input type="radio" name="o2" value="L" disabled> L</label>
+      </div>
+    </fieldset>
+    <table class="cart-pairs">
+      <tr><th>Red, M</th><td>£24.00</td></tr>
+      <tr><th>Red, S</th><td>£22.00</td></tr>
+    </table>
+    <button class="cart-button cart-buy__add" type="submit">Add to cart</button>
+  </form>
+</div>
+</section>
+</div>
+</template>
+
+<template id="buy-alert">
+<div class="ig-product__buy">
+<section class="hm-section hm-section--cart_buy">
+<div class="cart cart-buy">
+  <form method="post" action="/p/cart/add">
+    <input type="hidden" name="entry" value="42">
+    <fieldset class="cart-opt">
+      <div class="cart-opt__group">
+        <span>Colour</span>
+        <label class="cart-opt__value"><input type="radio" name="o1" value="Red" checked> Red</label>
+        <label class="cart-opt__value is-unavailable"><input type="radio" name="o1" value="Blue" disabled> Blue</label>
+      </div>
+    </fieldset>
+    <table class="cart-pairs">
+      <tr><th>Red, M</th><td>£24.00</td></tr>
+    </table>
+    <button class="cart-button cart-buy__add" type="submit">Add to cart</button>
+  </form>
+  <form class="cart-alert" method="post" action="/p/cart/alert">
+    <input type="hidden" name="entry" value="42">
+    <input type="hidden" name="variant" value="blue-m">
+    <label>Email me when it is back <input type="email" name="email"></label>
+    <button class="cart-button" type="submit">Notify me</button>
+  </form>
+</div>
+</section>
+</div>
+</template>
+
+<template id="lines-code">
+<section class="hm-section hm-section--cart_lines">
+<div class="cart cart-lines">
+<h2>Your cart · 3 items</h2>
+<div class="cart-line">
+<span>Tea towel, Moss</span>
+<span>£14.00</span>
+<span>Price updated</span>
+<form action="/p/cart/update" method="post"><input type="hidden" name="entry" value="p1"><input type="hidden" name="variant" value="moss"><input type="hidden" name="qty" value="0"><button class="cart-button" type="submit" disabled>-</button></form>
+<span class="cart-line__qty">1</span>
+<form action="/p/cart/update" method="post"><input type="hidden" name="entry" value="p1"><input type="hidden" name="variant" value="moss"><input type="hidden" name="qty" value="2"><button class="cart-button" type="submit">+</button></form>
+<form action="/p/cart/remove" method="post"><input type="hidden" name="entry" value="p1"><input type="hidden" name="variant" value="moss"><button class="cart-button" type="submit">Remove</button></form>
+</div>
+<div class="cart-line">
+<span>Mug</span>
+<span>£7.50</span>
+<form action="/p/cart/update" method="post"><input type="hidden" name="entry" value="p2"><input type="hidden" name="variant" value=""><input type="hidden" name="qty" value="0"><button class="cart-button" type="submit" disabled>-</button></form>
+<span class="cart-line__qty">2</span>
+<form action="/p/cart/update" method="post"><input type="hidden" name="entry" value="p2"><input type="hidden" name="variant" value=""><input type="hidden" name="qty" value="4"><button class="cart-button" type="submit">+</button></form>
+<form action="/p/cart/remove" method="post"><input type="hidden" name="entry" value="p2"><input type="hidden" name="variant" value=""><button class="cart-button" type="submit">Remove</button></form>
+</div>
+<form action="/p/cart/note" method="post"><input class="cart-note" type="text" name="note" maxlength="500" value="Leave by the door" aria-label="Note for the order"><button class="cart-button" type="submit">Save note</button></form>
+<dl class="cart-summary"><dt>Subtotal</dt><dd>£29.00</dd></dl>
+<a class="cart-button" href="/checkout">Checkout</a> <a href="/shop">Continue shopping</a>
+</div>
+<div class="cart cart-code">
+  <form method="post" action="/p/cart/discount">
+    <label>Discount code <input type="text" name="code" maxlength="64"></label>
+    <button class="cart-button" type="submit">Apply</button>
+  </form>
+  <form class="cart-code__applied" method="post" action="/p/cart/discount">
+    <span>SUMMER10 applied</span>
+    <input type="hidden" name="remove" value="1">
+    <button class="cart-button" type="submit">Remove</button>
+  </form>
+  <form class="cart-gc" method="post" action="/p/cart/gift-card/apply">
+    <label>Gift card <input type="text" name="code" maxlength="64"></label>
+    <button class="cart-button" type="submit">Use card</button>
+  </form>
+</div>
+</section>
+</template>
+
+<template id="checkout-email">
+<section class="hm-section hm-section--cart_checkout">
+<div class="cart cart-methods">
+  <form method="post" action="/p/cart/checkout">
+    <label class="cart-email">Email <input type="email" name="email" maxlength="254"></label>
+    <label class="cart-remind"><input type="checkbox" name="remind" value="1"> Email me one reminder if I do not finish</label>
+    <button class="cart-button" type="submit">Review and pay</button>
+  </form>
+</div>
+</section>
+</template>
+
+<template id="checkout-postcode">
+<section class="hm-section hm-section--cart_checkout">
+<div class="cart cart-methods">
+  <form method="post" action="/p/cart/checkout">
+    <label>Postcode <input class="cart-postcode" name="postcode" autocomplete="postal-code" maxlength="20"></label>
+    <button class="cart-button" type="submit">Continue to payment</button>
+  </form>
+</div>
+</section>
+</template>
+
+<template id="collection">
+<section class="hm-section hm-section--cart_collection">
+<div class="cart cart-filter">
+  <form method="get" action="/collections">
+    <input type="hidden" name="c" value="summer">
+    <label>From <input type="number" name="min" value="10"></label>
+    <label>To <input type="number" name="max" value="50"></label>
+    <label><input type="checkbox" name="avail" value="1"> In stock only</label>
+    <select class="cart-sort" name="sort">
+      <option value="new">Newest</option>
+      <option value="price_asc">Price, low to high</option>
+    </select>
+    <button class="cart-button" type="submit">Show</button>
+  </form>
+  <p><a href="/collections?c=summer&amp;opt=1%3ARed">Red</a> <a href="/collections?c=summer&amp;opt=1%3ABlue">Blue</a> <a href="/collections?c=summer&amp;opt=1%3ALinen">Linen</a> <a href="/collections?c=summer&amp;opt=1%3AOak">Oak</a></p>
+  <nav class="cart-pager"><a href="/collections?c=summer&amp;page=2">Next page</a></nav>
+</div>
+</section>
+</template>
+
+<template id="order-dl">
+<section class="hm-section hm-section--cart_order">
+<div class="cart cart-order">
+<p class="cart-testmode">Test mode: no real payments.</p>
+<h2>Order HL-1042 · paid</h2>
+<p>Thank you, Sam. Your order is in.</p>
+<ol class="cart-steps"><li class="cart-step is-done">Paid</li><li class="cart-step is-done">Packed</li><li class="cart-step is-current">Sent</li><li class="cart-step">Delivered</li></ol>
+<dl class="cart-summary"><dt>Waffle tea towel, Moss</dt><dd>£14.00</dd><dt>Smoked sea salt × 2</dt><dd>£15.00</dd><dt>Tracked 48</dt><dd>£3.95</dd></dl>
+<p class="cart-total">Paid £32.95</p>
+<p>Going to 12 Elm Road, Leeds. We&#39;ll email the tracking link when it leaves the shop.</p>
+<p>Keep the email we sent: its link brings you back here.</p>
+</div>
+</section>
+<section class="hm-section hm-section--cart_order">
+<ul class="cart cart-dl">
+  <li><a class="cart-button" href="/p/cart/dl/0f3c9a7d2b6e4c1f8a5d3e2b1c0a9f8e">Download Guide.pdf</a> 4 of 5 left</li>
+  <li><a class="cart-button" href="/p/cart/dl/1a2b3c4d5e6f40718293a4b5c6d7e8f9">Download Pattern.zip</a> 5 of 5 left</li>
+</ul>
+</section>
+</template>
+
+<template id="gift-card">
+<section class="hm-section hm-section--cart_gift_card">
+<div class="cart cart-gc">
+  <form method="post" action="/p/cart/gift-card">
+    <label>Gift card code <input type="text" name="code" maxlength="64"></label>
+    <button class="cart-button" type="submit">Check balance</button>
+  </form>
+  <p class="cart-gc__balance">Balance £20.00</p>
+</div>
+</section>
+</template>
+
+<template id="lookup">
+<section class="hm-section hm-section--cart_lookup">
+<div class="cart cart-lookup">
+  <form method="post" action="/p/cart/orders">
+    <label>Email <input type="email" name="email" maxlength="254"></label>
+    <button class="cart-button" type="submit">Email me my orders</button>
+  </form>
+</div>
+</section>
+</template>
+
+<template id="account">
+<section class="hm-section hm-section--cart_account">
+<div class="cart cart-account">
+  <table>
+    <tr><th>A-1042</th><td>£52.00</td></tr>
+    <tr><th>A-1031</th><td>£18.50</td></tr>
+    <tr><th>A-1007</th><td>£7.50</td></tr>
+  </table>
+  <form method="post" action="/p/cart/reorder">
+    <input type="hidden" name="t" value="token">
+    <button class="cart-button" type="submit">Reorder</button>
+  </form>
+</div>
+</section>
+</template>
+
 <template id="badge-sold-out">
 <span class="cart-badge is-sold-out">Sold out</span>
 </template>

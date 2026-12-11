@@ -2,7 +2,7 @@
 // Usage: node themes/ichi-go-ichi-e/dev/shoot-cart.mjs <base> <outdir>
 // Run the site first: scripts/dev-site.sh retail themes/ichi-go-ichi-e --serve
 // Light and dark, 1440 and 390 wide. Fails on console errors, on horizontal
-// overflow at 390, on a plugin page section that does not start at the header's
+// overflow at 390, on axe critical/serious violations when AXE_JS is set, on a plugin page section that does not start at the header's
 // left edge at 390, and when the control it focuses shows no focus outline.
 import { createRequire } from 'node:module';
 import { readFileSync, mkdirSync } from 'node:fs';
@@ -11,6 +11,8 @@ const { chromium } = createRequire(new URL('../../../scripts/', import.meta.url)
 const BASE = (process.argv[2] || 'http://127.0.0.1:8080').replace(/\/$/, '');
 const OUT = process.argv[3] || 'build/shots/ichi-go-ichi-e-cart';
 mkdirSync(OUT, { recursive: true });
+// AXE_JS=<path to axe.min.js> (any axe-core 4.x) adds an axe run: critical and serious violations fail.
+const AXE = process.env.AXE_JS ? readFileSync(process.env.AXE_JS, 'utf8') : '';
 const fixture = readFileSync(new URL('./cart-fixture.html', import.meta.url), 'utf8');
 // id: [path, host, mode (replace when empty), control to focus]
 const product = '/products/waffle-tea-towel';
@@ -30,6 +32,16 @@ const hosts = {
   'order-address': ['/order', 'main', '', 'a'],
   'order-pending': ['/order', 'main', '', 'a'],
   withdraw: ['/order', 'main', '', '.cart-button'],
+  'buy-opt': [product, '.ig-product__summary', 'after', '.cart-opt__value input:checked'],
+  'buy-alert': [product, '.ig-product__summary', 'after', '.cart-alert input[type=email]'],
+  'lines-code': ['/cart', 'main', '', '.cart-code input[name=code]'],
+  'checkout-email': ['/checkout', 'main', '', '.cart-email input'],
+  'checkout-postcode': ['/checkout', 'main', '', '.cart-postcode'],
+  collection: ['/shop', 'main', '', '.cart-sort'],
+  'order-dl': ['/order', 'main', '', '.cart-dl a'],
+  'gift-card': ['/order', 'main', '', '.cart-gc input'],
+  lookup: ['/order', 'main', '', '.cart-lookup input'],
+  account: ['/order', 'main', '', '.cart-account .cart-button'],
   'badge-sold-out': ['/shop', '.ig-grid > .ig-card:nth-child(1) .ig-card__media', 'append', '.ig-card__link'],
   'badge-low': ['/shop', '.ig-grid > .ig-card:nth-child(2) .ig-card__media', 'append', '.ig-card__link'],
 };
@@ -70,6 +82,12 @@ for (const mode of ['light', 'dark']) {
         if (edges && edges[0] !== edges[1]) problems.push(`${where}: side padding ${edges[0]}px, header ${edges[1]}px`);
       }
       if (w === 390 && (await page.evaluate(() => document.documentElement.scrollWidth)) > 391) problems.push(`${where}: horizontal overflow`);
+      if (AXE) {
+        await page.evaluate(AXE);
+        const v = await page.evaluate(async () => (await axe.run(document, { resultTypes: ['violations'] })).violations
+          .filter((x) => x.impact === 'critical' || x.impact === 'serious').map((x) => `${x.id}: ${x.nodes.map((n) => n.target.join(' ')).join(', ')}`));
+        v.forEach((m) => problems.push(`${where}: axe ${m}`));
+      }
       await page.screenshot({ path: `${OUT}/cart-${id}-${mode}-${w}.png`, fullPage: true });
       console.log('ok  ', where);
       await ctx.close();
