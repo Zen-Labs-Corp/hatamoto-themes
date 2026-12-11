@@ -1,7 +1,7 @@
 // Dev only. Tests for the 1.2.2 fixes (Free / Paid / Members tags, home order,
 // signed-in header), re-pinned to the 1.3 markup (nameplate header, post rows,
 // lead / Most read / list / rail home).
-// Static, no server: node themes/kazahana/dev/test-qa-fixes-2.mjs [l22 l23 l24 l25 l210 l30 l31 l32 l33]
+// Static, no server: node themes/kazahana/dev/test-qa-fixes-2.mjs [l22 l23 l24 l25 l210 l30 l31 l32 l33 l34]
 // Rendered: run scripts/dev-site.sh publisher themes/kazahana --serve, then
 //   node themes/kazahana/dev/test-qa-fixes-2.mjs [names] --base http://127.0.0.1:PORT
 // The header swap is tested against a stubbed /p/members/session: the served
@@ -15,7 +15,7 @@ const args = process.argv.slice(2);
 const bi = args.indexOf('--base');
 const BASE = bi >= 0 ? (args.splice(bi, 2)[1] || '').replace(/\/$/, '') : '';
 if (bi >= 0 && !BASE) { console.error('usage: test-qa-fixes-2.mjs [names] [--base http://127.0.0.1:PORT]'); process.exit(2); }
-const want = args.length ? args : ['l22', 'l23', 'l24', 'l25', 'l210', 'l30', 'l31', 'l32', 'l33'];
+const want = args.length ? args : ['l22', 'l23', 'l24', 'l25', 'l210', 'l30', 'l31', 'l32', 'l33', 'l34'];
 const fails = [];
 const ok = (c, m) => { if (!c) fails.push(m); };
 const define = (src, name) => (src.match(new RegExp('\\{\\{define "' + name + '"\\}\\}[\\s\\S]*?\\{\\{end\\}\\}(?=\\n\\{\\{/\\*|\\n\\{\\{define|\\n*$)')) || [''])[0];
@@ -100,6 +100,13 @@ const checks = {
     ok(!/index \(split \.Name " "\) 0/.test(sg) && /All posts by \{\{\.Name\}\}/.test(sg), 'l33: the author button cuts the name to its first word');
     ok(/\{\{if eq \$e\.Schema "post"\}\}<nav class="kz-mbar"/.test(sg), 'l33: the phone action bar is not limited to posts');
     ok(!/<figure class="kz-player">/.test(ep) && !/figcaption/.test(ep) && /\{\{else\}\}\{\{with \$e\.Image\}\}<img class="kz-ep-art"/.test(ep), 'l33: an episode without audio drops its image, or the player figure has a misplaced figcaption');
+  },
+  // 1.3.0 visual fixes (end-of-post card, order, phone Most read, subscribe hairline, episode player, archive search, author button, dark links); the rendered half is in rendered().
+  l34() {
+    const sg = T('layouts/single.html');
+    const end = sg.indexOf('<aside class="kz-end"'), pn = sg.indexOf('<nav class="kz-pn"'), au = sg.indexOf('<aside class="kz-author"'), cm = sg.indexOf('{{template "kz-comments" .}}');
+    ok(end > 0 && /\{\{if \$post\}\}<aside class="kz-end"/.test(sg) && /template "kz-sub-title" dict "Root" \$/.test(sg.slice(end, end + 300)) && /template "kz-sub" dict "Root" \$/.test(sg.slice(end, end + 600)), 'l34: single.html has no end-of-post subscribe card on posts using kz-sub-title and kz-sub');
+    ok(pn > end && au > pn && cm > au, 'l34: the post order is not subscribe card < prev/next < author < comments');
   },
   l30() {
     const js = T('assets/js/kazahana-notes.js'), sc = T('partials/scripts.html');
@@ -470,6 +477,23 @@ async function rendered() {
         }
         await page.close();
       }
+      await ctx.close();
+    }
+  }
+  if (want.includes('l34')) {
+    for (const width of [1440, 390]) {
+      const ctx = await browser.newContext(ctxOpts(width));
+      const post = await open(ctx, FREE);
+      const o = await post.evaluate(() => {
+        const y = (s) => { const e = document.querySelector(s); return e ? e.getBoundingClientRect().top + scrollY : -1; };
+        const end = document.querySelector('.kz-end');
+        return { end: y('.kz-end'), prose: y('.kz-prose'), pn: y('.kz-pn'), au: y('.kz-author'), cm: y('#hm-comments'), btn: !!end && !!end.querySelector('a[href]'), h: end ? end.querySelector('h2').textContent : '' };
+      });
+      ok(o.end > o.prose && o.pn > o.end && o.au > o.pn && o.cm > o.au, `l34 @${width}: post order ${JSON.stringify(o)}`);
+      ok(o.btn && /^Get new posts by email$/.test(o.h), `l34 @${width}: the end card has no link or the wrong heading "${o.h}"`);
+      await post.close();
+      const page = await open(ctx, '/about');
+      ok(await page.evaluate(() => !document.querySelector('.kz-end')), `l34 @${width}: a page shows the end-of-post card`);
       await ctx.close();
     }
   }

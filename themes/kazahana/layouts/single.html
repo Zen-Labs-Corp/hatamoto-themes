@@ -14,18 +14,19 @@
 <div class="kz-post"><div class="kz-post__main kz-col">
 {{if .Body}}<div class="kz-prose hm-prose">{{$b.HTML}}</div>{{end}}
 {{with .Blocks}}{{range .}}{{template "section" .}}{{end}}{{end}}
+{{if $post}}<aside class="kz-end" aria-labelledby="hm-kz-end-h"><div><h2 id="hm-kz-end-h">{{template "kz-sub-title" dict "Root" $}}</h2>{{with $.Site.Tagline}}<p>{{.}}</p>{{end}}</div>{{template "kz-sub" dict "Root" $ "Class" "kz-btn kz-btn--accent kz-btn--lg"}}</aside>{{end}}
 {{if $post}}{{template "kz-share" .}}{{end}}
 {{if $post}}{{with $e.Tags}}<div class="kz-tags"><h2 class="kz-label">Tags</h2><div class="kz-chips">{{range .}}<a class="kz-chip" href="{{.URL}}">{{.Name}}</a>{{end}}</div></div>{{end}}
-{{with $e.Author}}<aside class="kz-author" aria-label="About the author"><span class="kz-ava kz-ava--md" aria-hidden="true">{{with .Avatar}}<img src="{{imgsrc .}}" alt="" width="56" height="56" loading="lazy" decoding="async">{{else}}{{initial .Name}}{{end}}</span>
-<div><p class="kz-author__name">{{if .URL}}<a href="{{.URL}}">{{.Name}}</a>{{else}}{{.Name}}{{end}}</p>{{with .JobTitle}}<p class="kz-author__job">{{.}}</p>{{end}}{{with .Bio}}<p class="kz-author__bio">{{.}}</p>{{end}}</div>{{if .URL}}<a class="kz-btn kz-btn--quiet" href="{{.URL}}">All posts by {{.Name}}</a>{{end}}</aside>{{end}}{{end}}
-{{template "kz-comments" .}}
-{{if $post}}{{$all := query (dict "schema" "post" "limit" 100 "order" "-published_at")}}{{$older := ""}}{{$newer := ""}}{{$seen := false}}
+{{$all := query (dict "schema" "post" "limit" 100 "order" "-published_at")}}{{$older := ""}}{{$newer := ""}}{{$seen := false}}
 {{range $all.Items}}{{if eq .URL $e.URL}}{{$seen = true}}{{else if $seen}}{{if not $older}}{{$older = .}}{{end}}{{else}}{{$newer = .}}{{end}}{{end}}
 {{if $seen}}<nav class="kz-pn" aria-label="More notes">
 {{with $older}}<a rel="prev" href="{{.URL}}"><small>&larr; Older</small><span>{{.Title}}</span></a>{{end}}
 {{with $newer}}<a rel="next" href="{{.URL}}"><small>Newer &rarr;</small><span>{{.Title}}</span></a>{{else}}<a href="{{cta (default "/blog" .Settings.archive_url)}}"><small>Newer &rarr;</small><span>Back to the journal</span></a>{{end}}
 </nav>{{end}}
-{{with related . 3}}<section class="kz-morefrom" aria-labelledby="hm-kz-more-h"><h2 id="hm-kz-more-h">More from {{$.Site.Name}}</h2><div class="kz-rows">{{range .}}{{template "kz-row" dict "Item" . "Level" 3 "Thumb" true "Site" $.Site.Name}}{{end}}</div></section>{{end}}{{end}}
+{{with $e.Author}}<aside class="kz-author" aria-label="About the author"><span class="kz-ava kz-ava--md" aria-hidden="true">{{with .Avatar}}<img src="{{imgsrc .}}" alt="" width="56" height="56" loading="lazy" decoding="async">{{else}}{{initial .Name}}{{end}}</span>
+<div><p class="kz-author__name">{{if .URL}}<a href="{{.URL}}">{{.Name}}</a>{{else}}{{.Name}}{{end}}</p>{{with .JobTitle}}<p class="kz-author__job">{{.}}</p>{{end}}{{with .Bio}}<p class="kz-author__bio">{{.}}</p>{{end}}</div>{{if .URL}}<a class="kz-btn kz-btn--quiet" href="{{.URL}}">All posts by {{.Name}}</a>{{end}}</aside>{{end}}{{end}}
+{{template "kz-comments" .}}
+{{if $post}}{{with related . 3}}<section class="kz-morefrom" aria-labelledby="hm-kz-more-h"><h2 id="hm-kz-more-h">More from {{$.Site.Name}}</h2><div class="kz-rows">{{range .}}{{template "kz-row" dict "Item" . "Level" 3 "Thumb" true "Site" $.Site.Name}}{{end}}</div></section>{{end}}{{end}}
 </div></div>
 </div>
 {{if eq $e.Schema "post"}}<nav class="kz-mbar" aria-label="Post actions">{{with .Comments}}<a class="kz-pill" href="#hm-comments">{{template "kz-ico-comment"}}Comments</a>{{end}}{{template "kz-sub" dict "Root" $ "Class" "kz-btn kz-btn--accent"}}</nav>{{end}}
