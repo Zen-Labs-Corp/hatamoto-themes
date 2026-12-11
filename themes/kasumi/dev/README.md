@@ -9,7 +9,7 @@ Development files, never packaged.
 
 ## Dev seed
 
-`seed.json` is the studio seed (`site-types/studio/seed.json`) with two changes,
+`seed.json` is the studio seed (`site-types/studio/seed.json`) with these changes,
 so the theme's own sections and the plugin page layout are exercised:
 
 - `site.colour` is the kasumi default green, so the shots show the theme's own palette.
@@ -18,6 +18,11 @@ so the theme's own sections and the plugin page layout are exercised:
 - The pages `schedule`, `book`, `signin` and `account` are `class-booking-page`
   entries (same slug and content), so `single-class-booking-page` renders in
   `scripts/check.sh`. They still answer at `/schedule`, `/book`, `/signin`, `/account`.
+- The header menu is reordered so "Classes" comes first and gets one dropdown child,
+  "Timetable", which points at `schedule`, ahead of the top-level "Schedule". Two header
+  items share a path, the first one is a nested one, so `check-nav.mjs` can check that
+  only the first (in document order, across the whole tree) is current. "Book a class"
+  keeps pointing at `book` (the filled header button).
 
 Regenerate it from the repository root:
 
@@ -30,6 +35,7 @@ jq '
       {"id":"classes","type":"class_cards","content":{"eyebrow":"Classes","heading":"Find your class","linkLabel":"All classes","linkUrl":"/classes","limit":6}},
       {"id":"team","type":"team_cards","content":{"eyebrow":"Team","heading":"Who teaches","linkLabel":"Meet the team","linkUrl":"/team","limit":4}} ]
     + [ .[] | select(.type == "testimonials" or .type == "faq" or .type == "contact_info" or .type == "cta") ] )
+  | .menus.header |= ([ .[1] + {"children":[{"label":"Timetable","page":"schedule"}]}, .[0] ] + .[2:])
   | . as $s
   | .entries["class-booking-page"] = [ $s.pages[] | select(.slug == "schedule" or .slug == "book" or .slug == "signin" or .slug == "account") ]
   | .pages |= map(select(.slug != "schedule" and .slug != "book" and .slug != "signin" and .slug != "account"))
@@ -51,9 +57,22 @@ Run the dev site first (`scripts/dev-site.sh studio themes/kasumi --serve`, it p
 base URL and the owner login), then:
 
 - `node themes/kasumi/dev/shoot-class.mjs <base> <outdir>`: the class-booking fixture
-  (`class-fixture.html`) inside the seed pages, light and dark, 1440 and 390.
+  (`class-fixture.html`) inside the seed pages, light and dark, 1440 and 390. It also
+  checks the booking sheet's radio and checkbox rows (control on the first text line, left
+  of the text, normal case; text fields still stacked) on the `sheet-pay` and
+  `sheet-terms` templates, copied from the plugin's booking section.
 - `node themes/kasumi/dev/shoot-dark.mjs <base> <outdir>`: every seed page in dark mode.
 - `node themes/kasumi/dev/shoot-settings.mjs <base> <outdir>`: the colour settings (below).
+- `node themes/kasumi/dev/check-bands.mjs <base> <outdir>`: injects an empty block wrapper
+  into the home page; it must be hidden, still shown with the preview marker, and the bands
+  keep their colours.
+- `node themes/kasumi/dev/check-nav.mjs <base> <outdir>`: on `/schedule` exactly one header
+  and one menu-panel link is current ("Timetable", the nested first match); on `/pricing` one.
+  The pre-pass in `partials/header.html` looks three menu levels deep; the seed only has a
+  nested child, not a grandchild.
+
+These scripts are dev only (not run by `scripts/check.sh` or CI); run them after a CSS or
+template change.
 
 The dev server reads the theme at start: after a CSS or template change, stop it
 and start it again before shooting.

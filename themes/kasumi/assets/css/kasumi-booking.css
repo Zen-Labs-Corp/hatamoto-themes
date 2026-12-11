@@ -1,7 +1,8 @@
 /* Kasumi booking: styles for the class-booking plugin's hooks (.cb, .cb-schedule,
    .cb-day, .cb-row, .cb-spaces, .cb-full, .cb-upcoming, .cb-teaches, the states
    is-full / is-waitlist / is-cancelled) and, defensively, the parts the plugin
-   has not shipped yet (.cb-sheet, .cb-account, .cb-pricing, .cb-product). The
+   has not shipped yet (.cb-account, .cb-pricing, .cb-product; the .cb-sheet pay
+   and terms steps are real). The
    plugin prints no classes on nav, form, link or input elements: style by
    element under .cb. */
 
@@ -21,6 +22,9 @@
 
 /* plain form elements: low specificity so a site can restyle them */
 :where(.cb) :where(label) { display: grid; gap: .3rem; font-size: var(--km-fs-sm); font-weight: 600; }
+/* a radio or checkbox sits on its label's first line, text beside it */
+.cb label:has(> input:is([type="radio"], [type="checkbox"])) { display: flex; align-items: flex-start; gap: .6rem; min-block-size: 2.75rem; font-size: var(--km-fs-md); font-weight: 600; text-transform: none; letter-spacing: normal; cursor: pointer; }
+.cb label > input:is([type="radio"], [type="checkbox"]) { flex: none; font: inherit; inline-size: 1.1rem; block-size: 1.1rem; margin: calc((1lh - 1.1rem) / 2) 0 0; accent-color: var(--km-primary-ink); }
 :where(.cb) :where(select, input:not([type="hidden"], [type="checkbox"], [type="radio"])) { box-sizing: border-box; inline-size: 100%; min-block-size: 2.75rem; padding: .5rem .8rem; font: inherit; font-weight: 400; color: var(--hm-text); background: var(--hm-bg); border: 1px solid var(--km-line); border-radius: var(--hm-radius-sm); }
 :where(.cb) :where(button) { min-block-size: 2.75rem; padding: .55em 1.4em; font: inherit; font-weight: 600; cursor: pointer; color: var(--km-on-primary); background: var(--hm-primary); border: 0; border-radius: var(--km-pill); }
 :root[data-theme="dark"] :where(.cb) :where(button) { color: #111613; background: var(--km-primary-ink); }
@@ -80,13 +84,16 @@
 /* the plugin's one-line notes on class and instructor pages */
 .cb-upcoming, .cb-teaches { padding: .75rem 1rem; border-radius: var(--hm-radius-sm); background: var(--km-band); font-size: var(--km-fs-sm); }
 
-/* booking sheet (guessed shape): a bordered panel, first heading is the title bar */
+/* booking sheet: a bordered panel, first heading is the title bar (the pay and terms
+   steps are the plugin's real markup, the other steps a guessed shape) */
 .cb-sheet { padding: var(--km-s3); border: 1px solid var(--km-line); border-radius: var(--hm-radius-lg); background: var(--km-surface); }
 .hm-section > .cb-sheet { inline-size: min(100% - 2 * var(--km-gap), 34rem); }
 .cb-sheet > h2:first-child { padding-block-end: var(--km-s2); border-block-end: 1px solid var(--km-line); font-size: var(--km-fs-lg); }
 .cb-sheet form { display: grid; gap: var(--km-s2); }
-.cb-sheet label { text-transform: uppercase; letter-spacing: .06em; font-size: .75rem; }
+.cb-sheet label:not(:has(> input:is([type="radio"], [type="checkbox"]))) { text-transform: uppercase; letter-spacing: .06em; font-size: .75rem; }
 .cb-sheet input[type="email"] { min-block-size: 3rem; text-transform: none; letter-spacing: normal; }
+.cb-sheet form > p:has(> label > input[type="radio"]) { display: grid; gap: .15rem; }
+.cb-sheet form > p:has(> label > input[type="radio"]) small { padding-inline-start: calc(1.1rem + .6rem); }
 .cb-sheet form button { inline-size: 100%; min-block-size: 3rem; }
 .cb-sheet [role="alert"] { padding: var(--km-s2); border: 2px solid var(--km-warn); border-radius: var(--hm-radius-md); }
 .cb-sheet [role="alert"] strong { color: var(--km-warn); }

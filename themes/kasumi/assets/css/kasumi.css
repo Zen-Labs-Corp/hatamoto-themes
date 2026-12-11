@@ -128,6 +128,9 @@ a { color: var(--km-primary-ink); }
 :root[data-theme="dark"] .hm-btn:not(.hm-btn--secondary) { background: var(--km-primary-ink); color: #111613; }
 time, .km-num { font-variant-numeric: tabular-nums; }
 .hm-section { padding-block: var(--km-section); }
+/* a block that printed nothing (no classes, no team, reviews without a place) leaves an
+   empty wrapper: no band for it on the site; previews and the editor canvas still show it */
+:root:not([data-hm-preview]) .hm-section:empty { display: none; }
 
 /* ---- shell ---- */
 .km-wrap { width: min(100% - 2 * var(--km-gap), var(--hm-container)); margin-inline: auto; }

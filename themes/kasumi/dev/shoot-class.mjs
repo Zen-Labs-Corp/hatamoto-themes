@@ -3,7 +3,10 @@
 // Run the site first: scripts/dev-site.sh studio themes/kasumi --serve
 // Light and dark, 1440 and 390 wide. Fails on console errors, horizontal
 // overflow at 390, a plugin section that does not start at the header's left
-// edge at 390, and a focus ring that is not drawn.
+// edge at 390, a focus ring that is not drawn, and a booking-sheet radio or
+// checkbox that is not on its label's first text line, left of the text, in
+// normal case (text-field labels must still stack), and an unchecked one whose
+// drawn border has less than 3:1 against the sheet (read from a screenshot).
 import { createRequire } from 'node:module';
 import { readFileSync, mkdirSync } from 'node:fs';
 
@@ -23,6 +26,8 @@ const hosts = {
   'sheet-book': ['/book', 'main'],
   'sheet-waitlist': ['/book', 'main'],
   'sheet-cancel': ['/book', 'main'],
+  'sheet-pay': ['/book', 'main'],
+  'sheet-terms': ['/book', 'main'],
   account: ['/account', 'main'],
   pricing: ['/pricing', 'main'],
 };
@@ -59,6 +64,50 @@ for (const mode of ['light', 'dark']) {
       });
       if (ring === false) problems.push(`${where}: no focus ring`);
       if (ring === null) problems.push(`${where}: no plugin element in the page`);
+      const rows = await page.evaluate(() => {
+        const out = [];
+        for (const input of document.querySelectorAll('.cb-sheet label > input:is([type=radio],[type=checkbox])')) {
+          const label = input.parentElement;
+          const text = [...label.childNodes].find((n) => n.nodeType === 3 && n.textContent.trim());
+          if (!text) continue;
+          const r = document.createRange(); r.selectNodeContents(text);
+          const line = r.getClientRects()[0]; const box = input.getBoundingClientRect();
+          out.push({ name: label.textContent.trim().slice(0, 30), dy: Math.abs((box.top + box.bottom) / 2 - (line.top + line.bottom) / 2),
+            left: box.right <= line.left + 0.5, tt: getComputedStyle(label).textTransform });
+        }
+        for (const input of document.querySelectorAll('.cb-sheet label > input:is([type=text],[type=email])')) {
+          const text = [...input.parentElement.childNodes].find((n) => n.nodeType === 3 && n.textContent.trim());
+          if (!text) continue;
+          const r = document.createRange(); r.selectNodeContents(text);
+          out.push({ name: 'field ' + text.textContent.trim().slice(0, 20), stacked: input.getBoundingClientRect().top >= r.getClientRects()[0].bottom - 1 });
+        }
+        return out;
+      });
+      for (const o of rows) {
+        if ('stacked' in o) { if (!o.stacked) problems.push(`${where}: ${o.name}: input not under its label`); continue; }
+        if (o.dy > 4) problems.push(`${where}: ${o.name}: control ${Math.round(o.dy)}px off its text line`);
+        if (!o.left) problems.push(`${where}: ${o.name}: control not left of its text`);
+        if (o.tt !== 'none') problems.push(`${where}: ${o.name}: text-transform ${o.tt}`);
+      }
+      for (const input of await page.$$('.cb-sheet label > input:is([type=radio],[type=checkbox]):not(:checked)')) {
+        const b = await input.boundingBox();
+        if (!b) continue;
+        const png = (await page.screenshot({ clip: { x: b.x - 4, y: b.y - 4, width: b.width + 8, height: b.height + 8 } })).toString('base64');
+        const ratio = await page.evaluate(async (src) => {
+          const img = new Image(); img.src = 'data:image/png;base64,' + src; await img.decode();
+          const c = document.createElement('canvas'); c.width = img.width; c.height = img.height;
+          const g = c.getContext('2d'); g.drawImage(img, 0, 0);
+          const lum = ([r, gr, b]) => { const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(r) + 0.7152 * f(gr) + 0.0722 * f(b); };
+          const d = g.getImageData(0, 0, c.width, c.height).data;
+          const bg = lum([d[0], d[1], d[2]]);
+          let best = 1;
+          for (let i = 0; i < d.length; i += 4) { const l = lum([d[i], d[i + 1], d[i + 2]]); best = Math.max(best, (Math.max(l, bg) + 0.05) / (Math.min(l, bg) + 0.05)); }
+          return best;
+        }, png);
+        if (ratio < 3) problems.push(`${where}: unchecked control border ${ratio.toFixed(2)}:1 against the sheet, needs 3:1`);
+        else console.log(`${where}: unchecked control border ${ratio.toFixed(2)}:1`);
+      }
+      if ((id === 'sheet-pay' || id === 'sheet-terms') && !rows.some((o) => 'dy' in o)) problems.push(`${where}: no radio/checkbox label found`);
       if (w === 390 && sel === 'main') {
         const edges = await page.evaluate(() => {
           const cb = document.querySelector('main .cb');
