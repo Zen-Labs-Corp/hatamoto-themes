@@ -26,11 +26,13 @@ await admin.fill('input[name=password]', PASSWORD);
 await admin.keyboard.press('Enter');
 await admin.waitForLoadState('networkidle');
 
-async function save(primary, secondary, crest) {
+async function save(primary, secondary, crest, paper = '', ink = '') {
   await admin.goto(`${BASE}/admin/theme/themes/kasumi/settings`);
   await admin.fill('input[name=primary]', primary);
   await admin.fill('input[name=secondary]', secondary);
   await admin.fill('input[name=crest]', crest);
+  await admin.fill('input[name=paper]', paper);
+  await admin.fill('input[name=ink]', ink);
   await admin.locator('form[action$="/themes/kasumi/settings"] button[type=submit]').last().click();
   await admin.waitForLoadState('networkidle');
 }
@@ -43,6 +45,8 @@ const cases = [
   { id: 'light-primary', primary: '#e8d9c4', secondary: '', crest: '' },
   { id: 'mid-grey', primary: '#7a7a7a', secondary: '', crest: '' },
   { id: 'gold-light-secondary', primary: '#f2c94c', secondary: '#f6efe0', crest: '' },
+  { id: 'light-accent', primary: '', secondary: '#ffd23f', crest: '' },
+  { id: 'paper-ink', primary: '', secondary: '', crest: '', paper: '#fbfaf6', ink: '#1a1a18' },
 ];
 const pages = [['home', '/'], ['class', '/classes/reformer-foundations']];
 
@@ -72,6 +76,8 @@ function measure() {
   out.push(text('hero button', first('.km-offer .hm-btn:not(.hm-btn--secondary)')));
   out.push(text('hero secondary button', first('.km-offer .hm-btn--secondary')));
   out.push(text('hero text', first('.km-offer__title')));
+  // display accent words: large text, 3:1 (the element exists once the home lead prints accent words)
+  out.push(text('accent words (large)', first('.km-offer__accent'), 3));
   out.push(text('offer chip (secondary)', first('.km-offer__price')));
   out.push(text('kicker chip (secondary)', first('.km-card__kicker, .km-entity__kicker')));
   out.push(text('footer text', first('.km-footer__tag, .km-footer__legal')));
@@ -94,13 +100,14 @@ function measure() {
     out.push({ name, need: 3, ratio: b.outlineStyle !== 'none' && parseFloat(b.outlineWidth) >= 2 ? ratio(rgba(b.outlineColor), bgOf(btn.parentElement)) : 0 });
   }
   const root = getComputedStyle(document.documentElement);
-  return { rows: out.filter(Boolean), primary: root.getPropertyValue('--hm-primary').trim(), secondary: root.getPropertyValue('--km-secondary').trim(), crest: !!document.querySelector('.km-brand__crest') };
+  return { rows: out.filter(Boolean), primary: root.getPropertyValue('--hm-primary').trim(), secondary: root.getPropertyValue('--km-secondary').trim(), paper: root.getPropertyValue('--hm-bg').trim(), body: getComputedStyle(document.body).backgroundColor, crest: !!document.querySelector('.km-brand__crest') };
 }
+const hexRgb = (h) => `rgb(${[1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)).join(', ')})`;
 
 const problems = [];
 const md = ['# Kasumi settings: contrast results', '', 'Measured in the page (getComputedStyle, canvas-resolved). Text needs 4.5:1, focus rings 3:1.', ''];
 async function run(c) {
-  await save(c.primary, c.secondary, c.crest);
+  await save(c.primary, c.secondary, c.crest, c.paper, c.ink);
   md.push(`## ${c.id}: primary \`${c.primary || '(empty)'}\`, secondary \`${c.secondary || '(empty)'}\`, crest ${c.crest ? 'set' : 'empty'}`, '');
   md.push('| page | mode | width | pair | ratio | need | |', '|---|---|---|---|---|---|---|');
   for (const mode of ['light', 'dark']) {
@@ -117,6 +124,8 @@ async function run(c) {
         const r = await page.evaluate(measure);
         if (c.primary && r.primary.toLowerCase() !== c.primary) problems.push(`${c.id} ${name}: --hm-primary is ${r.primary}`);
         if (c.secondary && r.secondary.toLowerCase() !== c.secondary) problems.push(`${c.id} ${name}: --km-secondary is ${r.secondary}`);
+        if (c.paper && mode === 'light' && r.paper.toLowerCase() !== c.paper) problems.push(`${c.id} ${name}: --hm-bg is ${r.paper}`);
+        if (c.paper && mode === 'light' && r.body !== hexRgb(c.paper)) problems.push(`${c.id} ${name}: body background is ${r.body}`);
         if (!!c.crest !== r.crest) problems.push(`${c.id} ${name}: crest ${r.crest}`);
         for (const x of r.rows) {
           const ok = x.ratio >= x.need;
@@ -134,16 +143,16 @@ async function run(c) {
 for (const c of cases) await run(c);
 
 // empty values: the studio defaults come back
-await save('', '', '');
+await save('', '', '', '', '');
 const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
 const page = await ctx.newPage();
 await page.goto(BASE + '/', { waitUntil: 'networkidle' });
 const back = await page.evaluate(() => {
   const r = getComputedStyle(document.documentElement);
-  return { primary: r.getPropertyValue('--hm-primary').trim(), secondary: r.getPropertyValue('--km-secondary').trim(), crest: !!document.querySelector('.km-brand__crest') };
+  return { primary: r.getPropertyValue('--hm-primary').trim(), secondary: r.getPropertyValue('--km-secondary').trim(), paper: r.getPropertyValue('--hm-bg').trim(), crest: !!document.querySelector('.km-brand__crest') };
 });
 md.push('## cleared', '', `--hm-primary \`${back.primary}\`, --km-secondary \`${back.secondary}\`, crest ${back.crest ? 'shown' : 'none'}`);
-if (back.primary.toLowerCase() !== '#151515' || back.secondary.toLowerCase() !== '#e4512b' || back.crest) problems.push(`defaults did not return: ${JSON.stringify(back)}`);
+if (back.primary.toLowerCase() !== '#151515' || back.secondary.toLowerCase() !== '#e4512b' || back.paper.toLowerCase() !== '#f3f2ee' || back.crest) problems.push(`defaults did not return: ${JSON.stringify(back)}`);
 await browser.close();
 md.push('', problems.length ? '## Problems\n\n' + problems.map((p) => `- ${p}`).join('\n') : 'No problems.');
 writeFileSync(`${OUT}/RESULTS.md`, md.join('\n') + '\n');

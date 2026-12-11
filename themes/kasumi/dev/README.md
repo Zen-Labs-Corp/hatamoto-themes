@@ -84,11 +84,13 @@ template change.
 The dev server reads the theme at start: after a CSS or template change, stop it
 and start it again before shooting.
 
-## Colour settings (primary, secondary, crest)
+## Colour settings (primary, secondary, crest, paper, ink)
 
 `shoot-settings.mjs` logs in as the owner, saves each case through the theme settings form
 (primary `#7a1f5c` + secondary `#2b4c7e` + a crest image; a very light primary `#e8d9c4`; a
-mid-grey primary `#7a7a7a`; a gold primary with a pale secondary), then for the home page and a
+mid-grey primary `#7a7a7a`; a gold primary with a pale secondary; `light-accent`: secondary `#ffd23f`,
+where display accent words (`.km-offer__accent`, large text, 3:1) and every small text (4.5:1) must hold;
+`paper-ink`: paper `#fbfaf6` + ink `#1a1a18` must repaint the body), then for the home page and a
 class page, light and dark, 1440 and 390 wide:
 
 - shoots a PNG per case, page, mode and width;
@@ -97,7 +99,7 @@ class page, light and dark, 1440 and 390 wide:
   chips, the footer and a band, and the focus ring against its surroundings (text needs 4.5:1,
   rings 3:1);
 - exits 1 when a pair fails, a value does not repaint, or the crest is missing;
-- clears the three settings and checks the studio defaults (`#151515`, `#e4512b`, no crest)
+- clears the settings and checks the studio defaults (`#151515`, `#e4512b`, paper `#f3f2ee`, no crest)
   are back.
 
 It writes `RESULTS.md` next to the shots. Text on the two colours is computed in

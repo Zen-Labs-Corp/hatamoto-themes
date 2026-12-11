@@ -102,6 +102,31 @@
         ],
         "default": "comfortable"
       },
+      "preset": {
+        "type": "string",
+        "title": "Colour preset",
+        "description": "Starting palette for paper, ink and accent. Paper, ink and accent below (and Theme > Colours and fonts) override it.",
+        "enum": [
+          "studio"
+        ],
+        "default": "studio"
+      },
+      "paper": {
+        "type": "string",
+        "title": "Paper colour",
+        "description": "Page background, as #rrggbb. Leave empty for the preset.",
+        "pattern": "^(#[0-9a-fA-F]{6})?$",
+        "maxLength": 7,
+        "default": ""
+      },
+      "ink": {
+        "type": "string",
+        "title": "Ink colour",
+        "description": "Text and rules, as #rrggbb. Leave empty for the preset.",
+        "pattern": "^(#[0-9a-fA-F]{6})?$",
+        "maxLength": 7,
+        "default": ""
+      },
       "primary": {
         "type": "string",
         "title": "Primary colour",
@@ -113,7 +138,7 @@
       "secondary": {
         "type": "string",
         "title": "Secondary colour",
-        "description": "Accent for bands, badges and the offer chip, as #rrggbb. Leave empty for the studio default.",
+        "description": "Accent: the offer band, current-page marker and large display words, as #rrggbb. A light accent is used as a fill only; large accent words are darkened to stay readable. Leave empty for the preset.",
         "pattern": "^(#[0-9a-fA-F]{6})?$",
         "maxLength": 7,
         "default": ""

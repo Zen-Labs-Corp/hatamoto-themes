@@ -17,7 +17,7 @@
    settings (printed after this file by layouts/base.html) override the
    --hm-* values below; --km-* values derive from them. */
 :root {
-  /* ---- palette (light) ---- */
+  /* ---- palette (light): the studio preset. Later presets go in :where(:root[data-km-preset="x"]) so the owner settings (inline :root) still win ---- */
   --hm-primary: #151515;
   --km-secondary: #e4512b;
   --hm-accent: var(--km-secondary);
@@ -40,6 +40,8 @@
   --km-primary-ink: var(--hm-primary);
   --km-accent-ink: #b23a18;
   --km-band: #ebe9e3;
+  /* display-size accent words (h1 accent, wordmark dot): darkened to stay >= 3:1 on paper */
+  --km-accent-large: var(--km-secondary);
   /* the default theme's names, so its sections follow this palette */
   --hm-sumi: var(--hm-text);
   --hm-hai: var(--km-muted);
@@ -92,6 +94,7 @@
     --km-on-secondary: oklch(from var(--km-secondary) clamp(0.05, (0.564 - l) * 1000, 1) 0 0);
     --km-primary-ink: oklch(from var(--hm-primary) min(l, 0.45) c h);
     --km-accent-ink: oklch(from var(--km-secondary) min(l, 0.5) c h);
+    --km-accent-large: oklch(from var(--km-secondary) min(l, 0.62) c h);
   }
 }
 
@@ -107,6 +110,7 @@
   --km-band: #1f1f1e;
   --km-primary-ink: #f3f2ee;
   --km-accent-ink: #f07a58;
+  --km-accent-large: #f07a58;
   --km-tint-0: color-mix(in oklch, #c9c3ee 22%, #151515);
   --km-tint-1: color-mix(in oklch, #e9ddc7 22%, #151515);
   --km-tint-2: color-mix(in oklch, #b9c7a5 22%, #151515);
@@ -128,6 +132,7 @@
   :root[data-theme="dark"] {
     --km-primary-ink: oklch(from var(--hm-primary) max(l, 0.78) c h);
     --km-accent-ink: oklch(from var(--km-secondary) max(l, 0.7) c h);
+    --km-accent-large: oklch(from var(--km-secondary) max(l, 0.7) c h);
   }
 }
 
