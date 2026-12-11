@@ -88,7 +88,8 @@ function measure() {
     out.push(text('band body text', s.querySelector('p, li')));
     break;
   }
-  // focus ring against the page: 3:1
+  // focus ring against the page: 3:1 (the open menu sheet hides the page behind it, so close it first)
+  if (menu) menu.open = false;
   link.focus();
   const st = getComputedStyle(link);
   out.push({ name: 'focus ring (link)', need: 3, ratio: st.outlineStyle !== 'none' && parseFloat(st.outlineWidth) >= 2 ? ratio(rgba(st.outlineColor), bgOf(link)) : 0 });
