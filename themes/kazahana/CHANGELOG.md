@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.3.0
+
+- New look, in the style of a newsletter publication: Newsreader for text and headlines, Schibsted Grotesk for menus, labels and forms, a warmer paper colour and a quieter, softer dark mode. The accent still follows your colour setting.
+- Header: the site name is set as a nameplate over a double rule, with the issue line, the Subscribe button and your menu and topics under it. Post pages get a slimmer bar. On phones the menu and topics become one scrolling line.
+- Home: the newest post is the lead story, then a Most read strip, a Latest and Top switch, post rows with a short summary, a subscribe block after the third row, and a side column with the about card, Start here, the latest episode and who writes it. The side column drops below the posts on small screens.
+- New setting "Most read on the front page": the posts read most in the last 30 days (default), the links of a new "Start here" menu, or off, which also removes the Top switch.
+- New menu location "Start here", shown in the side column and, if you choose it, in the Most read strip. It has no items until you add some.
+- Post rows no longer have a date column. Each row shows the topic, title, summary, a Paid, Members or Free mark, date, author and reading time, with a thumbnail when the post has an image.
+- Posts: a byline with the author's photo or initial, a 680 px reading column, a full-width cover, an author card at the end, and "More from" three related posts. A bar with Comments and Subscribe stays at the bottom of the screen on phones.
+- Margin notes: footnotes sit in the margin on wide screens and open on a tap on small ones. This needs JavaScript. Without it the numbered list stays at the end of the post, as before.
+- The cut: a dashed line with a fade, then the gate card with one "See plans" or "Join free" button and a Sign in link.
+- Archive, topic, search and 404 pages share a new page header with the post count, topic chips and rows grouped by month. Author, podcast and episode pages use the same header.
+- Members sign-up, sign-in, welcome, account and pricing sections, and plain pages such as About and Start here, follow the new type and colours. The sign-up form is a single row.
+- The "On this page" list on posts is gone; the margin now holds the notes.
+- The Subscribe button goes to the site's header button when set, then to `/subscribe` when "Sign in and account links" is on, then to the feed.
+- Unchanged: every setting and its default, the signed-in header, the Free, Paid and Members marks and the footnote links in teasers.
+
 ## 1.2.2
 
 - Posts: free posts show a green Free tag in the post header, in section rows on the home page and in post lists; the lead story stays untagged.

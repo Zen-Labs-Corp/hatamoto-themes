@@ -1,4 +1,4 @@
-// Dev only. Tests for the 1.2.1 fixes (gate links, Save for later, share row).
+// Dev only. Tests for the 1.2.1 fixes and the version (gate links, Save for later, share row).
 // Static, no server: node themes/kazahana/dev/test-qa-fixes.mjs [f3 f5 f16 version]
 // Rendered: run scripts/dev-site.sh publisher themes/kazahana --serve, then
 //   node themes/kazahana/dev/test-qa-fixes.mjs [names] --base http://127.0.0.1:PORT
@@ -41,8 +41,8 @@ const checks = {
     }
   },
   version() {
-    ok(JSON.parse(T('theme.json')).version === '1.2.2', 'version: theme.json is not 1.2.2');
-    ok(/^## (.+)$/m.exec(T('CHANGELOG.md'))?.[1] === '1.2.2', 'version: CHANGELOG first entry is not ## 1.2.2');
+    ok(JSON.parse(T('theme.json')).version === '1.3.0', 'version: theme.json is not 1.3.0');
+    ok(/^## (.+)$/m.exec(T('CHANGELOG.md'))?.[1] === '1.3.0', 'version: CHANGELOG first entry is not ## 1.3.0');
   },
 };
 for (const n of want) { if (!checks[n]) { console.error('unknown check ' + n); process.exit(2); } checks[n](); }
