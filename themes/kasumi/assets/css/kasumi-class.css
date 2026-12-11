@@ -66,6 +66,10 @@
 .km-body .km-chero .hm-btn--secondary { background: transparent; border-color: currentColor; color: var(--hm-text); }
 .km-body .km-chero .hm-btn--secondary:hover { background: var(--hm-text); border-color: var(--hm-text); color: var(--hm-bg); }
 .km-cbody:not(:has(.km-next .cb)) { grid-template-columns: minmax(0, 1fr); }
+/* no next-sessions column (no booking plugin): the body runs in two columns instead of leaving the right half empty */
+.km-cbody:not(:has(.km-next .cb)) .hm-prose { max-inline-size: none; columns: 2 24rem; column-gap: 64px; }
+.km-cbody:not(:has(.km-next .cb)) .hm-prose :is(h2, figure, li) { break-inside: avoid; }
+.km-cbody:not(:has(.km-next .cb)) .hm-prose h2 { break-after: avoid; }
 .km-entity--class { padding-block-start: 0; }
 .km-spec .km-meter__label { display: none; }
 

@@ -26,7 +26,8 @@ so the theme's own sections and the plugin page layout are exercised:
 - The pages `house-rules` (a page) and `booking-terms` (a `class-booking-page` entry) open with
   one `content` block whose headline repeats the page name, the shape of the studio kit's
   policy pages: they must still have exactly one `<h1>` (the page head), which `check-h1.mjs`
-  checks.
+  checks. The class bodies no longer repeat the summary as their first paragraph, so the
+  class page header prints it as the lede.
 - The header menu is reordered so "Classes" comes first and gets one dropdown child,
   "Timetable", which points at `schedule`, ahead of the top-level "Schedule". Two header
   items share a path, the first one is a nested one, so `check-nav.mjs` can check that
@@ -56,6 +57,7 @@ jq '
       {"number":"03","title":"Move","description":"Tell the teacher about injuries or worries. They will give you options."} ]
   | (.pages[] | select(.slug == "new-here") | .sections[] | select(.id == "cta") | .content.headline) = "Your first three classes"
   | .shots |= (map(.path) as $have | .[0:($have | index("/no-such-page"))] + ([ "reformer-strength", "mat-pilates", "barre", "vinyasa", "yin" ] | map({"name": ("classes-" + .), "path": ("/classes/" + .)})) + ([ "ines-okafor", "tom-ruiz", "kai-lindqvist" ] | map({"name": ("team-" + .), "path": ("/team/" + .)})) + .[($have | index("/no-such-page")):])
+  | (.entries.class[] | select(.attributes.summary != null)) |= (("<p>" + .attributes.summary + "</p>") as $lead | .content |= ltrimstr($lead))
   | .pages += [ {"slug":"house-rules","name":"House rules","description":"How the studio runs.","sections":[{"id":"rules","type":"content","content":{"layout":"stack","headline":"House rules","body":"<p>Arrive ten minutes early, bring grip socks and switch your phone to silent.</p><h2>Late arrivals</h2><p>The door closes when class starts, so the room stays calm for everyone.</p>"}}]} ]
   | (.shots | map(.name) | index("privacy")) as $i | .shots |= (.[0:$i+1] + [{"name":"house-rules","path":"/house-rules"},{"name":"booking-terms","path":"/booking-terms"}] + .[$i+1:])
   | .menus.header |= ([ .[1] + {"children":[{"label":"Timetable","page":"schedule"}]}, .[0] ] + .[2:])
