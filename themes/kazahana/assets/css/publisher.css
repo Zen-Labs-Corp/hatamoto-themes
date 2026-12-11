@@ -111,16 +111,17 @@
 .kz-plan__feat { margin: 14px 0 0; padding: 0; list-style: none; font: 400 var(--kz-t15)/1.4 var(--kz-sans); color: var(--hm-text); }
 .kz-plan__feat li { position: relative; margin-block-start: 6px; padding-inline-start: 20px; }
 .kz-plan__feat li::before { content: ""; position: absolute; inset-inline-start: 2px; inset-block-start: .3em; inline-size: 5px; block-size: 9px; border: solid var(--kz-primary-text); border-width: 0 2px 2px 0; transform: rotate(40deg); }
-.kz-go__l, .kz-go-free { display: none; }
+.kz-go__l { display: none; }
 .kz-picker:has(.kz-plan--0 input:checked) .kz-go--0, .kz-picker:has(.kz-plan--1 input:checked) .kz-go--1, .kz-picker:has(.kz-plan--2 input:checked) .kz-go--2, .kz-picker:has(.kz-plan--3 input:checked) .kz-go--3 { display: inline; }
 .kz-go--def { display: inline; }
 .kz-picker:has(.kz-plan--0 input:checked) .kz-go--def, .kz-picker:has(.kz-plan--1 input:checked) .kz-go--def, .kz-picker:has(.kz-plan--2 input:checked) .kz-go--def, .kz-picker:has(.kz-plan--3 input:checked) .kz-go--def { display: none; }
-.kz-picker:has(.kz-plan--free input:checked) .kz-go { display: none; }
-.kz-picker:has(.kz-plan--free input:checked) .kz-go-free { display: inline-flex; align-items: center; justify-content: center; }
 .kz-gate--picker .kz-gate__act { display: grid; grid-template-columns: 1fr auto; gap: 12px 18px; align-items: center; margin-block-start: 22px; }
 .kz-gate--picker .kz-gate__act .kz-field { grid-column: 1; }
 .kz-gate--picker .kz-gate__act .kz-btn { grid-column: 2; }
 .kz-gate--picker .kz-gate__act .kz-gate__alt { grid-column: 1 / -1; margin: 0; }
+.kz-gate--picker .kz-free { display: none; }
+.kz-gate--picker:has(.kz-plan--free input:checked) .kz-free { display: grid; }
+.kz-gate--picker:has(.kz-plan--free input:checked) .kz-picker .kz-gate__act { display: none; }
 .kz-gate--picker .kz-gate__fine { margin: 12px 0 0; font: 450 var(--kz-t13)/1.4 var(--kz-sans); }
 @media (min-width: 1024px) {
   .kz-prose .kz-gate { margin-inline: calc((var(--kz-col) - var(--kz-wide)) / 2); }

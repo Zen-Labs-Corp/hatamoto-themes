@@ -32,7 +32,7 @@ ok(count(R('malformed-2'), 'name="tier"') === 1, 'malformed-2: expected a picker
 // the picker
 const a = R('picker-anon');
 ok(a.includes('6 more minutes for Ledger Pro readers'), 'anon: cut label');
-ok(count(a, '<form') === 1, 'anon: not exactly one form');
+ok(count(a, '<form') === 2, 'anon: expected the picker form and the free form');
 ok(count(a, '<legend') === 2 && count(a, '<fieldset') === 2, 'anon: two fieldsets with a legend each');
 ok(/name="interval"[^>]*value="year"[^>]*checked/.test(a), 'anon: yearly not checked');
 ok(count(a, 'name="tier"') === 3, 'anon: three plan radios');
@@ -44,6 +44,16 @@ ok(a.includes('Start 14 days free') && a.includes('Join free'), 'anon: buttons')
 for (const n of ['picker-anon', 'picker-upgrade', 'picker-tiers', 'bad-action', 'bad-action-2', 'five-plans']) {
   ok(!/<script|\son[a-z]+=|javascript:/i.test(R(n)), n + ': inline script, on*= or javascript:');
 }
+
+// the free plan has its own form: Enter in either email field submits the right action (no JS needed)
+{
+  const [pickerForm, freeForm] = a.split('</form>');
+  ok(!/formaction/.test(a), 'free: a button switches the action with formaction again');
+  ok(pickerForm.includes('action="/p/members/checkout"') && !pickerForm.includes('Join free') && !pickerForm.includes('/p/members/signup'), 'free: picker form must hold no Join free button');
+  ok(/class="[^"]*kz-free[^"]*" method="post" action="\/p\/members\/signup"/.test(freeForm) && freeForm.includes('type="email"') && freeForm.includes('required') && freeForm.includes('>Join free<') && !freeForm.includes('name="tier"') && !freeForm.includes('name="interval"'), 'free: own signup form with email and Join free');
+  ok(count(pickerForm, '<button') === 1, 'free: picker form must have one submit button');
+}
+ok(!R('picker-no-signup').includes('kz-free'), 'free: free form printed without signup action');
 
 const u = R('picker-upgrade');
 ok(u.includes('Upgrade') && u.includes('Your plan'), 'upgrade: no Upgrade or Your plan');

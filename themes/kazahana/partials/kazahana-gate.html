@@ -103,7 +103,7 @@
 {{/* kz-gate-label-text: dict "N" "Trial" "Upgrade" */}}
 {{define "kz-gate-label-text"}}<span class="kz-go__l kz-go--{{.N}}">{{if .Upgrade}}Upgrade{{else if .Trial}}Start {{.Trial}} day{{if ne .Trial 1}}s{{end}} free{{else}}Continue to checkout{{end}}</span>{{end}}
 
-{{/* kz-gate-picker: dict "G" (see kz-gate) "Name" (the pre-selected plan). One form: billing fieldset, plans fieldset, action row. Radios and CSS only (:checked, :has), both prices are in the markup. */}}
+{{/* kz-gate-picker: dict "G" (see kz-gate) "Name" (the pre-selected plan). One form: billing fieldset, plans fieldset, action row; the free plan posts through its own small form after it, so Enter in either email field submits the right action. Radios and CSS only (:checked, :has), both prices are in the markup. */}}
 {{define "kz-gate-picker"}}{{$g := .G}}<p class="kz-cut"><span>The cut &middot; {{if $g.Min}}{{$g.Min}} more minute{{if ne $g.Min 1}}s{{end}} for {{.Name}} readers{{else}}the rest is for {{.Name}} readers{{end}}</span></p>
 <section class="kz-gate kz-gate--picker" aria-labelledby="hm-kz-gate-h">
 <h2 id="hm-kz-gate-h">{{if $g.Cur}}Upgrade to {{.Name}} to keep reading{{else}}Keep reading with {{.Name}}{{end}}</h2>
@@ -117,11 +117,11 @@
 {{range $i, $pl := $g.Plans}}{{template "kz-gate-plan" (dict "P" $pl "N" $i "G" $g)}}{{end}}</fieldset>
 <div class="kz-gate__act">{{if $g.Checkout}}{{if not $g.In}}<label class="kz-field" for="hm-kz-gate-email"><span class="kz-sr">Your email</span><input type="email" name="email" id="hm-kz-gate-email" autocomplete="email" required placeholder="Your email"></label>{{end}}
 <button class="kz-btn kz-btn--accent kz-btn--lg kz-go" type="submit">{{range $i, $pl := $g.Plans}}{{template "kz-gate-label" (dict "P" $pl "N" $i "G" $g)}}{{end}}<span class="kz-go__l kz-go--def">{{if $g.Cur}}Upgrade{{else}}Continue to checkout{{end}}</span></button>
-{{if and $g.HasFree $g.Signup (not $g.In)}}<button class="kz-btn kz-btn--accent kz-btn--lg kz-go-free" type="submit" formaction="{{$g.Signup}}">Join free</button>{{end}}
 {{else}}<a class="kz-btn kz-btn--accent kz-btn--lg" href="/subscribe{{with $g.Path}}?from={{.}}{{end}}">See plans</a>{{end}}
 {{if not $g.In}}<p class="kz-gate__alt"><span>Already a subscriber? <a href="/signin{{with $g.Path}}?from={{.}}{{end}}">Sign in</a></span></p>{{end}}</div>
-<p class="kz-gate__fine">Cancel any time from your account.</p>
-{{if $g.Checkout}}</form>{{else}}</div>{{end}}</section>{{end}}
+{{if $g.Checkout}}</form>
+{{if and $g.HasFree $g.Signup (not $g.In)}}<form class="kz-gate__act kz-free" method="post" action="{{$g.Signup}}"><input type="hidden" name="from" value="{{$g.Path}}"><input type="hidden" name="source" value="{{$g.Path}}"><input type="hidden" name="page" value="{{$g.Path}}"><label class="kz-field" for="hm-kz-free-email"><span class="kz-sr">Your email</span><input type="email" name="email" id="hm-kz-free-email" autocomplete="email" required placeholder="Your email"></label><button class="kz-btn kz-btn--accent kz-btn--lg" type="submit">Join free</button><p class="kz-gate__alt"><span>Already a subscriber? <a href="/signin{{with $g.Path}}?from={{.}}{{end}}">Sign in</a></span></p></form>{{end}}{{else}}</div>{{end}}
+<p class="kz-gate__fine">Cancel any time from your account.</p></section>{{end}}
 
 {{/* kz-gate-plan-row: one plan, a label around a real radio. Both prices are printed, CSS shows one. */}}
 {{define "kz-gate-plan-row"}}{{$g := .G}}<label class="kz-plan kz-plan--{{.N}}{{if .Free}} kz-plan--free{{end}}{{if .Current}} kz-plan--cur{{end}}"><input type="radio" name="tier" value="{{.Id}}"{{if .Checked}} checked{{end}}{{if or .Current (not $g.Checkout) (and .Free (or $g.In (not $g.Signup)))}} disabled{{end}}>
