@@ -90,12 +90,10 @@
 /* secondary buttons: remove, sign out */
 .hm-section--members_account .hm-mb li button, .hm-section--members_account .hm-mb form:last-child button { background: none; border-color: var(--kz-edge); color: var(--hm-text); }
 
-/* signup block: the same pine band as the front page */
-.hm-section--members_signup .hm-mb { max-inline-size: none; margin: 0; padding: clamp(1.6rem, 4vw, 3rem); border-radius: var(--hm-radius-lg); background: var(--kz-pine); color: var(--kz-pine-ink); }
-.hm-section--members_signup .hm-mb input[type="email"] { border-color: color-mix(in srgb, var(--kz-pine-ink) 45%, transparent); background: color-mix(in srgb, var(--kz-pine-ink) 10%, transparent); color: var(--kz-pine-ink); }
-.hm-section--members_signup .hm-mb button { border-color: var(--kz-pine-ink); background: var(--kz-pine-ink); color: var(--kz-pine); }
-.hm-section--members_signup .hm-mb small { color: var(--kz-pine-ink); opacity: .85; }
-.hm-section--members_signup :focus-visible { outline-color: var(--kz-pine-ink); }
+/* signup block: the inline subscribe line of the front page (after the list), hairlines instead of a band */
+.hm-section--members_signup .hm-mb { max-inline-size: var(--kz-wrap); margin: 0 auto; padding: 28px 0; border-block: 1px solid var(--kz-hair); border-radius: 0; background: none; color: var(--hm-text); }
+.hm-section--members_signup .hm-mb h2 { font-size: var(--kz-t28); }
+.hm-section--members_signup .hm-mb input[type="email"] { border-color: var(--hm-text); background: var(--kz-surface); }
 
 /* pricing: the markup is the plugin's; only the frame is styled until it ships */
 .hm-section--members_pricing { max-inline-size: 56rem; margin-inline: auto; }

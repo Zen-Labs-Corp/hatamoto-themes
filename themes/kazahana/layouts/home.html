@@ -1,41 +1,47 @@
-{{define "content"}}{{$q := query (dict "schema" "post" "limit" 12 "page" (pageNum .))}}{{$items := $q.Items}}{{$n := len $items}}{{$cats := terms "category" 8}}{{$arch := default "/blog" .Settings.archive_url}}{{$hero := false}}{{range .Blocks}}{{if or (eq .Type "hero") .Native}}{{$hero = true}}{{end}}{{end}}{{$site := .Site.Name}}{{$leadH1 := and (not $hero) (gt $n 0)}}{{$leadURL := ""}}{{with $items}}{{$leadURL = (index . 0).URL}}{{end}}{{$shown := 0}}{{range $ci, $c := $cats}}{{if lt $ci 4}}{{range (query (dict "schema" "post" "term" (printf "category:%s" $c.Slug) "limit" 4)).Items}}{{if ne .URL $leadURL}}{{$shown = add $shown 1}}{{end}}{{end}}{{end}}{{end}}{{$top := not $items}}
-{{/* no posts: the intro (h1) and the page body stay on top; with posts they come below the lead and rows (a builder hero or native block prints its own h1 and takes the intro's place) */}}{{if $top}}{{if and .Settings.show_intro (not $hero)}}{{template "kz-home-intro" dict "Root" . "Cats" $cats "H1" true}}
+{{define "content"}}{{$q := query (dict "schema" "post" "limit" 12 "page" (pageNum .))}}{{$items := $q.Items}}{{$n := len $items}}{{$cats := terms "category" 8}}{{$arch := default "/blog" .Settings.archive_url}}{{$hero := false}}{{range .Blocks}}{{if or (eq .Type "hero") .Native}}{{$hero = true}}{{end}}{{end}}{{$site := .Site.Name}}{{$leadH1 := and (not $hero) (gt $n 0)}}{{$top := not $items}}
+{{/* no posts: the about card (h1) and the page body stay on top; with posts the card moves to the rail and the page body comes after the list (a builder hero or native block prints its own h1 and takes the card's place) */}}{{if $top}}{{if and .Settings.show_intro (not $hero)}}<div class="kz-wrap">{{template "kz-home-intro" dict "Root" . "Cats" $cats "H1" true}}</div>
 {{else if not $hero}}<h1 class="kz-sr">{{.Site.Name}}</h1>
 {{end}}{{if or .Blocks (not .Settings.show_intro) (not .Body)}}{{template "page-body" .}}{{end}}{{end}}
-<div class="kz-wrap">
-{{with $items}}{{$first := index . 0}}<p class="kz-mast">{{if not $first.PublishedAt.IsZero}}<span><b>Front page</b> &middot; <time datetime="{{formatDate $first.PublishedAt "2006-01-02"}}">{{formatDate $first.PublishedAt "2 January 2006"}}</time></span>{{else}}<span><b>Front page</b></span>{{end}}{{with $.Site.Tagline}}<span>{{.}}</span>{{end}}</p>{{end}}
+{{if $items}}{{$mr := default "views" .Settings.most_read}}{{$topTab := and (ne $mr "off") (eq (queryParam . "tab") "top")}}{{$start := menu "start"}}{{$ep := query (dict "schema" "episode" "limit" 1)}}{{$team := query (dict "schema" "person" "attr" "on_team" "eq" true "order" "name" "limit" 4)}}{{if not $team.Items}}{{$team = query (dict "schema" "person" "order" "name" "limit" 4)}}{{end}}{{$intro := and .Settings.show_intro (not $hero)}}{{$rail := or $intro (and $start (ne $mr "start_here")) $ep.Items $team.Items}}{{$rows := $items}}{{$skip := 1}}{{if $topTab}}{{$rows = (query (dict "schema" "post" "order" "popular_30" "limit" 11)).Items}}{{$skip = 0}}{{end}}
+<div class="kz-wrap kz-home">
 {{range $i, $it := $items}}{{if eq $i 0}}<article class="kz-lead{{if not $it.Image}} kz-lead--plain{{end}}">
+{{with $it.Image}}<figure class="kz-lead__media"><a href="{{$it.URL}}" tabindex="-1" aria-hidden="true"><img src="{{imgsrc .}}"{{with srcset .}} srcset="{{.}}" sizes="(max-width: 1023px) 100vw, 58vw"{{end}} alt="" fetchpriority="high"></a></figure>{{end}}
 <div class="kz-lead__body">
-<p class="kz-eyebrow">{{with $it.Category}}<b>{{.}}</b> &middot; {{end}}Lead story{{template "kz-access" dict "A" $it.Attrs}}</p>
+<p class="kz-eyebrow">{{with $it.Category}}<b>{{.}}</b>{{end}}{{template "kz-access" dict "A" $it.Attrs}}</p>
 {{if $leadH1}}<h1 class="kz-lead__title">{{else}}<h2 class="kz-lead__title">{{end}}<a href="{{$it.URL}}">{{$it.Title}}</a>{{if $leadH1}}</h1>{{else}}</h2>{{end}}
-<div class="kz-lead__meta">
-{{if or (not $it.PublishedAt.IsZero) $it.ReadingTime}}<p>{{if not $it.PublishedAt.IsZero}}<time datetime="{{formatDate $it.PublishedAt "2006-01-02"}}">{{formatDate $it.PublishedAt "2 January 2006"}}</time>{{else}}<span></span>{{end}}{{with $it.ReadingTime}}<span>{{.}} min read</span>{{end}}</p>
-{{end}}{{if or $site $it.Author $it.Category}}<p><span>{{default $site $it.Author}}</span>{{with $it.Category}}<span>{{.}}</span>{{end}}</p>
-{{end}}</div>
 {{with $it.Excerpt}}<p class="kz-dek">{{.}}</p>{{end}}
-<a class="kz-more" href="{{$it.URL}}">Read the note <span aria-hidden="true">&rarr;</span></a>
-</div>
-{{with $it.Image}}<figure class="kz-lead__media"><img src="{{imgsrc .}}"{{with srcset .}} srcset="{{.}}" sizes="(max-width: 900px) 100vw, 40vw"{{end}} alt="" fetchpriority="high"></figure>{{end}}
+{{$by := default $site $it.Author}}{{if or $by (not $it.PublishedAt.IsZero) $it.ReadingTime}}<div class="kz-lead__by">{{with $by}}<span class="kz-av" aria-hidden="true">{{initial .}}</span>{{end}}<p class="kz-meta">{{with $by}}<b>{{.}}</b>{{end}}{{if not $it.PublishedAt.IsZero}}<time datetime="{{formatDate $it.PublishedAt "2006-01-02"}}">{{formatDate $it.PublishedAt "2 Jan"}}</time>{{end}}{{with $it.ReadingTime}}<span>{{.}} min read</span>{{end}}</p></div>
+{{end}}</div>
 </article>
 {{end}}{{end}}
-{{if $shown}}{{range $ci, $c := $cats}}{{if lt $ci 4}}{{$r := query (dict "schema" "post" "term" (printf "category:%s" $c.Slug) "limit" 4)}}{{$m := 0}}{{range $r.Items}}{{if ne .URL $leadURL}}{{$m = add $m 1}}{{end}}{{end}}{{if $m}}
-<section class="kz-secrow" aria-labelledby="hm-kz-sec-{{$c.Slug}}"><div class="kz-secrow__head"><p class="kz-eyebrow">Section</p><h2 id="hm-kz-sec-{{$c.Slug}}">{{$c.Name}}</h2>{{with $c.Description}}<p class="kz-secrow__about">{{.}}</p>{{end}}<a class="kz-more" href="{{$c.URL}}">All {{lower $c.Name}} <span aria-hidden="true">&rarr;</span></a></div>
-<ol>{{$k := 0}}{{range $r.Items}}{{if and (lt $k 3) (ne .URL $leadURL)}}{{$k = add $k 1}}<li><p class="kz-eyebrow">{{if not .PublishedAt.IsZero}}<time datetime="{{formatDate .PublishedAt "2006-01-02"}}">{{formatDate .PublishedAt "2 Jan"}}</time>{{end}}{{template "kz-access" dict "A" .Attrs "Free" (eq .Schema "post")}}</p><h3><a href="{{.URL}}">{{.Title}}</a></h3><small>{{default $site .Author}}{{with .ReadingTime}} &middot; {{.}} min{{end}}</small></li>{{end}}{{end}}</ol></section>
+{{if ne $mr "off"}}{{if eq $mr "start_here"}}{{if $start}}<section class="kz-pop" aria-labelledby="hm-kz-pop-h"><div class="kz-pop__head"><h2 id="hm-kz-pop-h">Start here</h2></div>
+<ol>{{range $i, $m := $start}}{{if lt $i 4}}<li><article class="kz-card"><span class="kz-card__n" aria-hidden="true">{{add $i 1}}</span><div><h3>{{template "nav-link" dict "Item" $m "Path" $.Path}}</h3></div></article></li>{{end}}{{end}}</ol></section>
+{{end}}{{else}}{{$pop := popular "post" 4 30}}{{if $pop}}<section class="kz-pop" aria-labelledby="hm-kz-pop-h"><div class="kz-pop__head"><h2 id="hm-kz-pop-h">Most read this month</h2><a class="kz-more" href="/?tab=top">Top posts</a></div>
+<ol>{{range $i, $p := $pop}}<li>{{template "kz-card" dict "Item" $p "N" (add $i 1) "Site" $site}}</li>{{end}}</ol></section>
 {{end}}{{end}}{{end}}
-{{else if gt $n 1}}<section aria-labelledby="hm-kz-recent-h">
-<div class="kz-sh"><h2 id="hm-kz-recent-h">Recent notes</h2><a class="kz-more" href="{{cta $arch}}">All notes <span aria-hidden="true">&rarr;</span></a></div>
-<div class="kz-grid">{{range $i, $it := $items}}{{if and (ge $i 1) (le $i 3)}}{{template "kz-card" dict "Item" $it "Site" $site}}{{end}}{{end}}</div>
-</section>
-{{end}}{{if and $items (not .Blocks)}}<div class="kz-band">
-<div><h2>Get the next note</h2><p>New notes as they are published.</p></div>
-<div class="kz-band__act">{{template "kz-sub" dict "Root" . "Class" "kz-btn kz-btn--lg kz-btn--pine"}}</div>
+<div class="kz-home-grid"><div class="kz-home-list">
+{{if ne $mr "off"}}<nav class="kz-tabs" aria-label="Posts"><a href="/"{{if not $topTab}} aria-current="page"{{end}}>Latest</a><a href="/?tab=top"{{if $topTab}} aria-current="page"{{end}}>Top</a></nav>
+{{end}}{{$band := not .Blocks}}{{$k := 0}}{{range $i, $it := $rows}}{{if ge $i $skip}}{{template "kz-row" dict "Item" $it "Level" 3 "Thumb" true "Site" $site}}{{$k = add $k 1}}{{if and $band (eq $k 3)}}{{$band = false}}<div class="kz-band">
+<div><h2>Get new posts by email</h2>{{with $.Site.Tagline}}<p>{{.}}</p>{{end}}</div>
+<div class="kz-band__act">{{template "kz-sub" dict "Root" $ "Class" "kz-btn kz-btn--accent kz-btn--lg"}}</div>
 </div>
+{{end}}{{end}}{{end}}{{if $band}}<div class="kz-band">
+<div><h2>Get new posts by email</h2>{{with .Site.Tagline}}<p>{{.}}</p>{{end}}</div>
+<div class="kz-band__act">{{template "kz-sub" dict "Root" . "Class" "kz-btn kz-btn--accent kz-btn--lg"}}</div>
+</div>
+{{end}}{{if gt $q.Total $n}}<a class="kz-more kz-more--all" href="{{cta $arch}}">All {{$q.Total}} posts in the archive</a>
 {{end}}</div>
-{{/* with posts: the page's blocks (the kit's members_signup), or its plain text when the intro is off, take the band's place, outside .kz-wrap because builder sections are full-bleed; then the intro, then the archive */}}{{if $items}}{{if or .Blocks (and .Body (not .Settings.show_intro))}}{{template "page-body" .}}{{end}}{{if and .Settings.show_intro (not $hero)}}{{template "kz-home-intro" dict "Root" . "Cats" $cats "H1" false}}{{end}}{{end}}
-<div class="kz-wrap">{{if and (not $shown) (gt $n 4)}}<section aria-labelledby="hm-kz-archive-h">
-<div class="kz-sh"><h2 id="hm-kz-archive-h">From the archive</h2><a class="kz-more" href="{{cta $arch}}">Browse all <span aria-hidden="true">&rarr;</span></a></div>
-<div class="kz-list">{{range $i, $it := $items}}{{if ge $i 4}}{{template "kz-row" dict "Item" $it "Level" 3}}{{end}}{{end}}</div>
-</section>
-{{end}}{{if not $items}}<p class="kz-empty">No notes yet. Check back soon.</p>
+{{if $rail}}<aside class="kz-rail" aria-label="About this publication">
+{{if $intro}}{{template "kz-home-intro" dict "Root" . "Cats" $cats "H1" false}}
+{{end}}{{if and $start (ne $mr "start_here")}}<section class="kz-rail__sec" aria-labelledby="hm-kz-start-h"><h2 id="hm-kz-start-h">Start here</h2>
+<ol class="kz-rail__list">{{range $i, $m := $start}}{{if lt $i 5}}<li>{{template "nav-link" dict "Item" $m "Path" $.Path}}</li>{{end}}{{end}}</ol></section>
+{{end}}{{range $ep.Items}}<section class="kz-rail__sec" aria-labelledby="hm-kz-ep-h"><p class="kz-label" id="hm-kz-ep-h">Latest episode</p>
+<div class="kz-ep-mini">{{with .Image}}<img src="{{imgsrc .}}" alt="" width="72" height="72" loading="lazy" decoding="async">{{end}}<div><p class="kz-meta">{{with .Attrs.episode_number}}<span>Episode {{.}}</span>{{end}}{{with .Attrs.duration}}{{template "kz-dur" dict "S" .}}{{end}}</p><h3><a href="{{.URL}}">{{.Title}}</a></h3><a class="kz-play" href="{{.URL}}"><i aria-hidden="true"></i>Play</a></div></div></section>
+{{end}}{{with $team.Items}}<section class="kz-rail__sec" aria-labelledby="hm-kz-team-h"><h2 id="hm-kz-team-h">Who writes it</h2>
+<ul class="kz-people">{{range .}}<li><a href="{{.URL}}">{{with .Image}}<img class="kz-av" src="{{imgsrc .}}" alt="" width="36" height="36" loading="lazy" decoding="async">{{else}}<span class="kz-av" aria-hidden="true">{{initial .Title}}</span>{{end}}<span>{{.Title}}{{with .Attrs.job_title}}<small>{{.}}</small>{{end}}</span></a></li>{{end}}</ul></section>
+{{end}}</aside>
 {{end}}</div>
-{{end}}
+</div>
+{{/* with posts: the page's blocks (the kit's members_signup), or its plain text when the about card is off, come after the list, outside .kz-wrap because builder sections are full-bleed */}}{{if or .Blocks (and .Body (not .Settings.show_intro))}}{{template "page-body" .}}{{end}}
+{{else}}<div class="kz-wrap"><p class="kz-empty">No posts yet. Check back soon.</p></div>
+{{end}}{{end}}

@@ -15,37 +15,42 @@
       "archive"
     ]
   },
+  "menus": {
+    "start": {
+      "title": "Start here"
+    }
+  },
   "settings_schema": {
     "type": "object",
     "properties": {
       "show_intro": {
         "type": "boolean",
-        "title": "Intro block on the home page",
-        "description": "Show the pine block with the tagline, the page text and topics: below the front page stories, or at the top while there are no posts.",
+        "title": "About card on the home page",
+        "description": "Show the about card with the tagline, the page text and topics: beside the posts on wide screens and below the front page stories on phones, or at the top while there are no posts.",
         "default": true
       },
       "drop_cap": {
         "type": "boolean",
         "title": "Drop cap on posts",
-        "description": "Start each post with a large red initial letter.",
+        "description": "Start each post with a large initial letter in the accent colour.",
         "default": true
       },
       "header_topics": {
         "type": "boolean",
         "title": "Topics in the header",
-        "description": "Show the categories under the masthead, and as a strip on small screens.",
+        "description": "Show the categories in the menu row under the site name, and in the Menu button on small screens.",
         "default": true
       },
       "header_dateline": {
         "type": "boolean",
         "title": "Dateline in the header",
-        "description": "Show the date of the latest note and the site tagline left of the site name.",
+        "description": "Show the issue line under the site name: the number of posts, the date of the latest post and the site tagline.",
         "default": true
       },
       "archive_url": {
         "type": "string",
         "title": "Address of the post archive",
-        "description": "Where the \"All notes\" and \"All\" topic links lead.",
+        "description": "Where the \"All posts\" and \"All\" topic links lead.",
         "default": "/blog"
       },
       "color_mode": {
@@ -79,6 +84,17 @@
         "title": "Signed-in reader in the header",
         "description": "With Sign in and account links on, ask the members plugin (/p/members/session) who is reading and show their name, Saved posts and Sign out instead of Sign in. Turn off if your members plugin has no such address.",
         "default": true
+      },
+      "most_read": {
+        "type": "string",
+        "title": "Most read on the front page",
+        "description": "Views: the posts read most in the last 30 days. Start here: the links of the Start here menu. Off: no strip and no Top tab.",
+        "enum": [
+          "views",
+          "start_here",
+          "off"
+        ],
+        "default": "views"
       }
     }
   }
