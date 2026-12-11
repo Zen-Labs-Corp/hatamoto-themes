@@ -1,0 +1,9 @@
+{{/* a page: breadcrumbs and a page head, unless the first block already is one. Same rule as the built-in single layout for entries. */}}
+{{define "content"}}{{$t := .Page.Name}}{{with .Entity}}{{$t = .Title}}{{end}}{{$first := ""}}{{$hl := ""}}{{with .Blocks}}{{$b := index . 0}}{{$first = $b.Type}}{{with $b.Content}}{{with .headline}}{{$hl = printf "%v" .}}{{end}}{{end}}{{end}}
+{{if and .Entity (not (and .Blocks (or (not .Body) (eq .SchemaSlug "page"))))}}{{template "article" .}}{{else}}<div class="km-page{{if and (eq $first "content") (eq (lower $hl) (lower $t))}} km-page--content-head{{end}}">
+<div class="km-wrap">{{template "km-crumbs" dict "Root" . "Title" $t}}</div>
+{{if not (or (eq $first "hero") (eq $first "intro_offer") (and (eq $first "content") (eq (lower $hl) (lower $t))))}}<header class="km-phead"><div class="km-wrap km-phead__grid"><h1 class="km-phead__title">{{$t}}</h1>
+{{with .Page.Description}}<p class="km-phead__lede">{{.}}</p>
+{{end}}</div></header>
+{{end}}{{template "page-body" .}}
+</div>{{end}}{{end}}

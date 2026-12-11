@@ -37,14 +37,38 @@
 .km-body .hm-stats__number { font-family: var(--hm-font-heading); font-weight: 800; font-variant-numeric: tabular-nums; }
 .km-body .hm-contact-info__hours dd { font-variant-numeric: tabular-nums; }
 
-/* ---- 404 ---- */
-.km-error { padding-block: var(--km-s5) 0; text-align: center; }
-.km-error__code { margin: 0; font-family: var(--hm-font-heading); font-weight: 800; font-size: clamp(6rem, 22vw, 14rem); line-height: .85; letter-spacing: -.04em; color: var(--km-secondary); }
-:root[data-theme="dark"] .km-error__code { color: var(--km-band); }
-.km-error h1 { margin: var(--km-s2) 0 0; font-size: var(--km-fs-2xl); font-weight: 800; text-wrap: balance; }
-.km-error__lede { margin: .75rem 0 0; color: var(--km-muted); font-size: var(--km-fs-md); }
-.km-error__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; margin: var(--km-s3) 0 var(--km-s4); }
-.km-error .km-grid { text-align: start; }
+/* ---- breadcrumbs and page head ---- */
+.km-crumbs ol { display: flex; flex-wrap: wrap; gap: 0 .5em; margin: 0; padding: 28px 0 0; list-style: none; color: var(--km-muted); }
+.km-crumbs li + li::before { content: "/"; margin-inline-end: .5em; }
+.km-crumbs a { color: inherit; }
+.km-crumbs a:hover { color: var(--hm-text); }
+.km-phead { border-block-end: var(--km-rule-w) solid var(--km-rule); }
+.km-phead__grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: end; padding-block: 28px 40px; }
+.km-phead__title,
+.km-body .km-page > .hm-section--hero:first-of-type .hm-hero__headline,
+.km-body .km-page--content-head > .hm-section--content:first-of-type .hm-content__headline { margin: 0; font-size: clamp(4rem, 10vw, 9.375rem); font-variation-settings: "wdth" 62; font-weight: 800; text-transform: uppercase; line-height: .88; letter-spacing: -.01em; }
+.km-phead__lede { margin: 0 0 18px; max-inline-size: 34ch; font-size: var(--km-fs-lede); line-height: 1.4; }
+/* the first hero block is the page head: eyebrow over a row of headline | subheadline and actions */
+.km-body .km-page > .hm-section--hero:first-of-type { padding-block: 28px 40px; }
+.km-body .km-page > .hm-section--hero:first-of-type .hm-hero { display: block; text-align: start; }
+.km-body .km-page > .hm-section--hero:first-of-type .hm-hero__body { display: grid; grid-template-columns: 1.2fr 1fr; column-gap: 40px; align-items: end; max-inline-size: none; margin: 0; text-align: start; }
+.km-body .km-page > .hm-section--hero:first-of-type .hm-hero__eyebrow { grid-column: 1 / -1; }
+.km-body .km-page > .hm-section--hero:first-of-type .hm-hero__headline { grid-column: 1; grid-row: 2 / span 2; }
+.km-body .km-page > .hm-section--hero:first-of-type .hm-hero__subheadline { grid-column: 2; grid-row: 2; font-size: var(--km-fs-lede); line-height: 1.4; margin: 0 0 18px; }
+.km-body .km-page > .hm-section--hero:first-of-type .hm-hero__actions { grid-column: 2; grid-row: 3; justify-content: flex-start; }
+.km-body .km-page > .hm-section--hero:first-of-type .hm-hero__media { margin-block-start: 28px; }
+/* a content block that repeats the page name is the page head too (kit pages) */
+.km-body .km-page--content-head > .hm-section--content:first-of-type { padding-block: 28px 0; border-block-end: 0; }
+@media (max-width: 900px) {
+  .km-phead__grid, .km-body .km-page > .hm-section--hero:first-of-type .hm-hero__body { grid-template-columns: 1fr; gap: 20px; }
+  .km-body .km-page > .hm-section--hero:first-of-type .hm-hero__headline, .km-body .km-page > .hm-section--hero:first-of-type .hm-hero__subheadline, .km-body .km-page > .hm-section--hero:first-of-type .hm-hero__actions { grid-column: 1; grid-row: auto; }
+  .km-phead__title, .km-body .km-page > .hm-section--hero:first-of-type .hm-hero__headline, .km-body .km-page--content-head > .hm-section--content:first-of-type .hm-content__headline { font-size: clamp(3.5rem, 17vw, 6rem); }
+}
+
+/* ---- 404: the page head, then up to three class rows ---- */
+.km-error__code { margin: 0 0 12px; color: var(--km-accent-ink); }
+.km-error__actions { display: flex; flex-wrap: wrap; gap: .75rem; margin: 0; }
+.km-error .km-rows { margin-block-end: var(--km-s5); }
 
 /* headings inside prose keep the text colour (the prose colour is the muted one) */
 .km-body :is(.hm-prose, .hm-html-body) :is(h1, h2, h3, h4) { color: var(--hm-text); }
