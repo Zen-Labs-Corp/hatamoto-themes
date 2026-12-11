@@ -85,9 +85,14 @@
   .cb-schedule nav ul { grid-auto-columns: 76px; margin-inline: calc(var(--km-pad) * -1); border-inline: 0; }
 }
 
-/* week board: one column per day on a wide screen, the stacked list otherwise or with ?day= */
+/* week board: one column per day on a wide screen (--days counts them, so the columns always fill the width), the stacked list otherwise or with ?day= */
 @media (min-width: 900px) {
-  .cb-schedule:has(> .cb-day + .cb-day) { grid-template-columns: repeat(7, minmax(0, 1fr)); column-gap: 0; align-items: start; }
+  .cb-schedule:has(> .cb-day + .cb-day) { --days: 2; grid-template-columns: repeat(var(--days), minmax(0, 1fr)); column-gap: 0; align-items: start; }
+  .cb-schedule:has(> .cb-day:nth-of-type(3)) { --days: 3; }
+  .cb-schedule:has(> .cb-day:nth-of-type(4)) { --days: 4; }
+  .cb-schedule:has(> .cb-day:nth-of-type(5)) { --days: 5; }
+  .cb-schedule:has(> .cb-day:nth-of-type(6)) { --days: 6; }
+  .cb-schedule:has(> .cb-day:nth-of-type(7)) { --days: 7; }
   .cb-schedule:has(> .cb-day + .cb-day) > :not(.cb-day) { grid-column: 1 / -1; }
   .cb-schedule:has(> .cb-day + .cb-day) > .cb-day { padding: 0 10px; border-inline-start: 1px solid var(--km-line); overflow-wrap: anywhere; }
   .cb-schedule:has(> .cb-day + .cb-day) > .cb-day:first-of-type { border-inline-start: 0; padding-inline-start: 0; }
