@@ -1,0 +1,265 @@
+<!-- Dev only, never packaged. An invented shape of the table-booking plugin's
+     sections and partials (class prefix tb-, state classes tb-is-soldout and
+     tb-is-held, from the plugin contract C3), content invented, each section
+     wrapped the way the engine wraps a block. The plugin ships no markup yet:
+     re-copy from it when it does, then adjust assets/css/itadakimasu-tb.css.
+     shoot-tb.mjs swaps one template into main of a seed page; the photo src
+     /media/photo.jpg is replaced by a real seed photo there. The flow
+     templates start with the page head the theme's table-booking-page layout
+     prints, because the plugin's flow sections are placed under it. -->
+
+<template id="booking_widget">
+<section class="hm-section hm-section--booking_widget"><form class="tb-bbox" method="get" action="/reserve">
+<h2 class="tb-bbox__title">Book a table</h2>
+<div class="tb-fields">
+<label class="tb-field"><span>Date</span><input type="date" name="date" value="2030-12-18" required></label>
+<label class="tb-field"><span>Guests</span><select name="party"><option>1</option><option>2</option><option selected>4</option><option>6</option><option>8</option></select></label>
+<label class="tb-field"><span>Time</span><select name="time"><option>18:30</option><option selected>20:15</option><option>21:30</option></select></label>
+</div>
+<button class="tb-btn tb-btn--wide" type="submit">Find a table</button>
+<p class="tb-terms">Nine or more? <a href="/enquire">Ask about private dining</a>.</p>
+</form></section>
+</template>
+
+<template id="menu_board">
+<section class="hm-section hm-section--menu_board"><div class="tb-board">
+<nav class="tb-tabs" aria-label="Menus"><a href="#">Lunch<small>12:00</small></a><a href="#" aria-current="page">Dinner<small>18:30</small></a><a href="#">Weekend</a><a href="#">Drinks</a><a href="#">Children</a></nav>
+<input class="tb-filter" type="radio" name="diet" value="all" id="tb-diet-all" checked><input class="tb-filter" type="radio" name="diet" value="vegan" id="tb-diet-vegan"><input class="tb-filter" type="radio" name="diet" value="vegetarian" id="tb-diet-vegetarian"><input class="tb-filter" type="radio" name="diet" value="gluten_free" id="tb-diet-gluten">
+<div class="tb-diet"><span class="tb-label">Show</span><label for="tb-diet-all">Everything</label><label for="tb-diet-vegan">Vegan</label><label for="tb-diet-vegetarian">Vegetarian</label><label for="tb-diet-gluten">Gluten-free</label></div>
+<div class="tb-board__grid">
+<div class="tb-card">
+<header class="tb-card__head"><h2>Dinner</h2><p class="tb-stamp">Written on Friday 18 December at <b>16:40</b><br>Prices in pounds, service not added</p></header>
+<section class="tb-group"><h3>Starters <span class="tb-cap">to share</span></h3>
+<div class="tb-dish tb-diet-vegan tb-diet-gluten_free"><p class="tb-dish__name">Warm bread, new oil</p><p class="tb-dish__price">4</p><p class="tb-dish__note">Baked at eleven, still warm at seven.</p><p class="tb-dish__tags"><abbr title="vegan">VG</abbr> <i>gluten</i></p></div>
+<div class="tb-dish tb-diet-vegetarian"><p class="tb-dish__name">Soft cheese, blood orange, fennel</p><p class="tb-dish__price">12</p><p class="tb-dish__note">Citrus, toasted seeds</p><p class="tb-dish__tags"><abbr title="vegetarian">V</abbr> <i>milk, sesame</i></p></div>
+<div class="tb-dish tb-diet-gluten_free"><p class="tb-dish__name">Grilled sardines, peppers</p><p class="tb-dish__price">11</p><p class="tb-dish__tags"><abbr title="gluten-free">GF</abbr> <i>fish</i></p></div>
+</section>
+<section class="tb-group"><h3>Pasta <span class="tb-cap">made at noon</span></h3>
+<div class="tb-dish tb-diet-vegetarian"><p class="tb-dish__name">Hand-rolled noodles, pepper, hard cheese</p><p class="tb-dish__price">15</p><p class="tb-dish__tags"><abbr title="vegetarian">V</abbr> <i>gluten, milk, eggs</i></p></div>
+<div class="tb-dish tb-diet-vegetarian tb-is-soldout"><p class="tb-dish__name">Pumpkin parcels, sage butter</p><p class="tb-dish__price">sold out</p><p class="tb-dish__tags"><abbr title="vegetarian">V</abbr> <i>gluten, milk, eggs</i></p></div>
+<div class="tb-dish"><p class="tb-dish__name">Wide ribbons, slow pork and fennel</p><p class="tb-dish__price">16</p><p class="tb-dish__tags"><i>gluten, eggs, celery, milk</i></p></div>
+</section>
+<section class="tb-group"><h3>Mains</h3>
+<div class="tb-dish tb-diet-gluten_free"><p class="tb-dish__name">Whole fish from the grill, green sauce</p><p class="tb-dish__price">26</p><p class="tb-dish__note">With potatoes roasted in the fish tray, for two to share</p><p class="tb-dish__tags"><abbr title="gluten-free">GF</abbr> <i>fish</i></p></div>
+<div class="tb-dish tb-diet-vegetarian"><p class="tb-dish__name">Baked aubergine, tomato, soft cheese</p><p class="tb-dish__price">17</p><p class="tb-dish__tags"><abbr title="vegetarian">V</abbr> <i>milk, eggs, gluten</i></p></div>
+</section>
+<footer class="tb-card__foot"><span>Bread and olives are on the table and not charged.</span><a href="#">Print this menu</a></footer>
+</div>
+<aside class="tb-board__side">
+<div class="tb-notice"><h4>Food allergies</h4><p>Please tell us before you order. Every dish lists the allergens it contains from the fourteen we declare. We cannot promise a dish is free of traces.</p><p class="tb-checked">Allergen information last checked Friday 18 December. <a href="#">Allergen guide</a></p></div>
+<div><p class="tb-label">Key</p><ul class="tb-key"><li><b>VG</b> vegan</li><li><b>V</b> vegetarian</li><li><b>GF</b> gluten-free</li></ul></div>
+<div class="tb-bbox tb-bbox--small"><h3 class="tb-bbox__title">Eat this tonight</h3><p class="tb-terms">Tables left at 18:45, 20:15 and 21:30.</p><a class="tb-btn tb-btn--wide" href="/reserve">Book a table</a></div>
+</aside>
+</div></div></section>
+</template>
+
+<template id="experience_cards">
+<section class="hm-section hm-section--experience_cards"><div class="tb-xlist">
+<article class="tb-xrow"><figure><img src="/media/photo.jpg" alt="" loading="eager"></figure>
+<div class="tb-xrow__body"><h3>Tasting menu</h3><p>Six courses that follow the week's catch, with a paired glass for each. The whole table takes the menu.</p><ul><li>A welcome glass</li><li>Six courses from the kitchen</li><li>Coffee and small sweets</li></ul></div>
+<div class="tb-xrow__side"><p class="tb-price">85<small>per person, 2 to 8 guests</small></p><a class="tb-btn tb-btn--line" href="#">See the dates</a></div></article>
+<article class="tb-xrow"><figure><img src="/media/photo.jpg" alt="" loading="eager"></figure>
+<div class="tb-xrow__body"><h3>Sunday long table</h3><p>One sharing menu, set for the whole room, served from one o'clock.</p><ul><li>Four shared plates</li><li>Dessert for the table</li></ul></div>
+<div class="tb-xrow__side"><p class="tb-price">48<small>per person, 2 to 12 guests</small></p><a class="tb-btn tb-btn--line" href="#">See the dates</a></div></article>
+</div></section>
+</template>
+
+<template id="space_cards">
+<section class="hm-section hm-section--space_cards"><div class="tb-spaces">
+<article class="tb-space"><figure><img src="/media/photo.jpg" alt="" loading="eager"></figure>
+<div class="tb-space__body"><h2>The Cellar</h2><p class="tb-sub">A vaulted room around one long table</p>
+<dl class="tb-facts"><div><dt>Seated</dt><dd>14</dd></div><div><dt>Standing</dt><dd>20</dd></div><div><dt>Minimum spend</dt><dd>700</dd></div></dl>
+<p>Below the dining room, with its own cold store and a table made from an old harbour door.</p>
+<p class="tb-actions"><a class="tb-btn tb-btn--line" href="#">The Cellar</a> <a class="tb-btn" href="/enquire">Ask about a date</a></p></div></article>
+</div></section>
+</template>
+
+<template id="giftcard_cta">
+<section class="hm-section hm-section--giftcard_cta"><div class="tb-giftcta">
+<div class="tb-giftcta__copy"><h2>Give a table</h2><p>A card by email on the day you choose, with a page they can print. Spend it at the table or on a booking.</p>
+<ul class="tb-amounts" aria-label="Amounts"><li>25</li><li>50</li><li>100</li><li>Other</li></ul>
+<p class="tb-actions"><a class="tb-btn tb-btn--arrow" href="/gift-cards">Send a gift card</a> <a href="/gift-cards/balance">Check a balance</a></p></div>
+<div class="tb-chit tb-gift"><div class="tb-chit__who"><b>Example Kitchen</b><span>Gift card</span></div><p class="tb-chit__big">50</p><p class="tb-code">EXMPL-7Q4K-2XPD</p></div>
+</div></section>
+</template>
+
+<template id="tb_slots">
+<article class="ita-flowpage"><header class="ita-wrap ita-flowpage__head"><h1>Book a table</h1></header>
+<section class="hm-section hm-section--tb_slots"><div class="tb-flow"><form class="tb-main" method="get" action="/reserve">
+<p class="tb-intro">Up to 8 guests online. For 9 or more, <a href="/enquire">ask about private dining</a>.</p>
+<ol class="tb-steps"><li aria-current="step"><b>1</b> When</li><li><b>2</b> You</li><li><b>3</b> Done</li></ol>
+<fieldset class="tb-q"><legend class="tb-label">Date</legend><div class="tb-dates">
+<label class="tb-date"><input type="radio" name="date" value="2030-12-18" checked><span>Fri</span><b>18</b></label>
+<label class="tb-date"><input type="radio" name="date" value="2030-12-19"><span>Sat</span><b>19</b></label>
+<label class="tb-date"><input type="radio" name="date" value="2030-12-20"><span>Sun</span><b>20</b></label>
+<label class="tb-date tb-is-soldout"><input type="radio" name="date" value="2030-12-21" disabled><span>Mon</span><b>21</b><em>closed</em></label>
+<label class="tb-date"><input type="radio" name="date" value="2030-12-22"><span>Tue</span><b>22</b></label>
+<label class="tb-date"><input type="radio" name="date" value="2030-12-23"><span>Wed</span><b>23</b></label>
+<label class="tb-date"><input type="radio" name="date" value="2030-12-24"><span>Thu</span><b>24</b></label>
+</div><p class="tb-hint"><a href="#">Later dates</a> · bookings open 60 days ahead</p></fieldset>
+<div class="tb-q tb-q--row">
+<div><span class="tb-label" id="tb-guests-l">Guests</span><div class="tb-stepper" role="group" aria-labelledby="tb-guests-l"><button type="submit" name="party" value="3" aria-label="One fewer">&minus;</button><output>4</output><button type="submit" name="party" value="5" aria-label="One more">+</button></div></div>
+<fieldset class="tb-seg-wrap"><legend class="tb-label">Where</legend><div class="tb-seg"><label><input type="radio" name="area" value="" checked><span>Any</span></label><label><input type="radio" name="area" value="inside"><span>Inside</span></label><label><input type="radio" name="area" value="terrace"><span>Terrace</span></label><label><input type="radio" name="area" value="bar"><span>Bar</span></label></div></fieldset>
+</div>
+<fieldset class="tb-q tb-slots"><legend class="tb-label">Time</legend><h4>Dinner · Friday 18 December</h4><div class="tb-times">
+<label class="tb-time"><input type="radio" name="time" value="18:30"><span>18:30</span></label>
+<label class="tb-time"><input type="radio" name="time" value="18:45"><span>18:45</span></label>
+<label class="tb-time tb-is-soldout"><input type="radio" name="time" value="19:00" disabled><span>19:00</span></label>
+<label class="tb-time tb-is-soldout"><input type="radio" name="time" value="19:30" disabled><span>19:30</span></label>
+<label class="tb-time tb-is-held"><input type="radio" name="time" value="20:00" disabled><span>20:00</span></label>
+<label class="tb-time"><input type="radio" name="time" value="20:15" checked><span>20:15</span></label>
+<label class="tb-time"><input type="radio" name="time" value="20:30"><span>20:30</span></label>
+<label class="tb-time tb-is-soldout"><input type="radio" name="time" value="20:45" disabled><span>20:45</span></label>
+<label class="tb-time"><input type="radio" name="time" value="21:00"><span>21:00</span></label>
+<label class="tb-time"><input type="radio" name="time" value="21:15"><span>21:15</span></label>
+<label class="tb-time"><input type="radio" name="time" value="21:30"><span>21:30</span></label>
+<label class="tb-time tb-is-soldout"><input type="radio" name="time" value="21:45" disabled><span>21:45</span></label>
+</div><p class="tb-hint">Struck-through times are full. A time marked held is with another guest for a few minutes.</p></fieldset>
+<p class="tb-actions"><button class="tb-btn" type="submit">Continue</button></p>
+</form>
+<aside class="tb-aside"><div class="tb-chit"><div class="tb-chit__who"><b>Your table</b><span>so far</span></div>
+<dl><dt>Date</dt><dd>Friday 18 December</dd><dt>Guests</dt><dd>4</dd><dt>Area</dt><dd>Inside</dd><dt>Time</dt><dd>20:15</dd><dt>Table until</dt><dd>22:15</dd></dl>
+<p class="tb-terms"><b>Fridays: card guarantee, 20 a guest.</b> We save your card on the payment page and charge nothing now. Free to cancel until Thursday 18:00.</p></div>
+<p class="tb-aside-note">Nobody free at 20:15 on a Friday? The bar keeps eight seats for walk-ins every night.</p></aside></div></section></article>
+</template>
+
+<template id="tb_details">
+<article class="ita-flowpage"><header class="ita-wrap ita-flowpage__head"><h1>Your details</h1></header>
+<section class="hm-section hm-section--tb_details"><div class="tb-flow"><div class="tb-main">
+<p class="tb-intro">No account needed. We use these for this booking only.</p>
+<ol class="tb-steps"><li class="tb-is-done"><b>1</b> When</li><li aria-current="step"><b>2</b> You</li><li><b>3</b> Done</li></ol>
+<form class="tb-form" method="post" action="/p/table-booking/book/details">
+<label class="tb-field tb-field--full"><span>Name</span><input type="text" name="name" value="Alex Example" autocomplete="name" required></label>
+<label class="tb-field"><span>Email</span><input type="email" name="email" value="alex@example.com" autocomplete="email" required></label>
+<label class="tb-field"><span>Phone</span><input type="tel" name="phone" value="+44 1632 960001" autocomplete="tel"></label>
+<label class="tb-field"><span>Occasion</span><select name="occasion"><option>None</option><option selected>Birthday</option><option>Anniversary</option></select></label>
+<label class="tb-field tb-field--full"><span>Anything we should know?</span><textarea name="notes" rows="3">One guest is coeliac; a high chair, please.</textarea></label>
+<p class="tb-field--full tb-hint">We keep dietary notes only for this booking and delete them 30 days after your visit.</p>
+<label class="tb-check tb-field--full"><input type="checkbox" name="news"> Send me news and the seasonal menus, four emails a year.</label>
+<label class="tb-field tb-field--full tb-is-error"><span>Promo code</span><input type="text" name="promo" value="NOPE" aria-invalid="true" aria-describedby="tb-promo-e"><em id="tb-promo-e" class="tb-error">That code is not valid.</em></label>
+<div class="tb-field--full"><button class="tb-btn" type="submit">Save card and book</button><p class="tb-pay-note">Your card goes into the payment page, not this site. Nothing is charged now.</p></div>
+</form></div>
+<aside class="tb-aside"><div class="tb-chit tb-is-held"><div class="tb-chit__who"><b>Your table</b><span>held 10 min</span></div>
+<dl><dt>Date</dt><dd>Friday 18 December</dd><dt>Guests</dt><dd>4</dd><dt>Area</dt><dd>Inside</dd><dt>Time</dt><dd>20:15</dd><dt>Table until</dt><dd>22:15</dd></dl>
+<p class="tb-terms"><b>Fridays: card guarantee, 20 a guest.</b> Free to cancel until Thursday 18:00.</p></div>
+<p class="tb-aside-note"><a href="#">Change the date or time</a></p></aside></div></section></article>
+</template>
+
+<template id="tb_confirmed">
+<article class="ita-flowpage"><header class="ita-wrap ita-flowpage__head"><h1>You're booked, Alex.</h1></header>
+<section class="hm-section hm-section--tb_confirmed"><div class="tb-flow"><div class="tb-main">
+<ol class="tb-steps"><li class="tb-is-done"><b>1</b> When</li><li class="tb-is-done"><b>2</b> You</li><li aria-current="step"><b>3</b> Done</li></ol>
+<p class="tb-lede">We've emailed the confirmation to alex@example.com. On Friday morning we'll write once more to check you're still coming.</p>
+<div class="tb-notes"><div><h4>Getting here</h4><p>Two minutes from the station. Step-free from the street.</p></div><div><h4>Coeliac guest</h4><p>Noted for the kitchen. Ask for the gluten-free bread when you sit down.</p></div><div><h4>Running late</h4><p>We hold the table for 15 minutes. Call +44 1632 960000.</p></div></div></div>
+<aside class="tb-aside"><div class="tb-chit"><div class="tb-chit__who"><b>Example Kitchen</b><span>Booked</span></div>
+<p class="tb-chit__big">Friday 18 December, 20:15</p><dl><dt>Guests</dt><dd>4, inside</dd><dt>Table until</dt><dd>22:15</dd><dt>Name</dt><dd>Alex Example</dd><dt>Reference</dt><dd class="tb-ref">EK-1042</dd></dl>
+<p class="tb-terms">Your card is saved, not charged. Cancel before Thursday 18:00 and nothing is taken. A no-show is charged 20 a guest.</p>
+<div class="tb-acts"><a class="tb-btn tb-btn--ink" href="#">Add to calendar</a><a class="tb-btn tb-btn--line" href="/my-reservation">Change or cancel</a></div></div></aside></div></section></article>
+</template>
+
+<template id="tb_manage">
+<article class="ita-flowpage"><header class="ita-wrap ita-flowpage__head"><h1>Your booking</h1></header>
+<section class="hm-section hm-section--tb_manage"><div class="tb-flow"><div class="tb-main">
+<p class="tb-intro">Reached from the link in your email. No password.</p>
+<div class="tb-q"><span class="tb-label">Change</span><p>Same evening, other times with a table for 4: <a href="#">18:45</a> · <a href="#">21:00</a> · <a href="#">21:30</a></p><p><a class="tb-arrow" href="#">Another day or more guests</a></p></div>
+<form class="tb-q" method="post" action="/p/table-booking/my-booking/cancel"><span class="tb-label">Cancel</span><p>Free until <b>Thursday 17 December, 18:00</b>. After that, the 20 a guest guarantee is charged to the saved card.</p><button class="tb-btn tb-btn--line" type="submit">Cancel this booking</button></form>
+<form class="tb-q" method="post" action="#"><label class="tb-field"><span class="tb-label">Tell us something</span><textarea name="note" rows="3">We'll be five, not four, if there's room.</textarea></label><p><button class="tb-btn tb-btn--line" type="submit">Send to the restaurant</button></p></form>
+<p class="tb-notice tb-notice--inline" role="status">Your last change was saved on 11 December.</p>
+</div>
+<aside class="tb-aside"><div class="tb-chit"><div class="tb-chit__who"><b>Example Kitchen</b><span>EK-1042</span></div><p class="tb-chit__big">Fri 18 Dec, 20:15</p>
+<dl><dt>Guests</dt><dd>4, inside</dd><dt>Card</dt><dd>saved, not charged</dd><dt>Occasion</dt><dd>Birthday</dd></dl></div></aside></div></section></article>
+</template>
+
+<template id="tb_enquiry">
+<article class="ita-flowpage"><header class="ita-wrap ita-flowpage__head"><h1>Ask about a date</h1></header>
+<section class="hm-section hm-section--tb_enquiry"><div class="tb-flow"><div class="tb-main">
+<p class="tb-intro">We reply within one working day. Nothing is booked or charged yet.</p>
+<form class="tb-form" method="post" action="/p/table-booking/enquire">
+<label class="tb-field"><span>Date</span><input type="date" name="date" value="2031-01-16"></label>
+<label class="tb-field"><span>Time</span><input type="time" name="time" value="19:30"></label>
+<label class="tb-field"><span>Guests</span><input type="number" name="guests" value="12" min="1"></label>
+<label class="tb-field"><span>Room</span><select name="space"><option>The Cellar</option><option>The Terrace</option></select></label>
+<label class="tb-field"><span>Occasion</span><input type="text" name="occasion" value="Retirement dinner"></label>
+<label class="tb-field"><span>Budget a head</span><select name="budget"><option>60 to 70</option><option>70 to 90</option></select></label>
+<label class="tb-field tb-field--full"><span>Name</span><input type="text" name="name" value="Sam Example"></label>
+<label class="tb-field"><span>Email</span><input type="email" name="email" value="sam@example.com"></label>
+<label class="tb-field"><span>Phone</span><input type="tel" name="phone" value="+44 1632 960002"></label>
+<label class="tb-field tb-field--full"><span>Anything else</span><textarea name="notes" rows="3">A short speech, and a cake from outside if that's all right.</textarea></label>
+<div class="tb-field--full"><button class="tb-btn" type="submit">Send enquiry</button></div>
+</form></div>
+<aside class="tb-aside"><div class="tb-chit"><div class="tb-chit__who"><b>The Cellar</b><span>for 12</span></div><dl><dt>Seated</dt><dd>14</dd><dt>Minimum spend</dt><dd>700</dd><dt>Deposit to hold</dt><dd>200</dd></dl>
+<p class="tb-terms">A gift card can pay the deposit. Groups of 9 or more who try to book online land here too.</p></div></aside></div></section></article>
+</template>
+
+<template id="tb_enquiry_sent">
+<article class="ita-flowpage"><header class="ita-wrap ita-flowpage__head"><h1>Thank you, Sam.</h1></header>
+<section class="hm-section hm-section--tb_enquiry_sent"><div class="tb-flow"><div class="tb-main">
+<p class="tb-lede">Your enquiry for The Cellar on Saturday 16 January is with our events host. She'll write to sam@example.com by Monday evening with a menu and the deposit link.</p>
+<div class="tb-notes"><div><h4>Next</h4><p>We reply with dates and a menu.</p></div><div><h4>Then</h4><p>A 200 deposit link holds the room.</p></div><div><h4>On the night</h4><p>The balance, less the deposit.</p></div></div></div>
+<aside class="tb-aside"><div class="tb-chit"><div class="tb-chit__who"><b>Example Kitchen</b><span>Enquiry</span></div><p class="tb-chit__big">Sat 16 Jan, 19:30</p><dl><dt>Room</dt><dd>The Cellar</dd><dt>Guests</dt><dd>12</dd><dt>Status</dt><dd>new, not held</dd></dl></div></aside></div></section></article>
+</template>
+
+<template id="tb_gift_buy">
+<article class="ita-flowpage"><header class="ita-wrap ita-flowpage__head"><h1>Gift cards</h1></header>
+<section class="hm-section hm-section--tb_gift_buy"><div class="tb-flow"><form class="tb-main" method="post" action="/p/table-booking/gift-cards/buy">
+<p class="tb-intro">By email on the day you choose, with a page they can print. Spend it at the table or on a booking.</p>
+<div class="tb-q"><div class="tb-seg"><label><input type="radio" name="kind" value="amount" checked><span>An amount</span></label><label><input type="radio" name="kind" value="experience"><span>An experience</span></label></div></div>
+<fieldset class="tb-q"><legend class="tb-label">Amount</legend><div class="tb-amounts">
+<label><input type="radio" name="amount" value="25"><span>25</span></label><label><input type="radio" name="amount" value="50" checked><span>50</span></label><label><input type="radio" name="amount" value="100"><span>100</span></label><label class="tb-amounts__other"><input type="radio" name="amount" value="other"><span>Other</span></label>
+</div></fieldset>
+<div class="tb-form">
+<label class="tb-field"><span>To</span><input type="text" name="to" value="Robin"></label>
+<label class="tb-field"><span>Their email</span><input type="email" name="to_email" value="robin@example.com"></label>
+<label class="tb-field tb-field--full"><span>Message</span><textarea name="message" rows="2">Happy birthday! Dinner's on us.</textarea></label>
+<label class="tb-field"><span>Send on</span><input type="datetime-local" name="send_on" value="2030-12-22T08:00"></label><span></span>
+<label class="tb-field"><span>From</span><input type="text" name="from" value="Max"></label>
+<label class="tb-field"><span>Your email</span><input type="email" name="email" value="max@example.com"></label>
+<div class="tb-field--full"><button class="tb-btn" type="submit">Pay 50</button><p class="tb-pay-note">Paid on the payment page. Valid for 5 years.</p></div>
+</div></form>
+<aside class="tb-aside"><p class="tb-label">What Robin gets on Tuesday</p><div class="tb-chit tb-gift"><div class="tb-chit__who"><b>Example Kitchen</b><span>Gift card</span></div><p class="tb-chit__big">50</p><p class="tb-quote">&ldquo;Happy birthday! Dinner's on us.&rdquo; Max</p><p class="tb-code">EXMPL-&middot;&middot;&middot;&middot;-&middot;&middot;&middot;&middot;</p><p class="tb-terms">The code is made when you pay. Valid until 22 December 2035.</p></div>
+<p class="tb-aside-note"><a href="/gift-cards/balance">Check the balance of a card</a></p></aside></div></section></article>
+</template>
+
+<template id="tb_gift_thanks">
+<article class="ita-flowpage"><header class="ita-wrap ita-flowpage__head"><h1>Thank you, Max.</h1></header>
+<section class="hm-section hm-section--tb_gift_thanks"><div class="tb-flow"><div class="tb-main">
+<p class="tb-lede">Robin's gift card is paid for. It goes to robin@example.com on Tuesday 22 December at 08:00, and a copy to you.</p>
+<div class="tb-notes"><div><h4>What they get</h4><p>An email with the code and a page to print.</p></div><div><h4>Changed your mind?</h4><p>Write to us before Tuesday and we'll refund it.</p></div><div><h4>Receipt</h4><p>Sent to max@example.com.</p></div></div></div>
+<aside class="tb-aside"><div class="tb-chit tb-gift"><div class="tb-chit__who"><b>Example Kitchen</b><span>Paid</span></div><p class="tb-chit__big">50</p><dl><dt>For</dt><dd>Robin</dd><dt>Sends on</dt><dd>22 Dec, 08:00</dd><dt>Reference</dt><dd class="tb-ref">GC-2208</dd></dl></div></aside></div></section></article>
+</template>
+
+<template id="tb_gift_balance">
+<article class="ita-flowpage"><header class="ita-wrap ita-flowpage__head"><h1>Gift card balance</h1></header>
+<section class="hm-section hm-section--tb_gift_balance"><div class="tb-flow"><div class="tb-main">
+<p class="tb-intro">Type the code from the email or the printed card.</p>
+<form class="tb-form" method="post" action="/p/table-booking/gift-cards/balance"><label class="tb-field tb-field--full"><span>Code</span><input class="tb-code-input" type="text" name="code" value="EXMPL-7Q4K-2XPD" autocomplete="off"></label><div class="tb-field--full"><button class="tb-btn" type="submit">Check</button></div></form></div>
+<aside class="tb-aside"><div class="tb-chit"><div class="tb-chit__who"><b>EXMPL-7Q4K-2XPD</b><span>Active</span></div><p class="tb-chit__big">11.50 left</p>
+<dl><dt>Value</dt><dd>50.00</dd><dt>Spent 29 Dec, at the table</dt><dd>38.50</dd><dt>Valid until</dt><dd>22 Dec 2035</dd></dl><a class="tb-btn tb-btn--line" href="/reserve">Book a table</a></div></aside></div></section></article>
+</template>
+
+<template id="tb_gift_card">
+<article class="ita-flowpage"><header class="ita-wrap ita-flowpage__head"><h1>A gift card for Robin</h1></header>
+<section class="hm-section hm-section--tb_gift_card"><div class="tb-giftpage">
+<p class="tb-hint">From Max</p>
+<div class="tb-chit tb-gift"><div class="tb-chit__who"><b>Example Kitchen</b><span>Gift card</span></div><p class="tb-chit__big tb-chit__big--xl">50</p>
+<p class="tb-quote">&ldquo;Happy birthday! Dinner's on us.&rdquo;</p><p>Max</p>
+<p class="tb-code">EXMPL-7Q4K-2XPD</p><div class="tb-giftpage__foot"><div class="tb-qr" role="img" aria-label="QR code that opens this page"></div><p class="tb-terms">Show this at the table, or enter the code when you book. Valid until 22 December 2035.<br>1 Example Street, Exampleton</p></div></div>
+<p class="tb-actions"><a class="tb-btn tb-btn--ink" href="#">Print</a> <a class="tb-btn tb-btn--line" href="/reserve">Book a table</a></p>
+</div></section></article>
+</template>
+
+<template id="tb_notice">
+<section class="hm-section hm-section--tb_notice"><div class="tb-notice"><h4>Closed for a private event</h4><p>We are closed on Saturday 19 December. Bookings reopen on Sunday.</p><p class="tb-checked">Posted on Friday 11 December.</p></div></section>
+</template>
+
+<template id="book_button">
+<p class="tb-actions"><a class="tb-btn tb-book" href="/reserve">Book a table</a> <a class="tb-btn tb-btn--line tb-book" href="/reserve">Book a table</a> <a class="tb-btn tb-btn--ink tb-book" href="/reserve">Book a table</a></p>
+</template>
+
+<template id="enquire_button">
+<p class="tb-actions"><a class="tb-btn tb-btn--line tb-enquire" href="/enquire">Ask about a date</a> <a class="tb-btn tb-btn--arrow tb-enquire" href="/enquire">Ask about a date</a></p>
+</template>
+
+<template id="plugin-absent">
+<section class="hm-section hm-section--booking_widget"></section>
+</template>
