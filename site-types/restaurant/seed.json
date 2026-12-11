@@ -53,6 +53,355 @@
     "#1c1917"
    ],
    "style": "dots"
+  },
+  {
+   "name": "cellar.png",
+   "w": 1600,
+   "h": 1000,
+   "colours": [
+    "#7c2d12",
+    "#fed7aa",
+    "#292524"
+   ],
+   "style": "grid"
+  },
+  {
+   "name": "terrace.png",
+   "w": 1600,
+   "h": 1000,
+   "colours": [
+    "#15803d",
+    "#dcfce7",
+    "#14532d"
+   ],
+   "style": "stripes"
+  },
+  {
+   "name": "tasting-plate.png",
+   "w": 1200,
+   "h": 900,
+   "colours": [
+    "#b45309",
+    "#fffbeb",
+    "#451a03"
+   ],
+   "style": "arcs"
+  },
+  {
+   "name": "gift-card.png",
+   "w": 1200,
+   "h": 800,
+   "colours": [
+    "#9a3412",
+    "#ffedd5",
+    "#1c1917"
+   ],
+   "style": "dots"
+  }
+ ],
+ "schemas": [
+  {
+   "slug": "menu",
+   "name": "Menu",
+   "like": "post",
+   "settings": {
+    "url_pattern": "/menu/{slug}"
+   },
+   "schema": {
+    "type": "object",
+    "title": "Menu",
+    "properties": {
+     "items": {
+      "type": "array",
+      "title": "Items",
+      "items": {
+       "type": "object",
+       "properties": {
+        "section": {
+         "type": "string",
+         "title": "Section"
+        },
+        "name": {
+         "type": "string",
+         "title": "Name"
+        },
+        "description": {
+         "type": "string",
+         "title": "Description",
+         "x-hm-field": "plaintext"
+        },
+        "price": {
+         "type": "string",
+         "pattern": "^\\d{1,6}(\\.\\d{2})?$",
+         "title": "Price"
+        },
+        "diets": {
+         "type": "array",
+         "title": "Diets",
+         "items": {
+          "type": "string",
+          "enum": [
+           "vegan",
+           "vegetarian",
+           "gluten_free",
+           "dairy_free"
+          ]
+         }
+        },
+        "allergens": {
+         "type": "array",
+         "title": "Allergens",
+         "items": {
+          "type": "string",
+          "enum": [
+           "celery",
+           "gluten",
+           "crustaceans",
+           "eggs",
+           "fish",
+           "lupin",
+           "milk",
+           "molluscs",
+           "mustard",
+           "tree_nuts",
+           "peanuts",
+           "sesame",
+           "soy",
+           "sulphites",
+           "wheat"
+          ]
+         }
+        },
+        "photo": {
+         "type": "string",
+         "title": "Photo",
+         "x-hm-field": "image"
+        },
+        "sold_out": {
+         "type": "boolean",
+         "title": "Sold out"
+        }
+       },
+       "required": [
+        "name"
+       ]
+      }
+     },
+     "served": {
+      "type": "string",
+      "title": "Served",
+      "description": "For example Tue to Sat, dinner."
+     },
+     "valid_on": {
+      "type": "string",
+      "title": "Valid on",
+      "format": "date"
+     },
+     "notes": {
+      "type": "string",
+      "title": "Notes",
+      "x-hm-field": "plaintext"
+     }
+    },
+    "x-hm-order": [
+     "items",
+     "served",
+     "valid_on",
+     "notes"
+    ]
+   }
+  },
+  {
+   "slug": "experience",
+   "name": "Experience",
+   "like": "post",
+   "settings": {
+    "url_pattern": "/experiences/{slug}"
+   },
+   "schema": {
+    "type": "object",
+    "title": "Experience",
+    "properties": {
+     "code": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{0,39}$",
+      "title": "Code",
+      "description": "Links the entry to the plugin's experience."
+     },
+     "price_per_person": {
+      "type": "string",
+      "pattern": "^\\d{1,6}(\\.\\d{2})?$",
+      "title": "Price per person"
+     },
+     "guests_min": {
+      "type": "integer",
+      "title": "Guests (min)",
+      "minimum": 1
+     },
+     "guests_max": {
+      "type": "integer",
+      "title": "Guests (max)",
+      "minimum": 1
+     },
+     "duration_minutes": {
+      "type": "integer",
+      "title": "Duration (minutes)",
+      "minimum": 15,
+      "maximum": 720
+     },
+     "includes": {
+      "type": "array",
+      "title": "Includes",
+      "items": {
+       "type": "string"
+      },
+      "x-hm-field": "lines"
+     },
+     "gallery": {
+      "type": "array",
+      "title": "Gallery",
+      "items": {
+       "type": "string",
+       "x-hm-field": "image"
+      },
+      "maxItems": 12
+     },
+     "summary": {
+      "type": "string",
+      "title": "Summary",
+      "x-hm-field": "plaintext"
+     },
+     "price_options": {
+      "type": "array",
+      "title": "Price options",
+      "items": {
+       "type": "object",
+       "properties": {
+        "label": {
+         "type": "string",
+         "title": "Label"
+        },
+        "price": {
+         "type": "string",
+         "pattern": "^\\d{1,6}(\\.\\d{2})?$",
+         "title": "Price"
+        }
+       },
+       "required": [
+        "label",
+        "price"
+       ]
+      }
+     },
+     "confirm_text": {
+      "type": "string",
+      "title": "Confirmation text",
+      "x-hm-field": "plaintext"
+     }
+    },
+    "required": [
+     "code"
+    ],
+    "x-hm-order": [
+     "code",
+     "summary",
+     "price_per_person",
+     "price_options",
+     "guests_min",
+     "guests_max",
+     "duration_minutes",
+     "includes",
+     "gallery",
+     "confirm_text"
+    ]
+   }
+  },
+  {
+   "slug": "space",
+   "name": "Private space",
+   "like": "post",
+   "settings": {
+    "url_pattern": "/private-dining/{slug}"
+   },
+   "schema": {
+    "type": "object",
+    "title": "Private space",
+    "properties": {
+     "area_code": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{0,39}$",
+      "title": "Area code",
+      "description": "Links the entry to the plugin's area."
+     },
+     "seated": {
+      "type": "integer",
+      "title": "Seated",
+      "minimum": 0
+     },
+     "standing": {
+      "type": "integer",
+      "title": "Standing",
+      "minimum": 0
+     },
+     "minimum_spend": {
+      "type": "string",
+      "pattern": "^\\d{1,6}(\\.\\d{2})?$",
+      "title": "Minimum spend"
+     },
+     "includes": {
+      "type": "array",
+      "title": "Includes",
+      "items": {
+       "type": "string"
+      },
+      "x-hm-field": "lines"
+     },
+     "gallery": {
+      "type": "array",
+      "title": "Gallery",
+      "items": {
+       "type": "string",
+       "x-hm-field": "image"
+      },
+      "maxItems": 12
+     },
+     "summary": {
+      "type": "string",
+      "title": "Summary",
+      "x-hm-field": "plaintext"
+     },
+     "exclusive": {
+      "type": "boolean",
+      "title": "Exclusive",
+      "description": "A paid hold closes every area."
+     }
+    },
+    "required": [
+     "area_code"
+    ],
+    "x-hm-order": [
+     "area_code",
+     "summary",
+     "seated",
+     "standing",
+     "minimum_spend",
+     "includes",
+     "gallery",
+     "exclusive"
+    ]
+   }
+  },
+  {
+   "slug": "table-booking-page",
+   "name": "Booking pages",
+   "like": "page",
+   "settings": {
+    "url_pattern": "/{path}"
+   },
+   "schema": {
+    "type": "object",
+    "properties": {}
+   }
   }
  ],
  "categories": [
