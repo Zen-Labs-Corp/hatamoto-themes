@@ -13,6 +13,8 @@
 - The footer shows a “Powered by Hatamoto CMS” link to hatamoto.dev after the copyright.
   Turn it off in the theme settings (`show_credit`, on by default).
   A builder footer part replaces the theme footer, so the link is absent on a site that uses one.
+- Accessibility: every page keeps one h1 (also pages whose first content block repeats the page name); focus rings are square and visible on the Today link, day tabs, bottom bar and menu sheet; no horizontal scroll at 390 px with long button labels or prices.
+- Class tint comes from the category name (no query per row); the footer shows the phone number again.
 
 ## 0.1.1
 
