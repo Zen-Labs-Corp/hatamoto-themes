@@ -86,6 +86,8 @@ const checks = {
     const css = T('assets/css/kazahana.css');
     ok(/\.kz-np__nav-in \{[^}]*flex-wrap: wrap/.test(css) && /\.kz-np__nav ul \{[^}]*flex-wrap: wrap/.test(css), 'l31: the desktop menu row cannot wrap');
     ok(!/:is\(figure, table, \.hm-gallery\) \{[^}]*inline-size: auto/.test(css), 'l31: inline-size: auto on a selector that includes table beats the table width');
+    ok(/\n  \.kz-chip, [^{\n]*\{[^}]*display: inline-flex; align-items: center; box-sizing: border-box; min-block-size: 44px/.test(css), 'l31: the phone chip rule is not border-box and centred, so its padding adds to the 44px');
+    ok(/\n  \.kz-more \{[^}]*box-sizing: border-box; min-block-size: 44px/.test(css), 'l31: the phone more-link rule is not border-box, so its padding adds to the 44px');
   },
   l32() {
     const k = T('partials/kazahana.html'), h = T('layouts/home.html'), sub = define(k, 'kz-sub-title');
@@ -397,6 +399,9 @@ async function rendered() {
         return [...new Set(out)];
       });
       ok(!small.length, `l31 @390${p}: targets under 44px: ${small.join('; ')}`);
+      await page.evaluate(() => document.querySelectorAll('details.kz-menu').forEach((d) => { d.open = true; }));
+      const off = await page.evaluate(() => [...document.querySelectorAll('.kz-chip, .kz-more')].map((e) => [e, e.getBoundingClientRect().height]).filter(([e, h]) => h > 0 && (e.matches('.kz-chip') ? Math.abs(h - 44) > 2 : h > 56)).map(([e, h]) => `${e.className} ${Math.round(h)}px`));
+      ok(!off.length, `l31 @390${p}: chips want 44px (box-sizing, centred), more-links at most 56px: ${[...new Set(off)].join('; ')}`);
       await page.close();
     }
     await ctx.close();
