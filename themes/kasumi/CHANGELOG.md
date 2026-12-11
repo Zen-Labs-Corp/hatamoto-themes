@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.1
 
 - Booking: on the pay step each pass or membership option shows its radio on the same line as its name, in normal case; the terms checkbox too.
 - Home: a block with nothing to show (no classes, no team, reviews not set up yet) no longer leaves an empty band; the bands still alternate.
