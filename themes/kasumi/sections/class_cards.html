@@ -1,4 +1,7 @@
 {{define "section-class_cards"}}{{$c := .Content}}{{$r := query (dict "schema" "class" "limit" (default 6 $c.limit))}}{{if $r.Items}}<div class="hm-container km-cards">
-{{template "km-section-head" dict "C" $c}}<div class="km-grid km-grid--cards">{{range $r.Items}}{{template "km-class-card" dict "Item" . "H" 3}}
-{{end}}</div>
-{{template "km-section-more" dict "C" $c}}</div>{{end}}{{end}}
+{{template "km-section-head" dict "C" $c}}{{$groups := groupBy (sortBy $r.Items "category") "category"}}
+{{if eq (printf "%v" $c.display) "kinds"}}<ul class="km-kinds">{{range $i, $g := $groups}}{{$first := index $g.Items 0}}<li class="km-kind" data-km-tint="{{mod $i 3}}"><a href="{{with $c.linkUrl}}{{cta .}}#km-kind-{{lower (replace $g.Key " " "-")}}{{else}}{{$first.URL}}{{end}}"><h3 class="km-kind__name">{{default "Classes" $g.Key}}</h3><span class="km-mono">{{len $g.Items}} &rarr;</span></a></li>
+{{end}}</ul>
+{{else}}{{$n := 0}}{{range $groups}}<div class="km-group"{{with .Key}} id="km-kind-{{lower (replace . " " "-")}}"{{end}}>{{with .Key}}<h3 class="km-group__name km-cond">{{.}}</h3>{{end}}<div class="km-rows">{{range .Items}}{{$n = add $n 1}}{{template "km-class-row" dict "Item" . "N" $n "H" 4}}
+{{end}}</div></div>
+{{end}}{{end}}{{template "km-section-more" dict "C" $c}}</div>{{end}}{{end}}

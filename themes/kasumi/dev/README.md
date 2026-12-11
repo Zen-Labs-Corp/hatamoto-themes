@@ -14,7 +14,10 @@ so the theme's own sections and the plugin page layout are exercised:
 
 - `site.colour` is the kasumi default ink, so the shots show the theme's own palette.
 - Home sections: `intro_offer`, `class_today`, `class_cards`, `team_cards`, then the
-  studio seed's `testimonials`, `faq`, `contact_info` and `cta` blocks.
+  studio seed's `testimonials`, `faq`, `contact_info` and `cta` blocks. The `class_cards`
+  block shows one tile per category (`"display": "kinds"`).
+- The `classes` page keeps its hero and then a `class_cards` list (ruled rows grouped by
+  category) in place of the studio seed's `features` block.
 - The pages `schedule`, `book`, `signin` and `account` are `class-booking-page`
   entries (same slug and content), so `single-class-booking-page` renders in
   `scripts/check.sh`. They still answer at `/schedule`, `/book`, `/signin`, `/account`.
@@ -32,9 +35,10 @@ jq '
   | (.pages[] | select(.home == true) | .sections) |= (
     [ {"id":"offer","type":"intro_offer","content":{"eyebrow":"New here?","heading":"Your first three classes, EUR 39","text":"Small classes, clear teaching, two calm rooms. Beginners welcome.","price":"EUR 39","image":"{{media:hero.png}}","imageAlt":"","ctaLabel":"Start here","ctaUrl":"/new-here","secondaryLabel":"See the schedule","secondaryUrl":"/schedule"}},
       {"id":"today","type":"class_today","content":{"title":"Today"}},
-      {"id":"classes","type":"class_cards","content":{"eyebrow":"Classes","heading":"Find your class","linkLabel":"All classes","linkUrl":"/classes","limit":6}},
+      {"id":"classes","type":"class_cards","content":{"eyebrow":"Classes","heading":"Find your class","linkLabel":"All classes","linkUrl":"/classes","display":"kinds","limit":12}},
       {"id":"team","type":"team_cards","content":{"eyebrow":"Team","heading":"Who teaches","linkLabel":"Meet the team","linkUrl":"/team","limit":4}} ]
     + [ .[] | select(.type == "testimonials" or .type == "faq" or .type == "contact_info" or .type == "cta") ] )
+  | (.pages[] | select(.slug == "classes") | .sections) |= ([ .[] | select(.id == "hero") ] + [ {"id":"list","type":"class_cards","content":{"limit":12}} ])
   | .menus.header |= ([ .[1] + {"children":[{"label":"Timetable","page":"schedule"}]}, .[0] ] + .[2:])
   | . as $s
   | .entries["class-booking-page"] = [ $s.pages[] | select(.slug == "schedule" or .slug == "book" or .slug == "signin" or .slug == "account") ]

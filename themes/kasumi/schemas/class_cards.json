@@ -1,5 +1,5 @@
 {
-  "x-hm-section": {"title": "Class cards", "description": "Photo cards for the published classes, with category, length, level and an intensity meter. Shows nothing when the site has no classes", "example": {"heading": "Find your class", "linkLabel": "All classes", "linkUrl": "/classes"}},
+  "x-hm-section": {"title": "Class cards", "description": "The published classes as ruled rows grouped by category (number, category tag, length, intensity, level, summary), or as one tile per category. Shows nothing when the site has no classes", "example": {"heading": "Find your class", "linkLabel": "All classes", "linkUrl": "/classes"}},
   "type": "object",
   "properties": {
     "eyebrow": {"type": "string", "title": "Kicker", "x-hm-field": "plaintext"},
@@ -7,6 +7,7 @@
     "intro": {"type": "string", "title": "Intro", "x-hm-field": "plaintext"},
     "linkLabel": {"type": "string", "title": "Link text", "x-hm-field": "plaintext"},
     "linkUrl": {"type": "string", "title": "Link URL", "x-hm-field": "url"},
+    "display": {"type": "string", "title": "Show as", "enum": ["list", "kinds"], "default": "list"},
     "limit": {"type": "integer", "title": "How many classes", "minimum": 1, "maximum": 12, "default": 6}
   }
 }
