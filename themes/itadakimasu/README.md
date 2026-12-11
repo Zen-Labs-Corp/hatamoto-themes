@@ -36,7 +36,6 @@ the page paints.
 | Setting | Default | What it does |
 | --- | --- | --- |
 | Colour mode | `light` | what a first visit shows: `light`, `dark` or `auto` (follows the system); visitors can still switch |
-| Spacing | `comfortable` | `compact` tightens the space between sections |
 | Palette | `rust` | `rust` or `claret`: preset accent and paper colours |
 | Heading font | `display` | `display` is Young Serif, `text` sets headings in the body serif |
 | Booking link | `/reserve` | where the Book buttons point when the header menu has no call-to-action item; empty removes the Book buttons |
