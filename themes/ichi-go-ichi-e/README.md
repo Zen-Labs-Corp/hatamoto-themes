@@ -55,8 +55,8 @@ still looks like one shelf.
   name and price ticket: "from" the lowest variant price when variant prices differ, and the
   compare-at price struck through.
 - **Product page:** photos in a stack on a desktop and a swipe row with a counter on a phone, title,
-  price ticket and summary, then the cart plugin's buy box, which sits at the bottom of a phone
-  screen while the product's own block is in view and scrolls away with it. Below: Details, Facts (the cart's spec table), Delivery and returns (the setting above),
+  price ticket and summary, then the cart plugin's buy box, which on a phone is pinned to the bottom
+  of the first screen and settles into the page once you scroll past the summary. Below: Details, Facts (the cart's spec table), Delivery and returns (the setting above),
   and "Goes with" from the same category. A product with no buy box leaves no gap.
 - **Cart plugin pages:** the buy box, cart, checkout, payment, order and withdrawal pages, and the
   test-mode banner, in light and dark. The theme styles the plugin's `cart-*` class names and

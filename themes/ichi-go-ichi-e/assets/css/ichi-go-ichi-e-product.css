@@ -56,8 +56,8 @@
   .ig-product__main { position: static; padding-block-start: 20px; }
   .ig-product__title { margin: 8px 0 14px; }
   .ig-product__summary { margin-block-start: 16px; }
-  /* the buy box pins to the bottom of the screen while .ig-product__main is in view;
-     it is sticky inside that block, so it scrolls away with the block's end */
+  /* the buy box is pinned to the bottom of the screen until its own place in the page
+     (just after the summary) scrolls into view, then it scrolls with the content */
   .ig-product__buy { position: sticky; inset-block-end: 0; z-index: 40; margin: 28px calc(-1 * var(--ig-gut)) 0; padding: 12px var(--ig-gut) calc(12px + env(safe-area-inset-bottom)); background: var(--ig-paper-3); border-block-start: 1px solid var(--hm-text); }
   .ig-body .ig-product__buy .cart-buy form { gap: 8px 10px; }
   .ig-body .ig-product__buy .cart-buy__variants { flex-wrap: nowrap; overflow-x: auto; gap: 6px; padding-block-end: 2px; }
