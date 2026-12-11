@@ -71,7 +71,7 @@ for (const mode of ['light', 'dark']) {
           const text = [...label.childNodes].find((n) => n.nodeType === 3 && n.textContent.trim());
           if (!text) continue;
           const r = document.createRange(); r.selectNodeContents(text);
-          const line = r.getClientRects()[0]; const box = input.getBoundingClientRect();
+          const line = r.getClientRects()[0]; if (!line) continue; /* hidden (honeypot) */ const box = input.getBoundingClientRect();
           out.push({ name: label.textContent.trim().slice(0, 30), dy: Math.abs((box.top + box.bottom) / 2 - (line.top + line.bottom) / 2),
             left: box.right <= line.left + 0.5, tt: getComputedStyle(label).textTransform });
         }
@@ -79,6 +79,7 @@ for (const mode of ['light', 'dark']) {
           const text = [...input.parentElement.childNodes].find((n) => n.nodeType === 3 && n.textContent.trim());
           if (!text) continue;
           const r = document.createRange(); r.selectNodeContents(text);
+          if (!r.getClientRects()[0]) continue;
           out.push({ name: 'field ' + text.textContent.trim().slice(0, 20), stacked: input.getBoundingClientRect().top >= r.getClientRects()[0].bottom - 1 });
         }
         return out;
