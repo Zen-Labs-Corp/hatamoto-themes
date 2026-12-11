@@ -12,8 +12,8 @@
 {{end}}</article>{{end}}
 {{define "km-class-card"}}{{$a := .Item.Attrs}}{{$mins := ""}}{{with $a.duration_minutes}}{{$mins = printf "%v min" .}}{{end}}{{template "km-card" dict "URL" .Item.URL "Title" .Item.Title "Image" .Item.Image "Kicker" $a.category "Meta" (list $mins $a.level) "Text" (default .Item.Excerpt $a.summary) "H" .H "Shape" "wide" "Intensity" $a.intensity}}{{end}}
 {{define "km-person-card"}}{{$a := .Item.Attrs}}{{template "km-card" dict "URL" .Item.URL "Title" .Item.Title "Image" (default .Item.Image $a.photo) "Meta" (list $a.role) "H" .H "Shape" "portrait"}}{{end}}
-{{/* prints 0, 1 or 2 for a category: its position among the site's categories sorted by name, mod 3; prints nothing for an unknown one */}}
-{{define "km-tint"}}{{$cat := printf "%v" .}}{{$n := ""}}{{with $cat}}{{range $i, $g := groupBy (sortBy (query (dict "schema" "class" "limit" 12)).Items "category") "category"}}{{if eq $g.Key $cat}}{{$n = mod $i 3}}{{end}}{{end}}{{end}}{{$n}}{{end}}
+{{/* prints 0, 1 or 2 for a category, from the name alone (no query, the same colour on every page); prints nothing without one. The factor 2 gives the studio kit's three categories (Mat, Reformer, Yoga) lilac, sand and moss. */}}
+{{define "km-tint"}}{{$cat := printf "%v" .}}{{with $cat}}{{mod (mul 2 (len .)) 3}}{{end}}{{end}}
 {{/* A ruled index row for a class: number, thumbnail, tagged title, length, labelled meter and level, summary. Args: Item, N (row number), H (heading level, 2, 3 or 4). */}}
 {{define "km-class-row"}}{{$a := .Item.Attrs}}<a class="km-row" href="{{.Item.URL}}">
 <span class="km-row__no km-mono">{{printf "%02d" .N}}</span>
