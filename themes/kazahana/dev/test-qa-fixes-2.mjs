@@ -109,6 +109,8 @@ const checks = {
     ok(!/\.kz-pop ol \{[^}]*overflow-x/.test(T('assets/css/kazahana.css')), 'l34: Most read is still a scroller');
     ok(/members_pricing \{[^}]*grid-row: 1 \/ span 6;[^}]*border-block-start: 0/.test(T('assets/css/publisher.css')), 'l34: the pricing column in the two-column grid keeps the section rule');
     ok(!/\.kz-player \{[^}]*margin-inline: calc\(-1/.test(T('assets/css/publisher.css')), 'l34: the phone audio box bleeds past the text margins');
+    const ar = T('layouts/archive.html');
+    ok(/template "kz-search"/.test(ar) && ar.indexOf('template "kz-search"') > ar.indexOf('template "kz-pagehead"') && ar.indexOf('template "kz-search"') < ar.indexOf('template "kz-filter"'), 'l34: archive.html has no search field between the page head and the topic chips');
     ok(pn > end && au > pn && cm > au, 'l34: the post order is not subscribe card < prev/next < author < comments');
   },
   l30() {
@@ -535,6 +537,16 @@ async function rendered() {
         return { boxL: b.left, boxR: b.right, textL: h.left, textR: h.right };
       }, [fx]);
       ok(r.boxL >= r.textL - 0.5 && r.boxR <= r.textR + 0.5, `l34 @390: the audio box leaves the text margins ${JSON.stringify(r)}`);
+      await ctx.close();
+    }
+    {
+      const ctx = await browser.newContext(ctxOpts(1440));
+      const page = await open(ctx, '/blog');
+      const f = await page.evaluate(() => {
+        const form = document.querySelector('main form[role="search"]');
+        return form && { action: form.getAttribute('action'), method: form.method, name: form.querySelector('input').name, label: form.querySelector('label').textContent.trim(), chips: document.querySelectorAll('.kz-filter .kz-chip').length, js: !!document.querySelector('main script') };
+      });
+      ok(f && f.action === '/search' && f.method === 'get' && f.name === 'q' && f.label === 'Search' && f.chips >= 2 && !f.js, `l34: the archive search form is wrong ${JSON.stringify(f)}`);
       await ctx.close();
     }
   }
