@@ -38,7 +38,7 @@ the page paints.
 | Colour mode | `light` | what a first visit shows: `light`, `dark` or `auto` (follows the system); visitors can still switch |
 | Palette | `rust` | `rust` or `claret`: preset accent and paper colours |
 | Heading font | `display` | `display` is Young Serif, `text` sets headings in the body serif |
-| Booking link | `/reserve` | where the Book buttons point when the header menu has no call-to-action item; empty removes the Book buttons |
+| Booking link | `/reserve` | where the Book buttons point when the header menu has no call-to-action item; empty removes the Book buttons. The default suits sites with the table-booking plugin (the restaurant kit installs it); on a site without it, clear this setting or point it at your own booking page, or the Book buttons lead to a 404 |
 | Booking label | `Book a table` | the text of the Book buttons |
 | Phone Book bar | on | the fixed Book, Menu and Call bar on small screens (never shown on booking pages) |
 | Service line | empty | a short line under the header, such as today's service or a closure |
