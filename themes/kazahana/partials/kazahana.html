@@ -4,6 +4,8 @@
 {{/* kz-sub: the Subscribe link. The site's header button wins, else /subscribe on a site with members links, else the RSS feed (always there on a site with posts).
    dict "Root" . "Class" "" */}}
 {{define "kz-sub"}}{{$u := "/feed.xml"}}{{if .Root.Settings.members_links}}{{$u = "/subscribe"}}{{end}}{{$l := "Subscribe"}}{{with .Root.Site.HeaderCTA}}{{if .URL}}{{$u = .URL}}{{$l = default "Subscribe" .Label}}{{end}}{{end}}<a class="{{.Class}}" href="{{cta $u}}">{{$l}}</a>{{end}}
+{{/* kz-sub-title: the heading over the Subscribe button, worded for where the button goes: email when the site has a header button or members links, else the feed. dict "Root" . */}}
+{{define "kz-sub-title"}}{{$mail := .Root.Settings.members_links}}{{with .Root.Site.HeaderCTA}}{{if .URL}}{{$mail = true}}{{end}}{{end}}{{if $mail}}Get new posts by email{{else}}Get new posts as they are published{{end}}{{end}}
 {{/* kz-tile: the site's square mark: the logo, else the initials of the first two words of its name. pass the page (.) */}}
 {{define "kz-tile"}}<a class="kz-tile" href="/" tabindex="-1" aria-hidden="true">{{if .Site.LogoURL}}<img src="{{imgsrc .Site.LogoURL}}" alt="" width="40" height="40">{{else}}{{range $i, $w := split .Site.Name " "}}{{if lt $i 2}}{{initial $w}}{{end}}{{end}}{{end}}</a>{{end}}
 {{/* kz-search: a search form. dict "Class" "" "Placeholder" "" "Button" "" */}}

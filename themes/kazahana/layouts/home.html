@@ -22,11 +22,11 @@
 <div class="kz-home-grid"><div class="kz-home-list">
 {{if ne $mr "off"}}<nav class="kz-tabs" aria-label="Posts"><a href="/"{{if not $topTab}} aria-current="page"{{end}}>Latest</a><a href="/?tab=top"{{if $topTab}} aria-current="page"{{end}}>Top</a></nav>
 {{end}}{{$band := not .Blocks}}{{$k := 0}}{{range $i, $it := $rows}}{{if ge $i $skip}}{{template "kz-row" dict "Item" $it "Level" 3 "Thumb" true "Site" $site}}{{$k = add $k 1}}{{if and $band (eq $k 3)}}{{$band = false}}<div class="kz-band">
-<div><h2>Get new posts by email</h2>{{with $.Site.Tagline}}<p>{{.}}</p>{{end}}</div>
+<div><h2>{{template "kz-sub-title" dict "Root" $}}</h2>{{with $.Site.Tagline}}<p>{{.}}</p>{{end}}</div>
 <div class="kz-band__act">{{template "kz-sub" dict "Root" $ "Class" "kz-btn kz-btn--accent kz-btn--lg"}}</div>
 </div>
 {{end}}{{end}}{{end}}{{if $band}}<div class="kz-band">
-<div><h2>Get new posts by email</h2>{{with .Site.Tagline}}<p>{{.}}</p>{{end}}</div>
+<div><h2>{{template "kz-sub-title" dict "Root" .}}</h2>{{with .Site.Tagline}}<p>{{.}}</p>{{end}}</div>
 <div class="kz-band__act">{{template "kz-sub" dict "Root" . "Class" "kz-btn kz-btn--accent kz-btn--lg"}}</div>
 </div>
 {{end}}{{if gt $q.Total $n}}<a class="kz-more kz-more--all" href="{{cta $arch}}">All {{$q.Total}} posts in the archive</a>
