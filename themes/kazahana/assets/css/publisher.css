@@ -91,38 +91,126 @@
 .kz-ava--img { object-fit: cover; }
 
 /* ---- members sections (rendered by the members plugin, styled here) ----
-   The plugin prints an inline <style> after this sheet, with one-class
-   selectors on .hm-mb; the two- and three-class selectors below win without
-   !important. Members pages render in <main> with no .kz-wrap, so the
-   section gets its own side padding. */
+   The plugin prints an inline <style> after this sheet, with one- and two-class
+   selectors on .hm-mb and .hm-pricing; the selectors below carry two or three
+   classes (the section's own class first) and win without !important. Members
+   pages render in <main> with no .kz-wrap, so the section gets its own side padding. */
 [class*="hm-section--members_"] { box-sizing: border-box; max-inline-size: var(--hm-container); margin-inline: auto; padding-inline: var(--kz-gap); }
-:is(.hm-section--members_signin, .hm-section--members_welcome, .hm-section--members_account) .hm-mb { max-inline-size: 30rem; margin-inline: auto; padding: clamp(1.4rem, 4vw, 2.4rem); border: 1px solid var(--kz-line); border-radius: var(--hm-radius-lg); background: var(--kz-surface); color: var(--hm-text); line-height: 1.55; }
-.hm-section--members_welcome .hm-mb { max-inline-size: 44rem; }
-[class*="hm-section--members_"] .hm-mb :is(h2, h3) { font-family: var(--hm-font-heading); font-weight: 500; line-height: 1.1; }
-[class*="hm-section--members_"] .hm-mb h2 { margin: 0 0 .6rem; font-size: var(--kz-step-3); }
-[class*="hm-section--members_"] .hm-mb h3 { margin: 1.5rem 0 .5rem; font-size: var(--kz-step-1); }
-[class*="hm-section--members_"] .hm-mb label { font-weight: 600; font-size: var(--kz-step--1); }
-[class*="hm-section--members_"] .hm-mb input[type="email"] { box-sizing: border-box; inline-size: 100%; max-inline-size: none; min-block-size: 2.75rem; padding: .8rem .9rem; border: 1px solid var(--kz-edge); border-radius: var(--hm-radius-sm); background: var(--kz-surface); color: var(--hm-text); font: inherit; }
-[class*="hm-section--members_"] .hm-mb input[type="checkbox"] { inline-size: 1.25rem; block-size: 1.25rem; margin-inline-end: .4rem; vertical-align: middle; accent-color: var(--kz-primary); }
-[class*="hm-section--members_"] .hm-mb button { min-block-size: 2.75rem; padding: .65rem 1.1rem; border: 1px solid var(--kz-primary); border-radius: var(--hm-radius-sm); background: var(--kz-primary); color: var(--kz-primary-ink); font: 600 .9rem/1 var(--hm-font); }
+:is(.hm-section--members_signin, .hm-section--members_welcome, .hm-section--members_account) .hm-mb { max-inline-size: 30rem; margin-inline: auto; padding: clamp(1.4rem, 4vw, 2rem); border: 1px solid var(--kz-hair); border-radius: var(--hm-radius-sm); background: var(--kz-surface); color: var(--hm-text); font: 450 var(--kz-t17)/1.5 var(--kz-sans); }
+.hm-section--members_welcome .hm-mb { max-inline-size: 36rem; }
+[class*="hm-section--members_"] .hm-mb :is(h2, h3) { color: var(--hm-text); font-family: var(--kz-serif); font-weight: 600; letter-spacing: -.01em; line-height: 1.15; }
+[class*="hm-section--members_"] .hm-mb h2 { margin: 0 0 .6rem; font-size: var(--kz-t28); }
+[class*="hm-section--members_"] .hm-mb h3 { margin: 1.6rem 0 .5rem; font-size: var(--kz-t22); }
+[class*="hm-section--members_"] .hm-mb p { margin-block: 0 1rem; }
+[class*="hm-section--members_"] .hm-mb label { display: block; margin: 1rem 0 0; font: 600 var(--kz-t15)/1.4 var(--kz-sans); }
+[class*="hm-section--members_"] .hm-mb input[type="email"] { display: block; box-sizing: border-box; inline-size: 100%; max-inline-size: none; min-block-size: 3rem; margin-block-start: .35rem; padding: .7rem .9rem; border: 1px solid var(--kz-edge); border-radius: var(--hm-radius-sm); background: var(--kz-surface); color: var(--hm-text); font: 450 var(--kz-t17)/1.3 var(--kz-sans); }
+[class*="hm-section--members_"] .hm-mb button { min-block-size: 3rem; padding: 0 1.3rem; border: 1px solid var(--kz-primary); border-radius: var(--hm-radius-sm); background: var(--kz-primary); color: var(--kz-primary-ink); font: 600 var(--kz-t15)/1 var(--kz-sans); cursor: pointer; }
+[class*="hm-section--members_"] .hm-mb button:hover { border-color: var(--kz-primary-text); background: var(--kz-primary-text); }
 [class*="hm-section--members_"] .hm-mb a { color: var(--hm-text); text-decoration-color: var(--kz-primary); text-underline-offset: 3px; }
 /* the plugin dims small print to .75, which fails AA */
-[class*="hm-section--members_"] .hm-mb small { color: var(--kz-muted); opacity: 1; }
-[class*="hm-section--members_"] .hm-mb-flash { border-color: var(--kz-line); border-inline-start: 4px solid var(--kz-primary); background: var(--kz-frost); color: var(--hm-text); }
-.hm-section--members_account .hm-mb ul { padding: 0; list-style: none; }
-.hm-section--members_account .hm-mb li { padding-block: .7rem; border-block-end: 1px solid var(--kz-line); }
-/* secondary buttons: remove, sign out */
-.hm-section--members_account .hm-mb li button, .hm-section--members_account .hm-mb form:last-child button { background: none; border-color: var(--kz-edge); color: var(--hm-text); }
+[class*="hm-section--members_"] .hm-mb small { color: var(--kz-ink-2); font: 450 var(--kz-t13)/1.45 var(--kz-sans); opacity: 1; }
+/* flash messages: tinted, with an accent edge */
+[class*="hm-section--members_"] .hm-mb-flash { margin-block-end: 1.2rem; padding: .8rem 1rem; border: 1px solid var(--kz-hair-2); border-inline-start: 4px solid var(--kz-primary); border-radius: var(--hm-radius-sm); background: color-mix(in srgb, var(--kz-primary) 8%, var(--kz-surface)); color: var(--hm-text); font: 500 var(--kz-t15)/1.45 var(--kz-sans); }
 
-/* signup block: the inline subscribe line of the front page (after the list), hairlines instead of a band */
+[class*="hm-section--members_"] .hm-mb form > p:has(> button) { margin-block-start: 1rem; }
+
+/* welcome and account: the list checkboxes are switches (the native input stays focusable) */
+:is(.hm-section--members_welcome, .hm-section--members_account) .hm-mb form label { display: flex; align-items: center; gap: 12px; min-block-size: 44px; margin: 0; font-weight: 500; cursor: pointer; }
+:is(.hm-section--members_welcome, .hm-section--members_account) .hm-mb input[type="checkbox"] { appearance: none; position: relative; flex: none; box-sizing: border-box; inline-size: 44px; block-size: 26px; margin: 0; border: 1px solid var(--kz-edge); border-radius: 99px; background: var(--kz-hair-2); cursor: pointer; transition: background-color .15s; }
+:is(.hm-section--members_welcome, .hm-section--members_account) .hm-mb input[type="checkbox"]::before { content: ""; position: absolute; inset-block-start: 2px; inset-inline-start: 2px; inline-size: 20px; block-size: 20px; border-radius: 50%; background: var(--kz-surface); box-shadow: 0 0 0 1px var(--kz-edge); transition: inset-inline-start .15s; }
+:is(.hm-section--members_welcome, .hm-section--members_account) .hm-mb input[type="checkbox"]:checked { border-color: var(--kz-primary); background: var(--kz-primary); }
+:is(.hm-section--members_welcome, .hm-section--members_account) .hm-mb input[type="checkbox"]:checked::before { inset-inline-start: 20px; box-shadow: none; }
+
+/* account: the plan as a definition-like block, quiet secondary buttons */
+.hm-section--members_account .hm-mb h2 + p:has(> strong:only-child) { display: flex; align-items: baseline; gap: 12px; margin-block-end: 0; padding: 12px 14px; border: 1px solid var(--kz-hair); border-radius: var(--hm-radius-sm); background: var(--kz-tint); }
+.hm-section--members_account .hm-mb h2 + p:has(> strong:only-child)::before { content: "Plan"; color: var(--kz-ink-2); font: 600 var(--kz-t13)/1 var(--kz-sans); letter-spacing: .06em; text-transform: uppercase; }
+.hm-section--members_account .hm-mb ul { padding: 0; list-style: none; border-block-start: 1px solid var(--kz-hair); }
+.hm-section--members_account .hm-mb li { padding-block: .6rem; border-block-end: 1px solid var(--kz-hair); }
+.hm-section--members_account .hm-mb li a { font: 600 var(--kz-t17)/1.3 var(--kz-serif); text-decoration: none; }
+.hm-section--members_account .hm-mb li button, .hm-section--members_account .hm-mb form:last-child button { background: none; border-color: var(--kz-hair-2); color: var(--hm-text); }
+.hm-section--members_account .hm-mb li button:hover, .hm-section--members_account .hm-mb form:last-child button:hover { border-color: var(--hm-text); background: none; }
+
+/* signup block: the inline subscribe line of the front page, one row, hairlines instead of a band.
+   The label's text node is hidden by size; it stays the field's accessible name. */
 .hm-section--members_signup .hm-mb { max-inline-size: var(--kz-wrap); margin: 0 auto; padding: 28px 0; border-block: 1px solid var(--kz-hair); border-radius: 0; background: none; color: var(--hm-text); }
 .hm-section--members_signup .hm-mb h2 { font-size: var(--kz-t28); }
-.hm-section--members_signup .hm-mb input[type="email"] { border-color: var(--hm-text); background: var(--kz-surface); }
+.hm-section--members_signup .hm-mb form { display: flex; flex-wrap: wrap; gap: 8px; align-items: stretch; max-inline-size: 36rem; margin: 0; }
+.hm-section--members_signup .hm-mb form label { flex: 1 1 14rem; margin: 0; font-size: 0; line-height: 0; }
+.hm-section--members_signup .hm-mb form input[type="email"] { margin: 0; border-color: var(--hm-text); }
+.hm-section--members_signup .hm-mb form p { flex: none; margin: 0; }
+.hm-section--members_signup .hm-mb form button { block-size: 100%; }
+@media (max-width: 479px) {
+  .hm-section--members_signup .hm-mb form { flex-direction: column; }
+  .hm-section--members_signup .hm-mb form label { flex: none; }
+  .hm-section--members_signup .hm-mb form p, .hm-section--members_signup .hm-mb form button { inline-size: 100%; }
+}
 
-/* pricing: the markup is the plugin's; only the frame is styled until it ships */
-.hm-section--members_pricing { max-inline-size: 56rem; margin-inline: auto; }
-.hm-section--members_pricing :is(h2, h3) { font-family: var(--hm-font-heading); font-weight: 500; }
-.hm-section--members_pricing :is(a, button) { min-block-size: 2.75rem; }
+/* pricing: a plan panel. The interval is a segmented control, the tiers are rows, the benefits
+   open under the chosen tier, the submit is one accent bar (sticky on phones). */
+.hm-section--members_pricing { max-inline-size: 34rem; }
+.hm-section--members_pricing .hm-pricing { max-inline-size: none; margin: 0; padding: clamp(1.2rem, 4vw, 1.8rem); border: 1px solid var(--kz-hair); border-radius: var(--hm-radius-sm); background: var(--kz-surface); color: var(--hm-text); font: 450 var(--kz-t17)/1.5 var(--kz-sans); }
+.hm-section--members_pricing .hm-pricing h2 { margin: 0 0 1rem; }
+.hm-section--members_pricing .hm-pricing .hm-fs { position: relative; }
+.hm-section--members_pricing .hm-pricing .hm-fs > input[type="radio"] { position: absolute; inline-size: 1px; block-size: 1px; margin: 0; opacity: 0; }
+.hm-section--members_pricing .hm-pricing label.hm-int { display: inline-flex; align-items: center; box-sizing: border-box; min-block-size: 44px; margin: 0; padding: 0 18px; border: 1px solid var(--hm-text); background: var(--kz-surface); color: var(--hm-text); font: 600 var(--kz-t15)/1 var(--kz-sans); cursor: pointer; }
+.hm-section--members_pricing .hm-pricing label.hm-int:first-of-type { border-start-start-radius: var(--hm-radius-sm); border-end-start-radius: var(--hm-radius-sm); }
+.hm-section--members_pricing .hm-pricing label.hm-int + input + label.hm-int { margin-inline-start: -1px; border-start-end-radius: var(--hm-radius-sm); border-end-end-radius: var(--hm-radius-sm); }
+.hm-section--members_pricing .hm-pricing input:checked + label.hm-int { background: var(--hm-text); color: var(--hm-bg); }
+.hm-section--members_pricing .hm-pricing input:focus-visible + label.hm-int { position: relative; outline: 3px solid var(--kz-focus); outline-offset: 2px; }
+.hm-section--members_pricing .hm-pricing .hm-tiers { display: block; margin: 1.2rem 0 1rem; }
+.hm-section--members_pricing .hm-pricing .hm-tier { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 12px; flex: none; box-sizing: border-box; margin: -1px 0 0; padding: 16px; border: 1px solid var(--kz-hair-2); border-radius: 0; background: var(--kz-surface); cursor: pointer; }
+.hm-section--members_pricing .hm-pricing div.hm-tier { cursor: default; }
+.hm-section--members_pricing .hm-pricing .hm-tier > * { grid-column: 2; min-inline-size: 0; }
+.hm-section--members_pricing .hm-pricing .hm-tier > input { grid-column: 1; grid-row: 1; }
+.hm-section--members_pricing .hm-pricing .hm-tier:has(input:checked) { z-index: 1; border-color: var(--kz-primary); box-shadow: 0 0 0 1px var(--kz-primary); }
+.hm-section--members_pricing .hm-pricing .hm-tier p { margin: 6px 0 0; }
+.hm-section--members_pricing .hm-pricing .hm-tier strong { font: 650 var(--kz-t15)/1.3 var(--kz-sans); }
+.hm-section--members_pricing .hm-pricing .hm-tier input[type="radio"] { appearance: none; box-sizing: border-box; inline-size: 20px; block-size: 20px; margin: 0; border: 1px solid var(--kz-edge); border-radius: 50%; background: var(--kz-surface); cursor: pointer; }
+.hm-section--members_pricing .hm-pricing .hm-tier input[type="radio"]:checked { border-color: var(--kz-primary); background: radial-gradient(circle, var(--kz-primary) 0 4.5px, var(--kz-surface) 5px); }
+.hm-section--members_pricing .hm-pricing .hm-tier p:has(.hm-m) { margin-block-start: 2px; font: 560 var(--kz-t20)/1.3 var(--kz-serif); font-variant-numeric: lining-nums; }
+.hm-section--members_pricing .hm-pricing .hm-tier small { display: inline-block; padding: 4px 7px; border: 1px solid var(--kz-primary); border-radius: 2px; color: var(--kz-primary-text); font: 650 11px/1 var(--kz-sans); letter-spacing: .05em; text-transform: uppercase; opacity: 1; }
+.hm-section--members_pricing .hm-pricing .hm-tier ul { margin: 12px 0 0; padding: 0; list-style: none; border-block-start: 1px solid var(--kz-hair); }
+.hm-section--members_pricing .hm-pricing .hm-tier li { padding: 8px 0 8px 24px; border-block-end: 1px solid var(--kz-hair); font: 450 var(--kz-t15)/1.4 var(--kz-sans); position: relative; }
+.hm-section--members_pricing .hm-pricing .hm-tier li::before { content: "\2713"; content: "\2713" / ""; position: absolute; inset-inline-start: 2px; color: var(--kz-primary-text); font-weight: 700; }
+.hm-section--members_pricing .hm-pricing label.hm-tier:has(input:not(:checked)) ul { display: none; }
+.hm-section--members_pricing .hm-pricing .hm-tier a { color: var(--hm-text); font-weight: 600; }
+.hm-section--members_pricing .hm-pricing button[type="submit"] { inline-size: 100%; min-block-size: 3.25rem; font-size: var(--kz-t17); }
+.hm-section--members_pricing .hm-pricing form > p:has(> button[type="submit"]) { margin-block: 1rem .8rem; }
+@media (max-width: 719px) {
+  .hm-section--members_pricing .hm-pricing form > p:has(> button[type="submit"]) { position: sticky; inset-block-end: 0; z-index: 2; margin-inline: calc(-1 * clamp(1.2rem, 4vw, 1.8rem)); padding: 12px clamp(1.2rem, 4vw, 1.8rem); border-block-start: 1px solid var(--kz-hair); background: var(--kz-surface); }
+}
+/* a page with copy before the plans: the copy and the panel side by side */
+@media (min-width: 1024px) {
+  main:has(> * + .hm-section--members_pricing) { display: grid; grid-template-columns: minmax(0, 1fr) 30rem; gap: 0 var(--kz-s5); align-items: start; box-sizing: border-box; max-inline-size: var(--hm-container); margin-inline: auto; padding-inline: var(--kz-gap); }
+  main:has(> * + .hm-section--members_pricing) > * { grid-column: 1; min-inline-size: 0; }
+  main:has(> * + .hm-section--members_pricing) > .hm-section--members_pricing { grid-column: 2; grid-row: 1 / span 6; max-inline-size: none; padding-inline: 0; }
+}
+
+/* payment links: the plugin's button as an accent button */
+.pl-button-wrap .pl-button { box-sizing: border-box; min-block-size: 3rem; padding: 14px 28px; border-radius: var(--hm-radius-sm); background: var(--kz-primary); color: var(--kz-primary-ink); font: 600 var(--kz-t17)/1.2 var(--kz-sans); }
+.pl-button-wrap a.pl-button:hover { background: var(--kz-primary-text); filter: none; }
+.pl-button-wrap .pl-button-off { background: var(--kz-hair-2); color: var(--kz-ink-2); }
+
+/* ---- kit text pages (single.html pages and the content section) ---- */
+main .hm-content { box-sizing: border-box; max-inline-size: calc(var(--kz-col) + 2 * var(--kz-gap)); margin-inline: auto; padding-inline: var(--kz-gap); }
+.hm-content__eyebrow { margin: 0 0 14px; color: var(--kz-ink-2); font: 600 var(--kz-t13)/1.4 var(--kz-sans); letter-spacing: .06em; text-transform: uppercase; }
+.hm-content__headline { margin: 0 0 .6em; font: 600 36px/1.12 var(--kz-serif); font-variation-settings: "opsz" 36; letter-spacing: -.015em; overflow-wrap: anywhere; }
+.hm-content__body { font: 400 var(--kz-t20)/1.62 var(--kz-serif); }
+.hm-content__body > :is(p, ul, ol) { margin-block: 0 1em; }
+/* a list that is only links reads as a numbered path; an h2 and its list as a recommendation group.
+   Pages only: a post's own lists stay plain (a post has a byline). */
+:is(.kz-article:not(:has(.kz-post__by)) .kz-prose, .hm-content__body) > :not(h2) + :is(ol, ul):has(> li > a:only-child) { margin: 28px 0; padding: 0; list-style: none; counter-reset: kz-path; border-block-start: 1px solid var(--hm-text); }
+:is(.kz-article:not(:has(.kz-post__by)) .kz-prose, .hm-content__body) > :not(h2) + :is(ol, ul):has(> li > a:only-child) > li { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 16px; align-items: center; padding: 20px 0; border-block-end: 1px solid var(--kz-hair); counter-increment: kz-path; }
+:is(.kz-article:not(:has(.kz-post__by)) .kz-prose, .hm-content__body) > :not(h2) + :is(ol, ul):has(> li > a:only-child) > li::before { content: counter(kz-path); color: var(--kz-primary-text); font: italic 500 40px/1 var(--kz-serif); font-variant-numeric: lining-nums; text-align: end; }
+:is(.kz-article:not(:has(.kz-post__by)) .kz-prose, .hm-content__body) > :not(h2) + :is(ol, ul):has(> li > a:only-child) > li > a { font: 600 var(--kz-t22)/1.25 var(--kz-serif); text-decoration: none; overflow-wrap: anywhere; }
+:is(.kz-article:not(:has(.kz-post__by)) .kz-prose, .hm-content__body) > h2 + :is(ul, ol) { margin: 0 0 1.6em; padding: 0; list-style: none; border-block-start: 1px solid var(--kz-hair-2); }
+:is(.kz-article:not(:has(.kz-post__by)) .kz-prose, .hm-content__body) > h2 + :is(ul, ol) > li { padding: 12px 0; border-block-end: 1px solid var(--kz-hair); font: 450 var(--kz-t17)/1.45 var(--kz-sans); }
+:is(.kz-article:not(:has(.kz-post__by)) .kz-prose, .hm-content__body) > h2 + :is(ul, ol) > li > a:first-child { font: 600 var(--kz-t20)/1.3 var(--kz-serif); text-decoration-color: var(--kz-primary); text-underline-offset: 3px; }
+@media (max-width: 719px) {
+  :is(.kz-article:not(:has(.kz-post__by)) .kz-prose, .hm-content__body) > :not(h2) + :is(ol, ul):has(> li > a:only-child) > li { grid-template-columns: 40px minmax(0, 1fr); gap: 12px; }
+  :is(.kz-article:not(:has(.kz-post__by)) .kz-prose, .hm-content__body) > :not(h2) + :is(ol, ul):has(> li > a:only-child) > li::before { font-size: 30px; }
+  .hm-content__headline { font-size: 32px; }
+}
 
 /* ---- episodes ---- */
 .kz-ep-body { padding-block-start: 28px; }
