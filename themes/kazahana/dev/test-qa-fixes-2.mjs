@@ -415,6 +415,21 @@ async function rendered() {
     ok(!hit.out.length, `l31 @1440: a margin note overlaps a wide block: ${hit.out.join('; ')}`);
     await ctx.close();
   }
+  if (want.includes('l31')) {
+    // kit page: the intro keeps air above the members section's top rule
+    const fx = T('dev/publisher-fixture.html').match(/<template id="signin-form">([\s\S]*?)<\/template>/)[1];
+    for (const width of [1440, 390]) {
+      const ctx = await browser.newContext(ctxOpts(width));
+      const page = await open(ctx, '/signin');
+      const gap = await page.evaluate((h) => {
+        document.querySelector('main').insertAdjacentHTML('beforeend', h);
+        const last = document.querySelector('.kz-article .kz-prose').lastElementChild.getBoundingClientRect().bottom;
+        return document.querySelector('.hm-section').getBoundingClientRect().top - last;
+      }, fx);
+      ok(gap >= 32, `l31 @${width}: the page intro sits ${Math.round(gap)}px above the members section rule`);
+      await ctx.close();
+    }
+  }
   await browser.close();
 }
 

@@ -111,7 +111,7 @@
 /* the plugin dims small print to .75, which fails AA */
 [class*="hm-section--members_"] .hm-mb small { color: var(--kz-ink-2); font: 450 var(--kz-t13)/1.45 var(--kz-sans); opacity: 1; }
 /* flash messages: tinted, with an accent edge */
-[class*="hm-section--members_"] .hm-mb-flash { margin-block-end: 1.2rem; padding: .8rem 1rem; border: 1px solid var(--kz-hair-2); border-inline-start: 4px solid var(--kz-primary); border-radius: var(--hm-radius-sm); background: color-mix(in srgb, var(--kz-primary) 8%, var(--kz-surface)); color: var(--hm-text); font: 500 var(--kz-t15)/1.45 var(--kz-sans); }
+[class*="hm-section--members_"] .hm-mb-flash { margin-block-end: 1.6rem; padding: .8rem 1rem; border: 1px solid var(--kz-hair-2); border-inline-start: 4px solid var(--kz-primary); border-radius: var(--hm-radius-sm); background: color-mix(in srgb, var(--kz-primary) 8%, var(--kz-surface)); color: var(--hm-text); font: 500 var(--kz-t15)/1.45 var(--kz-sans); }
 
 [class*="hm-section--members_"] .hm-mb form > p:has(> button) { margin-block-start: 1rem; }
 
@@ -193,6 +193,8 @@
 .pl-button-wrap .pl-button-off { background: var(--kz-hair-2); color: var(--kz-ink-2); }
 
 /* ---- kit text pages (single.html pages and the content section) ---- */
+/* the intro of a page that is followed by a members section keeps air above that section's top rule */
+.kz-article:has(+ .hm-section) { padding-block-end: 40px; }
 main .hm-content { box-sizing: border-box; max-inline-size: calc(var(--kz-col) + 2 * var(--kz-gap)); margin-inline: auto; padding-inline: var(--kz-gap); }
 .hm-content__eyebrow { margin: 0 0 14px; color: var(--kz-ink-2); font: 600 var(--kz-t13)/1.4 var(--kz-sans); letter-spacing: .06em; text-transform: uppercase; }
 .hm-content__headline { margin: 0 0 .6em; font: 600 36px/1.12 var(--kz-serif); font-variation-settings: "opsz" 36; letter-spacing: -.015em; overflow-wrap: anywhere; }
