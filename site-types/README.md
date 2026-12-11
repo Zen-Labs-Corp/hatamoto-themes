@@ -71,6 +71,12 @@ when present, replaces the type's seed for that theme.
 created earlier in the seed (people, pages, posts, then `entries` in key order,
 so list referenced types first); an unknown slug stops the seed.
 
+Checking a seed against a plugin contract: the seeded kit types copy the
+plugin's `contract/<slug>.json` fields (properties, required, `x-hm-order`,
+settings). `scripts/check-seed-contract.sh <type> <path to the plugin's contract
+dir>` diffs them and exits 1 on a mismatch. It needs a checkout of the plugin,
+so CI does not run it; `scripts/test-check-seed-contract.sh` tests the script.
+
 All content is invented for the sample (names, companies, people, homes,
 addresses on reserved example domains and numbers). Where a sample uses the
 name of a real town, as `realty` does, it is only a fictional setting. Images
