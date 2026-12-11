@@ -14,7 +14,8 @@
 {{template "header" .}}
 {{template "ita-service-line" .}}
 <main id="main-content" tabindex="-1"{{with .EntityID}} {{hment .}}{{end}}>
-{{template "content" .}}
+{{if and (eq .SchemaSlug "page") (eq .Path (default "/visit" .Settings.visit_path))}}{{range $i, $b := .Blocks}}{{template "section" $b}}
+{{if eq $i 0}}{{template "ita-visit" $}}{{end}}{{end}}{{if not .Blocks}}{{template "ita-visit" .}}{{with .Body}}<div class="hm-container hm-page-body"><div class="hm-prose hm-entry">{{.}}</div></div>{{end}}{{end}}{{else}}{{template "content" .}}{{end}}
 </main>
 {{template "footer" .}}
 {{template "ita-phone-bar" .}}

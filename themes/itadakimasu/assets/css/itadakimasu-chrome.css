@@ -66,3 +66,59 @@
   /* clear the bar so the footer and the last button stay reachable */
   body:has(.ita-pbar) { padding-bottom: 76px; }
 }
+
+/* ---- hours table: used by the footer and the visit block ---- */
+.ita-hours { inline-size: 100%; border-collapse: collapse; font-size: 18px; }
+.ita-hours th, .ita-hours td { padding: 9px 0; border-bottom: 1px solid var(--ita-rule); }
+.ita-hours th { font-weight: 400; text-align: start; }
+.ita-hours td { text-align: end; }
+.ita-hours-note { margin: 12px 0 0; font-style: italic; color: var(--hm-muted); }
+.ita-special { margin-top: 20px; }
+.ita-special ul { margin: 6px 0 0; padding: 0; list-style: none; }
+.ita-special li { padding: 6px 0; border-bottom: 1px solid var(--ita-rule); font-variant-numeric: lining-nums tabular-nums; }
+.ita-special__when { font-weight: 500; }
+.ita-address { font-style: normal; }
+.ita-address span { display: block; }
+
+/* ---- visit block ---- */
+.ita-visit { border-bottom: 1px solid var(--ita-rule); }
+.ita-visit__inner { display: grid; grid-template-columns: 1fr 1fr; gap: 48px 64px; padding-block: 64px; align-items: start; }
+.ita-visit__inner > * { min-inline-size: 0; }
+.ita-visit__where p { margin: 12px 0 0; }
+.ita-visit__where .ita-address { font-size: 21px; line-height: 1.4; }
+
+/* ---- footer ---- */
+.ita-footer { padding: 72px 0 48px; font-size: 17px; border-top: 1px solid var(--ita-rule); }
+.ita-footer__grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 3fr) minmax(0, 6fr); gap: 40px; }
+.ita-footer__house { grid-column: 1; }
+.ita-footer__house p { margin: 0 0 6px; }
+.ita-footer__mark { margin-bottom: 14px !important; font: 400 32px/1.1 var(--hm-font-heading); letter-spacing: -.005em; }
+.ita-footer__title { margin: 0 0 14px; font: 500 14px/1.2 var(--hm-font); letter-spacing: .09em; text-transform: uppercase; color: var(--hm-muted); }
+.ita-footer ul { margin: 0; padding: 0; list-style: none; }
+.ita-footer li a { display: inline-block; padding: 4px 0; text-decoration: none; }
+.ita-footer li a:hover { text-decoration: underline; }
+.ita-footer li a[aria-current="page"] { text-decoration: underline; text-decoration-color: var(--hm-primary); }
+.ita-footer__hours .ita-hours { font-size: 16px; }
+.ita-footer__hours .ita-hours th, .ita-footer__hours .ita-hours td { padding: 7px 0; }
+.ita-footer__hours .ita-hours td { white-space: nowrap; padding-inline-start: 12px; }
+.ita-footer__nav { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 32px 40px; align-content: start; }
+.ita-footer__group--loose ul { column-count: 2; column-gap: 40px; }
+.ita-footer__group--loose li { break-inside: avoid; }
+.ita-footer__group--loose:only-child { grid-column: 1 / -1; }
+.ita-footer__legal { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 20px; padding-top: 20px; border-top: 1px solid var(--ita-rule); color: var(--hm-muted); font-size: 15px; }
+.ita-footer__legal p { margin: 0; }
+.ita-social { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+
+@media (max-width: 1080px) {
+  .ita-visit__inner { grid-template-columns: 1fr; gap: 40px; }
+  .ita-footer__grid { grid-template-columns: 1fr 1fr; gap: 40px 24px; }
+  .ita-footer__house, .ita-footer__nav { grid-column: 1 / -1; }
+}
+@media (max-width: 760px) {
+  .ita-visit__inner { padding-block: 40px; }
+  .ita-footer { padding: 48px 0 32px; }
+  .ita-footer__grid { gap: 32px 20px; }
+  .ita-footer__hours { grid-column: 1 / -1; }
+  .ita-footer li a { padding: 10px 0; }
+  .ita-footer__group--loose ul { column-count: 1; }
+}

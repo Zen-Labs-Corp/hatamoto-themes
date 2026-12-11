@@ -1,17 +1,21 @@
-{{define "footer"}}<footer class="ita-footer">
-<div class="ita-wrap">
-<div class="ita-footer__top">
-<p class="ita-footer__brand">{{.Site.Name}}{{with .Site.Tagline}}<span>{{.}}</span>{{end}}</p>
-{{if .Site.FooterNav}}<nav class="ita-footer__nav" aria-label="Footer">
-{{range .Site.FooterNav}}<div class="ita-footer__col">
-{{if .Children}}<p class="ita-footer__title">{{.Label}}</p>
-<ul>{{range .Children}}<li>{{template "nav-link" dict "Item" . "Path" $.Path}}</li>{{end}}</ul>{{else}}<ul><li>{{template "nav-link" dict "Item" . "Path" $.Path}}</li></ul>{{end}}
-</div>
-{{end}}</nav>
+{{define "footer"}}{{$phone := .Site.Phone}}{{$email := ""}}{{$hours := .Site.Hours}}{{with .Business}}{{with .Phone}}{{$phone = .}}{{end}}{{with .Email}}{{$email = .}}{{end}}{{if or .OpeningHours .SpecialHours .Hours}}{{$hours = "yes"}}{{end}}{{end}}<footer class="ita-footer">
+<div class="ita-wrap ita-footer__grid">
+<div class="ita-footer__house">
+<p class="ita-footer__mark">{{.Site.Name}}</p>
+{{template "ita-address" .}}{{with $phone}}<p><a href="{{telHref .}}">{{.}}</a></p>
+{{end}}{{with $email}}<p><a href="{{safeHref (printf "mailto:%s" .)}}">{{.}}</a></p>
 {{end}}</div>
-{{if .Site.SocialLinks}}<ul class="ita-social">
-{{range .Site.SocialLinks}}<li><a href="{{cta .URL}}" target="_blank" rel="noopener noreferrer">{{.Label}}</a></li>
-{{end}}</ul>
-{{end}}<p class="ita-footer__legal">&copy; {{year}} {{.Site.Name}}</p>
+{{if $hours}}<div class="ita-footer__hours">
+<h2 class="ita-footer__title">Hours</h2>
+{{template "ita-hours" .}}</div>
+{{end}}{{if .Site.FooterNav}}<nav class="ita-footer__nav" aria-label="Footer">
+{{$loose := false}}{{range .Site.FooterNav}}{{if not .Children}}{{$loose = true}}{{end}}{{end}}{{if $loose}}<div class="ita-footer__group ita-footer__group--loose"><ul>{{range .Site.FooterNav}}{{if not .Children}}<li>{{template "nav-link" dict "Item" . "Path" $.Path}}</li>{{end}}{{end}}</ul></div>
+{{end}}{{range .Site.FooterNav}}{{if .Children}}<div class="ita-footer__group"><h2 class="ita-footer__title">{{.Label}}</h2>
+<ul>{{range .Children}}<li>{{template "nav-link" dict "Item" . "Path" $.Path}}</li>{{end}}</ul></div>
+{{end}}{{end}}</nav>
+{{end}}<div class="ita-footer__legal">
+<p>&copy; {{year}} {{.Site.Name}}</p>
+{{if .Site.SocialLinks}}<ul class="ita-social">{{range .Site.SocialLinks}}<li><a href="{{cta .URL}}" target="_blank" rel="noopener noreferrer">{{.Label}}</a></li>{{end}}</ul>
+{{end}}</div>
 </div>
 </footer>{{end}}

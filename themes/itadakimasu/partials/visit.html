@@ -1,0 +1,13 @@
+{{/* ita-address: the business address, else the site's. ita-visit: the block /visit prints after its first section: hours, address, phone, directions. */}}
+{{define "ita-address"}}{{$a := .Site.Address}}{{with .Business}}{{with .Address}}{{if or .Street .City}}{{$a = .}}{{end}}{{end}}{{end}}{{with $a}}{{if or .Street .City}}<address class="ita-address">{{with .Street}}<span>{{.}}</span>{{end}}{{if or .PostalCode .City}}<span>{{.PostalCode}} {{.City}}</span>{{end}}{{with .Country}}<span>{{.}}</span>{{end}}</address>
+{{end}}{{end}}{{end}}
+{{define "ita-visit"}}{{$phone := .Site.Phone}}{{with .Business}}{{with .Phone}}{{$phone = .}}{{end}}{{end}}<section class="ita-visit" aria-label="Opening hours and address">
+<div class="ita-wrap ita-visit__inner">
+<div class="ita-visit__hours">{{template "ita-hours" .}}</div>
+<div class="ita-visit__where">
+{{template "ita-address" .}}{{with $phone}}<p><a href="{{telHref .}}">{{.}}</a></p>
+{{end}}{{with .Business}}{{with .Email}}<p><a href="{{safeHref (printf "mailto:%s" .)}}">{{.}}</a></p>
+{{end}}{{with .MapURL}}<p><a class="ita-arrow" href="{{cta .}}" rel="noopener">Directions</a></p>
+{{end}}{{end}}</div>
+</div>
+</section>{{end}}
