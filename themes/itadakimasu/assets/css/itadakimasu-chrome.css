@@ -22,12 +22,21 @@
 .ita-sun, [data-theme="dark"] .ita-moon { display: none; }
 [data-theme="dark"] .ita-sun { display: block; }
 
+.ita-nav__group { position: relative; }
+.ita-nav__group > summary { padding: 10px 0; font-size: 18px; list-style: none; cursor: pointer; }
+.ita-nav__group > summary::-webkit-details-marker { display: none; }
+.ita-nav__group > summary::after { content: ""; display: inline-block; margin-inline-start: 8px; inline-size: 6px; block-size: 6px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: translateY(-3px) rotate(45deg); }
+.ita-nav__group > ul { position: absolute; inset-block-start: 100%; inset-inline-start: -16px; z-index: 30; min-inline-size: 200px; margin: 0; padding: 8px 16px; list-style: none; border: 1px solid var(--hm-text); background: var(--hm-bg); }
+.ita-nav__group li a { display: block; white-space: nowrap; }
+
 /* ---- phone sheet: hidden on desktop ---- */
 .ita-sheet { display: none; }
 .ita-sheet > summary { list-style: none; cursor: pointer; }
 .ita-sheet > summary::-webkit-details-marker { display: none; }
 .ita-sheet__link { display: block; padding: 12px 0; border-bottom: 1px solid var(--ita-rule); font: 400 32px/1.15 var(--hm-font-heading); text-decoration: none; }
 .ita-sheet__link[aria-current="page"] { text-decoration: underline; text-decoration-color: var(--hm-primary); text-decoration-thickness: 2px; }
+.ita-sheet__head { margin: 20px 0 0; padding-bottom: 4px; font: 500 14px/1.2 var(--hm-font); letter-spacing: .09em; text-transform: uppercase; color: var(--hm-muted); }
+.ita-sheet__link--sub { padding-inline-start: 20px; font-size: 26px; }
 .ita-sheet__info { margin-top: 24px; font-size: 17px; }
 
 /* ---- service line ---- */
