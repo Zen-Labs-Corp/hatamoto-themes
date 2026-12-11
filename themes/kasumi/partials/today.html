@@ -4,6 +4,6 @@
 {{define "km-today"}}<section {{if not .Comment}}{{hmsec .}} {{end}}class="hm-section hm-section--class_today km-today">
 <div class="hm-container">
 {{if .Comment}}{{.CommentHTML}}{{else}}{{template "section-dispatch" .}}{{end}}
-<p class="km-today__empty"><a href="/schedule">See this week's classes</a></p>
+<p class="km-today__empty"><span class="km-today__title km-cond">Today</span><a href="/schedule">See this week's classes</a></p>
 </div>
 </section>{{end}}
