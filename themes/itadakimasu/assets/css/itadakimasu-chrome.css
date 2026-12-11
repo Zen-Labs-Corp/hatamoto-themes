@@ -5,15 +5,15 @@
 /* ---- header ---- */
 .ita-header { border-bottom: 1px solid var(--ita-rule); background: var(--hm-bg); }
 .ita-header__inner { display: flex; align-items: center; gap: 32px; min-height: 84px; }
-.ita-mark { color: var(--hm-text); font: 400 28px/1 var(--hm-font-heading); letter-spacing: -.005em; text-decoration: none; white-space: nowrap; }
+.ita-mark { color: var(--hm-text); font: 400 28px/1 var(--hm-font-heading); letter-spacing: -.005em; text-decoration: none; white-space: nowrap; min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; }
 .ita-mark:hover { text-decoration: none; }
-.ita-mark small { display: block; margin-top: 4px; font: italic 400 15px/1.2 var(--hm-font); letter-spacing: 0; color: var(--hm-muted); }
-.ita-mark img { max-height: 36px; width: auto; }
-.ita-nav { display: flex; align-items: center; gap: 26px; margin-inline-start: auto; }
+.ita-mark small { display: block; overflow: hidden; text-overflow: ellipsis; margin-top: 4px; font: italic 400 15px/1.2 var(--hm-font); letter-spacing: 0; color: var(--hm-muted); }
+.ita-mark img { display: block; max-height: 36px; max-inline-size: min(60vw, 240px); width: auto; }
+.ita-nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 0 26px; min-inline-size: 0; margin-inline-start: auto; }
 .ita-nav a { padding: 10px 0; font-size: 18px; text-decoration: none; }
 .ita-nav a:hover { text-decoration: underline; text-decoration-color: var(--hm-primary); }
 .ita-nav a[aria-current="page"] { text-decoration: underline; text-decoration-color: var(--hm-primary); text-decoration-thickness: 2px; text-underline-offset: 8px; }
-.ita-header__end { display: flex; align-items: center; gap: 12px; }
+.ita-header__end { display: flex; flex: none; align-items: center; gap: 12px; }
 .ita-mark + .ita-header__end { margin-inline-start: auto; }
 .ita-nav + .ita-header__end { margin-inline-start: 0; }
 .ita-mode { display: inline-grid; place-items: center; inline-size: 44px; block-size: 44px; padding: 0; border: 1px solid var(--hm-text); border-radius: var(--hm-radius-sm); background: none; color: var(--hm-text); cursor: pointer; }
