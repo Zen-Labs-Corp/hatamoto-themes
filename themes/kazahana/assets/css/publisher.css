@@ -75,8 +75,54 @@
 .kz-gate .kz-gate__cta { margin: 20px 0 0; }
 .kz-gate .kz-btn { text-decoration: none; }
 .kz-gate .kz-btn--accent { color: var(--kz-accent-ink); }
+/* .kz-prose a:not(...) is more specific than the line above: keep the button text on the accent */
+.kz-prose .kz-gate a.kz-btn--accent { color: var(--kz-accent-ink); text-decoration: none; }
 .kz-gate .kz-gate__alt { margin: 14px 0 0; font: 450 var(--kz-t15)/1.4 var(--kz-sans); }
 .kz-gate__alt a { color: var(--hm-text); font-weight: 600; text-decoration-color: var(--kz-primary); text-underline-offset: 3px; }
+/* picker: one form, radios and :has, no JS. Scoped to .kz-gate--picker, except .kz-field (the rail email field reuses it) */
+.kz-field { display: flex; min-inline-size: 0; border: 1px solid var(--kz-edge); background: var(--hm-bg); }
+.kz-field input { flex: 1; min-inline-size: 0; min-block-size: 46px; box-sizing: border-box; border: 0; padding: 0 14px; background: transparent; color: var(--hm-text); font: 400 var(--kz-t15) var(--kz-sans); }
+.kz-field:focus-within { outline: 2px solid var(--kz-primary); outline-offset: 2px; }
+.kz-field input:focus { outline: 0; }
+.kz-gate--picker { text-align: start; }
+.kz-gate--picker h2 { margin-block-end: 18px; }
+.kz-gate--picker .kz-picker { margin: 0; }
+.kz-picker fieldset { margin: 0; padding: 0; border: 0; min-inline-size: 0; }
+.kz-bill { position: relative; display: inline-flex; margin-block-end: 22px; border: 1px solid var(--hm-text); }
+.kz-bill__in { position: absolute; opacity: 0; inline-size: 1px; block-size: 1px; margin: 0; }
+.kz-bill label { display: inline-flex; align-items: center; min-block-size: 44px; padding: 0 16px; font: 600 var(--kz-t15)/1 var(--kz-sans); color: var(--hm-text); cursor: pointer; }
+.kz-bill__in:checked + label { background: var(--hm-text); color: var(--hm-bg); }
+.kz-bill__in:focus-visible + label { outline: 2px solid var(--kz-primary); outline-offset: 2px; }
+.kz-picker:has(#hm-kz-int-y:checked) .kz-pm, .kz-picker:has(#hm-kz-int-m:checked) .kz-py { display: none; }
+.kz-plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 14px; }
+.kz-plan { display: block; position: relative; min-inline-size: 0; box-sizing: border-box; padding: 20px; border: 1px solid var(--kz-hair-2); background: var(--hm-bg); cursor: pointer; }
+.kz-plan input { appearance: none; -webkit-appearance: none; box-sizing: border-box; inline-size: 20px; block-size: 20px; margin: 0 0 12px; border: 1.5px solid var(--kz-edge); border-radius: 50%; background: var(--hm-bg); }
+.kz-plan input:checked { border: 6px solid var(--kz-primary); }
+.kz-plan input:focus-visible { outline: 2px solid var(--kz-primary); outline-offset: 2px; }
+.kz-plan input:disabled { opacity: .5; }
+.kz-plan:has(input:checked) { border-color: var(--kz-primary); background: var(--kz-tint); box-shadow: inset 0 0 0 1px var(--kz-primary); }
+.kz-plan--cur, .kz-plan:has(input:disabled) { cursor: default; }
+.kz-plan__name { display: block; font: 600 20px/1.2 var(--kz-serif); color: var(--hm-text); }
+.kz-plan__price { display: block; margin-block-start: 8px; white-space: nowrap; font: 600 30px/1.1 var(--kz-serif); color: var(--hm-text); }
+.kz-plan__price small { font: 450 var(--kz-t13)/1 var(--kz-sans); color: var(--kz-ink-2); }
+.kz-plan__per { display: block; margin-block-start: 6px; font: 450 var(--kz-t13)/1.45 var(--kz-sans); color: var(--kz-ink-2); }
+.kz-badge { display: inline-block; margin-inline-start: 4px; padding: 2px 8px; background: var(--kz-tint); color: var(--kz-primary-text); font: 600 var(--kz-t13)/1.4 var(--kz-sans); }
+.kz-plan:has(input:checked) .kz-badge { background: var(--kz-surface); }
+.kz-plan__feat { margin: 14px 0 0; padding: 0; list-style: none; font: 400 var(--kz-t15)/1.4 var(--kz-sans); color: var(--hm-text); }
+.kz-plan__feat li { position: relative; margin-block-start: 6px; padding-inline-start: 20px; }
+.kz-plan__feat li::before { content: ""; position: absolute; inset-inline-start: 2px; inset-block-start: .3em; inline-size: 5px; block-size: 9px; border: solid var(--kz-primary-text); border-width: 0 2px 2px 0; transform: rotate(40deg); }
+.kz-go__l { display: none; }
+.kz-picker:has(.kz-plan--0 input:checked) .kz-go--0, .kz-picker:has(.kz-plan--1 input:checked) .kz-go--1, .kz-picker:has(.kz-plan--2 input:checked) .kz-go--2, .kz-picker:has(.kz-plan--3 input:checked) .kz-go--3 { display: inline; }
+.kz-go--def { display: inline; }
+.kz-picker:has(.kz-plan--0 input:checked) .kz-go--def, .kz-picker:has(.kz-plan--1 input:checked) .kz-go--def, .kz-picker:has(.kz-plan--2 input:checked) .kz-go--def, .kz-picker:has(.kz-plan--3 input:checked) .kz-go--def { display: none; }
+.kz-gate--picker .kz-gate__act { display: grid; grid-template-columns: 1fr auto; gap: 12px 18px; align-items: center; margin-block-start: 22px; }
+.kz-gate--picker .kz-gate__act .kz-field { grid-column: 1; }
+.kz-gate--picker .kz-gate__act .kz-btn { grid-column: 2; }
+.kz-gate--picker .kz-gate__act .kz-gate__alt { grid-column: 1 / -1; margin: 0; }
+.kz-gate--picker .kz-free { display: none; }
+.kz-gate--picker:has(.kz-plan--free input:checked) .kz-free { display: grid; }
+.kz-gate--picker:has(.kz-plan--free input:checked) .kz-picker .kz-gate__act { display: none; }
+.kz-gate--picker .kz-gate__fine { margin: 12px 0 0; font: 450 var(--kz-t13)/1.4 var(--kz-sans); }
 @media (min-width: 1024px) {
   .kz-prose .kz-gate { margin-inline: calc((var(--kz-col) - var(--kz-wide)) / 2); }
 }
@@ -86,6 +132,26 @@
   .kz-gate p { font-size: 16px; }
   .kz-gate .kz-btn { inline-size: 100%; box-sizing: border-box; min-block-size: 48px; }
   .kz-prose .kz-cut span { max-inline-size: 16rem; }
+}
+@media (max-width: 719px) {
+  .kz-plans { grid-template-columns: 1fr; gap: 10px; }
+  .kz-plan { display: grid; grid-template-columns: 22px 1fr auto; column-gap: 12px; align-items: center; padding: 14px 16px; }
+  .kz-plan input { grid-row: span 2; align-self: center; margin: 0; }
+  .kz-plan__name { grid-column: 2; font-size: 18px; }
+  .kz-plan__price { grid-column: 3; margin: 0; text-align: end; font-size: 24px; }
+  .kz-plan__price small { display: block; }
+  .kz-plan__per { grid-column: 2 / 4; margin-block-start: 4px; }
+  .kz-plan__feat { display: none; grid-column: 2 / 4; }
+  .kz-plan:has(input:checked) .kz-plan__feat { display: block; }
+  .kz-gate--picker .kz-gate__act { grid-template-columns: 1fr; margin-inline: -18px; padding: 12px 18px calc(12px + env(safe-area-inset-bottom)); background: var(--kz-paper); border-block-start: 1px solid var(--kz-hair-2); }
+  .kz-gate--picker .kz-gate__act .kz-btn { grid-column: 1; }
+  body:has(.kz-picker) .kz-mbar { display: none; }
+  body:has(.kz-picker) { padding-block-end: 0; }
+}
+/* the action row sticks only when the viewport is tall enough to leave room for the plans (zoom, landscape: it scrolls with the page); scroll-padding keeps a focused radio or field clear of it */
+@media (max-width: 719px) and (min-height: 561px) {
+  html:has(.kz-picker) { scroll-padding-block-end: 13rem; }
+  .kz-gate--picker .kz-gate__act { position: sticky; inset-block-end: 0; z-index: 5; }
 }
 
 /* a photo avatar in the author box */

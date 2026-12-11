@@ -5,7 +5,10 @@
 // Light and dark, 1440 and 390 wide. Fails on console errors, horizontal
 // overflow at 390, a focus outline under 2px, and text under AA contrast.
 import { createRequire } from 'node:module';
-import { readFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, mkdirSync, mkdtempSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { tmpdir } from 'node:os';
+import { fileURLToPath } from 'node:url';
 
 const { chromium } = createRequire(new URL('../../../scripts/', import.meta.url))('playwright-core');
 const BASE = (process.argv[2] || 'http://127.0.0.1:8080').replace(/\/$/, '');
@@ -13,6 +16,14 @@ const OUT = process.argv[3] || 'build/shots/kazahana-pub';
 mkdirSync(OUT, { recursive: true });
 const fixture = readFileSync(new URL('./publisher-fixture.html', import.meta.url), 'utf8');
 const seed = JSON.parse(readFileSync(new URL('./seed.json', import.meta.url), 'utf8'));
+
+// Gate scenes are rendered by dev/gate-render (needs Go; AXE_JS=<axe.min.js> adds an axe run on .kz-gate).
+const here = (p) => fileURLToPath(new URL(p, import.meta.url));
+const gateOut = mkdtempSync(`${tmpdir()}/kzg-`);
+execFileSync('go', ['run', here('gate-render/main.go'), here('..'), here('gate-cases.json'), gateOut], { stdio: 'ignore' });
+const GATE_PATH = '/blog/what-a-15-kg-roaster-really-costs-to-run';
+const gateScenes = { 'gate-picker': 'picker-anon', 'gate-upgrade': 'picker-upgrade', 'gate-fallback': 'fallback-paid' };
+const teaser = [...fixture.matchAll(/<template id="gate-paid">\s*((?:<p>[^\n]*<\/p>\s*){2})/g)][0][1];
 
 // id -> [path, host selector, mode (replace | append | prepend), template id]
 const fixtures = {
@@ -26,6 +37,7 @@ const fixtures = {
   'account-member': ['/about', 'main', 'replace'],
   'signup': ['/about', 'main', 'replace'],
   'pricing': ['/about', 'main', 'replace'],
+  ...Object.fromEntries(Object.keys(gateScenes).map((id) => [id, [GATE_PATH, '.kz-prose', 'replace']])),
   player: ['/podcast/the-price-of-a-pound', '.kz-post-hd', 'append'],
 };
 
@@ -74,7 +86,7 @@ const probe = () => {
 };
 
 async function visit(where, path, w, mode, { setup, file, fullPage = true, ignore404 = false, toggle = false }) {
-  const ctx = await browser.newContext({ viewport: { width: w, height: 900 }, colorScheme: mode });
+  const ctx = await browser.newContext({ viewport: { width: w, height: 900 }, colorScheme: mode, bypassCSP: !!process.env.AXE_JS }); // axe is injected as a script, which the page CSP blocks
   if (toggle) await ctx.addInitScript(() => localStorage.setItem('hm-theme', 'dark'));
   const page = await ctx.newPage();
   page.on('console', (m) => { if (m.type() === 'error' && !(ignore404 && /Failed to load resource/.test(m.text()))) problems.push(`${where}: console: ${m.text()}`); });
@@ -91,6 +103,51 @@ async function visit(where, path, w, mode, { setup, file, fullPage = true, ignor
   await ctx.close();
 }
 
+// Picker probes: labels, legends, email autocomplete, the sticky action row and the hidden mobile bar at 390, optional axe.
+async function gateChecks(page, id, w) {
+  const bad = await page.evaluate(() => {
+    const out = [];
+    for (const i of document.querySelectorAll('.kz-gate input:not([type=hidden])')) if (!i.labels.length) out.push(`input ${i.name} has no label`);
+    for (const f of document.querySelectorAll('.kz-gate fieldset')) if (!f.querySelector(':scope > legend')) out.push('fieldset without legend');
+    for (const i of document.querySelectorAll('.kz-gate input[type=email]')) if (i.autocomplete !== 'email') out.push('email without autocomplete');
+    return out;
+  });
+  for (const b of bad) problems.push(`${id} ${w}: ${b}`);
+  if (id === 'gate-picker' && w === 390) {
+    const r = await page.evaluate(() => {
+      document.querySelector('.kz-gate').scrollIntoView({ block: 'start' });
+      const act = document.querySelector('.kz-gate__act').getBoundingClientRect();
+      const bar = document.querySelector('.kz-mbar');
+      return { bottom: act.bottom, h: innerHeight, bar: bar ? getComputedStyle(bar).display : 'none' };
+    });
+    if (r.bottom > r.h + 1) problems.push(`${id} 390: action row bottom ${r.bottom} below the viewport ${r.h}`);
+    if (r.bar !== 'none') problems.push(`${id} 390: .kz-mbar is ${r.bar} with the picker on the page`);
+  }
+  if (process.env.AXE_JS) {
+    await page.addScriptTag({ path: process.env.AXE_JS });
+    const v = await page.evaluate(async () => (await axe.run('.kz-gate')).violations.map((x) => `${x.id} (${x.nodes.length})`));
+    for (const x of v) problems.push(`${id} ${w}: axe ${x}`);
+  }
+}
+
+// no JS: the Monthly / Yearly choice works on CSS alone (the fragment is added to the served page by a route)
+{
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, javaScriptEnabled: false });
+  const page = await ctx.newPage();
+  const frag = readFileSync(`${gateOut}/picker-anon.html`, 'utf8');
+  await page.route('**' + GATE_PATH, async (route) => {
+    const res = await route.fetch();
+    await route.fulfill({ response: res, body: (await res.text()).replace(/(<div class="kz-prose[^>]*>)/, `$1${frag}`) });
+  });
+  await page.goto(BASE + GATE_PATH);
+  const vis = (sel) => page.locator(sel).first().isVisible();
+  if (!(await vis('.kz-gate .kz-py')) || (await vis('.kz-gate .kz-pm'))) problems.push('no-js: yearly is not the starting view');
+  await page.click('label[for=hm-kz-int-m]');
+  if (!(await vis('.kz-gate .kz-pm')) || (await vis('.kz-gate .kz-py'))) problems.push('no-js: Monthly did not switch the prices');
+  console.log('ok   no-js toggle');
+  await ctx.close();
+}
+
 // every fixture, light and dark, both widths; dark at 390 once more through the toggle
 const only = process.env.ONLY ? process.env.ONLY.split(',') : null; // ONLY=signup,pricing re-shoots those fixtures and skips the seed pages
 for (const [id, [path, host, insert, tid]] of Object.entries(fixtures)) {
@@ -98,19 +155,23 @@ for (const [id, [path, host, insert, tid]] of Object.entries(fixtures)) {
   for (const mode of ['light', 'dark']) {
     for (const w of [1440, 390]) {
       for (const toggle of mode === 'dark' && w === 390 ? [false, true] : [false]) {
-        const setup = (page) => page.evaluate(([html, tid, host, photo, insert]) => {
+        const setup = async (page) => { await page.evaluate(([html, tid, host, photo, insert, own]) => {
           const t = new DOMParser().parseFromString(html, 'text/html').getElementById(tid);
-          const out = t.innerHTML.replaceAll('/media/photo.png', photo);
+          const out = own || t.innerHTML.replaceAll('/media/photo.png', photo);
           const el = document.querySelector(host);
           if (insert === 'append') el.insertAdjacentHTML('beforeend', out);
           else if (insert === 'prepend') el.insertAdjacentHTML('afterbegin', out);
           else el.innerHTML = out;
-        }, [fixture, tid || id, host, photo, insert]);
+        }, [fixture, tid || id, host, photo, insert, gateScenes[id] ? teaser + readFileSync(`${gateOut}/${gateScenes[id]}.html`, 'utf8') : '']);
+          if (gateScenes[id]) await gateChecks(page, id, w); };
         await visit(`${id} ${mode} ${w}${toggle ? ' toggle' : ''}`, path, w, mode, { setup, file: toggle ? null : `${id}-${mode}-${w}`, toggle });
       }
     }
   }
 }
+
+// the home page rail (about card with the email field)
+if (!only) for (const mode of ['light', 'dark']) for (const w of [1440, 390]) await visit(`home ${mode} ${w}`, '/', w, mode, { file: `home-${mode}-${w}` });
 
 // every seed page in dark
 for (const s of only ? [] : seed.shots || []) {

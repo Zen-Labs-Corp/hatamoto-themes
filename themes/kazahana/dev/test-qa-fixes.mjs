@@ -17,7 +17,7 @@ const tpl = () => T('layouts/single.html') + T('partials/kazahana.html');
 
 const checks = {
   f3() {
-    const g = T('sections/members_gate.html'), fx = T('dev/publisher-fixture.html');
+    const g = T('partials/kazahana-gate.html'), fx = T('dev/publisher-fixture.html');
     ok(/href="\/subscribe[^"]*from=\{\{/.test(g), 'f3: gate /subscribe link has no from=');
     ok(/href="\/signin[^"]*from=\{\{/.test(g), 'f3: gate /signin link has no from=');
     ok(!/href="\/(subscribe|signin)"/.test(g), 'f3: a bare /subscribe or /signin href is left in the gate');
@@ -41,8 +41,8 @@ const checks = {
     }
   },
   version() {
-    ok(JSON.parse(T('theme.json')).version === '1.3.0', 'version: theme.json is not 1.3.0');
-    ok(/^## (.+)$/m.exec(T('CHANGELOG.md'))?.[1] === '1.3.0', 'version: CHANGELOG first entry is not ## 1.3.0');
+    ok(JSON.parse(T('theme.json')).version === '1.3.1', 'version: theme.json is not 1.3.1');
+    ok(/^## (.+)$/m.exec(T('CHANGELOG.md'))?.[1] === '1.3.1', 'version: CHANGELOG first entry is not ## 1.3.1');
   },
 };
 for (const n of want) { if (!checks[n]) { console.error('unknown check ' + n); process.exit(2); } checks[n](); }

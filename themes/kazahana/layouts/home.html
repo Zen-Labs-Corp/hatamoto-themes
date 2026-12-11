@@ -33,7 +33,7 @@
 {{end}}{{if gt $q.Total $n}}<a class="kz-more kz-more--all" href="{{cta $arch}}">All {{$q.Total}} posts in the archive</a>
 {{end}}</div>
 {{if $rail}}<aside class="kz-rail" aria-label="About this publication">
-{{if $intro}}{{template "kz-home-intro" dict "Root" . "Cats" $cats "H1" false}}
+{{if $intro}}{{template "kz-home-intro" dict "Root" . "Cats" $cats "H1" false "Form" true}}
 {{end}}{{if and $start (ne $mr "start_here")}}<section class="kz-rail__sec" aria-labelledby="hm-kz-start-h"><h2 id="hm-kz-start-h">Start here</h2>
 <ol class="kz-rail__list">{{range $i, $m := $start}}{{if lt $i 5}}<li>{{template "nav-link" dict "Item" $m "Path" $.Path}}</li>{{end}}{{end}}</ol></section>
 {{end}}{{range $ep.Items}}<section class="kz-rail__sec" aria-labelledby="hm-kz-ep-h"><p class="kz-label" id="hm-kz-ep-h">Latest episode</p>

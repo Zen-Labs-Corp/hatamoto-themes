@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.3.1
+
+- The cut: when the members plugin sends its plans, the gate shows them. The line above the card reads "The cut · 6 more minutes for <plan> readers". The card has a Monthly and Yearly switch, every plan with its price, trial and what it includes, the paid plan already chosen, an email field and one button. Signed-in free readers see Upgrade, with their own plan marked. On phones each plan is one line, only the chosen plan lists what it includes, and the button stays at the bottom of the screen. It works without JavaScript.
+- Without plan data (an older Hatamoto or members plugin) the gate card is the same as in 1.3.0.
+- Link buttons in the gate card keep their light or dark text on the accent colour; inside the post column they had taken the link colour.
+- Home: with "Sign in and account links" on, the about card in the side column has an email field that signs readers up, and an optional price line under it.
+- New setting "Price line under the sign-up field", empty by default.
+- Unchanged: every other setting and its default, the members-only gate, the Subscribe button elsewhere.
+
 ## 1.3.0
 
 - New look, in the style of a newsletter publication: Newsreader for text and headlines, Schibsted Grotesk for menus, labels and forms, a warmer paper colour and a quieter, softer dark mode. The accent still follows your colour setting.
