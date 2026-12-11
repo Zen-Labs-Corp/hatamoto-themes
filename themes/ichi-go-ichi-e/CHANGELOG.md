@@ -13,7 +13,9 @@
 - The cart, checkout and order pages from the cart plugin are restyled to match. Their markup is unchanged.
 - Dark mode uses a warm palette and passes AA contrast. It is still off unless you choose it.
 - New settings `shop_line` and `product_note`. New optional props `image` and `imageAlt` on the `category_tiles` section.
-- Not included yet: a cart count in the header, account and gift card links, a dated delivery promise, shop facets for colour and price.
+- Cart drawer: with the cart plugin 0.2 or later, the Cart link in the header shows how many items are in the cart and opens a side panel with the lines, the subtotal and links to check out or view the cart. Without scripts, or with an older cart plugin, the link opens the cart page as before. On phones a cart button sits in the header when the header menu links the cart.
+- Styles for the cart plugin's newer blocks, ready before each release ships: option groups, price pairs and the back-in-stock form in the buy box, the discount code and gift card box on the cart page (beside the lines on wide screens), the email and reminder tick and postcode at checkout, the collection filter, sort and pager, the order timeline and downloads, the order lookup, the gift card balance page and the orders on the account page.
+- Elements of the design that the cart plugin prints no markup for are not styled yet: a delivery estimate on the cart page, a checkout steps bar, a free-delivery bar, thumbnails and quantity buttons in the drawer, facet counts and colour swatches on collections, a gift card designer, account tabs, a dated delivery promise. They will be added when the plugin provides them.
 
 ## 0.1.0
 
