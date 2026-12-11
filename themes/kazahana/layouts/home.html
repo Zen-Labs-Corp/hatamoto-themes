@@ -8,7 +8,7 @@
 <div class="kz-lead__body">
 <p class="kz-eyebrow">{{with $it.Category}}<b>{{.}}</b> &middot; {{end}}Lead story{{template "kz-access" dict "A" $it.Attrs}}</p>
 {{if $leadH1}}<h1 class="kz-lead__title">{{else}}<h2 class="kz-lead__title">{{end}}<a href="{{$it.URL}}">{{$it.Title}}</a>{{if $leadH1}}</h1>{{else}}</h2>{{end}}
-<div class="kz-meta">
+<div class="kz-lead__meta">
 {{if or (not $it.PublishedAt.IsZero) $it.ReadingTime}}<p>{{if not $it.PublishedAt.IsZero}}<time datetime="{{formatDate $it.PublishedAt "2006-01-02"}}">{{formatDate $it.PublishedAt "2 January 2006"}}</time>{{else}}<span></span>{{end}}{{with $it.ReadingTime}}<span>{{.}} min read</span>{{end}}</p>
 {{end}}{{if or $site $it.Author $it.Category}}<p><span>{{default $site $it.Author}}</span>{{with $it.Category}}<span>{{.}}</span>{{end}}</p>
 {{end}}</div>
