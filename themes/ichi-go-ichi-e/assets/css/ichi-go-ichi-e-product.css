@@ -1,0 +1,68 @@
+/* Single product page: crumbs, gallery, the buy column and the phone buy bar.
+   The cart plugin's buy box (cart_buy, 0.1.x markup) is styled here, inside .ig-product__buy;
+   the theme prints the price (ticket) itself, so the plugin's price line and spec table stay hidden.
+   .ig-body prefixes win over the plugin's own stylesheet, which loads after this bundle. */
+
+.ig-crumbs { padding-block: 20px 20px; }
+.ig-crumbs ol { display: flex; flex-wrap: wrap; gap: 4px 8px; list-style: none; margin: 0; padding: 0; font-size: var(--ig-t13); color: var(--ig-ink-2); }
+.ig-crumbs li + li::before { content: "/"; margin-inline-end: 8px; }
+.ig-crumbs a { color: inherit; text-underline-offset: .2em; }
+
+.ig-product { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 72px; align-items: start; padding-block: 0; }
+.ig-product > * { min-width: 0; }
+.ig-gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.ig-gallery__item { position: relative; margin: 0; background: var(--ig-paper-2); }
+.ig-gallery__item:first-child { grid-column: 1 / -1; }
+.ig-gallery__item img { display: block; inline-size: 100%; block-size: auto; aspect-ratio: 4 / 5; object-fit: cover; }
+.ig-gallery__count { display: none; }
+.ig-product__main { position: sticky; inset-block-start: 100px; }
+.ig-product__cat { margin: 0; color: var(--ig-ink-2); }
+.ig-product__title { margin: 12px 0 18px; font-size: var(--ig-t40); line-height: 1.1; }
+.ig-ticket--big { font-size: var(--ig-t21); }
+.ig-ticket--big .ig-ticket__dots { border-block-end-width: 2px; }
+.ig-product__summary { margin: 22px 0 0; max-inline-size: 44ch; }
+.ig-prose { margin-block-start: 32px; }
+.ig-prose > :first-child { margin-block-start: 0; }
+
+/* buy box: the plugin's markup, nothing added */
+.ig-product__buy { margin-block-start: 30px; }
+.ig-body .ig-product__buy .hm-section { padding: 0; }
+.ig-body .ig-product__buy .cart-buy__price, .ig-body .ig-product__buy .cart-specs { display: none; }
+.ig-body .ig-product__buy .cart-buy form { grid-template-columns: 6rem minmax(0, 1fr); gap: 12px; justify-items: stretch; align-items: end; }
+.ig-body .ig-product__buy .cart-buy form > * { min-inline-size: 0; }
+.ig-body .ig-product__buy .cart-buy__variants, .ig-body .ig-product__buy .cart-buy__stock { grid-column: 1 / -1; }
+.ig-body .ig-product__buy .cart-buy__variants legend { font-size: var(--ig-t15); }
+.ig-body .ig-product__buy .cart-buy__variants label { padding: 10px 14px; border-radius: var(--hm-radius-sm); border-color: var(--ig-rule); background: var(--ig-paper-3); font-size: var(--ig-t15); }
+.ig-body .ig-product__buy .cart-buy__variants label:has(:checked) { border: 1.5px solid var(--hm-text); background: var(--ig-paper-2); box-shadow: none; padding: 9.5px 13.5px; }
+.ig-body .ig-product__buy .cart-buy__stock { margin: 0; color: var(--ig-ink-2); font: italic 400 var(--ig-t15)/1.4 var(--ig-note-font); }
+.ig-body .ig-product__buy .cart-buy__qty { inline-size: 100%; min-block-size: 52px; background: var(--ig-paper-3); border-color: var(--ig-rule); }
+.ig-body .ig-product__buy .cart-buy__rule { grid-column: 1 / -1; margin: 0; color: var(--ig-ink-2); font-size: var(--ig-t15); }
+.ig-body .ig-product__buy button.cart-buy__add { min-block-size: 52px; border-radius: var(--hm-radius-sm); border-color: var(--hm-text); background: var(--hm-text); color: var(--hm-bg); font-size: var(--ig-t15); font-weight: 500; }
+.ig-body .ig-product__buy button.cart-buy__add:hover { border-color: var(--hm-text); color: var(--hm-bg); }
+.ig-body .ig-product__buy .cart-buy__incart { margin: 18px 0 0; padding-block-start: 14px; border-color: var(--ig-rule); font-size: var(--ig-t15); }
+
+@media (max-width: 1080px) {
+  .ig-product { gap: 48px; }
+  .ig-product__title { font-size: var(--ig-t28); }
+}
+@media (max-width: 760px) {
+  .ig-crumbs { padding-block: 16px; }
+  .ig-product { display: block; }
+  /* the photos swipe sideways, the next one peeks in; the page does not scroll sideways */
+  .ig-gallery { display: flex; gap: 6px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: calc(-1 * var(--ig-gut)); padding-inline: var(--ig-gut); scroll-padding-inline: var(--ig-gut); }
+  .ig-gallery::-webkit-scrollbar { display: none; }
+  .ig-gallery__item { flex: 0 0 86%; scroll-snap-align: start; }
+  .ig-gallery__count { display: block; position: absolute; inset-inline-end: 10px; inset-block-end: 10px; padding: 4px 8px; background: var(--hm-bg); font-size: 12px; font-weight: 600; }
+  .ig-product__main { position: static; padding-block-start: 20px; }
+  .ig-product__title { margin: 8px 0 14px; }
+  .ig-product__summary { margin-block-start: 16px; }
+  /* the buy box pins to the bottom of the screen while the details scroll past; it
+     sticks inside .ig-product__main, which is taller than the screen */
+  .ig-product__buy { position: sticky; inset-block-end: 0; z-index: 40; margin: 28px calc(-1 * var(--ig-gut)) 0; padding: 12px var(--ig-gut) calc(12px + env(safe-area-inset-bottom)); background: var(--ig-paper-3); border-block-start: 1px solid var(--hm-text); }
+  .ig-body .ig-product__buy .cart-buy form { gap: 8px 10px; }
+  .ig-body .ig-product__buy .cart-buy__variants { flex-wrap: nowrap; overflow-x: auto; gap: 6px; padding-block-end: 2px; }
+  .ig-body .ig-product__buy .cart-buy__variants legend { float: none; }
+  .ig-body .ig-product__buy .cart-buy__variants label { flex: none; padding-block: 6px; }
+  .ig-body .ig-product__buy .cart-buy__variants label:has(:checked) { padding-block: 5.5px; }
+  .ig-body .ig-product__buy .cart-buy__incart { margin-block-start: 8px; padding-block-start: 8px; }
+}

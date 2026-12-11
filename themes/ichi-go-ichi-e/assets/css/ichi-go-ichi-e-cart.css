@@ -13,7 +13,6 @@
 
 /* page sections: the plugin prints no container, so the wrapper takes the gutter */
 .ig-body main > .hm-section[class*="hm-section--cart_"] { box-sizing: border-box; inline-size: min(100%, 52rem); margin-inline: auto; padding: clamp(1.5rem, 5vw, 3rem) var(--ig-gap); }
-.ig-body .ig-product__buy .hm-section { padding: 0; }
 .ig-body .cart { margin: 0; color: var(--hm-text); }
 .ig-body .cart + .cart { margin-block-start: 1.5rem; }
 .ig-body .cart h2 { margin: 0 0 1rem; font-size: clamp(1.4rem, 4vw, 1.8rem); }
@@ -33,7 +32,6 @@
 .ig-body :is(.cart-buy__add, .cart-lines > a.cart-button, .cart-methods button[value="pay"], .cart-pay a.cart-button, .cart-pay form .cart-button, .cart-withdraw .cart-button):hover { filter: brightness(.9); color: var(--ig-on-primary); }
 
 /* buy box. The theme prints the price above it, so the plugin's own price line stays out of the way */
-.ig-body .ig-product__buy .cart-buy__price { display: none; }
 .ig-body .cart-buy__price { font: 400 1.5rem/1.2 var(--hm-font-heading); margin: 0 0 .75rem; }
 .ig-body .cart-buy form { display: grid; gap: 1rem; justify-items: start; }
 .ig-body .cart-buy__variants { box-sizing: border-box; inline-size: 100%; min-inline-size: 0; display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; border: 0; }
