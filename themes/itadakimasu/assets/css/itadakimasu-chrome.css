@@ -1,0 +1,68 @@
+/* Itadakimasu: the frame around every page: header, phone sheet, service
+   line, the fixed Book bar and (below) the footer. Plain HTML and CSS, no
+   script: the sheet is a <details>, the bar is a nav of links. */
+
+/* ---- header ---- */
+.ita-header { border-bottom: 1px solid var(--ita-rule); background: var(--hm-bg); }
+.ita-header__inner { display: flex; align-items: center; gap: 32px; min-height: 84px; }
+.ita-mark { color: var(--hm-text); font: 400 28px/1 var(--hm-font-heading); letter-spacing: -.005em; text-decoration: none; white-space: nowrap; }
+.ita-mark:hover { text-decoration: none; }
+.ita-mark small { display: block; margin-top: 4px; font: italic 400 15px/1.2 var(--hm-font); letter-spacing: 0; color: var(--hm-muted); }
+.ita-mark img { max-height: 36px; width: auto; }
+.ita-nav { display: flex; align-items: center; gap: 26px; margin-inline-start: auto; }
+.ita-nav a { padding: 10px 0; font-size: 18px; text-decoration: none; }
+.ita-nav a:hover { text-decoration: underline; text-decoration-color: var(--hm-primary); }
+.ita-nav a[aria-current="page"] { text-decoration: underline; text-decoration-color: var(--hm-primary); text-decoration-thickness: 2px; text-underline-offset: 8px; }
+.ita-header__end { display: flex; align-items: center; gap: 12px; }
+.ita-mark + .ita-header__end { margin-inline-start: auto; }
+.ita-nav + .ita-header__end { margin-inline-start: 0; }
+.ita-mode { display: inline-grid; place-items: center; inline-size: 44px; block-size: 44px; padding: 0; border: 1px solid var(--hm-text); border-radius: var(--hm-radius-sm); background: none; color: var(--hm-text); cursor: pointer; }
+.ita-mode[hidden] { display: none; }
+.ita-mode svg { inline-size: 18px; block-size: 18px; }
+.ita-sun, [data-theme="dark"] .ita-moon { display: none; }
+[data-theme="dark"] .ita-sun { display: block; }
+
+/* ---- phone sheet: hidden on desktop ---- */
+.ita-sheet { display: none; }
+.ita-sheet > summary { list-style: none; cursor: pointer; }
+.ita-sheet > summary::-webkit-details-marker { display: none; }
+.ita-sheet__link { display: block; padding: 12px 0; border-bottom: 1px solid var(--ita-rule); font: 400 32px/1.15 var(--hm-font-heading); text-decoration: none; }
+.ita-sheet__link[aria-current="page"] { text-decoration: underline; text-decoration-color: var(--hm-primary); text-decoration-thickness: 2px; }
+.ita-sheet__info { margin-top: 24px; font-size: 17px; }
+
+/* ---- service line ---- */
+.ita-service { border-bottom: 1px solid var(--ita-rule); font-size: 16px; }
+.ita-service__inner { display: flex; align-items: center; gap: 20px; min-height: 40px; }
+.ita-service p { margin: 0; }
+.ita-service__note { margin-inline-start: auto; font-style: italic; color: var(--hm-muted); }
+
+/* ---- fixed phone bar: hidden on desktop ---- */
+.ita-pbar { display: none; }
+
+@media (max-width: 1080px) {
+  .ita-nav { gap: 18px; }
+}
+
+@media (max-width: 760px) {
+  .ita-header__inner { min-height: 64px; gap: 12px; }
+  .ita-mark { font-size: 23px; }
+  .ita-mark small, .ita-nav, .ita-header__cta { display: none; }
+  .ita-header__end { margin-inline-start: auto; }
+  .ita-sheet { display: block; }
+  .ita-sheet > summary { display: flex; align-items: center; justify-content: center; min-inline-size: 44px; min-block-size: 44px; padding: 0 12px; border: 1px solid var(--hm-text); border-radius: var(--hm-radius-sm); font-size: 17px; }
+  .ita-sheet[open] > summary { background: var(--hm-text); color: var(--hm-bg); }
+  .ita-sheet__panel { position: fixed; inset: 64px 0 0 0; z-index: 30; padding: 8px var(--ita-pad) 120px; overflow: auto; border-top: 1px solid var(--ita-rule); background: var(--hm-bg); }
+  .ita-service__inner { flex-direction: column; align-items: flex-start; gap: 2px; min-height: 0; padding-block: 10px; }
+  .ita-service__note { margin-inline-start: 0; }
+
+  .ita-pbar {
+    display: flex; gap: 8px; position: fixed; inset: auto 0 0 0; z-index: 20;
+    padding: 10px var(--ita-pad) calc(10px + env(safe-area-inset-bottom));
+    background: var(--hm-bg); border-top: 1px solid var(--hm-text);
+  }
+  .ita-pbar .hm-btn { flex: 1; min-height: 52px; padding: 0 12px; }
+  .ita-pbar .hm-btn:first-child { flex: 2; }
+  .ita-pbar .hm-btn--secondary { background: transparent; color: var(--hm-text); border-color: var(--hm-text); }
+  /* clear the bar so the footer and the last button stay reachable */
+  body:has(.ita-pbar) { padding-bottom: 76px; }
+}
