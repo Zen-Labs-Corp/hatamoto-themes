@@ -52,13 +52,23 @@
 @media (max-width: 760px) { :root { --ig-gut: 20px; --ig-sec: 64px; } }
 
 :root[data-theme="dark"] {
-  --hm-bg: #17120e;
-  --hm-text: #efe7dc;
-  --hm-primary: #e0a27a;
-  --ig-paper-2: #221b15;
-  --ig-paper-3: #221b15;
-  --ig-ink-2: #b5a698;
-  --ig-rule: #3a3027;
+  --hm-bg: #171512;
+  --hm-text: #eee7db;
+  --hm-primary: #c98e68;
+  --ig-paper-2: #24211c;
+  --ig-paper-3: #1e1b17;
+  --ig-ink-2: #b5ab9c;
+  --ig-rule: #3d3830;
+  /* the default theme's dark block sets cool greys on these names and wins on specificity: put the palette back */
+  --hm-sumi: var(--hm-text);
+  --hm-sumi-soft: var(--ig-ink-2);
+  --hm-hai: var(--ig-ink-2);
+  --hm-label: var(--ig-ink-2);
+  --hm-hair: var(--ig-rule);
+  --hm-shiro: var(--ig-paper-3);
+  --hm-kinu: var(--ig-rule);
+  --hm-kasumi: var(--ig-paper-2);
+  --hm-focus: var(--hm-primary);
   color-scheme: dark;
 }
 
