@@ -45,6 +45,6 @@ and the gate card on those pages.
   reads the templates; add `--base http://127.0.0.1:PORT` against
   `scripts/dev-site.sh publisher themes/kazahana --serve` for the rendered checks.
 - `test-qa-fixes-2.mjs`: checks for the 1.2.2 fixes (Free / Paid / Members
-  tags, home order, signed-in header). `node themes/kazahana/dev/test-qa-fixes-2.mjs [l22 l23 l24 l210]`;
+  tags, home order, signed-in header) and the margin notes script (l30). `node themes/kazahana/dev/test-qa-fixes-2.mjs [l22 l23 l24 l25 l210 l30]`;
   add `--base http://127.0.0.1:PORT` for the rendered checks, including the
   header swap against a stubbed `/p/members/session`.

@@ -1,6 +1,7 @@
 // Dev only. Tests for the 1.2.2 fixes (Free / Paid / Members tags, home order,
-// signed-in header).
-// Static, no server: node themes/kazahana/dev/test-qa-fixes-2.mjs [l22 l23 l24 l210]
+// signed-in header), re-pinned to the 1.3 markup (nameplate header, post rows,
+// lead / Most read / list / rail home).
+// Static, no server: node themes/kazahana/dev/test-qa-fixes-2.mjs [l22 l23 l24 l25 l210 l30]
 // Rendered: run scripts/dev-site.sh publisher themes/kazahana --serve, then
 //   node themes/kazahana/dev/test-qa-fixes-2.mjs [names] --base http://127.0.0.1:PORT
 // The header swap is tested against a stubbed /p/members/session: the served
@@ -14,10 +15,10 @@ const args = process.argv.slice(2);
 const bi = args.indexOf('--base');
 const BASE = bi >= 0 ? (args.splice(bi, 2)[1] || '').replace(/\/$/, '') : '';
 if (bi >= 0 && !BASE) { console.error('usage: test-qa-fixes-2.mjs [names] [--base http://127.0.0.1:PORT]'); process.exit(2); }
-const want = args.length ? args : ['l22', 'l23', 'l24', 'l25', 'l210'];
+const want = args.length ? args : ['l22', 'l23', 'l24', 'l25', 'l210', 'l30'];
 const fails = [];
 const ok = (c, m) => { if (!c) fails.push(m); };
-const define = (src, name) => (src.match(new RegExp('\\{\\{define "' + name + '"\\}\\}[\\s\\S]*?\\{\\{end\\}\\}\\n')) || [''])[0];
+const define = (src, name) => (src.match(new RegExp('\\{\\{define "' + name + '"\\}\\}[\\s\\S]*?\\{\\{end\\}\\}(?=\\n\\{\\{/\\*|\\n\\{\\{define|\\n*$)')) || [''])[0];
 
 const checks = {
   l22() {
@@ -29,20 +30,19 @@ const checks = {
     ok(/map\[string\]interface \{\}"\}\}\{\{\$l = "\?"\}\}\{\{with \$a\.level\}\}/.test(acc) && /map\[string\]interface \{\}"\}\}\{\{\$l = "\?"\}\}\{\{with \$a\.level\}\}/.test(s), 'l22: a map without a usable level can still show Free');
     ok(/\{\{\$acc := or \(eq \$l "paid"\)[^}]*\(and \$free \(or \(eq \$l ""\) \(eq \$l "public"\)\)\)\}\}\{\{if or \$e\.Categories \$acc\}\}/.test(s), 'l22: single.html eyebrow opens without a tag or category');
     ok(/"Free" \$free/.test(s) && /\$free := eq \$e\.Schema "post"/.test(s), 'l22: single.html does not pass Free for Schema "post"');
-    const lead = (h.match(/Lead story\{\{template "kz-access"[^}]*\}\}/) || [''])[0];
-    ok(lead && !/Free/.test(lead), 'l22: the lead call is missing or carries Free');
-    ok(/<li><p class="kz-eyebrow">[\s\S]*?template "kz-access" dict "A" \.Attrs "Free" \(eq \.Schema "post"\)/.test(h), 'l22: home section rows do not pass Free');
+    const lead = (h.match(/<article class="kz-lead[\s\S]*?<\/article>/) || [''])[0], call = (lead.match(/template "kz-access"[^}]*\}\}/) || [''])[0];
+    ok(call && !/Free/.test(call), 'l22: the lead call is missing or carries Free');
+    ok(/\{\{template "kz-row" dict "Item" \$it/.test(h) && /template "kz-card" dict "Item" \$p/.test(h), 'l22: home rows and Most read do not go through kz-row and kz-card (which pass Free)');
   },
   l23() {
     const k = T('partials/kazahana.html');
     const call = 'template "kz-access" dict "A" $it.Attrs "Free" (eq $it.Schema "post")';
     const card = define(k, 'kz-card'), row = define(k, 'kz-row');
     ok(card.includes(call), 'l23: kz-card has no kz-access call with Free');
-    ok(/<p class="kz-eyebrow">[\s\S]*?template "kz-access"[\s\S]*?<\/p>/.test(card), 'l23: kz-card tag is not in the eyebrow');
+    ok(/<p class="kz-meta">\{\{template "kz-access"/.test(card), 'l23: kz-card tag is not first in the meta line');
     ok(row.includes(call), 'l23: kz-row has no kz-access call with Free');
-    ok(/\n<div>\{\{template "kz-access"/.test(row), 'l23: kz-row tag is not the first child of the body div');
-    const date = (row.match(/<span class="kz-row__date">[\s\S]*?<\/span>/) || [''])[0];
-    ok(date && !date.includes('kz-access'), 'l23: kz-row tag sits in the date column');
+    ok(/<p class="kz-meta">\{\{template "kz-access"/.test(row), 'l23: kz-row tag is not first in the meta line');
+    ok(!/kz-row__date/.test(row) && !/kz-row__date/.test(T('assets/css/kazahana.css')), 'l23: the date column is back');
   },
   l24() {
     const h = T('partials/header.html'), sc = T('partials/scripts.html'), js = T('assets/js/kazahana-session.js'), th = JSON.parse(T('theme.json'));
@@ -53,6 +53,8 @@ const checks = {
     ok(sc.includes(`{{if ${cond}}}<script src="/theme/assets/js/kazahana-session.js" defer></script>`), 'l24: scripts.html does not load the session script under the same condition');
     ok(th.settings_schema?.properties?.members_session?.type === 'boolean' && th.settings_schema.properties.members_session.default === true, 'l24: members_session is not a boolean defaulting to true');
     const si = th.settings_schema?.properties?.show_intro;
+    ok(th.settings_schema?.properties?.most_read?.default === 'views' && th.settings_schema.properties.most_read.enum.join() === 'views,start_here,off', 'l24: most_read is not an enum views/start_here/off defaulting to views');
+    ok(th.menus?.start?.title === 'Start here', 'l24: the start menu location is not declared');
     ok(si?.default === true && !/latest notes|above the newest post/i.test(si.description) && /below the front page stories/.test(si.description), 'l24: show_intro description is out of date');
     ok(!!th.settings_schema?.properties?.members_links, 'l24: members_links is gone');
     ok(/Array\.from\(name\)\.slice\(0, 60\)/.test(js) && !/\.slice\(0, 60\)/.test(js.replace('Array.from(name).slice(0, 60)', '')), 'l24: the name is cut with slice on a string, not Array.from');
@@ -68,16 +70,24 @@ const checks = {
   },
   l210() {
     const h = T('layouts/home.html');
-    const band = h.indexOf('<div class="kz-band">'), intro = h.indexOf('"H1" false'), mast = h.indexOf('<p class="kz-mast">'), lead = h.indexOf('<article class="kz-lead');
-    const body = h.indexOf('{{template "page-body" .}}', h.indexOf('{{if $items}}{{if or .Blocks'));
-    ok(mast > 0 && lead > mast, 'l210: mast is not before the lead');
-    ok(band > lead && body > band && intro > body, 'l210: order is not lead < band < page-body < intro');
-    ok(/\{\{if and \$items \(not \.Blocks\)\}\}<div class="kz-band">/.test(h), 'l210: kz-band is not limited to a page without blocks');
-    ok(/\{\{if \$items\}\}\{\{if or \.Blocks \(and \.Body \(not \.Settings\.show_intro\)\)\}\}\{\{template "page-body" \.\}\}/.test(h), 'l210: with posts, page text is dropped when show_intro is off and there are no blocks');
+    const lead = h.indexOf('<article class="kz-lead'), pop = h.indexOf('<section class="kz-pop"'), band = h.indexOf('<div class="kz-band">'), intro = h.indexOf('"H1" false');
+    const grid = h.indexOf('<div class="kz-home-grid">'), body = h.indexOf('{{template "page-body" .}}', h.indexOf('</aside>'));
+    ok(lead > 0 && pop > lead, 'l210: Most read is not after the lead');
+    ok(band > pop && intro > band && body > intro && grid > pop && grid < band, 'l210: order is not lead < Most read < list (band) < rail (intro) < page-body');
+    ok(/\{\{if and \$band \(eq \$k 3\)\}\}/.test(h) && /\{\{\$band := not \.Blocks\}\}/.test(h), 'l210: kz-band is not limited to a page without blocks, after the third row');
+    ok(/\{\{if or \.Blocks \(and \.Body \(not \.Settings\.show_intro\)\)\}\}\{\{template "page-body" \.\}\}/.test(h.slice(body - 120, body + 40)), 'l210: with posts, page text is dropped when show_intro is off and there are no blocks');
     ok(/builder sections on the Home page[^\n]*after the lead story/i.test(T('CHANGELOG.md').split('## 1.2.1')[0]), 'l210: the 1.2.2 CHANGELOG does not say builder sections render after the lead story');
     ok(/\$leadH1 := and \(not \$hero\) \(gt \$n 0\)/.test(h), 'l210: leadH1 depends on something else than hero and posts');
-    const top = (h.match(/\{\{if \$top\}\}[\s\S]*?\n<div class="kz-wrap">/) || [''])[0];
+    const top = h.slice(h.indexOf('{{if $top}}'), h.indexOf('{{if $items}}'));
     ok(/"H1" true/.test(top) && /kz-sr/.test(top), 'l210: the no-posts branch lost its intro h1 or kz-sr h1');
+  },
+  l30() {
+    const js = T('assets/js/kazahana-notes.js'), sc = T('partials/scripts.html');
+    ok(!/innerHTML|insertAdjacentHTML|outerHTML|document\.write|eval\(/.test(js), 'l30: the notes script writes markup');
+    ok(!/https?:\/\//.test(js.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '')), 'l30: the notes script names a remote host');
+    ok(/prose\.contains\(li\)/.test(js) && /getElementById/.test(js), 'l30: the notes script does not skip notes outside the prose');
+    ok(!/<script(?![^>]*\ssrc=)/.test(sc) && !/\bon\w+=/.test(sc), 'l30: scripts.html has an inline script');
+    ok(/kazahana-notes\.js" defer/.test(sc), 'l30: scripts.html does not load the notes script');
   },
 };
 for (const n of want) { if (!checks[n]) { console.error('unknown check ' + n); process.exit(2); } checks[n](); }
@@ -122,14 +132,16 @@ async function rendered() {
             const q = (s) => document.querySelector(s), before = (a, b) => !!(a && b && a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
             return {
               leadFree: !!q('.kz-lead .kz-tag--free'),
-              rows: [...document.querySelectorAll('.kz-secrow li')].map((li) => li.querySelectorAll('.kz-tag').length),
-              order: before(q('.kz-mast'), q('.kz-lead')) && before(q('.kz-lead'), q('.kz-secrow')) && before(q('.kz-secrow'), q('.kz-band')) && before(q('.kz-band'), q('.kz-intro')),
+              rows: [...document.querySelectorAll('.kz-home-list .kz-row')].map((r) => r.querySelectorAll('.kz-tag').length),
+              rowsBeforeBand: [...document.querySelectorAll('.kz-home-list > *')].findIndex((e) => e.classList.contains('kz-band')) - [...document.querySelectorAll('.kz-home-list > .kz-tabs')].length,
+              order: before(q('.kz-lead'), q('.kz-pop')) && before(q('.kz-pop'), q('.kz-band')) && before(q('.kz-band'), q('.kz-intro')),
               h1: document.querySelectorAll('h1').length, h1lead: !!q('h1.kz-lead__title'), introH2: !!q('.kz-intro h2.kz-intro__title'),
             };
           });
           ok(!r.leadFree, '/: the lead story carries a Free tag');
           ok(r.rows.length > 0 && r.rows.every((n) => n === 1), '/: a section row has no tag or more than one: ' + r.rows);
-          ok(r.order, '/: order is not mast < lead < rows < band < intro');
+          ok(r.order, '/: order is not lead < Most read < band < intro');
+          ok(r.rowsBeforeBand === 3, '/: the band is not after the third row: ' + r.rowsBeforeBand);
           ok(r.h1 === 1 && r.h1lead && r.introH2, `/: h1 count ${r.h1}, lead h1 ${r.h1lead}, intro h2 ${r.introH2}`);
         }
         if (p === '/blog') {
@@ -176,7 +188,7 @@ async function rendered() {
   const hookOn = async (ctx) => ctx.route(BASE + '/**', async (route) => {
     if (route.request().resourceType() !== 'document') return route.continue();
     const r = await route.fetch();
-    const b = (await r.text()).replace('<header class="kz-header"', '<header class="kz-header" data-kz-session="/p/members/session"').replace('</body>', '<script src="/theme/assets/js/kazahana-session.js" defer></script></body>');
+    const b = (await r.text()).replace('<header class="kz-header ', '<header data-kz-session="/p/members/session" class="kz-header ').replace('</body>', '<script src="/theme/assets/js/kazahana-session.js" defer></script></body>');
     return route.fulfill({ response: r, body: b });
   });
   const json = (o, delay = 0) => async (route) => { if (delay) await new Promise((r) => setTimeout(r, delay)); await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(o) }); };
@@ -232,7 +244,7 @@ async function rendered() {
     await hookOn(ctx);
     await ctx.route('**/p/members/session', json({ ...dana, name }, 500));
     const page = await open(ctx, '/', 'domcontentloaded');
-    const box = () => page.evaluate(() => ['.kz-brand', '.kz-icon', '.kz-mode', '.kz-act__sub'].map((s) => { const e = document.querySelector(s); const r = e && e.getBoundingClientRect(); return r && r.width ? [r.x, r.y, r.width, r.height] : null; }));
+    const box = () => page.evaluate(() => ['.kz-np__name', '.kz-icon', '.kz-mode', '.kz-tile'].map((s) => { const e = document.querySelector(s); const r = e && e.getBoundingClientRect(); return r && r.width ? [r.x, r.y, r.width, r.height] : null; }));
     await page.evaluate(() => document.fonts.ready); // measure the swap, not the web fonts arriving
     const before = await box();
     ok(((await header(page)).si) === 'Sign in', `${tag}: swapped before the stub answered`);
@@ -258,6 +270,29 @@ async function rendered() {
     const page = await open(ctx, '/');
     const cut = await page.evaluate(() => { const e = document.querySelector('.kz-signin'); return e ? e.scrollWidth > e.clientWidth : true; });
     ok(!cut, `@${width}: the Sign in slot is cut off`);
+    await ctx.close();
+  }
+
+  // Margin notes: the enhancer turns each footnote into a note in the gutter (wide) or a tap target (narrow).
+  if (want.includes('l30')) {
+    const notes = (opts) => browser.newContext(ctxOpts(opts.width, { javaScriptEnabled: opts.js !== false }));
+    let ctx = await notes({ width: 1440 }), page = await open(ctx, FREE);
+    const n = await page.evaluate(() => ({ notes: document.querySelectorAll('.kz-mn').length, list: document.querySelectorAll('.hm-footnotes li').length, listShown: getComputedStyle(document.querySelector('.hm-footnotes')).display !== 'none' }));
+    ok(n.list === 2 && n.notes === n.list, `l30: @1440 ${n.notes} margin notes for ${n.list} footnotes`);
+    ok(!n.listShown, 'l30: @1440 the end list is still shown next to the margin notes');
+    ok(!page.errs.length, 'l30: errors ' + page.errs.join(' | '));
+    await ctx.close();
+    ctx = await notes({ width: 390 }); page = await open(ctx, FREE);
+    const cb = page.locator('input.kz-mn-t').first();
+    await cb.focus();
+    await page.keyboard.press('Space');
+    ok(await cb.isChecked(), 'l30: @390 Space on the focused note checkbox does not open the note');
+    ok(await page.evaluate(() => { const m = document.querySelector('.kz-mn'); return getComputedStyle(m).display !== 'none'; }), 'l30: @390 the opened note is not visible');
+    ok(!(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)), 'l30: @390 overflow');
+    await ctx.close();
+    ctx = await notes({ width: 1440, js: false }); page = await open(ctx, FREE);
+    const off = await page.evaluate(() => ({ mn: document.querySelectorAll('.kz-mn').length, shown: getComputedStyle(document.querySelector('.hm-footnotes')).display !== 'none' }));
+    ok(off.mn === 0 && off.shown, 'l30: without JS the footnote list is not the fallback ' + JSON.stringify(off));
     await ctx.close();
   }
 
