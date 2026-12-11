@@ -41,15 +41,27 @@
   .ig-pager { margin-block-start: 40px; }
 }
 
-.ig-listing { padding-block: clamp(1.5rem, 5vw, 3.5rem) 0; }
-.ig-listing__header { display: grid; gap: .75rem; margin-block-end: clamp(1.25rem, 3vw, 2rem); }
-.ig-listing__header h1 { margin: 0; font-size: clamp(1.9rem, 5vw, 3rem); }
-.ig-listing__lede { margin: 0; max-inline-size: 42rem; color: var(--ig-muted); }
-.ig-listing .hm-chips { margin: 0; }
-.ig-listing .hm-pagination { margin-block-start: 2.5rem; }
-.ig-listing .hm-empty { color: var(--ig-muted); }
 
-.ig-search { display: flex; gap: .5rem; max-inline-size: 32rem; }
-.ig-search__input { flex: 1; min-inline-size: 0; padding: .6rem .8rem; border: 1px solid var(--ig-line); border-radius: var(--hm-radius-md); background: var(--ig-card); color: var(--hm-text); font: inherit; }
+/* search: a big Caslon input on a rule, the count, product cards, then page hits */
+.ig-searchpage { padding-block: 40px 0; }
+.ig-searchpage__head { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; margin-block-end: 40px; }
+.ig-searchpage__head .ig-label { margin: 0; color: var(--ig-ink-2); }
+.ig-search { display: flex; align-items: center; gap: 16px; padding-block-end: 10px; border-block-end: 2px solid var(--hm-text); }
+.ig-search__input { flex: 1; min-inline-size: 0; padding: 0; border: 0; border-radius: 0; background: transparent; color: var(--hm-text); font: 400 var(--ig-t40)/1.1 var(--hm-font-heading); }
+.ig-search__input::placeholder { color: var(--ig-ink-2); }
+.ig-search__input:focus-visible { outline: 0; }
+.ig-search:focus-within { outline: 2px solid var(--hm-primary); outline-offset: 6px; }
+.ig-search__clear { color: var(--ig-ink-2); font-size: var(--ig-t15); text-underline-offset: .25em; }
+.ig-search .hm-btn { flex: none; }
+.ig-searchpage__count { margin: 0; color: var(--ig-ink-2); font-size: var(--ig-t15); }
+.ig-searchpage__pages { margin-block-start: 56px; }
+.ig-searchpage .hm-pagination { margin-block-start: 48px; }
+.ig-searchpage .hm-empty { color: var(--ig-ink-2); }
+@media (max-width: 760px) {
+  .ig-searchpage { padding-block-start: 24px; }
+  .ig-search__input { font-size: var(--ig-t28); }
+  .ig-search .hm-btn { padding-inline: 16px; }
+}
 
-.ig-search--center { margin: 1.5rem auto; }
+.ig-search--center { max-inline-size: 32rem; margin: 24px auto; }
+.ig-search--center .ig-search__input { font-size: var(--ig-t21); }
