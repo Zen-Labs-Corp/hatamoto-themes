@@ -10,8 +10,9 @@
 .km-body .hm-pricing__tier { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; padding: 28px 24px 32px; border: 0; border-inline-end: 1px solid var(--km-line); border-radius: 0; background: none; }
 .km-body .hm-pricing__tier:first-child { padding-inline-start: 0; }
 .km-body .hm-pricing__tier:last-child { border-inline-end: 0; }
-.km-body .hm-pricing__tier--popular { background: var(--hm-text); color: var(--hm-bg); padding-inline-start: 24px; border-inline-end: 0; }
-.km-body .hm-pricing__badge { order: 0; display: inline-flex; align-items: center; gap: 8px; background: none; padding: 0; color: inherit; font-family: var(--km-mono); font-size: var(--km-fs-label); text-transform: uppercase; letter-spacing: .08em; }
+.km-body .hm-pricing__tier--popular { background: var(--hm-text); color: var(--hm-bg); padding-inline-start: 24px; border-inline-end: 0; position: relative; }
+/* the marker sits in the tier's top padding, so the name, price and button line up with the other tiers */
+.km-body .hm-pricing__badge { position: absolute; inset-block-start: 8px; inset-inline-start: 24px; line-height: 1; display: inline-flex; align-items: center; gap: 8px; background: none; padding: 0; color: inherit; font-family: var(--km-mono); font-size: var(--km-fs-label); text-transform: uppercase; letter-spacing: .08em; }
 .km-body .hm-pricing__badge::before { content: ""; inline-size: 8px; block-size: 8px; background: var(--km-secondary); }
 .km-body .hm-pricing__name { order: 1; margin: 0; font-family: var(--km-mono); font-size: var(--km-fs-label); font-weight: 500; text-transform: uppercase; letter-spacing: .08em; }
 .km-body .hm-pricing__price { order: 2; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 6px; margin: 0; font-family: var(--hm-font); font-size: 1.25rem; font-weight: 600; font-variant-numeric: tabular-nums; }
@@ -46,6 +47,7 @@
   .km-body .hm-pricing__tiers { grid-template-columns: 1fr; }
   .km-body .hm-pricing__tier, .km-body .hm-pricing__tier:first-child { padding: 24px 0; border-inline-end: 0; border-block-end: 1px solid var(--km-line); }
   .km-body .hm-pricing__tier--popular { padding: 24px var(--km-pad); margin-inline: calc(var(--km-pad) * -1); border-block-end: 0; }
+  .km-body .hm-pricing__badge { inset-inline-start: var(--km-pad); inset-block-start: 6px; }
   .km-body .hm-pricing__amount { font-size: 4rem; }
   .km-body .hm-prose:has(table) { overflow-x: auto; }
   .km-body :is(.hm-prose table) { min-inline-size: 560px; font-size: .875rem; }
