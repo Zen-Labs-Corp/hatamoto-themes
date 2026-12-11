@@ -16,7 +16,7 @@
 /* the plugin's sections carry no container of their own */
 .cb { box-sizing: border-box; display: grid; gap: var(--km-s2); font-family: var(--hm-font); color: var(--hm-text); }
 .hm-section > .cb { inline-size: min(100% - 2 * var(--km-gap), var(--hm-container)); margin-inline: auto; }
-.cb h2 { margin: 0; font-size: var(--km-fs-xl); font-weight: 800; }
+.cb h2 { margin: 0; font-variation-settings: "wdth" 62; font-weight: 800; text-transform: uppercase; line-height: .88; letter-spacing: -.01em; font-size: clamp(2.5rem, 5vw, 3.5rem); }
 .cb h3 { margin: 0; font-size: var(--km-fs-lg); font-weight: 800; }
 .cb :is(p, ul, dl) { margin: 0; }
 
@@ -25,64 +25,92 @@
 /* a radio or checkbox sits on its label's first line, text beside it */
 .cb label:has(> input:is([type="radio"], [type="checkbox"])) { display: flex; align-items: flex-start; gap: .6rem; min-block-size: 2.75rem; font-size: var(--km-fs-md); font-weight: 600; text-transform: none; letter-spacing: normal; cursor: pointer; }
 .cb label > input:is([type="radio"], [type="checkbox"]) { flex: none; font: inherit; inline-size: 1.1rem; block-size: 1.1rem; margin: calc((1lh - 1.1rem) / 2) 0 0; accent-color: var(--km-primary-ink); }
-:where(.cb) :where(select, input:not([type="hidden"], [type="checkbox"], [type="radio"])) { box-sizing: border-box; inline-size: 100%; min-block-size: 2.75rem; padding: .5rem .8rem; font: inherit; font-weight: 400; color: var(--hm-text); background: var(--hm-bg); border: 1px solid var(--km-line); border-radius: var(--hm-radius-sm); }
-:where(.cb) :where(button) { min-block-size: 2.75rem; padding: .55em 1.4em; font: inherit; font-weight: 600; cursor: pointer; color: var(--km-on-primary); background: var(--hm-primary); border: 0; border-radius: var(--km-pill); }
-:root[data-theme="dark"] :where(.cb) :where(button) { color: var(--hm-bg); background: var(--km-primary-ink); }
+:where(.cb) :where(select, input:not([type="hidden"], [type="checkbox"], [type="radio"])) { box-sizing: border-box; inline-size: 100%; min-block-size: 2.75rem; padding: .5rem .8rem; font: inherit; font-weight: 400; color: var(--hm-text); background: var(--hm-bg); border: var(--km-rule-w) solid var(--km-rule); border-radius: 0; }
+:where(.cb) :where(button) { min-block-size: 2.75rem; padding: .55em 1.4em; font: inherit; font-weight: 600; cursor: pointer; color: var(--km-on-primary); background: var(--hm-primary); border: var(--km-rule-w) solid var(--hm-primary); border-radius: 0; }
+:where(.cb) :where(button):hover { background: var(--km-secondary); border-color: var(--km-secondary); color: var(--km-on-secondary); }
+:root[data-theme="dark"] :where(.cb) :where(button) { color: var(--hm-bg); background: var(--km-primary-ink); border-color: var(--km-primary-ink); }
+:root[data-theme="dark"] :where(.cb) :where(button):hover { background: var(--km-secondary); border-color: var(--km-secondary); color: var(--km-on-secondary); }
 .cb small { color: var(--km-muted); font-size: var(--km-fs-sm); }
 .cb small:empty, .cb-spaces:empty { display: none; }
 .cb :where(a) { color: var(--km-primary-ink); }
 .cb a:focus-visible, .cb button:focus-visible, .cb select:focus-visible, .cb input:focus-visible { outline: 3px solid var(--km-primary-ink); outline-offset: 2px; }
 
-/* day tabs: scroll inside their own nav */
+/* day tabs: a ruled strip of cells, scrolling inside its own nav */
 .cb-schedule nav { min-inline-size: 0; }
-.cb-schedule nav ul { display: flex; gap: .5rem; margin: -4px; padding: 4px 4px .5rem; list-style: none; overflow-x: auto; scroll-snap-type: x proximity; }
-.cb-schedule nav li { flex: none; scroll-snap-align: start; }
-.cb-schedule nav a { display: inline-flex; align-items: center; min-block-size: 2.75rem; padding-inline: 1.1rem; border: 1px solid var(--km-line); border-radius: var(--km-pill); color: var(--hm-text); font-weight: 600; text-decoration: none; white-space: nowrap; font-variant-numeric: tabular-nums; }
-.cb-schedule nav a:hover { border-color: var(--km-primary-ink); }
-.cb-schedule nav a[aria-current="date"] { background: var(--hm-primary); border-color: var(--hm-primary); color: var(--km-on-primary); }
-:root[data-theme="dark"] .cb-schedule nav a[aria-current="date"] { background: var(--km-primary-ink); border-color: var(--km-primary-ink); color: var(--hm-bg); }
+.cb-schedule nav ul { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(72px, 1fr); margin: 0; padding: 0; list-style: none; overflow-x: auto; border: var(--km-rule-w) solid var(--km-rule); }
+.cb-schedule nav li { min-inline-size: 0; }
+.cb-schedule nav li + li { border-inline-start: 1px solid var(--km-line); }
+.cb-schedule nav a { display: flex; align-items: center; justify-content: center; min-block-size: 3.25rem; padding: 0 1rem; color: var(--hm-text); font-family: var(--km-mono); font-size: .8125rem; font-weight: 500; text-transform: uppercase; letter-spacing: .04em; text-decoration: none; white-space: nowrap; }
+.cb-schedule nav a:hover { background: var(--km-band); }
+.cb-schedule nav a[aria-current="date"] { background: var(--hm-text); color: var(--hm-bg); }
 
 /* filters: stacked on a phone, one line on a desktop */
 .cb-schedule form { display: grid; gap: var(--km-s2); }
+.cb-schedule form label { font-family: var(--km-mono); font-size: .75rem; text-transform: uppercase; letter-spacing: .08em; font-weight: 500; }
+.cb-schedule form select { font-family: var(--hm-font); text-transform: none; letter-spacing: normal; }
 @media (min-width: 720px) { .cb-schedule form { grid-template-columns: repeat(3, minmax(0, 1fr)) auto; align-items: end; } }
 
 /* days and rows */
-.cb-day { display: grid; gap: var(--km-s1); }
-.cb-day > ul, .cb-schedule > ul { display: grid; gap: var(--km-s1); margin: 0; padding: 0; list-style: none; }
-.cb-row { display: grid; grid-template-columns: 4.25rem minmax(0, 1fr) auto; column-gap: var(--km-s2); row-gap: .15rem; align-items: center; padding: var(--km-s2); background: var(--km-surface); border: 1px solid var(--km-line); border-radius: var(--hm-radius-md); }
-.cb-row > time { grid-column: 1; grid-row: 1 / span 2; align-self: start; font-family: var(--hm-font-heading); font-size: var(--km-fs-lg); font-weight: 700; line-height: 1.2; }
-.cb-row > strong { grid-column: 2; grid-row: 1; font-weight: 700; font-size: var(--km-fs-md); }
-.cb-row > .cb-spaces { grid-column: 3; grid-row: 1; justify-self: end; font-weight: 700; font-size: var(--km-fs-sm); color: var(--km-ok); }
-.cb-row > .cb-spaces.cb-full { color: var(--km-warn); }
-/* on a phone the meta line runs under the time and the name, full width, so
-   "Studio 1" never breaks; the button sits under it */
-.cb-row > small { grid-column: 2 / -1; }
+.cb-day { display: grid; gap: 0; align-content: start; }
+.cb-day > h3 { font-family: var(--km-mono); font-size: .75rem; font-weight: 500; text-transform: uppercase; letter-spacing: .08em; padding-block: var(--km-s1); border-block-end: var(--km-rule-w) solid var(--km-rule); }
+.cb-day > ul, .cb-schedule > ul { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
+.cb-row { display: grid; grid-template-columns: 78px minmax(0, 1fr) auto auto; column-gap: 18px; row-gap: .15rem; align-items: center; padding: 22px 0; border-block-end: 1px solid var(--km-line); background: none; border-radius: 0; }
+.cb-row:hover { background: var(--km-band); }
+.cb-row > time { grid-column: 1; grid-row: 1 / span 2; align-self: start; font-family: var(--km-mono); font-size: 1.375rem; font-weight: 500; line-height: 1.2; }
+.cb-row > strong { grid-column: 2; grid-row: 1; font-weight: 700; font-size: 1.1875rem; line-height: 1.2; }
+.cb-row > small { grid-column: 2; color: var(--km-muted); }
 .cb-row > small:nth-of-type(1) { grid-row: 2; }
 .cb-row > small:nth-of-type(2) { grid-row: 3; }
-.cb-row > a { grid-column: 2 / -1; grid-row: 4; justify-self: start; margin-block-start: .35rem; display: inline-flex; align-items: center; min-block-size: 2.75rem; padding-inline: 1.2rem; border-radius: var(--km-pill); background: var(--hm-primary); color: var(--km-on-primary); font-weight: 600; text-decoration: none; }
-:root[data-theme="dark"] .cb-row > a { background: var(--km-primary-ink); color: var(--hm-bg); }
-.cb-row > a:hover { filter: brightness(1.12); }
-@media (min-width: 720px) {
-  .cb-row { grid-template-columns: 5rem minmax(0, 1fr) 6rem auto; }
-  .cb-row > .cb-spaces { grid-column: 3; grid-row: 1 / span 2; align-self: center; justify-self: start; }
-  .cb-row > small { grid-column: 2; }
-  .cb-row > a { grid-column: 4; grid-row: 1 / span 2; align-self: center; justify-self: end; margin-block-start: 0; }
-}
-.cb-row.is-full { border-inline-start: 4px solid var(--km-warn); padding-inline-start: calc(var(--km-s2) - 3px); }
-.cb-row.is-waitlist > a { background: transparent; color: var(--km-primary-ink); border: 2px solid currentColor; }
-:root[data-theme="dark"] .cb-row.is-waitlist > a { background: transparent; color: var(--km-primary-ink); }
-.cb-row.is-cancelled { color: var(--km-muted); background: transparent; border-style: dashed; }
+.cb-row > .cb-spaces { grid-column: 3; grid-row: 1 / span 2; align-self: center; justify-self: start; font-family: var(--km-mono); font-size: .75rem; font-weight: 500; text-transform: uppercase; letter-spacing: .04em; color: var(--hm-text); }
+.cb-row > .cb-spaces::before { content: ""; display: inline-block; inline-size: 7px; block-size: 16px; margin-inline-end: 8px; vertical-align: -3px; background: currentColor; }
+.cb-row > .cb-spaces.cb-full { color: var(--km-accent-ink); }
+.cb-row > a { grid-column: 4; grid-row: 1 / span 2; align-self: center; justify-self: end; display: inline-flex; align-items: center; min-block-size: 36px; padding: 0 16px; border: var(--km-rule-w) solid var(--hm-primary); background: var(--hm-primary); color: var(--km-on-primary); font-weight: 600; text-decoration: none; }
+:root[data-theme="dark"] .cb-row > a { background: var(--km-primary-ink); border-color: var(--km-primary-ink); color: var(--hm-bg); }
+.cb-row > a:hover { background: var(--km-secondary); border-color: var(--km-secondary); color: var(--km-on-secondary); }
+.cb-row.is-full { border-inline-start: 3px solid var(--km-secondary); padding-inline-start: 12px; }
+.cb-row.is-waitlist > a, :root[data-theme="dark"] .cb-row.is-waitlist > a { background: transparent; border-color: currentColor; color: var(--hm-text); }
+.cb-row.is-waitlist > a:hover { background: var(--hm-text); border-color: var(--hm-text); color: var(--hm-bg); }
+.cb-row.is-cancelled { color: var(--km-muted); }
 .cb-row.is-cancelled > strong { text-decoration: line-through; font-weight: 500; }
 .cb-row.is-cancelled > .cb-spaces { color: var(--km-muted); }
+/* a started class: a plain row, no spaces text, no link; muted ink, not opacity (contrast) */
+.cb-row:not(.is-full, .is-cancelled, .is-waitlist):not(:has(> a)):has(> .cb-spaces:empty) { color: var(--km-muted); }
+@media (max-width: 900px) {
+  .cb-row { grid-template-columns: 60px minmax(0, 1fr) auto; column-gap: 12px; }
+  .cb-row > time { font-size: 1.125rem; }
+  .cb-row > .cb-spaces { grid-column: 2; grid-row: 3; justify-self: start; }
+  .cb-row > small:nth-of-type(2) { grid-row: 4; }
+  .cb-row > a { grid-column: 3; grid-row: 1 / span 3; }
+}
 
-/* home strip: no days, no filters, a tighter list */
-.km-today .cb-schedule { gap: var(--km-s2); }
-.km-today .cb-row { background: var(--hm-bg); padding: var(--km-s1) var(--km-s2); }
-.km-today .cb-schedule > p:last-child a { font-weight: 700; text-decoration: none; }
-.km-today .cb-schedule > p:last-child a::after { content: " \2192"; }
+/* week board: one column per day on a wide screen, the stacked list otherwise or with ?day= */
+@media (min-width: 1100px) {
+  .cb-schedule:has(> .cb-day + .cb-day) { grid-template-columns: repeat(7, minmax(0, 1fr)); column-gap: 0; align-items: start; }
+  .cb-schedule:has(> .cb-day + .cb-day) > :not(.cb-day) { grid-column: 1 / -1; }
+  .cb-schedule:has(> .cb-day + .cb-day) > .cb-day { padding: 0 10px; border-inline-start: 1px solid var(--km-line); overflow-wrap: anywhere; }
+  .cb-schedule:has(> .cb-day + .cb-day) > .cb-day:first-of-type { border-inline-start: 0; padding-inline-start: 0; }
+  .cb-schedule:has(> .cb-day + .cb-day) .cb-row { grid-template-columns: minmax(0, 1fr); gap: 4px; padding: 8px; margin-block-start: 6px; border: var(--km-rule-w) solid var(--km-rule); }
+  .cb-schedule:has(> .cb-day + .cb-day) .cb-row > * { grid-column: 1; grid-row: auto; justify-self: start; }
+  .cb-schedule:has(> .cb-day + .cb-day) .cb-row > time { font-size: 1rem; }
+  .cb-schedule:has(> .cb-day + .cb-day) .cb-row > strong { font-size: 1rem; }
+  .cb-schedule:has(> .cb-day + .cb-day) .cb-row.is-full { padding-inline-start: 8px; border-inline-start-width: 3px; }
+}
+
+/* home Today board: no days, no filters; the head, rows and foot link sit in the board */
+.km-today .cb-schedule { gap: 0; }
+.km-today .cb-schedule > h2 { padding: 20px var(--km-gap) 14px; border-block-end: var(--km-rule-w) solid var(--km-rule); font-size: clamp(2.25rem, 4vw, 2.75rem); }
+.km-today .cb-schedule > h2::after { content: ""; display: inline-block; inline-size: 8px; block-size: 8px; margin-inline-start: 12px; vertical-align: middle; background: var(--km-secondary); }
+@media (prefers-reduced-motion: no-preference) { .km-today .cb-schedule > h2::after { animation: km-live 1.6s infinite; } }
+@keyframes km-live { 50% { opacity: .25; } }
+.km-today .cb-row { padding-inline: var(--km-gap); }
+.km-today .cb-row.is-full { padding-inline-start: calc(var(--km-gap) - 3px); }
+.km-today .cb-schedule > p { padding: 18px var(--km-gap); }
+.km-today .cb-schedule > p:last-child { background: var(--hm-text); color: var(--hm-bg); }
+.km-today .cb-schedule > p:last-child a { color: inherit; font-weight: 700; text-decoration: none; }
+.km-today .cb-schedule > p:last-child a::after { content: " \2192"; font-family: var(--km-mono); }
 
 /* the plugin's one-line notes on class and instructor pages */
-.cb-upcoming, .cb-teaches { padding: .75rem 1rem; border-radius: var(--hm-radius-sm); background: var(--km-band); font-size: var(--km-fs-sm); }
+.cb-upcoming, .cb-teaches { padding: .75rem 1rem; border-radius: 0; background: var(--km-band); font-size: var(--km-fs-sm); }
 
 /* booking sheet: a bordered panel, first heading is the title bar (the pay and terms
    steps are the plugin's real markup, the other steps a guessed shape) */

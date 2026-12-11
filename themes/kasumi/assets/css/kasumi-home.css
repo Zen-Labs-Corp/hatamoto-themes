@@ -42,6 +42,6 @@
 
 /* today strip: rows are styled in kasumi-booking.css */
 .km-today .cb > h2 { margin-block-start: 0; }
-.km-today__empty { margin: 0; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: var(--km-s2) var(--km-s3); border: 1px dashed var(--km-line); border-radius: var(--hm-radius-md); background: var(--hm-bg); }
-.km-today__empty a { padding: .5em 1.1em; border-radius: var(--km-pill); border: 2px solid currentColor; font-weight: 600; text-decoration: none; }
+.km-today__empty { margin: 0; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: var(--km-s2) var(--km-gap); border-block-end: 1px solid var(--km-line); background: var(--hm-bg); }
+.km-today__empty a { display: inline-flex; align-items: center; min-block-size: 44px; padding: 0 18px; border: var(--km-rule-w) solid currentColor; font-weight: 600; text-decoration: none; }
 .km-today:has(.cb) .km-today__empty { display: none; }
