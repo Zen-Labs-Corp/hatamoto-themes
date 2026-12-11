@@ -203,6 +203,10 @@ img, svg { max-width: 100%; }
 .kz-np--bar .kz-np__top { min-block-size: 56px; box-sizing: border-box; }
 .kz-np--bar .kz-np__name { font-size: 28px; font-variation-settings: "opsz" 28; letter-spacing: -.015em; }
 .kz-np--inner .kz-np__nav, .kz-np--bar .kz-np__nav { border-block-start: 1px solid var(--kz-hair); }
+/* a post gets the bar alone; its menu is the Menu button, at every width */
+.kz-np--bar .kz-np__nav { display: none; }
+.kz-np--bar .kz-menu { display: block; }
+.kz-np--bar .kz-menu__panel { padding-inline: max(var(--kz-gap), calc((100% - var(--hm-container)) / 2)); }
 /* submenus: a details toggle per parent, so a tap or Enter opens it, no script */
 .kz-disc { position: relative; }
 .kz-disc summary { list-style: none; cursor: pointer; }

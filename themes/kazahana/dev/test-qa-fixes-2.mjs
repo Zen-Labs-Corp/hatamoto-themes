@@ -430,6 +430,30 @@ async function rendered() {
       await ctx.close();
     }
   }
+  if (want.includes('l31')) {
+    // a post has the bar alone (no menu row); the Menu button still reaches the menu and topics
+    for (const width of [1440, 390]) {
+      const ctx = await browser.newContext(ctxOpts(width));
+      for (const p of ['/', FREE]) {
+        const page = await open(ctx, p);
+        const r = await page.evaluate(() => {
+          const vis = (e) => !!e && getComputedStyle(e).display !== 'none' && e.getBoundingClientRect().height > 0;
+          const sum = document.querySelector('.kz-menu summary');
+          return { nav: vis(document.querySelector('.kz-np__nav')), btn: vis(sum), h: document.querySelector('.kz-header').getBoundingClientRect().height };
+        });
+        const post = p === FREE;
+        ok(r.nav === !post, `l31 @${width}${p}: the menu row is ${r.nav ? 'shown on a post' : 'missing'}`);
+        ok(!post || (r.btn && r.h < 80), `l31 @${width}${p}: Menu button ${r.btn}, header ${r.h}px`);
+        if (post) {
+          await page.click('.kz-menu summary');
+          const n = await page.evaluate(() => ({ nav: document.querySelectorAll('.kz-menu__list a').length, topics: document.querySelectorAll('.kz-menu .kz-chips a').length }));
+          ok(n.nav >= 8 && n.topics >= 12, `l31 @${width}: the Menu panel lost links ${JSON.stringify(n)}`);
+        }
+        await page.close();
+      }
+      await ctx.close();
+    }
+  }
   await browser.close();
 }
 
