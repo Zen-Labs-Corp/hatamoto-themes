@@ -108,6 +108,7 @@ const checks = {
     ok(end > 0 && /\{\{if \$post\}\}<aside class="kz-end"/.test(sg) && /template "kz-sub-title" dict "Root" \$/.test(sg.slice(end, end + 300)) && /template "kz-sub" dict "Root" \$/.test(sg.slice(end, end + 600)), 'l34: single.html has no end-of-post subscribe card on posts using kz-sub-title and kz-sub');
     ok(!/\.kz-pop ol \{[^}]*overflow-x/.test(T('assets/css/kazahana.css')), 'l34: Most read is still a scroller');
     ok(/members_pricing \{[^}]*grid-row: 1 \/ span 6;[^}]*border-block-start: 0/.test(T('assets/css/publisher.css')), 'l34: the pricing column in the two-column grid keeps the section rule');
+    ok(!/\.kz-player \{[^}]*margin-inline: calc\(-1/.test(T('assets/css/publisher.css')), 'l34: the phone audio box bleeds past the text margins');
     ok(pn > end && au > pn && cm > au, 'l34: the post order is not subscribe card < prev/next < author < comments');
   },
   l30() {
@@ -520,6 +521,20 @@ async function rendered() {
         return getComputedStyle(document.querySelector('.hm-section--members_pricing')).borderTopWidth;
       }, [fx]);
       ok(bt === '0px', `l34 @1440: a ${bt} rule sits above the plans column`);
+      await ctx.close();
+    }
+    {
+      // an episode's audio box (markup of single-episode.html; the seed has no audio) stays inside the text column on a phone
+      const fx = readFileSync(new URL('./publisher-fixture.html', import.meta.url), 'utf8');
+      const ctx = await browser.newContext(ctxOpts(390));
+      const page = await open(ctx, '/podcast/the-price-of-a-pound');
+      const r = await page.evaluate(([html]) => {
+        const t = new DOMParser().parseFromString(html, 'text/html').getElementById('player');
+        document.querySelector('.kz-post-hd').insertAdjacentHTML('beforeend', t.innerHTML);
+        const b = document.querySelector('.kz-player').getBoundingClientRect(), h = document.querySelector('.kz-post-hd h1').getBoundingClientRect();
+        return { boxL: b.left, boxR: b.right, textL: h.left, textR: h.right };
+      }, [fx]);
+      ok(r.boxL >= r.textL - 0.5 && r.boxR <= r.textR + 0.5, `l34 @390: the audio box leaves the text margins ${JSON.stringify(r)}`);
       await ctx.close();
     }
   }
