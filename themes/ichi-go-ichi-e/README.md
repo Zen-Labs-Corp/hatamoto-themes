@@ -61,11 +61,18 @@ still looks like one shelf.
 - **Cart plugin pages:** the buy box, cart, checkout, payment, order and withdrawal pages, and the
   test-mode banner, in light and dark. The theme styles the plugin's `cart-*` class names and
   works without the plugin. The buy box's own price line is hidden because the theme prints the
-  price above it.
+  price above it. Also styled: option groups, price pairs and the back-in-stock form, the discount
+  code and gift card box on the cart page, email, reminder tick and postcode at checkout, the
+  collection filter, sort and pager, the order timeline and downloads, the order lookup, the gift
+  card balance page and the account orders.
 - **Home and information pages:** the built-in sections are styled: a `hero` with layout `split`
   is the home statement, `contact_info` is the visit block, `faq` is an accordion. A page that is in
   the footer menu gets that menu as a help menu beside the text. Pages made of sections get their
   title as a visually hidden `h1` when no hero supplies one.
+- **Cart drawer:** with the cart plugin 0.2 or later, the header Cart link shows the item count and
+  opens a side panel with the lines, the subtotal, "Check out" and "View cart". It only reads the
+  plugin's summary and changes nothing in the cart. Without scripts or with an older plugin the link
+  opens the cart page; on phones a cart button joins the header when the header menu links the cart.
 - **Availability badges:** cards ask the cart plugin for a `cart_availability` section, by product
   URL. "Sold out" and "Only N left" show once the plugin provides that section; until then
   cards print nothing extra.
@@ -75,13 +82,15 @@ Layout changes at 1080 px (the filter rail becomes a sheet, the menu becomes a s
 
 ## Answers to the design questions
 
-- The header says "Cart" with no number: a number cannot be printed on a cached page yet.
+- The header count is filled by a script from the cart plugin's summary, because a number cannot be printed on a cached page.
 - The dated delivery promise on the product page is hidden until the cart exposes a cut-off time and working days.
 - The label stays "Cart", to match the plugin's pages.
 - Dark mode stays as a setting, off by default, with a warm palette that meets AA contrast.
 
-Not built yet: account and gift card links, shop facets for colour, price and availability, "open today"
-in the hours (pages are cached, so hours print as plain text).
+Not built yet (the cart plugin prints no markup for it): a delivery estimate on the cart page, a
+checkout steps bar, a free-delivery bar, thumbnails and quantity buttons in the drawer, facet counts
+and colour swatches on collections, a gift card designer, account tabs, and "open today" in the hours
+(pages are cached, so hours print as plain text).
 
 ## Sections
 

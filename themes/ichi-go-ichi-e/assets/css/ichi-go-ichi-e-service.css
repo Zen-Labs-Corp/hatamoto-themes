@@ -1,0 +1,28 @@
+/* The cart plugin's service blocks (contract 30.2): downloads on the order page (cart 0.3), order
+   lookup (0.2), gift card balance (0.3) and the orders on the account page (0.4). plugin.css loads
+   after this bundle, so every rule is .ig-body + a class. The gift card line inside the cart's code
+   box is styled in ichi-go-ichi-e-cart.css. */
+
+.ig-body .cart-dl { margin: 1.5rem 0; padding: 0; list-style: none; border-block-start: 1px solid var(--hm-text); }
+.ig-body .cart-dl li > * { min-inline-size: 0; }
+.ig-body .cart-dl .cart-button { max-inline-size: 100%; overflow-wrap: anywhere; text-align: center; }
+.ig-body .cart-dl li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding-block: 14px; border-block-end: 1px solid var(--ig-rule); color: var(--ig-ink-2); font-size: var(--ig-t15); }
+
+.ig-body :is(.cart-lookup, .hm-section--cart_gift_card .cart-gc) form { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: end; max-inline-size: 32rem; }
+.ig-body :is(.cart-lookup, .hm-section--cart_gift_card .cart-gc) label { display: grid; gap: 6px; min-inline-size: 0; font-weight: 500; }
+
+/* the balance page reads as a gift card drawn in type */
+.ig-body .hm-section--cart_gift_card .cart-gc { box-sizing: border-box; max-inline-size: 32rem; padding: 28px; border: 1px solid var(--hm-text); background: var(--ig-paper-3); }
+.ig-body .hm-section--cart_gift_card .cart-gc form { max-inline-size: none; }
+.ig-body .cart-gc__balance { margin: 24px 0 0; font: 400 var(--ig-t40)/1.1 var(--hm-font-heading); font-variant-numeric: tabular-nums; }
+
+.ig-body .cart-account table { inline-size: 100%; border-collapse: collapse; font-size: var(--ig-t15); font-variant-numeric: tabular-nums; }
+.ig-body .cart-account :is(th, td) { padding: 16px 12px 16px 0; border-block-end: 1px solid var(--ig-rule); text-align: start; overflow-wrap: anywhere; }
+.ig-body .cart-account tr:first-child :is(th, td) { border-block-start: 1px solid var(--hm-text); }
+.ig-body .cart-account td:last-child { padding-inline-end: 0; text-align: end; }
+.ig-body .cart-account form { margin-block-start: 16px; }
+
+@media (max-width: 760px) {
+  .ig-body :is(.cart-lookup, .hm-section--cart_gift_card .cart-gc) form { grid-template-columns: minmax(0, 1fr); }
+  .ig-body .hm-section--cart_gift_card .cart-gc { padding: 20px; }
+}
