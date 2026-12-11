@@ -40,6 +40,9 @@
 .cb-schedule nav a { display: flex; align-items: center; justify-content: center; min-block-size: 52px; padding: 0 1rem; color: var(--hm-text); font-family: var(--km-mono); font-size: .8125rem; font-weight: 500; text-transform: uppercase; letter-spacing: .04em; text-decoration: none; white-space: nowrap; }
 .cb-schedule nav a:hover { background: var(--km-band); }
 .cb-schedule nav a[aria-current="date"] { background: var(--hm-text); color: var(--hm-bg); }
+/* the strip scrolls, so the ring is drawn inside the cell (it would be clipped outside) */
+.cb-schedule nav a:focus-visible { outline-offset: -5px; }
+.cb-schedule nav a[aria-current="date"]:focus-visible { outline-color: var(--hm-bg); }
 
 /* filters: stacked on a phone, one line on a desktop */
 .cb-schedule form { display: grid; gap: var(--km-s2); }
@@ -110,6 +113,8 @@
 .km-today .cb-schedule > p:last-child { background: var(--hm-text); color: var(--hm-bg); }
 .km-today .cb-schedule > p:last-child a { display: inline-flex; align-items: center; min-block-size: 44px; color: inherit; font-weight: 600; text-decoration: none; }
 .km-today .cb-schedule > p:last-child a::after { content: " \2192"; font-family: var(--km-mono); }
+/* the foot link sits on ink: ring in the paper colour, inside the 44px link */
+.km-today .cb-schedule > p:last-child a:focus-visible { outline-color: var(--hm-bg); outline-offset: -5px; }
 
 /* the plugin's one-line notes on class and instructor pages */
 .cb-upcoming, .cb-teaches { padding: .75rem 1rem; border-radius: 0; background: var(--km-band); font-size: var(--km-fs-sm); }
@@ -121,7 +126,7 @@
 .hm-section > .cb-sheet { inline-size: min(100% - 2 * var(--km-gap), var(--hm-container)); }
 .cb-sheet > :where(h2, p, a) { margin: 0; }
 .cb-sheet > h2:first-child { font-family: var(--km-mono); font-size: var(--km-fs-label); font-weight: 500; font-variation-settings: normal; text-transform: uppercase; letter-spacing: .08em; line-height: 1.4; }
-.cb-sheet > h2 + a { display: inline-block; margin-block: 4px 16px; font-family: var(--km-mono); font-size: var(--km-fs-label); text-transform: uppercase; letter-spacing: .08em; }
+.cb-sheet > h2 + a { display: inline-block; justify-self: start; margin-block: 4px 16px; font-family: var(--km-mono); font-size: var(--km-fs-label); text-transform: uppercase; letter-spacing: .08em; }
 .cb-sheet:not(.is-booked) > p:has(> strong:only-child) { margin-block: 8px 24px; font-variation-settings: "wdth" 62; font-weight: 800; text-transform: uppercase; line-height: .88; letter-spacing: -.01em; font-size: clamp(2.5rem, 7vw, 4.5rem); }
 .cb-sheet:not(.is-booked) > p:has(> strong:only-child) > strong { font-weight: inherit; }
 .cb-sheet > p:not(:has(> strong:only-child)):not(:last-child) { padding-block: 12px; border-block-end: 1px solid var(--km-line); font-weight: 500; }
