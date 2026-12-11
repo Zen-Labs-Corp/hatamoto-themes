@@ -36,7 +36,9 @@ s['theme_settings'] = {'ichi-go-ichi-e': {
 s['shots'] += [{'name': 'search', 'path': '/search?q=linen'}, {'name': 'search-product', 'path': '/search?q=towel&type=product'},
                {'name': 'delivery', 'path': '/delivery-and-returns'}, {'name': 'about', 'path': '/about'},
                {'name': 'faq', 'path': '/faq'}, {'name': 'shop-sorted', 'path': '/shop?sort=price'},
-               {'name': 'shop-page-2', 'path': '/shop?page=2'}]
+               {'name': 'shop-page-2', 'path': '/shop?page=2'},
+               {'name': 'shop-filter', 'path': '/shop#filter'},
+               {'name': 'shop-sorted-2', 'path': '/shop?sort=price&page=2'}]
 json.dump(s, open(sys.argv[1], 'w'))
 PY
 args=(--shots build/shots/ichi-go-ichi-e-kit)
