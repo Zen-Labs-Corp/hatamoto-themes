@@ -423,8 +423,8 @@
       "headline": "Fish from the morning boats, pasta made at noon.",
       "subheadline": "<p>A small osteria on the harbour wall. Thirty seats inside, twelve on the terrace in summer.</p>",
       "primaryCta": "Book a table",
-      "ctaUrl": "/book",
-      "secondaryCta": "See the menu",
+      "ctaUrl": "/reserve",
+      "secondaryCta": "See the menus",
       "secondaryCtaUrl": "/menu",
       "layout": "split",
       "heroImage": "{{media:dining-room.png}}",
@@ -456,29 +456,61 @@
      }
     },
     {
-     "id": "dishes",
+     "id": "menus",
      "type": "features",
      "content": {
-      "heading": "This week",
+      "heading": "Tonight's menus",
       "variant": "cards",
-      "columns": 3,
       "features": [
        {
-        "title": "Tagliolini, crab and lemon",
-        "description": "Hand-cut pasta, brown crab, a lot of lemon.",
-        "badge": "18"
+        "title": "Lunch",
+        "description": "Two or three courses, changes daily",
+        "link": "/menu/lunch",
+        "linkText": "See the lunch menu"
        },
        {
-        "title": "Whole bream from the grill",
-        "description": "With salsa verde and potatoes.",
-        "badge": "26"
+        "title": "Dinner",
+        "description": "Antipasti to dolci, from €9",
+        "link": "/menu/dinner",
+        "linkText": "See the dinner menu"
        },
        {
-        "title": "Olive oil cake",
-        "description": "With poached rhubarb.",
-        "badge": "8"
+        "title": "Wine",
+        "description": "Italian and Iberian bottles by the glass",
+        "link": "/menu/wine",
+        "linkText": "See the wine list"
+       },
+       {
+        "title": "Kids",
+        "description": "Small plates for under-12s",
+        "link": "/menu/kids",
+        "linkText": "See the kids menu"
        }
-      ]
+      ],
+      "columns": 4
+     }
+    },
+    {
+     "id": "experiences",
+     "type": "features",
+     "content": {
+      "heading": "Experiences",
+      "variant": "cards",
+      "features": [
+       {
+        "title": "Tasting menu",
+        "description": "Six courses with paired glasses, €85 a head",
+        "link": "/experiences/tasting-menu",
+        "linkText": "See the tasting menu"
+       },
+       {
+        "title": "Sunday feast",
+        "description": "A long shared lunch, €48 a head",
+        "link": "/experiences/sunday-feast",
+        "linkText": "See the Sunday feast"
+       }
+      ],
+      "columns": 2
      }
     },
     {
@@ -497,6 +529,12 @@
        {
         "quote": "Book the terrace at sunset. Trust me.",
         "name": "M. Laurent",
+        "company": "Guestbook",
+        "rating": 5
+       },
+       {
+        "quote": "Sunday feast for twelve and nobody wanted to leave the table.",
+        "name": "R. Okafor",
         "company": "Guestbook",
         "rating": 5
        }
@@ -537,13 +575,13 @@
      }
     },
     {
-     "id": "cta",
+     "id": "gift",
      "type": "cta",
      "content": {
-      "headline": "Saturday fills up by Wednesday.",
-      "buttonText": "Book a table",
-      "buttonUrl": "/book",
-      "backgroundStyle": "tinted"
+      "headline": "Give a gift card",
+      "subheadline": "A table at Marea, wrapped up for someone else.",
+      "buttonText": "Give a gift card",
+      "buttonUrl": "/gift-cards"
      }
     }
    ]
@@ -551,68 +589,279 @@
   {
    "slug": "menu",
    "name": "Menu",
-   "description": "This week's menu.",
+   "description": "Our menus, from lunch to the wine list.",
    "sections": [
     {
-     "id": "menu",
-     "type": "card_columns",
+     "id": "title",
+     "type": "hero",
      "content": {
-      "eyebrow": "Week 43",
-      "heading": "Menu",
-      "subheading": "Prices in pounds. Tell us about allergies when you book.",
-      "columnCount": 3,
-      "columns": [
+      "headline": "Menu",
+      "subheadline": "<p>Prices in euros, service not included.</p>"
+     }
+    },
+    {
+     "id": "intro",
+     "type": "content",
+     "content": {
+      "layout": "essay",
+      "headline": "Menus",
+      "body": "<p>Prices in euros, service not included. Tell us about allergies when you book, and see the <a href=\"/allergens\">allergens page</a> for how we label dishes.</p>",
+      "eyebrow": "This week"
+     }
+    },
+    {
+     "id": "menus",
+     "type": "features",
+     "content": {
+      "heading": "Choose a menu",
+      "variant": "cards",
+      "features": [
        {
-        "label": "To start",
-        "title": "Antipasti",
-        "items": [
-         "Focaccia and olive oil, 4",
-         "Anchovies, butter, toast, 9",
-         "Burrata, peas, mint, 11"
-        ]
+        "title": "Lunch",
+        "description": "Two or three courses, changes daily",
+        "link": "/menu/lunch",
+        "linkText": "See the lunch menu"
        },
        {
-        "label": "Pasta",
-        "title": "Primi",
-        "items": [
-         "Tagliolini, crab, lemon, 18",
-         "Ravioli, ricotta, sage, 15",
-         "Pici, pork ragu, 16"
-        ]
+        "title": "Dinner",
+        "description": "Antipasti to dolci, from €9",
+        "link": "/menu/dinner",
+        "linkText": "See the dinner menu"
        },
        {
-        "label": "Mains",
-        "title": "Secondi",
-        "items": [
-         "Grilled bream, salsa verde, 26",
-         "Lamb shoulder, beans, 24",
-         "Aubergine parmigiana, 17"
-        ]
+        "title": "Wine",
+        "description": "Italian and Iberian bottles by the glass",
+        "link": "/menu/wine",
+        "linkText": "See the wine list"
+       },
+       {
+        "title": "Kids",
+        "description": "Small plates for under-12s",
+        "link": "/menu/kids",
+        "linkText": "See the kids menu"
        }
       ],
-      "notes": [
+      "columns": 4
+     }
+    },
+    {
+     "id": "book",
+     "type": "cta",
+     "content": {
+      "headline": "Ready to eat?",
+      "subheadline": "Tables are released a month ahead.",
+      "buttonText": "Book a table",
+      "buttonUrl": "/reserve"
+     }
+    }
+   ]
+  },
+  {
+   "slug": "experiences",
+   "name": "Experiences",
+   "description": "Tasting menus and long lunches for the table.",
+   "sections": [
+    {
+     "id": "title",
+     "type": "hero",
+     "content": {
+      "headline": "Experiences",
+      "subheadline": "<p>Set menus for the whole table.</p>"
+     }
+    },
+    {
+     "id": "intro",
+     "type": "content",
+     "content": {
+      "layout": "essay",
+      "headline": "Experiences",
+      "body": "<p>Set menus for the whole table, booked ahead and priced per person.</p>"
+     }
+    },
+    {
+     "id": "list",
+     "type": "features",
+     "content": {
+      "heading": "Pick one",
+      "variant": "cards",
+      "features": [
        {
-        "title": "Set lunch",
-        "text": "Two courses and a glass of wine, 24, Tuesday to Friday."
+        "title": "Tasting menu",
+        "description": "Six courses with paired glasses, €85 a head",
+        "link": "/experiences/tasting-menu",
+        "linkText": "See the tasting menu"
+       },
+       {
+        "title": "Sunday feast",
+        "description": "A long shared lunch, €48 a head",
+        "link": "/experiences/sunday-feast",
+        "linkText": "See the Sunday feast"
+       }
+      ],
+      "columns": 2
+     }
+    },
+    {
+     "id": "faq",
+     "type": "faq",
+     "content": {
+      "heading": "Good to know",
+      "variant": "accordion",
+      "faqs": [
+       {
+        "question": "Can you cater for vegetarians?",
+        "answer": "<p>Yes, both experiences have a vegetarian version. Tell us when you book.</p>"
+       },
+       {
+        "question": "How far ahead should we book?",
+        "answer": "<p>Tasting menus need 48 hours. The Sunday feast needs a week.</p>"
+       },
+       {
+        "question": "Do the prices include drinks?",
+        "answer": "<p>The tasting menu includes a paired glass with each course. Sunday feast wine is by the jug.</p>"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "slug": "private-dining",
+   "name": "Private dining",
+   "description": "Two rooms for celebrations, from 14 to 30 guests.",
+   "sections": [
+    {
+     "id": "title",
+     "type": "hero",
+     "content": {
+      "headline": "Private dining",
+      "subheadline": "<p>Two rooms for celebrations.</p>"
+     }
+    },
+    {
+     "id": "rooms",
+     "type": "overview",
+     "content": {
+      "eyebrow": "Private dining",
+      "headline": "A room of your own",
+      "body": "<p>Birthdays, anniversaries and team dinners. We set the menu with you and look after the evening.</p>",
+      "items": [
+       {
+        "bold": "The Cellar",
+        "text": "14 seated"
+       },
+       {
+        "bold": "Terrace room",
+        "text": "30 seated"
+       }
+      ],
+      "image": "{{media:cellar.png}}"
+     }
+    },
+    {
+     "id": "spaces",
+     "type": "features",
+     "content": {
+      "heading": "Our spaces",
+      "variant": "cards",
+      "features": [
+       {
+        "title": "The Cellar",
+        "description": "A vaulted room for 14 around one table",
+        "link": "/private-dining/the-cellar",
+        "linkText": "See The Cellar"
+       },
+       {
+        "title": "Terrace room",
+        "description": "The glazed terrace, up to 30 seated",
+        "link": "/private-dining/terrace-room",
+        "linkText": "See the Terrace room"
+       }
+      ],
+      "columns": 2
+     }
+    },
+    {
+     "id": "enquire",
+     "type": "cta",
+     "content": {
+      "headline": "Planning an evening?",
+      "subheadline": "Tell us the date and how many of you.",
+      "buttonText": "Send an enquiry",
+      "buttonUrl": "/contact"
+     }
+    }
+   ]
+  },
+  {
+   "slug": "visit",
+   "name": "Visit",
+   "description": "Find us on the harbour wall.",
+   "sections": [
+    {
+     "id": "title",
+     "type": "hero",
+     "content": {
+      "headline": "Visit",
+      "subheadline": "<p>On the harbour wall in Falmouth.</p>"
+     }
+    },
+    {
+     "id": "visit",
+     "type": "contact_info",
+     "content": {
+      "heading": "Visit us",
+      "variant": "card",
+      "address": {
+       "street": "3 Harbour Wall",
+       "city": "Falmouth",
+       "postcode": "TR11 3AA",
+       "country": "United Kingdom"
+      },
+      "phone": "+44 1326 960000",
+      "email": "tavoli@example.com",
+      "hours": [
+       {
+        "day": "Tuesday to Saturday",
+        "open": "12:00",
+        "close": "22:00"
+       },
+       {
+        "day": "Sunday",
+        "open": "12:00",
+        "close": "16:00"
+       },
+       {
+        "day": "Monday",
+        "open": "closed",
+        "close": ""
        }
       ]
      }
     },
     {
-     "id": "dishes",
-     "type": "features",
+     "id": "getting-here",
+     "type": "content",
      "content": {
-      "heading": "From the kitchen",
-      "variant": "minimal",
-      "columns": 2,
-      "features": [
+      "layout": "essay",
+      "headline": "Getting here",
+      "body": "<p>We are on the harbour wall, a five-minute walk from the station. The nearest car park is on the quay, and the dining room is step-free from the street.</p>"
+     }
+    },
+    {
+     "id": "faq",
+     "type": "faq",
+     "content": {
+      "heading": "Before you come",
+      "variant": "accordion",
+      "faqs": [
        {
-        "title": "Pasta made at noon",
-        "description": "Every shape is made in the morning for that day."
+        "question": "Is there parking?",
+        "answer": "<p>Pay-and-display parking is on the quay, two minutes away.</p>"
        },
        {
-        "title": "Fish from the boats",
-        "description": "Bought on the quay at seven."
+        "question": "Is the restaurant step-free?",
+        "answer": "<p>Yes. The dining room and terrace are step-free. The cellar is down a flight of stairs.</p>"
        }
       ]
      }
@@ -624,6 +873,14 @@
    "name": "About",
    "description": "Our story.",
    "sections": [
+    {
+     "id": "title",
+     "type": "hero",
+     "content": {
+      "headline": "About",
+      "subheadline": "<p>A harbour, a kitchen and a short menu.</p>"
+     }
+    },
     {
      "id": "story",
      "type": "content",
@@ -641,7 +898,7 @@
      "content": {
       "heading": "The people",
       "variant": "simple",
-      "columns": 2,
+      "columns": 3,
       "members": [
        {
         "name": "Giulia Ferri",
@@ -651,6 +908,10 @@
        {
         "name": "Tom Penrose",
         "title": "Front of house"
+       },
+       {
+        "name": "Marta Silva",
+        "title": "Sommelier"
        }
       ]
      }
@@ -658,43 +919,258 @@
    ]
   },
   {
-   "slug": "book",
-   "name": "Book a table",
-   "description": "Reservations.",
+   "slug": "faq",
+   "name": "FAQ",
+   "description": "Answers to common questions.",
    "sections": [
     {
-     "id": "book",
-     "type": "contact_info",
+     "id": "title",
+     "type": "hero",
      "content": {
-      "heading": "Book a table",
-      "variant": "card",
-      "phone": "+44 1326 960000",
-      "email": "tavoli@example.com",
-      "hours": [
-       {
-        "day": "Bookings by phone",
-        "open": "10:00",
-        "close": "18:00"
-       }
-      ]
+      "headline": "FAQ",
+      "subheadline": "<p>Answers to common questions.</p>"
      }
     },
     {
      "id": "faq",
      "type": "faq",
      "content": {
-      "heading": "Good to know",
+      "heading": "Questions",
       "variant": "accordion",
       "faqs": [
        {
-        "question": "Do you take walk-ins?",
-        "answer": "<p>Yes, at the bar, when there is room.</p>"
+        "question": "How do I book?",
+        "answer": "<p>Use the <a href=\"/reserve\">booking page</a> or call us on +44 1326 960000.</p>"
+       },
+       {
+        "question": "Do you take groups?",
+        "answer": "<p>Tables of up to eight book online. For larger parties, see private dining or call us.</p>"
        },
        {
         "question": "Are children welcome?",
-        "answer": "<p>Yes, and there is a small menu for them.</p>"
+        "answer": "<p>Yes, and there is a small kids menu.</p>"
+       },
+       {
+        "question": "Are dogs welcome?",
+        "answer": "<p>Dogs are welcome on the terrace and at the bar.</p>"
+       },
+       {
+        "question": "Can you cater for diets?",
+        "answer": "<p>Yes. Every dish on the menus is tagged, and the kitchen can adapt most plates.</p>"
+       },
+       {
+        "question": "Do you take deposits?",
+        "answer": "<p>Large parties and experiences ask for a card guarantee. Nothing is charged unless you miss the booking.</p>"
+       },
+       {
+        "question": "Can I buy a gift card?",
+        "answer": "<p>Yes, on the <a href=\"/gift-cards\">gift cards page</a>.</p>"
+       },
+       {
+        "question": "Can we hire a room?",
+        "answer": "<p>Yes, see <a href=\"/private-dining\">private dining</a>.</p>"
        }
       ]
+     }
+    }
+   ]
+  },
+  {
+   "slug": "allergens",
+   "name": "Allergens",
+   "description": "How we label allergens and diets.",
+   "sections": [
+    {
+     "id": "title",
+     "type": "hero",
+     "content": {
+      "headline": "Allergens",
+      "subheadline": "<p>How we label allergens and diets.</p>"
+     }
+    },
+    {
+     "id": "how",
+     "type": "content",
+     "content": {
+      "layout": "essay",
+      "headline": "Allergens",
+      "body": "<p>Every dish on our menus lists the allergens it contains. The fifteen we track are celery, gluten, crustaceans, eggs, fish, lupin, milk, molluscs, mustard, tree nuts, peanuts, sesame, soy, sulphites and wheat.</p><p>Diet tags show vegan, vegetarian, gluten free and dairy free dishes. Our kitchen handles all of these, so we cannot promise there are no traces. Please tell us about any allergy when you book and again at the table.</p>"
+     }
+    },
+    {
+     "id": "faq",
+     "type": "faq",
+     "content": {
+      "heading": "Allergy questions",
+      "variant": "accordion",
+      "faqs": [
+       {
+        "question": "Can you cook without gluten?",
+        "answer": "<p>Most dishes can be made gluten free. Pasta is made with wheat flour and we keep a small supply of gluten-free dry pasta.</p>"
+       },
+       {
+        "question": "Is the menu always up to date?",
+        "answer": "<p>The online menu changes with the kitchen. If a dish is sold out it is marked on the day.</p>"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "slug": "policies",
+   "name": "Policies",
+   "description": "Booking, cancellation and house rules.",
+   "sections": [
+    {
+     "id": "title",
+     "type": "hero",
+     "content": {
+      "headline": "Policies",
+      "subheadline": "<p>Booking, cancellation and house rules.</p>"
+     }
+    },
+    {
+     "id": "policies",
+     "type": "content",
+     "content": {
+      "layout": "essay",
+      "headline": "Policies",
+      "body": "<h2>Booking</h2><p>Tables are released a month ahead. We hold a table for 15 minutes after the booking time.</p><h2>Cancellation</h2><p>Cancel up to 24 hours ahead at no charge. Experiences need 72 hours.</p><h2>Card guarantee</h2><p>Parties of seven or more, and experiences, need a card to confirm. The card is only charged for a late cancellation or a no-show.</p><h2>Children and dogs</h2><p>Children are welcome at every sitting. Dogs are welcome on the terrace and at the bar.</p><h2>Dress</h2><p>Come as you are.</p>"
+     }
+    }
+   ]
+  },
+  {
+   "slug": "careers",
+   "name": "Careers",
+   "description": "Join the team.",
+   "sections": [
+    {
+     "id": "title",
+     "type": "hero",
+     "content": {
+      "headline": "Careers",
+      "subheadline": "<p>Join a small team.</p>"
+     }
+    },
+    {
+     "id": "intro",
+     "type": "content",
+     "content": {
+      "layout": "essay",
+      "headline": "Careers",
+      "body": "<p>We are a small team and we hire slowly. If you cook or serve well and like the sea, write to us.</p>"
+     }
+    },
+    {
+     "id": "roles",
+     "type": "features",
+     "content": {
+      "heading": "Open roles",
+      "variant": "cards",
+      "features": [
+       {
+        "title": "Commis chef",
+        "description": "Full time, evenings, pasta section",
+        "link": "mailto:jobs@example.com",
+        "linkText": "Apply by email"
+       },
+       {
+        "title": "Waiter or waitress",
+        "description": "Part time, weekends and summer",
+        "link": "mailto:jobs@example.com",
+        "linkText": "Apply by email"
+       },
+       {
+        "title": "Kitchen porter",
+        "description": "Full time, five days",
+        "link": "mailto:jobs@example.com",
+        "linkText": "Apply by email"
+       }
+      ],
+      "columns": 3
+     }
+    }
+   ]
+  },
+  {
+   "slug": "contact",
+   "name": "Contact",
+   "description": "Phone, email and the press office.",
+   "sections": [
+    {
+     "id": "title",
+     "type": "hero",
+     "content": {
+      "headline": "Contact",
+      "subheadline": "<p>Phone, email and press.</p>"
+     }
+    },
+    {
+     "id": "contact",
+     "type": "contact_info",
+     "content": {
+      "heading": "Get in touch",
+      "variant": "card",
+      "address": {
+       "street": "3 Harbour Wall",
+       "city": "Falmouth",
+       "postcode": "TR11 3AA",
+       "country": "United Kingdom"
+      },
+      "phone": "+44 1326 960000",
+      "email": "tavoli@example.com",
+      "hours": [
+       {
+        "day": "Tuesday to Saturday",
+        "open": "12:00",
+        "close": "22:00"
+       },
+       {
+        "day": "Sunday",
+        "open": "12:00",
+        "close": "16:00"
+       },
+       {
+        "day": "Monday",
+        "open": "closed",
+        "close": ""
+       }
+      ]
+     }
+    },
+    {
+     "id": "more",
+     "type": "content",
+     "content": {
+      "layout": "essay",
+      "headline": "Press and private dining",
+      "body": "<p>Press enquiries go to the same address. For parties and events, see <a href=\"/private-dining\">private dining</a>.</p>"
+     }
+    }
+   ]
+  },
+  {
+   "slug": "privacy",
+   "name": "Privacy",
+   "description": "How we handle your data.",
+   "sections": [
+    {
+     "id": "title",
+     "type": "hero",
+     "content": {
+      "headline": "Privacy",
+      "subheadline": "<p>How we handle your data.</p>"
+     }
+    },
+    {
+     "id": "privacy",
+     "type": "content",
+     "content": {
+      "layout": "essay",
+      "headline": "Privacy",
+      "body": "<p>We keep the details you give us when you book: name, phone, email and any dietary notes. We use them to run your booking and nothing else.</p><p>We delete booking details after 24 months. Write to tavoli@example.com to see or remove yours.</p>"
      }
     }
    ]
@@ -1429,26 +1905,62 @@
     "page": "menu"
    },
    {
-    "label": "About",
-    "page": "about"
-   },
-   {
-    "label": "News",
-    "archive": "post"
-   },
-   {
     "label": "Book a table",
-    "page": "book"
+    "url": "/reserve"
+   },
+   {
+    "label": "Private dining",
+    "page": "private-dining"
+   },
+   {
+    "label": "Experiences",
+    "page": "experiences"
+   },
+   {
+    "label": "Gift cards",
+    "url": "/gift-cards"
+   },
+   {
+    "label": "Visit",
+    "page": "visit"
    }
   ],
   "footer": [
    {
-    "label": "Menu",
-    "page": "menu"
+    "label": "About",
+    "page": "about"
    },
    {
-    "label": "Book",
-    "page": "book"
+    "label": "FAQ",
+    "page": "faq"
+   },
+   {
+    "label": "Allergens",
+    "page": "allergens"
+   },
+   {
+    "label": "Policies",
+    "page": "policies"
+   },
+   {
+    "label": "Manage booking",
+    "url": "/my-reservation"
+   },
+   {
+    "label": "Gift card balance",
+    "url": "/gift-cards/balance"
+   },
+   {
+    "label": "Careers",
+    "page": "careers"
+   },
+   {
+    "label": "Contact",
+    "page": "contact"
+   },
+   {
+    "label": "Privacy",
+    "page": "privacy"
    }
   ]
  },
@@ -1463,25 +1975,44 @@
    "path": "/menu"
   },
   {
+   "name": "experiences",
+   "path": "/experiences"
+  },
+  {
+   "name": "private-dining",
+   "path": "/private-dining"
+  },
+  {
+   "name": "visit",
+   "path": "/visit"
+  },
+  {
    "name": "about",
    "path": "/about"
   },
   {
-   "name": "book",
-   "path": "/book"
+   "name": "faq",
+   "path": "/faq"
   },
   {
-   "name": "news",
-   "path": "/blog"
+   "name": "allergens",
+   "path": "/allergens"
   },
   {
-   "name": "post",
-   "path": "/blog/the-terrace-opens-on-1-may"
+   "name": "policies",
+   "path": "/policies"
   },
   {
-   "name": "not-found",
-   "path": "/no-such-page",
-   "status": 404
+   "name": "careers",
+   "path": "/careers"
+  },
+  {
+   "name": "contact",
+   "path": "/contact"
+  },
+  {
+   "name": "privacy",
+   "path": "/privacy"
   },
   {
    "name": "menu-entry",
@@ -1510,6 +2041,19 @@
   {
    "name": "gift-card-balance",
    "path": "/gift-cards/balance"
+  },
+  {
+   "name": "news",
+   "path": "/blog"
+  },
+  {
+   "name": "post",
+   "path": "/blog/the-terrace-opens-on-1-may"
+  },
+  {
+   "name": "not-found",
+   "path": "/no-such-page",
+   "status": 404
   }
  ]
 }
