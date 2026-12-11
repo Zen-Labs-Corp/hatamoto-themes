@@ -38,12 +38,16 @@
 
 /* ---- phone and tablet header: menu sheet, wordmark, search ---- */
 @media (max-width: 1080px) {
-  .ig-header__inner { gap: 8px; min-height: 60px; }
+  /* the wordmark may wrap; when it cannot keep 7rem next to the controls (a long name, a header button) the mode toggle and the button drop to a second row */
+  .ig-header__inner { flex-wrap: wrap; gap: 0 8px; min-height: 60px; padding-block: 8px; }
   .ig-nav, .ig-hsearch { display: none; }
   .ig-menu, .ig-hsearch-link { display: block; }
   .ig-hsearch-link { display: inline-grid; }
-  .ig-brand { flex: 1; align-items: center; text-align: center; }
-  .ig-brand__name { font-size: 21px; }
+  .ig-brand { flex: 1 1 7rem; min-inline-size: 0; align-items: center; text-align: center; white-space: normal; }
+  .ig-brand__name { font-size: 21px; line-height: 1.1; overflow-wrap: anywhere; text-wrap: balance; }
+  .ig-menu, .ig-hsearch-link { flex: none; }
+  .ig-header__end { flex: none; margin-inline-start: auto; }
+  .ig-header__end .ig-header__cta { min-block-size: 44px; padding-inline: 14px; font-size: var(--ig-t15); }
   .ig-brand__tag { display: none; }
   .ig-header__end { gap: 0; }
   .ig-menu__sheet { position: absolute; inset-inline: 0; top: 100%; max-block-size: calc(100dvh - 92px); overflow-y: auto; padding: 24px var(--ig-gut) 40px; background: var(--ig-paper-3); border-bottom: 1px solid var(--ig-rule); }

@@ -13,5 +13,6 @@ Start a site first: `scripts/dev-site.sh retail themes/ichi-go-ichi-e --serve`.
 
 - `node themes/ichi-go-ichi-e/dev/shoot-dark.mjs <base> <outdir>`: every retail seed page in dark mode, 1440 and 390 wide.
 - `node themes/ichi-go-ichi-e/dev/shoot-cart.mjs <base> <outdir>`: `cart-fixture.html` (the cart plugin's markup, from its goldens) inside seed pages, light and dark, 1440 and 390 wide; checks focus rings and overflow.
+- `node themes/ichi-go-ichi-e/dev/check-header.mjs <base> [outdir]`: gives the phone header a 33 character name and a header button, then fails when the menu, search, mode toggle or button leave the screen at 390 or 320 wide (writes header shots).
 - `bash themes/ichi-go-ichi-e/dev/shoot-kit.sh [--serve]`: the retail seed with a kit-shaped home page (split hero, `product_grid`, `category_tiles`, `contact_info`), the `shop_line` and `product_note` settings, extra shots (search, delivery, about, faq, sorted shop, shop page 2) and a zero-price product, through a temporary `dev/seed.json` that is deleted on exit.
 - `bash themes/ichi-go-ichi-e/dev/check-prices.sh`: boots the retail seed plus five priced products (variants, zero base, free variant) and fails when the printed price disagrees with the cart plugin's rule. Needs `HATAMOTO_BIN`.
