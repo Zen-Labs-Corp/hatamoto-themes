@@ -5,8 +5,8 @@ A catalogue-first, photo-led theme for small independent shops.
 ![Ichi-go Ichi-e](assets/screenshot.png)
 
 A theme for [Hatamoto](https://hatamoto.dev), built for the retail site type: a shop of up to a few
-hundred products. It is photo-led, with warm paper and terracotta colours in light and dark, Young
-Serif headings and DM Sans text (both self-hosted, OFL-1.1). It never needs the cart plugin: it
+hundred products. It is photo-led, with warm paper and terracotta colours in light and dark, Libre Caslon
+Display headings and Instrument Sans text (all self-hosted, OFL-1.1). It never needs the cart plugin: it
 styles the plugin's pages when the plugin is installed and stays quiet when it is not.
 
 ## Install
@@ -61,7 +61,7 @@ Colours, fonts and corners follow **Theme > Colours and fonts**.
 
 ## Credits
 
-Young Serif and DM Sans, both SIL OFL-1.1, self-hosted (`assets/fonts/*/LICENSE.txt`).
+Libre Caslon Display, Libre Caslon Text and Instrument Sans, all SIL OFL-1.1, self-hosted (`assets/fonts/*/LICENSE.txt`).
 
 ## Develop
 

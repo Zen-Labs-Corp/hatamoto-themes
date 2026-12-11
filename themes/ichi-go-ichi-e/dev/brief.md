@@ -17,7 +17,7 @@ Warm paper and terracotta, light and dark, AA contrast on text and badges.
 
 ## Type
 
-Young Serif for headings, DM Sans for text. Both self-hosted, OFL-1.1.
+Libre Caslon Display for headings, Libre Caslon Text italic for notes, Instrument Sans for text. All self-hosted, OFL-1.1.
 
 ## Signature details
 

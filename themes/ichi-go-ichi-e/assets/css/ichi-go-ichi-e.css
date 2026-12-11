@@ -7,81 +7,99 @@
    fonts keeps working; no request to another host (fonts live in
    assets/fonts/, added with scripts/add-font.sh). */
 
-/* Fonts, self-hosted: assets/fonts/<id>/LICENSE.txt (OFL-1.1). */
-@font-face { font-family: "Young Serif"; src: url("/theme/assets/fonts/young-serif/young-serif-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
-@font-face { font-family: "DM Sans"; src: url("/theme/assets/fonts/dm-sans/dm-sans-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+/* Fonts, self-hosted: assets/fonts/<id>/LICENSE.txt (OFL-1.1). Libre Caslon Display has one
+   weight, so every heading using it sets font-weight 400 (no faux bold). */
+@font-face { font-family: "Libre Caslon Display"; src: url("/theme/assets/fonts/libre-caslon-display/libre-caslon-display-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Libre Caslon Text"; src: url("/theme/assets/fonts/libre-caslon-text/libre-caslon-text-latin-400-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Instrument Sans"; src: url("/theme/assets/fonts/instrument-sans/instrument-sans-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
 
 :root {
-  /* ---- palette (light): warm paper and terracotta ---- */
-  --hm-primary: #8a4a2a;          /* the owner's primary colour replaces this */
-  --hm-bg: #f7f2ea;
-  --hm-text: #2a2018;
-  --ig-card: #fffdf9;
-  --ig-muted: #6a5a4c;
-  --ig-line: #ded3c3;
-  --ig-soft: #efe6d8;
-  --ig-sale: #a33a2a;
-  --ig-ok: #2f6a45;
-  --ig-badge-bg: #e8dfd2;
-  --ig-badge-fg: #5a4a3e;
-  --ig-on-primary: #fff;
-  /* the default theme's names, so its sections follow this palette */
-  --hm-sumi: var(--hm-text);
-  --hm-hai: var(--ig-muted);
-  --hm-label: var(--ig-muted);
-  --hm-hair: var(--ig-line);
-  --hm-shiro: var(--ig-card);
-  --hm-kasumi: var(--ig-soft);
-  --hm-shu: var(--hm-primary);
+  /* ---- palette (light): paper, ink and one brown accent ---- */
+  --hm-bg: #f3eee5;               /* paper */
+  --hm-text: #1e1b17;             /* ink */
+  --hm-primary: #7a4a2e;          /* accent; the owner's primary colour replaces this */
+  --ig-paper-2: #e8e1d4;          /* photo wells, input fills */
+  --ig-paper-3: #faf7f1;          /* sheets, boxes */
+  --ig-ink-2: #5a5247;            /* secondary text */
+  --ig-rule: #d2c8b7;             /* hairlines */
 
   /* ---- type ---- */
-  --hm-font: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --hm-font-heading: "Young Serif", Georgia, serif;
+  --hm-font: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+  --hm-font-heading: "Libre Caslon Display", "Libre Caslon Text", Georgia, serif;
+  --ig-note-font: "Libre Caslon Text", Georgia, serif;
+  --ig-t13: .8125rem; --ig-t15: .9375rem; --ig-t17: 1.0625rem; --ig-t21: 1.3125rem;
+  --ig-t28: 1.75rem; --ig-t40: 2.5rem; --ig-t64: 4rem;
 
   /* ---- shape and rhythm ---- */
-  --hm-radius-sm: 4px;
-  --hm-radius-md: 8px;
-  --hm-radius-lg: 14px;
-  --hm-container: 76rem;
-  --ig-gap: clamp(1rem, 3vw, 2rem);
-  --ig-section: clamp(3rem, 8vw, 6rem);
+  --hm-radius-sm: 2px;
+  --hm-radius-md: 2px;
+  --hm-radius-lg: 0;
+  --ig-max: 1320px;
+  --ig-gut: 32px;
+  --ig-sec: 96px;
+  --hm-container: calc(var(--ig-max) + 2 * var(--ig-gut));
+
+  /* ---- older names, still used by the cart and shop rules (removed with the cart restyle) ---- */
+  --ig-card: var(--ig-paper-3);
+  --ig-muted: var(--ig-ink-2);
+  --ig-line: var(--ig-rule);
+  --ig-soft: var(--ig-paper-2);
+  --ig-sale: var(--ig-ink-2);
+  --ig-ok: var(--hm-text);
+  --ig-badge-bg: var(--ig-paper-2);
+  --ig-badge-fg: var(--ig-ink-2);
+  --ig-on-primary: var(--hm-bg);
+  --ig-gap: var(--ig-gut);
+  --ig-section: var(--ig-sec);
+  /* the default theme's names, so its sections follow this palette */
+  --hm-sumi: var(--hm-text);
+  --hm-hai: var(--ig-ink-2);
+  --hm-label: var(--ig-ink-2);
+  --hm-hair: var(--ig-rule);
+  --hm-shiro: var(--ig-paper-3);
+  --hm-kasumi: var(--ig-paper-2);
+  --hm-shu: var(--hm-primary);
 }
+@media (max-width: 1080px) { :root { --ig-gut: 24px; --ig-sec: 80px; } }
+@media (max-width: 760px) { :root { --ig-gut: 20px; --ig-sec: 64px; } }
 
 :root[data-theme="dark"] {
   --hm-bg: #17120e;
   --hm-text: #efe7dc;
   --hm-primary: #e0a27a;
-  --ig-card: #221b15;
-  --ig-muted: #b5a698;
-  --ig-line: #3a3027;
-  --ig-soft: #221b15;
-  --ig-sale: #f08c78;
-  --ig-ok: #7fcf9c;
-  --ig-badge-bg: #3a3027;
-  --ig-badge-fg: #cfc3b5;
-  --ig-on-primary: #17120e;
+  --ig-paper-2: #221b15;
+  --ig-paper-3: #221b15;
+  --ig-ink-2: #b5a698;
+  --ig-rule: #3a3027;
   color-scheme: dark;
 }
 
-body { font-family: var(--hm-font); background: var(--hm-bg); color: var(--hm-text); }
-h1, h2, h3 { font-family: var(--hm-font-heading); font-weight: 400; letter-spacing: -.005em; line-height: 1.15; text-wrap: balance; }
+body { font: 400 var(--ig-t17)/1.6 var(--hm-font); font-variant-numeric: tabular-nums; background: var(--hm-bg); color: var(--hm-text); }
+h1, h2, h3 { font-family: var(--hm-font-heading); font-weight: 400; line-height: 1.15; text-wrap: balance; }
 img { max-width: 100%; }
-.hm-container { padding-inline: var(--ig-gap); }
-.ig-body .hm-article__image { margin-inline: calc(-1 * var(--ig-gap)); }
+.hm-container { padding-inline: var(--ig-gut); }
+.ig-body .hm-article__image { margin-inline: calc(-1 * var(--ig-gut)); }
 :focus-visible { outline: 2px solid var(--hm-primary); outline-offset: 2px; }
-.hm-btn { color: var(--ig-on-primary); }
-.hm-btn--secondary { color: var(--hm-text); }
+
+/* type roles */
+.ig-label { font: 600 var(--ig-t13)/1.2 var(--hm-font); letter-spacing: .12em; text-transform: uppercase; }
+.ig-note { font: italic 400 var(--ig-t15)/1.45 var(--ig-note-font); color: var(--ig-ink-2); }
+.ig-lead { font-size: var(--ig-t21); line-height: 1.48; color: var(--ig-ink-2); }
+
+/* buttons: ink fill, square, no pill */
+.hm-btn { min-height: 52px; padding-inline: 26px; background: var(--hm-text); border-color: var(--hm-text); color: var(--hm-bg); font-weight: 500; font-size: var(--ig-t15); }
+.hm-btn--secondary { background: transparent; color: var(--hm-text); }
 .hm-btn--secondary:hover { border-color: var(--hm-primary); }
 .ig-money::before { content: var(--ig-currency); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms; animation-iteration-count: 1; transition-duration: .01ms; scroll-behavior: auto; }
 }
 
-[data-ig-density="compact"] { --ig-section: clamp(2.5rem, 6vw, 4.5rem); }
-.hm-section { padding-block: var(--ig-section); }
+[data-ig-density="compact"] { --ig-sec: 72px; }
+.hm-section { padding-block: var(--ig-sec); }
 
 /* ---- shell ---- */
-.ig-wrap { width: min(100% - 2 * var(--ig-gap), var(--hm-container)); margin-inline: auto; }
+.ig-wrap { box-sizing: border-box; max-width: calc(var(--ig-max) + 2 * var(--ig-gut)); padding-inline: var(--ig-gut); margin-inline: auto; }
 
 .ig-header { position: sticky; top: 0; z-index: 20; background: var(--hm-bg); border-bottom: 1px solid var(--ig-line); }
 .ig-header__inner { display: flex; align-items: center; gap: 1.5rem; min-height: 4rem; }
@@ -104,7 +122,7 @@ img { max-width: 100%; }
 .ig-sun, [data-theme="dark"] .ig-moon { display: none; }
 [data-theme="dark"] .ig-sun { display: block; }
 
-.ig-footer { margin-block-start: var(--ig-section); padding-block: 3rem 2rem; border-top: 1px solid var(--ig-line); color: var(--ig-muted); font-size: .9rem; }
+.ig-footer { margin-block-start: var(--ig-sec); padding-block: 3rem 2rem; border-top: 1px solid var(--ig-line); color: var(--ig-muted); font-size: .9rem; }
 .ig-footer__top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2rem; }
 .ig-footer__brand { margin: 0; color: var(--hm-text); font-weight: 650; }
 .ig-footer__brand span { display: block; margin-top: .25rem; color: var(--ig-muted); font-weight: 400; }
