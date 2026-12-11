@@ -106,6 +106,7 @@ const checks = {
     const sg = T('layouts/single.html');
     const end = sg.indexOf('<aside class="kz-end"'), pn = sg.indexOf('<nav class="kz-pn"'), au = sg.indexOf('<aside class="kz-author"'), cm = sg.indexOf('{{template "kz-comments" .}}');
     ok(end > 0 && /\{\{if \$post\}\}<aside class="kz-end"/.test(sg) && /template "kz-sub-title" dict "Root" \$/.test(sg.slice(end, end + 300)) && /template "kz-sub" dict "Root" \$/.test(sg.slice(end, end + 600)), 'l34: single.html has no end-of-post subscribe card on posts using kz-sub-title and kz-sub');
+    ok(!/\.kz-pop ol \{[^}]*overflow-x/.test(T('assets/css/kazahana.css')), 'l34: Most read is still a scroller');
     ok(pn > end && au > pn && cm > au, 'l34: the post order is not subscribe card < prev/next < author < comments');
   },
   l30() {
@@ -494,6 +495,17 @@ async function rendered() {
       await post.close();
       const page = await open(ctx, '/about');
       ok(await page.evaluate(() => !document.querySelector('.kz-end')), `l34 @${width}: a page shows the end-of-post card`);
+      await ctx.close();
+    }
+    {
+      const ctx = await browser.newContext(ctxOpts(390));
+      const page = await open(ctx, '/');
+      const m = await page.evaluate(() => {
+        const li = [...document.querySelectorAll('.kz-pop li')].map((e) => e.getBoundingClientRect());
+        const ol = document.querySelector('.kz-pop ol');
+        return { n: li.length, stacked: li.every((r, i) => !i || r.top >= li[i - 1].bottom - 1), left: Math.min(...li.map((r) => r.left)), right: Math.max(...li.map((r) => r.right)), scroll: ol.scrollWidth > ol.clientWidth };
+      });
+      ok(m.n >= 2 && m.stacked && !m.scroll && m.right <= 390, `l34 @390: Most read is not a plain vertical list ${JSON.stringify(m)}`);
       await ctx.close();
     }
   }

@@ -526,10 +526,9 @@ mark { padding: 0 .15em; border-radius: 3px; background: color-mix(in srgb, var(
   .kz-mbar { display: flex; position: fixed; inset: auto 0 0; z-index: 30; align-items: center; gap: 6px; padding: 8px 12px calc(8px + env(safe-area-inset-bottom)); border-block-start: 1px solid var(--hm-text); background: var(--kz-paper); font-family: var(--kz-sans); }
   .kz-mbar .kz-pill { border-color: transparent; background: none; min-block-size: 44px; padding-inline: 10px; }
   .kz-mbar .kz-btn { margin-inline-start: auto; }
-  .kz-pop ol { display: flex; gap: 0; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; }
-  .kz-pop li { flex: 0 0 72%; scroll-snap-align: start; padding-block: 0; }
-  .kz-pop li:nth-child(odd) { padding-inline-start: 22px; border-inline-start: 1px solid var(--kz-hair); }
-  .kz-pop li:first-child { padding-inline-start: 0; border-inline-start: 0; }
+  .kz-pop ol { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .kz-pop li, .kz-pop li:nth-child(odd) { padding: 14px 0; border-inline-start: 0; border-block-start: 1px solid var(--kz-hair); }
+  .kz-pop li:first-child { padding-block-start: 0; border-block-start: 0; }
   .kz-tabs { overflow-x: auto; scrollbar-width: none; }
   .kz-tabs a { white-space: nowrap; min-block-size: 44px; box-sizing: border-box; }
   .kz-band { grid-template-columns: minmax(0, 1fr); }
