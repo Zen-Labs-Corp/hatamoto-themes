@@ -170,7 +170,9 @@
        "Everything in Pro",
        "Name in the colophon",
        "A bag of the house roast"
-      ]
+      ],
+      "monthly": 2500,
+      "monthly_major": "25"
      }
     ],
     "checkout_action": "/p/members/checkout",
@@ -237,7 +239,9 @@
        "Everything in Pro",
        "Name in the colophon",
        "A bag of the house roast"
-      ]
+      ],
+      "monthly": 2500,
+      "monthly_major": "25"
      }
     ],
     "checkout_action": "/p/members/checkout",
@@ -306,7 +310,9 @@
        "Everything in Pro",
        "Name in the colophon",
        "A bag of the house roast"
-      ]
+      ],
+      "monthly": 2500,
+      "monthly_major": "25"
      }
     ],
     "checkout_action": "/p/members/checkout",
@@ -467,7 +473,9 @@
        "Everything in Pro",
        "Name in the colophon",
        "A bag of the house roast"
-      ]
+      ],
+      "monthly": 2500,
+      "monthly_major": "25"
      }
     ],
     "checkout_action": "/p/members/checkout",
@@ -534,7 +542,9 @@
        "Everything in Pro",
        "Name in the colophon",
        "A bag of the house roast"
-      ]
+      ],
+      "monthly": 2500,
+      "monthly_major": "25"
      }
     ],
     "checkout_action": "/p/members/checkout",
@@ -601,7 +611,9 @@
        "Everything in Pro",
        "Name in the colophon",
        "A bag of the house roast"
-      ]
+      ],
+      "monthly": 2500,
+      "monthly_major": "25"
      }
     ]
    },
@@ -666,7 +678,9 @@
        "Everything in Pro",
        "Name in the colophon",
        "A bag of the house roast"
-      ]
+      ],
+      "monthly": 2500,
+      "monthly_major": "25"
      }
     ],
     "checkout_action": "/p/members/checkout"
@@ -731,7 +745,9 @@
        "Everything in Pro",
        "Name in the colophon",
        "A bag of the house roast"
-      ]
+      ],
+      "monthly": 2500,
+      "monthly_major": "25"
      }
     ],
     "checkout_action": "/p/members/checkout",
@@ -906,7 +922,9 @@
        "Everything in Pro",
        "Name in the colophon",
        "A bag of the house roast"
-      ]
+      ],
+      "monthly": 2500,
+      "monthly_major": "25"
      }
     ],
     "checkout_action": "javascript:alert(1)",
@@ -973,7 +991,9 @@
        "Everything in Pro",
        "Name in the colophon",
        "A bag of the house roast"
-      ]
+      ],
+      "monthly": 2500,
+      "monthly_major": "25"
      }
     ],
     "checkout_action": "https://example.com/pay",
@@ -1140,6 +1160,286 @@
    "Cats": [],
    "H1": false,
    "Form": true
+  }
+ },
+ {
+  "name": "interval-all-monthly",
+  "data": {
+   "Content": {
+    "level": "paid",
+    "remainder_minutes": 6,
+    "plans": [
+     {
+      "id": "free",
+      "name": "Free",
+      "free": true,
+      "trial_days": 0,
+      "recommended": false,
+      "summary": "The weekly letter and the archive teasers",
+      "features": [
+       "Weekly letter",
+       "Comments",
+       "Archive teasers"
+      ]
+     },
+     {
+      "id": "a",
+      "name": "Plan A",
+      "free": false,
+      "recommended": true,
+      "trial_days": 0,
+      "currency": "EUR",
+      "features": [
+       "Every post"
+      ],
+      "monthly_major": "9"
+     },
+     {
+      "id": "b",
+      "name": "Plan B",
+      "free": false,
+      "recommended": false,
+      "trial_days": 0,
+      "currency": "EUR",
+      "features": [
+       "Every post"
+      ],
+      "monthly_major": "12"
+     }
+    ],
+    "checkout_action": "/p/members/checkout",
+    "signup_action": "/p/members/signup"
+   },
+   "Page": {
+    "Path": "/blog/what-a-15-kg-roaster-really-costs-to-run"
+   },
+   "Settings": {}
+  }
+ },
+ {
+  "name": "interval-mixed",
+  "data": {
+   "Content": {
+    "level": "paid",
+    "remainder_minutes": 6,
+    "plans": [
+     {
+      "id": "free",
+      "name": "Free",
+      "free": true,
+      "trial_days": 0,
+      "recommended": false,
+      "summary": "The weekly letter and the archive teasers",
+      "features": [
+       "Weekly letter",
+       "Comments",
+       "Archive teasers"
+      ]
+     },
+     {
+      "id": "pro",
+      "name": "Pro",
+      "free": false,
+      "recommended": true,
+      "trial_days": 0,
+      "currency": "EUR",
+      "features": [
+       "Every post"
+      ],
+      "monthly_major": "9",
+      "yearly_major": "90",
+      "yearly_per_month_major": "7.50"
+     },
+     {
+      "id": "founding",
+      "name": "Founding",
+      "free": false,
+      "recommended": false,
+      "trial_days": 0,
+      "currency": "EUR",
+      "features": [
+       "Every post"
+      ],
+      "monthly_major": "25"
+     }
+    ],
+    "checkout_action": "/p/members/checkout",
+    "signup_action": "/p/members/signup"
+   },
+   "Page": {
+    "Path": "/blog/what-a-15-kg-roaster-really-costs-to-run"
+   },
+   "Settings": {}
+  }
+ },
+ {
+  "name": "interval-yearly-only",
+  "data": {
+   "Content": {
+    "level": "paid",
+    "remainder_minutes": 6,
+    "plans": [
+     {
+      "id": "free",
+      "name": "Free",
+      "free": true,
+      "trial_days": 0,
+      "recommended": false,
+      "summary": "The weekly letter and the archive teasers",
+      "features": [
+       "Weekly letter",
+       "Comments",
+       "Archive teasers"
+      ]
+     },
+     {
+      "id": "a",
+      "name": "Plan A",
+      "free": false,
+      "recommended": true,
+      "trial_days": 0,
+      "currency": "EUR",
+      "features": [
+       "Every post"
+      ],
+      "yearly_major": "90",
+      "yearly_per_month_major": "7.50"
+     },
+     {
+      "id": "b",
+      "name": "Plan B",
+      "free": false,
+      "recommended": false,
+      "trial_days": 0,
+      "currency": "EUR",
+      "features": [
+       "Every post"
+      ],
+      "yearly_major": "120",
+      "yearly_per_month_major": "7.50"
+     }
+    ],
+    "checkout_action": "/p/members/checkout",
+    "signup_action": "/p/members/signup"
+   },
+   "Page": {
+    "Path": "/blog/what-a-15-kg-roaster-really-costs-to-run"
+   },
+   "Settings": {}
+  }
+ },
+ {
+  "name": "interval-mixed-disabled",
+  "data": {
+   "Content": {
+    "level": "paid",
+    "remainder_minutes": 6,
+    "plans": [
+     {
+      "id": "free",
+      "name": "Free",
+      "free": true,
+      "trial_days": 0,
+      "recommended": false,
+      "summary": "The weekly letter and the archive teasers",
+      "features": [
+       "Weekly letter",
+       "Comments",
+       "Archive teasers"
+      ]
+     },
+     {
+      "id": "pro",
+      "name": "Pro",
+      "free": false,
+      "recommended": true,
+      "trial_days": 0,
+      "currency": "EUR",
+      "features": [
+       "Every post"
+      ],
+      "monthly_major": "9",
+      "yearly_major": "90",
+      "yearly_per_month_major": "7.50"
+     },
+     {
+      "id": "founding",
+      "name": "Founding",
+      "free": false,
+      "recommended": false,
+      "trial_days": 0,
+      "currency": "EUR",
+      "features": [
+       "Every post"
+      ],
+      "yearly_major": "250",
+      "yearly_per_month_major": "20.83"
+     },
+     {
+      "id": "mo",
+      "name": "Monthly only",
+      "free": false,
+      "recommended": false,
+      "trial_days": 0,
+      "currency": "EUR",
+      "monthly_major": "5",
+      "features": [
+       "x"
+      ]
+     }
+    ],
+    "checkout_action": "/p/members/checkout",
+    "signup_action": "/p/members/signup"
+   },
+   "Page": {
+    "Path": "/blog/what-a-15-kg-roaster-really-costs-to-run"
+   },
+   "Settings": {}
+  }
+ },
+ {
+  "name": "interval-own-plan-only",
+  "data": {
+   "Content": {
+    "level": "paid",
+    "remainder_minutes": 6,
+    "plans": [
+     {
+      "id": "free",
+      "name": "Free",
+      "free": true,
+      "trial_days": 0,
+      "recommended": false,
+      "summary": "The weekly letter and the archive teasers",
+      "features": [
+       "Weekly letter",
+       "Comments",
+       "Archive teasers"
+      ]
+     },
+     {
+      "id": "pro",
+      "name": "Pro",
+      "free": false,
+      "recommended": true,
+      "trial_days": 0,
+      "currency": "EUR",
+      "features": [
+       "Every post"
+      ],
+      "monthly_major": "9",
+      "yearly_major": "90",
+      "yearly_per_month_major": "7.50"
+     }
+    ],
+    "checkout_action": "/p/members/checkout",
+    "signup_action": "/p/members/signup",
+    "viewer_plan": "pro"
+   },
+   "Page": {
+    "Path": "/blog/what-a-15-kg-roaster-really-costs-to-run"
+   },
+   "Settings": {}
   }
  }
 ]

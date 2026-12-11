@@ -55,6 +55,36 @@ for (const n of ['picker-anon', 'picker-upgrade', 'picker-tiers', 'bad-action', 
 }
 ok(!R('picker-no-signup').includes('kz-free'), 'free: free form printed without signup action');
 
+// billing interval: a plan is never posted with an interval it does not sell, and no price is printed twice
+const rows = (h) => h.split('<label class="kz-plan ').slice(1);
+const posted = (h) => (/name="interval" value="(month|year)"(?! id)/.exec(h) || [])[1] || '';
+for (const n of ['interval-all-monthly', 'interval-mixed', 'interval-yearly-only', 'interval-mixed-disabled', 'picker-anon', 'picker-tiers', 'picker-upgrade', 'picker-signed-in', 'picker-jpy']) {
+  const h = R(n), toggle = h.includes('id="hm-kz-int-m"');
+  ok(!toggle || !/<input type="hidden" name="interval"/.test(h), n + ': toggle and hidden interval together');
+  ok(toggle || posted(h) !== '', n + ': no toggle and no interval posted');
+  for (const r of rows(h)) {
+    const id = /name="tier" value="([^"]+)"/.exec(r)[1];
+    if (r.includes('kz-plan--free')) continue;
+    const dis = /<input[^>]*disabled/.test(r), sells = (k) => r.includes('<span class="kz-p' + k + '">');
+    ok(count(r, 'class="kz-pm"') <= 1 && count(r, '<small>a year</small>') <= 1 && !(sells('m') && sells('y') && !toggle), n + '/' + id + ': price printed twice');
+    if (toggle) { ok(sells('m') && sells('y'), n + '/' + id + ': toggle shown but the plan lacks a price'); continue; }
+    const want = posted(h) === 'month' ? 'm' : 'y';
+    ok(dis || (sells(want) && !sells(want === 'm' ? 'y' : 'm')), n + '/' + id + ': selectable plan does not sell the posted interval');
+    ok(!dis || /only<\/span>|Your plan/.test(r), n + '/' + id + ': disabled plan not explained');
+  }
+  ok(!/<input[^>]*checked[^>]*disabled|<input[^>]*disabled[^>]*checked/.test(h), n + ': a disabled radio is pre-selected (posts no plan)');
+}
+ok(posted(R('interval-all-monthly')) === 'month' && !R('interval-all-monthly').includes('kz-bill') && !R('interval-all-monthly').includes('class="kz-py"'), 'interval-all-monthly: month, no toggle, one price');
+ok(posted(R('interval-yearly-only')) === 'year' && !R('interval-yearly-only').includes('class="kz-pm"'), 'interval-yearly-only: year, one price');
+ok(posted(R('interval-mixed')) === 'month', 'interval-mixed: interval most plans sell');
+{
+  const d = R('interval-mixed-disabled');
+  ok(posted(d) === 'year' && /value="mo" disabled/.test(d) && d.includes('Monthly only'), 'interval-mixed-disabled: monthly-only plan must not be selectable under yearly');
+  ok(!/value="mo"[^>]*checked/.test(d), 'interval-mixed-disabled: monthly-only plan pre-selected');
+}
+// the reader's own plan is the only paid plan: the 1.3.0 card, not a disabled pre-selection
+eq(R('interval-own-plan-only'), G('fallback-paid'), 'interval-own-plan-only');
+
 const u = R('picker-upgrade');
 ok(u.includes('Upgrade') && u.includes('Your plan'), 'upgrade: no Upgrade or Your plan');
 ok(!u.includes('name="email"') && !u.includes('/signin') && !u.includes('Join free'), 'upgrade: email, Sign in or Join free shown');

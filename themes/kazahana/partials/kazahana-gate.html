@@ -14,7 +14,7 @@
   {{- if eq (printf "%v" .signed_in) "true"}}{{$in = true}}{{end -}}
   {{- with .viewer_plan}}{{$cur = printf "%v" .}}{{$in = true}}{{end -}}
 {{- end -}}
-{{- $r1 := -1 -}}{{$r2 := -1 -}}{{$r3 := -1 -}}{{$hasFree := false -}}{{$both := false -}}{{$anyM := false -}}{{$anyY := false -}}
+{{- $hasFree := false -}}{{$nP := 0 -}}{{$nM := 0 -}}{{$nY := 0 -}}{{$nB := 0 -}}
 {{- range $i, $pl := $plans -}}
   {{- if eq (printf "%T" $pl) "map[string]interface {}" -}}
     {{- $id := "" -}}{{$name := "" -}}{{$free := false -}}{{$rec := false -}}{{$pm := false -}}{{$py := false -}}
@@ -27,17 +27,33 @@
     {{- if and $id $name -}}
       {{- if $free}}{{$hasFree = true}}
       {{- else -}}
-        {{- if lt $r3 0}}{{$r3 = $i}}{{end -}}
-        {{- if ne $id $cur}}{{if lt $r2 0}}{{$r2 = $i}}{{end}}{{if and $rec (lt $r1 0)}}{{$r1 = $i}}{{end}}{{end -}}
-        {{- if $pm}}{{$anyM = true}}{{end}}{{if $py}}{{$anyY = true}}{{end}}{{if and $pm $py}}{{$both = true}}{{end -}}
+        {{- $nP = add $nP 1}}{{if $pm}}{{$nM = add $nM 1}}{{end}}{{if $py}}{{$nY = add $nY 1}}{{end}}{{if and $pm $py}}{{$nB = add $nB 1}}{{end -}}
       {{- end -}}
     {{- end -}}
   {{- end -}}
 {{- end -}}
-{{- $sel := $r1 -}}{{if lt $sel 0}}{{$sel = $r2}}{{end}}{{if lt $sel 0}}{{$sel = $r3}}{{end -}}
+{{- /* One interval per form. The toggle only when every paid plan sells both; otherwise the interval most plans sell (year on a tie), and a plan that does not sell it is listed but not selectable. */ -}}
+{{- $both := and (gt $nP 0) (eq $nB $nP) -}}
+{{- $iv := "" -}}{{if and (not $both) (or (gt $nM 0) (gt $nY 0))}}{{if ge $nY $nM}}{{$iv = "year"}}{{else}}{{$iv = "month"}}{{end}}{{end -}}
+{{- $r1 := -1 -}}{{$r2 := -1 -}}
+{{- range $i, $pl := $plans -}}
+  {{- if eq (printf "%T" $pl) "map[string]interface {}" -}}
+    {{- $id := "" -}}{{$name := "" -}}{{$free := false -}}{{$rec := false -}}{{$ok := true -}}
+    {{- with $pl.id}}{{$id = printf "%v" .}}{{end -}}
+    {{- with $pl.name}}{{$name = printf "%v" .}}{{end -}}
+    {{- if eq (printf "%v" $pl.free) "true"}}{{$free = true}}{{end -}}
+    {{- if eq (printf "%v" $pl.recommended) "true"}}{{$rec = true}}{{end -}}
+    {{- if eq $iv "year"}}{{$ok = false}}{{with $pl.yearly_major}}{{$ok = true}}{{end}}{{end -}}
+    {{- if eq $iv "month"}}{{$ok = false}}{{with $pl.monthly_major}}{{$ok = true}}{{end}}{{end -}}
+    {{- if and $id $name (not $free) $ok (ne $id $cur) -}}
+      {{- if lt $r2 0}}{{$r2 = $i}}{{end}}{{if and $rec (lt $r1 0)}}{{$r1 = $i}}{{end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- $sel := $r1 -}}{{if lt $sel 0}}{{$sel = $r2}}{{end -}}
 {{- $m := eq $lvl "members" -}}
 {{- if and (not $m) (ge $sel 0) -}}
-  {{- $g := dict "Path" $p "Plans" $plans "Rec" $sel "Min" $min "Checkout" $co "Signup" $su "In" $in "Cur" $cur "HasFree" $hasFree "Both" $both "AnyM" $anyM "AnyY" $anyY -}}
+  {{- $g := dict "Path" $p "Plans" $plans "Rec" $sel "Min" $min "Checkout" $co "Signup" $su "In" $in "Cur" $cur "HasFree" $hasFree "Both" $both "Iv" $iv -}}
   {{- template "kz-gate-head" (dict "G" $g "N" $sel "P" (index $plans $sel)) -}}
 {{- else -}}
   {{- template "kz-gate-basic" (dict "Path" $p "Members" $m) -}}
@@ -67,11 +83,13 @@
   {{- with $pl.yearly_months_free}}{{$mfree = atoi (printf "%v" .)}}{{end -}}
 {{- end -}}
 {{- if and $id $name -}}
-  {{- $pm := $m -}}{{$pmu := "a month" -}}{{if not $pm}}{{$pm = $y}}{{$pmu = "a year"}}{{end -}}
-  {{- $py := $y -}}{{$pyu := "a year" -}}{{if not $py}}{{$py = $m}}{{$pyu = "a month"}}{{end -}}
+  {{- /* One is the price slot shown without the toggle; Ok is false when the plan does not sell the form's interval. */ -}}
+  {{- $one := "" -}}{{$ok := true -}}
+  {{- if eq .G.Iv "year"}}{{$ok = (ne $y "")}}{{else if eq .G.Iv "month"}}{{$ok = (ne $m "")}}{{end}}{{if $free}}{{$ok = true}}{{end -}}
+  {{- if and (eq .G.Iv "month") $m}}{{$one = "month"}}{{else if $y}}{{$one = "year"}}{{else if $m}}{{$one = "month"}}{{end -}}
   {{- if not $y}}{{$ppm = ""}}{{end -}}
   {{- if not (and $m $y)}}{{$mfree = 0}}{{end -}}
-  {{- template "kz-gate-plan-row" (dict "N" .N "Id" $id "Name" $name "Free" $free "Cur" $ccy "Pm" $pm "Pmu" $pmu "Py" $py "Pyu" $pyu "Ppm" ($ppm) "MFree" $mfree "Trial" $tr "Feat" $feat "Summary" $sum "Checked" (eq .N .G.Rec) "Current" (and .G.Cur (eq $id .G.Cur)) "G" .G) -}}
+  {{- template "kz-gate-plan-row" (dict "N" .N "Id" $id "Name" $name "Free" $free "Cur" $ccy "M" $m "Y" $y "One" $one "Ok" $ok "Ppm" ($ppm) "MFree" $mfree "Trial" $tr "Feat" $feat "Summary" $sum "Checked" (eq .N .G.Rec) "Current" (and .G.Cur (eq $id .G.Cur)) "G" .G) -}}
 {{- end -}}
 {{- end}}
 
@@ -112,7 +130,7 @@
 {{if $g.Both}}<fieldset class="kz-bill"><legend class="kz-sr">Billing</legend>
 <input class="kz-bill__in" type="radio" name="interval" id="hm-kz-int-m" value="month"><label for="hm-kz-int-m">Monthly</label>
 <input class="kz-bill__in" type="radio" name="interval" id="hm-kz-int-y" value="year" checked><label for="hm-kz-int-y">Yearly</label></fieldset>
-{{else if $g.AnyY}}<input type="hidden" name="interval" value="year">{{else if $g.AnyM}}<input type="hidden" name="interval" value="month">{{end}}
+{{else if $g.Iv}}<input type="hidden" name="interval" value="{{$g.Iv}}">{{end}}
 <fieldset class="kz-plans"><legend class="kz-sr">Plans</legend>
 {{range $i, $pl := $g.Plans}}{{template "kz-gate-plan" (dict "P" $pl "N" $i "G" $g)}}{{end}}</fieldset>
 <div class="kz-gate__act">{{if $g.Checkout}}{{if not $g.In}}<label class="kz-field" for="hm-kz-gate-email"><span class="kz-sr">Your email</span><input type="email" name="email" id="hm-kz-gate-email" autocomplete="email" required placeholder="Your email"></label>{{end}}
@@ -124,9 +142,9 @@
 <p class="kz-gate__fine">Cancel any time from your account.</p></section>{{end}}
 
 {{/* kz-gate-plan-row: one plan, a label around a real radio. Both prices are printed, CSS shows one. */}}
-{{define "kz-gate-plan-row"}}{{$g := .G}}<label class="kz-plan kz-plan--{{.N}}{{if .Free}} kz-plan--free{{end}}{{if .Current}} kz-plan--cur{{end}}"><input type="radio" name="tier" value="{{.Id}}"{{if .Checked}} checked{{end}}{{if or .Current (not $g.Checkout) (and .Free (or $g.In (not $g.Signup)))}} disabled{{end}}>
-<span class="kz-plan__name">{{.Name}}</span><span class="kz-plan__price">{{if .Free}}Free{{else}}{{with .Pm}}<span class="kz-pm">{{template "kz-gate-money" (dict "Cur" $.Cur "Amt" .)}} <small>{{$.Pmu}}</small></span>{{end}}{{with .Py}}<span class="kz-py">{{template "kz-gate-money" (dict "Cur" $.Cur "Amt" .)}} <small>{{$.Pyu}}</small>{{with $.MFree}} <span class="kz-badge">{{.}} month{{if ne . 1}}s{{end}} free</span>{{end}}</span>{{end}}{{end}}</span>
-<span class="kz-plan__per">{{with .Ppm}}<span class="kz-py">{{template "kz-gate-money" (dict "Cur" $.Cur "Amt" .)}} a month, billed yearly</span> {{end}}{{with .Summary}}{{.}} {{end}}{{if .Current}}<span class="kz-badge">Your plan</span>{{else if .Trial}}<span class="kz-badge">{{.Trial}} day{{if ne .Trial 1}}s{{end}} free</span>{{end}}</span>
+{{define "kz-gate-plan-row"}}{{$g := .G}}<label class="kz-plan kz-plan--{{.N}}{{if .Free}} kz-plan--free{{end}}{{if .Current}} kz-plan--cur{{end}}"><input type="radio" name="tier" value="{{.Id}}"{{if .Checked}} checked{{end}}{{if or .Current (not .Ok) (not $g.Checkout) (and .Free (or $g.In (not $g.Signup)))}} disabled{{end}}>
+<span class="kz-plan__name">{{.Name}}</span><span class="kz-plan__price">{{if .Free}}Free{{else}}{{if or $g.Both (eq .One "month")}}{{with .M}}<span class="kz-pm">{{template "kz-gate-money" (dict "Cur" $.Cur "Amt" .)}} <small>a month</small></span>{{end}}{{end}}{{if or $g.Both (eq .One "year")}}{{with .Y}}<span class="kz-py">{{template "kz-gate-money" (dict "Cur" $.Cur "Amt" .)}} <small>a year</small>{{with $.MFree}} <span class="kz-badge">{{.}} month{{if ne . 1}}s{{end}} free</span>{{end}}</span>{{end}}{{end}}{{end}}</span>
+<span class="kz-plan__per">{{if or $g.Both (eq .One "year")}}{{with .Ppm}}<span class="kz-py">{{template "kz-gate-money" (dict "Cur" $.Cur "Amt" .)}} a month, billed yearly</span> {{end}}{{end}}{{with .Summary}}{{.}} {{end}}{{if not .Ok}}<span class="kz-badge">{{if eq .One "year"}}Yearly{{else}}Monthly{{end}} only</span> {{end}}{{if .Current}}<span class="kz-badge">Your plan</span>{{else if .Trial}}<span class="kz-badge">{{.Trial}} day{{if ne .Trial 1}}s{{end}} free</span>{{end}}</span>
 {{with .Feat}}<ul class="kz-plan__feat">{{range .}}<li>{{.}}</li>{{end}}</ul>{{end}}</label>{{end}}
 
 {{/* kz-gate-money: labelling only, no arithmetic. dict "Cur" (ISO code) "Amt" (major-unit string from core) */}}
