@@ -19,6 +19,7 @@ stock models, not the invented staff of the sample salon.
 | salon-floor.jpg | 7750124 | not recorded | https://www.pexels.com/photo/7750124/ |
 | spa-room.jpg | 6560308 | not recorded | https://www.pexels.com/photo/6560308/ |
 | team-elif.jpg | 5888075 | not recorded | https://www.pexels.com/photo/5888075/ |
+| team-jo.jpg | 7446915 | not recorded | https://www.pexels.com/photo/7446915/ |
 | team-kit.jpg | 2799605 | not recorded | https://www.pexels.com/photo/2799605/ |
 | team-mia.jpg | 8468144 | not recorded | https://www.pexels.com/photo/8468144/ |
 | team-priya.jpg | 7755251 | not recorded | https://www.pexels.com/photo/7755251/ |
