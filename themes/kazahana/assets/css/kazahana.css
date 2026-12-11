@@ -28,6 +28,7 @@
   --kz-tint: color-mix(in srgb, var(--kz-primary) 7%, var(--kz-paper));
   --kz-edge: color-mix(in srgb, var(--kz-ink) 52%, var(--kz-paper));   /* borders of controls: 3:1 on paper and surface */
   --kz-focus: var(--kz-ink);
+  --kz-link: var(--hm-text);               /* inline body links: ink with an accent underline; the accent itself in dark */
   --kz-ok: #2c6b4f;
   --kz-gold: #7a5a12;
   --kz-gold-bg: #f3ead2;
@@ -101,6 +102,7 @@
   --kz-accent-ink: #141311;
   --kz-primary: color-mix(in srgb, var(--hm-primary) 20%, #e8788a);  /* about #e36a7b for the default accent */
   --kz-primary-text: var(--kz-primary);
+  --kz-link: var(--kz-primary-text);
   --kz-ok: #7fd0a8;
   --kz-gold: #e8cd86;
   --kz-gold-bg: #2b2616;
@@ -119,6 +121,7 @@
     --kz-accent-ink: #141311;
     --kz-primary: color-mix(in srgb, var(--hm-primary) 20%, #e8788a);
     --kz-primary-text: var(--kz-primary);
+    --kz-link: var(--kz-primary-text);
     --kz-ok: #7fd0a8;
     --kz-gold: #e8cd86;
     --kz-gold-bg: #2b2616;
@@ -428,6 +431,7 @@ mark { padding: 0 .15em; border-radius: 3px; background: color-mix(in srgb, var(
 .kz-prose ul, .kz-prose ol { padding-inline-start: 1.2em; }
 .kz-prose li { margin-block-end: .35em; }
 .kz-prose li::marker { color: var(--kz-primary-text); }
+.kz-prose a:not(.hm-fn-back) { color: var(--kz-link); }
 .kz-prose a { text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--kz-primary) 55%, transparent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .kz-prose a:hover { text-decoration-color: var(--kz-primary); text-decoration-thickness: 2px; }
 .kz-prose hr { inline-size: 64px; margin: 40px auto; border: 0; border-block-start: 1px solid var(--kz-ink); }

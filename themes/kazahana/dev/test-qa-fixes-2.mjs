@@ -114,6 +114,8 @@ const checks = {
     const sub = define(T('partials/kazahana.html'), 'kz-sub'), aul = T('layouts/author.html');
     ok(/\$mail := \.Root\.Settings\.members_links/.test(sub) && /\$mail = true/.test(sub) && /\{\{if and \$mail \.Mail\}\}\{\{\$l = \.Mail\}\}/.test(sub), 'l34: kz-sub does not use its Mail wording only when the target is email');
     ok(/"Mail" \(printf "Get %s's posts by email" \$first\)/.test(aul) && /eq \$first "The"/.test(aul) && /\(not \$first\)/.test(aul), 'l34: the author button wording does not guard an empty name or a leading The');
+    const css = T('assets/css/kazahana.css');
+    ok((css.match(/--kz-link: var\(--kz-primary-text\);/g) || []).length === 2 && /--kz-link: var\(--hm-text\)/.test(css) && /\.kz-prose a:not\(\.hm-fn-back\) \{ color: var\(--kz-link\); \}/.test(css), 'l34: inline body links do not take the accent in both dark blocks');
     ok(pn > end && au > pn && cm > au, 'l34: the post order is not subscribe card < prev/next < author < comments');
   },
   l30() {
@@ -557,6 +559,23 @@ async function rendered() {
       const page = await open(ctx, '/author/tomas-reyes');
       const t = await page.evaluate(() => (document.querySelector('.kz-au__sub') || {}).textContent);
       ok(t === "Get Tomas's posts by email", `l34: the author button reads "${t}"`);
+      await ctx.close();
+    }
+    {
+      // dark: an inline body link is the accent (no other hue) and reads at AA on the page colour
+      const ctx = await browser.newContext(ctxOpts(1440, { colorScheme: 'dark' }));
+      await ctx.addInitScript(() => { try { localStorage.setItem('hm-theme', 'dark'); } catch (e) { /* storage blocked */ } });
+      const page = await open(ctx, FREE);
+      const d = await page.evaluate(() => {
+        const rgb = (v) => { const e = document.createElement('i'); e.style.color = v; document.body.append(e); const c = getComputedStyle(e).color; e.remove(); return c; };
+        const lum = (c) => { const n = c.match(/-?[\d.]+/g).map(Number); const f = c.startsWith('color(') ? n.slice(0, 3).map((x) => x) : n.slice(0, 3).map((x) => x / 255); const l = f.map((x) => (x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4)); return 0.2126 * l[0] + 0.7152 * l[1] + 0.0722 * l[2]; };
+        document.querySelector('.kz-prose p').insertAdjacentHTML('beforeend', ' <a id="kz-t-link" href="/about">link</a>');
+        const a = getComputedStyle(document.getElementById('kz-t-link')).color, bg = getComputedStyle(document.body).backgroundColor;
+        const accent = rgb(getComputedStyle(document.documentElement).getPropertyValue('--kz-primary-text'));
+        const [x, y] = [lum(a), lum(bg)];
+        return { a, accent, theme: document.documentElement.dataset.theme, ratio: (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05) };
+      });
+      ok(d.theme === 'dark' && d.a === d.accent && d.ratio >= 4.5, `l34: dark inline link ${JSON.stringify(d)}`);
       await ctx.close();
     }
   }
