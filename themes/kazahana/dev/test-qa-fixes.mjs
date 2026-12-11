@@ -41,8 +41,8 @@ const checks = {
     }
   },
   version() {
-    ok(JSON.parse(T('theme.json')).version === '1.3.0', 'version: theme.json is not 1.3.0');
-    ok(/^## (.+)$/m.exec(T('CHANGELOG.md'))?.[1] === '1.3.0', 'version: CHANGELOG first entry is not ## 1.3.0');
+    ok(JSON.parse(T('theme.json')).version === '1.3.1', 'version: theme.json is not 1.3.1');
+    ok(/^## (.+)$/m.exec(T('CHANGELOG.md'))?.[1] === '1.3.1', 'version: CHANGELOG first entry is not ## 1.3.1');
   },
 };
 for (const n of want) { if (!checks[n]) { console.error('unknown check ' + n); process.exit(2); } checks[n](); }

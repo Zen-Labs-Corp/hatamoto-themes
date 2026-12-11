@@ -27,7 +27,7 @@ page keeps rendering.
 - Single posts with a byline, a full-width cover, a 680 px column, a red drop cap (optional), an author card, related posts and an older/newer pair.
 - Margin notes: footnotes sit in the margin on wide screens and open on a tap on small ones. Without JavaScript the numbered list at the end of the post is used.
 - Styles for the editor's footnotes, pull quotes, galleries, tables, audio and file blocks, and Paid, Members and Free marks. A post with no credited person is signed with the site name.
-- For a members plugin: the cut and the gate card, and the sign-up, sign-in, welcome, account and pricing sections in the theme's type and colours.
+- For a members plugin: the cut and the gate card, and the sign-up, sign-in, welcome, account and pricing sections in the theme's type and colours. When the plugin sends its plans, the gate card is a plan picker (Monthly or Yearly, one row per plan, the email field and one button) that works without JavaScript; without plan data it is the plain card with See plans or Join free.
 - Episodes: a numbered episode list and an episode page with season, number, length, a native audio player (only when the episode has audio) and the transcript in a disclosure.
 - Author pages with a photo or an initial, and the post archive grouped by month with a jump list.
 - Light and dark. JavaScript is used for the colour toggle, the margin notes and the signed-in header; everything works without it.
@@ -45,6 +45,7 @@ page keeps rendering.
 | Dateline (`header_dateline`) | on/off | on | The issue line under the site name: the post count, the date of the latest post and the site tagline. |
 | Sign in and account links (`members_links`) | on/off | off | Sign in next to Subscribe, and Sign in and Account in the menu and footer. Subscribe then goes to `/subscribe`. Turn on when a members plugin serves `/signin`, `/account` and `/subscribe`. |
 | Signed-in reader in the header (`members_session`) | on/off | on | With Sign in and account links on, a signed-in reader sees their name and Account, Saved posts and Sign out. Needs a members plugin that answers `/p/members/session`. |
+| Price line under the sign-up field (`rail_price_line`) | text | empty | A short line under the email field of the about card, for example "Free. Pro is 90 EUR a year:", followed by a link to `/subscribe`. Shown only with Sign in and account links on. Empty hides it. |
 | Colour mode (`color_mode`) | `light`, `dark`, `auto` | `auto` | What a first visit shows; `auto` follows the system. Visitors can still switch with the header toggle. |
 | Spacing (`density`) | `comfortable`, `compact` | `comfortable` | `compact` tightens the space between sections. |
 
@@ -61,8 +62,10 @@ strip when you set it to Start here). It is empty until you add items.
 The Subscribe button in the header, the subscribe block on the front page, and the about card
 all lead to the same place: the site's own header button (Site settings) when it is set,
 then `/subscribe` when Sign in and account links is on, otherwise the feed at `/feed.xml`.
-The theme prints no sign-up form. With a members plugin, add its sign-up section to any
-page and the theme styles it.
+With Sign in and account links on, the about card in the side column of the front page has an
+email field that posts to `/p/members/signup`, so it needs a members plugin that serves it. Without
+that setting the card has the Subscribe button. To put a sign-up form on other pages, add the
+members plugin's sign-up section and the theme styles it.
 
 ## Develop
 
