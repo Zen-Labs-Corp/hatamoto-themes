@@ -3,7 +3,9 @@
 Each folder holds `seed.json`, the sample content `scripts/dev-site.sh` puts on a
 fresh local site so a theme is designed and checked against realistic pages. A
 theme picks its type in `themes/<name>/dev/site-type`; `themes/<name>/dev/seed.json`,
-when present, replaces the type's seed for that theme.
+when present, replaces the type's seed for that theme. `DEV_SITE_SEED=<file>
+scripts/dev-site.sh <type> ...` seeds that file instead of either default; its
+media resolve next to it and in `site-types/<type>`.
 
 | Type | The sample site | Pages it exercises |
 |---|---|---|
@@ -14,7 +16,7 @@ when present, replaces the type's seed for that theme.
 | `landing` | a SaaS product | one long page: hero, logos, bento features, steps, stats, pricing, FAQ, CTA |
 | `restaurant` | a harbour osteria | `menu`, `experience` and `space` types at `/menu/{slug}`, `/experiences/{slug}` and `/private-dining/{slug}` (the table-booking contract's menu, experience and space schemas merged over `like: post`, no archives: the pages own `/menu`, `/experiences`, `/private-dining`), 4 menus with diet tags, allergens, a sold-out dish and a dated menu, 2 experiences, 2 private spaces, the kit's 12 content pages and a `table-booking-page` type (`like: page`) with placeholders at `/reserve`, `/my-reservation`, `/gift-cards`, `/gift-cards/balance` (the plugin replaces them), news; generated images |
 | `hotel` | a 22-room courtyard hotel | room and offer types at `/rooms` and `/offers`, photo-led home, good-to-know facts, reviews, location, FAQ, policies; photos from Pexels (free to use, see `hotel/media/CREDITS.md`); the seeded room and offer schemas are the kit's contract fields merged over `like: post`, so they also carry post's fields and the archive path |
-| `publisher` | an independent publication on coffee roasting | 12 posts in 3 categories with free, members-only and paid posts (one cut each), an `episode` type at `/podcast` (the contract's schema merged over `like: post`, no audio), three authors, about, start here, recommendations |
+| `publisher` | an independent publication on coffee roasting | 12 posts in 3 categories over four months, with free, members-only and paid posts (one cut each), a lead post with footnotes, a pull quote and a wide table, an `episode` type at `/podcast` (the contract's schema merged over `like: post`, no audio), three on-team authors with monograms, the `start` menu with six picks, about, start here, authors, subscribe, sign in, account and recommendations, the kazahana settings and a header button; photos with credits in `publisher/media/CREDITS.md` |
 | `realty` | an independent estate and letting agency | `listing`, `agent` and `area` types at `/properties` (detail `/property/{slug}`), `/team` and `/areas` (the contract's schemas merged over `like: post`): 14 homes for sale and to rent (available, reduced, under offer, sold STC, let agreed, sold, let) with galleries, floorplans and agent and area links, 3 agents, 3 area guides; synthetic images generated for this repository (see `realty/media/CREDITS.md`) |
 | `studio` | a two-room reformer pilates and yoga studio | `class` and `instructor` types at `/classes` and `/team` (the contract's schemas merged over `like: post`, plus the `class-booking-page` type), pages at the kit's 17 slugs incl. schedule, pricing, new here, book, sign in, account (plain pages: the plugin's sections appear once it is installed), waiver and policies; generated images (see `studio/media/CREDITS.md`) |
 | `retail` | a small homeware and larder shop with one street shop | a `product` content type at `/products` with its archive at `/shop` (the cart contract's fields merged over `like: page`), 16 products in 4 categories with variants, a pickup-only and an age-confirm product, category archive, cart, checkout and order pages with the fallback text the plugin replaces, visit us, delivery, legal templates |
@@ -24,8 +26,12 @@ when present, replaces the type's seed for that theme.
 
 ```jsonc
 {
-  "owner": {"email": "...", "name": "...", "password": "..."},   // the sign-in --serve prints
-  "site": {"name": "...", "tagline": "...", "colour": "#1f5f8b"}, // setup wizard + primary colour
+  "owner": {"email": "...", "name": "...", "password": "...",    // the sign-in --serve prints
+            "job_title": "...", "short_bio": "...", "bio": "...", // optional: the owner's own author profile
+            "on_team": true, "photo": ""},                       // "photo": "" = monogram instead of the generated
+                                                                 // avatar; the admin asks for a photo at the next sign-in
+  "site": {"name": "...", "tagline": "...", "colour": "#1f5f8b", // setup wizard + primary colour
+           "header_button": {"text": "Subscribe", "url": "/subscribe"}}, // optional: Settings > Theme header button
   "media": [                                                   // generated PNGs, uploaded to the library;
     {"name": "hero.png", "w": 1600, "h": 1000,                 // "{{media:hero.png}}" anywhere below
      "colours": ["#a", "#b", "#c"], "style": "arcs"},          // becomes its URL. style: arcs, dots,
@@ -39,7 +45,8 @@ when present, replaces the type's seed for that theme.
   ],
   "categories": [{"slug": "news", "name": "News"}],
   "people": [{"name": "...", "slug": "...", "job_title": "...",  // optional: author profiles that are not
-              "short_bio": "...", "photo": "{{media:x.png}}"}],  // users (/author/<slug>); entries take "byline": "<slug>"
+              "short_bio": "...", "photo": "{{media:x.png}}",    // users (/author/<slug>); entries take "byline": "<slug>";
+              "on_team": true}],                                 // on_team (true or false) feeds a theme's team rail
   "pages": [
     {"home": true, "name": "Home", "sections": [               // the homepage
       {"id": "hero", "type": "hero", "content": {...}}         // any section of the built-in library;
@@ -83,5 +90,6 @@ name of a real town, as `realty` does, it is only a fictional setting. Images
 are generated, or committed: photos for `hotel` (credits in
 `hotel/media/CREDITS.md`), synthetic illustrations for `realty`
 (`realty/media/CREDITS.md`), generated images for `studio`
-(`studio/media/CREDITS.md`) and `restaurant` (no files) and photos for `salon`
-(`salon/media/CREDITS.md`); nothing is fetched at seed time.
+(`studio/media/CREDITS.md`), `restaurant` (no files), photos for `salon`
+(`salon/media/CREDITS.md`) and photos for `publisher`
+(`publisher/media/CREDITS.md`); nothing is fetched at seed time.

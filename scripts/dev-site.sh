@@ -22,14 +22,16 @@
 #
 # Env: HATAMOTO_BIN (default: hatamoto on PATH), PG_BIN (dir with initdb and
 # pg_ctl; default: initdb on PATH, else the newest /usr/lib/postgresql/*/bin),
-# CHROME (default /usr/bin/google-chrome), KEEP=1 keeps the work dir.
+# CHROME (default /usr/bin/google-chrome), KEEP=1 keeps the work dir,
+# DEV_SITE_SEED (a seed file that replaces both default seeds; its media still
+# resolve next to it and in site-types/<type>).
 # Everything runs on 127.0.0.1 in a temporary directory; nothing leaves the
 # machine (update checks and the registry are switched off).
 set -Eeuo pipefail
 ROOT=$(git -C "$(dirname "${BASH_SOURCE[0]}")" rev-parse --show-toplevel)
 die() { echo "dev-site: $*" >&2; exit 2; }
 
-type=${1:-}; [ -n "$type" ] || { sed -n '2,27p' "$0"; exit 64; }; shift
+type=${1:-}; [ -n "$type" ] || { sed -n '2,29p' "$0"; exit 64; }; shift
 theme="" serve=0 shots="" screenshot=0
 while [ $# -gt 0 ]; do
   case "$1" in
@@ -46,6 +48,12 @@ seed=$ROOT/site-types/$type/seed.json
 if [ -n "$theme" ]; then
   [ -f "$ROOT/$theme/theme.json" ] || die "$theme/theme.json not found"
   [ -f "$ROOT/$theme/dev/seed.json" ] && seed=$ROOT/$theme/dev/seed.json
+fi
+# DEV_SITE_SEED=<file> wins over both (e.g. a site type's seed on a theme that ships its own dev seed).
+if [ -n "${DEV_SITE_SEED:-}" ]; then
+  [ -f "$DEV_SITE_SEED" ] || die "DEV_SITE_SEED $DEV_SITE_SEED not found"
+  seed=$(readlink -f "$DEV_SITE_SEED")
+  echo "dev-site: seed $seed (DEV_SITE_SEED)"
 fi
 ((screenshot == 0)) || [ -n "$theme" ] || die "--screenshot needs a theme"
 
