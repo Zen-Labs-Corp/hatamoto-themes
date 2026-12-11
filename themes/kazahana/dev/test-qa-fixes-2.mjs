@@ -107,6 +107,7 @@ const checks = {
     const end = sg.indexOf('<aside class="kz-end"'), pn = sg.indexOf('<nav class="kz-pn"'), au = sg.indexOf('<aside class="kz-author"'), cm = sg.indexOf('{{template "kz-comments" .}}');
     ok(end > 0 && /\{\{if \$post\}\}<aside class="kz-end"/.test(sg) && /template "kz-sub-title" dict "Root" \$/.test(sg.slice(end, end + 300)) && /template "kz-sub" dict "Root" \$/.test(sg.slice(end, end + 600)), 'l34: single.html has no end-of-post subscribe card on posts using kz-sub-title and kz-sub');
     ok(!/\.kz-pop ol \{[^}]*overflow-x/.test(T('assets/css/kazahana.css')), 'l34: Most read is still a scroller');
+    ok(/members_pricing \{[^}]*grid-row: 1 \/ span 6;[^}]*border-block-start: 0/.test(T('assets/css/publisher.css')), 'l34: the pricing column in the two-column grid keeps the section rule');
     ok(pn > end && au > pn && cm > au, 'l34: the post order is not subscribe card < prev/next < author < comments');
   },
   l30() {
@@ -506,6 +507,19 @@ async function rendered() {
         return { n: li.length, stacked: li.every((r, i) => !i || r.top >= li[i - 1].bottom - 1), left: Math.min(...li.map((r) => r.left)), right: Math.max(...li.map((r) => r.right)), scroll: ol.scrollWidth > ol.clientWidth };
       });
       ok(m.n >= 2 && m.stacked && !m.scroll && m.right <= 390, `l34 @390: Most read is not a plain vertical list ${JSON.stringify(m)}`);
+      await ctx.close();
+    }
+    {
+      // the subscribe page with the plans panel (the plugin's markup, from the fixture): no rule above the right column
+      const fx = readFileSync(new URL('./publisher-fixture.html', import.meta.url), 'utf8');
+      const ctx = await browser.newContext(ctxOpts(1440));
+      const page = await open(ctx, '/subscribe');
+      const bt = await page.evaluate(([html]) => {
+        const t = new DOMParser().parseFromString(html, 'text/html').getElementById('pricing');
+        document.querySelector('main').insertAdjacentHTML('beforeend', t.innerHTML);
+        return getComputedStyle(document.querySelector('.hm-section--members_pricing')).borderTopWidth;
+      }, [fx]);
+      ok(bt === '0px', `l34 @1440: a ${bt} rule sits above the plans column`);
       await ctx.close();
     }
   }
