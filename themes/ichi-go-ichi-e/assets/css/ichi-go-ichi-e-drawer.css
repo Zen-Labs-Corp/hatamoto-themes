@@ -1,0 +1,36 @@
+/* The cart drawer and the header cart count (theme markup built by ichi-go-ichi-e-drawer.js). */
+
+.ig-cartbtn { position: relative; }
+.ig-header .ig-cartbtn .ig-count { position: absolute; inset-block-start: 4px; inset-inline-end: 0; margin: 0; }
+@media (min-width: 1081px) { .ig-cartbtn { display: none; } }
+.ig-header .ig-count { display: inline-grid; place-items: center; min-inline-size: 1.25rem; block-size: 1.25rem; margin-inline-start: 6px; min-block-size: 0; padding: 0 4px; border: 0; border-radius: var(--hm-radius-sm); background: var(--hm-text); color: var(--hm-bg); font: 600 var(--ig-t13)/1 var(--hm-font); text-decoration: none; font-variant-numeric: tabular-nums; }
+.ig-header .ig-count[hidden] { display: none; }
+
+.ig-drawer { box-sizing: border-box; inline-size: min(100%, 460px); max-inline-size: 100%; block-size: 100%; max-block-size: 100%; margin: 0 0 0 auto; padding: 0; border: 0; border-inline-start: 1px solid var(--hm-text); background: var(--ig-paper-3); color: var(--hm-text); }
+.ig-drawer[open] { display: flex; flex-direction: column; }
+.ig-drawer::backdrop { background: color-mix(in srgb, var(--hm-text) 40%, transparent); }
+.ig-drawer__head { display: flex; align-items: baseline; gap: 12px; padding: 14px 16px 14px 28px; border-block-end: 1px solid var(--ig-rule); }
+.ig-drawer__head h2 { margin: 0; font: 400 var(--ig-t28)/1.2 var(--hm-font-heading); }
+.ig-drawer__count { color: var(--ig-ink-2); font-size: var(--ig-t15); }
+.ig-drawer__close { align-self: center; margin-inline-start: auto; }
+.ig-drawer :is(a, button):focus-visible { outline: 2px solid var(--hm-primary); outline-offset: 2px; }
+.ig-drawer__body { display: flex; flex-direction: column; flex: 1; min-block-size: 0; }
+.ig-drawer__lines { flex: 1; min-block-size: 0; margin: 0; padding: 0 28px; overflow-y: auto; list-style: none; }
+.ig-drawer__line { padding-block: 18px; border-block-end: 1px solid var(--ig-rule); }
+.ig-drawer__ticket { display: flex; align-items: baseline; gap: 8px; margin: 0; font-size: var(--ig-t17); font-variant-numeric: tabular-nums; }
+.ig-drawer__name { min-inline-size: 0; overflow-wrap: anywhere; }
+.ig-drawer__dots { flex: 1; min-inline-size: 1rem; border-block-end: 1px dotted var(--ig-ink-2); }
+.ig-drawer__price { white-space: nowrap; }
+.ig-drawer__meta { margin: 4px 0 0; color: var(--ig-ink-2); font-size: var(--ig-t13); }
+.ig-drawer__empty { margin: 0; padding: 28px; color: var(--ig-ink-2); }
+.ig-drawer__foot { display: grid; gap: 12px; padding: 16px 28px 24px; border-block-start: 1px solid var(--hm-text); }
+.ig-drawer__sum { font-weight: 600; }
+.ig-drawer__note { margin: 0; font: italic 400 var(--ig-t15)/1.45 var(--ig-note-font); color: var(--ig-ink-2); }
+.ig-drawer__go { display: flex; align-items: center; justify-content: center; min-block-size: 52px; border: 1px solid var(--hm-text); border-radius: var(--hm-radius-sm); background: var(--hm-text); color: var(--hm-bg); font: 500 var(--ig-t15)/1 var(--hm-font); text-decoration: none; }
+.ig-drawer__go:hover { border-color: var(--hm-primary); background: var(--hm-primary); }
+.ig-drawer__view { display: flex; align-items: center; justify-content: center; min-block-size: 44px; color: var(--hm-primary); font-size: var(--ig-t15); text-underline-offset: .2em; }
+@media (max-width: 760px) {
+  .ig-drawer__head { padding-inline-start: 20px; }
+  .ig-drawer__lines { padding-inline: 20px; }
+  .ig-drawer__foot { padding-inline: 20px; }
+}
