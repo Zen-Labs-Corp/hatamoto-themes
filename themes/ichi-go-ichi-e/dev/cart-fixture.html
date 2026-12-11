@@ -254,6 +254,46 @@
 </div>
 </template>
 
+<template id="buy-opt-pairs">
+<div class="ig-product__buy">
+<section class="hm-section hm-section--cart_buy">
+<div class="cart cart-buy">
+  <form method="post" action="/p/cart/add">
+    <input type="hidden" name="entry" value="42">
+    <fieldset class="cart-opt">
+      <div class="cart-opt__group">
+        <span>Colour</span>
+        <label class="cart-opt__value"><input type="radio" name="o1" value="Red" checked> Red</label>
+        <label class="cart-opt__value is-unavailable"><input type="radio" name="o1" value="Blue" disabled> Blue</label>
+      </div>
+      <div class="cart-opt__group">
+        <span>Size</span>
+        <label class="cart-opt__value"><input type="radio" name="o2" value="S"> S</label>
+        <label class="cart-opt__value"><input type="radio" name="o2" value="M" checked> M</label>
+        <label class="cart-opt__value is-unavailable"><input type="radio" name="o2" value="L" disabled> L</label>
+      </div>
+    </fieldset>
+    <table class="cart-pairs">
+      <tr><th>Red, XS</th><td>£20.00</td></tr>
+      <tr><th>Red, S</th><td>£21.00</td></tr>
+      <tr><th>Red, M</th><td>£22.00</td></tr>
+      <tr><th>Red, L</th><td>£23.00</td></tr>
+      <tr><th>Blue, XS</th><td>£24.00</td></tr>
+      <tr><th>Blue, S</th><td>£25.00</td></tr>
+      <tr><th>Blue, M</th><td>£26.00</td></tr>
+      <tr><th>Blue, L</th><td>£27.00</td></tr>
+      <tr><th>Green, XS</th><td>£28.00</td></tr>
+      <tr><th>Green, S</th><td>£29.00</td></tr>
+      <tr><th>Green, M</th><td>£30.00</td></tr>
+      <tr><th>Green, L</th><td>£31.00</td></tr>
+    </table>
+    <button class="cart-button cart-buy__add" type="submit">Add to cart</button>
+  </form>
+</div>
+</section>
+</div>
+</template>
+
 <template id="buy-alert">
 <div class="ig-product__buy">
 <section class="hm-section hm-section--cart_buy">

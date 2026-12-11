@@ -33,6 +33,7 @@ const hosts = {
   'order-pending': ['/order', 'main', '', 'a'],
   withdraw: ['/order', 'main', '', '.cart-button'],
   'buy-opt': [product, '.ig-product__summary', 'after', '.cart-opt__value input:checked'],
+  'buy-opt-pairs': [product, '.ig-product__summary', 'after', '.cart-opt__value input:checked'],
   'buy-alert': [product, '.ig-product__summary', 'after', '.cart-alert input[type=email]'],
   'lines-code': ['/cart', 'main', '', '.cart-code input[name=code]'],
   'checkout-email': ['/checkout', 'main', '', '.cart-email input'],
@@ -84,6 +85,10 @@ for (const mode of ['light', 'dark']) {
         if (edges && edges[0] !== edges[1]) problems.push(`${where}: side padding ${edges[0]}px, header ${edges[1]}px`);
       }
       if (w === 390 && (await page.evaluate(() => document.documentElement.scrollWidth)) > 391) problems.push(`${where}: horizontal overflow`);
+      if (w === 390 && id.startsWith('buy-')) {
+        const h = await page.evaluate(() => document.querySelector('.ig-product__buy').getBoundingClientRect().height);
+        if (h > 450) problems.push(`${where}: pinned buy bar is ${Math.round(h)}px of 900`);
+      }
       if (AXE) {
         await page.evaluate(AXE);
         const v = await page.evaluate(async () => (await axe.run(document, { resultTypes: ['violations'] })).violations
