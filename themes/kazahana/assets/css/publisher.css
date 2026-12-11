@@ -142,10 +142,15 @@
   .kz-plan__per { grid-column: 2 / 4; margin-block-start: 4px; }
   .kz-plan__feat { display: none; grid-column: 2 / 4; }
   .kz-plan:has(input:checked) .kz-plan__feat { display: block; }
-  .kz-gate--picker .kz-gate__act { grid-template-columns: 1fr; position: sticky; inset-block-end: 0; z-index: 5; margin-inline: -18px; padding: 12px 18px calc(12px + env(safe-area-inset-bottom)); background: var(--kz-paper); border-block-start: 1px solid var(--kz-hair-2); }
+  .kz-gate--picker .kz-gate__act { grid-template-columns: 1fr; margin-inline: -18px; padding: 12px 18px calc(12px + env(safe-area-inset-bottom)); background: var(--kz-paper); border-block-start: 1px solid var(--kz-hair-2); }
   .kz-gate--picker .kz-gate__act .kz-btn { grid-column: 1; }
   body:has(.kz-picker) .kz-mbar { display: none; }
   body:has(.kz-picker) { padding-block-end: 0; }
+}
+/* the action row sticks only when the viewport is tall enough to leave room for the plans (zoom, landscape: it scrolls with the page); scroll-padding keeps a focused radio or field clear of it */
+@media (max-width: 719px) and (min-height: 561px) {
+  html:has(.kz-picker) { scroll-padding-block-end: 13rem; }
+  .kz-gate--picker .kz-gate__act { position: sticky; inset-block-end: 0; z-index: 5; }
 }
 
 /* a photo avatar in the author box */

@@ -82,6 +82,16 @@ const start = lines.findIndex((l) => l.includes('CONTRACT region start')), end =
 ok(start >= 0 && end > start, 'contract: region markers missing');
 lines.forEach((l, i) => { if (/\.Content\.|\.P\./.test(l) && (i < start || i > end)) fails.push(`contract: line ${i + 1} reads core data outside the CONTRACT region`); });
 
+// the sticky action row (<= 719px): only on tall viewports, and focus is scrolled clear of it
+{
+  const css = readFileSync(here('../assets/css/publisher.css'), 'utf8');
+  const blocks = css.split('@media ').slice(1);
+  const sticky = blocks.filter((b) => /kz-gate__act[^{]*\{[^}]*position:\s*sticky/.test(b));
+  ok(sticky.length === 1 && /^\(max-width: 719px\) and \(min-height: \d+px\)/.test(sticky[0]), 'css: sticky action row not limited to tall viewports');
+  ok(sticky.length === 1 && /scroll-padding-block-end:\s*\d/.test(sticky[0]), 'css: no scroll-padding-block-end next to the sticky row');
+  ok(!/kz-gate__act[^{]*\{[^}]*position:\s*sticky/.test(css.split('@media ')[0] + blocks.filter((b) => !/min-height/.test(b.split('{')[0])).join('')), 'css: sticky action row outside the tall-viewport media query');
+}
+
 rmSync(out, { recursive: true, force: true });
 if (fails.length) { console.error(fails.join('\n')); process.exit(1); }
 console.log('ok   test-gate-picker');
