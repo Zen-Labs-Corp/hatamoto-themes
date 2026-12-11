@@ -33,3 +33,7 @@
 {{with $a.specialties}}<ul class="km-tags km-mono">{{range $i, $s := .}}{{if lt $i 3}}<li>{{$s}}</li>{{end}}{{end}}</ul>{{end}}</a>{{end}}
 {{/* A photo in a 1.5px ink frame, square, never text on it. Args: Image, Alt, Ratio ("32" | "45" | "169"), CapL, CapR (optional mono caption strip), Eager (bool). Prints nothing without an image. */}}
 {{define "km-frame"}}{{with .Image}}{{with imgsrc .}}<figure class="km-frame km-frame--{{default "32" $.Ratio}}"><div class="km-frame__im"><img src="{{.}}" alt="{{$.Alt}}"{{if not $.Eager}} loading="lazy"{{end}} width="800" height="{{if eq (printf "%v" $.Ratio) "45"}}1000{{else if eq (printf "%v" $.Ratio) "169"}}450{{else}}533{{end}}"></div>{{if or $.CapL $.CapR}}<figcaption class="km-frame__cap km-cap"><span>{{$.CapL}}</span><span>{{$.CapR}}</span></figcaption>{{end}}</figure>{{end}}{{end}}{{end}}
+{{/* A person profile card for "Taught by": 160px framed portrait, name, role, up to three tags, link. Args: Item. */}}
+{{define "km-person-pc"}}{{$a := .Item.Attrs}}<a class="km-pc" href="{{.Item.URL}}">{{template "km-portrait" dict "Image" (default .Item.Image $a.photo) "Title" .Item.Title}}
+<div class="km-pc__text"><h3 class="km-pc__name km-cond">{{.Item.Title}}</h3>{{with $a.role}}<span class="km-pc__role">{{.}}</span>{{end}}
+{{with $a.specialties}}<ul class="km-tags km-mono">{{range $i, $s := .}}{{if lt $i 3}}<li>{{$s}}</li>{{end}}{{end}}</ul>{{end}}<span class="km-pc__go km-mono">Profile &rarr;</span></div></a>{{end}}
