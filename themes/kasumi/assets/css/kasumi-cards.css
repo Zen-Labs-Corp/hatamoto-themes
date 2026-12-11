@@ -16,11 +16,33 @@
 .km-card__meta { display: flex; flex-wrap: wrap; gap: .25rem 1rem; margin: 0; padding: 0; list-style: none; color: var(--km-muted); font-size: var(--km-fs-sm); }
 .km-card__text { margin: 0; color: var(--km-muted); font-size: var(--km-fs-sm); }
 
-/* intensity: three bars filled up to the level, the words always printed */
-.km-meter { display: flex; align-items: center; gap: .3rem; margin: 0; font-size: var(--km-fs-sm); color: var(--km-muted); }
-.km-meter > span[aria-hidden] { inline-size: 1.1rem; block-size: .45rem; border-radius: var(--km-pill); background: var(--km-line); }
-.km-meter[data-km-level="1"] > span:nth-child(-n+1), .km-meter[data-km-level="2"] > span:nth-child(-n+2), .km-meter[data-km-level="3"] > span:nth-child(-n+3) { background: var(--km-primary-ink); }
+/* intensity: three square bars filled up to the level, the words always printed */
+.km-meter { display: flex; align-items: center; gap: 4px; margin: 0; font-size: var(--km-fs-sm); color: var(--km-muted); }
+.km-meter > span[aria-hidden] { inline-size: 22px; block-size: 8px; border: var(--km-rule-w) solid var(--km-rule); border-radius: 0; background: none; }
+.km-meter[data-km-level="1"] > span:nth-child(-n+1), .km-meter[data-km-level="2"] > span:nth-child(-n+2), .km-meter[data-km-level="3"] > span:nth-child(-n+3) { background: var(--hm-text); }
 .km-meter__text { margin-inline-start: .4rem; }
+
+/* tint: the category's place among the site's categories picks one of three soft colours (text stays --hm-text) */
+[data-km-tint="0"] { background: var(--km-tint-0); }
+[data-km-tint="1"] { background: var(--km-tint-1); }
+[data-km-tint="2"] { background: var(--km-tint-2); }
+
+/* class index rows */
+.km-rows { border-block-start: var(--km-rule-w) solid var(--km-rule); }
+.km-row { display: grid; grid-template-columns: 64px 1.2fr 110px 160px 1.6fr 40px; gap: 24px; align-items: center; padding: 22px 0; border-block-end: 1px solid var(--km-line); color: inherit; text-decoration: none; }
+.km-row:hover { background: var(--km-band); }
+.km-row__no { color: var(--km-muted); }
+.km-row__name { display: grid; justify-items: start; gap: 6px; min-inline-size: 0; }
+.km-tag { padding: 2px 8px; border: 1px solid var(--km-rule); color: var(--hm-text); }
+.km-row__title { margin: 0; font-variation-settings: "wdth" 62; font-weight: 800; text-transform: uppercase; line-height: .9; letter-spacing: -.01em; font-size: 2.125rem; }
+.km-row__lvl { display: grid; gap: 6px; }
+.km-row__text { color: var(--km-muted); font-size: .9375rem; }
+.km-row__go { font-family: var(--km-mono); text-align: end; }
+@media (max-width: 900px) {
+  .km-row { grid-template-columns: 40px 1fr; gap: 6px 14px; }
+  .km-row > :nth-child(n+3) { grid-column: 2; }
+  .km-row__go { display: none; }
+}
 
 /* D8: no empty cell after the last card or feature */
 .km-body .hm-features--cols-3 .hm-features__item:last-child:nth-child(3n+1) { grid-column: 1 / -1; }
