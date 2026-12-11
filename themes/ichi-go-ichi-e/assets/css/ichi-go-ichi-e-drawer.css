@@ -34,3 +34,8 @@
   .ig-drawer__lines { padding-inline: 20px; }
   .ig-drawer__foot { padding-inline: 20px; }
 }
+/* short screens (landscape phones, 400% zoom): the lines and the foot scroll together, so the lines are never squeezed out */
+@media (max-height: 600px) {
+  .ig-drawer__body { overflow-y: auto; }
+  .ig-drawer__lines { flex: none; overflow-y: visible; }
+}
