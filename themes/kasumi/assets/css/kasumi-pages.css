@@ -164,11 +164,11 @@
 .km-body .km-page > .hm-section--hero:first-of-type .hm-hero__subheadline { grid-column: 2; grid-row: 2; font-size: var(--km-fs-lede); line-height: 1.4; margin: 0 0 18px; }
 .km-body .km-page > .hm-section--hero:first-of-type .hm-hero__actions { grid-column: 2; grid-row: 3; justify-content: flex-start; }
 .km-body .km-page > .hm-section--hero:first-of-type .hm-hero__media { margin-block-start: 28px; }
-/* a content block that repeats the page name is the page head too (kit pages) */
+/* a first content block that repeats the page name (kit pages): the page head above is the h1, so the repeated headline (an h2) is not drawn on the site; the editor still shows it */
 .km-body .km-page--content-head > .hm-section--content:first-of-type { padding-block: 28px 0; border-block-end: 0; }
+:root:not([data-hm-preview]) .km-page--content-head > .hm-section--content:first-of-type .hm-content__headline { display: none; }
 @media (max-width: 900px) {
   .km-phead__grid, .km-body .km-page > .hm-section--hero:first-of-type .hm-hero__body { grid-template-columns: 1fr; gap: 20px; }
-:root:not([data-hm-preview]) .km-page--content-head > .hm-section--content:first-of-type .hm-content__headline { display: none; }
   .km-body .km-page > .hm-section--hero:first-of-type .hm-hero__headline, .km-body .km-page > .hm-section--hero:first-of-type .hm-hero__subheadline, .km-body .km-page > .hm-section--hero:first-of-type .hm-hero__actions { grid-column: 1; grid-row: auto; }
   .km-phead__title, .km-body .km-page > .hm-section--hero:first-of-type .hm-hero__headline { font-size: clamp(3.5rem, 17vw, 6rem); }
 }
@@ -186,3 +186,14 @@
 /* core section wrappers run the full measure; the card variant of contact_info is drawn by its rows */
 .km-body :is(.hm-process, .hm-contact-info, .hm-pricing) { max-inline-size: none; text-align: start; }
 .km-body .hm-contact-info { padding: 0; border: 0; border-radius: 0; background: none; }
+
+/* ---- visit page (contact details beside the framed photo): one small label instead of a second giant head, and a mono label on every row.
+   The row labels are drawn here, in English. ---- */
+.km-body .km-page > .hm-section--contact_info:has(+ .hm-section--overview) .hm-contact-info__heading { margin: 0 0 var(--km-s3); color: var(--km-muted); font-family: var(--km-mono); font-size: var(--km-fs-label); font-variation-settings: normal; font-weight: 500; letter-spacing: .08em; line-height: 1.4; text-transform: uppercase; }
+.km-body .km-page > .hm-section--contact_info:has(+ .hm-section--overview) :is(.hm-contact-info__address, .hm-contact-info__channels > li, .hm-contact-info__hours-row) { display: grid; grid-template-columns: var(--km-vlabel, 7rem) minmax(0, 1fr); column-gap: 16px; align-items: baseline; max-inline-size: none; }
+.km-body .km-page > .hm-section--contact_info:has(+ .hm-section--overview) :is(.hm-contact-info__address, .hm-contact-info__channels > li)::before { color: var(--km-muted); font-family: var(--km-mono); font-size: var(--km-fs-label); letter-spacing: .08em; text-transform: uppercase; }
+.km-body .km-page > .hm-section--contact_info:has(+ .hm-section--overview) .hm-contact-info__address::before { content: "Address"; }
+.km-body .km-page > .hm-section--contact_info:has(+ .hm-section--overview) .hm-contact-info__address > .hm-contact-info__line { grid-column: 2; }
+.km-body .km-page > .hm-section--contact_info:has(+ .hm-section--overview) .hm-contact-info__channels > li:has(.hm-contact-info__phone)::before { content: "Phone"; }
+.km-body .km-page > .hm-section--contact_info:has(+ .hm-section--overview) .hm-contact-info__channels > li:has(.hm-contact-info__email)::before { content: "Email"; }
+@media (min-width: 900px) { .km-body .km-page > .hm-section--contact_info:has(+ .hm-section--overview) { --km-vlabel: 11rem; } }
