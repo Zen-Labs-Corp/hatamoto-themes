@@ -12,7 +12,7 @@ when present, replaces the type's seed for that theme.
 | `portfolio` | a graphic designer | a `project` content type at `/work`, case studies with images, about, contact |
 | `docs` | a CLI tool's documentation | a `doc` content type at `/docs` with nested paths, group labels in the sidebar, callouts, titled code, big tables, a page without headings, a changelog |
 | `landing` | a SaaS product | one long page: hero, logos, bento features, steps, stats, pricing, FAQ, CTA |
-| `restaurant` | a harbour osteria | menu, opening hours, booking, team, news |
+| `restaurant` | a harbour osteria | `menu`, `experience` and `space` types at `/menu/{slug}`, `/experiences/{slug}` and `/private-dining/{slug}` (the table-booking contract's menu, experience and space schemas merged over `like: post`, no archives: the pages own `/menu`, `/experiences`, `/private-dining`), 4 menus with diet tags, allergens, a sold-out dish and a dated menu, 2 experiences, 2 private spaces, the kit's 12 content pages and a `table-booking-page` type (`like: page`) with placeholders at `/reserve`, `/my-reservation`, `/gift-cards`, `/gift-cards/balance` (the plugin replaces them), news; generated images |
 | `hotel` | a 22-room courtyard hotel | room and offer types at `/rooms` and `/offers`, photo-led home, good-to-know facts, reviews, location, FAQ, policies; photos from Pexels (free to use, see `hotel/media/CREDITS.md`); the seeded room and offer schemas are the kit's contract fields merged over `like: post`, so they also carry post's fields and the archive path |
 | `publisher` | an independent publication on coffee roasting | 12 posts in 3 categories with free, members-only and paid posts (one cut each), an `episode` type at `/podcast` (the contract's schema merged over `like: post`, no audio), three authors, about, start here, recommendations |
 | `realty` | an independent estate and letting agency | `listing`, `agent` and `area` types at `/properties` (detail `/property/{slug}`), `/team` and `/areas` (the contract's schemas merged over `like: post`): 14 homes for sale and to rent (available, reduced, under offer, sold STC, let agreed, sold, let) with galleries, floorplans and agent and area links, 3 agents, 3 area guides; synthetic images generated for this repository (see `realty/media/CREDITS.md`) |
@@ -71,11 +71,17 @@ when present, replaces the type's seed for that theme.
 created earlier in the seed (people, pages, posts, then `entries` in key order,
 so list referenced types first); an unknown slug stops the seed.
 
+Checking a seed against a plugin contract: the seeded kit types copy the
+plugin's `contract/<slug>.json` fields (properties, required, `x-hm-order`,
+settings). `scripts/check-seed-contract.sh <type> <path to the plugin's contract
+dir>` diffs them and exits 1 on a mismatch. It needs a checkout of the plugin,
+so CI does not run it; `scripts/test-check-seed-contract.sh` tests the script.
+
 All content is invented for the sample (names, companies, people, homes,
 addresses on reserved example domains and numbers). Where a sample uses the
 name of a real town, as `realty` does, it is only a fictional setting. Images
 are generated, or committed: photos for `hotel` (credits in
 `hotel/media/CREDITS.md`), synthetic illustrations for `realty`
 (`realty/media/CREDITS.md`), generated images for `studio`
-(`studio/media/CREDITS.md`) and photos for `salon`
+(`studio/media/CREDITS.md`) and `restaurant` (no files) and photos for `salon`
 (`salon/media/CREDITS.md`); nothing is fetched at seed time.
