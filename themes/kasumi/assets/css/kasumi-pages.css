@@ -151,8 +151,7 @@
 .km-phead { border-block-end: var(--km-rule-w) solid var(--km-rule); }
 .km-phead__grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: end; padding-block: 28px 40px; }
 .km-phead__title,
-.km-body .km-page > .hm-section--hero:first-of-type .hm-hero__headline,
-.km-body .km-page--content-head > .hm-section--content:first-of-type .hm-content__headline { margin: 0; font-size: clamp(4rem, 10vw, 9.375rem); font-variation-settings: "wdth" 62; font-weight: 800; text-transform: uppercase; line-height: .88; letter-spacing: -.01em; }
+.km-body .km-page > .hm-section--hero:first-of-type .hm-hero__headline { margin: 0; font-size: clamp(4rem, 10vw, 9.375rem); font-variation-settings: "wdth" 62; font-weight: 800; text-transform: uppercase; line-height: .88; letter-spacing: -.01em; }
 .km-phead__lede { margin: 0 0 18px; max-inline-size: 34ch; font-size: var(--km-fs-lede); line-height: 1.4; }
 /* the first hero block is the page head: eyebrow over a row of headline | subheadline and actions */
 .km-body .km-page > .hm-section--hero:first-of-type { padding-block: 28px 40px; }
@@ -167,8 +166,9 @@
 .km-body .km-page--content-head > .hm-section--content:first-of-type { padding-block: 28px 0; border-block-end: 0; }
 @media (max-width: 900px) {
   .km-phead__grid, .km-body .km-page > .hm-section--hero:first-of-type .hm-hero__body { grid-template-columns: 1fr; gap: 20px; }
+:root:not([data-hm-preview]) .km-page--content-head > .hm-section--content:first-of-type .hm-content__headline { display: none; }
   .km-body .km-page > .hm-section--hero:first-of-type .hm-hero__headline, .km-body .km-page > .hm-section--hero:first-of-type .hm-hero__subheadline, .km-body .km-page > .hm-section--hero:first-of-type .hm-hero__actions { grid-column: 1; grid-row: auto; }
-  .km-phead__title, .km-body .km-page > .hm-section--hero:first-of-type .hm-hero__headline, .km-body .km-page--content-head > .hm-section--content:first-of-type .hm-content__headline { font-size: clamp(3.5rem, 17vw, 6rem); }
+  .km-phead__title, .km-body .km-page > .hm-section--hero:first-of-type .hm-hero__headline { font-size: clamp(3.5rem, 17vw, 6rem); }
 }
 
 /* ---- 404: the page head, then up to three class rows ---- */

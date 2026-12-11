@@ -23,6 +23,10 @@ so the theme's own sections and the plugin page layout are exercised:
 - The pages `schedule`, `book`, `signin` and `account` are `class-booking-page`
   entries (same slug and content), so `single-class-booking-page` renders in
   `scripts/check.sh`. They still answer at `/schedule`, `/book`, `/signin`, `/account`.
+- The pages `house-rules` (a page) and `booking-terms` (a `class-booking-page` entry) open with
+  one `content` block whose headline repeats the page name, the shape of the studio kit's
+  policy pages: they must still have exactly one `<h1>` (the page head), which `check-h1.mjs`
+  checks.
 - The header menu is reordered so "Classes" comes first and gets one dropdown child,
   "Timetable", which points at `schedule`, ahead of the top-level "Schedule". Two header
   items share a path, the first one is a nested one, so `check-nav.mjs` can check that
@@ -52,10 +56,13 @@ jq '
       {"number":"03","title":"Move","description":"Tell the teacher about injuries or worries. They will give you options."} ]
   | (.pages[] | select(.slug == "new-here") | .sections[] | select(.id == "cta") | .content.headline) = "Your first three classes"
   | .shots |= (map(.path) as $have | .[0:($have | index("/no-such-page"))] + ([ "reformer-strength", "mat-pilates", "barre", "vinyasa", "yin" ] | map({"name": ("classes-" + .), "path": ("/classes/" + .)})) + ([ "ines-okafor", "tom-ruiz", "kai-lindqvist" ] | map({"name": ("team-" + .), "path": ("/team/" + .)})) + .[($have | index("/no-such-page")):])
+  | .pages += [ {"slug":"house-rules","name":"House rules","description":"How the studio runs.","sections":[{"id":"rules","type":"content","content":{"layout":"stack","headline":"House rules","body":"<p>Arrive ten minutes early, bring grip socks and switch your phone to silent.</p><h2>Late arrivals</h2><p>The door closes when class starts, so the room stays calm for everyone.</p>"}}]} ]
+  | (.shots | map(.name) | index("privacy")) as $i | .shots |= (.[0:$i+1] + [{"name":"house-rules","path":"/house-rules"},{"name":"booking-terms","path":"/booking-terms"}] + .[$i+1:])
   | .menus.header |= ([ .[1] + {"children":[{"label":"Timetable","page":"schedule"}]}, .[0] ] + .[2:])
   | . as $s
   | .entries["class-booking-page"] = [ $s.pages[] | select(.slug == "schedule" or .slug == "book" or .slug == "signin" or .slug == "account") ]
   | .pages |= map(select(.slug != "schedule" and .slug != "book" and .slug != "signin" and .slug != "account"))
+  | .entries["class-booking-page"] += [ {"slug":"booking-terms","name":"Booking terms","description":"What to know before you book.","sections":[{"id":"rules","type":"content","content":{"layout":"stack","headline":"Booking terms","body":"<p>Cancel up to twelve hours before a class and the class goes back to your pack.</p>"}}]} ]
 ' site-types/studio/seed.json > themes/kasumi/dev/seed.json
 ```
 

@@ -1,6 +1,6 @@
-{{define "content"}}{{$first := ""}}{{$hl := ""}}{{with .Blocks}}{{$b := index . 0}}{{$first = $b.Type}}{{with $b.Content}}{{with .headline}}{{$hl = printf "%v" .}}{{end}}{{end}}{{if and (eq $first "intro_offer") (not $b.Content.heading)}}{{$first = ""}}{{end}}{{end}}{{$t := .Page.Name}}{{with .Entity}}{{$t = .Title}}{{end}}<article class="km-plugin-page km-page{{if and (eq $first "content") (eq (lower $hl) (lower $t))}} km-page--content-head{{end}}">
+{{define "content"}}{{$first := ""}}{{$hl := ""}}{{with .Blocks}}{{$b := index . 0}}{{$first = $b.Type}}{{with $b.Content}}{{with .headline}}{{$hl = printf "%v" .}}{{end}}{{end}}{{if and (eq $first "intro_offer") (not $b.Content.heading) (not $b.Content.accent)}}{{$first = ""}}{{end}}{{end}}{{$t := .Page.Name}}{{with .Entity}}{{$t = .Title}}{{end}}<article class="km-plugin-page km-page{{if and (eq $first "content") (eq (lower $hl) (lower $t))}} km-page--content-head{{end}}">
 <div class="km-wrap">{{template "km-crumbs" dict "Root" . "Title" $t}}</div>
-{{if not (or (eq $first "hero") (eq $first "intro_offer") (and (eq $first "content") (eq (lower $hl) (lower $t))))}}<header class="km-phead"><div class="km-wrap km-phead__grid"><h1 class="km-phead__title">{{$t}}</h1>
+{{if not (or (eq $first "hero") (eq $first "intro_offer"))}}<header class="km-phead"><div class="km-wrap km-phead__grid"><h1 class="km-phead__title">{{$t}}</h1>
 {{with .Page.Description}}<p class="km-phead__lede">{{.}}</p>
 {{end}}</div></header>
 {{end}}{{template "page-body" .}}

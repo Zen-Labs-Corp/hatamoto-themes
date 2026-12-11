@@ -103,6 +103,7 @@ scripts/dev-site.sh studio themes/kasumi --serve        # a seeded local site wi
 scripts/check.sh themes/kasumi --screenshot             # the full check; refreshes assets/screenshot.png
 node themes/kasumi/dev/shoot-class.mjs <base> <outdir>     # the class-booking fixture, light and dark
 node themes/kasumi/dev/shoot-dark.mjs <base> <outdir>      # every seed page in dark mode
+node themes/kasumi/dev/check-h1.mjs <base>                  # one h1 on every seed page
 node themes/kasumi/dev/shoot-settings.mjs <base> <outdir>  # the colour settings and their contrast
 ```
 
