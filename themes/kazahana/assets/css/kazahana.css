@@ -441,7 +441,8 @@ mark { padding: 0 .15em; border-radius: 3px; background: color-mix(in srgb, var(
 .kz-prose img { block-size: auto; border-radius: 2px; }
 /* figures, galleries and tables are wider than the text column */
 @media (min-width: 1024px) {
-  .kz-prose :is(figure, table, .hm-gallery) { margin-inline: calc((var(--kz-col) - var(--kz-wide)) / 2); inline-size: auto; }
+  .kz-prose :is(figure, table, .hm-gallery) { margin-inline: calc((var(--kz-col) - var(--kz-wide)) / 2); }
+  .kz-prose :is(figure, .hm-gallery) { inline-size: auto; }
   .kz-prose table { inline-size: var(--kz-wide); }
 }
 .kz-tags { margin-block-start: 2rem; }

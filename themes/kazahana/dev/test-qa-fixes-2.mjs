@@ -85,6 +85,7 @@ const checks = {
   l31() {
     const css = T('assets/css/kazahana.css');
     ok(/\.kz-np__nav-in \{[^}]*flex-wrap: wrap/.test(css) && /\.kz-np__nav ul \{[^}]*flex-wrap: wrap/.test(css), 'l31: the desktop menu row cannot wrap');
+    ok(!/:is\(figure, table, \.hm-gallery\) \{[^}]*inline-size: auto/.test(css), 'l31: inline-size: auto on a selector that includes table beats the table width');
   },
   l30() {
     const js = T('assets/js/kazahana-notes.js'), sc = T('partials/scripts.html');
@@ -337,6 +338,10 @@ async function rendered() {
         });
         ok(r.n >= 18, `l31 @${width}${p}: only ${r.n} menu links, the seed no longer proves a long menu`);
         ok(r.left >= 0 && r.right <= width && !r.over, `l31 @${width}${p}: menu row leaves the viewport ${JSON.stringify(r)}`);
+        if (p === FREE) {
+          const t = await page.$eval('.kz-prose table', (e) => e.getBoundingClientRect().width).catch(() => 0);
+          ok(t >= 900, `l31 @${width}: the table is ${t}px wide, want the 920px breakout`);
+        }
         await page.close();
       }
       await ctx.close();
