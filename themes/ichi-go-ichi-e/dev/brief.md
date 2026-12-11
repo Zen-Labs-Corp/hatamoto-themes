@@ -13,7 +13,7 @@ Warm, tactile, unfussy. Not corporate, not a marketplace.
 
 ## Palette
 
-Warm paper and terracotta, light and dark, AA contrast on text and badges.
+Warm paper, near-black ink and one brown accent. Dark mode is a setting, off by default. AA contrast on text in both.
 
 ## Type
 
@@ -21,9 +21,12 @@ Libre Caslon Display for headings, Libre Caslon Text italic for notes, Instrumen
 
 ## Signature details
 
-- Product cards are 4:5 photos with the name and price below, no chrome.
+- Prices print as a ticket: name, a dotted leader, price.
+- A shop line above the header with hours, street and delivery terms.
+- Categories read as one sentence with counts.
+- Product cards are 4:5 photos on a paper-2 well with the ticket below, no chrome.
 - "from" prices when variants differ, struck-through compare-at price.
-- The buy box sits right after the summary on the product page.
+- The buy box sits right after the summary, and pins to the bottom of a phone screen.
 
 ## Must-haves and out of scope
 
