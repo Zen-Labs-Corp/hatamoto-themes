@@ -19,7 +19,7 @@
 {{if .Site.Nav}}<nav class="ig-menu__nav" aria-label="Menu"><ul class="ig-menu__list">{{template "ig-nav-items" dict "Items" .Site.Nav "Path" (publicPath .Path .TrailingSlash)}}</ul></nav>
 {{end}}{{template "ig-index" dict "Page" . "Current" "" "Size" "menu"}}{{template "ig-menu-shop" .}}</div>
 </details>
-<a class="ig-brand" href="/" aria-label="{{.Site.Name}}, home">{{if .Site.LogoURL}}<img src="{{imgsrc .Site.LogoURL}}" alt="{{.Site.Name}}" height="28">{{else}}<span class="ig-brand__name">{{.Site.Name}}</span>{{with .Site.Tagline}}<span class="ig-brand__tag">{{.}}</span>{{end}}{{end}}</a>
+<a class="ig-brand" href="/">{{if .Site.LogoURL}}<img src="{{imgsrc .Site.LogoURL}}" alt="{{.Site.Name}}" height="28">{{else}}<span class="ig-brand__name">{{.Site.Name}}</span>{{with .Site.Tagline}}<span class="ig-brand__tag">{{.}}</span>{{end}}{{end}}</a>
 {{if .Site.Nav}}<nav class="ig-nav" aria-label="Primary"><ul class="ig-nav__list">{{template "ig-nav-items" dict "Items" .Site.Nav "Path" (publicPath .Path .TrailingSlash)}}</ul></nav>
 {{end}}<form class="ig-hsearch" role="search" action="/search" method="get">
 <label class="hm-visually-hidden" for="ig-hq">{{t . "search_site_label"}}</label>
