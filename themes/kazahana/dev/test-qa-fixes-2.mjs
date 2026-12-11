@@ -1,7 +1,7 @@
 // Dev only. Tests for the 1.2.2 fixes (Free / Paid / Members tags, home order,
 // signed-in header), re-pinned to the 1.3 markup (nameplate header, post rows,
 // lead / Most read / list / rail home).
-// Static, no server: node themes/kazahana/dev/test-qa-fixes-2.mjs [l22 l23 l24 l25 l210 l30 l31 l32]
+// Static, no server: node themes/kazahana/dev/test-qa-fixes-2.mjs [l22 l23 l24 l25 l210 l30 l31 l32 l33]
 // Rendered: run scripts/dev-site.sh publisher themes/kazahana --serve, then
 //   node themes/kazahana/dev/test-qa-fixes-2.mjs [names] --base http://127.0.0.1:PORT
 // The header swap is tested against a stubbed /p/members/session: the served
@@ -15,7 +15,7 @@ const args = process.argv.slice(2);
 const bi = args.indexOf('--base');
 const BASE = bi >= 0 ? (args.splice(bi, 2)[1] || '').replace(/\/$/, '') : '';
 if (bi >= 0 && !BASE) { console.error('usage: test-qa-fixes-2.mjs [names] [--base http://127.0.0.1:PORT]'); process.exit(2); }
-const want = args.length ? args : ['l22', 'l23', 'l24', 'l25', 'l210', 'l30', 'l31', 'l32'];
+const want = args.length ? args : ['l22', 'l23', 'l24', 'l25', 'l210', 'l30', 'l31', 'l32', 'l33'];
 const fails = [];
 const ok = (c, m) => { if (!c) fails.push(m); };
 const define = (src, name) => (src.match(new RegExp('\\{\\{define "' + name + '"\\}\\}[\\s\\S]*?\\{\\{end\\}\\}(?=\\n\\{\\{/\\*|\\n\\{\\{define|\\n*$)')) || [''])[0];
@@ -91,6 +91,10 @@ const checks = {
     const k = T('partials/kazahana.html'), h = T('layouts/home.html'), sub = define(k, 'kz-sub-title');
     ok(/members_links/.test(sub) && /HeaderCTA/.test(sub) && /as they are published/.test(sub), 'l32: kz-sub-title does not follow the kz-sub target');
     ok(!/Get new posts by email/.test(h) && (h.match(/template "kz-sub-title"/g) || []).length === 2, 'l32: home.html words the subscribe band itself');
+  },
+  l33() {
+    const h = T('layouts/home.html'), sg = T('layouts/single.html'), ep = T('layouts/single-episode.html');
+    ok(/\{\{if eq \$mr "off"\}\}<h2 class="kz-sr">/.test(h), 'l33: home.html has no heading for the list when most_read is off (h1 jumps to h3)');
   },
   l30() {
     const js = T('assets/js/kazahana-notes.js'), sc = T('partials/scripts.html');
