@@ -60,18 +60,32 @@
 /* the cut is removed by the engine for a gated reader; seen only in previews */
 .kz-prose hr.hm-cut { inline-size: 6rem; block-size: 0; margin: 2.4rem auto; border: 0; border-block-start: 1px solid var(--kz-line); }
 .kz-prose .hm-gated { margin-block-start: 2rem; padding-block-start: 1.6rem; border-block-start: 3px double var(--kz-line); }
-/* the teaser fades into the gate card */
-.kz-prose > :has(+ .kz-gate) { position: relative; }
-.kz-prose > :has(+ .kz-gate)::after { content: ""; position: absolute; inset: auto 0 0; block-size: .5rem; background: linear-gradient(transparent, var(--hm-bg)); pointer-events: none; }
-.kz-gate { margin: 1rem 0 0; padding: clamp(1.3rem, 3vw, 2rem); border: 1px solid var(--hm-text); border-block-start: 6px solid var(--kz-primary); border-radius: var(--hm-radius-md); background: var(--kz-surface); }
+/* the teaser fades into the cut and the gate card */
+.kz-prose > :has(+ .kz-cut), .kz-prose > :not(.kz-cut):has(+ .kz-gate) { position: relative; }
+.kz-prose > :has(+ .kz-cut)::after, .kz-prose > :not(.kz-cut):has(+ .kz-gate)::after { content: ""; position: absolute; inset: auto 0 0; block-size: min(100%, 7.5rem); background: linear-gradient(to bottom, transparent, var(--hm-bg)); pointer-events: none; }
+.kz-prose .kz-cut { display: flex; align-items: center; gap: 14px; margin: 6px 0 26px; color: var(--kz-primary-text); font: 600 var(--kz-t13)/1.3 var(--kz-sans); letter-spacing: .06em; text-transform: uppercase; }
+.kz-prose .kz-cut::before, .kz-prose .kz-cut::after { content: ""; flex: 1; border-block-start: 1px dashed color-mix(in srgb, var(--kz-primary) 60%, transparent); }
+.kz-cut span { text-align: center; }
+.kz-gate { margin: 0; padding: 32px 32px 28px; border: 1px solid var(--kz-hair-2); border-block-start: 3px solid var(--kz-primary); border-radius: 0; background: var(--kz-surface); text-align: center; }
 .kz-gate--members { border-block-start-color: var(--kz-gold); }
-.kz-gate p { margin: 0 0 1.2rem; color: var(--kz-muted); }
+.kz-gate p { margin: 0 0 1.2rem; color: var(--kz-ink-2); font: 400 18px/1.5 var(--kz-serif); }
 .kz-gate .kz-gate__tag { margin: 0; }
-.kz-gate h2 { margin: .6rem 0 .5rem; font-size: var(--kz-step-3); line-height: 1.08; }
-.kz-gate__alt { margin: 1rem 0 0; font-size: var(--kz-step--1); }
-.kz-gate .kz-gate__alt { margin-block-end: 0; }
+.kz-gate h2 { margin: .6rem 0 8px; font: 600 30px/1.15 var(--kz-serif); }
+.kz-gate .kz-gate__cta { margin: 20px 0 0; }
+.kz-gate .kz-btn { text-decoration: none; }
+.kz-gate .kz-btn--accent { color: var(--kz-accent-ink); }
+.kz-gate .kz-gate__alt { margin: 14px 0 0; font: 450 var(--kz-t15)/1.4 var(--kz-sans); }
 .kz-gate__alt a { color: var(--hm-text); font-weight: 600; text-decoration-color: var(--kz-primary); text-underline-offset: 3px; }
-.kz-gate .kz-btn--red { color: var(--kz-primary-ink); }
+@media (min-width: 1024px) {
+  .kz-prose .kz-gate { margin-inline: calc((var(--kz-col) - var(--kz-wide)) / 2); }
+}
+@media (max-width: 719px) {
+  .kz-gate { margin-inline: calc(-1 * var(--kz-gap)); padding: 22px 18px; border-inline: 0; }
+  .kz-gate h2 { font-size: 26px; }
+  .kz-gate p { font-size: 16px; }
+  .kz-gate .kz-btn { inline-size: 100%; box-sizing: border-box; min-block-size: 48px; }
+  .kz-prose .kz-cut span { max-inline-size: 16rem; }
+}
 
 /* a photo avatar in the author box */
 .kz-ava--img { object-fit: cover; }
