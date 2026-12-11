@@ -1,9 +1,11 @@
 {{/* Kazahana library: dict-taking defines, all named kz-*. */}}
 {{/* kz-nav-items: menu items as <li>, children as a nested list. A parent without a link is a plain label; with "Disclose" a parent with children is a details toggle (desktop bar, works on touch). dict "Items" .Site.Nav "Path" "" "Disclose" false */}}
 {{define "kz-nav-items"}}{{$p := .Path}}{{$d := .Disclose}}{{range .Items}}{{$link := not (or (not .Href) (eq .Href "#"))}}<li>{{if and .Children $d}}<details class="kz-disc"><summary>{{.Label}}</summary><ul class="kz-sub">{{if $link}}<li>{{template "nav-link" dict "Item" . "Path" $p}}</li>{{end}}{{template "kz-nav-items" dict "Items" .Children "Path" $p "Disclose" true}}</ul></details>{{else}}{{if and .Children (not $link)}}<span class="kz-nav-label">{{.Label}}</span>{{else}}{{template "nav-link" dict "Item" . "Path" $p}}{{end}}{{if .Children}}<ul class="kz-sub">{{template "kz-nav-items" dict "Items" .Children "Path" $p}}</ul>{{end}}{{end}}</li>{{end}}{{end}}
-{{/* kz-sub: the Subscribe link. The site's header button wins, else the RSS feed (always there on a site with posts).
+{{/* kz-sub: the Subscribe link. The site's header button wins, else /subscribe on a site with members links, else the RSS feed (always there on a site with posts).
    dict "Root" . "Class" "" */}}
-{{define "kz-sub"}}{{$u := "/feed.xml"}}{{$l := "Subscribe"}}{{with .Root.Site.HeaderCTA}}{{if .URL}}{{$u = .URL}}{{$l = default "Subscribe" .Label}}{{end}}{{end}}<a class="{{.Class}}" href="{{cta $u}}">{{$l}}</a>{{end}}
+{{define "kz-sub"}}{{$u := "/feed.xml"}}{{if .Root.Settings.members_links}}{{$u = "/subscribe"}}{{end}}{{$l := "Subscribe"}}{{with .Root.Site.HeaderCTA}}{{if .URL}}{{$u = .URL}}{{$l = default "Subscribe" .Label}}{{end}}{{end}}<a class="{{.Class}}" href="{{cta $u}}">{{$l}}</a>{{end}}
+{{/* kz-tile: the site's square mark: the logo, else the initials of the first two words of its name. pass the page (.) */}}
+{{define "kz-tile"}}<a class="kz-tile" href="/" tabindex="-1" aria-hidden="true">{{if .Site.LogoURL}}<img src="{{imgsrc .Site.LogoURL}}" alt="" width="40" height="40">{{else}}{{range $i, $w := split .Site.Name " "}}{{if lt $i 2}}{{initial $w}}{{end}}{{end}}{{end}}</a>{{end}}
 {{/* kz-search: a search form. dict "Class" "" "Placeholder" "" "Button" "" */}}
 {{define "kz-search"}}<form class="kz-search {{.Class}}" role="search" action="/search" method="get"><label><span class="kz-sr">Search</span><input type="search" name="q" placeholder="{{.Placeholder}}" autocomplete="off"></label><button class="kz-btn" type="submit">{{.Button}}</button></form>{{end}}
 {{/* kz-topics: category links; the current one carries aria-current. dict "Cats" (terms) "Path" "" "Class" "" */}}
