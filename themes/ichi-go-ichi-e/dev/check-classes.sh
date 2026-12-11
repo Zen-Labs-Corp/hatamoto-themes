@@ -19,5 +19,8 @@ for c in $used; do
   grep -qxF -- "$c" <<<"$allowed" || { echo "not in the contract: $c"; bad=1; }
 done
 if grep -rn 'plugin_cart' layouts partials sections; then echo "plugin_cart_* named in a template"; bad=1; fi
+for h in "## Sections" "## Credits" "## Develop" "## License"; do
+  grep -qxF -- "$h" README.md || { echo "README.md lost its \"$h\" section"; bad=1; }
+done
 [ "$bad" = 0 ] && echo "check-classes: OK ($(wc -w <<<"$used") names)"
 exit "$bad"

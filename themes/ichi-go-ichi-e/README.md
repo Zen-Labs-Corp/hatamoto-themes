@@ -91,3 +91,29 @@ Not built yet (the cart plugin prints no markup for it): a delivery estimate on 
 checkout steps bar, a free-delivery bar, thumbnails and quantity buttons in the drawer, facet counts
 and colour swatches on collections, a gift card designer, account tabs, and "open today" in the hours
 (pages are cached, so hours print as plain text).
+
+## Sections
+
+| Section | Props |
+| --- | --- |
+| `product_grid` | `anchor` (an element id, for menu links such as `/#new-in`), `heading`, `linkLabel`, `linkUrl`, `term` (a category slug; empty means every product), `order` (`newest` or `manual`; manual needs a term), `limit` (1 to 24, default 8). Shows nothing when there are no products. |
+| `category_tiles` | `heading`, `image` and `imageAlt` (an optional 4:5 photo). The categories as one sentence with counts, each category's description under it. Shows nothing without categories. |
+
+## Credits
+
+Libre Caslon Display, Libre Caslon Text and Instrument Sans, each by their Project Authors, all SIL OFL-1.1, self-hosted (`assets/fonts/*/LICENSE.txt`). The sample photos in the screenshot are generated patterns, not photographs.
+
+## Develop
+
+From the root of the `hatamoto-themes` repository:
+
+```sh
+scripts/dev-site.sh retail themes/ichi-go-ichi-e --serve   # a seeded local site with this theme, live reload
+scripts/check.sh themes/ichi-go-ichi-e                      # the full check: package, render, browser, screenshot
+```
+
+`dev/` is not part of the package.
+
+## License
+
+Apache-2.0, see [LICENSE](LICENSE).
