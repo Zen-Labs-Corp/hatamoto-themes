@@ -1,7 +1,7 @@
 // Dev only. Tests for the 1.2.2 fixes (Free / Paid / Members tags, home order,
 // signed-in header), re-pinned to the 1.3 markup (nameplate header, post rows,
 // lead / Most read / list / rail home).
-// Static, no server: node themes/kazahana/dev/test-qa-fixes-2.mjs [l22 l23 l24 l25 l210 l30]
+// Static, no server: node themes/kazahana/dev/test-qa-fixes-2.mjs [l22 l23 l24 l25 l210 l30 l31]
 // Rendered: run scripts/dev-site.sh publisher themes/kazahana --serve, then
 //   node themes/kazahana/dev/test-qa-fixes-2.mjs [names] --base http://127.0.0.1:PORT
 // The header swap is tested against a stubbed /p/members/session: the served
@@ -15,7 +15,7 @@ const args = process.argv.slice(2);
 const bi = args.indexOf('--base');
 const BASE = bi >= 0 ? (args.splice(bi, 2)[1] || '').replace(/\/$/, '') : '';
 if (bi >= 0 && !BASE) { console.error('usage: test-qa-fixes-2.mjs [names] [--base http://127.0.0.1:PORT]'); process.exit(2); }
-const want = args.length ? args : ['l22', 'l23', 'l24', 'l25', 'l210', 'l30'];
+const want = args.length ? args : ['l22', 'l23', 'l24', 'l25', 'l210', 'l30', 'l31'];
 const fails = [];
 const ok = (c, m) => { if (!c) fails.push(m); };
 const define = (src, name) => (src.match(new RegExp('\\{\\{define "' + name + '"\\}\\}[\\s\\S]*?\\{\\{end\\}\\}(?=\\n\\{\\{/\\*|\\n\\{\\{define|\\n*$)')) || [''])[0];
@@ -80,6 +80,11 @@ const checks = {
     ok(/\$leadH1 := and \(not \$hero\) \(gt \$n 0\)/.test(h), 'l210: leadH1 depends on something else than hero and posts');
     const top = h.slice(h.indexOf('{{if $top}}'), h.indexOf('{{if $items}}'));
     ok(/"H1" true/.test(top) && /kz-sr/.test(top), 'l210: the no-posts branch lost its intro h1 or kz-sr h1');
+  },
+  // 1.3.0 review fixes: layout that the short dev menu hid; the rendered half is in rendered().
+  l31() {
+    const css = T('assets/css/kazahana.css');
+    ok(/\.kz-np__nav-in \{[^}]*flex-wrap: wrap/.test(css) && /\.kz-np__nav ul \{[^}]*flex-wrap: wrap/.test(css), 'l31: the desktop menu row cannot wrap');
   },
   l30() {
     const js = T('assets/js/kazahana-notes.js'), sc = T('partials/scripts.html');
@@ -319,6 +324,23 @@ async function rendered() {
       await page.close();
     }
     await ctx.close();
+  }
+  if (want.includes('l31')) {
+    // 12 topics and 8 menu items (dev seed): the menu row wraps instead of running off the left edge.
+    for (const width of [1024, 1440]) {
+      const ctx = await browser.newContext(ctxOpts(width));
+      for (const p of ['/', FREE]) {
+        const page = await open(ctx, p);
+        const r = await page.evaluate(() => {
+          const links = [...document.querySelectorAll('.kz-np__nav a')].map((a) => a.getBoundingClientRect());
+          return { n: links.length, left: Math.min(...links.map((b) => b.left)), right: Math.max(...links.map((b) => b.right)), over: document.documentElement.scrollWidth > innerWidth };
+        });
+        ok(r.n >= 18, `l31 @${width}${p}: only ${r.n} menu links, the seed no longer proves a long menu`);
+        ok(r.left >= 0 && r.right <= width && !r.over, `l31 @${width}${p}: menu row leaves the viewport ${JSON.stringify(r)}`);
+        await page.close();
+      }
+      await ctx.close();
+    }
   }
   await browser.close();
 }

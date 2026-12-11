@@ -188,8 +188,8 @@ img, svg { max-width: 100%; }
 .kz-np__issue .kz-wrap { display: block; }
 .kz-np__issue b { color: var(--hm-text); font-weight: 650; }
 .kz-sep::before { content: "\00b7"; margin-inline: .45em; color: var(--kz-hair-2); }
-.kz-np__nav-in { display: flex; justify-content: center; align-items: center; gap: 4px; font: 500 var(--kz-t15)/1 var(--kz-sans); }
-.kz-np__nav ul { display: flex; align-items: center; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.kz-np__nav-in { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px; font: 500 var(--kz-t15)/1 var(--kz-sans); }
+.kz-np__nav ul { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px; margin: 0; padding: 0; list-style: none; }
 .kz-np__nav li { position: relative; }
 .kz-np__nav a, .kz-np__nav .kz-nav-label, .kz-np__nav summary { display: block; padding: 15px 12px 14px; color: var(--kz-ink-2); }
 .kz-np__nav a:hover, .kz-np__nav a[aria-current] { color: var(--hm-text); }
@@ -490,8 +490,9 @@ mark { padding: 0 .15em; border-radius: 3px; background: color-mix(in srgb, var(
   .kz-home-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; padding-block-end: 48px; }
   .kz-menu { display: block; }
   .kz-np__nav { border-block-start: 1px solid var(--kz-hair); }
-  .kz-np__nav-in { justify-content: flex-start; overflow-x: auto; padding-inline: 12px; scrollbar-width: none; }
+  .kz-np__nav-in { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; padding-inline: 12px; scrollbar-width: none; }
   .kz-np__nav-in::-webkit-scrollbar { display: none; }
+  .kz-np__nav ul { flex-wrap: nowrap; }
   .kz-np__nav ul, .kz-np__nav li { flex: none; }
   .kz-np__nav a { white-space: nowrap; }
   .kz-np__nav .kz-disc, .kz-np__nav .kz-nav-label { display: none; }
