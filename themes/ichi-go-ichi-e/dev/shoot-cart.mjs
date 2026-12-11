@@ -49,9 +49,11 @@ const photo = ((await (await fetch(BASE + product)).text()).match(/src="(\/media
 const browser = await chromium.launch({ executablePath: process.env.CHROME || '/usr/bin/google-chrome', args: ['--no-sandbox'] });
 const problems = [];
 
+const ONLY = process.env.ONLY ? process.env.ONLY.split(',') : null;
 for (const mode of ['light', 'dark']) {
   for (const w of [1440, 390]) {
     for (const [id, [path, sel, insert, focus]] of Object.entries(hosts)) {
+      if (ONLY && !ONLY.includes(id)) continue;
       const where = `${id} ${mode} ${w}`;
       const ctx = await browser.newContext({ viewport: { width: w, height: 900 }, colorScheme: mode });
       if (mode === 'dark') await ctx.addInitScript(() => localStorage.setItem('hm-theme', 'dark'));
