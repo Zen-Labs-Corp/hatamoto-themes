@@ -46,13 +46,24 @@
   .km-body :is(.hm-prose table) { min-inline-size: 560px; font-size: .875rem; }
 }
 
-/* ---- pricing: plugin (.cb-pricing / .cb-product): same card language ---- */
-.cb-product { background: var(--hm-bg); border: 1px solid var(--km-line); border-radius: var(--hm-radius-md); }
-.cb-product:is(.is-selected, [aria-current], :has(input:checked)) { border: 2px solid var(--km-primary-ink); background: var(--km-band); }
-.cb-product h3 { font-size: var(--km-fs-lg); }
-.cb-product strong { font-family: var(--hm-font-heading); font-size: var(--km-fs-xl); font-variant-numeric: tabular-nums; }
+/* ---- pricing: plugin (.cb-pricing / .cb-product): ruled columns like the core tiers ---- */
+.cb-product { border: 0; border-inline-end: 1px solid var(--km-line); border-radius: 0; background: none; }
+.cb-product:first-child { padding-inline-start: 0; }
+.cb-product:last-child { border-inline-end: 0; }
+.cb-product:is(.is-selected, [aria-current], :has(input:checked)) { background: var(--km-band); padding-inline-start: 24px; }
+.cb-product h3 { font-family: var(--km-mono); font-size: var(--km-fs-label); font-weight: 500; text-transform: uppercase; letter-spacing: .08em; }
+.cb-product > article > p:has(> .cb-price) { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+.cb-product .cb-price { font-family: var(--hm-font); font-size: 5.25rem; font-variation-settings: "wdth" 62; font-weight: 800; line-height: .85; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+.cb-product .cb-terms, .cb-product .cb-renewal { font-size: .9375rem; }
 .cb-product form { margin-block-start: auto; padding-block-start: var(--km-s1); }
-.cb-product button { inline-size: 100%; }
+.cb-product button, .cb-product article > p > a { display: inline-flex; align-items: center; min-block-size: 44px; padding-inline: 18px; border: var(--km-rule-w) solid var(--km-rule); background: transparent; color: var(--hm-text); font-weight: 600; text-decoration: none; }
+.cb-product button:hover, .cb-product article > p > a:hover { background: var(--hm-text); border-color: var(--hm-text); color: var(--hm-bg); }
+:root[data-theme="dark"] .cb-product button { background: transparent; border-color: var(--km-rule); color: var(--hm-text); }
+:root[data-theme="dark"] .cb-product button:hover { background: var(--hm-text); border-color: var(--hm-text); color: var(--hm-bg); }
+@media (max-width: 900px) {
+  .cb-product, .cb-product:first-child { padding: 24px 0; border-inline-end: 0; border-block-end: 1px solid var(--km-line); }
+  .cb-product .cb-price { font-size: 4rem; }
+}
 
 /* ---- core sections ---- */
 /* process_steps: three ruled columns, accent number chip, condensed title (home and new-here) */

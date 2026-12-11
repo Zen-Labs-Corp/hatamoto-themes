@@ -178,15 +178,38 @@
   .cb-sheet form > button { min-block-size: 52px; }
 }
 
-/* account (guessed shape): summary box, upcoming rows */
-.cb-account > dl { display: grid; grid-template-columns: 1fr auto; gap: .5rem var(--km-s2); padding: var(--km-s3); border-radius: var(--hm-radius-md); background: var(--km-surface); border: 1px solid var(--km-line); }
-.cb-account dt { color: var(--km-muted); }
-.cb-account dd { margin: 0; font-weight: 700; text-align: end; font-variant-numeric: tabular-nums; }
-.cb-account > ul { display: grid; gap: var(--km-s1); padding: 0; list-style: none; }
-.cb-account > ul > li { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem var(--km-s2); padding: var(--km-s2); border: 1px solid var(--km-line); border-radius: var(--hm-radius-md); background: var(--km-surface); }
-.cb-account > ul > li a { margin-inline-start: auto; font-weight: 600; }
-.cb-account > p { display: flex; flex-wrap: wrap; gap: .5rem var(--km-s3); }
+/* account: a giant head with the name, the membership lines in one ruled box, then ruled rows
+   (when | name | room and state chips | action); the plugin's markup order is kept */
+.cb-account { gap: 0; padding-block: 24px 72px; }
+.hm-section:has(> .cb-account) { padding-block: 0; }
+.cb-account > h2 { margin: 0 0 24px; font-size: clamp(3rem, 8vw, 5.5rem); }
+.cb-account > h2 > span { display: block; margin-block-start: 12px; font-family: var(--km-mono); font-size: .875rem; font-variation-settings: normal; font-weight: 500; letter-spacing: .06em; line-height: 1.2; text-transform: uppercase; color: var(--km-muted); }
+.cb-account > p:not(h3 ~ p) { margin: 0; padding: 10px 20px; border-inline: var(--km-rule-w) solid var(--km-rule); border-block-end: 1px solid var(--km-line); }
+.cb-account > h2 + p { padding-block-start: 18px; border-block-start: var(--km-rule-w) solid var(--km-rule); }
+.cb-account > p:not(h3 ~ p):has(+ h3) { padding-block-end: 18px; border-block-end: var(--km-rule-w) solid var(--km-rule); }
+.cb-account > h3 { margin: 40px 0 0; padding-block-end: 8px; border-block-end: var(--km-rule-w) solid var(--km-rule); font-variation-settings: "wdth" 62; font-weight: 800; text-transform: uppercase; line-height: .9; letter-spacing: -.01em; font-size: 2.5rem; }
+.cb-account > ul { display: block; margin: 0; padding: 0; list-style: none; }
+.cb-account > ul > li { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; padding: 14px 0; border-block-end: 1px solid var(--km-line); font-family: var(--km-mono); font-size: .8125rem; font-variant-numeric: tabular-nums; }
+.cb-account > ul > li > strong { flex: 1 1 14rem; min-inline-size: 0; font-family: var(--hm-font); font-size: 1.125rem; font-weight: 600; }
+.cb-account > ul > li > small { padding: 2px 8px; border: 1px solid var(--km-line); font-family: var(--km-mono); font-size: .6875rem; text-transform: uppercase; letter-spacing: .06em; color: var(--hm-text); }
+.cb-account > ul > li > a { display: inline-flex; align-items: center; min-block-size: 44px; margin-inline-start: auto; padding-inline: 18px; border: var(--km-rule-w) solid var(--km-rule); color: var(--hm-text); font-family: var(--hm-font); font-size: .9375rem; font-weight: 600; text-decoration: none; }
+.cb-account > ul > li > a:hover { background: var(--hm-text); border-color: var(--hm-text); color: var(--hm-bg); }
+.cb-account > h3 ~ p { margin-block-start: 24px; font-family: var(--km-mono); font-size: .8125rem; }
+.cb-account > form { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-block-start: 16px; }
+.cb-account > form > label { flex: 1 1 18rem; font-family: var(--km-mono); font-size: .8125rem; text-transform: none; }
+.cb-account > form > button { min-block-size: 44px; background: transparent; border-color: var(--km-rule); color: var(--hm-text); }
+.cb-account > form > button:hover { background: var(--hm-text); border-color: var(--hm-text); color: var(--hm-bg); }
+:root[data-theme="dark"] .cb-account > form > button { background: transparent; border-color: var(--km-rule); color: var(--hm-text); }
+:root[data-theme="dark"] .cb-account > form > button:hover { background: var(--hm-text); border-color: var(--hm-text); color: var(--hm-bg); }
+.cb-account > form:has(input[name="confirm"]) > button { border-color: var(--km-accent-ink); color: var(--km-accent-ink); }
+@media (max-width: 899px) {
+  .cb-account > h3 { font-size: 2rem; }
+  .cb-account > ul > li > a { order: 1; }
+  .cb-account > ul > li > strong { order: 2; flex-basis: 100%; }
+  .cb-account > ul > li > small { order: 3; }
+}
 
-/* pricing (guessed shape): base layout only, the look is in kasumi-pages.css */
-.cb-pricing > ul { display: grid; gap: var(--km-s3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); margin: 0; padding: 0; list-style: none; }
-.cb-product { display: flex; flex-direction: column; gap: var(--km-s1); padding: var(--km-s3); }
+/* pricing: the plugin's products as ruled columns (the core pricing section has the same look) */
+.cb-pricing > ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 0; margin: 0; padding: 0; list-style: none; border-block-start: var(--km-rule-w) solid var(--km-rule); }
+.cb-product { display: flex; flex-direction: column; padding: 28px 24px 32px; }
+.cb-product > article { display: flex; flex: 1; flex-direction: column; align-items: flex-start; gap: 14px; }
