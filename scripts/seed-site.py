@@ -5,7 +5,9 @@ Creates the owner, finishes the setup wizard ("start empty"), then adds what the
 seed lists: generated or committed images in the media library, categories, extra schemas,
 people (author profiles that are not users, at /author/<slug>), pages built from sections (the home page becomes the homepage), posts and
 entities with spread-out publish dates, and menus (header, footer, sidebar,
-nested items allowed). An entry's optional "byline" is a person slug. Run by scripts/dev-site.sh; see site-types/README.md for
+nested items allowed). An entry's optional "byline" is a person slug. The owner may carry
+an author profile (job_title, short_bio, bio, on_team, photo) and the site a header button.
+Run by scripts/dev-site.sh; see site-types/README.md for
 the seed format.
 
 Env: DATABASE_URL (must point at this machine), BASE (the running server),
@@ -190,6 +192,12 @@ ok("setup content", form("/admin/setup/content", content="empty"))
 token("/admin")
 if site.get("tagline"):
     sql("update hatamoto_site_config set tagline = :'v1'", site["tagline"])
+hb = site.get("header_button")
+if hb:
+    if not (hb.get("text") and hb.get("url")):
+        sys.exit("seed: site.header_button needs text and url")
+    sql("""update hatamoto_site_config set theme_extra = coalesce(theme_extra, '{}'::jsonb)
+           || jsonb_build_object('headerCta', :'v1'::jsonb)""", json.dumps({"text": hb["text"], "url": hb["url"]}))
 
 # ---- media: {{media:NAME}} anywhere in the seed becomes the uploaded URL ----------------------
 
@@ -337,7 +345,22 @@ def create(schema, e):
 for p in S.get("people", []):
     attrs = {k: p[k] for k in ("job_title", "short_bio", "bio", "photo") if p.get(k)}
     attrs["public"] = p.get("public", True)
+    if "on_team" in p:
+        attrs["on_team"] = bool(p["on_team"])
     create("person", {"name": p["name"], "slug": p["slug"], "attributes": attrs})
+
+# The owner's own author profile: the person linked to the owner's user (made by the profile step).
+OWNER_PERSON = "(select entity_id from hatamoto_user_people where user_id = (select id from hatamoto_users where email = :'v1'))"
+o = S["owner"]
+oattrs = {k: o[k] for k in ("job_title", "short_bio", "bio") if o.get(k)}
+if "on_team" in o:
+    oattrs["on_team"] = bool(o["on_team"])
+if o.get("photo"):
+    oattrs["photo"] = o["photo"]
+if oattrs:
+    sql(f"update hatamoto_entities set attributes = attributes || :'v2'::jsonb where id = {OWNER_PERSON}",
+        o["email"], json.dumps(oattrs))
+
 for p in S.get("pages", []):
     create("page", p)
 for p in S.get("posts", []):
@@ -422,5 +445,9 @@ for loc, items in S.get("menus", {}).items():
     for i, it in enumerate(items):
         item(mid, it, i)
     print("menu", loc, len(items))
+
+if S["owner"].get("photo") == "":
+    # A monogram for the owner: done last; the admin asks for a photo again at the next sign-in.
+    sql(f"update hatamoto_entities set attributes = attributes - 'photo' where id = {OWNER_PERSON}", OWNER["email"])
 
 print("seed: done")

@@ -24,8 +24,12 @@ when present, replaces the type's seed for that theme.
 
 ```jsonc
 {
-  "owner": {"email": "...", "name": "...", "password": "..."},   // the sign-in --serve prints
-  "site": {"name": "...", "tagline": "...", "colour": "#1f5f8b"}, // setup wizard + primary colour
+  "owner": {"email": "...", "name": "...", "password": "...",    // the sign-in --serve prints
+            "job_title": "...", "short_bio": "...", "bio": "...", // optional: the owner's own author profile
+            "on_team": true, "photo": ""},                       // "photo": "" = monogram instead of the generated
+                                                                 // avatar; the admin asks for a photo at the next sign-in
+  "site": {"name": "...", "tagline": "...", "colour": "#1f5f8b", // setup wizard + primary colour
+           "header_button": {"text": "Subscribe", "url": "/subscribe"}}, // optional: Settings > Theme header button
   "media": [                                                   // generated PNGs, uploaded to the library;
     {"name": "hero.png", "w": 1600, "h": 1000,                 // "{{media:hero.png}}" anywhere below
      "colours": ["#a", "#b", "#c"], "style": "arcs"},          // becomes its URL. style: arcs, dots,
@@ -39,7 +43,8 @@ when present, replaces the type's seed for that theme.
   ],
   "categories": [{"slug": "news", "name": "News"}],
   "people": [{"name": "...", "slug": "...", "job_title": "...",  // optional: author profiles that are not
-              "short_bio": "...", "photo": "{{media:x.png}}"}],  // users (/author/<slug>); entries take "byline": "<slug>"
+              "short_bio": "...", "photo": "{{media:x.png}}",    // users (/author/<slug>); entries take "byline": "<slug>";
+              "on_team": true}],                                 // on_team (true or false) feeds a theme's team rail
   "pages": [
     {"home": true, "name": "Home", "sections": [               // the homepage
       {"id": "hero", "type": "hero", "content": {...}}         // any section of the built-in library;
