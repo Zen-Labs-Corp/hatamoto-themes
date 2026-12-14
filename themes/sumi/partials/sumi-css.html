@@ -78,7 +78,9 @@ main>.sumi-meta:first-child,.hm-visually-hidden+.sumi-meta,.hm-visually-hidden+.
 .sumi-prose pre,.hm-prose pre{font:.84rem/1.55 var(--mono);background:var(--code);padding:1rem 1.1rem;border-radius:var(--radius);margin:0 0 1.4rem}
 .sumi-prose pre code,.hm-prose pre code{background:none;padding:0;font-size:inherit}
 .sumi-prose blockquote,.hm-prose blockquote{margin:0 0 1.2rem;padding-left:1rem;border-left:2px solid var(--accent);color:var(--mute)}
-.sumi-prose table,.hm-prose table{border-collapse:collapse;width:100%;font-size:.88rem;margin:0 0 1.4rem;font-variant-numeric:tabular-nums}
+.sumi-prose table,.hm-prose table{border-collapse:collapse;width:max-content;min-width:100%;max-width:min(48rem,100vw - 3.5rem);position:relative;left:50%;transform:translateX(-50%);font-size:.88rem;margin:0 0 1.4rem;font-variant-numeric:tabular-nums}
+.sumi-prose th,.hm-prose th{overflow-wrap:normal;white-space:nowrap}
+@media (max-width:41rem){.sumi-prose table,.hm-prose table{display:block;overflow-x:auto;width:auto;max-width:100%;left:auto;transform:none}.sumi-prose td,.hm-prose td{overflow-wrap:normal;white-space:nowrap}}
 .sumi-prose th,.sumi-prose td,.hm-prose th,.hm-prose td{text-align:left;padding:.35rem .6rem .35rem 0;border-bottom:1px solid var(--rule)}
 .sumi-prose th,.hm-prose th{font-weight:600;color:var(--mute)}
 .sumi-prose td+td,.sumi-prose th+th,.hm-prose td+td,.hm-prose th+th{text-align:right}
@@ -137,7 +139,7 @@ ul[class^=hm-],ol[class^=hm-]{list-style:none;padding:0}
 .hm-section summary{cursor:pointer;font-weight:600}
 .hm-section blockquote{margin:0 0 .6rem;padding-left:1rem;border-left:2px solid var(--accent)}
 table{display:block;max-width:100%;overflow:auto}
-.sumi-prose table,.hm-prose table{display:table}
+@media (min-width:41.01rem){.sumi-prose table,.hm-prose table{display:table}}
 input,textarea,select{font:inherit;color:var(--ink);background:none;border:1px solid var(--mute);border-radius:var(--radius);padding:.45rem .6rem;max-width:100%}
 textarea{width:100%}
 input[type=checkbox],input[type=radio]{padding:0;border:0;accent-color:var(--accent)}

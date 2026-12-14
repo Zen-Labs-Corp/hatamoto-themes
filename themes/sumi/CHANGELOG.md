@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.5.1
+
+- Tables in posts and pages can grow past the text column, up to 48rem, centred on it, so a
+  table with six or seven columns fits on a desktop screen. The text column stays at 38rem.
+- Table headings no longer break in the middle of a word.
+- On narrow screens a wide table scrolls sideways inside the post instead of squeezing its
+  cells.
+
 ## 0.5.0
 
 - Comments: when the owner turns comments on, posts and pages show the comment form and the thread
