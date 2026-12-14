@@ -56,6 +56,7 @@ page keeps rendering.
 | `credit_text` | string | `Powered by Hatamoto CMS` | the words after the copyright |
 | `credit_url` | string | `https://hatamoto.dev` | where the credit links |
 | `posts_on_home` | integer 3 to 20 | `6` | how many posts the home page lists |
+| `home_pagination` | boolean | `false` | on: the homepage list continues on `?page=2` and further, with page links under it, instead of the link to the archive |
 | `newsletter_form` | string | empty | slug of the form the subscribe block posts to; empty shows no block |
 | `newsletter_position` | `footer`, `above_posts`, `below_posts` | `footer` | `footer`: top of the footer on every page. `above_posts` / `below_posts`: before or after the post list on the home page (other pages keep the footer) |
 | `newsletter_text` | string | `Get new posts by email. No more than one a week.` | the sentence above the field; empty removes it (the field keeps a hidden label) |

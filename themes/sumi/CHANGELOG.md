@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.6.0
+
+- New setting `home_pagination` (off by default). When on, the homepage list continues on
+  `?page=2` and further, with the same page links as the archive, in place of the link to
+  the archive. The page looks the same otherwise. "Posts on the home page" sets how many
+  posts each page shows.
+
 ## 0.5.1
 
 - Tables in posts and pages can grow past the text column, up to 48rem, centred on it, so a
