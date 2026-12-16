@@ -18,6 +18,7 @@ media resolve next to it and in `site-types/<type>`.
 | `hotel` | a 22-room courtyard hotel | room and offer types at `/rooms` and `/offers`, photo-led home, good-to-know facts, reviews, location, FAQ, policies; photos from Pexels (free to use, see `hotel/media/CREDITS.md`); the seeded room and offer schemas are the kit's contract fields merged over `like: post`, so they also carry post's fields and the archive path |
 | `publisher` | an independent publication on coffee roasting | 12 posts in 3 categories over four months, with free, members-only and paid posts (one cut each), a lead post with footnotes, a pull quote and a wide table, an `episode` type at `/podcast` (the contract's schema merged over `like: post`, no audio), three on-team authors with monograms, the `start` menu with six picks, about, start here, authors, subscribe, sign in, account and recommendations, the kazahana settings and a header button; photos with credits in `publisher/media/CREDITS.md` |
 | `realty` | an independent estate and letting agency | `listing`, `agent` and `area` types at `/properties` (detail `/property/{slug}`), `/team` and `/areas` (the contract's schemas merged over `like: post`): 14 homes for sale and to rent (available, reduced, under offer, sold STC, let agreed, sold, let) with galleries, floorplans and agent and area links, 3 agents, 3 area guides; synthetic images generated for this repository (see `realty/media/CREDITS.md`) |
+| `dealer` | an independent used car dealer | a `listing` type at `/used-cars/{slug}` (the dealer contract's car schema merged over `like: post`, no archive: the `used-cars` page owns `/used-cars`), 18 cars (14 available incl. one reduced and two featured, 1 reserved, 3 sold) with galleries, the kit's 19 pages with sample text (stock pages list cars with `entry_list` until the listings plugin is installed), 6 reviews as testimonials, a business block with phone, hours, address and a WhatsApp contact point; generated images (see `dealer/media/CREDITS.md`) |
 | `studio` | a two-room reformer pilates and yoga studio | `class` and `instructor` types at `/classes` and `/team` (the contract's schemas merged over `like: post`, plus the `class-booking-page` type), pages at the kit's 17 slugs incl. schedule, pricing, new here, book, sign in, account (plain pages: the plugin's sections appear once it is installed), waiver and policies; generated images (see `studio/media/CREDITS.md`) |
 | `retail` | a small homeware and larder shop with one street shop | a `product` content type at `/products` with its archive at `/shop` (the cart contract's fields merged over `like: page`), 16 products in 4 categories with variants, a pickup-only and an age-confirm product, category archive, cart, checkout and order pages with the fallback text the plugin replaces, visit us, delivery, legal templates |
 | `salon` | a hair and beauty salon with a small spa | `service` and `team-member` types at `/services` and `/team` (the contract's schemas merged over `like: post`), 8 services in 4 categories with time and from price, 6 team members, gift vouchers, new clients, visit, policies, FAQ, careers and the other plain pages (booking pages come with the plugin); photos from Pexels, free to use (see `salon/media/CREDITS.md`) |
@@ -32,6 +33,14 @@ media resolve next to it and in `site-types/<type>`.
                                                                  // avatar; the admin asks for a photo at the next sign-in
   "site": {"name": "...", "tagline": "...", "colour": "#1f5f8b", // setup wizard + primary colour
            "header_button": {"text": "Subscribe", "url": "/subscribe"}}, // optional: Settings > Theme header button
+  "business": {"name": "...", "type": "LocalBusiness",          // optional: business details (Settings > Business).
+               "phone": "...", "hours": "Mon-Sat 9:00-18:00",   // phone, hours (free text) and address go to
+               "address": {"street": "...", "city": "...",     // their own settings; type is the business type;
+                           "postal_code": "...", "country": "..."},
+               "email": "...", "currency": "GBP",              // every other key is copied into the business
+               "opening_hours": [{"days": ["Monday"], "opens": "09:00", "closes": "18:00"}],
+               "contact_points": [{"type": "sales", "name": "WhatsApp", "phone": "+44 ..."}]}, // profile as is (not validated)
+                                                               // business does not resolve {{media:...}} references
   "media": [                                                   // generated PNGs, uploaded to the library;
     {"name": "hero.png", "w": 1600, "h": 1000,                 // "{{media:hero.png}}" anywhere below
      "colours": ["#a", "#b", "#c"], "style": "arcs"},          // becomes its URL. style: arcs, dots,
@@ -89,7 +98,7 @@ addresses on reserved example domains and numbers). Where a sample uses the
 name of a real town, as `realty` does, it is only a fictional setting. Images
 are generated, or committed: photos for `hotel` (credits in
 `hotel/media/CREDITS.md`), synthetic illustrations for `realty`
-(`realty/media/CREDITS.md`), generated images for `studio`
+(`realty/media/CREDITS.md`) and `dealer` (`dealer/media/CREDITS.md`), generated images for `studio`
 (`studio/media/CREDITS.md`), `restaurant` (no files), photos for `salon`
 (`salon/media/CREDITS.md`) and photos for `publisher`
 (`publisher/media/CREDITS.md`); nothing is fetched at seed time.

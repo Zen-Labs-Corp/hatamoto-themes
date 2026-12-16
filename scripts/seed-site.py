@@ -7,6 +7,7 @@ people (author profiles that are not users, at /author/<slug>), pages built from
 entities with spread-out publish dates, and menus (header, footer, sidebar,
 nested items allowed). An entry's optional "byline" is a person slug. The owner may carry
 an author profile (job_title, short_bio, bio, on_team, photo) and the site a header button.
+The seed may also carry an optional business block (phone, hours, address, profile).
 Run by scripts/dev-site.sh; see site-types/README.md for
 the seed format.
 
@@ -198,6 +199,29 @@ if hb:
         sys.exit("seed: site.header_button needs text and url")
     sql("""update hatamoto_site_config set theme_extra = coalesce(theme_extra, '{}'::jsonb)
            || jsonb_build_object('headerCta', :'v1'::jsonb)""", json.dumps({"text": hb["text"], "url": hb["url"]}))
+
+biz = S.get("business")
+if biz:
+    # Optional business details. phone, hours (free text) and address stay in their own
+    # columns (core reads them as the single source); type -> business_type; every other
+    # key is a business_profile key, copied as is. Not validated like the admin form.
+    if sql("""select count(*) from information_schema.columns
+              where table_name = 'hatamoto_site_config' and column_name = 'business_profile'""") != "1":
+        sys.exit("seed: business needs a core with business details (business_profile column)")
+    addr = biz.get("address") or {}
+    bad = set(addr) - {"street", "city", "state", "postal_code", "country"}
+    if bad:
+        sys.exit("seed: business.address: unknown keys " + ", ".join(sorted(bad)))
+    sql("""update hatamoto_site_config set phone = nullif(:'v1', ''), business_hours = nullif(:'v2', ''),
+           postal_address = :'v3'::jsonb""", biz.get("phone", ""), biz.get("hours", ""), json.dumps(addr))
+    prof = {k: v for k, v in biz.items() if k not in ("phone", "hours", "address", "type")}
+    if biz.get("type"):
+        prof["business_type"] = biz["type"]
+    if addr.get("street") or addr.get("city"):
+        prof["office"] = True  # the default business prints a local business only with this on
+    sql("update hatamoto_site_config set business_profile = coalesce(business_profile, '{}'::jsonb) || :'v1'::jsonb",
+        json.dumps(prof))
+    print("business:", biz.get("name") or site["name"])
 
 # ---- media: {{media:NAME}} anywhere in the seed becomes the uploaded URL ----------------------
 
