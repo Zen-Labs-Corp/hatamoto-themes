@@ -534,7 +534,480 @@
    }
   }
  ],
- "pages": [],
+ "pages": [
+  {
+   "home": true,
+   "name": "Home",
+   "sections": [
+    {
+     "id": "hero",
+     "type": "hero",
+     "content": {
+      "headline": "Good used cars, honestly priced",
+      "subheadline": "<p>Checked and prepared in our own workshop on Hollins Lane, and sold with a 6 month warranty.</p>",
+      "heroImage": "{{media:site-forecourt.jpg}}",
+      "imageAlt": "",
+      "primaryCta": "Browse used cars",
+      "ctaUrl": "/used-cars"
+     }
+    },
+    {
+     "id": "featured",
+     "type": "entry_list",
+     "content": {
+      "heading": "Featured cars",
+      "schema": "listing",
+      "filterAttr": "featured",
+      "filterValue": "true",
+      "order": "newest",
+      "limit": 6,
+      "display": "cards",
+      "showImage": true,
+      "showExcerpt": true,
+      "moreLabel": "See all used cars",
+      "moreUrl": "/used-cars"
+     }
+    },
+    {
+     "id": "arrivals",
+     "type": "entry_list",
+     "content": {
+      "heading": "Just arrived",
+      "schema": "listing",
+      "filterAttr": "status",
+      "filterValue": "available",
+      "order": "newest",
+      "limit": 6,
+      "display": "cards",
+      "showImage": true,
+      "showExcerpt": true,
+      "emptyText": "New cars arrive every week."
+     }
+    },
+    {
+     "id": "why",
+     "type": "features",
+     "content": {
+      "heading": "Why buy from us",
+      "variant": "cards",
+      "columns": 4,
+      "features": [
+       {
+        "title": "Checked and serviced",
+        "description": "<p>Every car passes a multi point check in our workshop before it is offered.</p>"
+       },
+       {
+        "title": "Warranty included",
+        "description": "<p>Six months of cover comes with every car, at no extra cost.</p>"
+       },
+       {
+        "title": "Part exchange welcome",
+        "description": "<p>Send us the details and we will value your car the same day.</p>"
+       },
+       {
+        "title": "Delivery across Yorkshire",
+        "description": "<p>We can bring your car to your door, or you can collect it from us.</p>"
+       }
+      ]
+     }
+    },
+    {
+     "id": "reviews",
+     "type": "testimonials",
+     "content": {
+      "heading": "What customers say",
+      "variant": "grid",
+      "testimonials": [
+       {
+        "quote": "Straightforward from start to finish. The Yaris was exactly as described and they had it ready for me the same afternoon.",
+        "name": "J. Armitage",
+        "company": "Customer review",
+        "rating": 5
+       },
+       {
+        "quote": "Part exchanged my old Fiesta and got a fair price without any haggling. The paperwork was done in twenty minutes.",
+        "name": "P. Okafor",
+        "company": "Customer review",
+        "rating": 5
+       },
+       {
+        "quote": "They fixed a small issue with the heated seats a week after I bought the car, no fuss and no charge.",
+        "name": "S. Whitlock",
+        "company": "Customer review",
+        "rating": 4
+       }
+      ]
+     }
+    },
+    {
+     "id": "finance",
+     "type": "cta",
+     "content": {
+      "headline": "Finance from one simple form",
+      "subheadline": "<p>Tell us your deposit and term and we will come back with options.</p>",
+      "buttonText": "Ask about finance",
+      "buttonUrl": "/finance",
+      "backgroundStyle": "tinted",
+      "layout": "split"
+     }
+    },
+    {
+     "id": "part-ex",
+     "type": "cta",
+     "content": {
+      "headline": "What is your car worth?",
+      "subheadline": "<p>Send a few details and we will value it, with no obligation.</p>",
+      "buttonText": "Value my car",
+      "buttonUrl": "/part-exchange",
+      "backgroundStyle": "dark",
+      "layout": "split"
+     }
+    }
+   ]
+  },
+  {
+   "slug": "used-cars",
+   "name": "Used cars",
+   "description": "Every car we have in stock, with price, mileage and a 6 month warranty.",
+   "sections": [
+    {
+     "id": "hero",
+     "type": "hero",
+     "content": {
+      "headline": "Used cars",
+      "subheadline": "<p>Every car here has been checked in our workshop and is sold with a 6 month warranty.</p>"
+     }
+    },
+    {
+     "id": "stock",
+     "type": "entry_list",
+     "content": {
+      "heading": "In stock",
+      "schema": "listing",
+      "filterAttr": "status",
+      "filterValue": "available",
+      "order": "newest",
+      "limit": 24,
+      "display": "cards",
+      "showImage": true,
+      "showExcerpt": true,
+      "emptyText": "No cars in stock right now."
+     }
+    },
+    {
+     "id": "reserved",
+     "type": "entry_list",
+     "content": {
+      "heading": "Reserved",
+      "schema": "listing",
+      "filterAttr": "status",
+      "filterValue": "reserved",
+      "order": "newest",
+      "limit": 12,
+      "display": "cards",
+      "showImage": true,
+      "showExcerpt": true,
+      "emptyText": "No cars are reserved at the moment."
+     }
+    },
+    {
+     "id": "note",
+     "type": "content",
+     "content": {
+      "layout": "essay",
+      "headline": "About these prices",
+      "body": "<p>Prices include a 6 month warranty and a fresh MOT where one is due. Ask us about delivery, part exchange and finance on any car.</p>"
+     }
+    }
+   ]
+  },
+  {
+   "slug": "recently-sold",
+   "name": "Recently sold",
+   "description": "Cars we have sold lately, so you can see the kind of stock we buy.",
+   "sections": [
+    {
+     "id": "hero",
+     "type": "hero",
+     "content": {
+      "headline": "Recently sold",
+      "subheadline": "<p>A look at cars that have found a new owner.</p>"
+     }
+    },
+    {
+     "id": "sold",
+     "type": "entry_list",
+     "content": {
+      "heading": "Sold",
+      "schema": "listing",
+      "filterAttr": "status",
+      "filterValue": "sold",
+      "order": "newest",
+      "limit": 24,
+      "display": "cards",
+      "showImage": true,
+      "showExcerpt": true,
+      "emptyText": "Nothing has sold yet."
+     }
+    },
+    {
+     "id": "alert",
+     "type": "content",
+     "content": {
+      "layout": "essay",
+      "headline": "Missed one?",
+      "body": "<p>Set up a stock alert and we will let you know when a similar car arrives. <a href=\"/alerts\">Stock alerts</a></p>"
+     }
+    }
+   ]
+  },
+  {
+   "slug": "finance",
+   "name": "Finance",
+   "description": "How car finance works with us, with a worked example and answers to common questions.",
+   "sections": [
+    {
+     "id": "hero",
+     "type": "hero",
+     "content": {
+      "headline": "Finance",
+      "subheadline": "<p>Spread the cost of your car over 24 to 60 months.</p>"
+     }
+    },
+    {
+     "id": "how",
+     "type": "content",
+     "content": {
+      "layout": "essay",
+      "headline": "How it works",
+      "body": "<p>Choose a car, then tell us your deposit and the term you would like. We pass your details to our lender panel and come back with the options that suit you.</p><p>Nothing is agreed until you have seen the full terms, and you can walk away at any point before you sign.</p>"
+     }
+    },
+    {
+     "id": "example",
+     "type": "content",
+     "content": {
+      "layout": "essay",
+      "headline": "Representative example",
+      "body": "<p>Cash price £10,000, deposit £1,000, 48 monthly payments of £215, total amount payable £11,320, representative APR 9.9%. These are sample figures for illustration only and are not an offer.</p>"
+     }
+    },
+    {
+     "id": "broker",
+     "type": "content",
+     "content": {
+      "layout": "essay",
+      "headline": "Who we are",
+      "body": "<p>Hollins Lane Motors is a credit broker, not a lender. We work with a panel of lenders and may receive a commission from them. Our authorisation number would be shown here once authorised (sample text).</p>"
+     }
+    },
+    {
+     "id": "faq",
+     "type": "faq",
+     "content": {
+      "heading": "Finance questions",
+      "variant": "accordion",
+      "faqs": [
+       {
+        "question": "Can I pay a deposit?",
+        "answer": "<p>Yes. Most customers put down between 10% and 20% of the price.</p>"
+       },
+       {
+        "question": "Can I settle early?",
+        "answer": "<p>Yes, usually with a small charge set out in your agreement.</p>"
+       },
+       {
+        "question": "Will asking about finance affect my credit file?",
+        "answer": "<p>An enquiry on its own should not. A full application leaves a record.</p>"
+       },
+       {
+        "question": "Can I use my current car as the deposit?",
+        "answer": "<p>Yes. Part exchange value can go straight towards the deposit.</p>"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "slug": "part-exchange",
+   "name": "Part exchange",
+   "description": "Send us your car's details and we will value it, with no obligation.",
+   "sections": [
+    {
+     "id": "hero",
+     "type": "hero",
+     "content": {
+      "headline": "Part exchange",
+      "subheadline": "<p>Use your current car towards your next one.</p>"
+     }
+    },
+    {
+     "id": "steps",
+     "type": "process_steps",
+     "content": {
+      "heading": "How it works",
+      "layout": "cards",
+      "steps": [
+       {
+        "number": "1",
+        "title": "Send your details",
+        "description": "Tell us the registration, mileage and condition of your car."
+       },
+       {
+        "number": "2",
+        "title": "We value it",
+        "description": "We come back the same working day with a price."
+       },
+       {
+        "number": "3",
+        "title": "Drive away",
+        "description": "Agree the price, choose your car and drive away in it."
+       }
+      ]
+     }
+    },
+    {
+     "id": "bring",
+     "type": "content",
+     "content": {
+      "layout": "essay",
+      "headline": "What to bring",
+      "body": "<p>Bring the V5C logbook, the service book and any spare key. If you still owe money on the car, tell us and we will settle it for you.</p>"
+     }
+    },
+    {
+     "id": "contact",
+     "type": "cta",
+     "content": {
+      "headline": "Ready for a valuation?",
+      "subheadline": "<p>Call us on 0113 496 0123 or send your details.</p>",
+      "buttonText": "Contact us",
+      "buttonUrl": "/contact",
+      "backgroundStyle": "tinted"
+     }
+    }
+   ]
+  },
+  {
+   "slug": "sell-your-car",
+   "name": "Sell your car",
+   "description": "Sell your car to us for a fair price, whether or not you are buying one.",
+   "sections": [
+    {
+     "id": "hero",
+     "type": "hero",
+     "content": {
+      "headline": "Sell your car",
+      "subheadline": "<p>We buy good cars outright and pay by bank transfer.</p>"
+     }
+    },
+    {
+     "id": "steps",
+     "type": "process_steps",
+     "content": {
+      "heading": "How selling works",
+      "layout": "list",
+      "steps": [
+       {
+        "number": "1",
+        "title": "Tell us about the car",
+        "description": "Send the registration, mileage and a few photos."
+       },
+       {
+        "number": "2",
+        "title": "Get an offer",
+        "description": "We make an offer, usually within a working day."
+       },
+       {
+        "number": "3",
+        "title": "We inspect it",
+        "description": "Bring the car in and we check it against your description."
+       },
+       {
+        "number": "4",
+        "title": "Get paid",
+        "description": "If you accept, the money reaches your account the same day."
+       }
+      ]
+     }
+    },
+    {
+     "id": "faq",
+     "type": "faq",
+     "content": {
+      "heading": "Selling questions",
+      "variant": "accordion",
+      "faqs": [
+       {
+        "question": "Do I have to buy a car from you?",
+        "answer": "<p>No. We buy cars whether or not you are buying one.</p>"
+       },
+       {
+        "question": "What if I still owe finance?",
+        "answer": "<p>Tell us and we will settle it, then pay you the difference.</p>"
+       },
+       {
+        "question": "What if the car needs work?",
+        "answer": "<p>We take that into account in the offer, and we say so plainly.</p>"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "slug": "test-drives",
+   "name": "Test drives",
+   "description": "Book a test drive of any car in stock.",
+   "sections": [
+    {
+     "id": "hero",
+     "type": "hero",
+     "content": {
+      "headline": "Test drives",
+      "subheadline": "<p>See how a car feels on roads you know.</p>"
+     }
+    },
+    {
+     "id": "steps",
+     "type": "process_steps",
+     "content": {
+      "heading": "Booking a test drive",
+      "layout": "cards",
+      "steps": [
+       {
+        "number": "1",
+        "title": "Choose a car",
+        "description": "Pick any car in stock, or ask us to find one."
+       },
+       {
+        "number": "2",
+        "title": "Book a time",
+        "description": "Call us or send a message and we will set aside the car."
+       },
+       {
+        "number": "3",
+        "title": "Bring your licence",
+        "description": "Bring your driving licence and we will do the rest."
+       }
+      ]
+     }
+    },
+    {
+     "id": "browse",
+     "type": "cta",
+     "content": {
+      "headline": "Pick a car to try",
+      "subheadline": "<p>Every car in stock can be test driven.</p>",
+      "buttonText": "Browse used cars",
+      "buttonUrl": "/used-cars",
+      "backgroundStyle": "tinted"
+     }
+    }
+   ]
+  }
+ ],
  "entries": {
   "listing": [
    {
