@@ -1,0 +1,13 @@
+{{/* The home variant of the facts: bedrooms, tenure, energy rating and the like. */}}
+{{define "hin-listing-facts-home"}}{{$a := .A}}{{$pt := ""}}{{$pv := printf "%v" $a.property_type}}{{if eq $pv "detached"}}{{$pt = "Detached"}}{{else if eq $pv "semi_detached"}}{{$pt = "Semi-detached"}}{{else if eq $pv "terraced"}}{{$pt = "Terraced"}}{{else if eq $pv "flat"}}{{$pt = "Flat"}}{{else if eq $pv "bungalow"}}{{$pt = "Bungalow"}}{{end}}{{$u := "sq ft"}}{{if eq (printf "%v" $a.floor_area_unit) "sq_m"}}{{$u = "m²"}}{{end}}{{$tn := ""}}{{$tv := printf "%v" $a.tenure}}{{if eq $tv "freehold"}}{{$tn = "Freehold"}}{{else if eq $tv "leasehold"}}{{$tn = "Leasehold"}}{{else if eq $tv "share_of_freehold"}}{{$tn = "Share of freehold"}}{{else if eq $tv "commonhold"}}{{$tn = "Commonhold"}}{{end}}{{$ep := ""}}{{$ev := printf "%v" $a.energy_rating}}{{if eq (len $ev) 1}}{{$ep = upper $ev}}{{end}}
+{{if eq .Mode "ledger"}}<dl class="hin-ledger">
+{{with $a.bedrooms}}<div><dt>Bedrooms</dt><dd>{{.}}</dd></div>{{end}}
+{{with $a.bathrooms}}<div><dt>Bathrooms</dt><dd>{{.}}</dd></div>{{end}}
+{{with $a.receptions}}<div><dt>Receptions</dt><dd>{{.}}</dd></div>{{end}}
+{{with $a.floor_area}}<div><dt>Floor area</dt><dd>{{template "hin-amount" .}} {{$u}}</dd></div>{{end}}
+{{with $pt}}<div><dt>Property type</dt><dd>{{.}}</dd></div>{{end}}
+{{with $tn}}<div><dt>Tenure</dt><dd>{{.}}</dd></div>{{end}}
+{{with $a.tax_band}}<div><dt>Council tax</dt><dd>Band {{.}}</dd></div>{{end}}
+{{with $ep}}<div><dt>EPC</dt><dd><span class="hin-epc-band hin-epc-band--{{lower .}}">{{.}}</span></dd></div>{{end}}
+{{with $a.service_charge}}<div><dt>Service charge</dt><dd>{{$.Cur}}{{template "hin-amount" .}} per year</dd></div>{{end}}
+</dl>{{else}}<p class="hin-facts">{{with $a.bedrooms}}<span>{{.}} bed</span>{{end}}{{with $a.bathrooms}}<span>{{.}} bath</span>{{end}}{{with $pt}}<span>{{.}}</span>{{end}}{{with $a.floor_area}}<span>{{template "hin-amount" .}} {{$u}}</span>{{end}}</p>{{end}}{{end}}

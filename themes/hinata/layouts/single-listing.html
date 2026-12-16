@@ -1,0 +1,31 @@
+{{define "content"}}{{$e := .Entity}}{{$a := .Attrs}}{{$cur := default "£" .Settings.currency_symbol}}{{$title := .Page.Name}}{{with $e}}{{$title = .Title}}{{end}}{{$feat := ""}}{{with $e}}{{with .Image}}{{$feat = .}}{{end}}{{end}}{{$fs := ""}}{{with $feat}}{{$fs = imgsrc .}}{{end}}{{$total := 0}}{{with $fs}}{{$total = 1}}{{end}}{{range $a.gallery}}{{with imgsrc .}}{{if ne . $fs}}{{$total = add $total 1}}{{end}}{{end}}{{end}}{{$ag := ref $a.contact}}{{$ph := .Site.Phone}}{{$em := ""}}{{with .Business}}{{$em = .Email}}{{end}}{{with $ag}}{{with .Attrs.phone}}{{$ph = .}}{{end}}{{with printf "%v" .Attrs.email}}{{if ne . "<nil>"}}{{$em = .}}{{end}}{{end}}{{end}}{{$has := (index .Forms (default "listing-enquiry" .Settings.enquiry_form)).Slug}}
+<article class="hin-wrap hin-detail">
+<nav class="hin-crumbs" aria-label="Breadcrumb"><a href="{{default "/properties" .Settings.listing_archive_url}}">All homes</a></nav>
+{{if gt $total 0}}<div class="hin-gal"><ul class="hin-gal__all">
+{{$i := 0}}{{with $fs}}{{$i = 1}}<li><img src="{{.}}" alt="{{$title}}" width="1200" height="800"></li>
+{{end}}{{range $a.gallery}}{{with imgsrc .}}{{if ne . $fs}}{{$i = add $i 1}}<li><img src="{{.}}" alt="Photo {{$i}} of {{$total}}" loading="lazy" width="600" height="400"></li>
+{{end}}{{end}}{{end}}</ul></div>
+{{end}}<header class="hin-titleblock">{{template "hin-listing-slip" $a}}<h1>{{$title}}</h1>
+{{if or $a.address_line $a.town $a.postcode}}<p class="hin-addr">{{with $a.address_line}}{{.}}{{end}}{{if and $a.address_line $a.town}}, {{end}}{{with $a.town}}{{.}}{{end}} {{with $a.postcode}}{{.}}{{end}}</p>
+{{end}}{{template "hin-listing-price" dict "A" $a "Cur" $cur "Big" true}}</header>
+{{template "hin-listing-facts" dict "A" $a "Mode" "ledger" "Variant" .Settings.listing_variant "Cur" $cur}}
+{{with $e}}{{template "section-dispatch" dict "Type" "payment_estimate" "Content" (dict "entry" .ID)}}{{end}}
+<div class="hin-detail__grid"><div class="hin-detail__main">
+{{with $a.key_features}}<h2>Features</h2>
+<ul class="hin-feats">{{range .}}<li>{{.}}</li>{{end}}</ul>
+{{end}}<h2>Description</h2>
+{{template "page-body" .}}
+{{with $a.floorplans}}<h2>Floor plans</h2>
+{{range $i, $p := .}}{{with imgsrc $p}}<figure class="hin-plan"><img src="{{.}}" alt="Floor plan {{add $i 1}}" loading="lazy"></figure>
+{{end}}{{end}}{{end}}{{with $a.energy_chart}}{{with imgsrc .}}<h2>Energy performance</h2>
+<figure class="hin-epc"><img src="{{.}}" alt="Energy performance chart" loading="lazy"></figure>
+{{end}}{{end}}{{with $a.material_info}}<h2>Material information</h2>
+<div class="hin-prose">{{sanitisedHTML .}}</div>
+{{end}}{{if or $a.video_url $a.tour_url}}<p class="hin-links">{{with $a.video_url}}<a href="{{safeHref .}}">Watch the video</a>{{end}}{{with $a.tour_url}} <a href="{{safeHref .}}">Take the virtual tour</a>{{end}}</p>
+{{end}}<div class="hin-slot hin-slot--map">{{with $e}}{{template "section-dispatch" dict "Type" "listing_map" "Content" (dict "mode" "entry" "entry" .ID)}}{{end}}</div>
+</div>
+{{template "hin-listing-enquiry" .}}</div>
+{{$sim := ""}}{{with $e}}{{with $a.market}}{{$sim = query (dict "schema" "listing" "attr" "market" "eq" . "limit" 5)}}{{end}}{{end}}{{with $sim}}{{if .Items}}<section class="hin-sec" aria-labelledby="hin-similar-h"><h2 id="hin-similar-h">Similar homes</h2>
+<div class="hin-grid">{{$n := 0}}{{range .Items}}{{if and (lt $n 4) (ne .URL $e.URL)}}{{$n = add $n 1}}{{template "hin-listing-card" (dict "Item" . "Cur" $cur "Variant" $.Settings.listing_variant)}}{{end}}{{end}}</div></section>
+{{end}}{{end}}</article>
+{{if or $has $ph $em}}<nav class="hin-mbar" aria-label="Quick actions">{{if $has}}<a class="hin-btn hin-btn--primary" href="#hin-enquiry-form">Request a viewing</a>{{end}}{{with $ph}}<a class="hin-btn" href="{{telHref .}}">Call</a>{{end}}{{with $em}}<a class="hin-btn" href="{{safeHref (printf "mailto:%s" .)}}">Email</a>{{end}}</nav>{{end}}{{end}}

@@ -1,0 +1,10 @@
+{{define "content"}}{{$r := query (dict "schema" "area" "order" "name" "limit" 50)}}<section class="hin-wrap hin-areas">
+<header class="hin-sec__head"><h1>{{.Page.Name}}</h1>
+{{with .Page.Description}}<p class="hin-lede">{{.}}</p>
+{{end}}</header>
+{{if $r.Items}}<div class="hin-grid">{{range $r.Items}}{{$a := .Attrs}}{{$img := ""}}{{with $a.image}}{{$img = imgsrc .}}{{end}}{{if not $img}}{{with .Image}}{{$img = imgsrc .}}{{end}}{{end}}
+<article class="hin-tile"><a class="hin-tile__ph" href="{{.URL}}" tabindex="-1" aria-hidden="true">{{with $img}}<img src="{{.}}" alt="" loading="lazy" width="600" height="400">{{end}}</a>
+<h2 class="hin-tile__title"><a href="{{.URL}}">{{.Title}}</a></h2>
+{{with $a.summary}}<p>{{.}}</p>
+{{end}}</article>{{end}}</div>
+{{else}}<p class="hin-empty">{{t . "nothing_here_yet"}}</p>{{end}}</section>{{end}}

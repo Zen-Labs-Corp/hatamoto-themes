@@ -1,0 +1,8 @@
+{{define "section-featured_entries"}}{{$c := .Content}}{{$cur := default "£" .Settings.currency_symbol}}{{$r := query (dict "schema" (default "listing" $c.schema) "attr" (default "featured" $c.attr) "eq" true "limit" (default 3 $c.limit))}}{{if $r.Items}}
+<div class="hin-wrap hin-featured">
+  <header class="hin-sec__head">
+    {{with $c.heading}}<h2 class="hin-sec__h" {{hmf "heading"}}>{{.}}</h2>{{end}}
+    {{with $c.linkUrl}}{{$u := .}}{{with $c.linkText}}<a class="hin-more" href="{{cta $u}}" {{hmf "linkText"}}>{{.}}</a>{{end}}{{end}}
+  </header>
+  <div class="hin-grid">{{range $r.Items}}{{template "hin-listing-card" (dict "Item" . "Cur" $cur "Variant" $.Settings.listing_variant)}}{{end}}</div>
+</div>{{end}}{{end}}

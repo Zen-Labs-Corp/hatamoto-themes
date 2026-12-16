@@ -1,0 +1,113 @@
+{
+  "name": "hinata",
+  "version": "0.1.0",
+  "description": "Paper and ink listings theme: search hero, listing cards with status slips, ruled fact ledgers, results with a map slot, agent and area pages. Light and dark.",
+  "screenshot": "assets/screenshot.png",
+  "csp": {
+    "strictScripts": true
+  },
+  "builder": {
+    "tokens": true,
+    "parts": [
+      "header",
+      "footer",
+      "single",
+      "archive"
+    ]
+  },
+  "settings_schema": {
+    "type": "object",
+    "properties": {
+      "color_mode": {
+        "type": "string",
+        "title": "Colour mode",
+        "description": "What a first-time visitor sees. Visitors can still switch with the header toggle.",
+        "enum": [
+          "light",
+          "dark",
+          "auto"
+        ],
+        "default": "light"
+      },
+      "density": {
+        "type": "string",
+        "title": "Spacing",
+        "enum": [
+          "comfortable",
+          "compact"
+        ],
+        "default": "comfortable"
+      },
+      "listing_variant": {
+        "type": "string",
+        "title": "Listing layout",
+        "description": "Which facts a listing shows. Auto picks from the fields the entry has.",
+        "enum": [
+          "auto",
+          "home"
+        ],
+        "default": "auto"
+      },
+      "currency_symbol": {
+        "type": "string",
+        "title": "Currency symbol",
+        "default": "£",
+        "maxLength": 4
+      },
+      "enquiry_form": {
+        "type": "string",
+        "title": "Enquiry form slug",
+        "default": "listing-enquiry"
+      },
+      "listing_archive_url": {
+        "type": "string",
+        "title": "Search results page",
+        "default": "/properties"
+      }
+    }
+  },
+  "menus": {
+    "header": {
+      "title": "Main navigation",
+      "default": [
+        {
+          "label": "Homes",
+          "archive": "listing"
+        },
+        {
+          "label": "Areas",
+          "archive": "area"
+        },
+        {
+          "label": "Our team",
+          "archive": "agent"
+        },
+        {
+          "label": "Valuation",
+          "url": "/valuation"
+        },
+        {
+          "label": "Contact",
+          "url": "/contact"
+        }
+      ]
+    },
+    "footer": {
+      "title": "Footer",
+      "default": [
+        {
+          "label": "Fees",
+          "url": "/fees"
+        },
+        {
+          "label": "Contact",
+          "url": "/contact"
+        },
+        {
+          "label": "Privacy",
+          "url": "/privacy"
+        }
+      ]
+    }
+  }
+}

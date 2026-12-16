@@ -1,0 +1,15 @@
+{
+  "x-hm-section": {"title": "Search hero", "description": "The page heading with a Buy or Rent search over the listing archive, a photo beside it. Use it once per page: it prints the page's h1", "example": {"headline": "Homes around the estuary", "lede": "Search homes to buy and rent.", "action": "/properties"}},
+  "type": "object",
+  "properties": {
+    "headline": {"type": "string", "title": "Heading", "x-hm-field": "plaintext", "default": "Find your next home"},
+    "lede": {"type": "string", "title": "Intro", "x-hm-field": "plaintext"},
+    "image": {"type": "string", "title": "Photo", "x-hm-field": "image"},
+    "imageAlt": {"type": "string", "title": "Photo description", "x-hm-field": "plaintext"},
+    "action": {"type": "string", "title": "Results page", "x-hm-field": "url", "default": "/properties"},
+    "buyLabel": {"type": "string", "title": "Buy tab", "x-hm-field": "plaintext", "default": "Buy"},
+    "rentLabel": {"type": "string", "title": "Rent tab", "x-hm-field": "plaintext", "default": "Rent"},
+    "areaLabel": {"type": "string", "title": "Area label", "x-hm-field": "plaintext", "default": "Area"},
+    "maxLabel": {"type": "string", "title": "Max price label", "x-hm-field": "plaintext", "default": "Max price"}
+  }
+}

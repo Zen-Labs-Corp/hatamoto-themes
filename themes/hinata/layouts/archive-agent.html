@@ -1,0 +1,11 @@
+{{define "content"}}{{$r := query (dict "schema" "agent" "order" "name" "limit" 50)}}<section class="hin-wrap hin-people">
+<header class="hin-sec__head"><h1>{{.Page.Name}}</h1>
+{{with .Page.Description}}<p class="hin-lede">{{.}}</p>
+{{end}}</header>
+{{if $r.Items}}<div class="hin-grid hin-grid--people">{{range $r.Items}}{{$a := .Attrs}}{{$photo := ""}}{{with $a.photo}}{{$photo = imgsrc .}}{{end}}{{if not $photo}}{{with .Image}}{{$photo = imgsrc .}}{{end}}{{end}}
+<article class="hin-tile hin-tile--person"><a class="hin-tile__ph" href="{{.URL}}" tabindex="-1" aria-hidden="true">{{with $photo}}<img src="{{.}}" alt="" loading="lazy" width="320" height="400">{{else}}<span>Portrait to come</span>{{end}}</a>
+<h2 class="hin-tile__title"><a href="{{.URL}}">{{.Title}}</a></h2>
+{{with $a.role}}<p class="hin-label">{{.}}</p>
+{{end}}{{with $a.phone}}<p><a href="{{telHref .}}">{{.}}</a></p>
+{{end}}</article>{{end}}</div>
+{{else}}<p class="hin-empty">{{t . "nothing_here_yet"}}</p>{{end}}</section>{{end}}

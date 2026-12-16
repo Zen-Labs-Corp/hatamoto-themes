@@ -1,0 +1,17 @@
+{{define "section-search_hero"}}{{$c := .Content}}{{$areas := (query (dict "schema" "area" "order" "name" "limit" 50)).Items}}{{$cur := default "£" .Settings.currency_symbol}}{{$act := default (default "/properties" .Settings.listing_archive_url) $c.action}}{{$img := ""}}{{with $c.image}}{{$img = imgsrc .}}{{end}}
+<div class="hin-wrap hin-hero{{if $img}} hin-hero--photo{{end}}">
+  <div class="hin-hero__copy">
+    <h1 class="hin-hero__h" {{hmf "headline"}}>{{default "Find your next home" $c.headline}}</h1>
+    {{with $c.lede}}<p class="hin-lede" {{hmf "lede"}}>{{.}}</p>{{end}}
+    <form class="hin-search" method="get" action="{{cta $act}}" role="search" aria-label="Search homes">
+      <fieldset class="hin-seg"><legend class="hin-label">Looking to</legend>
+        <label><input type="radio" name="market" value="sale" checked> <span {{hmf "buyLabel"}}>{{default "Buy" $c.buyLabel}}</span></label>
+        <label><input type="radio" name="market" value="rent"> <span {{hmf "rentLabel"}}>{{default "Rent" $c.rentLabel}}</span></label>
+      </fieldset>
+      <label class="hin-search__f"><span class="hin-label" {{hmf "areaLabel"}}>{{default "Area" $c.areaLabel}}</span><select name="area"><option value="">Any area</option>{{range $areas}}{{$parts := split (trimSuffix .URL "/") "/"}}<option value="{{index $parts (sub (len $parts) 1)}}">{{.Title}}</option>{{end}}</select></label>
+      <label class="hin-search__f"><span class="hin-label" {{hmf "maxLabel"}}>{{default "Max price" $c.maxLabel}}</span><select name="max"><option value="">No max</option>{{range list 200000 300000 400000 500000 750000 1000000}}<option value="{{.}}">{{$cur}}{{template "hin-amount" .}}</option>{{end}}</select></label>
+      <button class="hin-btn hin-btn--primary" type="submit">Search</button>
+    </form>
+  </div>
+  {{with $img}}<div class="hin-hero__ph"><img src="{{.}}" alt="{{$c.imageAlt}}" width="900" height="760"></div>{{end}}
+</div>{{end}}

@@ -1,0 +1,10 @@
+{{/* dot: the layout root. Reads .Attrs.contact (one agent) and .Settings.enquiry_form. */}}
+{{define "hin-listing-enquiry"}}{{$r := .}}{{$ag := ref .Attrs.contact}}{{$slug := default "listing-enquiry" .Settings.enquiry_form}}{{$has := (index $r.Forms $slug).Slug}}{{$ph := ""}}{{$em := ""}}{{with $ag}}{{$ph = printf "%v" .Attrs.phone}}{{$em = printf "%v" .Attrs.email}}{{end}}{{if or (not $ph) (eq $ph "<nil>")}}{{$ph = .Site.Phone}}{{end}}{{if or (not $em) (eq $em "<nil>")}}{{$em = ""}}{{with .Business}}{{$em = .Email}}{{end}}{{end}}
+<aside class="hin-enquiry" aria-labelledby="hin-enquiry-h">
+<h2 id="hin-enquiry-h" class="hin-enquiry__h">Ask about this home</h2>
+{{with $ag}}<div class="hin-enquiry__who">{{with .Image}}{{with imgsrc .}}<img src="{{.}}" alt="" width="64" height="64">{{end}}{{end}}<p><a href="{{.URL}}">{{.Title}}</a>{{with .Attrs.role}}<br><span>{{.}}</span>{{end}}</p></div>
+{{end}}<p class="hin-enquiry__acts">{{if $has}}<a class="hin-btn hin-btn--primary" href="#hin-enquiry-form">Request a viewing</a>
+{{end}}{{with $ph}}<a class="hin-btn" href="{{telHref .}}">Call {{.}}</a>{{end}}{{with $em}}<a class="hin-btn" href="{{safeHref (printf "mailto:%s" .)}}">Email</a>{{end}}</p>
+<div id="hin-enquiry-form">{{if $has}}{{template "section-dispatch" dict "Type" "contact_form" "Content" (dict "form_slug" $slug "heading" "Request a viewing") "Page" (dict "Forms" $r.Forms "Path" $r.Path "Submitted" $r.Submitted "FormError" $r.FormError)}}{{end}}</div>
+<p class="hin-enquiry__note">We reply within one working day.</p>
+</aside>{{end}}
