@@ -10,6 +10,7 @@
 - Posts: same order, quieter; the drop cap is in the text colour. The cut: a dashed line in Geist Mono under a fade, then the plan card.
 - Margin notes are gone; footnotes stay as the numbered list at the end of the post.
 - Fonts: Newsreader and Schibsted Grotesk are replaced by Geist and Geist Mono (OFL-1.1).
+- Small screens: the header gives the site name more room (tighter gaps, narrower colour-mode button), so names up to about 20 characters show in full next to Subscribe and Menu.
 - Unchanged: every setting and its default, layouts and partial names, the gate and plan picker markup, members links and the session header.
 
 ## 1.3.1
