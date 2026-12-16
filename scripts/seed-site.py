@@ -8,6 +8,8 @@ entities with spread-out publish dates, and menus (header, footer, sidebar,
 nested items allowed). An entry's optional "byline" is a person slug. The owner may carry
 an author profile (job_title, short_bio, bio, on_team, photo) and the site a header button.
 The seed may also carry an optional business block (phone, hours, address, profile).
+In string values, {{media:<name>}} becomes the uploaded file's URL and {{date:+N}} / {{date:-N}}
+become today (UTC) plus or minus N days as YYYY-MM-DD.
 Run by scripts/dev-site.sh; see site-types/README.md for
 the seed format.
 
@@ -29,7 +31,8 @@ if len(sys.argv) != 2:
     sys.exit(__doc__)
 S = json.load(open(sys.argv[1]))
 SEED_DIR = os.path.dirname(os.path.abspath(sys.argv[1]))
-MIMES = {".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png", ".webp": "image/webp"}
+MIMES = {".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png", ".webp": "image/webp",
+         ".pdf": "application/pdf"}
 OWNER = S["owner"]
 
 
@@ -247,9 +250,14 @@ for m in S.get("media", []):
     print("media", m["name"], MEDIA[m["name"]])
 
 
+TODAY = datetime.datetime.now(datetime.timezone.utc).date()
+DATE_TOKEN = re.compile(r"\{\{date:([+-]\d+)\}\}")
+
+
 def subst(v):
     if isinstance(v, str):
-        return re.sub(r"\{\{media:([^}]+)\}\}", lambda mm: MEDIA.get(mm.group(1), ""), v)
+        v = re.sub(r"\{\{media:([^}]+)\}\}", lambda mm: MEDIA.get(mm.group(1), ""), v)
+        return DATE_TOKEN.sub(lambda mm: (TODAY + datetime.timedelta(days=int(mm.group(1)))).isoformat(), v)
     if isinstance(v, list):
         return [subst(x) for x in v]
     if isinstance(v, dict):

@@ -22,6 +22,7 @@ media resolve next to it and in `site-types/<type>`.
 | `studio` | a two-room reformer pilates and yoga studio | `class` and `instructor` types at `/classes` and `/team` (the contract's schemas merged over `like: post`, plus the `class-booking-page` type), pages at the kit's 17 slugs incl. schedule, pricing, new here, book, sign in, account (plain pages: the plugin's sections appear once it is installed), waiver and policies; generated images (see `studio/media/CREDITS.md`) |
 | `retail` | a small homeware and larder shop with one street shop | a `product` content type at `/products` with its archive at `/shop` (the cart contract's fields merged over `like: page`), 16 products in 4 categories with variants, a pickup-only and an age-confirm product, category archive, cart, checkout and order pages with the fallback text the plugin replaces, visit us, delivery, legal templates |
 | `salon` | a hair and beauty salon with a small spa | `service` and `team-member` types at `/services` and `/team` (the contract's schemas merged over `like: post`), 8 services in 4 categories with time and from price, 6 team members, gift vouchers, new clients, visit, policies, FAQ, careers and the other plain pages (booking pages come with the plugin); photos from Pexels, free to use (see `salon/media/CREDITS.md`) |
+| `charity` | a community food charity | `cause`, `campaign`, `report` and `role` types at `/causes`, `/campaigns`, `/impact` and `/volunteer` (the contract's schemas merged over `like: post`), 3 causes with outcomes and gift examples, a live and an ended campaign with goals (end dates relative to the seed day), 2 impact reports with stats and a PDF, 3 volunteer roles (no checks, DBS, background), the kit's 17 pages incl. donate, thanks and manage with the `donations` anchor block and apply at `/get-involved/apply` (a `charity-page` type, `like: page`), news; photos from Pexels, free to use (see `charity/media/CREDITS.md`) |
 
 ## Format
 
@@ -46,6 +47,8 @@ media resolve next to it and in `site-types/<type>`.
      "colours": ["#a", "#b", "#c"], "style": "arcs"},          // becomes its URL. style: arcs, dots,
     {"name": "hero.jpg", "file": "media/hero.jpg"}             // stripes, grid. Or a committed file next
   ],                                                           // to the seed, uploaded as is
+                                                               // "{{date:+21}}" anywhere below becomes today
+                                                               // plus 21 days (YYYY-MM-DD; -N for the past)
   "schemas": [                                                 // extra content types (copy the fields
     {"slug": "doc", "name": "Doc", "like": "page",             // of "like"); settings = routing
      "settings": {"url_pattern": "/docs/{slug}", "archive_path": "/docs"},
@@ -100,5 +103,6 @@ are generated, or committed: photos for `hotel` (credits in
 `hotel/media/CREDITS.md`), synthetic illustrations for `realty`
 (`realty/media/CREDITS.md`) and `dealer` (`dealer/media/CREDITS.md`), generated images for `studio`
 (`studio/media/CREDITS.md`), `restaurant` (no files), photos for `salon`
-(`salon/media/CREDITS.md`) and photos for `publisher`
+(`salon/media/CREDITS.md`), photos for `charity`
+(`charity/media/CREDITS.md`) and photos for `publisher`
 (`publisher/media/CREDITS.md`); nothing is fetched at seed time.

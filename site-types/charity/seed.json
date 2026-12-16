@@ -1,0 +1,1448 @@
+{
+ "owner": {
+  "email": "owner@example.com",
+  "name": "Maya Hartley",
+  "password": "theme-dev-password"
+ },
+ "site": {
+  "name": "Riverside Larder",
+  "tagline": "A community food charity",
+  "colour": "#2f6b4f"
+ },
+ "media": [
+  {
+   "name": "breakfast-table.jpg",
+   "file": "media/breakfast-table.jpg"
+  },
+  {
+   "name": "community-hall.jpg",
+   "file": "media/community-hall.jpg"
+  },
+  {
+   "name": "hero-larder.jpg",
+   "file": "media/hero-larder.jpg"
+  },
+  {
+   "name": "impact-report-2025.pdf",
+   "file": "media/impact-report-2025.pdf"
+  },
+  {
+   "name": "larder-shelves.jpg",
+   "file": "media/larder-shelves.jpg"
+  },
+  {
+   "name": "summer-lunch.jpg",
+   "file": "media/summer-lunch.jpg"
+  },
+  {
+   "name": "van-loading.jpg",
+   "file": "media/van-loading.jpg"
+  },
+  {
+   "name": "veg-crates.jpg",
+   "file": "media/veg-crates.jpg"
+  },
+  {
+   "name": "volunteers-sorting.jpg",
+   "file": "media/volunteers-sorting.jpg"
+  },
+  {
+   "name": "warm-homes.jpg",
+   "file": "media/warm-homes.jpg"
+  },
+  {
+   "name": "winter-soup.jpg",
+   "file": "media/winter-soup.jpg"
+  }
+ ],
+ "schemas": [
+  {
+   "slug": "cause",
+   "name": "Causes",
+   "like": "post",
+   "settings": {
+    "url_pattern": "/causes/{slug}",
+    "archive_path": "/causes"
+   },
+   "schema": {
+    "type": "object",
+    "title": "Cause",
+    "description": "A cause the charity works on, with what a gift achieves.",
+    "properties": {
+     "summary": {
+      "type": "string",
+      "title": "Summary",
+      "x-hm-field": "plaintext"
+     },
+     "hero": {
+      "type": "string",
+      "title": "Hero image",
+      "x-hm-field": "image"
+     },
+     "outcomes": {
+      "type": "array",
+      "title": "Outcomes",
+      "items": {
+       "type": "object",
+       "properties": {
+        "value": {
+         "type": "string",
+         "title": "Value",
+         "x-hm-field": "plaintext"
+        },
+        "label": {
+         "type": "string",
+         "title": "Label",
+         "x-hm-field": "plaintext"
+        }
+       }
+      }
+     },
+     "gift_examples": {
+      "type": "array",
+      "title": "Gift examples",
+      "description": "Amounts in whole currency units with what each one does.",
+      "items": {
+       "type": "object",
+       "properties": {
+        "amount": {
+         "type": "integer",
+         "title": "Amount",
+         "minimum": 1
+        },
+        "label": {
+         "type": "string",
+         "title": "What it does",
+         "x-hm-field": "plaintext"
+        }
+       }
+      }
+     }
+    },
+    "x-hm-order": [
+     "hero",
+     "summary",
+     "outcomes",
+     "gift_examples"
+    ]
+   }
+  },
+  {
+   "slug": "campaign",
+   "name": "Campaigns",
+   "like": "post",
+   "settings": {
+    "url_pattern": "/campaigns/{slug}",
+    "archive_path": "/campaigns"
+   },
+   "schema": {
+    "type": "object",
+    "title": "Campaign",
+    "description": "A time-boxed appeal with a goal.",
+    "properties": {
+     "summary": {
+      "type": "string",
+      "title": "Summary",
+      "x-hm-field": "plaintext"
+     },
+     "hero": {
+      "type": "string",
+      "title": "Hero image",
+      "x-hm-field": "image"
+     },
+     "goal_amount": {
+      "type": "integer",
+      "title": "Goal amount",
+      "description": "Whole currency units.",
+      "minimum": 1
+     },
+     "goal_ends_on": {
+      "type": "string",
+      "title": "Ends on",
+      "format": "date"
+     },
+     "gift_examples": {
+      "type": "array",
+      "title": "Gift examples",
+      "description": "Amounts in whole currency units with what each one does.",
+      "items": {
+       "type": "object",
+       "properties": {
+        "amount": {
+         "type": "integer",
+         "title": "Amount",
+         "minimum": 1
+        },
+        "label": {
+         "type": "string",
+         "title": "What it does",
+         "x-hm-field": "plaintext"
+        }
+       }
+      }
+     },
+     "cause": {
+      "type": "string",
+      "title": "Cause",
+      "description": "Path of a cause, for example /causes/clean-water.",
+      "x-hm-field": "plaintext"
+     }
+    },
+    "x-hm-order": [
+     "hero",
+     "summary",
+     "goal_amount",
+     "goal_ends_on",
+     "gift_examples",
+     "cause"
+    ]
+   }
+  },
+  {
+   "slug": "report",
+   "name": "Impact reports",
+   "like": "post",
+   "settings": {
+    "url_pattern": "/impact/{slug}",
+    "archive_path": "/impact"
+   },
+   "schema": {
+    "type": "object",
+    "title": "Impact report",
+    "description": "A yearly report with headline numbers and a PDF.",
+    "properties": {
+     "year": {
+      "type": "integer",
+      "title": "Year",
+      "minimum": 1900,
+      "maximum": 2200
+     },
+     "stats": {
+      "type": "array",
+      "title": "Headline numbers",
+      "items": {
+       "type": "object",
+       "properties": {
+        "value": {
+         "type": "string",
+         "title": "Value",
+         "x-hm-field": "plaintext"
+        },
+        "suffix": {
+         "type": "string",
+         "title": "Suffix",
+         "x-hm-field": "plaintext"
+        },
+        "label": {
+         "type": "string",
+         "title": "Label",
+         "x-hm-field": "plaintext"
+        }
+       }
+      }
+     },
+     "pdf": {
+      "type": "string",
+      "title": "Report PDF",
+      "format": "uri",
+      "x-media": true
+     }
+    },
+    "x-hm-order": [
+     "year",
+     "stats",
+     "pdf"
+    ]
+   }
+  },
+  {
+   "slug": "role",
+   "name": "Volunteer roles",
+   "like": "post",
+   "settings": {
+    "url_pattern": "/volunteer/{slug}",
+    "archive_path": "/volunteer"
+   },
+   "schema": {
+    "type": "object",
+    "title": "Volunteer role",
+    "description": "A volunteer role people can apply for.",
+    "properties": {
+     "where": {
+      "type": "string",
+      "title": "Where",
+      "x-hm-field": "plaintext"
+     },
+     "when": {
+      "type": "string",
+      "title": "When",
+      "x-hm-field": "plaintext"
+     },
+     "commitment": {
+      "type": "string",
+      "title": "Commitment",
+      "x-hm-field": "plaintext"
+     },
+     "checks": {
+      "type": "string",
+      "title": "Checks needed",
+      "enum": [
+       "none",
+       "dbs",
+       "background"
+      ]
+     },
+     "skills": {
+      "type": "array",
+      "title": "Skills",
+      "items": {
+       "type": "string"
+      },
+      "x-hm-field": "lines"
+     }
+    },
+    "x-hm-order": [
+     "where",
+     "when",
+     "commitment",
+     "checks",
+     "skills"
+    ]
+   }
+  },
+  {
+   "slug": "charity-page",
+   "name": "Charity pages",
+   "description": "Pages with nested paths: donate, thanks, manage, get involved, apply.",
+   "like": "page",
+   "settings": {
+    "url_pattern": "/{path}"
+   }
+  }
+ ],
+ "categories": [
+  {
+   "slug": "news",
+   "name": "News"
+  },
+  {
+   "slug": "campaign-updates",
+   "name": "Campaign updates"
+  }
+ ],
+ "pages": [
+  {
+   "home": true,
+   "name": "Home",
+   "sections": [
+    {
+     "id": "hero",
+     "type": "hero",
+     "content": {
+      "eyebrow": "Riverside Larder, a community food charity",
+      "headline": "Good food for every neighbour, every week",
+      "subheadline": "<p>We run a Saturday larder, school breakfast clubs and a winter warmth service. Our Winter warmth appeal is open now.</p>",
+      "primaryCta": "Give to the appeal",
+      "ctaUrl": "/campaigns/winter-warmth-appeal",
+      "secondaryCta": "Donate",
+      "secondaryCtaUrl": "/donate",
+      "layout": "split",
+      "heroImage": "{{media:hero-larder.jpg}}",
+      "imageAlt": "A volunteer in gloves packs jars and tins into a donations box"
+     }
+    },
+    {
+     "id": "causes",
+     "type": "features",
+     "content": {
+      "heading": "Three ways we help",
+      "variant": "cards",
+      "columns": 3,
+      "features": [
+       {
+        "title": "Breakfast clubs",
+        "description": "Free breakfast before school at four partner primary schools.",
+        "link": "/causes/breakfast-clubs",
+        "linkText": "See Breakfast clubs"
+       },
+       {
+        "title": "Saturday larder",
+        "description": "A weekly larder where neighbours take what they need.",
+        "link": "/causes/saturday-larder",
+        "linkText": "See the Saturday larder"
+       },
+       {
+        "title": "Warm homes",
+        "description": "Hot meals, warm packs and meter top-ups in winter.",
+        "link": "/causes/warm-homes",
+        "linkText": "See Warm homes"
+       }
+      ],
+      "eyebrow": "Our causes"
+     }
+    },
+    {
+     "id": "stats",
+     "type": "stats",
+     "content": {
+      "heading": "What your gifts did in 2025",
+      "variant": "bordered",
+      "columns": 4,
+      "stats": [
+       {
+        "value": "12,480",
+        "suffix": "",
+        "label": "meals served"
+       },
+       {
+        "value": "310",
+        "suffix": "",
+        "label": "households a week"
+       },
+       {
+        "value": "96",
+        "suffix": "",
+        "label": "volunteers"
+       },
+       {
+        "value": "140",
+        "suffix": "",
+        "label": "homes kept warm"
+       }
+      ]
+     }
+    },
+    {
+     "id": "cta",
+     "type": "cta",
+     "content": {
+      "headline": "Give an hour on a Saturday",
+      "subheadline": "<p>Three roles are open, and the Saturday larder helper needs no checks.</p>",
+      "buttonText": "See volunteer roles",
+      "buttonUrl": "/volunteer",
+      "backgroundStyle": "tinted"
+     }
+    },
+    {
+     "id": "news",
+     "type": "features",
+     "content": {
+      "heading": "Latest news",
+      "variant": "cards",
+      "columns": 3,
+      "features": [
+       {
+        "title": "Winter warmth appeal is open",
+        "description": "What the appeal will pay for and how to help.",
+        "link": "/blog/winter-warmth-appeal-is-open",
+        "linkText": "Read the update"
+       },
+       {
+        "title": "A fourth breakfast club opens",
+        "description": "Thirty pupils came on the first morning.",
+        "link": "/blog/a-fourth-breakfast-club-opens",
+        "linkText": "Read more"
+       },
+       {
+        "title": "Our new van is on the road",
+        "description": "14 collection points a week, twice the crates.",
+        "link": "/blog/our-new-van-is-on-the-road",
+        "linkText": "Read more"
+       }
+      ],
+      "eyebrow": "News"
+     }
+    }
+   ]
+  },
+  {
+   "slug": "about",
+   "name": "About",
+   "description": "Who we are and how Riverside Larder started.",
+   "sections": [
+    {
+     "id": "title",
+     "type": "hero",
+     "content": {
+      "headline": "About Riverside Larder",
+      "subheadline": "<p>A volunteer-run food charity, started in a church hall and now based at Mill Lane.</p>"
+     }
+    },
+    {
+     "id": "body",
+     "type": "content",
+     "content": {
+      "layout": "essay",
+      "body": "<p>Riverside Larder began in 2017 when a few neighbours set up a table of surplus bread and vegetables. Today we run a Saturday larder, four school breakfast clubs and a winter warmth service.</p><p>Everything we do is run by volunteers and paid for by gifts, grants and local fundraising. Riverside Larder is an invented charity used as a sample for theme development.</p><h2>What we believe</h2><ul><li>Nobody should be asked to prove they are hungry</li><li>Good food is for everyone, not only those who can pay</li><li>Neighbours help neighbours</li></ul>"
+     }
+    },
+    {
+     "id": "team",
+     "type": "team",
+     "content": {
+      "heading": "Our staff",
+      "members": [
+       {
+        "name": "Maya Hartley",
+        "bio": "Runs the charity day to day.",
+        "title": "Director"
+       },
+       {
+        "name": "Tomas Reyes",
+        "bio": "Organises the Saturday larder and the van rounds.",
+        "title": "Larder manager"
+       },
+       {
+        "name": "Ioana Pell",
+        "bio": "Welcomes, trains and supports our volunteers.",
+        "title": "Volunteer coordinator"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "slug": "ways-to-give",
+   "name": "Ways to give",
+   "description": "Give once, give monthly, fundraise or leave a gift in your will.",
+   "sections": [
+    {
+     "id": "title",
+     "type": "hero",
+     "content": {
+      "headline": "Ways to give",
+      "subheadline": "<p>Every pound goes towards food, equipment and delivery.</p>"
+     }
+    },
+    {
+     "id": "ways",
+     "type": "features",
+     "content": {
+      "heading": "Choose how to give",
+      "variant": "cards",
+      "columns": 3,
+      "features": [
+       {
+        "title": "Give once",
+        "description": "A single gift, from £5.",
+        "link": "/donate",
+        "linkText": "Donate now"
+       },
+       {
+        "title": "Give monthly",
+        "description": "A regular gift lets us plan ahead. Cancel at any time.",
+        "link": "/donate",
+        "linkText": "Set up a monthly gift"
+       },
+       {
+        "title": "Fundraise for us",
+        "description": "Bake, run, quiz or collect at work.",
+        "link": "/fundraise-for-us",
+        "linkText": "Start fundraising"
+       },
+       {
+        "title": "Give in memory",
+        "description": "Mark the life of someone you love.",
+        "link": "/in-memory",
+        "linkText": "Give in memory"
+       },
+       {
+        "title": "Give through your company",
+        "description": "Match gifts, collect food or sponsor the van.",
+        "link": "/corporate",
+        "linkText": "Work with us"
+       },
+       {
+        "title": "Manage your gift",
+        "description": "Change or stop a monthly gift.",
+        "link": "/donate/manage",
+        "linkText": "Manage my gift"
+       }
+      ]
+     }
+    },
+    {
+     "id": "body",
+     "type": "content",
+     "content": {
+      "layout": "essay",
+      "body": "<p>If you pay UK income tax, Gift Aid adds 25p to every £1 you give at no cost to you. You can add it when you donate.</p>",
+      "headline": "Gift Aid"
+     }
+    }
+   ]
+  },
+  {
+   "slug": "governance",
+   "name": "Governance",
+   "description": "Trustees, registration, accounts and safeguarding.",
+   "sections": [
+    {
+     "id": "title",
+     "type": "hero",
+     "content": {
+      "headline": "Governance",
+      "subheadline": "<p>How Riverside Larder is run and checked.</p>"
+     }
+    },
+    {
+     "id": "body",
+     "type": "content",
+     "content": {
+      "layout": "essay",
+      "body": "<p>Riverside Larder is a registered charity, number 1234567 (example number, the charity is invented).</p><h2>Trustees</h2><ul><li>Dame Alice Marlow, chair</li><li>Priya Nair, treasurer</li><li>Samuel Okoro, trustee</li><li>Helen Brandt, trustee</li><li>Joseph Linton, trustee</li></ul><h2>Accounts</h2><p>Our accounts are examined independently each year. Headline figures are in the <a href=\"/impact/impact-2025\">2025 impact report</a>.</p><h2>Safeguarding</h2><p>Everyone who works with children or at breakfast clubs has an enhanced DBS check and safeguarding training. To raise a concern, email <a href=\"mailto:safeguarding@example.org\">safeguarding@example.org</a>.</p>"
+     }
+    }
+   ]
+  },
+  {
+   "slug": "faq",
+   "name": "FAQ",
+   "description": "Answers about food, giving and volunteering.",
+   "sections": [
+    {
+     "id": "title",
+     "type": "hero",
+     "content": {
+      "headline": "Frequently asked questions"
+     }
+    },
+    {
+     "id": "faq",
+     "type": "faq",
+     "content": {
+      "heading": "Good to know",
+      "variant": "accordion",
+      "faqs": [
+       {
+        "question": "Do I need a referral to use the larder?",
+        "answer": "<p>No. Come on any Saturday between 9:00 and 12:30. Nobody is asked for proof.</p>"
+       },
+       {
+        "question": "Is my gift eligible for Gift Aid?",
+        "answer": "<p>If you pay UK income or capital gains tax, yes. You can add Gift Aid when you donate.</p>"
+       },
+       {
+        "question": "Can I stop a monthly gift?",
+        "answer": "<p>Yes, at any time, from the manage page or by email.</p>"
+       },
+       {
+        "question": "How do I volunteer?",
+        "answer": "<p>Pick a role on the volunteer page and use the apply link. A coordinator will reply within a week.</p>"
+       },
+       {
+        "question": "Do you accept food donations?",
+        "answer": "<p>Yes, tinned and dry food on Saturday mornings at the hall. We cannot take food that is past its date.</p>"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "slug": "contact",
+   "name": "Contact",
+   "description": "Where to find us and how to reach the team.",
+   "sections": [
+    {
+     "id": "title",
+     "type": "hero",
+     "content": {
+      "headline": "Contact us",
+      "subheadline": "<p>We reply to emails within two working days.</p>"
+     }
+    },
+    {
+     "id": "visit",
+     "type": "contact_info",
+     "content": {
+      "heading": "Find us",
+      "variant": "card",
+      "address": {
+       "street": "Unit 4, Mill Lane",
+       "city": "Sampletown",
+       "country": "United Kingdom"
+      },
+      "phone": "07700 900123",
+      "email": "hello@example.org",
+      "hours": [
+       {
+        "day": "Saturday larder",
+        "open": "09:00",
+        "close": "12:30"
+       },
+       {
+        "day": "Office, Monday to Thursday",
+        "open": "10:00",
+        "close": "16:00"
+       }
+      ],
+      "showMap": false
+     }
+    },
+    {
+     "id": "body",
+     "type": "content",
+     "content": {
+      "layout": "essay",
+      "body": "<p>This sample address is invented. To write to the team email <a href=\"mailto:hello@example.org\">hello@example.org</a> or call 07700 900123. The contact form arrives with the kit.</p>"
+     }
+    }
+   ]
+  },
+  {
+   "slug": "newsletter",
+   "name": "Newsletter",
+   "description": "News from the larder, once a month.",
+   "sections": [
+    {
+     "id": "title",
+     "type": "hero",
+     "content": {
+      "headline": "Newsletter",
+      "subheadline": "<p>One short email a month.</p>"
+     }
+    },
+    {
+     "id": "body",
+     "type": "content",
+     "content": {
+      "layout": "essay",
+      "body": "<p>Sign up by email to <a href=\"mailto:news@example.org\">news@example.org</a>. The sign-up form arrives with the kit. We send one email a month and never share your details.</p>"
+     }
+    }
+   ]
+  },
+  {
+   "slug": "privacy",
+   "name": "Privacy",
+   "description": "How Riverside Larder handles supporter data.",
+   "sections": [
+    {
+     "id": "title",
+     "type": "hero",
+     "content": {
+      "headline": "Privacy"
+     }
+    },
+    {
+     "id": "body",
+     "type": "content",
+     "content": {
+      "layout": "essay",
+      "body": "<p>This page describes the sample data handling of Riverside Larder, an invented charity.</p><h2>What we keep</h2><p>When you give or volunteer we keep your name, email address and what you tell us. Gift Aid declarations are kept for as long as the law requires.</p><h2>Who sees it</h2><p>Only the people who work at the charity. We do not sell supporter details.</p><h2>Marketing</h2><p>We only email you news if you tick the box. You can stop at any time.</p><h2>Your rights</h2><p>You can ask to see, correct or delete your data by emailing <a href=\"mailto:privacy@example.org\">privacy@example.org</a>.</p>"
+     }
+    }
+   ]
+  },
+  {
+   "slug": "accessibility",
+   "name": "Accessibility",
+   "description": "How accessible this site is and how to tell us about problems.",
+   "sections": [
+    {
+     "id": "title",
+     "type": "hero",
+     "content": {
+      "headline": "Accessibility"
+     }
+    },
+    {
+     "id": "body",
+     "type": "content",
+     "content": {
+      "layout": "essay",
+      "body": "<p>We want everyone to be able to use this site. It works with a keyboard and screen readers, and text can be enlarged without losing content.</p><p>If you find something hard to use, email <a href=\"mailto:hello@example.org\">hello@example.org</a> and we will help and fix it.</p>"
+     }
+    }
+   ]
+  },
+  {
+   "slug": "fundraise-for-us",
+   "name": "Fundraise for us",
+   "description": "Ideas and support for raising money for Riverside Larder.",
+   "sections": [
+    {
+     "id": "title",
+     "type": "hero",
+     "content": {
+      "headline": "Fundraise for us",
+      "subheadline": "<p>Bake, run, quiz or collect. We will help.</p>"
+     }
+    },
+    {
+     "id": "body",
+     "type": "content",
+     "content": {
+      "layout": "essay",
+      "body": "<p>Fundraisers raised over a quarter of our income last year. You can run a bake sale, take on a sponsored walk or ask friends to give instead of presents.</p><h2>We can send you</h2><ul><li>A fundraising pack with posters and a collection tin</li><li>A named page for your gifts</li><li>A thank-you from the team</li></ul><p>Email <a href=\"mailto:fundraising@example.org\">fundraising@example.org</a> to get started.</p>"
+     }
+    }
+   ]
+  },
+  {
+   "slug": "in-memory",
+   "name": "Give in memory",
+   "description": "Give in memory of someone you love.",
+   "sections": [
+    {
+     "id": "title",
+     "type": "hero",
+     "content": {
+      "headline": "Give in memory",
+      "subheadline": "<p>A gift in memory helps feed neighbours.</p>"
+     }
+    },
+    {
+     "id": "body",
+     "type": "content",
+     "content": {
+      "layout": "essay",
+      "body": "<p>Many families ask for gifts in memory instead of flowers. Every gift is acknowledged with a card to the person you name.</p><p>Give through the <a href=\"/donate\">donate page</a> and tell us who you are remembering, or email <a href=\"mailto:memory@example.org\">memory@example.org</a>.</p>"
+     }
+    }
+   ]
+  },
+  {
+   "slug": "corporate",
+   "name": "Corporate partners",
+   "description": "How businesses can support Riverside Larder.",
+   "sections": [
+    {
+     "id": "title",
+     "type": "hero",
+     "content": {
+      "headline": "Corporate partners",
+      "subheadline": "<p>Sponsor the van, run a food drive or match staff giving.</p>"
+     }
+    },
+    {
+     "id": "body",
+     "type": "content",
+     "content": {
+      "layout": "essay",
+      "body": "<p>Local businesses help us with money, food and volunteer days. A team volunteer day can sort a week of stock in one afternoon.</p><ul><li>Sponsor the van for a year</li><li>Run a food collection at work</li><li>Match gifts from your staff</li></ul><p>Email <a href=\"mailto:partners@example.org\">partners@example.org</a>.</p>"
+     }
+    }
+   ]
+  }
+ ],
+ "posts": [
+  {
+   "name": "Winter warmth appeal is open",
+   "category": "Campaign updates",
+   "category_slug": "campaign-updates",
+   "days_ago": 3,
+   "excerpt": "Our winter appeal is now open. Here is what it will pay for and how to help.",
+   "featured_image": "{{media:winter-soup.jpg}}",
+   "content": "<p>The Winter warmth appeal is open. We aim to raise £10,000 to keep 200 homes warm and fed through the cold months.</p><h2>What it pays for</h2><ul><li>Hot meals delivered to people who cannot get out</li><li>Warm packs with blankets, hats and a flask</li><li>Emergency meter top-ups</li></ul><p>Read about the <a href=\"/campaigns/winter-warmth-appeal\">appeal</a> or <a href=\"/donate\">make a gift</a>.</p>",
+   "comments": false
+  },
+  {
+   "name": "A fourth breakfast club opens",
+   "category": "News",
+   "category_slug": "news",
+   "days_ago": 12,
+   "excerpt": "A fourth school joined the breakfast clubs this term, with 30 pupils on the first morning.",
+   "featured_image": "{{media:breakfast-table.jpg}}",
+   "content": "<p>This term a fourth primary school opened a breakfast club. Thirty pupils came on the first morning and the toast ran out by 8:30.</p><p>Each club is run by trained volunteers and paid for by gifts. Read more about <a href=\"/causes/breakfast-clubs\">Breakfast clubs</a>, or see the <a href=\"/volunteer/breakfast-club-volunteer\">volunteer role</a>.</p>",
+   "comments": false
+  },
+  {
+   "name": "Our new van is on the road",
+   "category": "News",
+   "category_slug": "news",
+   "days_ago": 30,
+   "excerpt": "The larder van now covers 14 collection points each week, and it carries twice as many crates.",
+   "featured_image": "{{media:van-loading.jpg}}",
+   "content": "<p>The new van made its first full collection round last month. It visits 14 shops and growers each week and carries twice as many crates as the cars we borrowed before.</p><p>Drivers and loaders are always welcome. See the <a href=\"/volunteer/van-driver\">van driver role</a>.</p>",
+   "comments": false
+  },
+  {
+   "name": "Impact report 2025 is out",
+   "category": "News",
+   "category_slug": "news",
+   "days_ago": 75,
+   "excerpt": "We served 12,480 meals in 2025. Read the figures and what we learned.",
+   "featured_image": "{{media:community-hall.jpg}}",
+   "content": "<p>Our 2025 impact report is published. We served 12,480 meals, helped 310 households a week and kept 140 homes warm.</p><p>Read the <a href=\"/impact/impact-2025\">report</a> and download the PDF. Thank you to our 96 volunteers.</p>",
+   "comments": false
+  }
+ ],
+ "entries": {
+  "cause": [
+   {
+    "name": "Breakfast clubs",
+    "slug": "breakfast-clubs",
+    "days_ago": 200,
+    "excerpt": "Free breakfast before school at four partner primary schools, run by volunteers and paid for by gifts.",
+    "featured_image": "{{media:breakfast-table.jpg}}",
+    "content": "<p>A hungry morning is a hard start to a school day. Four primary schools in our area host a breakfast club where pupils can eat toast, fruit and porridge before lessons, at no cost to families.</p><h2>What we do</h2><ul><li>Supply food and equipment to four breakfast clubs</li><li>Train and support volunteers who run each club</li><li>Work with teachers so nobody has to ask for a place</li></ul><h2>What a gift does</h2><ul><li>£10 pays for breakfast for a class for a week</li><li>£25 stocks a club with cereal and fruit for a fortnight</li><li>£60 covers a term of toast and spreads for one club</li></ul>",
+    "attributes": {
+     "summary": "Free breakfast before school at four partner primary schools, run by volunteers and paid for by gifts.",
+     "hero": "{{media:breakfast-table.jpg}}",
+     "outcomes": [
+      {
+       "value": "4",
+       "label": "school breakfast clubs"
+      },
+      {
+       "value": "9,200",
+       "label": "breakfasts served last year"
+      },
+      {
+       "value": "38",
+       "label": "volunteers"
+      }
+     ],
+     "gift_examples": [
+      {
+       "amount": 10,
+       "label": "Breakfast for a class for a week"
+      },
+      {
+       "amount": 25,
+       "label": "Cereal and fruit for a club for a fortnight"
+      },
+      {
+       "amount": 60,
+       "label": "A term of toast and spreads for one club"
+      }
+     ]
+    }
+   },
+   {
+    "name": "Saturday larder",
+    "slug": "saturday-larder",
+    "days_ago": 210,
+    "excerpt": "A weekly community larder where neighbours take what they need for a small contribution, or for nothing.",
+    "featured_image": "{{media:larder-shelves.jpg}}",
+    "content": "<p>Every Saturday morning the community hall becomes a larder. Neighbours choose fresh vegetables, tins, bread and household basics, and pay what they can, which is sometimes nothing.</p><h2>What we do</h2><ul><li>Open the larder every Saturday from 9:00 to 12:30</li><li>Collect surplus food from shops and growers</li><li>Offer a cup of tea and a chat to everyone who comes in</li></ul><h2>What a gift does</h2><ul><li>£8 fills a shopping bag for one household</li><li>£20 buys the weekly fresh vegetables for 10 households</li><li>£45 pays for a week of van fuel and crates</li></ul>",
+    "attributes": {
+     "summary": "A weekly community larder where neighbours take what they need for a small contribution, or for nothing.",
+     "hero": "{{media:larder-shelves.jpg}}",
+     "outcomes": [
+      {
+       "value": "310",
+       "label": "households a week"
+      },
+      {
+       "value": "12,480",
+       "label": "meals served last year"
+      },
+      {
+       "value": "52",
+       "label": "Saturdays a year"
+      }
+     ],
+     "gift_examples": [
+      {
+       "amount": 8,
+       "label": "A shopping bag for one household"
+      },
+      {
+       "amount": 20,
+       "label": "Fresh vegetables for 10 households"
+      },
+      {
+       "amount": 45,
+       "label": "A week of van fuel and crates"
+      }
+     ]
+    }
+   },
+   {
+    "name": "Warm homes",
+    "slug": "warm-homes",
+    "days_ago": 220,
+    "excerpt": "Hot meals, warm packs and small energy top-ups for households who cannot heat their home in winter.",
+    "featured_image": "{{media:warm-homes.jpg}}",
+    "content": "<p>Some households have to choose between heating and eating in winter. Warm homes gives households a hot meal, a warm pack and, in an emergency, help to top up the meter.</p><h2>What we do</h2><ul><li>Deliver hot meals and soup to people who cannot get out</li><li>Hand out warm packs with blankets, hats and a flask</li><li>Pay emergency energy top-ups after a home visit</li></ul><h2>What a gift does</h2><ul><li>£12 delivers four hot meals</li><li>£30 provides a warm pack for a household</li><li>£50 tops up a meter in an emergency</li></ul>",
+    "attributes": {
+     "summary": "Hot meals, warm packs and small energy top-ups for households who cannot heat their home in winter.",
+     "hero": "{{media:warm-homes.jpg}}",
+     "outcomes": [
+      {
+       "value": "140",
+       "label": "homes kept warm"
+      },
+      {
+       "value": "2,300",
+       "label": "hot meals delivered"
+      },
+      {
+       "value": "60",
+       "label": "warm packs given out"
+      }
+     ],
+     "gift_examples": [
+      {
+       "amount": 12,
+       "label": "Four hot meals delivered"
+      },
+      {
+       "amount": 30,
+       "label": "A warm pack for a household"
+      },
+      {
+       "amount": 50,
+       "label": "An emergency meter top-up"
+      }
+     ]
+    }
+   }
+  ],
+  "campaign": [
+   {
+    "name": "Winter warmth appeal",
+    "slug": "winter-warmth-appeal",
+    "days_ago": 3,
+    "excerpt": "Help us keep 200 homes warm and fed this winter. We aim to raise £10,000 before the appeal closes.",
+    "featured_image": "{{media:winter-soup.jpg}}",
+    "content": "<p>Last winter 140 households asked us for a hot meal or a warm pack. This year we expect more. The Winter warmth appeal aims to raise £10,000 to keep 200 homes warm and fed.</p><h2>What your gift does</h2><ul><li>£12 delivers four hot meals</li><li>£30 provides a warm pack for a household</li><li>£50 tops up a meter in an emergency</li></ul><p>The appeal supports our <a href=\"/causes/warm-homes\">Warm homes</a> work and closes in three weeks. <a href=\"/donate\">Give to the appeal</a>.</p>",
+    "attributes": {
+     "summary": "Help us keep 200 homes warm and fed this winter. We aim to raise £10,000 before the appeal closes.",
+     "hero": "{{media:winter-soup.jpg}}",
+     "goal_amount": 10000,
+     "goal_ends_on": "{{date:+21}}",
+     "gift_examples": [
+      {
+       "amount": 12,
+       "label": "Four hot meals delivered"
+      },
+      {
+       "amount": 30,
+       "label": "A warm pack for a household"
+      },
+      {
+       "amount": 50,
+       "label": "An emergency meter top-up"
+      }
+     ],
+     "cause": "/causes/warm-homes"
+    }
+   },
+   {
+    "name": "Summer holiday meals",
+    "slug": "summer-holiday-meals",
+    "days_ago": 150,
+    "excerpt": "Lunch and a bag of food for families through the six weeks of the school holidays. This appeal has ended.",
+    "featured_image": "{{media:summer-lunch.jpg}}",
+    "content": "<p>School holidays take away a free meal many pupils rely on. The Summer holiday meals appeal aimed to raise £6,000 to serve lunch at the hall and send food home with families for six weeks.</p><h2>What gifts paid for</h2><ul><li>£10 paid for five lunches</li><li>£24 paid for a food bag to take home</li><li>£75 paid for a full week of lunches for a group</li></ul><p>The appeal has ended. Thank you to everyone who gave. See what it achieved in the <a href=\"/impact/impact-2025\">2025 impact report</a>, or support our <a href=\"/causes/breakfast-clubs\">Breakfast clubs</a>.</p>",
+    "attributes": {
+     "summary": "Lunch and a bag of food for families through the six weeks of the school holidays. This appeal has ended.",
+     "hero": "{{media:summer-lunch.jpg}}",
+     "goal_amount": 6000,
+     "goal_ends_on": "{{date:-120}}",
+     "gift_examples": [
+      {
+       "amount": 10,
+       "label": "Five lunches at the hall"
+      },
+      {
+       "amount": 24,
+       "label": "A food bag to take home"
+      },
+      {
+       "amount": 75,
+       "label": "A week of lunches for a group"
+      }
+     ],
+     "cause": "/causes/breakfast-clubs"
+    }
+   }
+  ],
+  "report": [
+   {
+    "name": "Impact report 2025",
+    "slug": "impact-2025",
+    "days_ago": 75,
+    "excerpt": "310 households a week, 12,480 meals served and 140 homes kept warm in 2025.",
+    "featured_image": "{{media:volunteers-sorting.jpg}}",
+    "content": "<p>In 2025 Riverside Larder served 12,480 meals, helped 310 households a week and kept 140 homes warm through the winter. 96 volunteers made it possible.</p><h2>Highlights</h2><ul><li>The Saturday larder opened every week of the year</li><li>A fourth school joined the breakfast clubs</li><li>The summer lunches ran for six weeks</li></ul><p>Download the full report from the link on this page. Registered charity number 1234567 (example).</p>",
+    "attributes": {
+     "year": 2025,
+     "stats": [
+      {
+       "value": "12,480",
+       "suffix": "",
+       "label": "meals served"
+      },
+      {
+       "value": "310",
+       "suffix": "",
+       "label": "households a week"
+      },
+      {
+       "value": "96",
+       "suffix": "",
+       "label": "volunteers"
+      },
+      {
+       "value": "140",
+       "suffix": "",
+       "label": "homes kept warm"
+      }
+     ],
+     "pdf": "{{media:impact-report-2025.pdf}}"
+    }
+   },
+   {
+    "name": "Impact report 2024",
+    "slug": "impact-2024",
+    "days_ago": 440,
+    "excerpt": "A third more meals than the year before, and the first full winter of the Warm homes service.",
+    "featured_image": "{{media:veg-crates.jpg}}",
+    "content": "<p>In 2024 Riverside Larder served 9,360 meals, supported 240 households a week and kept 85 homes warm. 71 volunteers gave their time.</p><h2>Highlights</h2><ul><li>The van replaced two borrowed cars for collections</li><li>Three schools ran breakfast clubs</li><li>Warm homes started its first full winter</li></ul>",
+    "attributes": {
+     "year": 2024,
+     "stats": [
+      {
+       "value": "9,360",
+       "suffix": "",
+       "label": "meals served"
+      },
+      {
+       "value": "240",
+       "suffix": "",
+       "label": "households a week"
+      },
+      {
+       "value": "71",
+       "suffix": "",
+       "label": "volunteers"
+      },
+      {
+       "value": "85",
+       "suffix": "",
+       "label": "homes kept warm"
+      }
+     ]
+    }
+   }
+  ],
+  "role": [
+   {
+    "name": "Saturday larder helper",
+    "slug": "saturday-larder-helper",
+    "days_ago": 200,
+    "excerpt": "Sort stock, set out the shelves and welcome neighbours at the Saturday larder. No checks needed.",
+    "featured_image": "{{media:volunteers-sorting.jpg}}",
+    "content": "<p>The Saturday larder runs on its helpers. You will unload the van, set out the shelves and welcome people as they come in.</p><h2>What you will do</h2><ul><li>Unpack and sort donated food</li><li>Set out the shelves and tables</li><li>Greet neighbours and make tea</li></ul><p>No checks are needed for this role. We will show you everything on your first morning.</p><p><a href=\"/get-involved/apply?role=saturday-larder-helper\">Apply for this role</a></p>",
+    "attributes": {
+     "where": "Riverside community hall",
+     "when": "Saturdays 9:00 to 12:30",
+     "commitment": "One Saturday a month",
+     "checks": "none",
+     "skills": [
+      "Friendly and reliable",
+      "Happy to lift light crates",
+      "No experience needed"
+     ]
+    }
+   },
+   {
+    "name": "Breakfast club volunteer",
+    "slug": "breakfast-club-volunteer",
+    "days_ago": 210,
+    "excerpt": "Help run a school breakfast club on weekday mornings. An enhanced DBS check is needed and we arrange it.",
+    "featured_image": "{{media:breakfast-table.jpg}}",
+    "content": "<p>Breakfast club volunteers set up, serve and clear away so pupils can eat before lessons. You work alongside a school staff member.</p><h2>What you will do</h2><ul><li>Set out food and drinks</li><li>Serve breakfast and keep the room tidy</li><li>Follow the school safeguarding guidance</li></ul><p>This role needs an enhanced DBS check. We arrange it and pay for it.</p><p><a href=\"/get-involved/apply?role=breakfast-club-volunteer\">Apply for this role</a></p>",
+    "attributes": {
+     "where": "Partner primary schools",
+     "when": "Weekdays 7:45 to 9:00",
+     "commitment": "One morning a week in term time",
+     "checks": "dbs",
+     "skills": [
+      "Calm and patient",
+      "Comfortable working in a school",
+      "Food hygiene training provided"
+     ]
+    }
+   },
+   {
+    "name": "Van driver",
+    "slug": "van-driver",
+    "days_ago": 220,
+    "excerpt": "Collect surplus food from shops and growers on the weekly round. A background check and a clean licence are needed.",
+    "featured_image": "{{media:van-loading.jpg}}",
+    "content": "<p>Our van collects surplus food from shops and growers and brings it back to the hall. You will drive the round with a loader.</p><h2>What you will do</h2><ul><li>Drive the weekly collection round</li><li>Load and unload crates with the loader</li><li>Log what you collect for the larder team</li></ul><p>This role needs a basic background check and a full driving licence. We pay for the check and cover fuel.</p><p><a href=\"/get-involved/apply?role=van-driver\">Apply for this role</a></p>",
+    "attributes": {
+     "where": "Collections across the borough, starting at the hall",
+     "when": "Thursdays 8:00 to 12:00",
+     "commitment": "Every week or every other week",
+     "checks": "background",
+     "skills": [
+      "Full UK driving licence",
+      "Happy to load and unload",
+      "Reliable and punctual"
+     ]
+    }
+   }
+  ],
+  "charity-page": [
+   {
+    "name": "Donate",
+    "slug": "donate",
+    "description": "Give once or monthly to Riverside Larder.",
+    "sections": [
+     {
+      "id": "content-1",
+      "type": "content",
+      "content": {
+       "anchor": "donations"
+      }
+     }
+    ]
+   },
+   {
+    "name": "Thank you",
+    "slug": "thanks",
+    "parent": "donate",
+    "description": "Thank you for your gift.",
+    "sections": [
+     {
+      "id": "content-1",
+      "type": "content",
+      "content": {
+       "anchor": "donations"
+      }
+     }
+    ]
+   },
+   {
+    "name": "Manage my gift",
+    "slug": "manage",
+    "parent": "donate",
+    "description": "Change or stop a monthly gift.",
+    "sections": [
+     {
+      "id": "content-1",
+      "type": "content",
+      "content": {
+       "anchor": "donations"
+      }
+     }
+    ]
+   },
+   {
+    "name": "Get involved",
+    "slug": "get-involved",
+    "description": "Volunteer, fundraise or work with us.",
+    "sections": [
+     {
+      "id": "title",
+      "type": "hero",
+      "content": {
+       "headline": "Get involved",
+       "subheadline": "<p>There is a way to help whatever time you have.</p>"
+      }
+     },
+     {
+      "id": "join",
+      "type": "features",
+      "content": {
+       "heading": "Ways to join in",
+       "variant": "cards",
+       "columns": 3,
+       "features": [
+        {
+         "title": "Volunteer",
+         "description": "Three roles are open, from the Saturday larder to the van.",
+         "link": "/volunteer",
+         "linkText": "See the roles"
+        },
+        {
+         "title": "Fundraise",
+         "description": "Run an event or collect for us.",
+         "link": "/fundraise-for-us",
+         "linkText": "Start fundraising"
+        },
+        {
+         "title": "Corporate partners",
+         "description": "Sponsor the van or run a food drive.",
+         "link": "/corporate",
+         "linkText": "Work with us"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "name": "Apply to volunteer",
+    "slug": "apply",
+    "parent": "get-involved",
+    "description": "Apply for a volunteer role.",
+    "content": "<p>To apply, email <a href=\"mailto:volunteer@example.org\">volunteer@example.org</a> with your name, phone number and the role you want. The apply form arrives with the kit. Role links on this site add <code>?role=</code> to this page so the form knows which role you chose.</p>"
+   }
+  ]
+ },
+ "menus": {
+  "header": [
+   {
+    "label": "Causes",
+    "archive": "cause"
+   },
+   {
+    "label": "Campaigns",
+    "archive": "campaign"
+   },
+   {
+    "label": "Impact",
+    "archive": "report"
+   },
+   {
+    "label": "Volunteer",
+    "archive": "role"
+   },
+   {
+    "label": "About",
+    "page": "about"
+   },
+   {
+    "label": "Donate",
+    "url": "/donate"
+   }
+  ],
+  "footer": [
+   {
+    "label": "Ways to give",
+    "page": "ways-to-give"
+   },
+   {
+    "label": "Manage my monthly gift",
+    "url": "/donate/manage"
+   },
+   {
+    "label": "Fundraise for us",
+    "page": "fundraise-for-us"
+   },
+   {
+    "label": "Governance",
+    "page": "governance"
+   },
+   {
+    "label": "FAQ",
+    "page": "faq"
+   },
+   {
+    "label": "Contact",
+    "page": "contact"
+   },
+   {
+    "label": "Newsletter",
+    "page": "newsletter"
+   },
+   {
+    "label": "Privacy",
+    "page": "privacy"
+   },
+   {
+    "label": "Accessibility",
+    "page": "accessibility"
+   }
+  ]
+ },
+ "screenshot": "/",
+ "shots": [
+  {
+   "name": "home",
+   "path": "/"
+  },
+  {
+   "name": "causes",
+   "path": "/causes"
+  },
+  {
+   "name": "cause",
+   "path": "/causes/breakfast-clubs"
+  },
+  {
+   "name": "campaigns",
+   "path": "/campaigns"
+  },
+  {
+   "name": "campaign",
+   "path": "/campaigns/winter-warmth-appeal"
+  },
+  {
+   "name": "campaign-ended",
+   "path": "/campaigns/summer-holiday-meals"
+  },
+  {
+   "name": "impact",
+   "path": "/impact"
+  },
+  {
+   "name": "report",
+   "path": "/impact/impact-2025"
+  },
+  {
+   "name": "volunteer",
+   "path": "/volunteer"
+  },
+  {
+   "name": "role",
+   "path": "/volunteer/van-driver"
+  },
+  {
+   "name": "blog",
+   "path": "/blog"
+  },
+  {
+   "name": "post",
+   "path": "/blog/winter-warmth-appeal-is-open"
+  },
+  {
+   "name": "about",
+   "path": "/about"
+  },
+  {
+   "name": "governance",
+   "path": "/governance"
+  },
+  {
+   "name": "ways-to-give",
+   "path": "/ways-to-give"
+  },
+  {
+   "name": "get-involved",
+   "path": "/get-involved"
+  },
+  {
+   "name": "apply",
+   "path": "/get-involved/apply"
+  },
+  {
+   "name": "faq",
+   "path": "/faq"
+  },
+  {
+   "name": "contact",
+   "path": "/contact"
+  },
+  {
+   "name": "donate",
+   "path": "/donate"
+  },
+  {
+   "name": "thanks",
+   "path": "/donate/thanks"
+  },
+  {
+   "name": "manage",
+   "path": "/donate/manage"
+  },
+  {
+   "name": "privacy",
+   "path": "/privacy"
+  },
+  {
+   "name": "not-found",
+   "path": "/no-such-page",
+   "status": 404
+  }
+ ]
+}
