@@ -1,0 +1,235 @@
+<!-- Dev only, never packaged. The structure of the blocks a dealer site prints
+     that the theme does not own, each wrapped the way the engine wraps a page
+     block (a core contact_form form is not wrapped when the theme drops it into
+     the car page card). Content is invented. Mirrors: the listings plugin
+     search section as shipped in 0.6.0 plus the dealer filter set (make, model
+     with data-parent, fuel, gearbox, max mileage, year, body) and the core
+     contact_form section markup; the payment block and credit statement are
+     guesses of the full-disclosure shape and must be re-copied when the
+     listings forms and credit part merges. Re-copy everything when the plugin or
+     core markup changes. shoot-dealer.mjs swaps one template into main of a
+     seed page; the photo src /media/photo.jpg is replaced by a real seed photo
+     there. Templates: search (used cars), sold (recently sold), pay-full,
+     credit, enquiry (goes into #hin-enquiry-form, no section wrapper),
+     finance, px (part exchange). -->
+<template id="search">
+<section class="hm-section hm-section--listing_search"><section class="lst lst-search">
+<form method="get" action="/used-cars" class="lst-form">
+<label class="lst-filter">Make <select name="f1"><option value="">Any</option><option value="Sample">Sample</option><option value="Example">Example</option><option value="Placeholder">Placeholder</option></select></label>
+<label class="lst-filter">Model <select name="f2" disabled><option value="">Any</option><option value="Hatchback" data-parent="Sample">Hatchback</option><option value="Estate" data-parent="Sample">Estate</option><option value="SUV" data-parent="Example">SUV</option><option value="Saloon" data-parent="Example">Saloon</option><option value="City" data-parent="Placeholder">City</option></select></label>
+<label class="lst-filter">Fuel <select name="f3"><option value="">Any</option><option value="Petrol">Petrol</option><option value="Diesel">Diesel</option><option value="Hybrid">Hybrid</option><option value="Electric">Electric</option></select></label>
+<label class="lst-filter">Gearbox <select name="f4"><option value="">Any</option><option value="Manual">Manual</option><option value="Automatic">Automatic</option></select></label>
+<label class="lst-filter">Max mileage <select name="f5"><option value="">Any</option><option value="10000">10,000 miles</option><option value="30000">30,000 miles</option><option value="60000">60,000 miles</option><option value="100000">100,000 miles</option></select></label>
+<label class="lst-filter">Year from <input type="number" name="f6" value="" min="0"></label>
+<label class="lst-filter">Body <select name="type"><option value="">Any</option><option value="hatchback">Hatchback</option><option value="estate">Estate</option><option value="suv">SUV</option><option value="saloon">Saloon</option></select></label>
+<label class="lst-filter">Min price <input type="number" name="min" value="" min="0"></label>
+<label class="lst-filter">Max price <input type="number" name="max" value="" min="0"></label>
+<label class="lst-q">Search <input type="search" name="q" value="" placeholder="Make, model or colour" maxlength="100"></label>
+<label class="lst-sort">Sort <select name="sort"><option value="newest" selected>Newest</option><option value="price">Price, low to high</option><option value="-price">Price, high to low</option><option value="mileage">Lowest mileage</option></select></label>
+<button type="submit">Search</button>
+</form>
+<p class="lst-count">18 cars</p>
+<ul class="lst-results lst-grid"><li class="lst-card"><img src="/media/photo.jpg" alt="" loading="lazy"><p class="lst-price">£12,995</p><a class="lst-name" href="/used-cars/sample-1">2019 Sample Hatchback 1.5 Life</a><p class="lst-place">38,200 miles, Petrol, Manual</p><span class="lst-tone-available">Available</span></li><li class="lst-card"><img src="/media/photo.jpg" alt="" loading="lazy"><p class="lst-price">£18,450</p><a class="lst-name" href="/used-cars/sample-2">2021 Sample Estate 2.0 SE</a><p class="lst-place">21,900 miles, Diesel, Automatic</p><span class="lst-tone-available">Available</span></li><li class="lst-card"><img src="/media/photo.jpg" alt="" loading="lazy"><p class="lst-price">£21,000</p><a class="lst-name" href="/used-cars/sample-3">2020 Sample SUV 1.6 Hybrid</a><p class="lst-place">27,300 miles, Hybrid, Automatic</p><span class="lst-tone-available">Available</span></li><li class="lst-card"><img src="/media/photo.jpg" alt="" loading="lazy"><p class="lst-price">£7,995</p><a class="lst-name" href="/used-cars/sample-4">2018 Sample City 1.0 Zest</a><p class="lst-place">52,400 miles, Petrol, Manual</p><span class="lst-tone-available">Available</span></li><li class="lst-card"><img src="/media/photo.jpg" alt="" loading="lazy"><p class="lst-price">£24,995</p><a class="lst-name" href="/used-cars/sample-5">2022 Sample EV Comfort</a><p class="lst-place">14,800 miles, Electric, Automatic</p><span class="lst-tone-available">Available</span></li><li class="lst-card"><img src="/media/photo.jpg" alt="" loading="lazy"><p class="lst-price">£9,250</p><a class="lst-name" href="/used-cars/sample-6">2017 Sample Saloon 2.0 Sport</a><p class="lst-place">61,000 miles, Diesel, Manual</p><span class="lst-tone-available">Available</span></li></ul>
+<nav class="lst-pager"><span aria-current="page">1</span> <a href="?page=2">2</a> <a href="?page=3">3</a> <a rel="next" href="?page=2">Next</a></nav>
+</section></section>
+</template>
+
+<template id="sold">
+<section class="hm-section hm-section--listing_search"><section class="lst lst-search">
+<form method="get" action="/recently-sold" class="lst-form">
+<label class="lst-filter">Make <select name="f1"><option value="">Any</option><option value="Sample">Sample</option><option value="Example">Example</option><option value="Placeholder">Placeholder</option></select></label>
+<label class="lst-filter">Model <select name="f2" disabled><option value="">Any</option><option value="Hatchback" data-parent="Sample">Hatchback</option><option value="Estate" data-parent="Sample">Estate</option><option value="SUV" data-parent="Example">SUV</option><option value="Saloon" data-parent="Example">Saloon</option><option value="City" data-parent="Placeholder">City</option></select></label>
+<label class="lst-filter">Fuel <select name="f3"><option value="">Any</option><option value="Petrol">Petrol</option><option value="Diesel">Diesel</option><option value="Hybrid">Hybrid</option><option value="Electric">Electric</option></select></label>
+<label class="lst-filter">Gearbox <select name="f4"><option value="">Any</option><option value="Manual">Manual</option><option value="Automatic">Automatic</option></select></label>
+<label class="lst-filter">Max mileage <select name="f5"><option value="">Any</option><option value="10000">10,000 miles</option><option value="30000">30,000 miles</option><option value="60000">60,000 miles</option><option value="100000">100,000 miles</option></select></label>
+<label class="lst-filter">Year from <input type="number" name="f6" value="" min="0"></label>
+<label class="lst-filter">Body <select name="type"><option value="">Any</option><option value="hatchback">Hatchback</option><option value="estate">Estate</option><option value="suv">SUV</option><option value="saloon">Saloon</option></select></label>
+<label class="lst-filter">Min price <input type="number" name="min" value="" min="0"></label>
+<label class="lst-filter">Max price <input type="number" name="max" value="" min="0"></label>
+<label class="lst-q">Search <input type="search" name="q" value="" placeholder="Make, model or colour" maxlength="100"></label>
+<label class="lst-sort">Sort <select name="sort"><option value="newest" selected>Newest</option><option value="price">Price, low to high</option><option value="-price">Price, high to low</option><option value="mileage">Lowest mileage</option></select></label>
+<button type="submit">Search</button>
+</form>
+<p class="lst-count">18 cars</p>
+<ul class="lst-results lst-grid"><li class="lst-card"><img src="/media/photo.jpg" alt="" loading="lazy"><p class="lst-price">£12,995</p><a class="lst-name" href="/used-cars/sample-1">2019 Sample Hatchback 1.5 Life</a><p class="lst-place">38,200 miles, Petrol, Manual</p><span class="lst-tone-sold">Sold</span><a class="lst-cta" href="/used-cars?type=hatchback">See similar cars</a></li><li class="lst-card"><img src="/media/photo.jpg" alt="" loading="lazy"><p class="lst-price">£18,450</p><a class="lst-name" href="/used-cars/sample-2">2021 Sample Estate 2.0 SE</a><p class="lst-place">21,900 miles, Diesel, Automatic</p><span class="lst-tone-sold">Sold</span><a class="lst-cta" href="/used-cars?type=hatchback">See similar cars</a></li><li class="lst-card"><img src="/media/photo.jpg" alt="" loading="lazy"><p class="lst-price">£21,000</p><a class="lst-name" href="/used-cars/sample-3">2020 Sample SUV 1.6 Hybrid</a><p class="lst-place">27,300 miles, Hybrid, Automatic</p><span class="lst-tone-sold">Sold</span><a class="lst-cta" href="/used-cars?type=hatchback">See similar cars</a></li><li class="lst-card"><img src="/media/photo.jpg" alt="" loading="lazy"><p class="lst-price">£7,995</p><a class="lst-name" href="/used-cars/sample-4">2018 Sample City 1.0 Zest</a><p class="lst-place">52,400 miles, Petrol, Manual</p><span class="lst-tone-sold">Sold</span><a class="lst-cta" href="/used-cars?type=hatchback">See similar cars</a></li><li class="lst-card"><img src="/media/photo.jpg" alt="" loading="lazy"><p class="lst-price">£24,995</p><a class="lst-name" href="/used-cars/sample-5">2022 Sample EV Comfort</a><p class="lst-place">14,800 miles, Electric, Automatic</p><span class="lst-tone-sold">Sold</span><a class="lst-cta" href="/used-cars?type=hatchback">See similar cars</a></li><li class="lst-card"><img src="/media/photo.jpg" alt="" loading="lazy"><p class="lst-price">£9,250</p><a class="lst-name" href="/used-cars/sample-6">2017 Sample Saloon 2.0 Sport</a><p class="lst-place">61,000 miles, Diesel, Manual</p><span class="lst-tone-sold">Sold</span><a class="lst-cta" href="/used-cars?type=hatchback">See similar cars</a></li></ul>
+<nav class="lst-pager"><span aria-current="page">1</span> <a href="?page=2">2</a> <a href="?page=3">3</a> <a rel="next" href="?page=2">Next</a></nav>
+</section></section>
+</template>
+
+<template id="pay-full">
+<section class="hm-section hm-section--payment_estimate"><section class="lst-pay" id="lst-pay" data-lst-pay="sample">
+<h2 class="lst-pay-title">Finance example</h2>
+<dl class="lst-pay-example">
+<div><dt>Cash price</dt><dd>£12,995</dd></div>
+<div><dt>Deposit</dt><dd>£1,300</dd></div>
+<div><dt>Amount of credit</dt><dd>£11,695</dd></div>
+<div><dt>Monthly payments</dt><dd>48 payments of £265.08</dd></div>
+<div><dt>Representative APR</dt><dd>9.9% APR</dd></div>
+<div><dt>Interest rate (fixed)</dt><dd>5.3%</dd></div>
+<div><dt>Total amount payable</dt><dd>£14,023.84</dd></div>
+<div><dt>Credit fees</dt><dd>£0</dd></div>
+</dl>
+<p class="lst-pay-statement">Sample Motors Ltd is a credit broker, not a lender. Finance is subject to status, over 18s only. Example for illustration.</p>
+</section></section>
+</template>
+
+<template id="credit">
+<section class="hm-section hm-section--credit_statement"><p class="lst-credit">Sample Motors Ltd is a credit broker, not a lender. Firm reference number 000000 (sample).</p></section>
+</template>
+
+<template id="enquiry">
+<div class="hm-container hm-contact-form hm-contact-form--centered">
+<div class="hm-contact-form__intro"></div>
+<form class="hm-form" method="post" action="/forms/listing-enquiry/submit" data-hm-form-logic>
+<input type="hidden" name="_redirect" value="/">
+<input type="hidden" name="page_url" value="/">
+<div class="hm-form__hp" aria-hidden="true"><label>Leave this empty<input type="text" name="hm_website" tabindex="-1" autocomplete="off"></label></div>
+<div class="hm-form__field hm-form__field--radio hm-form__field--full">
+<fieldset class="hm-form__group"><legend>What would you like to do? <abbr title="required">*</abbr></legend><label class="hm-form__check"><input type="radio" name="kind" value="info" checked required> <span>Ask a question</span></label><label class="hm-form__check"><input type="radio" name="kind" value="test_drive" required> <span>Book a test drive</span></label></fieldset><small class="hm-form__error" id="hm-form-listing-enquiry-kind-error" data-hm-error-for="kind" hidden></small>
+</div>
+<div class="hm-form__field hm-form__field--text hm-form__field--full">
+<label class="hm-form__label" for="hm-form-listing-enquiry-name">Your name <abbr title="required">*</abbr></label>
+<input id="hm-form-listing-enquiry-name" name="name" type="text" required><small class="hm-form__error" id="hm-form-listing-enquiry-name-error" data-hm-error-for="name" hidden></small>
+</div>
+<div class="hm-form__field hm-form__field--email hm-form__field--full">
+<label class="hm-form__label" for="hm-form-listing-enquiry-email">Email <abbr title="required">*</abbr></label>
+<input id="hm-form-listing-enquiry-email" name="email" type="email" required><small class="hm-form__error" id="hm-form-listing-enquiry-email-error" data-hm-error-for="email" hidden></small>
+</div>
+<div class="hm-form__field hm-form__field--tel hm-form__field--full">
+<label class="hm-form__label" for="hm-form-listing-enquiry-phone">Phone</label>
+<input id="hm-form-listing-enquiry-phone" name="phone" type="tel"><small class="hm-form__error" id="hm-form-listing-enquiry-phone-error" data-hm-error-for="phone" hidden></small>
+</div>
+<div class="hm-form__field hm-form__field--date hm-form__field--full" data-hm-logic-field="kind" data-hm-logic-op="eq" data-hm-logic-value="test_drive">
+<label class="hm-form__label" for="hm-form-listing-enquiry-preferred_day">Preferred day</label>
+<input id="hm-form-listing-enquiry-preferred_day" name="preferred_day" type="date"><small class="hm-form__error" id="hm-form-listing-enquiry-preferred_day-error" data-hm-error-for="preferred_day" hidden></small>
+</div>
+<div class="hm-form__field hm-form__field--radio hm-form__field--full" data-hm-logic-field="kind" data-hm-logic-op="eq" data-hm-logic-value="test_drive">
+<fieldset class="hm-form__group"><legend>Time of day</legend><label class="hm-form__check"><input type="radio" name="time_window" value="morning"> <span>Morning</span></label><label class="hm-form__check"><input type="radio" name="time_window" value="afternoon"> <span>Afternoon</span></label><label class="hm-form__check"><input type="radio" name="time_window" value="evening"> <span>Evening</span></label></fieldset><small class="hm-form__error" id="hm-form-listing-enquiry-time_window-error" data-hm-error-for="time_window" hidden></small>
+</div>
+<div class="hm-form__field hm-form__field--checkbox hm-form__field--full" data-hm-logic-field="kind" data-hm-logic-op="eq" data-hm-logic-value="test_drive">
+<label class="hm-form__check"><input type="checkbox" id="hm-form-listing-enquiry-licence" name="licence" value="true"> <span>I hold a full driving licence</span></label><small class="hm-form__error" id="hm-form-listing-enquiry-licence-error" data-hm-error-for="licence" hidden></small>
+</div>
+<div class="hm-form__field hm-form__field--textarea hm-form__field--full">
+<label class="hm-form__label" for="hm-form-listing-enquiry-message">Message</label>
+<textarea id="hm-form-listing-enquiry-message" name="message" rows="5"></textarea><small class="hm-form__error" id="hm-form-listing-enquiry-message-error" data-hm-error-for="message" hidden></small>
+</div>
+<div class="hm-form__field hm-form__field--consent hm-form__field--full">
+<label class="hm-form__consent"><input type="checkbox" id="hm-form-listing-enquiry-consent" name="consent" value="Yes" required> <span>I agree to be contacted about this car <abbr title="required">*</abbr></span></label><small class="hm-form__error" id="hm-form-listing-enquiry-consent-error" data-hm-error-for="consent" hidden></small>
+</div>
+<button class="hm-btn hm-form__submit" type="submit">Send</button>
+</form>
+</div>
+</template>
+
+<template id="finance">
+<section class="hm-section hm-section--contact_form"><div class="hm-container hm-contact-form hm-contact-form--centered">
+<div class="hm-contact-form__intro"></div>
+<form class="hm-form" method="post" action="/forms/listing-finance/submit" data-hm-form-logic>
+<input type="hidden" name="_redirect" value="/">
+<input type="hidden" name="page_url" value="/">
+<div class="hm-form__hp" aria-hidden="true"><label>Leave this empty<input type="text" name="hm_website" tabindex="-1" autocomplete="off"></label></div>
+<div class="hm-form__field hm-form__field--number hm-form__field--full">
+<label class="hm-form__label" for="hm-form-listing-finance-deposit">Deposit</label>
+<input id="hm-form-listing-finance-deposit" name="deposit" type="number"><small class="hm-form__error" id="hm-form-listing-finance-deposit-error" data-hm-error-for="deposit" hidden></small>
+</div>
+<div class="hm-form__field hm-form__field--select hm-form__field--full">
+<label class="hm-form__label" for="hm-form-listing-finance-term">Term in months</label>
+<select id="hm-form-listing-finance-term" name="term"><option value="">Select</option><option value="24">24</option><option value="36">36</option><option value="48">48</option><option value="60">60</option></select><small class="hm-form__error" id="hm-form-listing-finance-term-error" data-hm-error-for="term" hidden></small>
+</div>
+<div class="hm-form__field hm-form__field--number hm-form__field--full">
+<label class="hm-form__label" for="hm-form-listing-finance-annual_mileage">Annual mileage</label>
+<input id="hm-form-listing-finance-annual_mileage" name="annual_mileage" type="number"><small class="hm-form__error" id="hm-form-listing-finance-annual_mileage-error" data-hm-error-for="annual_mileage" hidden></small>
+</div>
+<div class="hm-form__field hm-form__field--radio hm-form__field--full">
+<fieldset class="hm-form__group"><legend>Part exchange?</legend><label class="hm-form__check"><input type="radio" name="part_ex" value="yes"> <span>Yes</span></label><label class="hm-form__check"><input type="radio" name="part_ex" value="no" checked> <span>No</span></label></fieldset><small class="hm-form__error" id="hm-form-listing-finance-part_ex-error" data-hm-error-for="part_ex" hidden></small>
+</div>
+<div class="hm-form__field hm-form__field--text hm-form__field--full">
+<label class="hm-form__label" for="hm-form-listing-finance-name">Your name <abbr title="required">*</abbr></label>
+<input id="hm-form-listing-finance-name" name="name" type="text" required><small class="hm-form__error" id="hm-form-listing-finance-name-error" data-hm-error-for="name" hidden></small>
+</div>
+<div class="hm-form__field hm-form__field--email hm-form__field--full">
+<label class="hm-form__label" for="hm-form-listing-finance-email">Email <abbr title="required">*</abbr></label>
+<input id="hm-form-listing-finance-email" name="email" type="email" required><small class="hm-form__error" id="hm-form-listing-finance-email-error" data-hm-error-for="email" hidden></small>
+</div>
+<div class="hm-form__field hm-form__field--tel hm-form__field--full">
+<label class="hm-form__label" for="hm-form-listing-finance-phone">Phone</label>
+<input id="hm-form-listing-finance-phone" name="phone" type="tel"><small class="hm-form__error" id="hm-form-listing-finance-phone-error" data-hm-error-for="phone" hidden></small>
+</div>
+<div class="hm-form__field hm-form__field--consent hm-form__field--full">
+<label class="hm-form__consent"><input type="checkbox" id="hm-form-listing-finance-consent" name="consent" value="Yes" required> <span>I agree to be contacted about finance <abbr title="required">*</abbr></span></label><small class="hm-form__error" id="hm-form-listing-finance-consent-error" data-hm-error-for="consent" hidden></small>
+</div>
+<button class="hm-btn hm-form__submit" type="submit">Ask about finance</button>
+</form>
+</div></section>
+</template>
+
+<template id="px">
+<section class="hm-section hm-section--contact_form"><div class="hm-container hm-contact-form hm-contact-form--centered">
+<div class="hm-contact-form__intro"></div>
+<form class="hm-form" method="post" action="/forms/listing-part-exchange/submit" enctype="multipart/form-data" data-hm-form-logic>
+<input type="hidden" name="_redirect" value="/">
+<input type="hidden" name="page_url" value="/">
+<div class="hm-form__hp" aria-hidden="true"><label>Leave this empty<input type="text" name="hm_website" tabindex="-1" autocomplete="off"></label></div>
+<div class="hm-form__field hm-form__field--text hm-form__field--full">
+<label class="hm-form__label" for="hm-form-listing-part-exchange-registration">Registration <abbr title="required">*</abbr></label>
+<input id="hm-form-listing-part-exchange-registration" name="registration" type="text" required><small class="hm-form__error" id="hm-form-listing-part-exchange-registration-error" data-hm-error-for="registration" hidden></small>
+</div>
+<div class="hm-form__field hm-form__field--number hm-form__field--full">
+<label class="hm-form__label" for="hm-form-listing-part-exchange-mileage">Mileage <abbr title="required">*</abbr></label>
+<input id="hm-form-listing-part-exchange-mileage" name="mileage" type="number" required><small class="hm-form__error" id="hm-form-listing-part-exchange-mileage-error" data-hm-error-for="mileage" hidden></small>
+</div>
+<div class="hm-form__field hm-form__field--radio hm-form__field--full">
+<fieldset class="hm-form__group"><legend>Condition</legend><label class="hm-form__check"><input type="radio" name="condition" value="excellent"> <span>Excellent</span></label><label class="hm-form__check"><input type="radio" name="condition" value="good" checked> <span>Good</span></label><label class="hm-form__check"><input type="radio" name="condition" value="fair"> <span>Fair</span></label><label class="hm-form__check"><input type="radio" name="condition" value="poor"> <span>Poor</span></label></fieldset><small class="hm-form__error" id="hm-form-listing-part-exchange-condition-error" data-hm-error-for="condition" hidden></small>
+</div>
+<div class="hm-form__field hm-form__field--text hm-form__field--full">
+<label class="hm-form__label" for="hm-form-listing-part-exchange-service_history">Service history</label>
+<input id="hm-form-listing-part-exchange-service_history" name="service_history" type="text"><small class="hm-form__error" id="hm-form-listing-part-exchange-service_history-error" data-hm-error-for="service_history" hidden></small>
+</div>
+<div class="hm-form__field hm-form__field--number hm-form__field--full">
+<label class="hm-form__label" for="hm-form-listing-part-exchange-finance_owed">Finance owed</label>
+<input id="hm-form-listing-part-exchange-finance_owed" name="finance_owed" type="number"><small class="hm-form__error" id="hm-form-listing-part-exchange-finance_owed-error" data-hm-error-for="finance_owed" hidden></small>
+</div>
+<div class="hm-form__field hm-form__field--file hm-form__field--full">
+<label class="hm-form__label" for="hm-form-listing-part-exchange-photo_1">Photo 1</label>
+<input id="hm-form-listing-part-exchange-photo_1" name="photo_1" type="file" accept=".jpg,.jpeg,.png,.webp"><small class="hm-form__help">JPG, PNG or WebP</small><small class="hm-form__error" id="hm-form-listing-part-exchange-photo_1-error" data-hm-error-for="photo_1" hidden></small>
+</div>
+<div class="hm-form__field hm-form__field--file hm-form__field--full">
+<label class="hm-form__label" for="hm-form-listing-part-exchange-photo_2">Photo 2</label>
+<input id="hm-form-listing-part-exchange-photo_2" name="photo_2" type="file" accept=".jpg,.jpeg,.png,.webp"><small class="hm-form__help">JPG, PNG or WebP</small><small class="hm-form__error" id="hm-form-listing-part-exchange-photo_2-error" data-hm-error-for="photo_2" hidden></small>
+</div>
+<div class="hm-form__field hm-form__field--file hm-form__field--full">
+<label class="hm-form__label" for="hm-form-listing-part-exchange-photo_3">Photo 3</label>
+<input id="hm-form-listing-part-exchange-photo_3" name="photo_3" type="file" accept=".jpg,.jpeg,.png,.webp"><small class="hm-form__help">JPG, PNG or WebP</small><small class="hm-form__error" id="hm-form-listing-part-exchange-photo_3-error" data-hm-error-for="photo_3" hidden></small>
+</div>
+<div class="hm-form__field hm-form__field--file hm-form__field--full">
+<label class="hm-form__label" for="hm-form-listing-part-exchange-photo_4">Photo 4</label>
+<input id="hm-form-listing-part-exchange-photo_4" name="photo_4" type="file" accept=".jpg,.jpeg,.png,.webp"><small class="hm-form__help">JPG, PNG or WebP</small><small class="hm-form__error" id="hm-form-listing-part-exchange-photo_4-error" data-hm-error-for="photo_4" hidden></small>
+</div>
+<div class="hm-form__field hm-form__field--file hm-form__field--full">
+<label class="hm-form__label" for="hm-form-listing-part-exchange-photo_5">Photo 5</label>
+<input id="hm-form-listing-part-exchange-photo_5" name="photo_5" type="file" accept=".jpg,.jpeg,.png,.webp"><small class="hm-form__help">JPG, PNG or WebP</small><small class="hm-form__error" id="hm-form-listing-part-exchange-photo_5-error" data-hm-error-for="photo_5" hidden></small>
+</div>
+<div class="hm-form__field hm-form__field--file hm-form__field--full">
+<label class="hm-form__label" for="hm-form-listing-part-exchange-photo_6">Photo 6</label>
+<input id="hm-form-listing-part-exchange-photo_6" name="photo_6" type="file" accept=".jpg,.jpeg,.png,.webp"><small class="hm-form__help">JPG, PNG or WebP</small><small class="hm-form__error" id="hm-form-listing-part-exchange-photo_6-error" data-hm-error-for="photo_6" hidden></small>
+</div>
+<div class="hm-form__field hm-form__field--text hm-form__field--full">
+<label class="hm-form__label" for="hm-form-listing-part-exchange-name">Your name <abbr title="required">*</abbr></label>
+<input id="hm-form-listing-part-exchange-name" name="name" type="text" required><small class="hm-form__error" id="hm-form-listing-part-exchange-name-error" data-hm-error-for="name" hidden></small>
+</div>
+<div class="hm-form__field hm-form__field--email hm-form__field--full">
+<label class="hm-form__label" for="hm-form-listing-part-exchange-email">Email <abbr title="required">*</abbr></label>
+<input id="hm-form-listing-part-exchange-email" name="email" type="email" required><small class="hm-form__error" id="hm-form-listing-part-exchange-email-error" data-hm-error-for="email" hidden></small>
+</div>
+<div class="hm-form__field hm-form__field--tel hm-form__field--full">
+<label class="hm-form__label" for="hm-form-listing-part-exchange-phone">Phone</label>
+<input id="hm-form-listing-part-exchange-phone" name="phone" type="tel"><small class="hm-form__error" id="hm-form-listing-part-exchange-phone-error" data-hm-error-for="phone" hidden></small>
+</div>
+<div class="hm-form__field hm-form__field--consent hm-form__field--full">
+<label class="hm-form__consent"><input type="checkbox" id="hm-form-listing-part-exchange-consent" name="consent" value="Yes" required> <span>I agree to be contacted about this car <abbr title="required">*</abbr></span></label><small class="hm-form__error" id="hm-form-listing-part-exchange-consent-error" data-hm-error-for="consent" hidden></small>
+</div>
+<button class="hm-btn hm-form__submit" type="submit">Get a valuation</button>
+</form>
+</div></section>
+</template>
+
