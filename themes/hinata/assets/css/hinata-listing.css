@@ -122,10 +122,9 @@
 .hin-gal__all img { display: block; width: 100%; height: 100%; object-fit: cover; }
 @media (min-width: 720px) {
   .hin-gal { margin-inline: 0; }
-  .hin-gal__all { display: grid; grid-template-columns: 2fr 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 6px; height: 520px; overflow: hidden; }
+  .hin-gal__all { display: grid; grid-template-columns: 2fr 1fr 1fr; grid-template-rows: repeat(2, 257px); grid-auto-rows: 257px; gap: 6px; }
   .hin-gal__all li { flex: none; aspect-ratio: auto; }
   .hin-gal__all li:first-child { grid-row: span 2; }
-  .hin-gal__all li:nth-child(n+6) { display: none; }
   .hin-gal__all li:first-child:last-child { grid-column: 1 / -1; }
 }
 .hin-titleblock { display: grid; gap: 10px; padding-block: 26px; }
