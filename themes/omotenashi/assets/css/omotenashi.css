@@ -67,12 +67,12 @@
 
 /* Dark palette: paper #15130F, ink #EDE6D8, accent #D9644D with dark text on it. */
 :root[data-theme="dark"] {
-  --hm-primary: #D9644D;
   --hm-bg: #15130F;
   --hm-text: #EDE6D8;
-  --om-on-accent: var(--hm-bg);
   color-scheme: dark;
 }
+/* The owner's accent colour stays in dark mode, with the on-accent colour they chose; without one the theme's dark accent applies. */
+:root[data-theme="dark"]:not([data-om-primary]) { --hm-primary: #D9644D; --om-on-accent: var(--hm-bg); }
 
 [data-om-density="compact"] { --om-section: clamp(36px, 5vw, 64px); }
 

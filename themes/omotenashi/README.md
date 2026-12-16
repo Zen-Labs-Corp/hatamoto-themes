@@ -57,7 +57,7 @@ Measured WCAG contrast ratios of the default palettes (text needs 4.5:1, control
 | Control border (55% ink) on paper | 3.8 | 4.5 |
 
 The accent is only ever a fill; it is not used as text colour. Rules and dividers (22% ink)
-are decoration, not a control border. In dark mode the text on the accent is the paper colour.
+are decoration, not a control border. In dark mode the text on the accent is the paper colour. When you set your own accent colour it is kept in dark mode (with the **Text on the accent colour** setting), so check it reads well on the dark paper; paper and ink still switch.
 
 ## The header button
 

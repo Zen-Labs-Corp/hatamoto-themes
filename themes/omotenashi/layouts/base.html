@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="{{default "en" .Site.Language}}" data-hm-contract="1"{{if .Preview}} data-hm-preview="true"{{end}} data-om-mode="{{default "light" .Settings.color_mode}}" data-om-density="{{default "comfortable" .Settings.density}}" data-om-heading="{{default "800" .Settings.heading_weight}}" data-om-on-accent="{{default "light" .Settings.on_accent}}">
+<html lang="{{default "en" .Site.Language}}" data-hm-contract="1"{{if .Preview}} data-hm-preview="true"{{end}} {{if .Tokens.Primary}}data-om-primary {{end}}data-om-mode="{{default "light" .Settings.color_mode}}" data-om-density="{{default "comfortable" .Settings.density}}" data-om-heading="{{default "800" .Settings.heading_weight}}" data-om-on-accent="{{default "light" .Settings.on_accent}}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
