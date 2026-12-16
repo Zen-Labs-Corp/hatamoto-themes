@@ -71,3 +71,11 @@
 .om-entry__prose .hm-container { max-width: none; padding-inline: 0; }
 .om-entry__dl { margin: 32px 0 0; }
 @media (max-width: 860px) { .om-figs .hm-stats__number { font-size: 44px; } }
+
+/* volunteer roles: spec list, skills, apply */
+.om-spec { display: grid; grid-template-columns: minmax(0, 9rem) minmax(0, 1fr); margin: 0; border-top: 2px solid var(--hm-text); }
+.om-spec dt, .om-spec dd { margin: 0; padding-block: 12px; border-bottom: 1px solid var(--om-line); }
+.om-spec dt { color: var(--om-mute); font: 600 var(--om-t-label)/1.6 var(--hm-font-mono); letter-spacing: .06em; text-transform: uppercase; }
+.om-spec dd { font-size: var(--om-t-body); }
+.om-skills { margin: 24px 0 0; padding-inline-start: 1.2em; }
+.om-entry__apply { margin: 0; }
