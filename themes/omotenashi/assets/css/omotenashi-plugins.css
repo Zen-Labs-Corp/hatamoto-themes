@@ -40,3 +40,6 @@
 /* core stats section outside the reports (home, any page) */
 .hm-stats .hm-stats__number { font-family: var(--hm-font-heading); font-weight: var(--om-hw); letter-spacing: -.02em; }
 .hm-stats .hm-stats__label { font-family: var(--hm-font-mono); font-size: var(--om-t-label); letter-spacing: .06em; text-transform: uppercase; }
+
+/* donations sections sit directly in <main> with no container: give them the page gutter */
+.om-body main .donations { box-sizing: border-box; padding-inline: var(--om-pad); }
