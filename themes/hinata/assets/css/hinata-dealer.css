@@ -227,6 +227,9 @@
 .hm-form[action="/forms/listing-part-exchange/submit"] .hm-form__field--file input[type="file"] { width: 100%; max-width: 100%; min-height: 44px; font-size: 13px; }
 .hm-form[action="/forms/listing-part-exchange/submit"] .hm-form__field--file .hm-form__label { font-size: 14px; font-weight: 600; overflow-wrap: anywhere; }
 
+/* finance and part exchange forms use the full content width on a car site */
+[data-hin-cars] .hm-form[action="/forms/listing-finance/submit"], [data-hin-cars] .hm-form[action="/forms/listing-part-exchange/submit"] { max-width: none; }
+
 /* ---- footer credit statement (section credit_statement, printed by the listings plugin) ---- */
 [data-hin-cars] .hin-footer .lst-credit, [data-hin-cars] .hin-footer [class^="lst-credit"] { max-width: 80ch; margin: 16px 0 0; color: #b5afa3; font-size: 13px; line-height: 1.5; }
 [data-hin-cars] .hin-footer .lst-credit a, [data-hin-cars] .hin-footer [class^="lst-credit"] a { color: #efebe3; }
