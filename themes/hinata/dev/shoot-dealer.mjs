@@ -1,0 +1,158 @@
+// Dev only. Shoots the dealer fixture (dev/dealer-fixture.html) inside the dealer seed pages
+// and checks the dealer journeys.
+// Usage: node themes/hinata/dev/shoot-dealer.mjs <base> <outdir> [--no-phone]
+// Run the site first, from the generated seed (see dev/README.md):
+//   node themes/hinata/dev/dealer-seed.mjs [--no-phone]
+//   DEV_SITE_SEED=build/dev/hinata-dealer-seed.json scripts/dev-site.sh dealer themes/hinata --serve
+// Light and dark, 1440 and 390 wide. Fails on console errors and on horizontal overflow at 390.
+// Also checks: the test drive fields and the home search with scripts off, no VIN or hidden
+// registration in any page, the phone bar (absent with --no-phone), and one font size and
+// weight inside the credit block.
+import { createRequire } from 'node:module';
+import { readFileSync, mkdirSync } from 'node:fs';
+
+const { chromium } = createRequire(new URL('../../../scripts/', import.meta.url))('playwright-core');
+const args = process.argv.slice(2).filter((a) => !a.startsWith('--'));
+const noPhone = process.argv.includes('--no-phone');
+const BASE = (args[0] || 'http://127.0.0.1:8080').replace(/\/$/, '');
+const OUT = args[1] || 'build/shots/hinata-dealer-fixture';
+mkdirSync(OUT, { recursive: true });
+const fixture = readFileSync(new URL('./dealer-fixture.html', import.meta.url), 'utf8');
+const seedFile = process.env.DEALER_SEED
+  ? new URL(process.env.DEALER_SEED, `file://${process.cwd()}/`)
+  : new URL(noPhone ? '../../../build/dev/hinata-dealer-nophone-seed.json' : '../../../build/dev/hinata-dealer-seed.json', import.meta.url);
+const seed = JSON.parse(readFileSync(seedFile, 'utf8'));
+const shotPath = (name) => seed.shots.find((s) => s.name === name).path;
+const CAR = shotPath('car-available');
+const problems = [];
+
+// [path, host selector, insert mode, template id]; mode replace swaps the host content,
+// append and after add the template inside or behind the host.
+const cases = {
+  home: ['/'],
+  'car-available': [CAR],
+  'car-reserved': [shotPath('car-reserved')],
+  'car-sold': [shotPath('car-sold')],
+  search: ['/used-cars', 'main', 'append'],
+  sold: ['/recently-sold', 'main', 'append'],
+  'pay-full': ['/finance', 'main', 'append'],
+  'pay-full-car': [CAR, '.hin-ledger', 'after', 'pay-full'],
+  finance: ['/finance', 'main', 'append'],
+  px: ['/part-exchange', 'main', 'append'],
+  credit: ['/', '.hin-footer__legal', 'before'],
+  enquiry: [CAR, '#hin-enquiry-form', 'replace'],
+};
+
+const browser = await chromium.launch({ executablePath: process.env.CHROME || '/usr/bin/google-chrome', args: ['--no-sandbox'] });
+const photoHtml = await (await fetch(BASE + CAR)).text();
+const photo = (photoHtml.match(/src="(\/media\/[^"]+)"/) || [])[1] || '';
+
+async function open(ctx, where, id) {
+  const [path, host, mode, tid] = cases[id];
+  const page = await ctx.newPage();
+  page.on('console', (m) => { if (m.type() === 'error' && !m.text().startsWith('Failed to load resource')) problems.push(`${where}: console: ${m.text()}`); });
+  page.on('pageerror', (e) => problems.push(`${where}: ${e.message}`));
+  await page.goto(BASE + path);
+  if (host) {
+    const found = await page.evaluate(([html, tid, host, mode, photo]) => {
+      const t = new DOMParser().parseFromString(html, 'text/html').getElementById(tid);
+      const el = document.querySelector(host);
+      if (!t || !el) return false;
+      const out = t.innerHTML.replaceAll('/media/photo.jpg', photo);
+      if (mode === 'replace') el.innerHTML = out;
+      else el.insertAdjacentHTML({ append: 'beforeend', after: 'afterend', before: 'beforebegin' }[mode], out);
+      return true;
+    }, [fixture, tid || id, host, mode, photo]);
+    if (!found) problems.push(`${where}: no host ${host} or template ${tid || id}`);
+  }
+  return page;
+}
+
+for (const mode of ['light', 'dark']) {
+  for (const w of [1440, 390]) {
+    for (const id of Object.keys(cases)) {
+      const where = `${id} ${mode} ${w}`;
+      const ctx = await browser.newContext({ viewport: { width: w, height: 900 }, colorScheme: mode });
+      if (mode === 'dark') await ctx.addInitScript(() => localStorage.setItem('hm-theme', 'dark'));
+      const page = await open(ctx, where, id);
+      if (w === 390 && (await page.evaluate(() => document.documentElement.scrollWidth)) > 391) problems.push(`${where}: horizontal overflow`);
+      if (mode === 'light' && w === 1440 && id.startsWith('pay-full')) {
+        // CONC 3.5.5R: every piece of text in the credit block has one size and one weight
+        const styles = await page.evaluate(() => {
+          const out = new Set();
+          document.querySelectorAll('.lst-pay, .lst-pay *').forEach((el) => {
+            if (![...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim())) return;
+            const cs = getComputedStyle(el);
+            out.add(`${cs.fontSize} ${cs.fontWeight}`);
+          });
+          return [...out];
+        });
+        if (styles.length !== 1) problems.push(`${where}: credit block styles ${styles.join(' | ')}`);
+      }
+      await page.screenshot({ path: `${OUT}/${id}-${mode}-${w}.png`, fullPage: true });
+      console.log('ok  ', where);
+      await ctx.close();
+    }
+  }
+}
+
+// Scripts off, 390 wide.
+{
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 900 }, javaScriptEnabled: false });
+  const page = await open(ctx, 'enquiry nojs', 'enquiry');
+  const fields = page.locator('[data-hm-logic-value="test_drive"]');
+  const n = await fields.count();
+  if (!n) problems.push('enquiry nojs: no test drive fields');
+  else {
+    await page.locator('.hm-form__check:has(input[name="kind"][value="test_drive"])').click();
+    if (!(await fields.first().isVisible())) problems.push('enquiry nojs: test drive fields hidden after choosing Book a test drive');
+    await page.locator('.hm-form__check:has(input[name="kind"][value="info"])').click();
+    if (await fields.first().isVisible()) problems.push('enquiry nojs: test drive fields visible after choosing Ask a question');
+  }
+  await ctx.close();
+
+  const home = await browser.newContext({ viewport: { width: 390, height: 900 }, javaScriptEnabled: false });
+  const hp = await home.newPage();
+  await hp.goto(BASE + '/');
+  const make = hp.locator('select[name="f1"]');
+  if (!(await make.count())) problems.push('home nojs: no search card');
+  else {
+    const m = await make.locator('option').nth(1).getAttribute('value');
+    await make.selectOption(m);
+    const model = await hp.locator(`select[name="f2"] optgroup[data-hin-make="${m}"] option`).first().getAttribute('value');
+    await hp.locator('select[name="f2"]').selectOption(model);
+    await Promise.all([hp.waitForURL(/\/used-cars\?/), hp.locator('.hin-vsearch button[type="submit"]').click()]);
+    const u = new URL(hp.url());
+    if (u.pathname !== '/used-cars' || u.searchParams.get('f1') !== m || u.searchParams.get('f2') !== model) problems.push(`home nojs: search went to ${u.pathname}${u.search}`);
+  }
+  await home.close();
+}
+
+// No VIN anywhere, a registration only on a car that shows it.
+{
+  const hidden = seed.entries.listing.filter((e) => !e.attributes.show_registration).map((e) => e.attributes.registration).filter(Boolean);
+  const paths = new Set(seed.shots.filter((s) => !s.status).map((s) => s.path));
+  for (const e of seed.entries.listing) paths.add(`/used-cars/${e.slug}`);
+  for (const p of paths) {
+    const html = await (await fetch(BASE + p)).text();
+    if (html.includes('ZZZSAMPLE')) problems.push(`${p}: a VIN is printed`);
+    for (const r of hidden) if (html.includes(r)) problems.push(`${p}: registration ${r} is printed`);
+  }
+}
+
+// The phone bar: Call and WhatsApp with a phone, nothing without one.
+{
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 900 } });
+  const page = await ctx.newPage();
+  await page.goto(BASE + CAR);
+  const bar = await page.locator('.hin-cbar').count();
+  const tel = await page.locator('.hin-cbar a[href^="tel:"]').count();
+  const wa = await page.locator('.hin-cbar a[href^="https://wa.me/"]').count();
+  if (noPhone && bar) problems.push('phone bar: present with no phone');
+  if (!noPhone && !(tel && wa)) problems.push(`phone bar: tel ${tel}, WhatsApp ${wa}`);
+  await ctx.close();
+}
+
+await browser.close();
+if (problems.length) { console.error(problems.join('\n')); process.exit(1); }
+console.log('shoot-dealer: OK');

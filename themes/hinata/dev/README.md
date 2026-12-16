@@ -15,3 +15,28 @@ Development files, never packaged.
 scripts/dev-site.sh realty themes/hinata --serve
 node themes/hinata/dev/shoot-extra.mjs http://127.0.0.1:<port> build/shots/hinata-extra
 ```
+
+## Dealer variant
+
+The car pages, the car search card and the dealer page blocks are checked on the `dealer`
+site type, not on `realty`. The plugin and form markup a bare dev site cannot print lives in
+`dealer-fixture.html`; `shoot-dealer.mjs` swaps it into the seed pages.
+
+- `dealer-seed.mjs`: writes `build/dev/hinata-dealer-seed.json` from `site-types/dealer/seed.json`
+  (home hero replaced by the car `search_hero`, featured cars, yellow accent, `accent_text: dark`).
+  `--no-phone` writes `build/dev/hinata-dealer-nophone-seed.json` without a business phone.
+- `dealer-fixture.html`: the structure of the listings search and results, the credit block, the
+  credit statement and the core contact forms, with invented content. It is copied in shape:
+  re-copy it whenever the plugin or core markup changes.
+- `shoot-dealer.mjs`: light and dark shots at 1440 and 390 of every fixture and car page; fails on
+  console errors and overflow, and checks the test drive fields and the home search with scripts
+  off, no VIN or hidden registration in any page, the phone bar, and one font size and weight in
+  the credit block.
+
+```sh
+node themes/hinata/dev/dealer-seed.mjs
+DEV_SITE_SEED=build/dev/hinata-dealer-seed.json scripts/dev-site.sh dealer themes/hinata --serve
+node themes/hinata/dev/shoot-dealer.mjs http://127.0.0.1:<port> build/shots/hinata-dealer-fixture
+```
+
+Repeat with `--no-phone` on both the seed and the shoot script to check that the phone bar is absent.
