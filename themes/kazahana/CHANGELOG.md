@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.4.0
+
+- New look: Geist for everything (Geist Mono for the cut line and plan prices), white, grey and black, two weights, hairlines, 6/8/12 px corners. The accent is neutral by default and still follows your colour setting. Dark mode is black with light grey text.
+- Header: the site name, your menu links, Sign in and one Subscribe button; the Menu button on small screens holds the menu, topics, reader links and search. The dateline and the topic row are gone ("Dateline in the header" no longer shows anything; "Topics in the header" now applies to the Menu button only).
+- Footer: one row with the copyright, your footer menu, Sign in and Account, and your social links. Topics are no longer listed there.
+- Home: one column: the site name, tagline, email field and price line, then the latest posts and a link to all posts. The lead story, Most read strip, Latest/Top switch, subscribe band and side column are gone; "Most read on the front page" no longer shows anything. The home page's own text now comes after the posts.
+- Post rows: title, two-line summary, author, date, reading time and a lock on paid posts; no topic label or Free mark.
+- Posts: same order, quieter; the drop cap is in the text colour. The cut: a dashed line in Geist Mono under a fade, then the plan card.
+- Margin notes are gone; footnotes stay as the numbered list at the end of the post.
+- Fonts: Newsreader and Schibsted Grotesk are replaced by Geist and Geist Mono (OFL-1.1).
+- Unchanged: every setting and its default, layouts and partial names, the gate and plan picker markup, members links and the session header.
+
 ## 1.3.1
 
 - The cut: when the members plugin sends its plans, the gate shows them. The line above the card reads "The cut · 6 more minutes for <plan> readers". The card has a Monthly and Yearly switch, every plan with its price, trial and what it includes, the paid plan already chosen, an email field and one button. Signed-in free readers see Upgrade, with their own plan marked. On phones each plan is one line, only the chosen plan lists what it includes, and the button stays at the bottom of the screen. It works without JavaScript.

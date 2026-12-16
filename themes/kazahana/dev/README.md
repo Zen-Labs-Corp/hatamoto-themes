@@ -31,8 +31,7 @@ jq '.pages |= map(if .home then .sections = [] | .attributes = {"content": ""} e
 ```
 
 The rest is edited by hand after that: the first post carries two footnotes,
-a pull quote, a table, a list and a rule (they feed the margin notes in
-`assets/js/kazahana-notes.js`) and three comments with an owner reply; the
+a pull quote, a table, a list and a rule, and three comments with an owner reply; the
 `start` menu has three post links; the `subscribe`, `signin`, `welcome`,
 `account`, `authors` and `support` pages are plain text pages, each also in
 `shots`. `publisher-fixture.html` stands in for the members plugin's markup
@@ -45,7 +44,7 @@ and the gate card on those pages.
   reads the templates; add `--base http://127.0.0.1:PORT` against
   `scripts/dev-site.sh publisher themes/kazahana --serve` for the rendered checks.
 - `test-qa-fixes-2.mjs`: checks for the 1.2.2 fixes (Free / Paid / Members
-  tags, home order, signed-in header) and the margin notes script (l30). `node themes/kazahana/dev/test-qa-fixes-2.mjs [l22 l23 l24 l25 l210 l30]`;
+  tags, home order, signed-in header) and the 1.4 markup. `node themes/kazahana/dev/test-qa-fixes-2.mjs [l22 l23 l24 l25 l210 l30]`;
   add `--base http://127.0.0.1:PORT` for the rendered checks, including the
   header swap against a stubbed `/p/members/session`.
 
