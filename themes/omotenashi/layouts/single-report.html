@@ -1,0 +1,7 @@
+{{define "content"}}{{$e := .Entity}}{{$a := .Attrs}}
+<article class="om-wrap om-entry om-entry--report">
+<header class="om-phead">{{with $a.year}}<p class="om-year__y">{{printf "%.0f" .}}</p>{{end}}<h1 class="om-phead__title">{{if $e}}{{$e.Title}}{{else}}{{.Page.Name}}{{end}}</h1>{{with $a.summary}}<p class="om-phead__lede">{{.}}</p>{{end}}</header>
+{{with $a.stats}}<div class="om-figs">{{template "section-dispatch" (dict "Type" "stats" "Content" (dict "variant" "bordered" "columns" 4 "stats" .))}}</div>{{end}}
+<div class="om-entry__prose">{{template "page-body" .}}</div>
+{{with $a.pdf}}<p class="om-entry__dl"><a class="om-btn om-btn--accent" href="{{cta .}}" download>{{t $ "download_report"}}</a></p>{{end}}
+</article>{{end}}

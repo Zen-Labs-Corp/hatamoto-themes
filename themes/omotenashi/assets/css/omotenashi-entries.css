@@ -48,3 +48,26 @@
 .om-appeal__lag { margin: 0; color: var(--om-mute); font: 500 var(--om-t-label)/1.4 var(--hm-font-mono); letter-spacing: .04em; }
 .om-entry__main .om-receipt { margin-block-start: 40px; }
 .om-entry__main .om-share { margin-block-start: 32px; }
+
+/* impact reports: year cards and the figures band */
+.om-year { position: relative; display: flex; flex-direction: column; gap: 10px; padding-block-start: 16px; border-top: 2px solid var(--hm-text); }
+.om-year__y { margin: 0; color: var(--om-mute); font: 600 var(--om-t-label)/1.4 var(--hm-font-mono); letter-spacing: .06em; }
+.om-body .om-year__title { margin: 0; font-size: var(--om-t-h3); line-height: 1.15; }
+.om-year__title a { text-decoration: none; }
+.om-year__title a::after { content: ""; position: absolute; inset: 0; }
+.om-year__title a:hover { text-decoration: underline; }
+.om-year__stat { margin: 0; font-size: var(--om-t-meta); }
+.om-year__fig { font: var(--om-hw) var(--om-t-h4)/1 var(--hm-font-heading); }
+.om-year:focus-within { outline: 3px solid var(--hm-text); outline-offset: 4px; }
+.om-year__title a:focus-visible { outline: none; }
+
+.om-figs .hm-container { max-width: none; padding-inline: 0; }
+.om-figs .hm-stats__list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 0 32px; margin: 0; }
+.om-figs .hm-stats .hm-stats__item { min-width: 0; padding: 20px 0 0; border: 0; border-top: 2px solid var(--hm-text); border-radius: 0; background: none; box-shadow: none; }
+.om-figs .hm-stats__value { margin: 0; }
+.om-figs .hm-stats__number { font: var(--om-hw) 60px/1 var(--hm-font-heading); letter-spacing: -.02em; overflow-wrap: anywhere; }
+.om-figs .hm-stats__label { margin-block-end: 8px; color: var(--om-mute); font: 600 var(--om-t-label)/1.4 var(--hm-font-mono); letter-spacing: .06em; text-transform: uppercase; }
+.om-entry__prose { max-inline-size: 66ch; margin-block-start: 40px; }
+.om-entry__prose .hm-container { max-width: none; padding-inline: 0; }
+.om-entry__dl { margin: 32px 0 0; }
+@media (max-width: 860px) { .om-figs .hm-stats__number { font-size: 44px; } }
