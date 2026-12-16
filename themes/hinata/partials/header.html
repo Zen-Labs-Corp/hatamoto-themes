@@ -1,6 +1,6 @@
 {{define "header"}}{{$ph := .Site.Phone}}{{if .Business}}{{with .Business.Phone}}{{$ph = .}}{{end}}{{end}}<header class="hin-header">
-{{if or .Site.Address .Site.Hours $ph}}<div class="hin-util"><div class="hin-wrap hin-util__inner">
-{{with .Site.Address}}<span>{{.}}</span>{{end}}{{with .Site.Hours}}<span>{{.}}</span>{{end}}{{with $ph}}<a href="{{telHref .}}">{{.}}</a>{{end}}
+{{if or .Site.Address.Street .Site.Address.City .Site.Hours $ph}}<div class="hin-util"><div class="hin-wrap hin-util__inner">
+{{with .Site.Address}}{{if or .Street .City}}<span>{{.Street}}{{if and .Street .City}}, {{end}}{{.City}}{{with .PostalCode}} {{.}}{{end}}</span>{{end}}{{end}}{{with .Site.Hours}}<span>{{.}}</span>{{end}}{{with $ph}}<a href="{{telHref .}}">{{.}}</a>{{end}}
 </div></div>
 {{end}}<div class="hin-wrap hin-header__inner">
 <a class="hin-brand" href="/" aria-label="{{.Site.Name}}, home">{{if .Site.LogoURL}}<img src="{{imgsrc .Site.LogoURL}}" alt="{{.Site.Name}}" height="28">{{else}}<span class="hin-brand__name">{{.Site.Name}}</span>{{end}}</a>
