@@ -14,11 +14,6 @@
 {{/* kz-menu-icon / kz-x: the Menu button's bars and the Close cross, drawn */}}
 {{define "kz-bars"}}<svg class="kz-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 5.5h12M2 10.5h12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>{{end}}
 {{define "kz-x"}}<svg class="kz-ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m3.5 3.5 9 9m0-9-9 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>{{end}}
-{{/* kz-card: a compact post item (Most read, More from): optional number, title, meta line with the access mark, author and reading time. dict "Item" . "N" 1 (optional) "Site" .Site.Name (optional, printed when the entry has no author) */}}
-{{define "kz-card"}}{{$it := .Item}}<article class="kz-card">{{with .N}}<span class="kz-card__n" aria-hidden="true">{{.}}</span>{{end}}
-<div><h3><a href="{{$it.URL}}">{{$it.Title}}</a></h3>
-<p class="kz-meta">{{template "kz-access" dict "A" $it.Attrs "Free" (eq $it.Schema "post")}}{{with default .Site $it.Author}}<span>{{.}}</span>{{end}}{{with $it.ReadingTime}}<span>{{.}} min</span>{{end}}</p></div>
-</article>{{end}}
 {{/* kz-row: a post row: title, dek, one meta line (author, date, reading time, then the Paid or Members mark) and an optional thumbnail at the right (absent image = no thumbnail). dict "Item" . "Level" 2|3 "Thumb" bool "Site" .Site.Name (optional, printed when the entry has no author) */}}
 {{define "kz-row"}}{{$it := .Item}}{{$img := ""}}{{if .Thumb}}{{$img = $it.Image}}{{end}}<article class="kz-row{{if $img}} kz-row--thumb{{end}}">
 <div>{{if eq .Level 2}}<h2><a href="{{$it.URL}}">{{$it.Title}}</a></h2>{{else}}<h3><a href="{{$it.URL}}">{{$it.Title}}</a></h3>{{end}}{{with $it.Excerpt}}<p class="kz-dek">{{.}}</p>{{end}}
