@@ -177,6 +177,25 @@ for (const mode of ['light', 'dark']) {
   await ctx.close();
 }
 
+// Realty keeps the listings plugin look: the dealer block rules answer only to data-hin-cars on <html>.
+{
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  for (const id of ['pay-full', 'sold']) {
+    const page = await open(ctx, `scope ${id}`, id);
+    const probe = id === 'pay-full' ? '.lst-pay .lst-pay-title' : '.lst-price';
+    const prop = id === 'pay-full' ? 'textTransform' : 'position';
+    const read = () => page.locator(probe).first().evaluate((e, p) => getComputedStyle(e)[p], prop);
+    const withCars = await page.evaluate(() => document.documentElement.hasAttribute('data-hin-cars'));
+    if (!withCars) problems.push(`scope ${id}: no data-hin-cars on a site with cars`);
+    const dealer = await read();
+    await page.evaluate(() => document.documentElement.removeAttribute('data-hin-cars'));
+    const plain = await read();
+    if (dealer === plain) problems.push(`scope ${id}: ${probe} ${prop} is ${dealer} with and without data-hin-cars`);
+    await page.close();
+  }
+  await ctx.close();
+}
+
 await browser.close();
 if (problems.length) { console.error(problems.join('\n')); process.exit(1); }
 console.log('shoot-dealer: OK');

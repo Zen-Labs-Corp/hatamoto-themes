@@ -125,63 +125,64 @@
 .hin-chip:focus-visible { outline: 2px solid var(--hin-ink); outline-offset: 2px; }
 
 /* ---- used cars and recently sold (plugin results block) ---- */
-.hm-section--listing_search .lst-search { width: min(100% - 2 * var(--hin-pad), var(--hm-container)); margin-inline: auto; display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr); padding-block: 24px 48px; }
-.hm-section--listing_search .lst-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px; align-content: start; padding: 18px; border: 2px solid var(--hin-ink); background: var(--hin-card); }
-.hm-section--listing_search .lst-filter, .hm-section--listing_search .lst-q, .hm-section--listing_search .lst-sort { display: grid; gap: 6px; min-width: 0; font: 600 12.5px/1.3 var(--hin-font); font-stretch: 112%; letter-spacing: .09em; text-transform: uppercase; color: var(--hin-muted); }
-.hm-section--listing_search .lst-q, .hm-section--listing_search .lst-sort { grid-column: 1 / -1; }
-.hm-section--listing_search .lst-form select, .hm-section--listing_search .lst-form input:not([type="checkbox"]):not([type="radio"]) { width: 100%; min-width: 0; min-height: 48px; padding: 10px 12px; border: 1px solid var(--hin-rule-2); border-radius: var(--hin-radius); background: var(--hin-paper); color: var(--hin-ink); font: 400 16px/1.2 var(--hin-font); letter-spacing: 0; text-transform: none; }
-.hm-section--listing_search .lst-form :focus-visible { outline: 2px solid var(--hin-ink); outline-offset: 2px; }
-.hm-section--listing_search .lst-form button { grid-column: 1 / -1; min-height: 56px; padding: 0 20px; border: 1px solid var(--hin-accent); border-radius: var(--hin-radius); background: var(--hin-accent); color: var(--hin-on-accent); font: 650 18px/1 var(--hin-font); cursor: pointer; }
-.hm-section--listing_search .lst-form button:hover { filter: brightness(1.12); }
-.hm-section--listing_search .lst-count { margin: 0; font: 650 18px/1.2 var(--hin-font); font-variant-numeric: tabular-nums; }
-.hm-section--listing_search .lst-views:not(:has(a)) { display: none; }
-.hm-section--listing_search .lst-results { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px 24px; margin: 0; padding: 0; list-style: none; }
-.hm-section--listing_search .lst-card { position: relative; display: grid; align-content: start; gap: 8px; min-width: 0; }
-.hm-section--listing_search .lst-card img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; background: var(--hin-paper-2); }
-.hm-section--listing_search .lst-price { position: absolute; inset-inline-end: 12px; top: 12px; margin: 0; padding: 8px 10px; background: var(--hin-accent); color: var(--hin-on-accent); font: 800 23px/1 var(--hin-font); font-stretch: 116%; font-variant-numeric: tabular-nums; }
-.hm-section--listing_search .lst-name { color: var(--hin-ink); font: 650 18px/1.25 var(--hin-font); overflow-wrap: anywhere; }
-.hm-section--listing_search .lst-place { margin: 0; color: var(--hin-muted); font-size: 14.5px; }
-.hm-section--listing_search .lst-reduced, .hm-section--listing_search [class^="lst-tone-"], .hm-section--listing_search [class*=" lst-tone-"] { justify-self: start; padding: 5px 10px; background: var(--hin-ink); color: var(--hin-paper); font: 650 12px/1 var(--hin-font); letter-spacing: .08em; text-transform: uppercase; }
-.hm-section--listing_search .lst-tone-available { background: var(--hin-card); color: var(--hin-ink); border: 1px solid var(--hin-ink); }
-.hm-section--listing_search .lst-tone-sold .lst-price { background: var(--hin-ink); }
-.hm-section--listing_search .lst-card:has(.lst-tone-sold, .lst-tone-muted) img { filter: grayscale(.85) contrast(.95); }
-.hm-section--listing_search .lst-card:has(.lst-tone-sold, .lst-tone-muted) .lst-price { background: var(--hin-ink); color: var(--hin-paper); }
-.hm-section--listing_search .lst-cta { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--hin-ink); border-radius: var(--hin-radius); color: var(--hin-ink); font: 600 15px/1 var(--hin-font); text-decoration: none; }
-.hm-section--listing_search .lst-cta:hover { background: var(--hin-ink); color: var(--hin-paper); }
-.hm-section--listing_search .lst-cta:focus-visible, .hm-section--listing_search .lst-name:focus-visible { outline: 2px solid var(--hin-ink); outline-offset: 2px; }
-.hm-section--listing_search .lst-pager { display: flex; flex-wrap: wrap; gap: 8px; }
-.hm-section--listing_search .lst-pager a, .hm-section--listing_search .lst-pager span { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0 12px; border: 1px solid var(--hin-ink); border-radius: var(--hin-radius); color: var(--hin-ink); text-decoration: none; }
-.hm-section--listing_search .lst-pager [aria-current="page"] { background: var(--hin-ink); color: var(--hin-paper); }
-.hm-section--listing_search .lst-none, .hm-section--listing_search .lst-hints { margin: 0; padding: 18px; border: 1px solid var(--hin-rule-2); background: var(--hin-card); color: var(--hin-ink-2); }
-.hm-section--listing_search .lst-alert { border: 2px solid var(--hin-ink); background: var(--hin-card); }
-.hm-section--listing_search .lst-alert summary { display: flex; align-items: center; min-height: 48px; padding: 0 18px; font-weight: 650; cursor: pointer; }
-.hm-section--listing_search .lst-alert summary:focus-visible { outline: 2px solid var(--hin-ink); outline-offset: -4px; }
-.hm-section--listing_search .lst-alert > :not(summary) { margin: 0; padding: 0 18px 18px; }
+/* Every rule below is scoped to [data-hin-cars] (base.html prints it on <html> only when a car exists), so a realty site keeps the listings plugin look. */
+[data-hin-cars] .hm-section--listing_search .lst-search { width: min(100% - 2 * var(--hin-pad), var(--hm-container)); margin-inline: auto; display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr); padding-block: 24px 48px; }
+[data-hin-cars] .hm-section--listing_search .lst-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px; align-content: start; padding: 18px; border: 2px solid var(--hin-ink); background: var(--hin-card); }
+[data-hin-cars] .hm-section--listing_search .lst-filter, [data-hin-cars] .hm-section--listing_search .lst-q, [data-hin-cars] .hm-section--listing_search .lst-sort { display: grid; gap: 6px; min-width: 0; font: 600 12.5px/1.3 var(--hin-font); font-stretch: 112%; letter-spacing: .09em; text-transform: uppercase; color: var(--hin-muted); }
+[data-hin-cars] .hm-section--listing_search .lst-q, [data-hin-cars] .hm-section--listing_search .lst-sort { grid-column: 1 / -1; }
+[data-hin-cars] .hm-section--listing_search .lst-form select, [data-hin-cars] .hm-section--listing_search .lst-form input:not([type="checkbox"]):not([type="radio"]) { width: 100%; min-width: 0; min-height: 48px; padding: 10px 12px; border: 1px solid var(--hin-rule-2); border-radius: var(--hin-radius); background: var(--hin-paper); color: var(--hin-ink); font: 400 16px/1.2 var(--hin-font); letter-spacing: 0; text-transform: none; }
+[data-hin-cars] .hm-section--listing_search .lst-form :focus-visible { outline: 2px solid var(--hin-ink); outline-offset: 2px; }
+[data-hin-cars] .hm-section--listing_search .lst-form button { grid-column: 1 / -1; min-height: 56px; padding: 0 20px; border: 1px solid var(--hin-accent); border-radius: var(--hin-radius); background: var(--hin-accent); color: var(--hin-on-accent); font: 650 18px/1 var(--hin-font); cursor: pointer; }
+[data-hin-cars] .hm-section--listing_search .lst-form button:hover { filter: brightness(1.12); }
+[data-hin-cars] .hm-section--listing_search .lst-count { margin: 0; font: 650 18px/1.2 var(--hin-font); font-variant-numeric: tabular-nums; }
+[data-hin-cars] .hm-section--listing_search .lst-views:not(:has(a)) { display: none; }
+[data-hin-cars] .hm-section--listing_search .lst-results { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px 24px; margin: 0; padding: 0; list-style: none; }
+[data-hin-cars] .hm-section--listing_search .lst-card { position: relative; display: grid; align-content: start; gap: 8px; min-width: 0; }
+[data-hin-cars] .hm-section--listing_search .lst-card img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; background: var(--hin-paper-2); }
+[data-hin-cars] .hm-section--listing_search .lst-price { position: absolute; inset-inline-end: 12px; top: 12px; margin: 0; padding: 8px 10px; background: var(--hin-accent); color: var(--hin-on-accent); font: 800 23px/1 var(--hin-font); font-stretch: 116%; font-variant-numeric: tabular-nums; }
+[data-hin-cars] .hm-section--listing_search .lst-name { color: var(--hin-ink); font: 650 18px/1.25 var(--hin-font); overflow-wrap: anywhere; }
+[data-hin-cars] .hm-section--listing_search .lst-place { margin: 0; color: var(--hin-muted); font-size: 14.5px; }
+[data-hin-cars] .hm-section--listing_search .lst-reduced, [data-hin-cars] .hm-section--listing_search [class^="lst-tone-"], [data-hin-cars] .hm-section--listing_search [class*=" lst-tone-"] { justify-self: start; padding: 5px 10px; background: var(--hin-ink); color: var(--hin-paper); font: 650 12px/1 var(--hin-font); letter-spacing: .08em; text-transform: uppercase; }
+[data-hin-cars] .hm-section--listing_search .lst-tone-available { background: var(--hin-card); color: var(--hin-ink); border: 1px solid var(--hin-ink); }
+[data-hin-cars] .hm-section--listing_search .lst-tone-sold .lst-price { background: var(--hin-ink); }
+[data-hin-cars] .hm-section--listing_search .lst-card:has(.lst-tone-sold, .lst-tone-muted) img { filter: grayscale(.85) contrast(.95); }
+[data-hin-cars] .hm-section--listing_search .lst-card:has(.lst-tone-sold, .lst-tone-muted) .lst-price { background: var(--hin-ink); color: var(--hin-paper); }
+[data-hin-cars] .hm-section--listing_search .lst-cta { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--hin-ink); border-radius: var(--hin-radius); color: var(--hin-ink); font: 600 15px/1 var(--hin-font); text-decoration: none; }
+[data-hin-cars] .hm-section--listing_search .lst-cta:hover { background: var(--hin-ink); color: var(--hin-paper); }
+[data-hin-cars] .hm-section--listing_search .lst-cta:focus-visible, [data-hin-cars] .hm-section--listing_search .lst-name:focus-visible { outline: 2px solid var(--hin-ink); outline-offset: 2px; }
+[data-hin-cars] .hm-section--listing_search .lst-pager { display: flex; flex-wrap: wrap; gap: 8px; }
+[data-hin-cars] .hm-section--listing_search .lst-pager a, [data-hin-cars] .hm-section--listing_search .lst-pager span { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0 12px; border: 1px solid var(--hin-ink); border-radius: var(--hin-radius); color: var(--hin-ink); text-decoration: none; }
+[data-hin-cars] .hm-section--listing_search .lst-pager [aria-current="page"] { background: var(--hin-ink); color: var(--hin-paper); }
+[data-hin-cars] .hm-section--listing_search .lst-none, [data-hin-cars] .hm-section--listing_search .lst-hints { margin: 0; padding: 18px; border: 1px solid var(--hin-rule-2); background: var(--hin-card); color: var(--hin-ink-2); }
+[data-hin-cars] .hm-section--listing_search .lst-alert { border: 2px solid var(--hin-ink); background: var(--hin-card); }
+[data-hin-cars] .hm-section--listing_search .lst-alert summary { display: flex; align-items: center; min-height: 48px; padding: 0 18px; font-weight: 650; cursor: pointer; }
+[data-hin-cars] .hm-section--listing_search .lst-alert summary:focus-visible { outline: 2px solid var(--hin-ink); outline-offset: -4px; }
+[data-hin-cars] .hm-section--listing_search .lst-alert > :not(summary) { margin: 0; padding: 0 18px 18px; }
 @media (min-width: 720px) {
-  .hm-section--listing_search .lst-results { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  [data-hin-cars] .hm-section--listing_search .lst-results { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (min-width: 1024px) {
-  .hm-section--listing_search .lst-search { grid-template-columns: 300px minmax(0, 1fr); grid-template-areas: "form count" "form results" "form pager"; column-gap: 40px; align-items: start; }
-  .hm-section--listing_search .lst-form { grid-area: form; grid-template-columns: minmax(0, 1fr); }
-  .hm-section--listing_search .lst-count { grid-area: count; }
-  .hm-section--listing_search .lst-results { grid-area: results; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .hm-section--listing_search .lst-pager { grid-area: pager; }
-  .hm-section--listing_search .lst-search > :not(.lst-form):not(.lst-count):not(.lst-results):not(.lst-pager) { grid-column: 2; }
+  [data-hin-cars] .hm-section--listing_search .lst-search { grid-template-columns: 300px minmax(0, 1fr); grid-template-areas: "form count" "form results" "form pager"; column-gap: 40px; align-items: start; }
+  [data-hin-cars] .hm-section--listing_search .lst-form { grid-area: form; grid-template-columns: minmax(0, 1fr); }
+  [data-hin-cars] .hm-section--listing_search .lst-count { grid-area: count; }
+  [data-hin-cars] .hm-section--listing_search .lst-results { grid-area: results; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  [data-hin-cars] .hm-section--listing_search .lst-pager { grid-area: pager; }
+  [data-hin-cars] .hm-section--listing_search .lst-search > :not(.lst-form):not(.lst-count):not(.lst-results):not(.lst-pager) { grid-column: 2; }
 }
 
 /* ---- finance and part exchange pages ---- */
 /* Credit block (CONC 3.5.5R): every element inside has one size and weight, the monthly
    figure and the title included. No narrower selector inside .lst-pay sets a font size. */
-.hm-section--payment_estimate .lst-pay, .hin-vdetail .lst-pay { max-width: 720px; margin: 0 0 24px; padding: 20px; border: 2px solid var(--hin-ink); background: var(--hin-card); color: var(--hin-ink); }
-.hin-body .lst-pay.lst-pay, .hin-body .lst-pay.lst-pay :is(h2, h3, h4, p, dl, dt, dd, th, td, li, strong, b, em, span, small, label, legend, a, output, button, input, select, div) { font-size: 16px; font-weight: 600; line-height: 1.4; }
-.lst-pay :is(h2, h3, h4, p, dl, dd) { margin: 0; }
-.lst-pay .lst-pay-title { margin-bottom: 12px; letter-spacing: .04em; text-transform: uppercase; }
-.lst-pay .lst-pay-example { border-top: 2px solid var(--hin-ink); font-variant-numeric: tabular-nums; }
-.lst-pay .lst-pay-example > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--hin-rule); }
-.lst-pay .lst-pay-example dd { text-align: end; overflow-wrap: anywhere; }
-.lst-pay .lst-pay-statement { margin-top: 14px; color: var(--hin-ink-2); }
-.lst-pay :focus-visible { outline: 2px solid var(--hin-ink); outline-offset: 2px; }
-.hm-section--payment_estimate { padding-block: 24px; }
+[data-hin-cars] .hm-section--payment_estimate .lst-pay, [data-hin-cars] .hin-vdetail .lst-pay { max-width: 720px; margin: 0 0 24px; padding: 20px; border: 2px solid var(--hin-ink); background: var(--hin-card); color: var(--hin-ink); }
+[data-hin-cars] .hin-body .lst-pay.lst-pay, [data-hin-cars] .hin-body .lst-pay.lst-pay :is(h2, h3, h4, p, dl, dt, dd, th, td, li, strong, b, em, span, small, label, legend, a, output, button, input, select, div) { font-size: 16px; font-weight: 600; line-height: 1.4; }
+[data-hin-cars] .lst-pay :is(h2, h3, h4, p, dl, dd) { margin: 0; }
+[data-hin-cars] .lst-pay .lst-pay-title { margin-bottom: 12px; letter-spacing: .04em; text-transform: uppercase; }
+[data-hin-cars] .lst-pay .lst-pay-example { border-top: 2px solid var(--hin-ink); font-variant-numeric: tabular-nums; }
+[data-hin-cars] .lst-pay .lst-pay-example > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--hin-rule); }
+[data-hin-cars] .lst-pay .lst-pay-example dd { text-align: end; overflow-wrap: anywhere; }
+[data-hin-cars] .lst-pay .lst-pay-statement { margin-top: 14px; color: var(--hin-ink-2); }
+[data-hin-cars] .lst-pay :focus-visible { outline: 2px solid var(--hin-ink); outline-offset: 2px; }
+[data-hin-cars] .hm-section--payment_estimate { padding-block: 24px; }
 
 /* forms of the finance and part exchange pages */
 .hm-form[action="/forms/listing-finance/submit"], .hm-form[action="/forms/listing-part-exchange/submit"] { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; max-width: 720px; padding: 20px; border: 2px solid var(--hin-ink); background: var(--hin-card); }
@@ -218,7 +219,7 @@
 .hm-form[action="/forms/listing-part-exchange/submit"] .hm-form__field--file .hm-form__label { font-size: 14px; font-weight: 600; overflow-wrap: anywhere; }
 
 /* ---- footer credit statement (section credit_statement, printed by the listings plugin) ---- */
-.hin-footer .lst-credit, .hin-footer [class^="lst-credit"] { max-width: 80ch; margin: 16px 0 0; color: #b5afa3; font-size: 13px; line-height: 1.5; }
-.hin-footer .lst-credit a, .hin-footer [class^="lst-credit"] a { color: #efebe3; }
-.hm-section--payment_estimate .lst-pay { width: min(100% - 2 * var(--hin-pad), 720px); margin-inline: auto; }
-.hin-vdetail .hm-section--payment_estimate .lst-pay, .hin-vdetail .lst-pay { width: auto; max-width: none; margin-inline: 0; }
+[data-hin-cars] .hin-footer .lst-credit, [data-hin-cars] .hin-footer [class^="lst-credit"] { max-width: 80ch; margin: 16px 0 0; color: #b5afa3; font-size: 13px; line-height: 1.5; }
+[data-hin-cars] .hin-footer .lst-credit a, [data-hin-cars] .hin-footer [class^="lst-credit"] a { color: #efebe3; }
+[data-hin-cars] .hm-section--payment_estimate .lst-pay { width: min(100% - 2 * var(--hin-pad), 720px); margin-inline: auto; }
+[data-hin-cars] .hin-vdetail .hm-section--payment_estimate .lst-pay, [data-hin-cars] .hin-vdetail .lst-pay { width: auto; max-width: none; margin-inline: 0; }

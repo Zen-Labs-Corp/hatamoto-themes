@@ -1,3 +1,4 @@
-{{define "scripts"}}{{if .JSHref}}<script src="{{.JSHref}}" defer></script>
-{{end}}{{if attrValues "listing" "make" 1}}<script src="/theme/assets/js/hinata-dealer.js" defer></script>
+{{/* dot: dict "Root" <layout root> "Cars" <attrValues "listing" "make" 1, computed once in base.html, also printed there as data-hin-cars on <html>> */}}
+{{define "scripts"}}{{if .Root.JSHref}}<script src="{{.Root.JSHref}}" defer></script>
+{{end}}{{if .Cars}}<script src="/theme/assets/js/hinata-dealer.js" defer></script>
 {{end}}{{end}}
