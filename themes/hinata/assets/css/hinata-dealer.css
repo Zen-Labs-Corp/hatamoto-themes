@@ -1,0 +1,12 @@
+/* Hinata dealer pieces: vehicle cards, facts, spec table, contact bar, search
+   card, enquiry tabs, and the listings blocks of dealer pages. Loads first in
+   the bundle (bytewise name order), before hinata-listing.css and hinata.css:
+   a rule that must beat an existing one needs higher specificity, never
+   !important. New classes only. Colour, type and corner values come from the
+   --hin-* tokens set in hinata.css. */
+
+/* ---- accent text: dark (setting accent_text) ---- */
+:root[data-hin-accent-text="dark"] { --hin-on-accent: #121314; }
+:root[data-hin-accent-text="dark"][data-theme="dark"] { --hin-accent: var(--hm-primary); --hin-on-accent: #121314; }
+[data-hin-accent-text="dark"] .hin-body a:not(.hin-btn):not(.hm-btn) { color: var(--hin-ink); }
+[data-hin-accent-text="dark"] .hin-body :focus-visible { outline-color: var(--hin-ink); }
