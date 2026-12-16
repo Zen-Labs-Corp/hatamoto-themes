@@ -67,13 +67,17 @@
 .hin-spec th { width: 40%; color: var(--hin-ink-2); font-weight: 600; }
 .hin-spec td { color: var(--hin-ink); }
 
+/* ---- sticky header and phone bar: anchors and focused fields stay clear of both ---- */
+[data-hin-cars] { scroll-padding-top: 136px; }
+
 /* ---- phone contact bar ---- */
 .hin-cbar { display: none; }
 @media (max-width: 1023px) {
   .hin-cbar { position: fixed; inset-inline: 0; bottom: 0; z-index: 20; display: flex; gap: 8px; padding: 10px var(--hin-pad) calc(10px + env(safe-area-inset-bottom)); border-top: 1.5px solid var(--hin-ink); background: var(--hin-paper); }
   .hin-cbar .hin-btn { flex: 1 1 auto; min-width: 0; min-height: 44px; padding: 0 10px; }
   .hin-cbar .hin-btn--primary { flex: 2 1 0; }
-  .hin-body:has(.hin-cbar) { padding-bottom: 76px; }
+  .hin-body:has(.hin-cbar) { padding-bottom: calc(68px + env(safe-area-inset-bottom)); }
+  html:has(.hin-cbar) { scroll-padding-bottom: calc(80px + env(safe-area-inset-bottom)); }
 }
 
 /* ---- vehicle enquiry card: kind tabs ---- */

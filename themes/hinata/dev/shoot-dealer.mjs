@@ -150,6 +150,23 @@ for (const mode of ['light', 'dark']) {
   const wa = await page.locator('.hin-cbar a[href^="https://wa.me/"]').count();
   if (noPhone && bar) problems.push('phone bar: present with no phone');
   if (!noPhone && !(tel && wa)) problems.push(`phone bar: tel ${tel}, WhatsApp ${wa}`);
+  if (!noPhone && wa) {
+    const href = await page.locator('.hin-cbar a[href^="https://wa.me/"]').first().getAttribute('href');
+    if (href !== 'https://wa.me/441134960123') problems.push(`phone bar: WhatsApp link ${href}`);
+  }
+  if (bar) {
+    // the page ends clear of the fixed bar, and anchors clear of the sticky header
+    const m = await page.evaluate(() => ({
+      bar: document.querySelector('.hin-cbar').offsetHeight,
+      pad: parseFloat(getComputedStyle(document.body).paddingBottom),
+      sb: parseFloat(getComputedStyle(document.documentElement).scrollPaddingBottom) || 0,
+      st: parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0,
+      head: document.querySelector('.hin-header').offsetHeight,
+    }));
+    if (m.pad < m.bar) problems.push(`phone bar: body padding ${m.pad} is below the bar height ${m.bar}`);
+    if (m.sb < m.bar) problems.push(`phone bar: scroll-padding-bottom ${m.sb} is below the bar height ${m.bar}`);
+    if (m.st < m.head) problems.push(`phone bar: scroll-padding-top ${m.st} is below the header height ${m.head}`);
+  }
   await ctx.close();
 }
 

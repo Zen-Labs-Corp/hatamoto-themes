@@ -44,6 +44,8 @@ home.sections.splice(
 
 s.site.colour = '#f2c200';
 s.theme_settings = { ...(s.theme_settings || {}), hinata: { accent_text: 'dark', listing_archive_url: '/used-cars' } };
+// the shoot script checks wa.me drops the trunk zero and the punctuation
+if (!noPhone) s.business.contact_points[0].phone = '+44 (0)113 496.0123';
 if (noPhone) {
   delete s.business;
   delete s.site.phone;
