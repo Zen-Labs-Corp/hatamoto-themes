@@ -37,3 +37,17 @@
 .hin-facts.hin-facts--vehicle span { padding: 10px 12px 10px 0; margin-inline-end: 12px; border-inline-end: 1px solid var(--hin-rule); }
 .hin-facts.hin-facts--vehicle span + span::before { content: none; }
 .hin-facts.hin-facts--vehicle span:last-child { margin-inline-end: 0; border-inline-end: 0; }
+
+/* ---- vehicle card ---- */
+.hin-vcard .hin-card__ph { aspect-ratio: 3 / 2; }
+.hin-wsc { position: absolute; inset-inline-end: 12px; bottom: 12px; z-index: 2; margin: 0; padding: 8px 10px 7px; background: var(--hin-accent); color: var(--hin-on-accent); text-align: end; box-shadow: 0 1px 0 rgba(0, 0, 0, .25); }
+.hin-wsc:empty { display: none; }
+.hin-wsc b { display: block; font: 800 23px/1 var(--hin-font); font-stretch: 116%; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+.hin-wsc span { display: block; margin-top: 4px; font: 650 10.5px/1.2 var(--hin-font); font-stretch: 116%; letter-spacing: .1em; text-transform: uppercase; }
+.hin-vcard--sold .hin-wsc { background: var(--hin-ink); color: var(--hin-paper); }
+.hin-vcard--sold .hin-card__ph img { filter: grayscale(.85) contrast(.95); }
+.hin-slip.hin-slip--paper { background: #fff; color: #121314; }
+:root[data-theme="dark"] .hin-slip.hin-slip--paper { background: var(--hin-card); color: var(--hin-ink); }
+.hin-vcard .hin-card__title { margin: 0; font: 650 18px/1.25 var(--hin-font); font-stretch: 100%; letter-spacing: -.005em; }
+.hin-vcard__note { margin: 0; color: var(--hin-muted); font-size: 14.5px; }
+.hin-vcard .hin-card__count { inset-block-start: 10px; inset-block-end: auto; }
