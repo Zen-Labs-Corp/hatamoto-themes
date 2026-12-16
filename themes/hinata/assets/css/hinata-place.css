@@ -110,3 +110,9 @@
 [data-hin-places] :is(.hm-section--placed_entries, .hm-section--latest_reviews, .hm-section--listing_search) :is(ol, ul) { margin: 0; padding: 0; list-style: none; }
 [data-hin-places] :is(.hm-section--placed_entries, .hm-section--latest_reviews, .hm-section--listing_search) :is(ol, ul) > li { padding: 16px 0; border-bottom: 1px solid var(--hin-rule); }
 [data-hin-places] :is(.hm-section--placed_entries, .hm-section--latest_reviews, .hm-section--listing_search) :is(ol, ul) > li a { color: var(--hin-ink); }
+/* place gallery: the mockup's mosaic, one large image and two stacked thumbs, no empty column */
+@media (min-width: 720px) {
+  .hin-place .hin-gal__all { grid-template-columns: 2fr 1fr; }
+  .hin-place .hin-gal__all li:nth-child(n+4) { display: none; }
+  .hin-place .hin-gal__all li:nth-child(2):last-child { grid-row: span 2; }
+}
