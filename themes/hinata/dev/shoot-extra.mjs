@@ -5,7 +5,8 @@
 // Writes <outdir>/<name>-dark-<width>.png and <name>-nojs-<width>.png at 1440
 // and 390 wide. Fails on a console error, a wrong status, a page that is not
 // dark, horizontal overflow, or (scripts off) a missing gallery list, contact
-// link or search form.
+// link or search form. Also: the realty layout still asks for the mortgage estimate (no
+// "disclosure"), one h1 per page, and the 404 copy has no "home" or "homes" (homepage is fine).
 import { createRequire } from 'node:module';
 import { readFileSync, mkdirSync } from 'node:fs';
 
@@ -45,6 +46,19 @@ for (const shot of shots) {
       console.log('ok  ', where);
       await ctx.close();
     }
+  }
+}
+// realty keeps the mortgage estimate: the realty layout dispatches payment_estimate without "disclosure"
+const realty = readFileSync(new URL('../layouts/single-listing.html', import.meta.url), 'utf8');
+if (!/"Type" "payment_estimate" "Content" \(dict "entry" \.ID\)/.test(realty) || /disclosure/.test(realty)) problems.push('realty payment_estimate dispatch changed');
+// one h1 per page, neutral 404 copy
+for (const shot of shots) {
+  const html = await (await fetch(BASE + shot.path)).text();
+  const n = (html.match(/<h1[\s>]/g) || []).length;
+  if (n !== 1) problems.push(`${shot.name}: ${n} h1`);
+  if (shot.status === 404) {
+    const m = html.match(/<section class="hin-wrap hin-error">[\s\S]*?<\/section>/);
+    if (!m || /\bhomes?\b/i.test(m[0])) problems.push('404 copy says home(s)');
   }
 }
 await browser.close();

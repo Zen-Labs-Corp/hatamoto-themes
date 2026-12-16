@@ -7,7 +7,10 @@
 // Light and dark, 1440 and 390 wide. Fails on console errors and on horizontal overflow at 390.
 // Also checks: the test drive fields and the home search with scripts off, no VIN or hidden
 // registration in any page, the phone bar (absent with --no-phone), and one font size and
-// weight inside the credit block.
+// weight inside the credit block. Also: in-page links point at filled elements and no test drive
+// link without the form, no mortgage estimate on a car, one h1 per page (the kit-shaped /terms
+// gets its h1 from the first content headline), empty bands hidden, the stock count equals the
+// grid, and a 404 with no "home" in its copy.
 import { createRequire } from 'node:module';
 import { readFileSync, mkdirSync } from 'node:fs';
 
@@ -40,7 +43,7 @@ const cases = {
   finance: ['/finance', 'main', 'append'],
   px: ['/part-exchange', 'main', 'append'],
   credit: ['/', '.hin-footer__legal', 'before'],
-  enquiry: [CAR, '#hin-enquiry-form', 'replace'],
+  enquiry: [CAR, '.hin-venq__who', 'after'],
 };
 
 const browser = await chromium.launch({ executablePath: process.env.CHROME || '/usr/bin/google-chrome', args: ['--no-sandbox'] });
@@ -59,6 +62,11 @@ async function open(ctx, where, id) {
       const el = document.querySelector(host);
       if (!t || !el) return false;
       const out = t.innerHTML.replaceAll('/media/photo.jpg', photo);
+      // the fragment brings its own root id: replace a page element of that id (the form once core loads it)
+      const tmp = document.createElement('div');
+      tmp.innerHTML = out;
+      const rid = tmp.firstElementChild && tmp.firstElementChild.id;
+      if (rid) document.getElementById(rid)?.remove();
       if (mode === 'replace') el.innerHTML = out;
       else el.insertAdjacentHTML({ append: 'beforeend', after: 'afterend', before: 'beforebegin' }[mode], out);
       return true;
@@ -219,6 +227,81 @@ for (const mode of ['light', 'dark']) {
   await page.goto(BASE + CAR);
   await page.evaluate(() => document.querySelector('main').insertAdjacentHTML('afterbegin', '<article class="hin-detail"><nav class="hin-crumbs" id="probe"><a href="/properties">All homes</a></nav></article>'));
   if (await page.locator('#probe').isVisible()) problems.push('realty crumb to /properties is visible on a car site');
+  await page.close();
+}
+
+// In-page links (ISC-1, ISC-3): each targets an existing, filled element that is not its own ancestor;
+// without the enquiry form there is no Book a test drive link.
+for (const name of ['car-available', 'car-reserved']) {
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  await page.goto(BASE + shotPath(name));
+  const bad = await page.evaluate(() => {
+    const out = [];
+    for (const a of document.querySelectorAll('main a[href^="#"]')) {
+      const id = a.getAttribute('href').slice(1);
+      const t = id && document.getElementById(id);
+      if (!t) out.push(`${a.getAttribute('href')} has no target`);
+      else if (a.closest('#' + CSS.escape(id))) out.push(`${a.getAttribute('href')} targets its own ancestor`);
+      else if (!t.children.length && !t.textContent.trim()) out.push(`${a.getAttribute('href')} targets an empty element`);
+    }
+    const drive = [...document.querySelectorAll('a')].some((a) => a.textContent.trim() === 'Book a test drive');
+    if (drive && !document.getElementById('hin-enquiry-form')) out.push('Book a test drive link without #hin-enquiry-form');
+    if (document.querySelector('#hin-enquiry-form:empty')) out.push('empty #hin-enquiry-form');
+    return out;
+  });
+  for (const b of bad) problems.push(`${name}: ${b}`);
+  await page.close();
+}
+
+// Payment estimate (ISC-4, ISC-5): the car partial asks for full mode, the realty layout does not.
+{
+  const dispatch = (f) => (readFileSync(new URL(f, import.meta.url), 'utf8').match(/"section-dispatch" dict "Type" "payment_estimate"[^}]*\}/) || [''])[0];
+  if (!/"disclosure" "full"/.test(dispatch('../partials/listing-vehicle.html'))) problems.push('car payment_estimate dispatch has no "disclosure" "full"');
+  if (/disclosure/.test(dispatch('../layouts/single-listing.html'))) problems.push('realty payment_estimate dispatch has a disclosure');
+  for (const name of ['car-available', 'car-reserved']) {
+    const html = await (await fetch(BASE + shotPath(name))).text();
+    const mortgage = (html.match(/class="[^"]*\blst-pay\b(?![-\w])[^"]*"/g) || []).filter((c) => !/lst-credit/.test(c));
+    if (mortgage.length) problems.push(`${name}: a payment estimate that is not the credit example is printed`);
+  }
+}
+
+// One h1 per page (ISC-6, ISC-7), also on the kit-shaped /terms page.
+{
+  const paths = ['/', ...seed.pages.filter((p) => !p.home).map((p) => `/${p.slug}`), ...seed.entries.listing.map((e) => `/used-cars/${e.slug}`)];
+  for (const p of paths) {
+    const html = await (await fetch(BASE + p)).text();
+    const n = (html.match(/<h1[\s>]/g) || []).length;
+    if (n !== 1) problems.push(`${p}: ${n} h1`);
+  }
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  await page.goto(BASE + '/terms');
+  if ((await page.locator('h1').first().innerText()) !== 'Terms') problems.push('/terms: h1 is not "Terms"');
+  if (await page.locator('.hin-pagetitle + .hm-section--content .hm-content__headline').first().isVisible()) problems.push('/terms: the content headline is still visible under the h1');
+  await page.close();
+}
+
+// Empty bands (ISC-8, ISC-9), stock count (ISC-10).
+{
+  const html = await (await fetch(BASE + '/')).text();
+  if (html.includes('hin-proof')) problems.push('home: an empty reviews band prints .hin-proof');
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  await page.goto(BASE + '/');
+  const shown = (sel) => page.locator(sel).first().evaluate((e) => getComputedStyle(e).display);
+  if (await page.locator('.hm-section--reviews_band').count() && (await shown('.hm-section--reviews_band')) !== 'none') problems.push('home: empty reviews_band wrapper is displayed');
+  await page.evaluate(() => document.querySelector('main').insertAdjacentHTML('beforeend', '<section class="hm-section hm-section--reviews" id="probe-empty"></section>'));
+  if ((await shown('#probe-empty')) !== 'none') problems.push('an element-less section is displayed');
+  const expected = seed.entries.listing.filter((e) => !['sold', 'let', 'withdrawn'].includes(e.attributes.status)).length;
+  const text = await page.locator('main').innerText();
+  if (!new RegExp(`\\b${expected} cars? in stock`, "i").test(text)) problems.push(`home: stock pill does not say ${expected} cars in stock`);
+  await page.close();
+}
+
+// 404 copy (ISC-11): no "home" or "homes" (homepage is fine).
+{
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  await page.goto(BASE + '/no-such-page');
+  const copy = await page.locator('.hin-error').innerText();
+  if (/\bhomes?\b/i.test(copy)) problems.push(`404 copy says home(s): ${copy.replace(/\s+/g, ' ')}`);
   await page.close();
 }
 

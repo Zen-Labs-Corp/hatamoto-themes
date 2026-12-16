@@ -1,6 +1,7 @@
 // Dev only. Writes a dealer seed for hinata from site-types/dealer/seed.json.
 // Usage: node themes/hinata/dev/dealer-seed.mjs [--no-phone]
 // Then: DEV_SITE_SEED=build/dev/hinata-dealer-seed.json scripts/dev-site.sh dealer themes/hinata --serve
+// It also turns /terms into a kit-shaped page (first block a content headline, no hero) and adds an empty reviews band to the home.
 // Output goes under build/ only; the site type and the realty dev seed are never touched.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 
@@ -36,6 +37,16 @@ home.sections.splice(
     },
   },
 );
+
+// kit-shaped page: the title is the first content block (no hero), as the dealer kit ships its pages
+const terms = s.pages.find((p) => p.slug === 'terms');
+if (!terms) throw new Error('dealer seed has no terms page');
+terms.sections = [
+  { id: 'kit-title', type: 'content', content: { headline: terms.name, body: '<p>The terms for using this website and buying from us.</p>' } },
+  ...terms.sections.filter((x) => x.type !== 'hero'),
+];
+// a reviews band with nothing in it must print nothing
+home.sections.push({ id: 'proof-empty', type: 'reviews_band', content: {} });
 
 s.site.colour = '#f2c200';
 s.theme_settings = { ...(s.theme_settings || {}), hinata: { accent_text: 'dark', listing_archive_url: '/used-cars' } };
