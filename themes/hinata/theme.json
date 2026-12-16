@@ -41,12 +41,23 @@
       "listing_variant": {
         "type": "string",
         "title": "Listing layout",
-        "description": "Which facts a listing shows. Auto picks from the fields the entry has.",
+        "description": "Which facts a listing shows. Auto picks from the fields the entry has: home fields give the home layout, make and mileage the vehicle layout.",
         "enum": [
           "auto",
-          "home"
+          "home",
+          "vehicle"
         ],
         "default": "auto"
+      },
+      "accent_text": {
+        "type": "string",
+        "title": "Text on the accent colour",
+        "description": "Dark suits a bright accent such as yellow: text on accent fills, links and focus rings turn dark, and dark mode keeps the accent as set.",
+        "enum": [
+          "light",
+          "dark"
+        ],
+        "default": "light"
       },
       "currency_symbol": {
         "type": "string",

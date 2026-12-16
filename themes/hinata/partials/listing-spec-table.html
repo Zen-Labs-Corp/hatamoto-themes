@@ -1,0 +1,25 @@
+{{/* dot: the attrs map of a vehicle listing. Prints the full specification as a two column table with row headers. Never prints vin; prints the registration only when show_registration is true. */}}
+{{define "hin-listing-spec-table"}}{{$a := .}}<table class="hin-spec">
+<caption class="hin-sr">Specification</caption><tbody>
+{{with $a.make}}<tr><th scope="row">Make</th><td>{{.}}</td></tr>{{end}}
+{{with $a.model}}<tr><th scope="row">Model</th><td>{{.}}</td></tr>{{end}}
+{{with $a.variant}}<tr><th scope="row">Variant</th><td>{{.}}</td></tr>{{end}}
+{{with $a.year}}<tr><th scope="row">Year</th><td>{{.}}</td></tr>{{end}}
+{{with $a.body}}<tr><th scope="row">Body</th><td>{{template "hin-vlabel" .}}</td></tr>{{end}}
+{{with $a.colour}}<tr><th scope="row">Colour</th><td>{{.}}</td></tr>{{end}}
+{{with $a.doors}}<tr><th scope="row">Doors</th><td>{{.}}</td></tr>{{end}}
+{{with $a.seats}}<tr><th scope="row">Seats</th><td>{{.}}</td></tr>{{end}}
+{{if or $a.engine_cc $a.power_bhp}}<tr><th scope="row">Engine</th><td>{{with $a.engine_cc}}{{template "hin-amount" .}} cc{{end}}{{if and $a.engine_cc $a.power_bhp}} / {{end}}{{with $a.power_bhp}}{{.}} bhp{{end}}</td></tr>{{end}}
+{{with $a.fuel}}<tr><th scope="row">Fuel</th><td>{{template "hin-vlabel" .}}</td></tr>{{end}}
+{{with $a.gearbox}}<tr><th scope="row">Gearbox</th><td>{{template "hin-vlabel" .}}</td></tr>{{end}}
+{{with $a.mileage}}{{with .value}}<tr><th scope="row">Mileage</th><td>{{template "hin-amount" .}} {{if eq (printf "%v" $a.mileage.unit) "KMT"}}km{{else}}miles{{end}}</td></tr>{{end}}{{end}}
+{{with $a.owners}}<tr><th scope="row">Previous owners</th><td>{{.}}</td></tr>{{end}}
+{{with $a.previous_use}}<tr><th scope="row">Previous use</th><td>{{template "hin-vlabel" .}}</td></tr>{{end}}
+{{with $a.mot_expiry}}<tr><th scope="row">MOT expires</th><td>{{formatDate . "2 January 2006"}}</td></tr>{{end}}
+{{with $a.service_history}}<tr><th scope="row">Service history</th><td>{{template "hin-vlabel" .}}</td></tr>{{end}}
+{{$co2 := printf "%v" $a.co2}}{{if ne $co2 "<nil>"}}<tr><th scope="row">CO2</th><td>{{$co2}} g/km</td></tr>{{end}}
+{{with $a.tax_band}}<tr><th scope="row">Road tax</th><td>{{.}}</td></tr>{{end}}
+{{$lez := printf "%v" $a.emissions_zone_ok}}{{if eq $lez "true"}}<tr><th scope="row">Emissions zones</th><td>Meets low emission zone rules</td></tr>{{else if eq $lez "false"}}<tr><th scope="row">Emissions zones</th><td>Does not meet low emission zone rules</td></tr>{{end}}
+{{with $a.warranty_months}}<tr><th scope="row">Warranty</th><td>{{.}} months</td></tr>{{end}}
+{{if eq (printf "%v" $a.show_registration) "true"}}{{with $a.registration}}<tr><th scope="row">Registration</th><td>{{.}}</td></tr>{{end}}{{end}}
+</tbody></table>{{end}}

@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+- A vehicle variant for used car dealers: a car listing shows a card with a windscreen price, a key facts ledger and a specification table, chosen by the make and mileage fields (or the Listing layout setting); homes look the same as before.
+- A car page with a gallery, status, a test drive and enquiry card that switches between Ask a question and Book a test drive, similar cars, and a phone bar with Call and WhatsApp.
+- The search hero can be a car search: make, model, maximum price and maximum mileage, a count of cars in stock and quick filter chips. A small script narrows the models to the chosen make and loads only on sites with cars.
+- Used cars, recently sold, finance and part exchange pages are styled, including the credit example (one size for every item) and a number plate registration field.
+- New setting Text on the accent colour for bright accents such as yellow.
+- A footer slot for a credit statement that appears when the listings plugin provides it.
+
 ## 0.1.0
 
 - First version: a paper-and-ink listings theme with a realty variant, in light and dark.

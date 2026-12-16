@@ -1,0 +1,12 @@
+{{/* dot: dict "Item" <RelatedItem> "Cur" <currency symbol> "Variant" <listing_variant setting>. The card of one car; the realty card is listing-card.html. */}}
+{{define "hin-listing-card-vehicle"}}{{$it := .Item}}{{$a := $it.Attrs}}{{$st := printf "%v" $a.status}}{{$img := $it.Image}}{{if not $img}}{{with $a.gallery}}{{$img = index . 0}}{{end}}{{end}}{{$src := ""}}{{with $img}}{{$src = imgsrc .}}{{end}}{{$n := 0}}{{with $a.gallery}}{{$n = len .}}{{end}}{{$mi := ""}}{{$mu := "mi"}}{{with $a.mileage}}{{with .value}}{{$mi = printf "%v" .}}{{end}}{{if eq (printf "%v" .unit) "KMT"}}{{$mu = "km"}}{{end}}{{end}}<article class="hin-card hin-vcard{{if eq $st "sold"}} hin-vcard--sold{{end}}">
+<div class="hin-card__ph{{if not $src}} hin-card__ph--none{{end}}">{{with $src}}<img src="{{.}}" alt="" loading="lazy" width="600" height="400">{{else}}<span>Photo to come</span>{{end}}{{template "hin-vslip" $a}}{{if gt $n 1}}<span class="hin-card__count">{{$n}} photos</span>{{end}}
+<p class="hin-wsc">{{if eq $st "sold"}}<b>Sold</b>{{else}}{{with $a.price}}<b>{{$.Cur}}{{template "hin-amount" .}}</b>{{end}}{{with $mi}}<span>{{template "hin-amount" .}} {{$mu}}</span>{{end}}{{end}}</p></div>
+<div class="hin-card__body">
+<h3 class="hin-card__title"><a href="{{$it.URL}}">{{$it.Title}}</a></h3>
+{{with $a.price_note}}<p class="hin-vcard__note">{{.}}</p>{{end}}
+{{template "hin-listing-facts" dict "A" $a "Mode" "line" "Variant" "vehicle" "Cur" .Cur}}</div>
+</article>{{end}}
+
+{{/* dot: the attrs map of a car. Prints the slip: Reserved, Sold, Price reduced or Featured. Sold cars never say Price reduced. */}}
+{{define "hin-vslip"}}{{$s := printf "%v" .status}}{{if eq $s "reserved"}}<span class="hin-slip hin-slip--paper">Reserved</span>{{else if eq $s "sold"}}<span class="hin-slip">Sold</span>{{else}}{{$t := ""}}{{if hasPrefix (printf "%v" .price_note) "Reduced"}}{{$t = "Price reduced"}}{{end}}{{range .key_features}}{{if hasPrefix (printf "%v" .) "Reduced"}}{{$t = "Price reduced"}}{{end}}{{end}}{{if and (not $t) (eq (printf "%v" .featured) "true")}}{{$t = "Featured"}}{{end}}{{with $t}}<span class="hin-slip">{{.}}</span>{{end}}{{end}}{{end}}

@@ -1,0 +1,29 @@
+{{/* dot: the layout root of a vehicle listing (single-listing.html calls this when the entry is a car). Reads .Entity, .Attrs, .Forms, .Settings.listing_archive_url and .Settings.enquiry_form. */}}
+{{define "hin-listing-vehicle"}}{{$e := .Entity}}{{$a := .Attrs}}{{$cur := default "£" .Settings.currency_symbol}}{{$title := .Page.Name}}{{with $e}}{{$title = .Title}}{{end}}{{$feat := ""}}{{with $e}}{{with .Image}}{{$feat = .}}{{end}}{{end}}{{$fs := ""}}{{with $feat}}{{$fs = imgsrc .}}{{end}}{{$total := 0}}{{with $fs}}{{$total = 1}}{{end}}{{range $a.gallery}}{{with imgsrc .}}{{if ne . $fs}}{{$total = add $total 1}}{{end}}{{end}}{{end}}{{$has := (index .Forms (default "listing-enquiry" .Settings.enquiry_form)).Slug}}{{$arch := default "/properties" .Settings.listing_archive_url}}{{if eq $arch "/properties"}}{{$arch = "/used-cars"}}{{end}}{{$st := printf "%v" $a.status}}{{$sold := eq $st "sold"}}
+<article class="hin-wrap hin-detail hin-vdetail">
+<nav class="hin-crumbs" aria-label="Breadcrumb"><a href="{{$arch}}">Used cars</a>{{with $a.make}} / <a href="{{$arch}}?f1={{.}}">{{.}}</a>{{end}}{{with $a.model}} / <span>{{.}}</span>{{end}}</nav>
+{{if gt $total 0}}<div class="hin-gal"><ul class="hin-gal__all">
+{{$i := 0}}{{with $fs}}{{$i = 1}}<li><img src="{{.}}" alt="{{$title}}" width="1200" height="800"></li>
+{{end}}{{range $a.gallery}}{{with imgsrc .}}{{if ne . $fs}}{{$i = add $i 1}}<li><img src="{{.}}" alt="Photo {{$i}} of {{$total}}" loading="lazy" width="600" height="400"></li>
+{{end}}{{end}}{{end}}</ul></div>
+{{end}}<header class="hin-titleblock">{{template "hin-vslip" $a}}<h1>{{$title}}</h1>
+{{with $a.variant}}<p class="hin-vsub">{{.}}</p>
+{{end}}{{template "hin-listing-price" dict "A" $a "Cur" $cur "Big" true}}{{with $a.price_note}}<p class="hin-vcard__note">{{.}}</p>{{end}}
+<p class="hin-pill hin-pill--{{if eq $st "reserved"}}reserved{{else if $sold}}sold{{else}}available{{end}}">{{if eq $st "reserved"}}Reserved{{else if $sold}}Sold{{else}}Available{{end}}</p></header>
+{{template "hin-listing-facts" dict "A" $a "Mode" "ledger" "Variant" "vehicle" "Cur" $cur}}
+{{if not $sold}}{{with $e}}{{template "section-dispatch" dict "Type" "payment_estimate" "Content" (dict "entry" .ID)}}{{end}}{{end}}
+<div class="hin-detail__grid"><div class="hin-detail__main">
+<h2>Specification</h2>
+{{template "hin-listing-spec-table" $a}}
+{{with $a.key_features}}<h2>Features</h2>
+<ul class="hin-feats">{{range .}}<li>{{.}}</li>{{end}}</ul>
+{{end}}<h2>Description</h2>
+{{template "page-body" .}}
+{{with $a.video_url}}<p class="hin-links"><a href="{{safeHref .}}">Watch the walk-around video</a></p>
+{{end}}{{if not $sold}}<div class="hin-vbox"><p><b>Got a car to trade in?</b> Get a price before you visit.</p><a class="hin-btn" href="/part-exchange">Value my part exchange</a></div>
+{{end}}</div>
+{{if $sold}}<aside class="hin-enquiry hin-venq"><h2 class="hin-enquiry__h">This car has been sold</h2><p class="hin-enquiry__acts"><a class="hin-btn hin-btn--primary" href="{{$arch}}{{with $a.body}}?type={{.}}{{end}}">See similar cars</a></p></aside>{{else}}{{template "hin-listing-enquiry-vehicle" .}}{{end}}</div>
+{{with $a.body}}{{with $e}}{{$sim := query (dict "schema" "listing" "attr" "body" "eq" $a.body "limit" 8)}}{{with $sim}}{{if .Items}}<section class="hin-sec" aria-labelledby="hin-similar-h"><h2 id="hin-similar-h">Similar cars</h2>
+<div class="hin-grid hin-vrail">{{$n := 0}}{{range .Items}}{{if and (lt $n 4) (ne .URL $e.URL) (ne (printf "%v" .Attrs.status) "sold")}}{{$n = add $n 1}}{{template "hin-listing-card" (dict "Item" . "Cur" $cur "Variant" "vehicle")}}{{end}}{{end}}</div></section>
+{{end}}{{end}}{{end}}{{end}}</article>
+{{template "hin-listing-contact-bar" dict "Root" . "Form" $has "Drive" (not $sold)}}{{end}}

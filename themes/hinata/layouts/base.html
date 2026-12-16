@@ -1,5 +1,5 @@
-<!doctype html>
-<html lang="{{default "en" .Site.Language}}" data-hm-contract="1"{{if .Preview}} data-hm-preview="true"{{end}} data-hin-mode="{{default "light" .Settings.color_mode}}" data-hin-density="{{default "comfortable" .Settings.density}}">
+{{$cars := attrValues "listing" "make" 1}}<!doctype html>
+<html lang="{{default "en" .Site.Language}}" data-hm-contract="1"{{if .Preview}} data-hm-preview="true"{{end}} data-hin-mode="{{default "light" .Settings.color_mode}}" data-hin-density="{{default "comfortable" .Settings.density}}"{{if eq (printf "%v" .Settings.accent_text) "dark"}} data-hin-accent-text="dark"{{end}}{{if $cars}} data-hin-cars{{end}}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -15,6 +15,6 @@
 {{template "content" .}}
 </main>
 {{template "footer" .}}
-{{template "scripts" .}}
+{{template "scripts" dict "Root" . "Cars" $cars}}
 {{template "plugin-body" .}}</body>
 </html>

@@ -1,3 +1,3 @@
 {{/* dot: dict "A" <attrs map> "Mode" "line"|"ledger" "Variant" <listing_variant setting> "Cur" <currency symbol>
    Variant partials are named listing-facts-<variant>.html and define "hin-listing-facts-<variant>". */}}
-{{define "hin-listing-facts"}}{{$v := printf "%v" .Variant}}{{if or (eq $v "") (eq $v "auto") (eq $v "<nil>")}}{{$v = "generic"}}{{with .A}}{{if or .bedrooms .tenure .property_type .energy_rating}}{{$v = "home"}}{{end}}{{end}}{{end}}{{if eq $v "home"}}{{template "hin-listing-facts-home" .}}{{end}}{{end}}
+{{define "hin-listing-facts"}}{{$v := printf "%v" .Variant}}{{if or (eq $v "") (eq $v "auto") (eq $v "<nil>")}}{{$v = "generic"}}{{with .A}}{{if or .bedrooms .tenure .property_type .energy_rating}}{{$v = "home"}}{{else if and .make .mileage}}{{$v = "vehicle"}}{{end}}{{end}}{{end}}{{if eq $v "home"}}{{template "hin-listing-facts-home" .}}{{else if eq $v "vehicle"}}{{template "hin-listing-facts-vehicle" .}}{{end}}{{end}}

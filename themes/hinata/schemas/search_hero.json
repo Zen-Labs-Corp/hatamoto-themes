@@ -1,5 +1,5 @@
 {
-  "x-hm-section": {"title": "Search hero", "description": "The page heading with a Buy or Rent search over the listing archive, a photo beside it. Use it once per page: it prints the page's h1", "example": {"headline": "Homes around the estuary", "lede": "Search homes to buy and rent.", "action": "/properties"}},
+  "x-hm-section": {"title": "Search hero", "description": "The page heading with a Buy or Rent search over the listing archive, a photo beside it. Use it once per page: it prints the page's h1, or a make, model, price and mileage search for cars", "example": {"headline": "Homes around the estuary", "lede": "Search homes to buy and rent.", "action": "/properties"}},
   "type": "object",
   "properties": {
     "headline": {"type": "string", "title": "Heading", "x-hm-field": "plaintext", "default": "Find your next home"},
@@ -10,6 +10,23 @@
     "buyLabel": {"type": "string", "title": "Buy tab", "x-hm-field": "plaintext", "default": "Buy"},
     "rentLabel": {"type": "string", "title": "Rent tab", "x-hm-field": "plaintext", "default": "Rent"},
     "areaLabel": {"type": "string", "title": "Area label", "x-hm-field": "plaintext", "default": "Area"},
-    "maxLabel": {"type": "string", "title": "Max price label", "x-hm-field": "plaintext", "default": "Max price"}
+    "maxLabel": {"type": "string", "title": "Max price label", "x-hm-field": "plaintext", "default": "Max price"},
+    "variant": {"type": "string", "title": "Search type", "enum": ["home", "vehicle"], "default": "home"},
+    "status": {"type": "string", "title": "Status line", "x-hm-field": "plaintext"},
+    "makeLabel": {"type": "string", "title": "Make label", "x-hm-field": "plaintext", "default": "Make"},
+    "modelLabel": {"type": "string", "title": "Model label", "x-hm-field": "plaintext", "default": "Model"},
+    "priceLabel": {"type": "string", "title": "Car max price label", "x-hm-field": "plaintext", "default": "Max price"},
+    "mileageLabel": {"type": "string", "title": "Max mileage label", "x-hm-field": "plaintext", "default": "Max mileage"},
+    "submitLabel": {"type": "string", "title": "Car search button", "x-hm-field": "plaintext", "default": "Search"},
+    "chips": {
+      "type": "array", "title": "Quick filters", "maxItems": 6, "x-hm-item-label": "chip",
+      "items": {
+        "type": "object",
+        "properties": {
+          "label": {"type": "string", "title": "Label", "x-hm-field": "plaintext"},
+          "href": {"type": "string", "title": "Link", "x-hm-field": "url"}
+        }
+      }
+    }
   }
 }
