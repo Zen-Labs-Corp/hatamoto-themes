@@ -70,6 +70,10 @@
 /* ---- sticky header and phone bar: anchors and focused fields stay clear of both ---- */
 [data-hin-cars] { scroll-padding-top: 136px; }
 
+/* A car with no mileage (auto needs make and mileage) gets the realty page; its "All homes" link
+   to /properties would be a 404 on a car site, so the crumb is hidden there. */
+[data-hin-cars] .hin-detail > .hin-crumbs:has(a[href="/properties"]) { display: none; }
+
 /* ---- phone contact bar ---- */
 .hin-cbar { display: none; }
 @media (max-width: 1023px) {

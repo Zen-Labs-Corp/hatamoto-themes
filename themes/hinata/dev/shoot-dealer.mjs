@@ -213,6 +213,15 @@ for (const mode of ['light', 'dark']) {
   await ctx.close();
 }
 
+// A realty page on a car site (a car without mileage) must not show a /properties crumb.
+{
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  await page.goto(BASE + CAR);
+  await page.evaluate(() => document.querySelector('main').insertAdjacentHTML('afterbegin', '<article class="hin-detail"><nav class="hin-crumbs" id="probe"><a href="/properties">All homes</a></nav></article>'));
+  if (await page.locator('#probe').isVisible()) problems.push('realty crumb to /properties is visible on a car site');
+  await page.close();
+}
+
 await browser.close();
 if (problems.length) { console.error(problems.join('\n')); process.exit(1); }
 console.log('shoot-dealer: OK');
