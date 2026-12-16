@@ -127,7 +127,7 @@ For a local directory (cafes, trades, shops):
 - the `ref_index` section prints the category index: top level categories as headings, the next
   level as links with the number of places (`counts`); it shows nothing when the site has none;
 - a category page and an area page show the intro, the sub-categories or sub-areas, and the places
-  that reference that category or area directly, as rows. "See all" shows only when **Search results page** is set;
+  that reference that category or area directly, as rows. "See all" goes to **Search results page**, or `/search` when that is unset or still `/properties`;
 - the place page shows the name, trading status, Call, Website and Directions buttons, the opening
   hours table, features, the map and the About text, with the reviews and claim slots below.
 
