@@ -1,0 +1,12 @@
+{{/* The page's lead block, like the core hero: its headline is the page's h1. */}}
+{{define "section-story_hero"}}{{$c := .Content}}
+<div class="om-wrap om-story">
+  <div class="om-story__top">
+    <h1 class="om-story__headline" {{hmf "headline"}}>{{$c.headline}}</h1>
+    {{if or $c.line $c.button_label $c.button2_label}}<div class="om-story__ask">
+      {{with $c.line}}<p class="om-story__line" {{hmf "line"}}>{{.}}</p>{{end}}
+      {{if or $c.button_label $c.button2_label}}<p class="om-story__actions">{{with $c.button_label}}<a class="om-btn om-btn--accent" href="{{cta $c.button_url}}" {{hmf "button_label"}}>{{.}}</a>{{end}}{{with $c.button2_label}}<a class="om-btn om-btn--ghost" href="{{cta $c.button2_url}}" {{hmf "button2_label"}}>{{.}}</a>{{end}}</p>{{end}}
+    </div>{{end}}
+  </div>
+  {{with $c.image}}{{with imgsrc .}}<figure class="om-story__fig"><img class="om-story__img" src="{{.}}" alt="{{$c.image_alt}}" loading="eager" decoding="async" width="1320" height="566">{{with $c.caption}}<figcaption class="om-story__cap" {{hmf "caption"}}>{{.}}</figcaption>{{end}}</figure>{{end}}{{end}}
+</div>{{end}}

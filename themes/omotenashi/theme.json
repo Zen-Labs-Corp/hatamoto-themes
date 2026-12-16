@@ -1,0 +1,147 @@
+{
+  "name": "omotenashi",
+  "version": "0.1.0",
+  "description": "A calm, notice-board theme for small charities and nonprofits: causes, appeals, impact reports and volunteer roles",
+  "screenshot": "assets/screenshot.png",
+  "csp": {
+    "strictScripts": true
+  },
+  "builder": {
+    "tokens": true,
+    "parts": [
+      "header",
+      "footer",
+      "single",
+      "archive"
+    ]
+  },
+  "settings_schema": {
+    "type": "object",
+    "properties": {
+      "color_mode": {
+        "type": "string",
+        "title": "Colour mode",
+        "description": "What a first-time visitor sees. Visitors can still switch with the header toggle.",
+        "enum": [
+          "light",
+          "dark",
+          "auto"
+        ],
+        "default": "light"
+      },
+      "density": {
+        "type": "string",
+        "title": "Spacing",
+        "enum": [
+          "comfortable",
+          "compact"
+        ],
+        "default": "comfortable"
+      },
+      "header_cta_label": {
+        "type": "string",
+        "title": "Header button text",
+        "description": "The coloured button at the end of the header, also shown on phones.",
+        "default": "Donate",
+        "maxLength": 40
+      },
+      "header_cta_url": {
+        "type": "string",
+        "title": "Header button link",
+        "description": "A path such as /donate. The header menu item with the same link is not repeated.",
+        "default": "/donate",
+        "maxLength": 200
+      },
+      "heading_weight": {
+        "type": "string",
+        "title": "Heading weight",
+        "enum": [
+          "600",
+          "700",
+          "800"
+        ],
+        "default": "800"
+      },
+      "on_accent": {
+        "type": "string",
+        "title": "Text on the accent colour",
+        "enum": [
+          "light",
+          "dark"
+        ],
+        "default": "light"
+      },
+      "notice": {
+        "type": "string",
+        "title": "Notice line",
+        "description": "The line under the header: the newest entry of a type, your own text, or off.",
+        "enum": [
+          "latest",
+          "text",
+          "off"
+        ],
+        "default": "latest"
+      },
+      "notice_type": {
+        "type": "string",
+        "title": "Notice line: type to follow",
+        "description": "Content type slug whose newest entry the notice links.",
+        "default": "campaign",
+        "maxLength": 64
+      },
+      "notice_text": {
+        "type": "string",
+        "title": "Notice line: your text",
+        "default": "",
+        "maxLength": 160
+      },
+      "registered_number": {
+        "type": "string",
+        "title": "Registered charity number",
+        "description": "Printed in the footer trust line when the donations plugin is installed.",
+        "default": "",
+        "maxLength": 40
+      },
+      "nonprofit_status": {
+        "type": "string",
+        "title": "Nonprofit status",
+        "description": "A schema.org NonprofitType such as UKTrust or Nonprofit501c3; printed in the footer trust line when the donations plugin is installed.",
+        "default": "",
+        "maxLength": 40
+      },
+      "apply_url": {
+        "type": "string",
+        "title": "Apply page",
+        "description": "Role pages link here with ?role=<slug>.",
+        "default": "/get-involved/apply",
+        "maxLength": 200
+      }
+    }
+  },
+  "strings": {
+    "give": "Give",
+    "donate_to_this": "Donate to this",
+    "give_to_this_appeal": "Give to this appeal",
+    "apply": "Apply",
+    "download_report": "Download the report (PDF)",
+    "totals_lag": "Totals update every few minutes",
+    "menu": "Menu",
+    "outcomes": "What your gift does",
+    "gift_examples": "What a gift pays for",
+    "where": "Where",
+    "when": "When",
+    "commitment": "Commitment",
+    "checks": "Checks",
+    "skills": "What helps",
+    "checks_none": "No checks needed",
+    "checks_dbs": "DBS check",
+    "checks_background": "Background check",
+    "more_from": "More from {n}",
+    "notice_label": "Notice",
+    "currency_format": "£{n}",
+    "ends": "Ends {n}",
+    "not_found_title": "Page not found",
+    "not_found_text": "We could not find that page. It may have moved or been removed.",
+    "back_home": "Back to the homepage"
+  }
+}

@@ -1,0 +1,42 @@
+/* Plugin markup. The donations plugin's classes are not fixed yet, so its pieces are
+   styled by structure inside the theme's own wrappers (.om-appeal, .om-give,
+   .om-trust) and by generic form controls in <main>. The theme never hides plugin
+   content; <progress> keeps its native semantics. */
+
+/* progress bar (appeal side) */
+.om-appeal progress { appearance: none; display: block; inline-size: 100%; block-size: 14px; border: 1px solid var(--hm-text); border-radius: var(--hm-radius-sm); background: var(--hm-bg); color: var(--hm-primary); overflow: hidden; }
+.om-appeal progress::-webkit-progress-bar { background: var(--hm-bg); }
+.om-appeal progress::-webkit-progress-value { background: var(--hm-primary); }
+.om-appeal progress::-moz-progress-bar { background: var(--hm-primary); }
+.om-appeal :is(dl, ul) { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 120px), 1fr)); gap: 12px 24px; }
+.om-appeal dt { color: var(--om-mute); font: 600 var(--om-t-label)/1.4 var(--hm-font-mono); letter-spacing: .06em; text-transform: uppercase; }
+.om-appeal dd { margin: 0; font: var(--om-hw) var(--om-t-h4)/1.2 var(--hm-font-heading); }
+.om-appeal a:not(.om-btn), .om-give a:not(.om-btn) { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px 22px; border: 2px solid var(--hm-primary); border-radius: var(--hm-radius-sm); background: var(--hm-primary); color: var(--om-on-accent); font: 700 var(--om-t-meta)/1.2 var(--hm-font); text-decoration: none; }
+.om-appeal a:not(.om-btn):hover, .om-give a:not(.om-btn):hover { filter: brightness(.9); }
+
+/* footer trust line */
+.om-trust { color: var(--om-mute); }
+
+/* forms in main (the plugin's donate form): ledger rows, accent bar on the chosen one */
+.om-body main :is(fieldset) { min-inline-size: 0; margin: 0 0 24px; padding: 0; border: 0; }
+.om-body main legend { padding: 0; margin-block-end: 12px; font: var(--om-hw) var(--om-t-h4)/1.2 var(--hm-font-heading); }
+.om-body main label { display: block; margin-block-end: 6px; font-size: var(--om-t-meta); font-weight: 600; }
+.om-body main :is(input:not([type="radio"], [type="checkbox"], [type="submit"], [type="button"]), select, textarea) { inline-size: 100%; min-height: 48px; padding: 10px 14px; border: 1px solid var(--om-edge); border-radius: var(--hm-radius-sm); background: var(--hm-bg); color: var(--hm-text); font: 400 var(--om-t-body)/1.4 var(--hm-font); }
+.om-body main :is(input, select, textarea):focus-visible { outline: 3px solid var(--hm-text); outline-offset: 2px; }
+.om-body main :is(input[type="radio"], input[type="checkbox"]) { inline-size: 24px; block-size: 24px; margin: 0 12px 0 0; accent-color: var(--hm-primary); flex: none; }
+.om-body main :is(fieldset label:has(input[type="radio"])) { display: flex; align-items: center; min-height: 56px; margin: 0; padding: 8px 16px; border: 1px solid var(--om-line); border-inline-start: 6px solid var(--om-line); background: var(--om-tint); cursor: pointer; }
+.om-body main :is(fieldset label:has(input[type="radio"]:checked)) { border-color: var(--hm-text); border-inline-start-color: var(--hm-primary); font-weight: 700; }
+.om-body main :is(fieldset label:has(input[type="radio"]:focus-visible)) { outline: 3px solid var(--hm-text); outline-offset: 2px; }
+.om-body main button[type="submit"], .om-body main input[type="submit"] { min-height: 52px; padding: 12px 28px; border: 2px solid var(--hm-primary); border-radius: var(--hm-radius-sm); background: var(--hm-primary); color: var(--om-on-accent); font: 700 var(--om-t-body)/1.2 var(--hm-font); cursor: pointer; }
+.om-body main :is(table) { inline-size: 100%; border-collapse: collapse; font-size: var(--om-t-meta); }
+.om-body main :is(th, td) { padding: 12px 8px; border-bottom: 1px solid var(--om-line); text-align: start; }
+.om-body main th { color: var(--om-mute); font: 600 var(--om-t-label)/1.4 var(--hm-font-mono); letter-spacing: .06em; text-transform: uppercase; }
+
+/* share-buttons: plain bordered links, 44px targets */
+.om-share .share-buttons__list { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.om-share .share-buttons__link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; min-inline-size: 44px; padding: 8px 16px; border: 1px solid var(--om-edge); border-radius: var(--hm-radius-sm); background: transparent; color: var(--hm-text); font: 600 var(--om-t-meta)/1.2 var(--hm-font); text-decoration: none; }
+.om-share .share-buttons__link:hover { background: var(--om-tint); }
+
+/* core stats section outside the reports (home, any page) */
+.hm-stats .hm-stats__number { font-family: var(--hm-font-heading); font-weight: var(--om-hw); letter-spacing: -.02em; }
+.hm-stats .hm-stats__label { font-family: var(--hm-font-mono); font-size: var(--om-t-label); letter-spacing: .06em; text-transform: uppercase; }

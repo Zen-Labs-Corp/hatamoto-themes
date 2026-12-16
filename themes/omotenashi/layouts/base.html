@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="{{default "en" .Site.Language}}" data-hm-contract="1"{{if .Preview}} data-hm-preview="true"{{end}} {{if .Tokens.Primary}}data-om-primary {{end}}data-om-mode="{{default "light" .Settings.color_mode}}" data-om-density="{{default "comfortable" .Settings.density}}" data-om-heading="{{default "800" .Settings.heading_weight}}" data-om-on-accent="{{default "light" .Settings.on_accent}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{{template "head" .Head}}
+<link rel="stylesheet" href="{{.CSSHref}}">
+{{if .Tokens.Any}}<style>:root{ {{with .Tokens.Primary}}--hm-primary:{{.}};{{end}}{{with .Tokens.Background}}--hm-bg:{{.}};{{end}}{{with .Tokens.Text}}--hm-text:{{.}};{{end}}{{with .Tokens.Font}}--hm-font:{{.}};{{end}}{{with .Tokens.FontHeading}}--hm-font-heading:{{.}};{{end}}{{with .Tokens.RadiusSm}}--hm-radius-sm:{{.}};{{end}}{{with .Tokens.RadiusMd}}--hm-radius-md:{{.}};{{end}}{{with .Tokens.RadiusLg}}--hm-radius-lg:{{.}};{{end}} }</style>
+{{end}}<script src="/theme/assets/js/omotenashi-head.js"></script>
+{{template "plugin-head" .}}</head>
+<body class="om-body om-kind-{{.Kind}}">
+<a class="hm-skip" href="#main-content">Skip to content</a>
+{{template "header" .}}
+<main id="main-content" tabindex="-1"{{with .EntityID}} {{hment .}}{{end}}>
+{{template "content" .}}
+{{if eq .Path "/donate/thanks"}}<div class="om-wrap om-share">{{template "plugin/share_buttons/links" .}}</div>{{end}}
+</main>
+{{template "footer" .}}
+{{template "scripts" .}}
+{{template "plugin-body" .}}</body>
+</html>

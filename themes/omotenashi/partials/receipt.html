@@ -1,0 +1,4 @@
+{{/* Receipt rows: an amount, a dotted leader and what it pays for. dot: dict "Heading" string "Items" (a list of {amount, label}) "Strings" $.Strings. Prints nothing without items. */}}
+{{define "om-receipt"}}{{if .Items}}<section class="om-receipt">{{with .Heading}}<h2 class="om-receipt__h">{{.}}</h2>{{end}}
+<ul class="om-receipt__rows">{{range .Items}}<li class="om-receipt__row"><span class="om-receipt__amt">{{t $ "currency_format" (printf "%.0f" .amount)}}</span><span class="om-receipt__what">{{.label}}</span></li>
+{{end}}</ul></section>{{end}}{{end}}

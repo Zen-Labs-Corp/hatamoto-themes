@@ -1,0 +1,14 @@
+/* story_hero: headline and the ask side by side on paper, the photo under them */
+.hm-section--story_hero { padding-block: clamp(32px, 5vw, 64px) 0; }
+.om-story__top { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 24px clamp(24px, 5vw, 64px); align-items: end; }
+.om-body .om-story__headline { margin: 0; font-size: clamp(var(--om-t-h1), 6vw, 88px); line-height: 1; letter-spacing: -.02em; overflow-wrap: break-word; }
+.om-story__ask { padding-block-start: 16px; border-top: 2px solid var(--hm-text); }
+.om-story__line { margin: 0; font-size: var(--om-t-lede); line-height: 1.45; }
+.om-story__actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 24px 0 0; }
+.om-story__fig { margin: clamp(28px, 4vw, 48px) 0 0; }
+.om-story__img { display: block; inline-size: 100%; block-size: auto; aspect-ratio: 21 / 9; object-fit: cover; background: var(--om-tint); }
+.om-story__cap { margin-block-start: 10px; color: var(--om-mute); font: 500 var(--om-t-label)/1.4 var(--hm-font-mono); letter-spacing: .04em; }
+@media (max-width: 860px) {
+  .om-story__top { grid-template-columns: minmax(0, 1fr) !important; }
+  .om-story__img { aspect-ratio: 3 / 2; }
+}

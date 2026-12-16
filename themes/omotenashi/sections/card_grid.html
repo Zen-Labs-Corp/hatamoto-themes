@@ -1,0 +1,10 @@
+{{define "section-card_grid"}}{{$c := .Content}}{{$r := query (dict "schema" (default "post" $c.schema) "limit" (default 3 $c.limit))}}{{if $r.Items}}
+<div class="om-wrap om-cards">
+  {{if or $c.heading $c.intro}}<header class="om-cards__head">
+    {{with $c.heading}}<h2 class="om-cards__heading" {{hmf "heading"}}>{{.}}</h2>{{end}}
+    {{with $c.intro}}<p class="om-cards__intro" {{hmf "intro"}}>{{.}}</p>{{end}}
+  </header>
+  {{end}}<div class="om-grid">{{range $r.Items}}{{template "om-card" (dict "Item" . "H" 3)}}
+{{end}}</div>
+  {{with $c.link_url}}{{$u := .}}{{with $c.link_label}}<p class="om-cards__more"><a class="om-btn" href="{{cta $u}}" {{hmf "link_label"}}>{{.}}</a></p>{{end}}{{end}}
+</div>{{end}}{{end}}

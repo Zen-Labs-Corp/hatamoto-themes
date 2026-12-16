@@ -1,0 +1,26 @@
+{{define "content"}}{{$e := .Entity}}{{$a := .Attrs}}
+<article class="om-wrap om-entry om-entry--role">
+<header class="om-phead"><h1 class="om-phead__title">{{if $e}}{{$e.Title}}{{else}}{{.Page.Name}}{{end}}</h1>{{with $a.summary}}<p class="om-phead__lede">{{.}}</p>{{end}}</header>
+<div class="om-entry__grid">
+<div class="om-entry__main">
+{{template "page-body" .}}
+{{with $a.skills}}<h2 class="om-skills__title">{{t $ "skills"}}</h2>
+<ul class="om-skills">{{range .}}<li>{{.}}</li>
+{{end}}</ul>{{end}}
+</div>
+<div class="om-entry__side">
+<dl class="om-spec">
+{{with $a.where}}<dt>{{t $ "where"}}</dt><dd>{{.}}</dd>{{end}}
+{{with $a.when}}<dt>{{t $ "when"}}</dt><dd>{{.}}</dd>{{end}}
+{{with $a.commitment}}<dt>{{t $ "commitment"}}</dt><dd>{{.}}</dd>{{end}}
+{{with $a.checks}}<dt>{{t $ "checks"}}</dt><dd>{{t $ (printf "checks_%v" .)}}</dd>{{end}}
+</dl>
+{{with $e}}<p class="om-entry__apply"><a class="om-btn om-btn--accent" href="{{localeURL $ (printf "%s?role=%s" (default "/get-involved/apply" $.Settings.apply_url) .Slug)}}">{{t $ "apply"}}</a></p>{{end}}
+</div>
+</div>
+{{with .Comments}}<section id="hm-comments" class="om-comments">
+<h2>{{t $ "comments_title"}}</h2>
+{{template "comments/form" $}}
+{{template "comments/list" $}}
+</section>{{end}}
+</article>{{end}}

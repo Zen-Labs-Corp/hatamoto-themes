@@ -1,0 +1,1 @@
+{{define "content"}}{{if .Blocks}}{{template "page-body" .}}{{else}}{{template "section-dispatch" (dict "Type" "story_hero" "Content" (dict "headline" .Site.Name "line" .Site.Tagline "button_label" (default "Donate" .Settings.header_cta_label) "button_url" (default "/donate" .Settings.header_cta_url)))}}{{end}}{{end}}

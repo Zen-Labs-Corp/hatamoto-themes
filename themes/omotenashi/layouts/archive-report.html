@@ -1,0 +1,10 @@
+{{define "content"}}<section class="om-wrap om-listing">
+{{template "om-page-head" (dict "Title" .Page.Name "Lede" .Page.Description)}}
+{{if .Items}}<div class="om-grid">{{range .Items}}<article class="om-year">
+{{with .Attrs.year}}<p class="om-year__y">{{printf "%.0f" .}}</p>{{end}}
+<h2 class="om-year__title"><a href="{{.URL}}">{{.Title}}</a></h2>
+{{with .Attrs.stats}}{{with index . 0}}<p class="om-year__stat"><span class="om-year__fig">{{.value}}{{.suffix}}</span> {{.label}}</p>{{end}}{{end}}
+</article>
+{{end}}</div>
+{{else}}<p class="hm-empty">{{t . "nothing_here_yet"}}</p>{{end}}{{template "pagination" .}}
+</section>{{end}}

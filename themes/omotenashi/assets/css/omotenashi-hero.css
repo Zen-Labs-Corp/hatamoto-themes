@@ -1,0 +1,20 @@
+/* The core hero section, restyled to the story hero look (CSS only):
+   headline left, the ask (kicker, text, buttons) right, the photo under both. */
+.hm-section--hero { padding-block: clamp(32px, 5vw, 64px) 0; border-top: 0; }
+.om-body .hm-hero { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(28px, 4vw, 48px); align-items: stretch; text-align: start; justify-items: stretch; width: min(100% - 2 * var(--om-pad), var(--om-max)); margin-inline: auto; padding-inline: 0; max-width: var(--om-max); }
+.om-body .hm-hero__body, .om-body .hm-hero--centered .hm-hero__body { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: clamp(24px, 5vw, 64px); align-content: end; max-width: none; }
+.om-body .hm-hero__body > * { grid-column: 2; min-width: 0; }
+.om-body .hm-hero__body > .hm-hero__headline { grid-column: 1; grid-row: 1 / span 4; align-self: end; max-width: none; margin: 0; font-size: clamp(var(--om-t-h1), 6vw, 88px); line-height: 1; letter-spacing: -.02em; overflow-wrap: break-word; }
+.om-body .hm-hero__eyebrow { margin: 0 0 12px; padding-block-start: 16px; border-top: 2px solid var(--hm-text); color: var(--om-mute); font: 500 var(--om-t-label)/1.4 var(--hm-font-mono); letter-spacing: .06em; }
+.om-body .hm-hero__subheadline, .om-body .hm-hero--centered .hm-hero__subheadline { margin: 0; max-width: 40ch; color: var(--hm-text); font-size: var(--om-t-lede); line-height: 1.45; }
+.om-body .hm-hero__actions, .om-body .hm-hero--centered .hm-hero__actions { justify-content: flex-start; margin-top: 24px; }
+.om-body .hm-hero .hm-btn { display: inline-flex; align-items: center; min-height: 44px; padding: 10px 22px; border: 2px solid var(--hm-primary); border-radius: var(--hm-radius-sm); background: var(--hm-primary); color: var(--om-on-accent); font: 700 var(--om-t-meta)/1.2 var(--hm-font); text-decoration: none; }
+.om-body .hm-hero .hm-btn--secondary { border-color: var(--hm-text); background: transparent; color: var(--hm-text); }
+.om-body .hm-hero__media { grid-row: 2; }
+.om-body .hm-hero__image { inline-size: 100%; block-size: auto; aspect-ratio: 21 / 9; object-fit: cover; border: 0; border-radius: 0; }
+@media (max-width: 860px) {
+  .om-body .hm-hero__body, .om-body .hm-hero--centered .hm-hero__body { grid-template-columns: minmax(0, 1fr) !important; }
+  .om-body .hm-hero__body > *, .om-body .hm-hero__body > .hm-hero__headline { grid-column: 1; grid-row: auto; }
+  .om-body .hm-hero__body > .hm-hero__headline { margin-bottom: 20px; }
+  .om-body .hm-hero__image { aspect-ratio: 3 / 2; }
+}

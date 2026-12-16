@@ -1,0 +1,93 @@
+/* ---- listing and entry pages ---- */
+.om-listing, .om-entry { padding-block: clamp(32px, 5vw, 64px) 0; }
+.om-phead { max-inline-size: 900px; margin-block-end: clamp(24px, 4vw, 44px); }
+.om-body .om-phead__title { margin: 0; font-size: var(--om-t-h1); line-height: 1.02; letter-spacing: -.02em; overflow-wrap: break-word; }
+.om-phead__lede { margin: 16px 0 0; max-inline-size: 60ch; font-size: var(--om-t-lede); line-height: 1.45; }
+
+.om-entry__fig { margin: 0 0 clamp(28px, 4vw, 48px); }
+.om-entry__img { display: block; inline-size: 100%; block-size: auto; aspect-ratio: 21 / 9; object-fit: cover; background: var(--om-tint); }
+.om-entry__grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 32px clamp(32px, 6vw, 80px); align-items: start; }
+.om-entry__main, .om-entry__side { min-width: 0; }
+.om-entry__side { display: grid; gap: 24px; }
+/* without the donations plugin the appeal holds nothing: drop it and its column */
+.om-appeal:not(:has(.donations-progress, .donations-button)) { display: none; }
+.om-entry__grid:has(> .om-entry__side > .om-appeal:not(:has(.donations-progress, .donations-button))) { grid-template-columns: minmax(0, 1fr); }
+.om-entry__main .hm-container { max-width: none; padding-inline: 0; }
+.om-entry__main .hm-prose h2 { margin: 1.4em 0 .5em; font-size: var(--om-t-h3); }
+.om-entry__main .hm-prose > :first-child { margin-top: 0; }
+
+/* outcomes: big figures with a label, ruled */
+.om-ledger { margin-block-end: 40px; }
+.om-ledger__h, .om-receipt__h { margin: 0 0 12px; padding-block-end: 8px; border-bottom: 2px solid var(--hm-text); font: 600 var(--om-t-label)/1.4 var(--hm-font-mono); letter-spacing: .06em; text-transform: uppercase; }
+.om-body .om-ledger__h, .om-body .om-receipt__h { font-size: var(--om-t-label); font-family: var(--hm-font-mono); font-weight: 600; letter-spacing: .06em; line-height: 1.4; }
+.om-ledger__rows, .om-receipt__rows { list-style: none; margin: 0; padding: 0; }
+.om-ledger__row { display: grid; grid-template-columns: minmax(0, 11rem) minmax(0, 1fr); gap: 16px; align-items: baseline; padding-block: 14px; border-bottom: 1px solid var(--om-line); }
+.om-ledger__fig { font: var(--om-hw) 40px/1 var(--hm-font-heading); letter-spacing: -.02em; }
+.om-ledger__what { font-size: var(--om-t-body); }
+
+/* receipt: amount, dotted leader, what it pays for */
+.om-receipt__row { display: flex; align-items: baseline; gap: 12px; padding-block: 12px; border-bottom: 1px solid var(--om-line); }
+.om-receipt__amt { flex: none; font: 600 var(--om-t-h4)/1.2 var(--hm-font-mono); }
+.om-receipt__what { flex: 1; min-width: 0; font-size: var(--om-t-meta); }
+.om-receipt__amt::after { content: ""; display: inline-block; inline-size: 0; }
+
+.om-give:empty, .om-share:empty { display: none; }
+.om-more { margin-block-start: var(--om-section); padding-block-start: 24px; border-top: 2px solid var(--hm-text); }
+.om-body .om-more__h { margin: 0 0 24px; font-size: var(--om-t-h3); }
+
+@media (min-width: 1101px) { .om-entry__side { position: sticky; top: 24px; } }
+@media (max-width: 1100px) {
+  .om-entry__grid { grid-template-columns: minmax(0, 1fr) !important; }
+}
+@media (max-width: 860px) {
+  .om-entry__img { aspect-ratio: 3 / 2; }
+  .om-ledger__fig { font-size: 34px; }
+  .om-ledger__row { grid-template-columns: minmax(0, 7rem) minmax(0, 1fr); }
+}
+
+/* appeal side: the plugin prints the progress and the button, the theme frames them */
+.om-entry__img--tall { aspect-ratio: 3 / 2; }
+.om-appeal { display: grid; gap: 16px; }
+.om-appeal__lag { margin: 0; color: var(--om-mute); font: 500 var(--om-t-label)/1.4 var(--hm-font-mono); letter-spacing: .04em; }
+.om-entry__main .om-receipt { margin-block-start: 40px; }
+.om-entry__main .om-share { margin-block-start: 32px; }
+
+/* impact reports: year cards and the figures band */
+.om-year { position: relative; display: flex; flex-direction: column; gap: 10px; padding-block-start: 16px; border-top: 2px solid var(--hm-text); }
+.om-year__y { margin: 0; color: var(--om-mute); font: 600 var(--om-t-label)/1.4 var(--hm-font-mono); letter-spacing: .06em; }
+.om-body .om-year__title { margin: 0; font-size: var(--om-t-h3); line-height: 1.15; }
+.om-year__title a { text-decoration: none; }
+.om-year__title a::after { content: ""; position: absolute; inset: 0; }
+.om-year__title a:hover { text-decoration: underline; }
+.om-year__stat { margin: 0; font-size: var(--om-t-meta); }
+.om-year__fig { font: var(--om-hw) var(--om-t-h4)/1 var(--hm-font-heading); }
+.om-year:focus-within { outline: 3px solid var(--hm-text); outline-offset: 4px; }
+.om-year__title a:focus-visible { outline: none; }
+
+.om-figs .hm-container { max-width: none; padding-inline: 0; }
+.om-figs .hm-stats__list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 0 32px; margin: 0; }
+.om-figs .hm-stats .hm-stats__item { min-width: 0; padding: 20px 0 0; border: 0; border-top: 2px solid var(--hm-text); border-radius: 0; background: none; box-shadow: none; }
+.om-figs .hm-stats__value { margin: 0; }
+.om-figs .hm-stats__number { font: var(--om-hw) 60px/1 var(--hm-font-heading); letter-spacing: -.02em; overflow-wrap: anywhere; }
+.om-figs .hm-stats__label { margin-block-end: 8px; color: var(--om-mute); font: 600 var(--om-t-label)/1.4 var(--hm-font-mono); letter-spacing: .06em; text-transform: uppercase; }
+.om-entry__prose { max-inline-size: 66ch; margin-block-start: 40px; }
+.om-entry__prose .hm-container { max-width: none; padding-inline: 0; }
+.om-entry__dl { margin: 32px 0 0; }
+@media (max-width: 860px) { .om-figs .hm-stats__number { font-size: 44px; } }
+
+/* volunteer roles: spec list, skills, apply */
+.om-spec { display: grid; grid-template-columns: minmax(0, 9rem) minmax(0, 1fr); margin: 0; border-top: 2px solid var(--hm-text); }
+.om-spec dt, .om-spec dd { margin: 0; padding-block: 12px; border-bottom: 1px solid var(--om-line); }
+.om-spec dt { color: var(--om-mute); font: 600 var(--om-t-label)/1.6 var(--hm-font-mono); letter-spacing: .06em; text-transform: uppercase; }
+.om-spec dd { font-size: var(--om-t-body); }
+.om-skills__title { margin: 1.4em 0 .5em; font-size: var(--om-t-h3); }
+.om-skills { margin: 0; padding-inline-start: 1.2em; }
+.om-entry__apply { margin: 0; }
+
+/* 404 */
+.om-notfound { padding-block: clamp(48px, 8vw, 112px) 0; }
+.om-notfound__code { margin: 0 0 16px; color: var(--om-mute); }
+
+/* comments, when the owner has turned them on */
+.om-comments { margin-block: clamp(40px, 6vw, 72px) 0; padding-block-start: clamp(24px, 4vw, 40px); border-top: 1px solid var(--om-line); max-inline-size: 66ch; }
+.om-comments > h2 { margin: 0 0 20px; font-size: var(--om-t-h3); }

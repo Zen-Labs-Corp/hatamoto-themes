@@ -1,0 +1,6 @@
+{{define "content"}}<section class="om-wrap om-listing">
+{{template "om-page-head" (dict "Title" .Page.Name "Lede" .Page.Description)}}
+{{if .Items}}<div class="om-grid">{{range .Items}}{{$c := ""}}{{with .Attrs.checks}}{{$c = t $ (printf "checks_%v" .)}}{{end}}{{$m := ""}}{{range $p := list .Attrs.where .Attrs.when .Attrs.commitment $c}}{{if $p}}{{if $m}}{{$m = printf "%s · %s" $m $p}}{{else}}{{$m = $p}}{{end}}{{end}}{{end}}{{template "om-card" (dict "Item" . "H" 2 "Meta" $m "Action" (t $ "apply"))}}
+{{end}}</div>
+{{else}}<p class="hm-empty">{{t . "nothing_here_yet"}}</p>{{end}}{{template "pagination" .}}
+</section>{{end}}
