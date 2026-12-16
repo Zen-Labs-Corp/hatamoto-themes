@@ -27,8 +27,64 @@ page keeps rendering.
 | --- | --- | --- |
 | Colour mode | `light` | what a first visit shows: `light`, `dark` or `auto` (follows the system); visitors can still switch |
 | Spacing | `comfortable` | `compact` tightens the space between sections |
+| Header button text (`header_cta_label`) | `Donate` | the button at the end of the header, also visible on phones |
+| Header button link (`header_cta_url`) | `/donate` | where the button goes; the **Settings > Theme header button** of the site wins when it is set |
+| Heading weight (`heading_weight`) | `800` | `600`, `700` or `800` |
+| Text on the accent colour (`on_accent`) | `light` | `dark` for a pale accent such as yellow |
+| Notice line (`notice`) | `latest` | the line under the header: `latest` links the newest entry of a type, `text` prints your own line, `off` hides it; never shown on the header button's pages |
+| Notice line: type to follow (`notice_type`) | `campaign` | content type slug for `latest` |
+| Notice line: your text (`notice_text`) | empty | the line for `text` |
+| Apply page (`apply_url`) | `/get-involved/apply` | role pages link to `<apply page>?role=<slug>` |
 
-Colours, fonts and corners follow **Theme > Colours and fonts**.
+Colours, fonts and corners follow **Theme > Colours and fonts**: paper is the background
+colour, ink the text colour and accent the primary colour. Tints, lines and muted text are
+mixed from paper and ink, so any palette stays coherent.
+
+## The header button
+
+The header carries one action button. The theme prints it from `header_cta_label` and
+`header_cta_url` (or the site's own header button when set), so a parish can say "Give" and a
+museum "Book tickets" with no template edit. **The header menu item whose link equals the
+button link is not shown in the nav; the button is.** A kit can therefore keep a plain
+"Donate" item in its menu.
+
+## Plugins
+
+The theme calls no plugin function. It calls four partials, each with an empty fallback in
+`partials/plugin-fallbacks.html`, so pages render cleanly when the plugin is not installed:
+
+| Partial | From |
+| --- | --- |
+| `plugin/donations/progress` | donations: appeal progress on campaign pages |
+| `plugin/donations/trust` | donations: the registered-charity line in the footer |
+| `plugin/donations/donate_button` | donations: the give button on cause and campaign pages |
+| `plugin/share_buttons/links` | share-buttons: on campaign pages and the thank-you page |
+
+The base layout carries the `plugin-head` and `plugin-body` slots (popups and others).
+
+## Sections
+
+For `scripts/kit-theme-sections.txt` of the kits:
+
+```
+omotenashi story_hero      headline, line, image, image_alt, caption, button_label, button_url, button2_label, button2_url
+omotenashi card_grid       heading, intro, schema, limit, link_label, link_url
+omotenashi donate_form     plugin section (donations); the theme styles it
+omotenashi designation_totals  plugin section (donations); the theme styles it
+omotenashi stats           core section: heading, stats[]
+```
+
+## Extending for another kit
+
+Add `layouts/single-<type>.html` and `archive-<type>.html` for new content types and a
+stylesheet `assets/css/omotenashi-<kit>.css`; do not rewrite the base layout. The `om-card`
+partial takes any entry (`dict "Item" . "H" 2 "Meta" "..." "Action" "..."`), so sermons,
+groups, exhibitions or objects reuse it.
+
+## Credits
+
+Fonts, all OFL-1.1 and self-hosted: Besley, Libre Franklin and Spline Sans Mono (licences in
+`assets/fonts/`).
 
 ## Develop
 

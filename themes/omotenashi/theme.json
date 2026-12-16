@@ -8,7 +8,12 @@
   },
   "builder": {
     "tokens": true,
-    "parts": ["header", "footer", "single", "archive"]
+    "parts": [
+      "header",
+      "footer",
+      "single",
+      "archive"
+    ]
   },
   "settings_schema": {
     "type": "object",
@@ -17,15 +22,106 @@
         "type": "string",
         "title": "Colour mode",
         "description": "What a first-time visitor sees. Visitors can still switch with the header toggle.",
-        "enum": ["light", "dark", "auto"],
+        "enum": [
+          "light",
+          "dark",
+          "auto"
+        ],
         "default": "light"
       },
       "density": {
         "type": "string",
         "title": "Spacing",
-        "enum": ["comfortable", "compact"],
+        "enum": [
+          "comfortable",
+          "compact"
+        ],
         "default": "comfortable"
+      },
+      "header_cta_label": {
+        "type": "string",
+        "title": "Header button text",
+        "description": "The coloured button at the end of the header, also shown on phones.",
+        "default": "Donate",
+        "maxLength": 40
+      },
+      "header_cta_url": {
+        "type": "string",
+        "title": "Header button link",
+        "description": "A path such as /donate. The header menu item with the same link is not repeated.",
+        "default": "/donate",
+        "maxLength": 200
+      },
+      "heading_weight": {
+        "type": "string",
+        "title": "Heading weight",
+        "enum": [
+          "600",
+          "700",
+          "800"
+        ],
+        "default": "800"
+      },
+      "on_accent": {
+        "type": "string",
+        "title": "Text on the accent colour",
+        "enum": [
+          "light",
+          "dark"
+        ],
+        "default": "light"
+      },
+      "notice": {
+        "type": "string",
+        "title": "Notice line",
+        "description": "The line under the header: the newest entry of a type, your own text, or off.",
+        "enum": [
+          "latest",
+          "text",
+          "off"
+        ],
+        "default": "latest"
+      },
+      "notice_type": {
+        "type": "string",
+        "title": "Notice line: type to follow",
+        "description": "Content type slug whose newest entry the notice links.",
+        "default": "campaign",
+        "maxLength": 64
+      },
+      "notice_text": {
+        "type": "string",
+        "title": "Notice line: your text",
+        "default": "",
+        "maxLength": 160
+      },
+      "apply_url": {
+        "type": "string",
+        "title": "Apply page",
+        "description": "Role pages link here with ?role=<slug>.",
+        "default": "/get-involved/apply",
+        "maxLength": 200
       }
     }
+  },
+  "strings": {
+    "give": "Give",
+    "donate_to_this": "Donate to this",
+    "give_to_this_appeal": "Give to this appeal",
+    "apply": "Apply",
+    "download_report": "Download the report (PDF)",
+    "totals_lag": "Totals update every few minutes",
+    "menu": "Menu",
+    "outcomes": "What your gift does",
+    "gift_examples": "What a gift pays for",
+    "where": "Where",
+    "when": "When",
+    "commitment": "Commitment",
+    "checks": "Checks",
+    "checks_none": "No checks needed",
+    "checks_dbs": "DBS check",
+    "checks_background": "Background check",
+    "more_from": "More from {n}",
+    "notice_label": "Notice"
   }
 }
