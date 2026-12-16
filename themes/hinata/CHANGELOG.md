@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.3.0
+
+Dealer fixes.
+
+- Car page: enquiry card and payment fixes.
+- Kit pages get a proper h1 in the page title.
+- The 404 page is neutral for both realty and dealer sites.
+- Reviews band and search hero copy fixes for the vehicle variant.
+
 ## 0.2.0
 
 Dealer: vehicle variant, spec table, enquiry tabs, make -> model script, call/WhatsApp bar, finance, part-exchange and recently-sold layouts.
