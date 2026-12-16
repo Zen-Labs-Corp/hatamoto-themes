@@ -1,0 +1,7 @@
+{{/* dot: dict "Schema" "category"|"area" "Attr" "categories"|"area" "Counts" bool "Limit" int "Base" "/category/"|"/area/". Printed index: top-level entries as headings, their children as links with dotted leaders and counts. Children are found by URL ({path} patterns): the query has no parent filter. */}}
+{{define "hin-ref-index"}}{{$all := (query (dict "schema" .Schema "order" "name" "limit" 100)).Items}}{{$base := .Base}}{{$attr := .Attr}}{{$cnt := .Counts}}{{$max := default 48 .Limit}}{{$n := 0}}{{if $all}}<div class="hin-index">
+{{range $all}}{{$top := .}}{{$pre := printf "%s/" (trimSuffix $top.URL "/")}}{{$rest := trimPrefix (trimSuffix .URL "/") $base}}{{if not (contains $rest "/")}}{{$has := false}}{{range $all}}{{$r2 := trimPrefix .URL $pre}}{{if and (ne $r2 .URL) (not (contains $r2 "/"))}}{{$has = true}}{{end}}{{end}}<section class="hin-index__grp"><h3><a href="{{.URL}}">{{.Title}}</a></h3>{{if and $has (lt $n $max)}}<ul>
+{{range $all}}{{$r2 := trimPrefix .URL $pre}}{{if and (ne $r2 .URL) (not (contains $r2 "/")) (lt $n $max)}}{{$n = add $n 1}}<li><a href="{{.URL}}">{{.Title}}{{if $cnt}}{{with .ID}}<span class="hin-index__n">{{(query (dict "schema" "listing" "ref" $attr "ref_to" . "limit" 1)).Total}}</span>{{end}}{{end}}</a></li>
+{{end}}{{end}}</ul>{{end}}</section>
+{{end}}{{end}}</div>
+<ul class="hin-tiles-sm">{{range $all}}{{$rest := trimPrefix (trimSuffix .URL "/") $base}}{{if not (contains $rest "/")}}<li><a href="{{.URL}}">{{.Title}}</a></li>{{end}}{{end}}</ul>{{end}}{{end}}
