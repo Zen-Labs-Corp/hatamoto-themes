@@ -119,3 +119,48 @@
 .hin-chip { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border: 1px solid var(--hin-ink); border-radius: 999px; background: var(--hin-card); color: var(--hin-ink); font: 550 14.5px/1 var(--hin-font); text-decoration: none; }
 .hin-chip:hover { background: var(--hin-ink); color: var(--hin-paper); }
 .hin-chip:focus-visible { outline: 2px solid var(--hin-ink); outline-offset: 2px; }
+
+/* ---- used cars and recently sold (plugin results block) ---- */
+.hm-section--listing_search .lst-search { display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr); padding-block: 24px 48px; }
+.hm-section--listing_search .lst-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px; align-content: start; padding: 18px; border: 2px solid var(--hin-ink); background: var(--hin-card); }
+.hm-section--listing_search .lst-filter, .hm-section--listing_search .lst-q, .hm-section--listing_search .lst-sort { display: grid; gap: 6px; min-width: 0; font: 600 12.5px/1.3 var(--hin-font); font-stretch: 112%; letter-spacing: .09em; text-transform: uppercase; color: var(--hin-muted); }
+.hm-section--listing_search .lst-q, .hm-section--listing_search .lst-sort { grid-column: 1 / -1; }
+.hm-section--listing_search .lst-form select, .hm-section--listing_search .lst-form input:not([type="checkbox"]):not([type="radio"]) { width: 100%; min-width: 0; min-height: 48px; padding: 10px 12px; border: 1px solid var(--hin-rule-2); border-radius: var(--hin-radius); background: var(--hin-paper); color: var(--hin-ink); font: 400 16px/1.2 var(--hin-font); letter-spacing: 0; text-transform: none; }
+.hm-section--listing_search .lst-form :focus-visible { outline: 2px solid var(--hin-ink); outline-offset: 2px; }
+.hm-section--listing_search .lst-form button { grid-column: 1 / -1; min-height: 56px; padding: 0 20px; border: 1px solid var(--hin-accent); border-radius: var(--hin-radius); background: var(--hin-accent); color: var(--hin-on-accent); font: 650 18px/1 var(--hin-font); cursor: pointer; }
+.hm-section--listing_search .lst-form button:hover { filter: brightness(1.12); }
+.hm-section--listing_search .lst-count { margin: 0; font: 650 18px/1.2 var(--hin-font); font-variant-numeric: tabular-nums; }
+.hm-section--listing_search .lst-views:not(:has(a)) { display: none; }
+.hm-section--listing_search .lst-results { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px 24px; margin: 0; padding: 0; list-style: none; }
+.hm-section--listing_search .lst-card { position: relative; display: grid; align-content: start; gap: 8px; min-width: 0; }
+.hm-section--listing_search .lst-card img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; background: var(--hin-paper-2); }
+.hm-section--listing_search .lst-price { position: absolute; inset-inline-end: 12px; top: 12px; margin: 0; padding: 8px 10px; background: var(--hin-accent); color: var(--hin-on-accent); font: 800 23px/1 var(--hin-font); font-stretch: 116%; font-variant-numeric: tabular-nums; }
+.hm-section--listing_search .lst-name { color: var(--hin-ink); font: 650 18px/1.25 var(--hin-font); overflow-wrap: anywhere; }
+.hm-section--listing_search .lst-place { margin: 0; color: var(--hin-muted); font-size: 14.5px; }
+.hm-section--listing_search .lst-reduced, .hm-section--listing_search [class^="lst-tone-"], .hm-section--listing_search [class*=" lst-tone-"] { justify-self: start; padding: 5px 10px; background: var(--hin-ink); color: var(--hin-paper); font: 650 12px/1 var(--hin-font); letter-spacing: .08em; text-transform: uppercase; }
+.hm-section--listing_search .lst-tone-available { background: var(--hin-card); color: var(--hin-ink); border: 1px solid var(--hin-ink); }
+.hm-section--listing_search .lst-tone-sold .lst-price { background: var(--hin-ink); }
+.hm-section--listing_search .lst-card:has(.lst-tone-sold, .lst-tone-muted) img { filter: grayscale(.85) contrast(.95); }
+.hm-section--listing_search .lst-card:has(.lst-tone-sold, .lst-tone-muted) .lst-price { background: var(--hin-ink); color: var(--hin-paper); }
+.hm-section--listing_search .lst-cta { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--hin-ink); border-radius: var(--hin-radius); color: var(--hin-ink); font: 600 15px/1 var(--hin-font); text-decoration: none; }
+.hm-section--listing_search .lst-cta:hover { background: var(--hin-ink); color: var(--hin-paper); }
+.hm-section--listing_search .lst-cta:focus-visible, .hm-section--listing_search .lst-name:focus-visible { outline: 2px solid var(--hin-ink); outline-offset: 2px; }
+.hm-section--listing_search .lst-pager { display: flex; flex-wrap: wrap; gap: 8px; }
+.hm-section--listing_search .lst-pager a, .hm-section--listing_search .lst-pager span { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0 12px; border: 1px solid var(--hin-ink); border-radius: var(--hin-radius); color: var(--hin-ink); text-decoration: none; }
+.hm-section--listing_search .lst-pager [aria-current="page"] { background: var(--hin-ink); color: var(--hin-paper); }
+.hm-section--listing_search .lst-none, .hm-section--listing_search .lst-hints { margin: 0; padding: 18px; border: 1px solid var(--hin-rule-2); background: var(--hin-card); color: var(--hin-ink-2); }
+.hm-section--listing_search .lst-alert { border: 2px solid var(--hin-ink); background: var(--hin-card); }
+.hm-section--listing_search .lst-alert summary { display: flex; align-items: center; min-height: 48px; padding: 0 18px; font-weight: 650; cursor: pointer; }
+.hm-section--listing_search .lst-alert summary:focus-visible { outline: 2px solid var(--hin-ink); outline-offset: -4px; }
+.hm-section--listing_search .lst-alert > :not(summary) { margin: 0; padding: 0 18px 18px; }
+@media (min-width: 720px) {
+  .hm-section--listing_search .lst-results { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1024px) {
+  .hm-section--listing_search .lst-search { grid-template-columns: 300px minmax(0, 1fr); grid-template-areas: "form count" "form results" "form pager"; column-gap: 40px; align-items: start; }
+  .hm-section--listing_search .lst-form { grid-area: form; grid-template-columns: minmax(0, 1fr); }
+  .hm-section--listing_search .lst-count { grid-area: count; }
+  .hm-section--listing_search .lst-results { grid-area: results; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .hm-section--listing_search .lst-pager { grid-area: pager; }
+  .hm-section--listing_search .lst-search > :not(.lst-form):not(.lst-count):not(.lst-results):not(.lst-pager) { grid-column: 2; }
+}
