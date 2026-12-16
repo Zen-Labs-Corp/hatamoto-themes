@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## 0.2.0
+
+Dealer: vehicle variant, spec table, enquiry tabs, make -> model script, call/WhatsApp bar, finance, part-exchange and recently-sold layouts.
 
 - A vehicle variant for used car dealers: a car listing shows a card with a windscreen price, a key facts ledger and a specification table, chosen by the make and mileage fields (or the Listing layout setting); homes look the same as before.
 - A car page with a gallery, status, a test drive and enquiry card that switches between Ask a question and Book a test drive, similar cars, and a phone bar with Call and WhatsApp.
