@@ -1,0 +1,11 @@
+{{/* om-card, a label card. dot: dict "Item" (an entry or query item: .URL .Title .Image .Attrs .Excerpt) "H" 2|3 (heading level, default 2) "Ref" string (optional mono line above the title) "Meta" string (optional line under the summary) "Action" string (optional label, shown as the card's visual link). Takes any entry. */}}
+{{define "om-card"}}{{$h := default 2 .H}}{{$d := .}}{{with .Item}}<article class="om-card">
+{{with .Image}}{{with imgsrc .}}<img class="om-card__img" src="{{.}}" alt="" loading="lazy" width="800" height="533">
+{{end}}{{end}}<div class="om-card__body">
+{{with $d.Ref}}<p class="om-card__ref">{{.}}</p>
+{{end}}{{if eq $h 3}}<h3 class="om-card__title"><a class="om-card__link" href="{{.URL}}">{{.Title}}</a></h3>{{else}}<h2 class="om-card__title"><a class="om-card__link" href="{{.URL}}">{{.Title}}</a></h2>{{end}}
+{{with .Attrs.summary}}<p class="om-card__sum">{{.}}</p>{{else}}{{with .Excerpt}}<p class="om-card__sum">{{.}}</p>{{end}}{{end}}
+{{with $d.Meta}}<p class="om-card__meta">{{.}}</p>
+{{end}}{{with $d.Action}}<p class="om-card__act" aria-hidden="true">{{.}}</p>
+{{end}}</div>
+</article>{{end}}{{end}}
