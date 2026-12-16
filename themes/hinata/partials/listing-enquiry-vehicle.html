@@ -1,0 +1,10 @@
+{{/* dot: the layout root of a vehicle listing. The enquiry card: dealer name, hours, Book a test drive / Call / WhatsApp, and the enquiry form (setting enquiry_form) whose kind choice is drawn as two tabs by CSS. */}}
+{{define "hin-listing-enquiry-vehicle"}}{{$r := .}}{{$slug := default "listing-enquiry" .Settings.enquiry_form}}{{$has := (index $r.Forms $slug).Slug}}{{$name := .Site.Name}}{{$hours := .Site.Hours}}{{$ph := .Site.Phone}}{{with .Business}}{{with .Name}}{{$name = .}}{{end}}{{with .Hours}}{{$hours = .}}{{end}}{{with .Phone}}{{$ph = .}}{{end}}{{end}}
+<aside class="hin-enquiry hin-venq" aria-labelledby="hin-enquiry-h">
+<h2 id="hin-enquiry-h" class="hin-enquiry__h">Ask about this car</h2>
+<div class="hin-enquiry__who hin-venq__who"><p>{{with $name}}<b>{{.}}</b>{{end}}{{with $hours}}<br><span>{{.}}</span>{{end}}</p></div>
+<p class="hin-enquiry__acts">{{if $has}}<a class="hin-btn hin-btn--primary" href="#hin-enquiry-form" data-hin-kind="test_drive">Book a test drive</a>
+{{end}}{{with $ph}}<a class="hin-btn" href="{{telHref .}}">Call {{.}}</a>{{end}}{{template "hin-wa-link" dict "Root" $r "Class" "hin-btn"}}</p>
+<div id="hin-enquiry-form">{{if $has}}{{template "section-dispatch" dict "Type" "contact_form" "Content" (dict "form_slug" $slug) "Page" (dict "Forms" $r.Forms "Path" $r.Path "Submitted" $r.Submitted "FormError" $r.FormError)}}{{end}}</div>
+<p class="hin-enquiry__note">We reply within one working day.</p>
+</aside>{{end}}
