@@ -164,3 +164,51 @@
   .hm-section--listing_search .lst-pager { grid-area: pager; }
   .hm-section--listing_search .lst-search > :not(.lst-form):not(.lst-count):not(.lst-results):not(.lst-pager) { grid-column: 2; }
 }
+
+/* ---- finance and part exchange pages ---- */
+/* Credit block (CONC 3.5.5R): every element inside has one size and weight, the monthly
+   figure and the title included. No narrower selector inside .lst-pay sets a font size. */
+.hm-section--payment_estimate .lst-pay, .hin-vdetail .lst-pay { max-width: 720px; margin: 0 0 24px; padding: 20px; border: 2px solid var(--hin-ink); background: var(--hin-card); color: var(--hin-ink); }
+.lst-pay, .lst-pay :is(h2, h3, h4, p, dl, dt, dd, th, td, li, strong, b, em, span, small, label, legend, a, output, button, input, select, div) { font-size: 16px; font-weight: 600; line-height: 1.4; }
+.lst-pay :is(h2, h3, h4, p, dl, dd) { margin: 0; }
+.lst-pay .lst-pay-title { margin-bottom: 12px; letter-spacing: .04em; text-transform: uppercase; }
+.lst-pay .lst-pay-example { border-top: 2px solid var(--hin-ink); font-variant-numeric: tabular-nums; }
+.lst-pay .lst-pay-example > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--hin-rule); }
+.lst-pay .lst-pay-example dd { text-align: end; overflow-wrap: anywhere; }
+.lst-pay .lst-pay-statement { margin-top: 14px; color: var(--hin-ink-2); }
+.lst-pay :focus-visible { outline: 2px solid var(--hin-ink); outline-offset: 2px; }
+.hm-section--payment_estimate { padding-block: 24px; }
+
+/* forms of the finance and part exchange pages */
+.hm-form[action="/forms/listing-finance/submit"], .hm-form[action="/forms/listing-part-exchange/submit"] { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; max-width: 720px; padding: 20px; border: 2px solid var(--hin-ink); background: var(--hin-card); }
+.hm-form[action="/forms/listing-finance/submit"] > *, .hm-form[action="/forms/listing-part-exchange/submit"] > * { min-width: 0; margin: 0; }
+.hm-form[action="/forms/listing-finance/submit"] :is(input:not([type="radio"]):not([type="checkbox"]), select, textarea), .hm-form[action="/forms/listing-part-exchange/submit"] :is(input:not([type="radio"]):not([type="checkbox"]):not([type="file"]), select, textarea) { width: 100%; min-width: 0; min-height: 48px; padding: 10px 12px; border: 1px solid var(--hin-rule-2); border-radius: var(--hin-radius); background: var(--hin-paper); color: var(--hin-ink); font: 400 16px/1.2 var(--hin-font); }
+.hm-form[action="/forms/listing-finance/submit"] :focus-visible, .hm-form[action="/forms/listing-part-exchange/submit"] :focus-visible { outline: 2px solid var(--hin-ink); outline-offset: 2px; }
+@media (min-width: 720px) {
+  .hm-form[action="/forms/listing-finance/submit"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hm-form[action="/forms/listing-finance/submit"] > * { grid-column: 1 / -1; }
+  .hm-form[action="/forms/listing-finance/submit"] > .hm-form__field:has(input[type="number"], select) { grid-column: auto; }
+}
+/* radios as chips */
+:is(.hm-form[action="/forms/listing-finance/submit"], .hm-form[action="/forms/listing-part-exchange/submit"]) .hm-form__field--radio .hm-form__group { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; border: 0; }
+:is(.hm-form[action="/forms/listing-finance/submit"], .hm-form[action="/forms/listing-part-exchange/submit"]) .hm-form__field--radio legend { padding: 0; margin-bottom: 6px; }
+:is(.hm-form[action="/forms/listing-finance/submit"], .hm-form[action="/forms/listing-part-exchange/submit"]) .hm-form__field--radio .hm-form__check { position: relative; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 1px solid var(--hin-rule-2); border-radius: var(--hin-radius); background: var(--hin-paper); }
+:is(.hm-form[action="/forms/listing-finance/submit"], .hm-form[action="/forms/listing-part-exchange/submit"]) .hm-form__field--radio .hm-form__check:has(input:checked) { border-color: var(--hin-ink); box-shadow: inset 0 0 0 1px var(--hin-ink); font-weight: 600; }
+:is(.hm-form[action="/forms/listing-finance/submit"], .hm-form[action="/forms/listing-part-exchange/submit"]) .hm-form__field--radio .hm-form__check:has(input:focus-visible) { outline: 2px solid var(--hin-ink); outline-offset: 2px; }
+:is(.hm-form[action="/forms/listing-finance/submit"], .hm-form[action="/forms/listing-part-exchange/submit"]) .hm-form__field--radio input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+/* registration as a number plate */
+.hm-form[action="/forms/listing-part-exchange/submit"] input[name="registration"] { max-width: 260px; min-height: 56px; border: 2px solid var(--hin-ink); background: var(--hin-accent); color: var(--hin-on-accent); font: 800 20px/1 var(--hin-font); font-stretch: 120%; letter-spacing: .08em; text-align: center; text-transform: uppercase; }
+/* photos as a grid */
+@media (min-width: 720px) {
+  .hm-form[action="/forms/listing-part-exchange/submit"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .hm-form[action="/forms/listing-part-exchange/submit"] > * { grid-column: 1 / -1; }
+  .hm-form[action="/forms/listing-part-exchange/submit"] > .hm-form__field--file { grid-column: auto; }
+}
+@media (max-width: 719px) {
+  .hm-form[action="/forms/listing-part-exchange/submit"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hm-form[action="/forms/listing-part-exchange/submit"] > * { grid-column: 1 / -1; }
+  .hm-form[action="/forms/listing-part-exchange/submit"] > .hm-form__field--file { grid-column: auto; }
+}
+.hm-form[action="/forms/listing-part-exchange/submit"] .hm-form__field--file { display: grid; align-content: center; gap: 6px; aspect-ratio: 1 / 1; padding: 10px; border: 2px dashed var(--hin-rule-2); background: var(--hin-paper); overflow: hidden; }
+.hm-form[action="/forms/listing-part-exchange/submit"] .hm-form__field--file input[type="file"] { width: 100%; max-width: 100%; min-height: 44px; font-size: 13px; }
+.hm-form[action="/forms/listing-part-exchange/submit"] .hm-form__field--file .hm-form__label { font-size: 14px; font-weight: 600; overflow-wrap: anywhere; }
