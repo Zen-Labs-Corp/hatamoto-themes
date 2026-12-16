@@ -11,7 +11,7 @@
 {{end}}{{template "hin-listing-price" dict "A" $a "Cur" $cur "Big" true}}{{with $a.price_note}}<p class="hin-vcard__note">{{.}}</p>{{end}}
 <p class="hin-pill hin-pill--{{if eq $st "reserved"}}reserved{{else if $sold}}sold{{else}}available{{end}}">{{if eq $st "reserved"}}Reserved{{else if $sold}}Sold{{else}}Available{{end}}</p></header>
 {{template "hin-listing-facts" dict "A" $a "Mode" "ledger" "Variant" "vehicle" "Cur" $cur}}
-{{if not $sold}}{{with $e}}{{template "section-dispatch" dict "Type" "payment_estimate" "Content" (dict "entry" .ID)}}{{end}}{{end}}
+{{if not $sold}}{{with $e}}{{template "section-dispatch" dict "Type" "payment_estimate" "Content" (dict "entry" .ID "disclosure" "full")}}{{end}}{{end}}
 <div class="hin-detail__grid"><div class="hin-detail__main">
 <h2>Specification</h2>
 {{template "hin-listing-spec-table" $a}}
