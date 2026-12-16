@@ -1,0 +1,6 @@
+{{define "content"}}<section class="om-wrap om-listing">
+{{template "om-page-head" (dict "Title" .Page.Name "Lede" .Page.Description)}}
+{{if .Items}}<div class="om-grid">{{range .Items}}{{$m := ""}}{{with formatDate .Attrs.goal_ends_on "2 January 2006"}}{{$m = t $ "ends" .}}{{end}}{{template "om-card" (dict "Item" . "H" 2 "Meta" $m "Action" (t $ "give"))}}
+{{end}}</div>
+{{else}}<p class="hm-empty">{{t . "nothing_here_yet"}}</p>{{end}}{{template "pagination" .}}
+</section>{{end}}
