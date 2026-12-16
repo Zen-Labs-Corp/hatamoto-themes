@@ -50,7 +50,7 @@
 .kz-gate { margin: 0; padding: 32px; border: 1px solid var(--kz-hair); border-radius: var(--hm-radius-lg); background: var(--hm-bg); box-shadow: 0 8px 24px -12px rgba(0, 0, 0, .12); text-align: start; }
 .kz-gate p { margin: 0 0 16px; color: var(--kz-ink-2); font: 400 var(--kz-t16)/1.6 var(--kz-sans); letter-spacing: -.011em; }
 .kz-gate .kz-gate__tag { margin: 0; }
-.kz-gate h2 { margin: 0 0 8px; font: 500 var(--kz-t24)/32px var(--kz-sans); letter-spacing: -.035em; }
+.kz-gate h2 { margin: 0 0 8px; font: 500 var(--kz-t24)/32px var(--kz-head); letter-spacing: -.035em; }
 .kz-gate .kz-gate__cta { margin: 20px 0 0; }
 .kz-gate .kz-btn { text-decoration: none; }
 .kz-gate .kz-btn--accent { color: var(--kz-accent-ink); }
@@ -118,7 +118,7 @@
 [class*="hm-section--members_"] { box-sizing: border-box; max-inline-size: var(--hm-container); margin-inline: auto; padding-inline: var(--kz-gap); }
 :is(.hm-section--members_signin, .hm-section--members_welcome, .hm-section--members_account) .hm-mb { max-inline-size: 30rem; margin-inline: auto; padding: 32px; border: 1px solid var(--kz-hair); border-radius: var(--hm-radius-lg); background: var(--hm-bg); color: var(--hm-text); font: 400 var(--kz-t16)/1.6 var(--kz-sans); }
 .hm-section--members_welcome .hm-mb { max-inline-size: 36rem; }
-[class*="hm-section--members_"] .hm-mb :is(h2, h3) { color: var(--hm-text); font-family: var(--kz-sans); font-weight: 500; letter-spacing: -.035em; line-height: 32px; }
+[class*="hm-section--members_"] .hm-mb :is(h2, h3) { color: var(--hm-text); font-family: var(--kz-head); font-weight: 500; letter-spacing: -.035em; line-height: 32px; }
 [class*="hm-section--members_"] .hm-mb h2 { margin: 0 0 8px; font-size: var(--kz-t24); }
 [class*="hm-section--members_"] .hm-mb h3 { margin: 24px 0 8px; font-size: var(--kz-t18); line-height: 28px; letter-spacing: -.02em; }
 [class*="hm-section--members_"] .hm-mb p { margin-block: 0 16px; color: var(--kz-ink-2); }
@@ -214,7 +214,7 @@
 .kz-article:has(+ .hm-section) { padding-block-end: 40px; }
 main .hm-content { box-sizing: border-box; max-inline-size: calc(var(--kz-col) + 2 * var(--kz-gap)); margin-inline: auto; padding-inline: var(--kz-gap); }
 .hm-content__eyebrow { margin: 0 0 12px; color: var(--kz-ink-3); font: 400 var(--kz-t13)/20px var(--kz-sans); }
-.hm-content__headline { margin: 0 0 .6em; font: 500 var(--kz-t40)/44px var(--kz-sans); letter-spacing: -.045em; overflow-wrap: anywhere; }
+.hm-content__headline { margin: 0 0 .6em; font: 500 var(--kz-t40)/44px var(--kz-head); letter-spacing: -.045em; overflow-wrap: anywhere; }
 .hm-content__body { font: 400 var(--kz-t18)/30px var(--kz-sans); letter-spacing: -.011em; }
 .hm-content__body > :is(p, ul, ol) { margin-block: 0 20px; }
 /* a list that is only links reads as a numbered path; an h2 and its list as a recommendation group.
@@ -249,7 +249,7 @@ main .hm-content { box-sizing: border-box; max-inline-size: calc(var(--kz-col) +
 .kz-eprow--art { grid-template-columns: 56px minmax(0, 1fr) 96px; }
 .kz-eprow__no { margin: 0; color: var(--kz-ink-3); font: 400 var(--kz-t14)/1 var(--kz-mono); font-variant-numeric: tabular-nums; text-align: start; }
 .kz-eprow > div { min-inline-size: 0; }
-.kz-eprow h2, .kz-eprow h3 { margin: 4px 0; font: 500 var(--kz-t20)/28px var(--kz-sans); letter-spacing: -.025em; overflow-wrap: anywhere; }
+.kz-eprow h2, .kz-eprow h3 { margin: 4px 0; font: 500 var(--kz-t20)/28px var(--kz-head); letter-spacing: -.025em; overflow-wrap: anywhere; }
 .kz-eprow h2 a, .kz-eprow h3 a { text-decoration: none; }
 .kz-eprow h2 a:hover, .kz-eprow h3 a:hover { text-decoration: underline; text-decoration-color: var(--kz-hair-2); text-underline-offset: 4px; }
 .kz-eprow__dek { margin: 0; color: var(--kz-ink-2); font: 400 var(--kz-t16)/1.6 var(--kz-sans); }
@@ -262,7 +262,7 @@ main .hm-content { box-sizing: border-box; max-inline-size: calc(var(--kz-col) +
 .kz-au__ava--initial { display: grid; place-items: center; box-sizing: border-box; border: 1px solid var(--kz-hair); color: var(--hm-text); font: 500 var(--kz-t20)/1 var(--kz-sans); }
 .kz-au .kz-eyebrow { margin-block-end: 8px; }
 .kz-au .kz-eyebrow b { font-weight: 400; }
-.kz-au h1 { margin: 0 0 8px; font: 500 var(--kz-t40)/44px var(--kz-sans); letter-spacing: -.045em; overflow-wrap: anywhere; }
+.kz-au h1 { margin: 0 0 8px; font: 500 var(--kz-t40)/44px var(--kz-head); letter-spacing: -.045em; overflow-wrap: anywhere; }
 .kz-au__bio { max-inline-size: 36rem; margin: 0; color: var(--kz-ink-2); font: 400 var(--kz-t18)/28px var(--kz-sans); letter-spacing: -.011em; }
 .kz-au .kz-chips { margin: 16px 0 0; padding: 0; list-style: none; }
 .kz-au__sub { align-self: center; }
