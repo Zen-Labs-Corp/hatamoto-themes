@@ -12,7 +12,7 @@
 {{end}}{{range $a.gallery}}{{with imgsrc .}}{{if ne . $fs}}{{$i = add $i 1}}<li><img src="{{.}}" alt="Photo {{$i}} of {{$total}}" loading="lazy" width="600" height="400"></li>
 {{end}}{{end}}{{end}}</ul></div>
 {{end}}<div class="hin-detail__grid"><div class="hin-detail__main">
-<div class="hin-prose">{{template "page-body" .}}</div>
+<div class="hin-prose">{{with $a.body}}{{sanitisedHTML .}}{{end}}{{template "page-body" .}}</div>
 {{with $a.features}}<h2>Features</h2><ul class="hin-pills">{{range .}}{{$f := printf "%v" .}}<li>{{default (replace $f "_" " ") (index $labels $f)}}</li>{{end}}</ul>{{end}}
 <div class="hin-slot hin-slot--map">{{with $e}}{{template "section-dispatch" dict "Type" "listing_map" "Content" (dict "mode" "entry" "entry" .ID)}}{{end}}</div>
 <div class="hin-slot hin-slot--reviews">{{with $e}}{{template "section-dispatch" dict "Type" "listing_reviews" "Content" (dict "entry" .ID)}}{{end}}</div>
