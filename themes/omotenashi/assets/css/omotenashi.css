@@ -74,6 +74,8 @@
 /* The owner's accent colour stays in dark mode, with the on-accent colour they chose; without one the theme's dark accent applies. */
 :root[data-theme="dark"]:not([data-om-primary]) { --hm-primary: #D9644D; --om-on-accent: var(--hm-bg); }
 
+:root[data-theme="dark"][data-om-primary][data-om-on-accent="dark"] { --om-on-accent: #15130F; }
+
 [data-om-density="compact"] { --om-section: clamp(36px, 5vw, 64px); }
 
 @media (max-width: 860px) {
