@@ -34,6 +34,8 @@ page keeps rendering.
 | Notice line (`notice`) | `latest` | the line under the header: `latest` links the newest entry of a type, `text` prints your own line, `off` hides it; never shown on the header button's pages |
 | Notice line: type to follow (`notice_type`) | `campaign` | content type slug for `latest` |
 | Notice line: your text (`notice_text`) | empty | the line for `text` |
+| Registered charity number (`registered_number`) | empty | printed in the footer trust line by the donations plugin |
+| Nonprofit status (`nonprofit_status`) | empty | a schema.org NonprofitType such as `UKTrust`, printed in the same line |
 | Apply page (`apply_url`) | `/get-involved/apply` | role pages link to `<apply page>?role=<slug>` |
 
 Colours, fonts and corners follow **Theme > Colours and fonts**: paper is the background
