@@ -1,3 +1,4 @@
+{{/* Filter params for paging and view links. Written as template text so html/template escapes each value, not the separators. */}}{{define "hin-qs"}}{{if .Market}}&amp;market={{.Market}}{{end}}{{if .Slug}}&amp;area={{.Slug}}{{end}}{{if gt .Min 0}}&amp;min={{.Min}}{{end}}{{if gt .Max 0}}&amp;max={{.Max}}{{end}}{{if .Sort}}&amp;sort={{.Sort}}{{end}}{{end}}
 {{define "content"}}{{$cur := default "£" .Settings.currency_symbol}}{{$areas := (query (dict "schema" "area" "order" "name" "limit" 50)).Items}}
 {{$market := queryParam . "market"}}{{if and (ne $market "sale") (ne $market "rent")}}{{$market = ""}}{{end}}
 {{$slug := queryParam . "area"}}{{$aid := ""}}{{range $areas}}{{$parts := split (trimSuffix .URL "/") "/"}}{{if eq (index $parts (sub (len $parts) 1)) $slug}}{{$aid = .ID}}{{end}}{{end}}
@@ -5,16 +6,16 @@
 {{$sort := queryParam . "sort"}}{{$order := "-published_at"}}{{if eq $sort "price_asc"}}{{$order = "attr:price"}}{{else if eq $sort "price_desc"}}{{$order = "-attr:price"}}{{end}}
 {{$pg := pageNum .}}
 {{$r := ""}}{{if $rng}}{{if and $market $slug}}{{$r = query (dict "schema" "listing" "attr" "market" "eq" $market "ref" "area" "ref_to" $aid "range_attr" "price" "range_min" $min "range_max" $max "order" $order "page" $pg "limit" 12)}}{{else if $market}}{{$r = query (dict "schema" "listing" "attr" "market" "eq" $market "range_attr" "price" "range_min" $min "range_max" $max "order" $order "page" $pg "limit" 12)}}{{else if $slug}}{{$r = query (dict "schema" "listing" "ref" "area" "ref_to" $aid "range_attr" "price" "range_min" $min "range_max" $max "order" $order "page" $pg "limit" 12)}}{{else}}{{$r = query (dict "schema" "listing" "range_attr" "price" "range_min" $min "range_max" $max "order" $order "page" $pg "limit" 12)}}{{end}}{{else}}{{if and $market $slug}}{{$r = query (dict "schema" "listing" "attr" "market" "eq" $market "ref" "area" "ref_to" $aid "order" $order "page" $pg "limit" 12)}}{{else if $market}}{{$r = query (dict "schema" "listing" "attr" "market" "eq" $market "order" $order "page" $pg "limit" 12)}}{{else if $slug}}{{$r = query (dict "schema" "listing" "ref" "area" "ref_to" $aid "order" $order "page" $pg "limit" 12)}}{{else}}{{$r = query (dict "schema" "listing" "order" $order "page" $pg "limit" 12)}}{{end}}{{end}}
-{{$qs := ""}}{{if $market}}{{$qs = print $qs "&market=" $market}}{{end}}{{if $slug}}{{$qs = print $qs "&area=" (urlquery $slug)}}{{end}}{{if gt $min 0}}{{$qs = print $qs "&min=" $min}}{{end}}{{if and $rng (lt $max 2000000000)}}{{$qs = print $qs "&max=" $max}}{{end}}{{if $sort}}{{$qs = print $qs "&sort=" (urlquery $sort)}}{{end}}
+{{$qmax := 0}}{{if and $rng (lt $max 2000000000)}}{{$qmax = $max}}{{end}}{{$qs := dict "Market" $market "Slug" $slug "Min" $min "Max" $qmax "Sort" $sort}}
 {{$view := queryParam . "view"}}
 <section class="hin-wrap hin-results{{if eq $view "map"}} hin-results--map{{end}}">
 <header class="hin-resbar"><h1>{{.Page.Name}}</h1>
 <p class="hin-resbar__count" role="status">{{$r.Total}} {{if eq $r.Total 1}}home{{else}}homes{{end}}</p>
-<p class="hin-viewtoggle"><a href="?view=list{{$qs}}"{{if ne $view "map"}} aria-current="true"{{end}}>List</a> <a href="?view=map{{$qs}}"{{if eq $view "map"}} aria-current="true"{{end}}>Map</a></p></header>
+<p class="hin-viewtoggle"><a href="?view=list{{template "hin-qs" $qs}}"{{if ne $view "map"}} aria-current="true"{{end}}>List</a> <a href="?view=map{{template "hin-qs" $qs}}"{{if eq $view "map"}} aria-current="true"{{end}}>Map</a></p></header>
 <div class="hin-split"><div class="hin-split__list">
 {{template "hin-listing-filter-rail" (dict "Root" . "Action" .Path "Areas" $areas)}}
 {{if $r.Items}}<div class="hin-grid">{{range $r.Items}}{{template "hin-listing-card" (dict "Item" . "Cur" $cur "Variant" $.Settings.listing_variant)}}{{end}}</div>
 {{else}}<p class="hin-empty">No homes match. <a href="{{.Path}}">Clear the filters.</a></p>{{end}}
-{{if gt $r.Pages 1}}<nav class="hin-pager" aria-label="Pages">{{if gt $r.Page 1}}<a href="?page={{sub $r.Page 1}}{{$qs}}" rel="prev">Previous</a>{{end}}{{range $i := seq $r.Pages}}{{$n := add $i 1}}<a href="?page={{$n}}{{$qs}}"{{if eq $n $r.Page}} aria-current="page"{{end}}>{{$n}}</a>{{end}}{{if lt $r.Page $r.Pages}}<a href="?page={{add $r.Page 1}}{{$qs}}" rel="next">Next</a>{{end}}</nav>
+{{if gt $r.Pages 1}}<nav class="hin-pager" aria-label="Pages">{{if gt $r.Page 1}}<a href="?page={{sub $r.Page 1}}{{template "hin-qs" $qs}}" rel="prev">Previous</a>{{end}}{{range $i := seq $r.Pages}}{{$n := add $i 1}}<a href="?page={{$n}}{{template "hin-qs" $qs}}"{{if eq $n $r.Page}} aria-current="page"{{end}}>{{$n}}</a>{{end}}{{if lt $r.Page $r.Pages}}<a href="?page={{add $r.Page 1}}{{template "hin-qs" $qs}}" rel="next">Next</a>{{end}}</nav>
 {{end}}</div><div class="hin-split__map">{{template "section-dispatch" dict "Type" "listing_map" "Content" (dict "mode" "results")}}</div></div>
 </section>{{end}}
