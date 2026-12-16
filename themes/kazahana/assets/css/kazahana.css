@@ -14,26 +14,28 @@
 /* ---- tokens ----
    --kz-* hold the palette. --hm-* point at them, so the owner's Theme > Colours
    and fonts (printed after this file) replaces paper, ink, primary and fonts.
-   One accent per site: --hm-primary. */
+   White, grey, black; one accent per site: --hm-primary. */
 :root {
   /* palette (light) */
-  --kz-paper: #fbfaf6;
-  --kz-surface: #ffffff;
-  --kz-ink: #1b1a17;
-  --kz-ink-2: #5e5950;
-  --kz-hair: #e4dfd5;
-  --kz-hair-2: #d3cdc1;
-  --kz-accent-ink: #ffffff;
-  --kz-tint: color-mix(in srgb, var(--kz-primary) 7%, var(--kz-paper));
-  --kz-edge: color-mix(in srgb, var(--kz-ink) 52%, var(--kz-paper));   /* borders of controls: 3:1 on paper and surface */
-  --kz-focus: var(--kz-ink);
-  --kz-link: var(--hm-text);               /* inline body links: ink with an accent underline; the accent itself in dark */
+  --kz-paper: #fff;
+  --kz-surface: #fff;
+  --kz-wash: #fafafa;
+  --kz-ink: #171717;
+  --kz-ink-2: #666;
+  --kz-ink-3: #737373;                     /* meta text: 4.74:1 on white */
+  --kz-hair: rgba(0, 0, 0, .08);
+  --kz-hair-2: rgba(0, 0, 0, .14);
+  --kz-accent-ink: #fff;
+  --kz-tint: color-mix(in srgb, var(--kz-primary) 4%, var(--kz-paper));
+  --kz-edge: #8f8f8f;                      /* borders of controls only (3.2:1, WCAG 1.4.11); never text */
+  --kz-focus: var(--hm-text);
+  --kz-link: var(--hm-text);               /* inline body links: ink with an accent underline */
   --kz-ok: #2c6b4f;
-  --kz-gold: #7a5a12;
-  --kz-gold-bg: #f3ead2;
+  --kz-gold: #6b5210;
+  --kz-gold-bg: #f6f1e0;
 
   /* the engine's names */
-  --hm-primary: #b3283a;                  /* camellia; the owner's primary colour replaces this */
+  --hm-primary: #171717;                  /* neutral; the owner's primary colour replaces this */
   --hm-bg: var(--kz-paper);
   --hm-text: var(--kz-ink);
   --kz-primary: var(--hm-primary);
@@ -47,25 +49,26 @@
   --hm-kasumi: var(--kz-tint);
   --hm-shu: var(--hm-primary);
 
-  /* type: Newsreader for reading, Schibsted Grotesk for the interface */
-  --hm-font: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
-  --hm-font-heading: "Newsreader", Georgia, "Times New Roman", serif;
+  /* type: Geist for everything, Geist Mono for the cut line and plan prices */
+  --hm-font: "Geist", "Helvetica Neue", Arial, sans-serif;
+  --hm-font-heading: var(--hm-font);
   --kz-serif: var(--hm-font-heading);
   --kz-sans: var(--hm-font);
-  --kz-mono: var(--kz-sans);              /* labels and numbers use the sans; code keeps the system monospace */
-  --kz-t13: .8125rem; --kz-t15: .9375rem; --kz-t17: 1.0625rem; --kz-t20: 1.25rem; --kz-t22: 1.375rem;
-  --kz-t28: 1.75rem; --kz-t36: 2.25rem; --kz-t48: 3rem; --kz-t64: 4rem;
+  --kz-mono: "Geist Mono", ui-monospace, Menlo, monospace;
+  --kz-t13: .8125rem; --kz-t14: .875rem; --kz-t15: .9375rem; --kz-t16: 1rem; --kz-t17: 1.0625rem; --kz-t18: 1.125rem;
+  --kz-t20: 1.25rem; --kz-t22: 1.375rem; --kz-t24: 1.5rem; --kz-t28: 1.75rem; --kz-t32: 2rem;
+  --kz-t36: 2.25rem; --kz-t40: 2.5rem; --kz-t48: 3rem; --kz-t64: 4rem;
 
-  /* shape and rhythm */
-  --hm-radius-sm: 3px;
-  --hm-radius-md: 3px;
-  --hm-radius-lg: 3px;
+  /* shape and rhythm (multiples of 4) */
+  --hm-radius-sm: 6px;
+  --hm-radius-md: 8px;
+  --hm-radius-lg: 12px;
   --kz-col: 680px;
   --kz-wide: 920px;
-  --kz-wrap: 1200px;
+  --kz-wrap: 1080px;
   --kz-gutter: 220px;
   --kz-s1: 8px; --kz-s2: 16px; --kz-s3: 24px; --kz-s4: 40px; --kz-s5: 64px; --kz-s6: 96px;
-  --hm-container: 75rem;
+  --hm-container: 67.5rem;
   --kz-gap: clamp(1rem, 2.5vw, 2rem);
   --kz-section: clamp(3rem, 7vw, 5.5rem);
   --kz-measure: 42.5rem;
@@ -81,10 +84,10 @@
   --kz-line: var(--kz-hair);
   --kz-primary-ink: var(--kz-accent-ink);
   --kz-frost: var(--kz-tint);
-  --kz-code: color-mix(in srgb, var(--kz-ink) 6%, var(--kz-paper));
-  --kz-pine: #1f1d1a;
-  --kz-pine-ink: #ece8e0;
-  --kz-pine-soft: #e36a7b;
+  --kz-code: color-mix(in srgb, var(--kz-ink) 5%, var(--kz-paper));
+  --kz-pine: #171717;
+  --kz-pine-ink: #ededed;
+  --kz-pine-soft: #a1a1a1;
   --kz-pine-line: color-mix(in srgb, var(--kz-pine-ink) 28%, transparent);
 }
 
@@ -92,38 +95,44 @@
    no-JS auto through the system preference */
 :root[data-theme="dark"],
 :root[data-kz-mode="dark"]:not([data-theme]):not([data-kz-js]) {
-  --kz-paper: #141311;
-  --kz-surface: #1c1b18;
-  --kz-ink: #ece8e0;
-  --kz-ink-2: #a9a398;
-  --kz-hair: #2e2c27;
-  --kz-hair-2: #3d3a34;
-  --kz-accent-ink: #141311;
-  --kz-primary: color-mix(in srgb, var(--hm-primary) 20%, #e8788a);  /* about #e36a7b for the default accent */
-  --kz-primary-text: var(--kz-primary);
-  --kz-link: var(--kz-primary-text);
+  --kz-paper: #000;
+  --kz-surface: #0a0a0a;
+  --kz-wash: #0a0a0a;
+  --kz-ink: #ededed;
+  --kz-ink-2: #a1a1a1;
+  --kz-ink-3: #7d7d7d;
+  --kz-hair: rgba(255, 255, 255, .14);
+  --kz-hair-2: rgba(255, 255, 255, .22);
+  --kz-edge: #6b6b6b;
+  --kz-accent-ink: #000;
+  --kz-primary: color-mix(in srgb, var(--hm-primary) 8%, #ededed);
+  --kz-primary-text: var(--kz-ink);
+  --kz-link: var(--hm-text);
   --kz-ok: #7fd0a8;
-  --kz-gold: #e8cd86;
-  --kz-gold-bg: #2b2616;
+  --kz-gold: #d9c78e;
+  --kz-gold-bg: #1a170d;
   --hm-bg: var(--kz-paper);
   --hm-text: var(--kz-ink);
   color-scheme: dark;
 }
 @media (prefers-color-scheme: dark) {
   :root[data-kz-mode="auto"]:not([data-theme]):not([data-kz-js]) {
-    --kz-paper: #141311;
-    --kz-surface: #1c1b18;
-    --kz-ink: #ece8e0;
-    --kz-ink-2: #a9a398;
-    --kz-hair: #2e2c27;
-    --kz-hair-2: #3d3a34;
-    --kz-accent-ink: #141311;
-    --kz-primary: color-mix(in srgb, var(--hm-primary) 20%, #e8788a);
-    --kz-primary-text: var(--kz-primary);
-    --kz-link: var(--kz-primary-text);
+    --kz-paper: #000;
+    --kz-surface: #0a0a0a;
+    --kz-wash: #0a0a0a;
+    --kz-ink: #ededed;
+    --kz-ink-2: #a1a1a1;
+    --kz-ink-3: #7d7d7d;
+    --kz-hair: rgba(255, 255, 255, .14);
+    --kz-hair-2: rgba(255, 255, 255, .22);
+    --kz-edge: #6b6b6b;
+    --kz-accent-ink: #000;
+    --kz-primary: color-mix(in srgb, var(--hm-primary) 8%, #ededed);
+    --kz-primary-text: var(--kz-ink);
+    --kz-link: var(--hm-text);
     --kz-ok: #7fd0a8;
-    --kz-gold: #e8cd86;
-    --kz-gold-bg: #2b2616;
+    --kz-gold: #d9c78e;
+    --kz-gold-bg: #1a170d;
     --hm-bg: var(--kz-paper);
     --hm-text: var(--kz-ink);
     color-scheme: dark;
@@ -132,14 +141,12 @@
 
 /* ---- base ---- */
 html { -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--hm-bg); color: var(--hm-text); font-family: var(--kz-serif); font-size: var(--kz-t20); line-height: 1.62; font-optical-sizing: auto; -webkit-font-smoothing: antialiased; }
-h1, h2, h3, h4 { font-family: var(--kz-serif); font-weight: 600; letter-spacing: -.01em; }
-/* the interface speaks Grotesk; reading text stays Newsreader */
-button, input, select, textarea, .kz-header, .kz-footer, .kz-label, .kz-btn, .kz-chip, .kz-meta, .kz-byline, .kz-share, .kz-tags, .kz-pager, .kz-filter, .kz-eyebrow, .kz-toc, .kz-pn small { font-family: var(--kz-sans); }
-@media (max-width: 719px) { body { font-size: 1.125rem; line-height: 1.65; } }
+body { margin: 0; background: var(--hm-bg); color: var(--hm-text); font: 400 var(--kz-t18)/1.65 var(--kz-sans); letter-spacing: -.011em; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, h4 { font-family: var(--kz-sans); font-weight: 500; letter-spacing: -.035em; }
+@media (max-width: 719px) { body { font-size: 1.0625rem; line-height: 1.65; } }
 a { color: inherit; }
 img, svg { max-width: 100%; }
-:focus-visible { outline: 3px solid var(--kz-focus); outline-offset: 3px; border-radius: 3px; }
+:focus-visible { outline: 2px solid var(--kz-focus); outline-offset: 2px; border-radius: 4px; }
 ::selection { background: color-mix(in srgb, var(--kz-primary) 25%, transparent); }
 .kz-sr { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .kz-wrap { width: min(100% - 2 * var(--kz-gap), var(--hm-container)); margin-inline: auto; }
