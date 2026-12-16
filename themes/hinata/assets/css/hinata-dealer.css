@@ -108,3 +108,14 @@
   .hin-vrail > * { flex: 0 0 82%; scroll-snap-align: start; }
 }
 .hin-vdetail .hin-ledger--vehicle { margin-bottom: 32px; }
+
+/* ---- home search card (search_hero variant vehicle) ---- */
+.hin-hero .hin-search.hin-vsearch { max-width: 600px; gap: 12px; padding: 20px; border-width: 2px; }
+.hin-vsearch__two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px; }
+.hin-vsearch .hin-search__f, .hin-vsearch select { min-width: 0; max-width: 100%; text-overflow: ellipsis; }
+.hin-vsearch .hin-btn--primary { width: 100%; min-height: 56px; font-size: 18px; }
+.hin-vsearch > .hin-label { margin: 0; }
+.hin-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 0; padding: 0; list-style: none; }
+.hin-chip { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border: 1px solid var(--hin-ink); border-radius: 999px; background: var(--hin-card); color: var(--hin-ink); font: 550 14.5px/1 var(--hin-font); text-decoration: none; }
+.hin-chip:hover { background: var(--hin-ink); color: var(--hin-paper); }
+.hin-chip:focus-visible { outline: 2px solid var(--hin-ink); outline-offset: 2px; }

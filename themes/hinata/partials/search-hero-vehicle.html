@@ -1,0 +1,22 @@
+{{/* dot: the search_hero section view (.Content .Settings); the car search card, GET to the archive with f1 make, f2 model, max price, f5 max mileage */}}
+{{define "hin-search-hero-vehicle"}}{{$c := .Content}}{{$cur := default "£" .Settings.currency_symbol}}{{$arch := default "/properties" .Settings.listing_archive_url}}{{if eq $arch "/properties"}}{{$arch = "/used-cars"}}{{end}}{{$act := default $arch $c.action}}{{$img := ""}}{{with $c.image}}{{$img = imgsrc .}}{{end}}
+{{$n := (query (dict "schema" "listing" "attr" "status" "eq" "available" "limit" 1)).Total}}
+{{$makes := attrValues "listing" "make" 50}}{{$cars := (query (dict "schema" "listing" "order" "name" "limit" 100)).Items}}
+<div class="hin-wrap hin-hero hin-vhero{{if $img}} hin-hero--photo{{end}}">
+  <div class="hin-hero__copy">
+    <h1 class="hin-hero__h" {{hmf "headline"}}>{{default "Find your next car" $c.headline}}</h1>
+    {{with $c.lede}}<p class="hin-lede" {{hmf "lede"}}>{{.}}</p>{{end}}
+    <form class="hin-search hin-vsearch" method="get" action="{{cta $act}}" role="search" aria-label="Search used cars">
+      {{if or $c.status $n}}<p class="hin-label"{{with $c.status}} {{hmf "status"}}{{end}}>{{with $c.status}}{{.}}{{end}}{{if and $c.status $n}} · {{end}}{{if $n}}{{$n}} cars in stock{{end}}</p>{{end}}
+      <div class="hin-vsearch__two">
+        <label class="hin-search__f"><span class="hin-label" {{hmf "makeLabel"}}>{{default "Make" $c.makeLabel}}</span><select name="f1"><option value="">Any make</option>{{range $makes}}<option value="{{.Value}}">{{.Value}}</option>{{end}}</select></label>
+        <label class="hin-search__f"><span class="hin-label" {{hmf "modelLabel"}}>{{default "Model" $c.modelLabel}}</span><select name="f2"><option value="">Any model</option>{{range $makes}}{{$mk := .Value}}<optgroup label="{{$mk}}" data-hin-make="{{$mk}}">{{$seen := "|"}}{{range $cars}}{{$a := .Attrs}}{{if and (eq (printf "%v" $a.make) $mk) (ne (printf "%v" $a.status) "sold")}}{{$m := printf "%v" $a.model}}{{if and (ne $m "<nil>") (ne $m "") (not (contains $seen (printf "|%s|" $m)))}}{{$seen = printf "%s%s|" $seen $m}}<option value="{{$m}}" data-hin-make="{{$mk}}">{{$m}}</option>{{end}}{{end}}{{end}}</optgroup>{{end}}</select></label>
+        <label class="hin-search__f"><span class="hin-label" {{hmf "priceLabel"}}>{{default "Max price" $c.priceLabel}}</span><select name="max"><option value="">Any price</option>{{range list 5000 7500 10000 15000 20000 30000}}<option value="{{.}}">{{$cur}}{{template "hin-amount" .}}</option>{{end}}</select></label>
+        <label class="hin-search__f"><span class="hin-label" {{hmf "mileageLabel"}}>{{default "Max mileage" $c.mileageLabel}}</span><select name="f5"><option value="">Any mileage</option>{{range list 10000 20000 30000 50000 75000 100000}}<option value="{{.}}">{{template "hin-amount" .}} miles</option>{{end}}</select></label>
+      </div>
+      <button class="hin-btn hin-btn--primary" type="submit">{{if $n}}Show {{$n}} cars{{else}}{{default "Search" $c.submitLabel}}{{end}}</button>
+    </form>
+    {{with $c.chips}}<ul class="hin-chips">{{range .}}{{$l := .label}}{{with .href}}<li><a class="hin-chip" href="{{cta .}}">{{$l}}</a></li>{{end}}{{end}}</ul>{{end}}
+  </div>
+  {{with $img}}<div class="hin-hero__ph"><img src="{{.}}" alt="{{$c.imageAlt}}" width="900" height="760"></div>{{end}}
+</div>{{end}}

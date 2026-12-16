@@ -1,4 +1,4 @@
-{{define "section-search_hero"}}{{$c := .Content}}{{$areas := (query (dict "schema" "area" "order" "name" "limit" 50)).Items}}{{$cur := default "£" .Settings.currency_symbol}}{{$act := default (default "/properties" .Settings.listing_archive_url) $c.action}}{{$img := ""}}{{with $c.image}}{{$img = imgsrc .}}{{end}}
+{{define "section-search_hero"}}{{if eq (printf "%v" .Content.variant) "vehicle"}}{{template "hin-search-hero-vehicle" .}}{{else}}{{$c := .Content}}{{$areas := (query (dict "schema" "area" "order" "name" "limit" 50)).Items}}{{$cur := default "£" .Settings.currency_symbol}}{{$act := default (default "/properties" .Settings.listing_archive_url) $c.action}}{{$img := ""}}{{with $c.image}}{{$img = imgsrc .}}{{end}}
 <div class="hin-wrap hin-hero{{if $img}} hin-hero--photo{{end}}">
   <div class="hin-hero__copy">
     <h1 class="hin-hero__h" {{hmf "headline"}}>{{default "Find your next home" $c.headline}}</h1>
@@ -14,4 +14,4 @@
     </form>
   </div>
   {{with $img}}<div class="hin-hero__ph"><img src="{{.}}" alt="{{$c.imageAlt}}" width="900" height="760"></div>{{end}}
-</div>{{end}}
+</div>{{end}}{{end}}
