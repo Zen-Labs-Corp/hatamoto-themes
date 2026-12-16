@@ -8,6 +8,6 @@
 {{with $pt}}<div><dt>Property type</dt><dd>{{.}}</dd></div>{{end}}
 {{with $tn}}<div><dt>Tenure</dt><dd>{{.}}</dd></div>{{end}}
 {{with $a.tax_band}}<div><dt>Council tax</dt><dd>Band {{.}}</dd></div>{{end}}
-{{with $ep}}<div><dt>EPC</dt><dd>{{.}}</dd></div>{{end}}
+{{with $ep}}<div><dt>EPC</dt><dd><span class="hin-epc-band hin-epc-band--{{lower .}}">{{.}}</span></dd></div>{{end}}
 {{with $a.service_charge}}<div><dt>Service charge</dt><dd>{{$.Cur}}{{template "hin-amount" .}} per year</dd></div>{{end}}
 </dl>{{else}}<p class="hin-facts">{{with $a.bedrooms}}<span>{{.}} bed</span>{{end}}{{with $a.bathrooms}}<span>{{.}} bath</span>{{end}}{{with $pt}}<span>{{.}}</span>{{end}}{{with $a.floor_area}}<span>{{template "hin-amount" .}} {{$u}}</span>{{end}}</p>{{end}}{{end}}

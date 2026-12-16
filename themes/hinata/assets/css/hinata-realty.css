@@ -1,0 +1,21 @@
+/* Hinata realty-only blocks: floor plans, energy chart and the material
+   information text on a listing. Energy band colours are data, not accent. */
+
+.hin-plan, .hin-epc { margin: 0 0 18px; padding: 18px; border: 1px solid var(--hin-rule); border-radius: var(--hin-radius); background: var(--hin-card); }
+.hin-plan img, .hin-epc img { display: block; width: 100%; height: auto; }
+.hin-epc { max-width: 560px; }
+.hin-detail__main .hin-prose { padding: 4px 0 0; border-top: 2px solid var(--hin-ink); }
+.hin-prose table { width: 100%; border-collapse: collapse; }
+.hin-prose th, .hin-prose td { padding: 10px 12px 10px 0; border-bottom: 1px solid var(--hin-rule); text-align: start; vertical-align: top; }
+.hin-prose th { font: 600 12px/1.2 var(--hin-font); font-stretch: 112%; letter-spacing: .1em; text-transform: uppercase; color: var(--hin-muted); }
+
+/* the EPC letter in the ledger carries its band colour */
+:root {
+  --hin-epc-a: #0b7a3e; --hin-epc-b: #3a9b3c; --hin-epc-c: #7fb82f; --hin-epc-d: #b89a00;
+  --hin-epc-e: #c9701a; --hin-epc-f: #c2481f; --hin-epc-g: #a8281f;
+}
+.hin-epc-band { display: inline-block; min-width: 28px; padding: 2px 8px; border-radius: var(--hin-radius); color: #fff; font-weight: 700; text-align: center; }
+.hin-epc-band--a { background: var(--hin-epc-a); } .hin-epc-band--b { background: var(--hin-epc-b); }
+.hin-epc-band--c { background: var(--hin-epc-c); color: #10231b; } .hin-epc-band--d { background: var(--hin-epc-d); color: #1d1c19; }
+.hin-epc-band--e { background: var(--hin-epc-e); } .hin-epc-band--f { background: var(--hin-epc-f); }
+.hin-epc-band--g { background: var(--hin-epc-g); }
