@@ -1,0 +1,16 @@
+{{/* The vehicle variant of the facts: year, mileage, fuel, gearbox and the like. Never reads the VIN. */}}
+{{/* dot: an enum value. Prints it as a label: suv -> SUV, part_exchange -> Part exchange; empty prints nothing. */}}
+{{define "hin-vlabel"}}{{$s := printf "%v" .}}{{if and $s (ne $s "<nil>")}}{{$s = replace $s "_" " "}}{{if or (eq (lower $s) "suv") (eq (lower $s) "mpv")}}{{upper $s}}{{else}}{{upper (slice $s 0 1)}}{{slice $s 1}}{{end}}{{end}}{{end}}
+{{/* dot: dict "A" <attrs map> "Mode" "line"|"ledger" "Cur" <currency symbol> */}}
+{{define "hin-listing-facts-vehicle"}}{{$a := .A}}{{$mi := ""}}{{$mu := "mi"}}{{with $a.mileage}}{{with .value}}{{$mi = printf "%v" .}}{{end}}{{if eq (printf "%v" .unit) "KMT"}}{{$mu = "km"}}{{end}}{{end}}{{$eng := ""}}{{with $a.engine_cc}}{{$t := div (add (atoi .) 50) 100}}{{if gt $t 0}}{{$eng = printf "%d.%d L" (div $t 10) (mod $t 10)}}{{end}}{{end}}{{$mot := ""}}{{with $a.mot_expiry}}{{$mot = formatDate . "Jan 2006"}}{{end}}{{$sh := ""}}{{$sv := printf "%v" $a.service_history}}{{if eq $sv "full"}}{{$sh = "Full"}}{{else if eq $sv "part"}}{{$sh = "Part"}}{{else if eq $sv "none"}}{{$sh = "None"}}{{end}}
+{{if eq .Mode "ledger"}}<dl class="hin-ledger hin-ledger--vehicle">
+{{with $a.year}}<div><dt>Year</dt><dd>{{.}}</dd></div>{{end}}
+{{with $mi}}<div><dt>{{if eq $mu "km"}}Km{{else}}Miles{{end}}</dt><dd>{{template "hin-amount" .}}</dd></div>{{end}}
+{{with $a.fuel}}<div><dt>Fuel</dt><dd>{{template "hin-vlabel" .}}</dd></div>{{end}}
+{{with $a.gearbox}}<div><dt>Gearbox</dt><dd>{{template "hin-vlabel" .}}</dd></div>{{end}}
+{{with $a.body}}<div><dt>Body</dt><dd>{{template "hin-vlabel" .}}</dd></div>{{end}}
+{{with $a.owners}}<div><dt>Owners</dt><dd>{{.}}</dd></div>{{end}}
+{{with $eng}}<div><dt>Engine</dt><dd>{{.}}</dd></div>{{end}}
+{{with $mot}}<div><dt>MOT</dt><dd>{{.}}</dd></div>{{end}}
+{{with $sh}}<div><dt>History</dt><dd>{{.}}</dd></div>{{end}}
+</dl>{{else}}<p class="hin-facts hin-facts--vehicle">{{with $a.year}}<span>{{.}}</span>{{end}}{{with $mi}}<span>{{template "hin-amount" .}} {{$mu}}</span>{{end}}{{with $a.fuel}}<span>{{template "hin-vlabel" .}}</span>{{end}}{{with $a.gearbox}}<span>{{template "hin-vlabel" .}}</span>{{end}}</p>{{end}}{{end}}
