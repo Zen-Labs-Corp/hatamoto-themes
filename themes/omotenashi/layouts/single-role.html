@@ -4,7 +4,8 @@
 <div class="om-entry__grid">
 <div class="om-entry__main">
 {{template "page-body" .}}
-{{with $a.skills}}<ul class="om-skills">{{range .}}<li>{{.}}</li>
+{{with $a.skills}}<h2 class="om-skills__title">{{t $ "skills"}}</h2>
+<ul class="om-skills">{{range .}}<li>{{.}}</li>
 {{end}}</ul>{{end}}
 </div>
 <div class="om-entry__side">
