@@ -1,0 +1,9 @@
+{{define "section-reviews_band"}}{{$c := .Content}}
+<div class="hin-wrap hin-proof">
+  <div class="hin-proof__score">
+    {{with $c.score}}<p class="hin-proof__num" {{hmf "score"}}>{{.}}<span> out of 5</span></p>{{end}}
+    {{if or $c.count $c.source}}<p class="hin-label">{{with $c.count}}{{.}} reviews{{end}}{{with $c.source}} on <span {{hmf "source"}}>{{.}}</span>{{end}}</p>{{end}}
+  </div>
+  {{range $c.quotes}}<figure class="hin-quote"><blockquote><p>{{.text}}</p></blockquote>{{with .name}}<figcaption>{{.}}</figcaption>{{end}}</figure>
+  {{end}}
+</div>{{end}}

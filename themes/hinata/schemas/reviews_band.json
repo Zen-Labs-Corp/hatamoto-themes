@@ -1,0 +1,19 @@
+{
+  "x-hm-section": {"title": "Reviews band", "description": "A review score with the number of reviews and its source, beside up to two short quotes", "example": {"score": "4.9", "count": 120, "source": "an independent review site", "quotes": [{"text": "Clear advice from start to finish.", "name": "A. Reader"}]}},
+  "type": "object",
+  "properties": {
+    "score": {"type": "string", "title": "Score", "x-hm-field": "plaintext"},
+    "count": {"type": "integer", "title": "Number of reviews", "minimum": 0},
+    "source": {"type": "string", "title": "Review source", "x-hm-field": "plaintext"},
+    "quotes": {
+      "type": "array", "title": "Quotes", "maxItems": 2, "x-hm-item-label": "quote",
+      "items": {
+        "type": "object",
+        "properties": {
+          "text": {"type": "string", "title": "Quote", "x-hm-field": "plaintext"},
+          "name": {"type": "string", "title": "Name", "x-hm-field": "plaintext"}
+        }
+      }
+    }
+  }
+}

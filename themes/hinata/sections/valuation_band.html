@@ -1,0 +1,8 @@
+{{define "section-valuation_band"}}{{$c := .Content}}
+<div class="hin-band"><div class="hin-wrap hin-band__inner">
+  <div>
+    <h2 class="hin-band__h" {{hmf "heading"}}>{{default "What's your home worth?" $c.heading}}</h2>
+    {{with $c.text}}<p {{hmf "text"}}>{{.}}</p>{{end}}
+  </div>
+  {{with $c.ctaUrl}}<a class="hin-btn hin-btn--light" href="{{cta .}}" {{hmf "ctaLabel"}}>{{default "Book a valuation" $c.ctaLabel}}</a>{{end}}
+</div></div>{{end}}
