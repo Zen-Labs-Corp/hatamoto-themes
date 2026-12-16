@@ -12,7 +12,7 @@
 <a class="hm-skip" href="#main-content">Skip to content</a>
 {{template "header" .}}
 <main id="main-content" tabindex="-1"{{with .EntityID}} {{hment .}}{{end}}>
-{{template "content" .}}
+{{template "om-pagetitle" .}}{{template "content" .}}
 {{if eq .Path "/donate/thanks"}}<div class="om-wrap om-share">{{template "plugin/share_buttons/links" .}}</div>{{end}}
 </main>
 {{template "footer" .}}
