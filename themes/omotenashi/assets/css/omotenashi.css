@@ -177,7 +177,9 @@
   .om-brand { font-size: 20px; }
   .om-header__cta { padding-inline: 14px; }
   .om-mode { inline-size: 44px; }
-  .om-brand__name { display: block; max-inline-size: 30vw; line-height: 1.1; overflow-wrap: anywhere; }
+  .om-brand { flex: 1 1 0; min-inline-size: 0; }
+  .om-brand__name { display: block; min-inline-size: 0; line-height: 1.2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .om-header__end { flex: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {

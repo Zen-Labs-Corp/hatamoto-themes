@@ -43,3 +43,11 @@
 
 /* donations sections sit directly in <main> with no container: give them the page gutter */
 .om-body main .donations { box-sizing: border-box; padding-inline: var(--om-pad); }
+
+/* donate form: the frequency links read as one segmented control (the plugin owns the markup) */
+.om-body main .donations-freqs { display: flex; margin: 0 0 24px; border: 2px solid var(--hm-text); border-radius: var(--hm-radius-sm); overflow: hidden; }
+.om-body main .donations-freqs > * { display: flex; flex: 1 1 0; align-items: center; justify-content: center; min-block-size: 48px; padding: 8px 12px; font-size: var(--om-t-meta); font-weight: 700; text-align: center; text-decoration: none; }
+.om-body main .donations-freqs > * + * { border-inline-start: 2px solid var(--hm-text); }
+.om-body main .donations-freqs > a { color: var(--hm-text); }
+.om-body main .donations-freqs > a:hover { background: var(--om-tint); }
+.om-body main .donations-freqs > :is(strong, [aria-current]) { background: var(--hm-text); color: var(--hm-bg); }
