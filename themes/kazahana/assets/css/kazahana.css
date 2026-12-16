@@ -30,9 +30,6 @@
   --kz-edge: #8f8f8f;                      /* borders of controls only (3.2:1, WCAG 1.4.11); never text */
   --kz-focus: var(--hm-text);
   --kz-link: var(--hm-text);               /* inline body links: ink with an accent underline */
-  --kz-ok: #2c6b4f;
-  --kz-gold: #6b5210;
-  --kz-gold-bg: #f6f1e0;
 
   /* the engine's names */
   --hm-primary: #171717;                  /* neutral; the owner's primary colour replaces this */
@@ -52,12 +49,11 @@
   /* type: Geist for everything, Geist Mono for the cut line and plan prices */
   --hm-font: "Geist", "Helvetica Neue", Arial, sans-serif;
   --hm-font-heading: var(--hm-font);
-  --kz-serif: var(--hm-font-heading);
   --kz-sans: var(--hm-font);
   --kz-mono: "Geist Mono", ui-monospace, Menlo, monospace;
   --kz-t13: .8125rem; --kz-t14: .875rem; --kz-t15: .9375rem; --kz-t16: 1rem; --kz-t17: 1.0625rem; --kz-t18: 1.125rem;
   --kz-t20: 1.25rem; --kz-t22: 1.375rem; --kz-t24: 1.5rem; --kz-t28: 1.75rem; --kz-t32: 2rem;
-  --kz-t36: 2.25rem; --kz-t40: 2.5rem; --kz-t48: 3rem; --kz-t64: 4rem;
+  --kz-t40: 2.5rem;
 
   /* shape and rhythm (multiples of 4) */
   --hm-radius-sm: 6px;
@@ -66,28 +62,17 @@
   --kz-col: 680px;
   --kz-wide: 920px;
   --kz-wrap: 1080px;
-  --kz-s1: 8px; --kz-s2: 16px; --kz-s3: 24px; --kz-s4: 40px; --kz-s5: 64px; --kz-s6: 96px;
+  --kz-s5: 64px;
   --hm-container: 67.5rem;
   --kz-gap: clamp(1rem, 2.5vw, 2rem);
   --kz-section: clamp(3rem, 7vw, 5.5rem);
   --kz-measure: 42.5rem;
   --kz-step--1: .875rem;
-  --kz-step-1: 1.25rem;
-  --kz-step-2: 1.6rem;
-  --kz-step-3: 2.2rem;
-  --kz-step-4: clamp(2.4rem, 6vw, 3.2rem);
-  --kz-step-5: clamp(2.6rem, 6vw, 4.6rem);
 
-  /* names of the 1.2 palette, kept until the blocks that use them are redrawn */
+  /* names of the 1.2 palette still read by a rule */
   --kz-muted: var(--kz-ink-2);
-  --kz-line: var(--kz-hair);
   --kz-primary-ink: var(--kz-accent-ink);
-  --kz-frost: var(--kz-tint);
   --kz-code: color-mix(in srgb, var(--kz-ink) 5%, var(--kz-paper));
-  --kz-pine: #171717;
-  --kz-pine-ink: #ededed;
-  --kz-pine-soft: #a1a1a1;
-  --kz-pine-line: color-mix(in srgb, var(--kz-pine-ink) 28%, transparent);
 }
 
 /* palette (dark): the toggle, a saved choice, the owner's dark default, and
@@ -107,9 +92,6 @@
   --kz-primary: color-mix(in srgb, var(--hm-primary) 8%, #ededed);
   --kz-primary-text: var(--kz-ink);
   --kz-link: var(--hm-text);
-  --kz-ok: #7fd0a8;
-  --kz-gold: #d9c78e;
-  --kz-gold-bg: #1a170d;
   --hm-bg: var(--kz-paper);
   --hm-text: var(--kz-ink);
   color-scheme: dark;
@@ -129,9 +111,6 @@
     --kz-primary: color-mix(in srgb, var(--hm-primary) 8%, #ededed);
     --kz-primary-text: var(--kz-ink);
     --kz-link: var(--hm-text);
-    --kz-ok: #7fd0a8;
-    --kz-gold: #d9c78e;
-    --kz-gold-bg: #1a170d;
     --hm-bg: var(--kz-paper);
     --hm-text: var(--kz-ink);
     color-scheme: dark;
@@ -142,7 +121,6 @@
 html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--hm-bg); color: var(--hm-text); font: 400 var(--kz-t18)/1.65 var(--kz-sans); letter-spacing: -.011em; -webkit-font-smoothing: antialiased; }
 h1, h2, h3, h4 { font-family: var(--kz-sans); font-weight: 500; letter-spacing: -.035em; }
-@media (max-width: 719px) { body { font-size: 1.0625rem; line-height: 1.65; } }
 a { color: inherit; }
 img, svg { max-width: 100%; }
 :focus-visible { outline: 2px solid var(--kz-focus); outline-offset: 2px; border-radius: 4px; }
@@ -154,12 +132,10 @@ img, svg { max-width: 100%; }
 /* buttons, chips, search */
 .kz-btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; padding: 0 16px; border: 1px solid var(--kz-hair-2); border-radius: var(--hm-radius-sm); background: var(--hm-bg); color: var(--hm-text); font: 500 var(--kz-t14)/1 var(--kz-sans); text-decoration: none; cursor: pointer; min-block-size: 40px; }
 .kz-btn:hover { border-color: var(--kz-edge); }
+.kz-btn--accent { background: var(--kz-primary); border-color: var(--kz-primary); color: var(--kz-accent-ink); }
+.kz-btn--accent:hover { border-color: var(--kz-primary); opacity: .88; }
 .kz-btn--lg { min-block-size: 44px; padding-inline: 20px; font-size: var(--kz-t15); }
-.kz-btn--sm { min-block-size: 32px; padding: 0 12px; font-size: var(--kz-t13); }
-.kz-btn--accent, .kz-btn--red { background: var(--kz-primary); border-color: var(--kz-primary); color: var(--kz-accent-ink); }
-.kz-btn--accent:hover, .kz-btn--red:hover { border-color: var(--kz-primary); opacity: .88; }
 .kz-btn--quiet { border-color: var(--kz-hair-2); }
-.kz-btn--pine { background: var(--kz-pine-ink); border-color: var(--kz-pine-ink); color: var(--kz-pine); }
 .kz-chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .kz-chip { display: inline-flex; align-items: center; min-block-size: 32px; box-sizing: border-box; padding: 0 12px; border: 1px solid var(--kz-hair-2); border-radius: var(--hm-radius-sm); color: var(--kz-ink-2); font: 400 var(--kz-t14)/1 var(--kz-sans); text-decoration: none; }
 .kz-chip:hover { border-color: var(--kz-edge); color: var(--hm-text); }
@@ -169,9 +145,6 @@ img, svg { max-width: 100%; }
 .kz-search input { inline-size: 100%; box-sizing: border-box; min-block-size: 40px; padding: 0 12px; border: 1px solid var(--kz-edge); border-radius: var(--hm-radius-sm); background: var(--hm-bg); color: var(--hm-text); font: 400 var(--kz-t14) var(--kz-sans); }
 .kz-search input::placeholder { color: var(--kz-ink-3); opacity: 1; }
 .kz-search .kz-btn { flex: none; }
-.kz-search--onpine input { border-color: color-mix(in srgb, var(--kz-pine-ink) 65%, transparent); background: color-mix(in srgb, var(--kz-pine-ink) 10%, transparent); color: var(--kz-pine-ink); }
-.kz-search--onpine input::placeholder { color: var(--kz-pine-ink); opacity: .7; }
-.kz-search--onpine .kz-btn { background: var(--kz-pine-ink); border-color: var(--kz-pine-ink); color: var(--kz-pine); }
 
 [data-kz-density="compact"] { --kz-section: clamp(2.5rem, 6vw, 4.5rem); }
 .hm-section { padding-block: var(--kz-section); }
@@ -225,16 +198,6 @@ img, svg { max-width: 100%; }
 .kz-menu__list a[aria-current] { color: var(--hm-text); text-decoration: underline; text-decoration-color: var(--kz-edge); text-underline-offset: 4px; }
 .kz-menu__panel .kz-label { margin-block-start: 1.4rem; }
 .kz-menu__panel .kz-search { margin-block-start: 1.4rem; }
-@media (max-width: 899px) {
-  .kz-hd__nav { display: none; }
-  .kz-menu { display: block; }
-}
-@media (max-width: 719px) {
-  .kz-hd__in { min-block-size: 56px; gap: 12px; }
-  .kz-hd .kz-signin, .kz-hd .kz-icon { display: none; }
-  .kz-hd__act { gap: 8px; }
-  .kz-mode, .kz-menu summary { inline-size: 44px; block-size: 44px; }
-}
 
 /* ---- shell: footer (one wrapping row) ---- */
 .kz-footer { margin-block-start: var(--kz-section); border-block-start: 1px solid var(--kz-hair); color: var(--kz-ink-3); font: 400 var(--kz-t13)/20px var(--kz-sans); }
@@ -304,7 +267,6 @@ img, svg { max-width: 100%; }
 .kz-pagehead .kz-eyebrow { margin-block-end: 12px; }
 .kz-pagehead h1 { margin: 0 0 12px; font: 500 var(--kz-t40)/44px var(--kz-sans); letter-spacing: -.045em; overflow-wrap: anywhere; }
 .kz-pagehead__lede { max-inline-size: 42rem; margin: 0 0 8px; color: var(--kz-ink-2); font: 400 var(--kz-t18)/28px var(--kz-sans); letter-spacing: -.011em; }
-.kz-pagehead__job { font-style: normal; }
 .kz-pagehead__count { margin: 8px 0 0; color: var(--kz-ink-3); font: 400 var(--kz-t13)/20px var(--kz-sans); }
 .kz-pagehead .kz-chips { margin: 1rem 0 0; padding: 0; list-style: none; }
 /* search field: one row, a surface field and a quiet button */
@@ -413,11 +375,18 @@ mark { padding: 0 .15em; border-radius: 3px; background: color-mix(in srgb, var(
 .kz-mbar { display: none; }
 
 /* ---- responsive ---- */
-@media (max-width: 900px) {
+@media (max-width: 899px) {
+  .kz-hd__nav { display: none; }
+  .kz-menu { display: block; }
   .kz-list { grid-template-columns: minmax(0, 1fr); }
   .kz-ep .kz-post { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 719px) {
+  body { font-size: 1.0625rem; line-height: 1.65; }
+  .kz-hd__in { min-block-size: 56px; gap: 12px; }
+  .kz-hd .kz-signin, .kz-hd .kz-icon { display: none; }
+  .kz-hd__act { gap: 8px; }
+  .kz-mode, .kz-menu summary { inline-size: 44px; block-size: 44px; }
   .kz-post-hd { padding-block-start: 32px; }
   .kz-post-hd h1 { font-size: var(--kz-t32); line-height: 36px; }
   .kz-post-hd .kz-dek { font-size: var(--kz-t18); line-height: 28px; }
@@ -447,13 +416,19 @@ mark { padding: 0 .15em; border-radius: 3px; background: color-mix(in srgb, var(
   .hm-comment__actions a { display: inline-flex; align-items: center; min-block-size: 44px; min-inline-size: 44px; }
   .kz-prose table { display: block; overflow-x: auto; }
   .kz-footer li a { display: inline-block; padding-block: 12px; }
-}
-@media (max-width: 600px) {
   .kz-pagehead h1 { font-size: var(--kz-t32); line-height: 36px; }
 }
-/* forced colours drop backgrounds and colour shifts: mark the current item with a line */
+/* forced colours drop backgrounds and colour shifts: mark the current item with a line, keep every border */
 @media (forced-colors: active) {
+  .kz-hd__nav a[aria-current], .kz-menu__list a[aria-current], .kz-footer a[aria-current], .kz-chip[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
   .kz-chip[aria-current] { border-width: 3px; font-weight: 700; }
+  .kz-btn, .kz-btn--accent { border: 1px solid ButtonText; }
+  .kz-field, .kz-gate, .kz-end, .kz-plan, [class*="hm-section--members_"] .hm-mb { border-color: CanvasText; }
+  .kz-plan:has(input:checked) { outline: 3px solid Highlight; outline-offset: 2px; }
+  .kz-picker .kz-bill { border-color: CanvasText; }
+  .kz-bill__in:checked + label, .hm-section--members_pricing .hm-pricing input:checked + label.hm-int { outline: 3px solid Highlight; outline-offset: -3px; }
+  .kz-prose .kz-cut::before, .kz-prose .kz-cut::after { border-block-start-color: CanvasText; }
+  .kz-prose > :has(+ .kz-cut)::after, .kz-prose > :not(.kz-cut):has(+ .kz-gate)::after { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
