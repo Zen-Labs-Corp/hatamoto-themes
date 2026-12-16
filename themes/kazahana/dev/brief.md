@@ -38,6 +38,6 @@
 
 ## 1.3 direction
 
-Version 1.3 restyles the theme as a newsletter publication: Newsreader and Schibsted Grotesk,
-a nameplate header, post rows with a dek and access marks, margin notes, the cut and gate card.
-The details are in the CHANGELOG under 1.3.0; the sections above describe the first design.
+Version 1.3 restyled the theme as a newsletter publication; version 1.4 moved it to a plain
+Geist look: Geist and Geist Mono, a one-bar header, a one-column home, quiet post rows, the cut
+and plan card. The details are in the CHANGELOG under 1.4.0; the sections above describe the first design.
