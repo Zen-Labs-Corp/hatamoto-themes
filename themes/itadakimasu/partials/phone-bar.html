@@ -1,0 +1,6 @@
+{{define "ita-phone-bar"}}{{if and (ne (printf "%v" .Settings.phone_bar) "false") (ne .SchemaSlug "table-booking-page")}}{{$book := ""}}{{with .Settings.booking_url}}{{$book = .}}{{end}}{{$phone := .Site.Phone}}{{with .Business}}{{with .Phone}}{{$phone = .}}{{end}}{{end}}{{$menu := false}}{{range .Site.Nav}}{{if and (not $menu) (not .NoLink) (or (not $book) (ne .Href $book))}}{{$menu = .}}{{end}}{{end}}{{if or $book $menu $phone}}<nav class="ita-pbar" aria-label="Quick actions">
+{{if $book}}<a class="hm-btn" href="{{cta $book}}">{{default "Book a table" .Settings.book_label}}</a>
+{{end}}{{if $menu}}<a class="hm-btn hm-btn--secondary" href="{{cta $menu.Href}}">{{$menu.Label}}</a>
+{{end}}{{with $phone}}<a class="hm-btn hm-btn--secondary" href="{{telHref .}}">Call</a>
+{{end}}</nav>
+{{end}}{{end}}{{end}}

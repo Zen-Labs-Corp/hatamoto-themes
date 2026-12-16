@@ -1,0 +1,13 @@
+{{/* ita-hours: the weekly table, the dated exceptions and the free-text note of the business profile, else the site's hours text. Prints nothing when there is none. Takes the page context. */}}
+{{define "ita-hours"}}{{$rich := false}}{{with .Business}}{{if or .OpeningHours .SpecialHours .Hours}}{{$rich = true}}{{end}}{{end}}{{if $rich}}{{with .Business.OpeningHours}}<table class="ita-hours">
+<caption class="ita-sr">Opening hours</caption>
+{{range .}}<tr><th scope="row">{{join .Days ", "}}</th><td>{{if or .Opens .Closes}}<time>{{.Opens}}</time>&ndash;<time>{{.Closes}}</time>{{else}}closed{{end}}</td></tr>
+{{end}}</table>
+{{end}}{{with .Business.SpecialHours}}<div class="ita-special">
+<p class="ita-cap ita-mute">Special hours</p>
+<ul>{{range .}}<li><span class="ita-special__when"><time datetime="{{.From}}">{{.From}}</time>{{with .To}}&ndash;<time datetime="{{.}}">{{.}}</time>{{end}}</span> {{if .Closed}}closed{{else}}<time>{{.Opens}}</time>&ndash;<time>{{.Closes}}</time>{{end}}</li>
+{{end}}</ul>
+</div>
+{{end}}{{with .Business.Hours}}<p class="ita-hours-note">{{.}}</p>
+{{end}}{{else}}{{with .Site.Hours}}<p class="ita-hours-note">{{.}}</p>
+{{end}}{{end}}{{end}}

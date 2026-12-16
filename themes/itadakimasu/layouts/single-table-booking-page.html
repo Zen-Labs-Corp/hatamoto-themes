@@ -1,0 +1,7 @@
+{{/* Pages the table-booking plugin owns (reserve, enquire, gift cards ...): a title unless the first block is a hero, then the blocks (the plugin appends its flow sections), else the body. No date, no author. */}}
+{{define "content"}}{{$first := ""}}{{with .Blocks}}{{$b := index . 0}}{{$first = $b.Type}}{{end}}{{$t := .Page.Name}}{{with .Entity}}{{$t = .Title}}{{end}}<article class="ita-flowpage">
+{{if ne $first "hero"}}<header class="ita-wrap ita-flowpage__head"><h1>{{$t}}</h1>
+{{with .Page.Description}}<p class="ita-lede">{{.}}</p>
+{{end}}</header>
+{{end}}{{template "page-body" .}}
+</article>{{end}}

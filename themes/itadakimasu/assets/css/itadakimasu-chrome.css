@@ -1,0 +1,139 @@
+/* Itadakimasu: the frame around every page: header, phone sheet, service
+   line, the fixed Book bar and (below) the footer. Plain HTML and CSS, no
+   script: the sheet is a <details>, the bar is a nav of links. */
+
+/* ---- header ---- */
+.ita-header { border-bottom: 1px solid var(--ita-rule); background: var(--hm-bg); }
+.ita-header__inner { display: flex; align-items: center; gap: 32px; min-height: 84px; }
+.ita-mark { color: var(--hm-text); font: 400 28px/1 var(--hm-font-heading); letter-spacing: -.005em; text-decoration: none; white-space: nowrap; min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; }
+.ita-mark:hover { text-decoration: none; }
+.ita-mark small { display: block; overflow: hidden; text-overflow: ellipsis; margin-top: 4px; font: italic 400 15px/1.2 var(--hm-font); letter-spacing: 0; color: var(--hm-muted); }
+.ita-mark img { display: block; max-height: 36px; max-inline-size: min(60vw, 240px); width: auto; }
+.ita-nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 0 26px; min-inline-size: 0; margin-inline-start: auto; }
+.ita-nav a { padding: 10px 0; font-size: 18px; text-decoration: none; }
+.ita-nav a:hover { text-decoration: underline; text-decoration-color: var(--hm-primary); }
+.ita-nav a[aria-current="page"] { text-decoration: underline; text-decoration-color: var(--hm-primary); text-decoration-thickness: 2px; text-underline-offset: 8px; }
+.ita-header__end { display: flex; flex: none; align-items: center; gap: 12px; }
+.ita-mark + .ita-header__end { margin-inline-start: auto; }
+.ita-nav + .ita-header__end { margin-inline-start: 0; }
+.ita-mode { display: inline-grid; place-items: center; inline-size: 44px; block-size: 44px; padding: 0; border: 1px solid var(--hm-text); border-radius: var(--hm-radius-sm); background: none; color: var(--hm-text); cursor: pointer; }
+.ita-mode[hidden] { display: none; }
+.ita-mode svg { inline-size: 18px; block-size: 18px; }
+.ita-sun, [data-theme="dark"] .ita-moon { display: none; }
+[data-theme="dark"] .ita-sun { display: block; }
+
+.ita-nav__group { position: relative; }
+.ita-nav__group > summary { padding: 10px 0; font-size: 18px; list-style: none; cursor: pointer; }
+.ita-nav__group > summary::-webkit-details-marker { display: none; }
+.ita-nav__group > summary::after { content: ""; display: inline-block; margin-inline-start: 8px; inline-size: 6px; block-size: 6px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: translateY(-3px) rotate(45deg); }
+.ita-nav__group > ul { position: absolute; inset-block-start: 100%; inset-inline-start: -16px; z-index: 30; min-inline-size: 200px; margin: 0; padding: 8px 16px; list-style: none; border: 1px solid var(--hm-text); background: var(--hm-bg); }
+.ita-nav__group li a { display: block; white-space: nowrap; }
+
+/* ---- phone sheet: hidden on desktop ---- */
+.ita-sheet { display: none; }
+.ita-sheet > summary { list-style: none; cursor: pointer; }
+.ita-sheet > summary::-webkit-details-marker { display: none; }
+.ita-sheet__link { display: block; padding: 12px 0; border-bottom: 1px solid var(--ita-rule); font: 400 32px/1.15 var(--hm-font-heading); text-decoration: none; }
+.ita-sheet__link[aria-current="page"] { text-decoration: underline; text-decoration-color: var(--hm-primary); text-decoration-thickness: 2px; }
+.ita-sheet__head { margin: 20px 0 0; padding-bottom: 4px; font: 500 14px/1.2 var(--hm-font); letter-spacing: .09em; text-transform: uppercase; color: var(--hm-muted); }
+.ita-sheet__link--sub { padding-inline-start: 20px; font-size: 26px; }
+.ita-sheet__info { margin-top: 24px; font-size: 17px; }
+
+/* ---- service line ---- */
+.ita-service { border-bottom: 1px solid var(--ita-rule); font-size: 16px; }
+.ita-service__inner { display: flex; align-items: center; gap: 20px; min-height: 40px; }
+.ita-service p { margin: 0; }
+.ita-service__note { margin-inline-start: auto; font-style: italic; color: var(--hm-muted); }
+
+/* ---- fixed phone bar: hidden on desktop ---- */
+.ita-pbar { display: none; }
+
+@media (max-width: 1080px) {
+  .ita-nav { gap: 18px; }
+}
+
+@media (max-width: 760px) {
+  .ita-header__inner { min-height: 64px; gap: 12px; }
+  .ita-mark { font-size: 23px; }
+  .ita-mark small, .ita-nav, .ita-header__cta { display: none; }
+  .ita-header__end { margin-inline-start: auto; }
+  .ita-sheet { display: block; }
+  .ita-sheet > summary { display: flex; align-items: center; justify-content: center; min-inline-size: 44px; min-block-size: 44px; padding: 0 12px; border: 1px solid var(--hm-text); border-radius: var(--hm-radius-sm); font-size: 17px; }
+  .ita-sheet[open] > summary { background: var(--hm-text); color: var(--hm-bg); }
+  .ita-sheet__panel { position: fixed; inset: 64px 0 0 0; z-index: 30; padding: 8px var(--ita-pad) 120px; overflow: auto; border-top: 1px solid var(--ita-rule); background: var(--hm-bg); }
+  .ita-service__inner { flex-direction: column; align-items: flex-start; gap: 2px; min-height: 0; padding-block: 10px; }
+  .ita-service__note { margin-inline-start: 0; }
+
+  .ita-pbar {
+    display: flex; gap: 8px; position: fixed; inset: auto 0 0 0; z-index: 20;
+    padding: 10px var(--ita-pad) calc(10px + env(safe-area-inset-bottom));
+    background: var(--hm-bg); border-top: 1px solid var(--hm-text);
+  }
+  .ita-pbar .hm-btn { flex: 1; min-height: 52px; padding: 0 12px; }
+  .ita-pbar .hm-btn:first-child { flex: 2; }
+  .ita-pbar .hm-btn--secondary { background: transparent; color: var(--hm-text); border-color: var(--hm-text); }
+  /* clear the bar so the footer and the last button stay reachable */
+  body:has(.ita-pbar) { padding-bottom: 76px; }
+}
+
+/* ---- hours table: used by the footer and the visit block ---- */
+.ita-hours { inline-size: 100%; border-collapse: collapse; font-size: 18px; }
+.ita-hours th, .ita-hours td { padding: 9px 0; border-bottom: 1px solid var(--ita-rule); }
+.ita-hours th { font-weight: 400; text-align: start; }
+.ita-hours td { text-align: end; }
+.ita-hours-note { margin: 12px 0 0; font-style: italic; color: var(--hm-muted); }
+.ita-special { margin-top: 20px; }
+.ita-special ul { margin: 6px 0 0; padding: 0; list-style: none; }
+.ita-special li { padding: 6px 0; border-bottom: 1px solid var(--ita-rule); font-variant-numeric: lining-nums tabular-nums; }
+.ita-special__when { font-weight: 500; }
+.ita-address { font-style: normal; }
+.ita-address span { display: block; }
+
+/* ---- visit block ---- */
+.ita-visit { border-bottom: 1px solid var(--ita-rule); }
+.ita-visit:not(:has(.ita-visit__hours > *, .ita-visit__where > *)) { display: none; }
+.ita-visit__inner { display: grid; grid-template-columns: 1fr 1fr; gap: 48px 64px; padding-block: 64px; align-items: start; }
+.ita-visit__inner > * { min-inline-size: 0; }
+.ita-visit__where p { margin: 12px 0 0; }
+.ita-visit__where .ita-address { font-size: 21px; line-height: 1.4; }
+
+/* ---- footer ---- */
+.ita-footer { padding: 72px 0 48px; font-size: 17px; border-top: 1px solid var(--ita-rule); }
+.ita-footer__grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 3fr) minmax(0, 6fr); gap: 40px; }
+.ita-footer__house { grid-column: 1; }
+.ita-footer__house p { margin: 0 0 6px; }
+.ita-footer__mark { margin-bottom: 14px !important; font: 400 32px/1.1 var(--hm-font-heading); letter-spacing: -.005em; }
+.ita-footer__title { margin: 0 0 14px; font: 500 14px/1.2 var(--hm-font); letter-spacing: .09em; text-transform: uppercase; color: var(--hm-muted); }
+.ita-footer ul { margin: 0; padding: 0; list-style: none; }
+.ita-footer li a { display: inline-block; padding: 4px 0; text-decoration: none; }
+.ita-footer li a:hover { text-decoration: underline; }
+.ita-footer li a[aria-current="page"] { text-decoration: underline; text-decoration-color: var(--hm-primary); }
+.ita-footer__hours .ita-hours { font-size: 16px; }
+.ita-footer__hours .ita-hours th, .ita-footer__hours .ita-hours td { padding: 7px 0; }
+.ita-footer__hours .ita-hours td { white-space: nowrap; padding-inline-start: 12px; }
+.ita-footer__nav { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 32px 40px; align-content: start; }
+.ita-footer__group--loose ul { column-count: 2; column-gap: 40px; }
+.ita-footer__group--loose li { break-inside: avoid; }
+.ita-footer__group--loose:only-child { grid-column: 1 / -1; }
+.ita-footer__legal { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 20px; padding-top: 20px; border-top: 1px solid var(--ita-rule); color: var(--hm-muted); font-size: 15px; }
+.ita-footer__legal p { margin: 0; }
+.ita-social { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+
+/* no hours: the link columns take the room the hours would have had */
+@media (min-width: 1081px) {
+  .ita-footer__grid--nohours .ita-footer__nav { grid-column: 2 / -1; }
+}
+
+@media (max-width: 1080px) {
+  .ita-visit__inner { grid-template-columns: 1fr; gap: 40px; }
+  .ita-footer__grid { grid-template-columns: 1fr 1fr; gap: 40px 24px; }
+  .ita-footer__house, .ita-footer__nav { grid-column: 1 / -1; }
+}
+@media (max-width: 760px) {
+  .ita-visit__inner { padding-block: 40px; }
+  .ita-footer { padding: 48px 0 32px; }
+  .ita-footer__grid { gap: 32px 20px; }
+  .ita-footer__hours { grid-column: 1 / -1; }
+  .ita-footer li a { padding: 10px 0; }
+  .ita-footer__group--loose ul { column-count: 1; }
+}

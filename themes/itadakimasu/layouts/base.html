@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="{{default "en" .Site.Language}}" data-hm-contract="1"{{if .Preview}} data-hm-preview="true"{{end}} data-ita-mode="{{default "light" .Settings.color_mode}}" data-ita-palette="{{default "rust" .Settings.palette}}" data-ita-heading="{{default "display" .Settings.heading_font}}" data-ita-soldout="{{default "strike" .Settings.sold_out}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{{template "head" .Head}}
+<link rel="stylesheet" href="{{.CSSHref}}">
+{{if .Tokens.Any}}<style>:root{ {{with .Tokens.Primary}}--hm-primary:{{.}};{{end}}{{with .Tokens.Background}}--hm-bg:{{.}};{{end}}{{with .Tokens.Text}}--hm-text:{{.}};{{end}}{{with .Tokens.Font}}--hm-font:{{.}};{{end}}{{with .Tokens.FontHeading}}--hm-font-heading:{{.}};{{end}}{{with .Tokens.RadiusSm}}--hm-radius-sm:{{.}};{{end}}{{with .Tokens.RadiusMd}}--hm-radius-md:{{.}};{{end}}{{with .Tokens.RadiusLg}}--hm-radius-lg:{{.}};{{end}} }</style>
+{{end}}<script src="/theme/assets/js/itadakimasu-head.js"></script>
+{{template "plugin-head" .}}</head>
+<body class="ita-body ita-kind-{{.Kind}}">
+{{template "age-gate" .}}
+<a class="hm-skip" href="#main-content">Skip to content</a>
+{{template "header" .}}
+{{template "ita-service-line" .}}
+<main id="main-content" tabindex="-1"{{with .EntityID}} {{hment .}}{{end}}>
+{{if and (eq .SchemaSlug "page") (eq .Path (default "/visit" .Settings.visit_path))}}{{range $i, $b := .Blocks}}{{template "section" $b}}
+{{if eq $i 0}}{{template "ita-visit" $}}{{end}}{{end}}{{if not .Blocks}}{{template "ita-visit" .}}{{with .Body}}<div class="hm-container hm-page-body"><div class="hm-prose hm-entry">{{.}}</div></div>{{end}}{{end}}{{else}}{{template "content" .}}{{end}}
+</main>
+{{template "footer" .}}
+{{template "ita-phone-bar" .}}
+{{template "scripts" .}}
+{{template "plugin-body" .}}</body>
+</html>

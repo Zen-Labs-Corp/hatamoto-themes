@@ -1,0 +1,7 @@
+{{define "ita-service-line"}}{{$hours := .Site.Hours}}{{with .Business}}{{with .Hours}}{{$hours = .}}{{end}}{{end}}{{$note := .Settings.service_note}}{{if or $hours $note}}<div class="ita-service">
+<div class="ita-wrap ita-service__inner">
+{{with $hours}}<p class="ita-service__hours">{{.}}</p>
+{{end}}{{with $note}}<p class="ita-service__note">{{.}}</p>
+{{end}}</div>
+</div>
+{{end}}{{end}}

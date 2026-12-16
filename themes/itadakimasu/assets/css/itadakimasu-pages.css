@@ -1,0 +1,71 @@
+/* Itadakimasu: the pages the theme owns: plugin flow pages and entry pages
+   (a dated list, an experience, a private room), plus the card a sibling
+   theme reuses. Own classes only; colours come from the tokens. */
+
+.ita-lede { max-width: 34ch; font-size: 21px; line-height: 1.4; color: var(--hm-text); }
+.ita-crumb { margin: 0 0 24px; font-size: 16px; color: var(--hm-muted); }
+
+/* ---- plugin flow pages: the plugin's sections carry their own layout ---- */
+.ita-flowpage__head { padding-block: 56px 8px; }
+.ita-flowpage__head h1 { font-size: 48px; }
+.ita-flowpage__head .ita-lede { margin: 16px 0 0; }
+
+/* ---- entry pages ---- */
+.ita-entry { padding-block: 40px 96px; }
+.ita-entry__top { display: grid; grid-template-columns: 7fr 5fr; gap: 48px; align-items: end; }
+.ita-entry__top:not(:has(figure)) { grid-template-columns: minmax(0, 1fr); }
+.ita-entry__intro, .ita-entry__top > * { min-width: 0; }
+.ita-entry__intro .ita-lede { margin: 20px 0 0; }
+.ita-entry__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.ita-entry__actions:empty { display: none; }
+.ita-entry__body { margin-top: 48px; }
+.ita-entry__includes { margin-top: 40px; max-width: 62ch; }
+.ita-entry__includes h2 { font-size: 28px; margin-bottom: 12px; }
+.ita-entry__includes ul { margin: 0; padding: 0; list-style: none; }
+.ita-entry__includes li { padding: 8px 0; border-bottom: 1px dotted var(--ita-rule); }
+.ita-entry__includes li::before { content: "\2014\00a0"; color: var(--hm-muted); }
+.ita-entry__notes { margin-top: 32px; max-width: 62ch; font-style: italic; color: var(--hm-muted); }
+
+/* ---- facts: three across, big numerals ---- */
+.ita-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 24px; max-width: 760px; margin: 48px 0 0; padding-block: 20px; border-block: 1px solid var(--ita-rule); }
+.ita-facts > div { min-width: 0; }
+.ita-facts dt { font: 500 14px/1.3 var(--hm-font); letter-spacing: .09em; text-transform: uppercase; color: var(--hm-muted); }
+.ita-facts dd { margin: 4px 0 0; font: 400 32px/1.1 var(--hm-font-heading); font-variant-numeric: lining-nums tabular-nums; overflow-wrap: anywhere; }
+.ita-facts--small { margin-top: 12px; padding-block: 12px; }
+.ita-facts--small dd { font-size: 20px; }
+
+/* ---- lines: a ruled card of named rows with a price on the right ---- */
+.ita-card { margin-top: 48px; max-width: 680px; padding: 28px 32px; border: 1px solid var(--ita-rule); background: var(--hm-surface); }
+.ita-lines__head { margin: 28px 0 8px; padding-bottom: 8px; border-bottom: 1px solid var(--hm-text); font-size: 28px; }
+.ita-lines__head:first-child { margin-top: 0; }
+.ita-line { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 24px; padding: 14px 0; border-bottom: 1px dotted var(--ita-rule); }
+.ita-line:last-child { border-bottom: 0; }
+.ita-line p { margin: 0; }
+.ita-line__name { font-size: 21px; }
+.ita-line__price { text-align: end; font-size: 21px; }
+.ita-line__note, .ita-line__tags { grid-column: 1; font-size: 17px; color: var(--hm-muted); }
+.ita-line__tags { font-style: italic; }
+.ita-line__out { font: 500 14px/1.3 var(--hm-font); letter-spacing: .09em; text-transform: uppercase; color: var(--hm-primary); }
+.ita-line--out .ita-line__name { text-decoration: line-through; text-decoration-thickness: 1px; color: var(--hm-muted); }
+[data-ita-soldout="hide"] .ita-line--out { display: none; }
+
+/* ---- the card a sibling theme reuses ---- */
+.ita-product { min-width: 0; }
+.ita-product__title { margin-top: 12px; font-size: 24px; }
+.ita-product__title a { text-decoration: none; }
+.ita-product__title a:hover { text-decoration: underline; text-decoration-color: var(--hm-primary); }
+.ita-product__price { margin: 8px 0 0; font-size: 21px; }
+
+@media (max-width: 1080px) {
+  .ita-entry__top { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+}
+@media (max-width: 760px) {
+  .ita-flowpage__head { padding-block: 32px 0; }
+  .ita-flowpage__head h1 { font-size: 36px; }
+  .ita-entry { padding-block: 28px 64px; }
+  .ita-lede { font-size: 19px; }
+  .ita-facts { margin-top: 32px; }
+  .ita-facts dd { font-size: 28px; }
+  .ita-card { padding: 20px; }
+  .ita-line__name, .ita-line__price { font-size: 19px; }
+}
