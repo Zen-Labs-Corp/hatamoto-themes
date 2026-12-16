@@ -1,13 +1,13 @@
 // Dev only. Tests for the 1.2.2 fixes (Free / Paid / Members tags, home order,
-// signed-in header), re-pinned to the 1.3 markup (nameplate header, post rows,
-// lead / Most read / list / rail home).
-// Static, no server: node themes/kazahana/dev/test-qa-fixes-2.mjs [l22 l23 l24 l25 l210 l30 l31 l32 l33 l34]
+// signed-in header), re-pinned to the 1.4 markup (one-bar header with the Menu
+// button, one-column home with a masthead and post rows, no margin notes).
+// Static, no server: node themes/kazahana/dev/test-qa-fixes-2.mjs [l22 l23 l24 l25 l210 l30 l31 l32 l33 l34 l40]
 // Rendered: run scripts/dev-site.sh publisher themes/kazahana --serve, then
 //   node themes/kazahana/dev/test-qa-fixes-2.mjs [names] --base http://127.0.0.1:PORT
 // The header swap is tested against a stubbed /p/members/session: the served
 // page is rewritten to carry the session hook and script (the dev seed has
 // members_session off, as the dev site has no members plugin).
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { createRequire } from 'node:module';
 
 const T = (p) => readFileSync(new URL('../' + p, import.meta.url), 'utf8');
@@ -15,7 +15,7 @@ const args = process.argv.slice(2);
 const bi = args.indexOf('--base');
 const BASE = bi >= 0 ? (args.splice(bi, 2)[1] || '').replace(/\/$/, '') : '';
 if (bi >= 0 && !BASE) { console.error('usage: test-qa-fixes-2.mjs [names] [--base http://127.0.0.1:PORT]'); process.exit(2); }
-const want = args.length ? args : ['l22', 'l23', 'l24', 'l25', 'l210', 'l30', 'l31', 'l32', 'l33', 'l34'];
+const want = args.length ? args : ['l22', 'l23', 'l24', 'l25', 'l210', 'l30', 'l31', 'l32', 'l33', 'l34', 'l40'];
 const fails = [];
 const ok = (c, m) => { if (!c) fails.push(m); };
 const define = (src, name) => (src.match(new RegExp('\\{\\{define "' + name + '"\\}\\}[\\s\\S]*?\\{\\{end\\}\\}(?=\\n\\{\\{/\\*|\\n\\{\\{define|\\n*$)')) || [''])[0];
@@ -30,18 +30,16 @@ const checks = {
     ok(/map\[string\]interface \{\}"\}\}\{\{\$l = "\?"\}\}\{\{with \$a\.level\}\}/.test(acc) && /map\[string\]interface \{\}"\}\}\{\{\$l = "\?"\}\}\{\{with \$a\.level\}\}/.test(s), 'l22: a map without a usable level can still show Free');
     ok(/\{\{\$acc := or \(eq \$l "paid"\)[^}]*\(and \$free \(or \(eq \$l ""\) \(eq \$l "public"\)\)\)\}\}\{\{if or \$e\.Categories \$acc\}\}/.test(s), 'l22: single.html eyebrow opens without a tag or category');
     ok(/"Free" \$free/.test(s) && /\$free := eq \$e\.Schema "post"/.test(s), 'l22: single.html does not pass Free for Schema "post"');
-    const lead = (h.match(/<article class="kz-lead[\s\S]*?<\/article>/) || [''])[0], call = (lead.match(/template "kz-access"[^}]*\}\}/) || [''])[0];
-    ok(call && !/Free/.test(call), 'l22: the lead call is missing or carries Free');
-    ok(/\{\{template "kz-row" dict "Item" \$it/.test(h) && /template "kz-card" dict "Item" \$p/.test(h), 'l22: home rows and Most read do not go through kz-row and kz-card (which pass Free)');
+    ok(/template "kz-row" dict "Item"/.test(h) && !/kz-lead|kz-pop|kz-band|kz-rail|kz-card|kz-tabs/.test(h), 'l22: home.html does not go through kz-row, or still has the lead, Most read, band, rail or tabs');
+    const rowCall = (define(k, 'kz-row').match(/template "kz-access"[^}]*\}\}/) || [''])[0];
+    ok(rowCall && !/Free/.test(rowCall), 'l22: the kz-row kz-access call is missing or carries Free');
   },
   l23() {
     const k = T('partials/kazahana.html');
-    const call = 'template "kz-access" dict "A" $it.Attrs "Free" (eq $it.Schema "post")';
-    const card = define(k, 'kz-card'), row = define(k, 'kz-row');
-    ok(card.includes(call), 'l23: kz-card has no kz-access call with Free');
-    ok(/<p class="kz-meta">\{\{template "kz-access"/.test(card), 'l23: kz-card tag is not first in the meta line');
-    ok(row.includes(call), 'l23: kz-row has no kz-access call with Free');
-    ok(/<p class="kz-meta">\{\{template "kz-access"/.test(row), 'l23: kz-row tag is not first in the meta line');
+    const row = define(k, 'kz-row');
+    ok(!/define "kz-card"/.test(k), 'l23: kz-card is back');
+    ok(!/kz-label/.test(row), 'l23: kz-row has a topic label');
+    ok(/<p class="kz-meta">\{\{with default \.Site \$it\.Author\}\}<span>[\s\S]*<time [\s\S]*\{\{\.\}\} min<\/span>\{\{end\}\}\{\{template "kz-access" dict "A" \$it\.Attrs\}\}<\/p>/.test(row), 'l23: kz-row meta is not author, date, minutes, then the access mark last');
     ok(!/kz-row__date/.test(row) && !/kz-row__date/.test(T('assets/css/kazahana.css')), 'l23: the date column is back');
   },
   l24() {
@@ -70,21 +68,16 @@ const checks = {
   },
   l210() {
     const h = T('layouts/home.html');
-    const lead = h.indexOf('<article class="kz-lead'), pop = h.indexOf('<section class="kz-pop"'), band = h.indexOf('<div class="kz-band">'), intro = h.indexOf('"H1" false');
-    const grid = h.indexOf('<div class="kz-home-grid">'), body = h.indexOf('{{template "page-body" .}}', h.indexOf('</aside>'));
-    ok(lead > 0 && pop > lead, 'l210: Most read is not after the lead');
-    ok(band > pop && intro > band && body > intro && grid > pop && grid < band, 'l210: order is not lead < Most read < list (band) < rail (intro) < page-body');
-    ok(/\{\{if and \$band \(eq \$k 3\)\}\}/.test(h) && /\{\{\$band := not \.Blocks\}\}/.test(h), 'l210: kz-band is not limited to a page without blocks, after the third row');
-    ok(/\{\{if or \.Blocks \(and \.Body \(not \.Settings\.show_intro\)\)\}\}\{\{template "page-body" \.\}\}/.test(h.slice(body - 120, body + 40)), 'l210: with posts, page text is dropped when show_intro is off and there are no blocks');
+    const intro = h.indexOf('template "kz-home-intro"'), list = h.indexOf('kz-home-list'), body = h.indexOf('{{template "page-body" .}}', list);
+    ok(intro > 0 && list > intro, 'l210: the masthead is not before the post list');
+    ok(/"H1" true/.test(h) && /<h1 class="kz-sr">/.test(h), 'l210: the masthead lost its h1 or the kz-sr h1 fallback');
+    ok(body > list && /\{\{if or \.Blocks \.Body\}\}\{\{template "page-body" \.\}\}/.test(h.slice(body - 40, body + 40)), 'l210: the page text is not after the list under {{if or .Blocks .Body}}');
     ok(/builder sections on the Home page[^\n]*after the lead story/i.test(T('CHANGELOG.md').split('## 1.2.1')[0]), 'l210: the 1.2.2 CHANGELOG does not say builder sections render after the lead story');
-    ok(/\$leadH1 := and \(not \$hero\) \(gt \$n 0\)/.test(h), 'l210: leadH1 depends on something else than hero and posts');
-    const top = h.slice(h.indexOf('{{if $top}}'), h.indexOf('{{if $items}}'));
-    ok(/"H1" true/.test(top) && /kz-sr/.test(top), 'l210: the no-posts branch lost its intro h1 or kz-sr h1');
   },
   // 1.3.0 review fixes: layout that the short dev menu hid; the rendered half is in rendered().
   l31() {
     const css = T('assets/css/kazahana.css');
-    ok(/\.kz-np__nav-in \{[^}]*flex-wrap: wrap/.test(css) && /\.kz-np__nav ul \{[^}]*flex-wrap: wrap/.test(css), 'l31: the desktop menu row cannot wrap');
+    ok(/\.kz-hd__nav ul \{[^}]*flex-wrap: wrap/.test(css), 'l31: the desktop menu row cannot wrap');
     ok(!/:is\(figure, table, \.hm-gallery\) \{[^}]*inline-size: auto/.test(css), 'l31: inline-size: auto on a selector that includes table beats the table width');
     ok(/\n  \.kz-chip, [^{\n]*\{[^}]*display: inline-flex; align-items: center; box-sizing: border-box; min-block-size: 44px/.test(css), 'l31: the phone chip rule is not border-box and centred, so its padding adds to the 44px');
     ok(/\n  \.kz-more \{[^}]*box-sizing: border-box; min-block-size: 44px/.test(css), 'l31: the phone more-link rule is not border-box, so its padding adds to the 44px');
@@ -92,11 +85,11 @@ const checks = {
   l32() {
     const k = T('partials/kazahana.html'), h = T('layouts/home.html'), sub = define(k, 'kz-sub-title');
     ok(/members_links/.test(sub) && /HeaderCTA/.test(sub) && /as they are published/.test(sub), 'l32: kz-sub-title does not follow the kz-sub target');
-    ok(!/Get new posts by email/.test(h) && (h.match(/template "kz-sub-title"/g) || []).length === 2, 'l32: home.html words the subscribe band itself');
+    ok(!/Get new posts by email/.test(h) && !/template "kz-sub-title"/.test(h), 'l32: home.html calls kz-sub-title or words the subscribe text itself');
   },
   l33() {
     const h = T('layouts/home.html'), sg = T('layouts/single.html'), ep = T('layouts/single-episode.html');
-    ok(/\{\{if eq \$mr "off"\}\}<h2 class="kz-sr">/.test(h), 'l33: home.html has no heading for the list when most_read is off (h1 jumps to h3)');
+    ok(!/\.Settings\.most_read/.test(h) && !/\$mr/.test(h), 'l33: home.html still reads most_read');
     ok(!/index \(split \.Name " "\) 0/.test(sg) && /All posts by \{\{\.Name\}\}/.test(sg), 'l33: the author button cuts the name to its first word');
     ok(/\{\{if eq \$e\.Schema "post"\}\}<nav class="kz-mbar"/.test(sg), 'l33: the phone action bar is not limited to posts');
     ok(!/<figure class="kz-player">/.test(ep) && !/figcaption/.test(ep) && /\{\{else\}\}\{\{with \$e\.Image\}\}<img class="kz-ep-art"/.test(ep), 'l33: an episode without audio drops its image, or the player figure has a misplaced figcaption');
@@ -106,7 +99,6 @@ const checks = {
     const sg = T('layouts/single.html');
     const end = sg.indexOf('<aside class="kz-end"'), pn = sg.indexOf('<nav class="kz-pn"'), au = sg.indexOf('<aside class="kz-author"'), cm = sg.indexOf('{{template "kz-comments" .}}');
     ok(end > 0 && /\{\{if \$post\}\}<aside class="kz-end"/.test(sg) && /template "kz-sub-title" dict "Root" \$/.test(sg.slice(end, end + 300)) && /template "kz-sub" dict "Root" \$/.test(sg.slice(end, end + 600)), 'l34: single.html has no end-of-post subscribe card on posts using kz-sub-title and kz-sub');
-    ok(!/\.kz-pop ol \{[^}]*overflow-x/.test(T('assets/css/kazahana.css')), 'l34: Most read is still a scroller');
     ok(/members_pricing \{[^}]*grid-row: 1 \/ span 6;[^}]*border-block-start: 0/.test(T('assets/css/publisher.css')), 'l34: the pricing column in the two-column grid keeps the section rule');
     ok(!/\.kz-player \{[^}]*margin-inline: calc\(-1/.test(T('assets/css/publisher.css')), 'l34: the phone audio box bleeds past the text margins');
     const ar = T('layouts/archive.html');
@@ -115,16 +107,21 @@ const checks = {
     ok(/\$mail := \.Root\.Settings\.members_links/.test(sub) && /\$mail = true/.test(sub) && /\{\{if and \$mail \.Mail\}\}\{\{\$l = \.Mail\}\}/.test(sub), 'l34: kz-sub does not use its Mail wording only when the target is email');
     ok(/"Mail" \(printf "Get %s's posts by email" \$first\)/.test(aul) && /eq \$first "The"/.test(aul) && /\(not \$first\)/.test(aul), 'l34: the author button wording does not guard an empty name or a leading The');
     const css = T('assets/css/kazahana.css');
-    ok((css.match(/--kz-link: var\(--kz-primary-text\);/g) || []).length === 2 && /--kz-link: var\(--hm-text\)/.test(css) && /\.kz-prose a:not\(\.hm-fn-back\) \{ color: var\(--kz-link\); \}/.test(css), 'l34: inline body links do not take the accent in both dark blocks');
+    ok(/\.kz-prose a:not\(\.hm-fn-back\) \{ color: var\(--kz-link\); \}/.test(css) && css.split('--kz-link:').length - 1 >= 3, 'l34: inline body links do not use --kz-link, or a dark block does not define it');
     ok(pn > end && au > pn && cm > au, 'l34: the post order is not subscribe card < prev/next < author < comments');
   },
   l30() {
-    const js = T('assets/js/kazahana-notes.js'), sc = T('partials/scripts.html');
-    ok(!/innerHTML|insertAdjacentHTML|outerHTML|document\.write|eval\(/.test(js), 'l30: the notes script writes markup');
-    ok(!/https?:\/\//.test(js.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '')), 'l30: the notes script names a remote host');
-    ok(/prose\.contains\(li\)/.test(js) && /getElementById/.test(js), 'l30: the notes script does not skip notes outside the prose');
+    const sc = T('partials/scripts.html');
     ok(!/<script(?![^>]*\ssrc=)/.test(sc) && !/\bon\w+=/.test(sc), 'l30: scripts.html has an inline script');
-    ok(/kazahana-notes\.js" defer/.test(sc), 'l30: scripts.html does not load the notes script');
+    ok(/\{\{if and \.Settings\.members_links \.Settings\.members_session\}\}<script src="\/theme\/assets\/js\/kazahana-session\.js" defer>/.test(sc), 'l30: scripts.html does not load the session script under the condition');
+    ok(!existsSync(new URL('../assets/js/kazahana-notes.js', import.meta.url)) && !/kz-mn/.test(T('assets/css/kazahana.css')), 'l30: margin notes are back');
+  },
+  l40() {
+    const h = T('partials/header.html'), f = T('partials/footer.html');
+    ok(!/kz-np__issue|header_dateline/.test(h), 'l40: the header has the issue line or the dateline');
+    ok((h.match(/class="kz-menu"/g) || []).length === 1, 'l40: the header does not have exactly one Menu button');
+    ok(!/terms "category"/.test(f), 'l40: the footer lists topics');
+    ok(readdirSync(new URL('../assets/fonts', import.meta.url)).sort().join() === 'geist,geist-mono', 'l40: assets/fonts is not just geist and geist-mono');
   },
 };
 for (const n of want) { if (!checks[n]) { console.error('unknown check ' + n); process.exit(2); } checks[n](); }
@@ -158,6 +155,10 @@ async function rendered() {
       const page = await open(ctx, p);
       ok(!(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)), `${w}${p} overflows horizontally`);
       ok(!page.errs.length, `${w}${p} errors: ${page.errs.join(' | ')}`);
+      if (p === '/') {
+        const v = await page.evaluate(() => { const vis = (e) => !!e && getComputedStyle(e).display !== 'none' && e.getBoundingClientRect().width > 0; return { menu: vis(document.querySelector('.kz-menu')), nav: vis(document.querySelector('.kz-hd__nav')) }; });
+        ok(width === 1440 ? !v.menu && v.nav : v.menu && !v.nav, `${w}/: menu button ${v.menu}, nav ${v.nav}`);
+      }
       if (width === 1440) {
         if (p === FREE) {
           const t = await page.$eval('.kz-post-hd .kz-tag--free', (e) => e.textContent.trim()).catch(() => '');
@@ -167,19 +168,16 @@ async function rendered() {
         if (p === '/') {
           const r = await page.evaluate(() => {
             const q = (s) => document.querySelector(s), before = (a, b) => !!(a && b && a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
+            const rows = [...document.querySelectorAll('.kz-home-list .kz-row')];
             return {
-              leadFree: !!q('.kz-lead .kz-tag--free'),
-              rows: [...document.querySelectorAll('.kz-home-list .kz-row')].map((r) => r.querySelectorAll('.kz-tag').length),
-              rowsBeforeBand: [...document.querySelectorAll('.kz-home-list > *')].findIndex((e) => e.classList.contains('kz-band')) - [...document.querySelectorAll('.kz-home-list > .kz-tabs')].length,
-              order: before(q('.kz-lead'), q('.kz-pop')) && before(q('.kz-pop'), q('.kz-band')) && before(q('.kz-band'), q('.kz-intro')),
-              h1: document.querySelectorAll('h1').length, h1lead: !!q('h1.kz-lead__title'), introH2: !!q('.kz-intro h2.kz-intro__title'),
+              n: rows.length, tags: rows.map((r) => r.querySelectorAll('.kz-tag').length), free: !!q('.kz-home-list .kz-tag--free'), labels: !!q('.kz-home-list .kz-label'),
+              mast: before(q('.kz-mast'), q('.kz-home-list')), h1: document.querySelectorAll('h1').length, h1intro: !!q('h1.kz-intro__title'),
             };
           });
-          ok(!r.leadFree, '/: the lead story carries a Free tag');
-          ok(r.rows.length > 0 && r.rows.every((n) => n === 1), '/: a section row has no tag or more than one: ' + r.rows);
-          ok(r.order, '/: order is not lead < Most read < band < intro');
-          ok(r.rowsBeforeBand === 3, '/: the band is not after the third row: ' + r.rowsBeforeBand);
-          ok(r.h1 === 1 && r.h1lead && r.introH2, `/: h1 count ${r.h1}, lead h1 ${r.h1lead}, intro h2 ${r.introH2}`);
+          ok(r.n === 12, '/: the list has ' + r.n + ' rows, want 12');
+          ok(r.tags.every((n) => n <= 1) && !r.free && !r.labels, '/: a row has more than one tag, a Free tag or a label: ' + r.tags);
+          ok(r.mast, '/: the masthead is not before the list');
+          ok(r.h1 === 1 && r.h1intro, `/: h1 count ${r.h1}, intro h1 ${r.h1intro}`);
         }
         if (p === '/blog') {
           const tag = await page.evaluate(() => {
@@ -190,8 +188,8 @@ async function rendered() {
             }
             return o;
           });
-          const exp = { 'what-a-15-kg-roaster-really-costs-to-run': 'kz-tag--paid', '2027-roaster-margins-report': 'kz-tag--paid', 'members-letter-this-quarters-cupping-notes': 'kz-tag--mem', 'why-green-coffee-prices-moved-again': 'kz-tag--free' };
-          for (const [s, c] of Object.entries(exp)) ok(tag[s]?.length === 1 && tag[s][0] === c, `/blog: row ${s} has ${JSON.stringify(tag[s])}, want ${c}`);
+          const exp = { 'what-a-15-kg-roaster-really-costs-to-run': 'kz-tag--paid', '2027-roaster-margins-report': 'kz-tag--paid', 'members-letter-this-quarters-cupping-notes': 'kz-tag--mem', 'why-green-coffee-prices-moved-again': null };
+          for (const [s, c] of Object.entries(exp)) ok(c ? tag[s]?.length === 1 && tag[s][0] === c : tag[s]?.length === 0, `/blog: row ${s} has ${JSON.stringify(tag[s])}, want ${c || '[]'}`);
         }
       }
       await page.close();
@@ -281,7 +279,7 @@ async function rendered() {
     await hookOn(ctx);
     await ctx.route('**/p/members/session', json({ ...dana, name }, 500));
     const page = await open(ctx, '/', 'domcontentloaded');
-    const box = () => page.evaluate(() => ['.kz-np__name', '.kz-icon', '.kz-mode', '.kz-tile'].map((s) => { const e = document.querySelector(s); const r = e && e.getBoundingClientRect(); return r && r.width ? [r.x, r.y, r.width, r.height] : null; }));
+    const box = () => page.evaluate(() => ['.kz-hd__name', '.kz-icon', '.kz-mode'].map((s) => { const e = document.querySelector(s); const r = e && e.getBoundingClientRect(); return r && r.width ? [r.x, r.y, r.width, r.height] : null; }));
     await page.evaluate(() => document.fonts.ready); // measure the swap, not the web fonts arriving
     const before = await box();
     ok(((await header(page)).si) === 'Sign in', `${tag}: swapped before the stub answered`);
@@ -307,29 +305,6 @@ async function rendered() {
     const page = await open(ctx, '/');
     const cut = await page.evaluate(() => { const e = document.querySelector('.kz-signin'); return e ? e.scrollWidth > e.clientWidth : true; });
     ok(!cut, `@${width}: the Sign in slot is cut off`);
-    await ctx.close();
-  }
-
-  // Margin notes: the enhancer turns each footnote into a note in the gutter (wide) or a tap target (narrow).
-  if (want.includes('l30')) {
-    const notes = (opts) => browser.newContext(ctxOpts(opts.width, { javaScriptEnabled: opts.js !== false }));
-    let ctx = await notes({ width: 1440 }), page = await open(ctx, FREE);
-    const n = await page.evaluate(() => ({ notes: document.querySelectorAll('.kz-mn').length, list: document.querySelectorAll('.hm-footnotes li').length, listShown: getComputedStyle(document.querySelector('.hm-footnotes')).display !== 'none' }));
-    ok(n.list === 2 && n.notes === n.list, `l30: @1440 ${n.notes} margin notes for ${n.list} footnotes`);
-    ok(!n.listShown, 'l30: @1440 the end list is still shown next to the margin notes');
-    ok(!page.errs.length, 'l30: errors ' + page.errs.join(' | '));
-    await ctx.close();
-    ctx = await notes({ width: 390 }); page = await open(ctx, FREE);
-    const cb = page.locator('input.kz-mn-t').first();
-    await cb.focus();
-    await page.keyboard.press('Space');
-    ok(await cb.isChecked(), 'l30: @390 Space on the focused note checkbox does not open the note');
-    ok(await page.evaluate(() => { const m = document.querySelector('.kz-mn'); return getComputedStyle(m).display !== 'none'; }), 'l30: @390 the opened note is not visible');
-    ok(!(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)), 'l30: @390 overflow');
-    await ctx.close();
-    ctx = await notes({ width: 1440, js: false }); page = await open(ctx, FREE);
-    const off = await page.evaluate(() => ({ mn: document.querySelectorAll('.kz-mn').length, shown: getComputedStyle(document.querySelector('.hm-footnotes')).display !== 'none' }));
-    ok(off.mn === 0 && off.shown, 'l30: without JS the footnote list is not the fallback ' + JSON.stringify(off));
     await ctx.close();
   }
 
@@ -364,15 +339,11 @@ async function rendered() {
       for (const p of ['/', '/blog', '/about', '/signin', FREE]) {
         const page = await open(ctx, p);
         const r = await page.evaluate(() => {
-          const links = [...document.querySelectorAll('.kz-np__nav a')].map((a) => a.getBoundingClientRect()).filter((b) => b.width > 0);
+          const links = [...document.querySelectorAll('.kz-hd__nav a')].map((a) => a.getBoundingClientRect()).filter((b) => b.width > 0);
           return { n: links.length, left: Math.min(...links.map((b) => b.left)), right: Math.max(...links.map((b) => b.right)), over: document.documentElement.scrollWidth > innerWidth };
         });
-        if (p === FREE) {
-          ok(r.n === 0, `l31 @${width}${p}: a post shows the menu row (${r.n} links), it gets the bar alone`);
-        } else {
-          ok(r.n >= 18, `l31 @${width}${p}: only ${r.n} visible menu links; a page and a listing show the menu row`);
-          ok(r.left >= 0 && r.right <= width && !r.over, `l31 @${width}${p}: menu row leaves the viewport ${JSON.stringify(r)}`);
-        }
+        ok(r.n >= 3, `l31 @${width}${p}: only ${r.n} visible menu links`);
+        ok(r.left >= 0 && r.right <= width && !r.over, `l31 @${width}${p}: menu row leaves the viewport ${JSON.stringify(r)}`);
         if (p === FREE) {
           const t = await page.$eval('.kz-prose table', (e) => e.getBoundingClientRect().width).catch(() => 0);
           ok(t >= 900, `l31 @${width}: the table is ${t}px wide, want the 920px breakout`);
@@ -390,23 +361,23 @@ async function rendered() {
       await ctx.route(BASE + '/__logo.png', (r) => r.fulfill({ status: 200, contentType: 'image/png', body: logo }));
       await ctx.route(BASE + '/', async (route) => {
         const r = await route.fetch();
-        const b = (await r.text()).replace(/(<a class="kz-tile"[^>]*>)[\s\S]*?<\/a>/, '$1<img src="/__logo.png" alt="" width="40" height="40"></a>');
+        const b = (await r.text()).replace(/(<a class="kz-hd__name"[^>]*>)/, '$1<img src="/__logo.png" alt="" width="40" height="40">');
         return route.fulfill({ response: r, body: b });
       });
       const page = await open(ctx, '/');
-      const t = await page.evaluate(() => { const i = document.querySelector('.kz-header .kz-tile img'); if (!i) return null; const b = i.getBoundingClientRect(); return { w: b.width, h: b.height, fit: getComputedStyle(i).objectFit, shown: b.width > 0, nat: i.naturalWidth }; });
+      const t = await page.evaluate(() => { const i = document.querySelector('.kz-hd__name img'); if (!i) return null; const b = i.getBoundingClientRect(); return { w: b.width, h: b.height, fit: getComputedStyle(i).objectFit, shown: b.width > 0, nat: i.naturalWidth }; });
       ok(t && t.nat === 320 && t.shown && t.fit === 'contain' && t.w > 36 && t.w <= 140, `l31 @${width}: the wide logo is cropped or hidden ${JSON.stringify(t)}`);
       ok(!(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)), `l31 @${width}: overflow with a wide logo`);
       const broken = await page.evaluate(() => {
-        const n = document.querySelector('.kz-np__name'), out = [];
+        const n = document.querySelector('.kz-hd__name span'), out = [];
         const tw = document.createTreeWalker(n, NodeFilter.SHOW_TEXT);
         for (let t; (t = tw.nextNode());) for (const m of t.data.matchAll(/\S+/g)) {
           const r = document.createRange(); r.setStart(t, m.index); r.setEnd(t, m.index + m[0].length);
-          if (r.getClientRects().length > 1) out.push(m[0]);
+          if (new Set([...r.getClientRects()].map((q) => Math.round(q.top))).size > 1) out.push(m[0]);
         }
         return out;
       });
-      ok(!broken.length, `l31 @${width}: the site name breaks inside a word next to a wide logo: ${broken.join(', ')}`);
+      ok(!broken.length, `l31 @${width}: the site name wraps next to a wide logo: ${broken.join(', ')}`);
       await ctx.close();
     }
   }
@@ -418,37 +389,19 @@ async function rendered() {
       const page = await open(ctx, p);
       const small = await page.evaluate(() => {
         const out = [];
-        for (const e of document.querySelectorAll('.kz-mode, .kz-np__right .kz-btn, .kz-chip, .kz-months__nav a, .kz-footer li a, .hm-comment__actions a, .kz-more')) {
+        for (const e of document.querySelectorAll('.kz-mode, .kz-chip, .kz-months__nav a, .kz-footer li a, .hm-comment__actions a, .kz-more')) {
           const b = e.getBoundingClientRect();
-          if (!b.width || !b.height) continue;
+          if (!b.width || !b.height || e.closest('.kz-save')) continue;
           if (b.height < 43.5 || (e.matches('.kz-mode, .hm-comment__actions a') && b.width < 43.5)) out.push(`${e.className || e.tagName} "${e.textContent.trim().slice(0, 16)}" ${Math.round(b.width)}x${Math.round(b.height)}`);
         }
         return [...new Set(out)];
       });
       ok(!small.length, `l31 @390${p}: targets under 44px: ${small.join('; ')}`);
       await page.evaluate(() => document.querySelectorAll('details.kz-menu').forEach((d) => { d.open = true; }));
-      const off = await page.evaluate(() => [...document.querySelectorAll('.kz-chip, .kz-more')].map((e) => [e, e.getBoundingClientRect().height]).filter(([e, h]) => h > 0 && (e.matches('.kz-chip') ? Math.abs(h - 44) > 2 : h > 56)).map(([e, h]) => `${e.className} ${Math.round(h)}px`));
+      const off = await page.evaluate(() => [...document.querySelectorAll('.kz-chip, .kz-more')].filter((e) => !e.closest('.kz-save') && !e.matches('.kz-more--all')).map((e) => [e, e.getBoundingClientRect().height]).filter(([e, h]) => h > 0 && (e.matches('.kz-chip') ? Math.abs(h - 44) > 2 : h > 56)).map(([e, h]) => `${e.className} ${Math.round(h)}px`));
       ok(!off.length, `l31 @390${p}: chips want 44px (box-sizing, centred), more-links at most 56px: ${[...new Set(off)].join('; ')}`);
       await page.close();
     }
-    await ctx.close();
-  }
-  if (want.includes('l31')) {
-    // margin notes never run under a wide table or figure
-    const ctx = await browser.newContext(ctxOpts(1440));
-    const page = await open(ctx, FREE);
-    const hit = await page.evaluate(() => {
-      const r = (e) => e.getBoundingClientRect(), out = [];
-      // worst case: the wide table directly follows the paragraph that carries the first note
-      document.querySelector('.kz-mn')?.closest('p')?.after(document.querySelector('.kz-prose table'));
-      for (const n of document.querySelectorAll('.kz-mn')) for (const w of document.querySelectorAll('.kz-prose :is(table, figure, .hm-gallery)')) {
-        const a = r(n), b = r(w);
-        if (a.width && a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top) out.push(`${n.textContent.slice(0, 12)} over ${w.tagName}`);
-      }
-      return { n: document.querySelectorAll('.kz-mn').length, out };
-    });
-    ok(hit.n >= 2, 'l31 @1440: the post has no margin notes to test with');
-    ok(!hit.out.length, `l31 @1440: a margin note overlaps a wide block: ${hit.out.join('; ')}`);
     await ctx.close();
   }
   if (want.includes('l31')) {
@@ -467,28 +420,13 @@ async function rendered() {
     }
   }
   if (want.includes('l31')) {
-    // a post has the bar alone (no menu row); the Menu button still reaches the menu and topics
-    for (const width of [1440, 390]) {
-      const ctx = await browser.newContext(ctxOpts(width));
-      for (const p of ['/', FREE]) {
-        const page = await open(ctx, p);
-        const r = await page.evaluate(() => {
-          const vis = (e) => !!e && getComputedStyle(e).display !== 'none' && e.getBoundingClientRect().height > 0;
-          const sum = document.querySelector('.kz-menu summary');
-          return { nav: vis(document.querySelector('.kz-np__nav')), btn: vis(sum), h: document.querySelector('.kz-header').getBoundingClientRect().height };
-        });
-        const post = p === FREE;
-        ok(r.nav === !post, `l31 @${width}${p}: the menu row is ${r.nav ? 'shown on a post' : 'missing'}`);
-        ok(!post || (r.btn && r.h < 80), `l31 @${width}${p}: Menu button ${r.btn}, header ${r.h}px`);
-        if (post) {
-          await page.click('.kz-menu summary');
-          const n = await page.evaluate(() => ({ nav: document.querySelectorAll('.kz-menu__list a').length, topics: document.querySelectorAll('.kz-menu .kz-chips a').length }));
-          ok(n.nav >= 8 && n.topics >= 12, `l31 @${width}: the Menu panel lost links ${JSON.stringify(n)}`);
-        }
-        await page.close();
-      }
-      await ctx.close();
-    }
+    // the Menu button (phone) reaches the menu, topics and reader links
+    const ctx = await browser.newContext(ctxOpts(390));
+    const page = await open(ctx, FREE);
+    await page.click('.kz-menu summary');
+    const n = await page.evaluate(() => ({ nav: document.querySelectorAll('.kz-menu__list a').length, topics: document.querySelectorAll('.kz-menu .kz-chips a').length }));
+    ok(n.nav >= 3 && n.topics >= 12, `l31 @390: the Menu panel lost links ${JSON.stringify(n)}`);
+    await ctx.close();
   }
   if (want.includes('l34')) {
     for (const width of [1440, 390]) {
@@ -504,17 +442,6 @@ async function rendered() {
       await post.close();
       const page = await open(ctx, '/about');
       ok(await page.evaluate(() => !document.querySelector('.kz-end')), `l34 @${width}: a page shows the end-of-post card`);
-      await ctx.close();
-    }
-    {
-      const ctx = await browser.newContext(ctxOpts(390));
-      const page = await open(ctx, '/');
-      const m = await page.evaluate(() => {
-        const li = [...document.querySelectorAll('.kz-pop li')].map((e) => e.getBoundingClientRect());
-        const ol = document.querySelector('.kz-pop ol');
-        return { n: li.length, stacked: li.every((r, i) => !i || r.top >= li[i - 1].bottom - 1), left: Math.min(...li.map((r) => r.left)), right: Math.max(...li.map((r) => r.right)), scroll: ol.scrollWidth > ol.clientWidth };
-      });
-      ok(m.n >= 2 && m.stacked && !m.scroll && m.right <= 390, `l34 @390: Most read is not a plain vertical list ${JSON.stringify(m)}`);
       await ctx.close();
     }
     {
