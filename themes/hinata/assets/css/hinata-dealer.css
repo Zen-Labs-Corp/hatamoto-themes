@@ -8,12 +8,12 @@
 /* ---- accent text: dark (setting accent_text) ---- */
 :root[data-hin-accent-text="dark"] { --hin-on-accent: #121314; }
 :root[data-hin-accent-text="dark"][data-theme="dark"] { --hin-accent: var(--hm-primary); --hin-on-accent: #121314; }
-[data-hin-accent-text="dark"] .hin-body a:not(.hin-btn):not(.hm-btn) { color: var(--hin-ink); }
+/* Links use --hin-link (hinata.css: .hin-body a), so every component colour rule still wins on hover and current. */
+:root[data-hin-accent-text="dark"] { --hin-link: var(--hin-ink); }
+:root[data-hin-accent-text="dark"] .hin-footer, :root[data-hin-accent-text="dark"] .hin-band { --hin-link: currentColor; }
+:root[data-hin-accent-text="dark"] .hm-skip { --hin-link: var(--hm-bg); }
 [data-hin-accent-text="dark"] .hin-body :focus-visible { outline-color: var(--hin-ink); }
-/* the footer is dark in both modes: its links keep the footer colours */
-[data-hin-accent-text="dark"] .hin-body .hin-footer a:not(.hin-btn):not(.hm-btn) { color: inherit; }
-[data-hin-accent-text="dark"] .hin-body .hin-footer a:not(.hin-btn):not(.hm-btn):hover { color: #fff; }
-[data-hin-accent-text="dark"] .hin-body .hin-footer :focus-visible { outline-color: currentColor; }
+[data-hin-accent-text="dark"] .hin-body .hin-footer :focus-visible, [data-hin-accent-text="dark"] .hin-body .hin-band :focus-visible { outline-color: currentColor; }
 
 /* ---- vehicle facts ---- */
 /* Up to nine cells. Under 720 px the two column ledger of hinata-listing.css applies as it is. */

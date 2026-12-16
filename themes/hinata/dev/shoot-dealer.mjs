@@ -153,6 +153,30 @@ for (const mode of ['light', 'dark']) {
   await ctx.close();
 }
 
+// accent_text dark: states that fill a link with ink must keep a different text colour.
+{
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  const seen = {};
+  const check = async (id, sel, act) => {
+    const page = await open(ctx, `link state ${id}`, id);
+    const el = page.locator(sel).first();
+    if (await el.count()) {
+      seen[sel] = true;
+      await act(el, page);
+      const [c, b] = await el.evaluate((e) => [getComputedStyle(e).color, getComputedStyle(e).backgroundColor]);
+      if (c === b) problems.push(`link state ${sel} on ${id}: text and fill are both ${c}`);
+    }
+    await page.close();
+  };
+  const hover = (el) => el.hover();
+  await check('home', '.hin-chip', hover);
+  await check('sold', '.lst-cta', hover);
+  await check('search', '.lst-pager [aria-current="page"]', async () => {});
+  await check('home', '.hm-skip', async (el, page) => { await page.keyboard.press('Tab'); });
+  for (const s of ['.hin-chip', '.lst-cta', '.lst-pager [aria-current="page"]', '.hm-skip']) if (!seen[s]) problems.push(`link state: no ${s} found`);
+  await ctx.close();
+}
+
 await browser.close();
 if (problems.length) { console.error(problems.join('\n')); process.exit(1); }
 console.log('shoot-dealer: OK');
