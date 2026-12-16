@@ -2,7 +2,8 @@
 {{define "hin-listing-filter-rail"}}{{$r := .Root}}{{$s := queryParam $r "sort"}}
 <form class="hin-rail" method="get" action="{{.Action}}" role="search" aria-label="Filter homes">
 <fieldset class="hin-seg"><legend class="hin-label">Looking to</legend>
-<label><input type="radio" name="market" value="sale"{{if ne (queryParam $r "market") "rent"}} checked{{end}}> <span>Buy</span></label>
+<label><input type="radio" name="market" value="" {{if and (ne (queryParam $r "market") "sale") (ne (queryParam $r "market") "rent")}}checked{{end}}> <span>Any</span></label>
+<label><input type="radio" name="market" value="sale"{{if eq (queryParam $r "market") "sale"}} checked{{end}}> <span>Buy</span></label>
 <label><input type="radio" name="market" value="rent"{{if eq (queryParam $r "market") "rent"}} checked{{end}}> <span>Rent</span></label>
 </fieldset>
 <label class="hin-rail__f"><span class="hin-label">Area</span><select name="area"><option value="">Any area</option>{{range .Areas}}{{$parts := split (trimSuffix .URL "/") "/"}}{{$sl := index $parts (sub (len $parts) 1)}}<option value="{{$sl}}"{{if eq (queryParam $r "area") $sl}} selected{{end}}>{{.Title}}</option>{{end}}</select></label>
