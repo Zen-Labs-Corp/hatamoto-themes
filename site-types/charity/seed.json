@@ -1,0 +1,339 @@
+{
+ "owner": {
+  "email": "owner@example.com",
+  "name": "Maya Hartley",
+  "password": "theme-dev-password"
+ },
+ "site": {
+  "name": "Riverside Larder",
+  "tagline": "A community food charity",
+  "colour": "#2f6b4f"
+ },
+ "media": [
+  {
+   "name": "breakfast-table.jpg",
+   "file": "media/breakfast-table.jpg"
+  },
+  {
+   "name": "community-hall.jpg",
+   "file": "media/community-hall.jpg"
+  },
+  {
+   "name": "hero-larder.jpg",
+   "file": "media/hero-larder.jpg"
+  },
+  {
+   "name": "impact-report-2025.pdf",
+   "file": "media/impact-report-2025.pdf"
+  },
+  {
+   "name": "larder-shelves.jpg",
+   "file": "media/larder-shelves.jpg"
+  },
+  {
+   "name": "summer-lunch.jpg",
+   "file": "media/summer-lunch.jpg"
+  },
+  {
+   "name": "van-loading.jpg",
+   "file": "media/van-loading.jpg"
+  },
+  {
+   "name": "veg-crates.jpg",
+   "file": "media/veg-crates.jpg"
+  },
+  {
+   "name": "volunteers-sorting.jpg",
+   "file": "media/volunteers-sorting.jpg"
+  },
+  {
+   "name": "warm-homes.jpg",
+   "file": "media/warm-homes.jpg"
+  },
+  {
+   "name": "winter-soup.jpg",
+   "file": "media/winter-soup.jpg"
+  }
+ ],
+ "schemas": [
+  {
+   "slug": "cause",
+   "name": "Causes",
+   "like": "post",
+   "settings": {
+    "url_pattern": "/causes/{slug}",
+    "archive_path": "/causes"
+   },
+   "schema": {
+    "type": "object",
+    "title": "Cause",
+    "description": "A cause the charity works on, with what a gift achieves.",
+    "properties": {
+     "summary": {
+      "type": "string",
+      "title": "Summary",
+      "x-hm-field": "plaintext"
+     },
+     "hero": {
+      "type": "string",
+      "title": "Hero image",
+      "x-hm-field": "image"
+     },
+     "outcomes": {
+      "type": "array",
+      "title": "Outcomes",
+      "items": {
+       "type": "object",
+       "properties": {
+        "value": {
+         "type": "string",
+         "title": "Value",
+         "x-hm-field": "plaintext"
+        },
+        "label": {
+         "type": "string",
+         "title": "Label",
+         "x-hm-field": "plaintext"
+        }
+       }
+      }
+     },
+     "gift_examples": {
+      "type": "array",
+      "title": "Gift examples",
+      "description": "Amounts in whole currency units with what each one does.",
+      "items": {
+       "type": "object",
+       "properties": {
+        "amount": {
+         "type": "integer",
+         "title": "Amount",
+         "minimum": 1
+        },
+        "label": {
+         "type": "string",
+         "title": "What it does",
+         "x-hm-field": "plaintext"
+        }
+       }
+      }
+     }
+    },
+    "x-hm-order": [
+     "hero",
+     "summary",
+     "outcomes",
+     "gift_examples"
+    ]
+   }
+  },
+  {
+   "slug": "campaign",
+   "name": "Campaigns",
+   "like": "post",
+   "settings": {
+    "url_pattern": "/campaigns/{slug}",
+    "archive_path": "/campaigns"
+   },
+   "schema": {
+    "type": "object",
+    "title": "Campaign",
+    "description": "A time-boxed appeal with a goal.",
+    "properties": {
+     "summary": {
+      "type": "string",
+      "title": "Summary",
+      "x-hm-field": "plaintext"
+     },
+     "hero": {
+      "type": "string",
+      "title": "Hero image",
+      "x-hm-field": "image"
+     },
+     "goal_amount": {
+      "type": "integer",
+      "title": "Goal amount",
+      "description": "Whole currency units.",
+      "minimum": 1
+     },
+     "goal_ends_on": {
+      "type": "string",
+      "title": "Ends on",
+      "format": "date"
+     },
+     "gift_examples": {
+      "type": "array",
+      "title": "Gift examples",
+      "description": "Amounts in whole currency units with what each one does.",
+      "items": {
+       "type": "object",
+       "properties": {
+        "amount": {
+         "type": "integer",
+         "title": "Amount",
+         "minimum": 1
+        },
+        "label": {
+         "type": "string",
+         "title": "What it does",
+         "x-hm-field": "plaintext"
+        }
+       }
+      }
+     },
+     "cause": {
+      "type": "string",
+      "title": "Cause",
+      "description": "Path of a cause, for example /causes/clean-water.",
+      "x-hm-field": "plaintext"
+     }
+    },
+    "x-hm-order": [
+     "hero",
+     "summary",
+     "goal_amount",
+     "goal_ends_on",
+     "gift_examples",
+     "cause"
+    ]
+   }
+  },
+  {
+   "slug": "report",
+   "name": "Impact reports",
+   "like": "post",
+   "settings": {
+    "url_pattern": "/impact/{slug}",
+    "archive_path": "/impact"
+   },
+   "schema": {
+    "type": "object",
+    "title": "Impact report",
+    "description": "A yearly report with headline numbers and a PDF.",
+    "properties": {
+     "year": {
+      "type": "integer",
+      "title": "Year",
+      "minimum": 1900,
+      "maximum": 2200
+     },
+     "stats": {
+      "type": "array",
+      "title": "Headline numbers",
+      "items": {
+       "type": "object",
+       "properties": {
+        "value": {
+         "type": "string",
+         "title": "Value",
+         "x-hm-field": "plaintext"
+        },
+        "suffix": {
+         "type": "string",
+         "title": "Suffix",
+         "x-hm-field": "plaintext"
+        },
+        "label": {
+         "type": "string",
+         "title": "Label",
+         "x-hm-field": "plaintext"
+        }
+       }
+      }
+     },
+     "pdf": {
+      "type": "string",
+      "title": "Report PDF",
+      "format": "uri",
+      "x-media": true
+     }
+    },
+    "x-hm-order": [
+     "year",
+     "stats",
+     "pdf"
+    ]
+   }
+  },
+  {
+   "slug": "role",
+   "name": "Volunteer roles",
+   "like": "post",
+   "settings": {
+    "url_pattern": "/volunteer/{slug}",
+    "archive_path": "/volunteer"
+   },
+   "schema": {
+    "type": "object",
+    "title": "Volunteer role",
+    "description": "A volunteer role people can apply for.",
+    "properties": {
+     "where": {
+      "type": "string",
+      "title": "Where",
+      "x-hm-field": "plaintext"
+     },
+     "when": {
+      "type": "string",
+      "title": "When",
+      "x-hm-field": "plaintext"
+     },
+     "commitment": {
+      "type": "string",
+      "title": "Commitment",
+      "x-hm-field": "plaintext"
+     },
+     "checks": {
+      "type": "string",
+      "title": "Checks needed",
+      "enum": [
+       "none",
+       "dbs",
+       "background"
+      ]
+     },
+     "skills": {
+      "type": "array",
+      "title": "Skills",
+      "items": {
+       "type": "string"
+      },
+      "x-hm-field": "lines"
+     }
+    },
+    "x-hm-order": [
+     "where",
+     "when",
+     "commitment",
+     "checks",
+     "skills"
+    ]
+   }
+  },
+  {
+   "slug": "charity-page",
+   "name": "Charity pages",
+   "description": "Pages with nested paths: donate, thanks, manage, get involved, apply.",
+   "like": "page",
+   "settings": {
+    "url_pattern": "/{path}"
+   }
+  }
+ ],
+ "categories": [
+  {
+   "slug": "news",
+   "name": "News"
+  },
+  {
+   "slug": "campaign-updates",
+   "name": "Campaign updates"
+  }
+ ],
+ "pages": [],
+ "posts": [],
+ "entries": {},
+ "menus": {},
+ "screenshot": "/",
+ "shots": []
+}
