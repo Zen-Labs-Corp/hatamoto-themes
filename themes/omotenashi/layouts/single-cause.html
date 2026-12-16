@@ -1,0 +1,20 @@
+{{define "content"}}{{$e := .Entity}}{{$a := .Attrs}}{{$img := ""}}{{with $a.hero}}{{$img = .}}{{else}}{{with $e}}{{with .Image}}{{$img = .}}{{end}}{{end}}{{end}}
+<article class="om-wrap om-entry">
+<header class="om-phead"><h1 class="om-phead__title">{{if $e}}{{$e.Title}}{{else}}{{.Page.Name}}{{end}}</h1>{{with $a.summary}}<p class="om-phead__lede">{{.}}</p>{{end}}</header>
+{{with $img}}{{with imgsrc .}}<figure class="om-entry__fig"><img class="om-entry__img" src="{{.}}" alt="" loading="eager" decoding="async" width="1320" height="566"></figure>{{end}}{{end}}
+<div class="om-entry__grid">
+<div class="om-entry__main">
+{{with $a.outcomes}}<section class="om-ledger" aria-labelledby="om-outcomes-h"><h2 id="om-outcomes-h" class="om-ledger__h">{{t $ "outcomes"}}</h2>
+<ul class="om-ledger__rows">{{range .}}<li class="om-ledger__row"><span class="om-ledger__fig">{{.value}}</span><span class="om-ledger__what">{{.label}}</span></li>
+{{end}}</ul></section>
+{{end}}{{template "page-body" .}}
+</div>
+<aside class="om-entry__side">
+{{template "om-receipt" (dict "Heading" (t . "gift_examples") "Items" $a.gift_examples "Strings" .Strings)}}
+<div class="om-give">{{template "plugin/donations/donate_button" (dict "entry" $e "label" (t . "donate_to_this"))}}</div>
+</aside>
+</div>
+{{$rel := call .Related 3}}{{if $rel}}<section class="om-more"><h2 class="om-more__h">{{t . "more_from" .Site.Name}}</h2>
+<div class="om-grid">{{range $rel}}{{template "om-card" (dict "Item" . "H" 3)}}
+{{end}}</div></section>{{end}}
+</article>{{end}}
