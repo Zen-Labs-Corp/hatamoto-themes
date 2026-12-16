@@ -1,0 +1,11 @@
+{{/* dot: dict "Root" <layout root of a category or area entry> "Attr" "categories"|"area" "Schema" "category"|"area". Intro, sub-entries (by URL), the entries that reference this one (direct only), See all. */}}
+{{define "hin-ref-page"}}{{$p := .Root}}{{$a := $p.Attrs}}{{$e := $p.Entity}}{{$title := $p.Page.Name}}{{with $e}}{{$title = .Title}}{{end}}{{$intro := printf "%v" (default $a.summary $a.intro)}}{{if eq $intro "<nil>"}}{{$intro = ""}}{{end}}{{$img := ""}}{{with $a.image}}{{$img = imgsrc .}}{{end}}{{if not $img}}{{with $e}}{{with .Image}}{{$img = imgsrc .}}{{end}}{{end}}{{end}}{{$u := ""}}{{with $e}}{{$u = trimSuffix .URL "/"}}{{end}}
+<article class="hin-refpage">{{with $img}}<figure class="hin-areahero"><img src="{{.}}" alt="{{$title}}" width="1600" height="640"></figure>
+{{end}}<div class="hin-wrap">
+<h1>{{$title}}</h1>{{with $intro}}<p class="hin-lede">{{.}}</p>{{end}}
+{{template "page-body" $p}}
+{{with $u}}{{$pre := printf "%s/" .}}{{$has := false}}{{$kids := (query (dict "schema" $.Schema "order" "name" "limit" 100)).Items}}{{range $kids}}{{$r2 := trimPrefix .URL $pre}}{{if and (ne $r2 .URL) (not (contains $r2 "/"))}}{{$has = true}}{{end}}{{end}}{{if $has}}<ul class="hin-chiprow">{{range $kids}}{{$r2 := trimPrefix .URL $pre}}{{if and (ne $r2 .URL) (not (contains $r2 "/"))}}<li><a class="hin-chip" href="{{.URL}}">{{.Title}}</a></li>{{end}}{{end}}</ul>{{end}}{{end}}
+{{$r := ""}}{{if $p.EntityID}}{{$r = query (dict "schema" "listing" "ref" $.Attr "ref_to" $p.EntityID "limit" 12)}}{{end}}
+{{with $r}}{{if .Items}}<section class="hin-sec" aria-labelledby="hin-refpage-h"><h2 id="hin-refpage-h">{{if eq $.Attr "area"}}Places in {{$title}}{{else}}{{$title}} near you{{end}}</h2><div class="hin-rows">{{range .Items}}{{template "hin-entry-row" (dict "Item" .)}}{{end}}</div>
+{{$arch := default "/search" $p.Settings.listing_archive_url}}{{if eq $arch "/properties"}}{{$arch = "/search"}}{{end}}<p><a class="hin-more" href="{{cta $arch}}">See all{{if eq $.Attr "categories"}} and filter{{end}}</a></p></section>{{else}}<p class="hin-empty">{{t $p "nothing_here_yet"}}</p>{{end}}{{end}}
+</div></article>{{end}}

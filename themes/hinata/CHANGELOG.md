@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.4.0
+
+Local business sites: a place layout, category and area pages, a printed index and a what and where search. Realty and dealer sites look the same as before.
+
+- A place variant for local directories: a place page with trading status, Call, Website and Directions buttons, an opening hours table, features and a map slot. A site with categories gets it by default (Listing layout can force Home, Vehicle or Place).
+- Category and area pages show the intro, the next level down and the places in it as rows, with a See all link to the search page.
+- A new Browse index section prints the categories (or areas) as a ruled index, with the number of places in each.
+- The search hero can be a what and where search that sends the text and the area to the search page.
+- The sign in, claim, add your business, advertise and review parts the listings plugin prints are styled to match.
+- Realty and dealer sites are unchanged.
+
 ## 0.3.0
 
 Dealer fixes.

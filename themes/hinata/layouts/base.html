@@ -1,5 +1,5 @@
-{{$cars := attrValues "listing" "make" 1}}<!doctype html>
-<html lang="{{default "en" .Site.Language}}" data-hm-contract="1"{{if .Preview}} data-hm-preview="true"{{end}} data-hin-mode="{{default "light" .Settings.color_mode}}" data-hin-density="{{default "comfortable" .Settings.density}}"{{if eq (printf "%v" .Settings.accent_text) "dark"}} data-hin-accent-text="dark"{{end}}{{if $cars}} data-hin-cars{{end}}>
+{{$cars := attrValues "listing" "make" 1}}{{$lv := printf "%v" .Settings.listing_variant}}{{$pl := eq $lv "place"}}{{if and (not $pl) (or (eq $lv "") (eq $lv "auto") (eq $lv "<nil>"))}}{{with (query (dict "schema" "category" "limit" 1)).Items}}{{$pl = true}}{{end}}{{end}}<!doctype html>
+<html lang="{{default "en" .Site.Language}}" data-hm-contract="1"{{if .Preview}} data-hm-preview="true"{{end}} data-hin-mode="{{default "light" .Settings.color_mode}}" data-hin-density="{{default "comfortable" .Settings.density}}"{{if eq (printf "%v" .Settings.accent_text) "dark"}} data-hin-accent-text="dark"{{end}}{{if $cars}} data-hin-cars{{end}}{{if $pl}} data-hin-places{{end}}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">

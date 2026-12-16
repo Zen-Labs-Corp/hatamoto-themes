@@ -1,0 +1,4 @@
+{{/* dot: dict "Hours" <listing attrs.hours: list of {day mon..sun, opens, closes, closed}> "Note" <attrs.hours_note>. Prints nothing without hours. */}}
+{{define "hin-hours"}}{{$days := dict "mon" "Monday" "tue" "Tuesday" "wed" "Wednesday" "thu" "Thursday" "fri" "Friday" "sat" "Saturday" "sun" "Sunday"}}{{with .Hours}}<table class="hin-hours"><caption class="hin-label">Opening hours</caption><tbody>
+{{range .}}{{$d := printf "%v" .day}}<tr><th scope="row">{{default $d (index $days $d)}}</th><td>{{if eq (printf "%v" .closed) "true"}}Closed{{else if and .opens .closes}}{{.opens}}–{{.closes}}{{else}}–{{end}}</td></tr>
+{{end}}</tbody></table>{{end}}{{with .Note}}<p class="hin-hours__note">{{.}}</p>{{end}}{{end}}

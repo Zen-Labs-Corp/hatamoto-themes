@@ -1,4 +1,4 @@
-{{define "content"}}{{$r := query (dict "schema" "area" "order" "name" "limit" 50)}}<section class="hin-wrap hin-areas">
+{{define "content"}}{{$lv := printf "%v" .Settings.listing_variant}}{{$pl := eq $lv "place"}}{{if and (not $pl) (or (eq $lv "") (eq $lv "auto") (eq $lv "<nil>"))}}{{with (query (dict "schema" "category" "limit" 1)).Items}}{{$pl = true}}{{end}}{{end}}{{if $pl}}<section class="hin-wrap hin-browse"><header class="hin-sec__head"><h1>{{.Page.Name}}</h1>{{with .Page.Description}}<p class="hin-lede">{{.}}</p>{{end}}</header>{{template "hin-ref-index" (dict "Schema" "area" "Attr" "area" "Counts" true "Base" "/area/" "Limit" 48)}}</section>{{else}}{{$r := query (dict "schema" "area" "order" "name" "limit" 50)}}<section class="hin-wrap hin-areas">
 <header class="hin-sec__head"><h1>{{.Page.Name}}</h1>
 {{with .Page.Description}}<p class="hin-lede">{{.}}</p>
 {{end}}</header>
@@ -7,4 +7,4 @@
 <h2 class="hin-tile__title"><a href="{{.URL}}">{{.Title}}</a></h2>
 {{with $a.summary}}<p>{{.}}</p>
 {{end}}</article>{{end}}</div>
-{{else}}<p class="hin-empty">{{t . "nothing_here_yet"}}</p>{{end}}</section>{{end}}
+{{else}}<p class="hin-empty">{{t . "nothing_here_yet"}}</p>{{end}}</section>{{end}}{{end}}

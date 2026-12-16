@@ -1,0 +1,25 @@
+{{/* dot: layout root of a place entry (single-listing). Plugin parts only through section-dispatch: claim_badge, listing_map, listing_reviews (each prints nothing without the plugin). */}}
+{{define "hin-listing-place"}}{{$e := .Entity}}{{$a := .Attrs}}{{$title := .Page.Name}}{{with $e}}{{$title = .Title}}{{end}}{{$cats := refs $a.categories}}{{$area := ref $a.area}}{{$ph := printf "%v" $a.phone}}{{if eq $ph "<nil>"}}{{$ph = ""}}{{end}}{{$web := printf "%v" $a.website}}{{if eq $web "<nil>"}}{{$web = ""}}{{end}}{{$dirs := ""}}{{if and $a.latitude $a.longitude (eq (printf "%v" $a.location_precision) "exact")}}{{$dirs = printf "%s//www.openstreetmap.org/directions?to=%v%%2C%v" "https:" $a.latitude $a.longitude}}{{end}}{{$labels := dict "wheelchair_access" "Wheelchair access" "step_free_entrance" "Step-free entrance" "parking" "Parking" "card_payments" "Card payments" "cash_only" "Cash only" "outdoor_seating" "Outdoor seating" "dogs_welcome" "Dogs welcome" "free_wifi" "Free wifi" "home_visits" "Home visits" "emergency_call_out" "Emergency call-out" "open_late" "Open late" "delivery" "Delivery"}}{{$feat := ""}}{{with $e}}{{with .Image}}{{$feat = .}}{{end}}{{end}}{{$fs := ""}}{{with $feat}}{{$fs = imgsrc .}}{{end}}{{$total := 0}}{{with $fs}}{{$total = 1}}{{end}}{{range $a.gallery}}{{with imgsrc .}}{{if ne . $fs}}{{$total = add $total 1}}{{end}}{{end}}{{end}}
+<article class="hin-wrap hin-detail hin-place">
+<nav class="hin-crumbs" aria-label="Breadcrumb">{{range $i, $c := $cats}}{{if eq $i 0}}<a href="{{$c.URL}}">{{$c.Title}}</a>{{end}}{{end}}</nav>
+<header class="hin-place__head"><h1>{{$title}}</h1>
+<div class="hin-slot hin-slot--claim">{{with $e}}{{template "section-dispatch" dict "Type" "claim_badge" "Content" (dict "entry" .ID)}}{{end}}</div>
+<p class="hin-place__sub">{{range $i, $c := $cats}}{{if $i}}, {{end}}<a href="{{$c.URL}}">{{$c.Title}}</a>{{end}}{{with $area}} · <a href="{{.URL}}">{{.Title}}</a>{{end}}{{with $a.price_range}} · <span aria-label="Price range {{.}}">{{.}}</span>{{end}}</p>
+{{$ts := printf "%v" $a.trading_status}}{{if eq $ts "temporarily_closed"}}<p class="hin-place__status" role="status">Temporarily closed</p>{{else if eq $ts "closed"}}<p class="hin-place__status" role="status">Closed permanently</p>{{end}}
+<p class="hin-acts">{{with $ph}}<a class="hin-btn hin-btn--primary" href="{{telHref .}}">Call</a>{{end}}{{with $web}}<a class="hin-btn" href="{{safeHref .}}" rel="noopener">Website</a>{{end}}{{with $dirs}}<a class="hin-btn" href="{{.}}" rel="noopener">Directions</a>{{end}}</p></header>
+{{if gt $total 0}}<div class="hin-gal"><ul class="hin-gal__all">
+{{$i := 0}}{{with $fs}}{{$i = 1}}<li><img src="{{.}}" alt="{{$title}}" width="1200" height="800"></li>
+{{end}}{{range $a.gallery}}{{with imgsrc .}}{{if ne . $fs}}{{$i = add $i 1}}<li><img src="{{.}}" alt="Photo {{$i}} of {{$total}}" loading="lazy" width="600" height="400"></li>
+{{end}}{{end}}{{end}}</ul></div>
+{{end}}<div class="hin-detail__grid"><div class="hin-detail__main">
+<div class="hin-prose">{{with $a.body}}{{sanitisedHTML .}}{{end}}{{template "page-body" .}}</div>
+{{with $a.features}}<h2>Features</h2><ul class="hin-pills">{{range .}}{{$f := printf "%v" .}}<li>{{default (replace $f "_" " ") (index $labels $f)}}</li>{{end}}</ul>{{end}}
+<div class="hin-slot hin-slot--map">{{with $e}}{{template "section-dispatch" dict "Type" "listing_map" "Content" (dict "mode" "entry" "entry" .ID)}}{{end}}</div>
+<div class="hin-slot hin-slot--reviews">{{with $e}}{{template "section-dispatch" dict "Type" "listing_reviews" "Content" (dict "entry" .ID)}}{{end}}</div>
+</div><aside class="hin-place__rail" aria-label="Contact and opening hours">
+{{template "hin-hours" (dict "Hours" $a.hours "Note" $a.hours_note)}}
+{{if or $a.address_line $a.town $a.postcode}}<p class="hin-addr">{{with $a.address_line}}{{.}}{{end}}{{if and $a.address_line $a.town}}, {{end}}{{with $a.town}}{{.}}{{end}} {{with $a.postcode}}{{.}}{{end}}</p>{{end}}
+{{with $ph}}<p><a href="{{telHref .}}">{{.}}</a></p>{{end}}{{with $a.public_email}}<p><a href="{{safeHref (printf "mailto:%s" .)}}">{{.}}</a></p>{{end}}{{with $web}}<p><a href="{{safeHref .}}" rel="noopener">{{.}}</a></p>{{end}}
+<p class="hin-share"><a href="{{safeHref (printf "mailto:?subject=%s" $title)}}">Share by email</a></p>
+</aside></div></article>
+{{if or $ph $web}}<nav class="hin-mbar" aria-label="Quick actions">{{with $ph}}<a class="hin-btn hin-btn--primary" href="{{telHref .}}">Call</a>{{end}}{{with $web}}<a class="hin-btn" href="{{safeHref .}}" rel="noopener">Website</a>{{end}}</nav>{{end}}{{end}}

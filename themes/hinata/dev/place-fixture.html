@@ -1,0 +1,93 @@
+<!-- Dev only, never packaged. The structure of the blocks a place site prints that the theme
+     does not own (the listings plugin draws them), each wrapped the way the engine wraps a page
+     block. Copied in shape from the mockup; re-copy when the listings plugin ships its markup.
+     Content is invented (example.com, reserved phone numbers). shoot-place.mjs swaps one template
+     into main of a seed page. Templates: account (contributor_dashboard), submit (listing_submit),
+     plans (placement_plans), placed (placed_entries), latest (latest_reviews), reviews
+     (listing_reviews, goes after the place page content). -->
+<template id="account">
+<section class="hm-section hm-section--contributor_dashboard"><section class="lst lst-account">
+<h2>Your places</h2>
+<form method="post" action="/account/sign-in" class="lst-form lst-signin">
+<label>Email <input type="email" name="email" placeholder="you@example.com" autocomplete="email"></label>
+<button type="submit">Email me a sign-in link</button>
+</form>
+<table class="lst-table"><thead><tr><th>Place</th><th>Status</th><th>Updated</th><th></th></tr></thead><tbody>
+<tr><td>Sample Bakery</td><td>Published</td><td>2 days ago</td><td><a href="/account/places/sample-bakery">Edit</a></td></tr>
+<tr><td>Example Plumbing</td><td>In review</td><td>Today</td><td><a href="/account/places/example-plumbing">Edit</a></td></tr>
+</tbody></table>
+<form method="post" action="/account/claim" class="lst-form lst-claim">
+<label>Claim code <input type="text" name="code" placeholder="ABCD-1234" maxlength="20"></label>
+<button type="submit">Claim this place</button>
+</form>
+</section></section>
+</template>
+
+<template id="submit">
+<section class="hm-section hm-section--listing_submit"><section class="lst lst-submit">
+<h2>Add your business</h2>
+<form method="post" action="/add-a-place" class="lst-form">
+<label>Business name <input type="text" name="name" required></label>
+<label>Category <select name="category"><option value="">Choose one</option><option>Cafes</option><option>Plumbers</option></select></label>
+<label>Area <select name="area"><option value="">Choose one</option><option>Kettlewick</option><option>Corran</option></select></label>
+<label>Address <input type="text" name="address"></label>
+<label>Phone <input type="tel" name="phone" placeholder="020 7946 0000"></label>
+<label>Website <input type="url" name="website" placeholder="https://example.com"></label>
+<label>About <textarea name="about" rows="4"></textarea></label>
+<label class="lst-check"><input type="checkbox" name="terms" required> I run this business</label>
+<button type="submit">Send for review</button>
+</form>
+</section></section>
+</template>
+
+<template id="plans">
+<section class="hm-section hm-section--placement_plans"><section class="lst lst-plans">
+<h2>Advertise your place</h2>
+<form method="post" action="/advertise" class="lst-form">
+<fieldset><legend>Choose a plan</legend>
+<label class="lst-plan"><input type="radio" name="plan" value="week" checked> <span>One week</span> <strong>£15</strong></label>
+<label class="lst-plan"><input type="radio" name="plan" value="month"> <span>One month</span> <strong>£45</strong></label>
+<label class="lst-plan"><input type="radio" name="plan" value="quarter"> <span>Three months</span> <strong>£110</strong></label>
+</fieldset>
+<button type="submit">Continue to payment</button>
+</form>
+</section></section>
+</template>
+
+<template id="placed">
+<section class="hm-section hm-section--placed_entries"><section class="lst lst-placed">
+<h2>Sponsored places</h2>
+<ul class="lst-rows">
+<li class="lst-row"><a class="lst-name" href="/places/sample-bakery">Sample Bakery</a><p class="lst-place">Bakers in Kettlewick</p><span class="lst-tone-sponsored">Sponsored</span></li>
+<li class="lst-row"><a class="lst-name" href="/places/example-plumbing">Example Plumbing</a><p class="lst-place">Plumbers in Corran</p><span class="lst-tone-sponsored">Sponsored</span></li>
+</ul>
+</section></section>
+</template>
+
+<template id="latest">
+<section class="hm-section hm-section--latest_reviews"><section class="lst lst-latest">
+<h2>Latest reviews</h2>
+<ul class="lst-reviews">
+<li><p class="lst-stars">5 out of 5</p><a href="/places/sample-bakery">Sample Bakery</a><p>Friendly, quick and the bread was still warm.</p></li>
+<li><p class="lst-stars">4 out of 5</p><a href="/places/example-plumbing">Example Plumbing</a><p>Turned up on time and fixed the leak in an hour.</p></li>
+</ul>
+</section></section>
+</template>
+
+<template id="reviews">
+<section class="hm-section hm-section--listing_reviews"><section class="lst lst-reviews-block" id="reviews">
+<h2>Reviews</h2>
+<p class="lst-summary"><span class="lst-stars">4.5 out of 5</span> from 12 reviews</p>
+<ul class="lst-reviews">
+<li><p class="lst-stars">5 out of 5</p><p><strong>A. Sample</strong>, 3 weeks ago</p><p>Great service from start to finish.</p>
+<div class="lst-reply"><p><strong>Reply from the owner</strong></p><p>Thank you, see you again soon.</p></div></li>
+<li><p class="lst-stars">4 out of 5</p><p><strong>B. Example</strong>, last month</p><p>Good value, a little busy at lunchtime.</p></li>
+</ul>
+<form method="post" action="/reviews" class="lst-form">
+<label>Your rating <select name="rating"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select></label>
+<label>Your name <input type="text" name="name"></label>
+<label>Your review <textarea name="body" rows="4"></textarea></label>
+<button type="submit">Post review</button>
+</form>
+</section></section>
+</template>

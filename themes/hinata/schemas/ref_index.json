@@ -1,0 +1,11 @@
+{
+  "x-hm-section": {"title": "Browse index", "description": "A printed index of categories or areas: the top level as headings, the next level as links with the number of entries. Shows nothing when the site has none", "example": {"heading": "Browse by category", "linkText": "All categories", "linkUrl": "/category"}},
+  "type": "object",
+  "properties": {
+    "heading": {"type": "string", "title": "Heading", "x-hm-field": "plaintext"},
+    "schema": {"type": "string", "title": "Index of", "enum": ["category", "area"], "default": "category"},
+    "counts": {"type": "boolean", "title": "Show entry counts", "default": true},
+    "linkText": {"type": "string", "title": "Link text", "x-hm-field": "plaintext"},
+    "linkUrl": {"type": "string", "title": "Link URL", "x-hm-field": "url"}
+  }
+}

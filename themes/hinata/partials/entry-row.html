@@ -1,0 +1,10 @@
+{{/* dot: dict "Item" <RelatedItem from query>. Shared row card (neutral name: other variants reuse it). Names categories (refs, at most 3) and the area (ref); no rating or claimed mark (plugin data, see README). */}}
+{{define "hin-entry-row"}}{{$it := .Item}}{{$a := $it.Attrs}}{{$img := $it.Image}}{{if not $img}}{{with $a.logo}}{{$img = .}}{{end}}{{end}}{{if not $img}}{{with $a.gallery}}{{$img = index . 0}}{{end}}{{end}}{{$feat := eq (printf "%v" $a.featured) "true"}}
+<article class="hin-row{{if $feat}} hin-row--feat{{end}}">
+{{if $a.placement}}<p class="hin-row__paid">Paid placement</p>{{else if $feat}}<p class="hin-row__paid">Featured</p>{{end}}
+<div class="hin-row__ph">{{with $img}}{{with imgsrc .}}<img src="{{.}}" alt="" loading="lazy" width="224" height="168">{{end}}{{end}}</div>
+<div class="hin-row__body"><h3 class="hin-row__h"><a href="{{$it.URL}}">{{$it.Title}}</a></h3>
+<p class="hin-row__sub">{{$n := 0}}{{range refs $a.categories}}{{if lt $n 3}}{{if $n}}, {{end}}{{$n = add $n 1}}<span>{{.Title}}</span>{{end}}{{end}}{{with ref $a.area}}{{if $n}} · {{end}}<span>{{.Title}}</span>{{end}}</p>
+{{with $a.summary}}<p class="hin-row__sum">{{.}}</p>{{end}}
+{{$ts := printf "%v" $a.trading_status}}{{if eq $ts "temporarily_closed"}}<p class="hin-row__status">Temporarily closed</p>{{else if eq $ts "closed"}}<p class="hin-row__status">Closed permanently</p>{{end}}
+</div></article>{{end}}
