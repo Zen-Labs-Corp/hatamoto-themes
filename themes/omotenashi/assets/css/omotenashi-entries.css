@@ -9,6 +9,9 @@
 .om-entry__grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 32px clamp(32px, 6vw, 80px); align-items: start; }
 .om-entry__main, .om-entry__side { min-width: 0; }
 .om-entry__side { display: grid; gap: 24px; }
+/* without the donations plugin the appeal holds nothing: drop it and its column */
+.om-appeal:not(:has(.donations-progress, .donations-button)) { display: none; }
+.om-entry__grid:has(> .om-entry__side > .om-appeal:not(:has(.donations-progress, .donations-button))) { grid-template-columns: minmax(0, 1fr); }
 .om-entry__main .hm-container { max-width: none; padding-inline: 0; }
 .om-entry__main .hm-prose h2 { margin: 1.4em 0 .5em; font-size: var(--om-t-h3); }
 .om-entry__main .hm-prose > :first-child { margin-top: 0; }
