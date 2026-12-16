@@ -123,11 +123,11 @@ For a local directory (cafes, trades, shops):
 
 - **Listing layout** `auto` is enough: a site with categories gets the place layout;
 - `search_hero` with `variant` set to `place` is a what and where search. It sends `q` (the
-  text) and `area` (the last segment of the area URL) to **Search results page**;
+  text) and `area` (the area id) to **Search results page**;
 - the `ref_index` section prints the category index: top level categories as headings, the next
   level as links with the number of places (`counts`); it shows nothing when the site has none;
 - a category page and an area page show the intro, the sub-categories or sub-areas, and the places
-  that reference that category or area directly, as rows. "See all" goes to the search page;
+  that reference that category or area directly, as rows. "See all" shows only when **Search results page** is set;
 - the place page shows the name, trading status, Call, Website and Directions buttons, the opening
   hours table, features, the map and the About text, with the reviews and claim slots below.
 

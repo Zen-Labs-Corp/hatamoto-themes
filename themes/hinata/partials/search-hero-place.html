@@ -1,11 +1,11 @@
-{{/* dot: section dot (.Content, .Settings). What + where search for place sites: q (text) and area (slug, the last path segment), GET to the search page. No script. */}}
+{{/* dot: section dot (.Content, .Settings). What + where search for place sites: q (text) and area (the area entity id, what the search accepts), GET to the search page. No script. */}}
 {{define "hin-search-hero-place"}}{{$c := .Content}}{{$arch := default "/search" .Settings.listing_archive_url}}{{if eq $arch "/properties"}}{{$arch = "/search"}}{{end}}{{$act := default $arch $c.action}}{{if eq $act "/properties"}}{{$act = $arch}}{{end}}{{$areas := (query (dict "schema" "area" "order" "name" "limit" 50)).Items}}{{$img := ""}}{{with $c.image}}{{$img = imgsrc .}}{{end}}
 <div class="hin-wrap hin-hero hin-hero--place{{if $img}} hin-hero--photo{{end}}"><div class="hin-hero__copy">
 <h1 class="hin-hero__h" {{hmf "headline"}}>{{default "Find a local business" $c.headline}}</h1>
 {{with $c.lede}}<p class="hin-lede" {{hmf "lede"}}>{{.}}</p>{{end}}
 <form class="hin-search hin-search--ww" method="get" action="{{cta $act}}" role="search" aria-label="Search">
 <label class="hin-search__f"><span class="hin-label" {{hmf "whatLabel"}}>{{default "What" $c.whatLabel}}</span><input type="search" name="q" placeholder="Plumber, cafe, dentist" autocomplete="off"></label>
-<label class="hin-search__f"><span class="hin-label" {{hmf "whereLabel"}}>{{default "Where" $c.whereLabel}}</span><select name="area"><option value="">Anywhere</option>{{range $areas}}{{$parts := split (trimSuffix .URL "/") "/"}}<option value="{{index $parts (sub (len $parts) 1)}}">{{.Title}}</option>{{end}}</select></label>
+<label class="hin-search__f"><span class="hin-label" {{hmf "whereLabel"}}>{{default "Where" $c.whereLabel}}</span><select name="area"><option value="">Anywhere</option>{{range $areas}}<option value="{{.ID}}">{{.Title}}</option>{{end}}</select></label>
 <button class="hin-btn hin-btn--primary" type="submit">{{default "Search" $c.submitLabel}}</button></form>
 {{with $c.chips}}<ul class="hin-chips">{{range .}}{{$l := .label}}{{with .href}}<li><a class="hin-chip" href="{{cta .}}">{{$l}}</a></li>{{end}}{{end}}</ul>{{end}}
 </div>{{with $img}}<div class="hin-hero__ph"><img src="{{.}}" alt="{{$c.imageAlt}}" width="900" height="760"></div>{{end}}</div>{{end}}

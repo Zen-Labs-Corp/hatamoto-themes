@@ -106,7 +106,7 @@ for (const [id, c] of Object.entries(cases)) {
   if (!(await form.count())) problems.push('home nojs: no what and where search form');
   else {
     const area = await form.locator('select[name="area"] option').nth(1).getAttribute('value');
-    if (!area || area.includes('/')) problems.push(`home nojs: area option value "${area}" is not a single slug`);
+    if (!area || !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(area)) problems.push(`home nojs: area option value "${area}" is not an area id`);
     if (!(await form.locator('input[name="q"]').count())) problems.push('home nojs: no q field');
   }
   await ctx.close();
