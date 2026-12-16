@@ -621,8 +621,233 @@
  "pages": [],
  "posts": [],
  "entries": {
-  "category": [],
-  "area": [],
+  "category": [
+   {
+    "name": "Cafes",
+    "slug": "cafes",
+    "excerpt": "Coffee, tea and a slice of something, from quiet corners to busy counters.",
+    "attributes": {
+     "icon": "cafe",
+     "intro": "Coffee, tea and a slice of something, from quiet corners to busy counters.",
+     "schema_type": "CafeOrCoffeeShop"
+    }
+   },
+   {
+    "name": "Food and drink",
+    "slug": "food-and-drink",
+    "excerpt": "Places to eat, drink and pick up something for later.",
+    "attributes": {
+     "icon": "food",
+     "intro": "Places to eat, drink and pick up something for later.",
+     "schema_type": "Restaurant"
+    }
+   },
+   {
+    "name": "Bakeries",
+    "slug": "bakeries",
+    "parent": "food-and-drink",
+    "excerpt": "Bread, buns and cakes baked in town every morning.",
+    "attributes": {
+     "icon": "food",
+     "intro": "Bread, buns and cakes baked in town every morning.",
+     "schema_type": "Bakery"
+    }
+   },
+   {
+    "name": "Restaurants",
+    "slug": "restaurants",
+    "parent": "food-and-drink",
+    "excerpt": "Sit-down meals for lunch, supper and special occasions.",
+    "attributes": {
+     "icon": "food",
+     "intro": "Sit-down meals for lunch, supper and special occasions.",
+     "schema_type": "Restaurant"
+    }
+   },
+   {
+    "name": "Trades",
+    "slug": "trades",
+    "excerpt": "Plumbers, electricians and other trades who come to you.",
+    "attributes": {
+     "icon": "trades",
+     "intro": "Plumbers, electricians and other trades who come to you.",
+     "schema_type": "LocalBusiness"
+    }
+   },
+   {
+    "name": "Plumbers",
+    "slug": "plumbers",
+    "parent": "trades",
+    "excerpt": "Leaks, boilers and bathroom fitting, with weekend call-outs listed.",
+    "attributes": {
+     "icon": "trades",
+     "intro": "Leaks, boilers and bathroom fitting, with weekend call-outs listed.",
+     "schema_type": "Plumber"
+    }
+   },
+   {
+    "name": "Electricians",
+    "slug": "electricians",
+    "parent": "trades",
+    "excerpt": "Rewires, fuse boards and fault finding by local electricians.",
+    "attributes": {
+     "icon": "trades",
+     "intro": "Rewires, fuse boards and fault finding by local electricians.",
+     "schema_type": "Electrician"
+    }
+   },
+   {
+    "name": "Hair and beauty",
+    "slug": "hair-and-beauty",
+    "excerpt": "Cuts, colour and treatments from salons and barbers across town.",
+    "attributes": {
+     "icon": "hair",
+     "intro": "Cuts, colour and treatments from salons and barbers across town.",
+     "schema_type": "HairSalon"
+    }
+   },
+   {
+    "name": "Health",
+    "slug": "health",
+    "excerpt": "Practices and clinics for check-ups, treatment and recovery.",
+    "attributes": {
+     "icon": "health",
+     "intro": "Practices and clinics for check-ups, treatment and recovery.",
+     "schema_type": "Physician"
+    }
+   },
+   {
+    "name": "Dentists",
+    "slug": "dentists",
+    "parent": "health",
+    "excerpt": "Dental practices taking check-ups and emergency appointments.",
+    "attributes": {
+     "icon": "health",
+     "intro": "Dental practices taking check-ups and emergency appointments.",
+     "schema_type": "Dentist"
+    }
+   },
+   {
+    "name": "Shops",
+    "slug": "shops",
+    "excerpt": "Independent shops for books, hardware, food and gifts.",
+    "attributes": {
+     "icon": "shops",
+     "intro": "Independent shops for books, hardware, food and gifts.",
+     "schema_type": "Store"
+    }
+   },
+   {
+    "name": "Pets",
+    "slug": "pets",
+    "excerpt": "Supplies, grooming and veterinary care for pets of every size.",
+    "attributes": {
+     "icon": "pets",
+     "intro": "Supplies, grooming and veterinary care for pets of every size.",
+     "schema_type": "VeterinaryCare"
+    }
+   },
+   {
+    "name": "Repairs",
+    "slug": "repairs",
+    "excerpt": "Bikes, phones, laptops and shoes mended instead of replaced.",
+    "attributes": {
+     "icon": "other",
+     "intro": "Bikes, phones, laptops and shoes mended instead of replaced.",
+     "schema_type": "LocalBusiness"
+    }
+   }
+  ],
+  "area": [
+   {
+    "name": "Kettlewick",
+    "slug": "kettlewick",
+    "featured_image": "{{media:area-kettlewick.jpg}}",
+    "excerpt": "A small market town on a hill, with a cobbled high street, a weekly market and most of the places in this directory.",
+    "attributes": {
+     "intro": "A small market town on a hill, with a cobbled high street, a weekly market and most of the places in this directory.",
+     "latitude": 54.701,
+     "longitude": -2.302
+    }
+   },
+   {
+    "name": "Northgate",
+    "slug": "northgate",
+    "parent": "kettlewick",
+    "excerpt": "The busy northern edge of Kettlewick, with the barbers, the bakehouse and the drains people ring about.",
+    "attributes": {
+     "intro": "The busy northern edge of Kettlewick, with the barbers, the bakehouse and the drains people ring about.",
+     "latitude": 54.709,
+     "longitude": -2.301
+    }
+   },
+   {
+    "name": "Upper Northgate",
+    "slug": "upper-northgate",
+    "parent": "kettlewick",
+    "excerpt": "Quiet terraces above Northgate, with a coffee shop on Lantern Yard.",
+    "attributes": {
+     "intro": "Quiet terraces above Northgate, with a coffee shop on Lantern Yard.",
+     "latitude": 54.714,
+     "longitude": -2.306
+    }
+   },
+   {
+    "name": "Southmoor",
+    "slug": "southmoor",
+    "parent": "kettlewick",
+    "excerpt": "A residential district on the south side, with repair shops, a salon and a physio.",
+    "attributes": {
+     "intro": "A residential district on the south side, with repair shops, a salon and a physio.",
+     "latitude": 54.692,
+     "longitude": -2.299
+    }
+   },
+   {
+    "name": "Old Town",
+    "slug": "old-town",
+    "parent": "kettlewick",
+    "excerpt": "The oldest streets of Kettlewick, around the market square and the old chapel.",
+    "attributes": {
+     "intro": "The oldest streets of Kettlewick, around the market square and the old chapel.",
+     "latitude": 54.701,
+     "longitude": -2.311
+    }
+   },
+   {
+    "name": "Hollin Bridge",
+    "slug": "hollin-bridge",
+    "featured_image": "{{media:area-hollin-bridge.jpg}}",
+    "excerpt": "A village at a stone bridge over the river, a short walk east of Kettlewick.",
+    "attributes": {
+     "intro": "A village at a stone bridge over the river, a short walk east of Kettlewick.",
+     "latitude": 54.704,
+     "longitude": -2.268
+    }
+   },
+   {
+    "name": "Ashby Vale",
+    "slug": "ashby-vale",
+    "featured_image": "{{media:area-ashby-vale.jpg}}",
+    "excerpt": "A valley village of farms and workshops, a ten minute drive south of town.",
+    "attributes": {
+     "intro": "A valley village of farms and workshops, a ten minute drive south of town.",
+     "latitude": 54.687,
+     "longitude": -2.333
+    }
+   },
+   {
+    "name": "Corran",
+    "slug": "corran",
+    "featured_image": "{{media:area-corran.jpg}}",
+    "excerpt": "A small harbour hamlet on the western edge of the moor.",
+    "attributes": {
+     "intro": "A small harbour hamlet on the western edge of the moor.",
+     "latitude": 54.697,
+     "longitude": -2.352
+    }
+   }
+  ],
   "listing": []
  },
  "screenshot": "/",
