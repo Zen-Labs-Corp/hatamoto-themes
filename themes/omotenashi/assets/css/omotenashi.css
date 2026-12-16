@@ -177,9 +177,11 @@
   .om-brand { font-size: 20px; }
   .om-header__cta { padding-inline: 14px; }
   .om-mode { inline-size: 44px; }
-  .om-brand { flex: 1 1 0; min-inline-size: 0; }
-  .om-brand__name { display: block; min-inline-size: 0; line-height: 1.2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .om-header__end { flex: none; }
+  /* the site name gets a row of its own and wraps in full; the buttons sit under it */
+  .om-header__inner { flex-wrap: wrap; row-gap: 4px; padding-block: 8px; min-height: 0; }
+  .om-brand { flex: 1 1 100%; min-inline-size: 0; }
+  .om-brand__name { display: block; min-inline-size: 0; line-height: 1.2; overflow-wrap: anywhere; }
+  .om-header__end { margin-inline-start: 0; inline-size: 100%; justify-content: flex-end; }
 }
 
 @media (prefers-reduced-motion: reduce) {
