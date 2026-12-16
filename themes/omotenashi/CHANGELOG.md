@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.3
+
+- Get involved and Apply to volunteer now start with the page title as an h1. The kit builds them on the charity-page type, which the 0.1.2 title check skipped, so every page of the kit has exactly one h1.
+- On phones 420px wide and narrower the site name gets its own row and wraps in full, with the buttons underneath, instead of being cut to one letter.
+
 ## 0.1.2
 
 - Builder pages without a heading of their own (donate, thank you, manage gifts, apply, and the kit's content pages) now start with the page title as an h1.
