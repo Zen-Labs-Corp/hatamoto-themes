@@ -24,6 +24,7 @@ media resolve next to it and in `site-types/<type>`.
 | `salon` | a hair and beauty salon with a small spa | `service` and `team-member` types at `/services` and `/team` (the contract's schemas merged over `like: post`), 8 services in 4 categories with time and from price, 6 team members, gift vouchers, new clients, visit, policies, FAQ, careers and the other plain pages (booking pages come with the plugin); photos from Pexels, free to use (see `salon/media/CREDITS.md`) |
 | `charity` | a community food charity | `cause`, `campaign`, `report` and `role` types at `/causes`, `/campaigns`, `/impact` and `/volunteer` (the contract's schemas merged over `like: post`), 3 causes with outcomes and gift examples, a live and an ended campaign with goals (end dates relative to the seed day), 2 impact reports with stats and a PDF, 3 volunteer roles (no checks, DBS, background), the kit's 17 pages incl. donate, thanks and manage with the `donations` anchor block and apply at `/get-involved/apply` (a `charity-page` type, `like: page`), news; photos from Pexels, free to use (see `charity/media/CREDITS.md`) |
 | `directory` | a local business directory for an invented town | `listing`, `category` and `area` types at `/places/{slug}`, `/category/{path}` and `/area/{path}` (the directory contract's schemas merged over `like: post`, no archives: the kit's pages own them), 24 places in 13 nested categories and 8 areas with hours, features, price range, logos and galleries (one temporarily closed, one closed, two home-based trades shown by area only), linked by entry references; 2 guides; no menus or kit pages (the kit makes them) and no reviews, claims or placements (plugin data); synthetic images generated for this repository (see `directory/media/CREDITS.md`) |
+| `jobs` | a design and product job board for the North | `listing` and `company` types at `/jobs/{slug}` and `/companies/{slug}` (the jobs contract's schemas merged over `like: post`, no archives: the kit's pages own `/jobs` and `/companies`), 24 jobs (17 open incl. 4 featured, 4 closed, 3 filled; 9 remote, 8 hybrid, 7 on-site; full-time, part-time, contract and internship; a salary on every job, two day rates; 4 apply by link) for 8 invented companies with generated logo tiles (one without a logo), 3 career-advice posts, home fallback, about and pricing copy; the kit's other pages are not seeded; synthetic images generated at seed time (no files) |
 
 ## Format
 
@@ -104,7 +105,7 @@ are generated, or committed: photos for `hotel` (credits in
 `hotel/media/CREDITS.md`), synthetic illustrations for `realty`
 (`realty/media/CREDITS.md`), `dealer` (`dealer/media/CREDITS.md`) and `directory`
 (`directory/media/CREDITS.md`), generated images for `studio`
-(`studio/media/CREDITS.md`), `restaurant` (no files), photos for `salon`
+(`studio/media/CREDITS.md`), `restaurant` and `jobs` (no files), photos for `salon`
 (`salon/media/CREDITS.md`), photos for `charity`
 (`charity/media/CREDITS.md`) and photos for `publisher`
 (`publisher/media/CREDITS.md`); nothing is fetched at seed time.

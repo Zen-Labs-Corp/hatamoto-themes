@@ -1,0 +1,1516 @@
+{
+  "owner": {
+    "email": "owner@example.com",
+    "name": "Maren Holt",
+    "password": "theme-dev-password"
+  },
+  "site": {
+    "name": "Northern Design Jobs",
+    "tagline": "Design and product jobs across the North",
+    "colour": "#1f4d3a"
+  },
+  "media": [
+    {
+      "name": "logo-fernwell-studio.png",
+      "w": 400,
+      "h": 400,
+      "colours": [
+        "#1f4d3a",
+        "#e8efe9",
+        "#c9a227"
+      ],
+      "style": "arcs"
+    },
+    {
+      "name": "logo-oakthread.png",
+      "w": 400,
+      "h": 400,
+      "colours": [
+        "#6b3f2a",
+        "#f4ebe2",
+        "#d98b3a"
+      ],
+      "style": "dots"
+    },
+    {
+      "name": "logo-moorbank-health.png",
+      "w": 400,
+      "h": 400,
+      "colours": [
+        "#1f5f8b",
+        "#e6f0f7",
+        "#7fb7d9"
+      ],
+      "style": "stripes"
+    },
+    {
+      "name": "logo-tarnbeck.png",
+      "w": 400,
+      "h": 400,
+      "colours": [
+        "#3b3f5c",
+        "#eceef6",
+        "#8b93d6"
+      ],
+      "style": "grid"
+    },
+    {
+      "name": "logo-kelda-labs.png",
+      "w": 400,
+      "h": 400,
+      "colours": [
+        "#7a2e4d",
+        "#f7e9ef",
+        "#e58fb0"
+      ],
+      "style": "arcs"
+    },
+    {
+      "name": "logo-ghylls-media.png",
+      "w": 400,
+      "h": 400,
+      "colours": [
+        "#2e5e57",
+        "#e4f1ee",
+        "#e0b24a"
+      ],
+      "style": "dots"
+    },
+    {
+      "name": "logo-beckside-games.png",
+      "w": 400,
+      "h": 400,
+      "colours": [
+        "#2a2a3d",
+        "#f1efe6",
+        "#ff7a45"
+      ],
+      "style": "stripes"
+    },
+    {
+      "name": "post-portfolio.png",
+      "w": 1600,
+      "h": 1000,
+      "colours": [
+        "#1f4d3a",
+        "#e8efe9",
+        "#c9a227"
+      ],
+      "style": "arcs"
+    },
+    {
+      "name": "post-salary.png",
+      "w": 1600,
+      "h": 1000,
+      "colours": [
+        "#6b3f2a",
+        "#f4ebe2",
+        "#d98b3a"
+      ],
+      "style": "stripes"
+    },
+    {
+      "name": "post-remote.png",
+      "w": 1600,
+      "h": 1000,
+      "colours": [
+        "#3b3f5c",
+        "#eceef6",
+        "#8b93d6"
+      ],
+      "style": "grid"
+    },
+    {
+      "name": "hero.png",
+      "w": 1600,
+      "h": 1000,
+      "colours": [
+        "#1f4d3a",
+        "#e8efe9",
+        "#c9a227"
+      ],
+      "style": "dots"
+    }
+  ],
+  "schemas": [
+    {
+      "slug": "company",
+      "name": "Companies",
+      "like": "post",
+      "settings": {
+        "url_pattern": "/companies/{slug}"
+      },
+      "schema": {
+        "type": "object",
+        "title": "Company",
+        "description": "A company that posts jobs.",
+        "x-schema-org-type": "Organization",
+        "x-hm-order": [
+          "logo",
+          "website",
+          "about",
+          "size",
+          "location"
+        ],
+        "properties": {
+          "logo": {
+            "type": "string",
+            "title": "Logo",
+            "x-hm-field": "image",
+            "x-schema-org-property": "logo",
+            "x-hm-group": "Company"
+          },
+          "website": {
+            "type": "string",
+            "title": "Website",
+            "format": "uri",
+            "x-schema-org-property": "url",
+            "x-hm-group": "Company"
+          },
+          "about": {
+            "type": "string",
+            "title": "About",
+            "x-hm-field": "textarea",
+            "x-schema-org-property": "description",
+            "x-hm-group": "Company"
+          },
+          "size": {
+            "type": "string",
+            "title": "Size",
+            "enum": [
+              "s1_10",
+              "s11_50",
+              "s51_200",
+              "s201_1000",
+              "s1000_plus"
+            ],
+            "x-hm-group": "Company"
+          },
+          "location": {
+            "type": "string",
+            "title": "Location",
+            "maxLength": 80,
+            "x-hm-group": "Company"
+          }
+        }
+      }
+    },
+    {
+      "slug": "listing",
+      "name": "Jobs",
+      "like": "post",
+      "settings": {
+        "url_pattern": "/jobs/{slug}"
+      },
+      "schema": {
+        "type": "object",
+        "title": "Job",
+        "description": "A job posted on the board.",
+        "required": [
+          "status",
+          "employment_type",
+          "salary_min",
+          "salary_currency",
+          "salary_period"
+        ],
+        "x-schema-org-type": "JobPosting",
+        "x-hm-order": [
+          "status",
+          "featured",
+          "featured_until",
+          "valid_through",
+          "company_name",
+          "company",
+          "location",
+          "country",
+          "workplace",
+          "remote_regions",
+          "employment_type",
+          "category",
+          "seniority",
+          "salary_min",
+          "salary_max",
+          "salary_currency",
+          "salary_period",
+          "apply_mode",
+          "apply_url",
+          "body",
+          "benefits",
+          "visa_sponsorship"
+        ],
+        "properties": {
+          "status": {
+            "type": "string",
+            "title": "Status",
+            "x-hm-group": "Status",
+            "enum": [
+              "open",
+              "closed",
+              "filled"
+            ],
+            "default": "open"
+          },
+          "featured": {
+            "type": "boolean",
+            "title": "Featured",
+            "default": false,
+            "x-hm-group": "Status"
+          },
+          "featured_until": {
+            "type": "string",
+            "title": "Featured until",
+            "x-hm-group": "Status",
+            "format": "date"
+          },
+          "valid_through": {
+            "type": "string",
+            "title": "Valid through",
+            "x-hm-group": "Status",
+            "format": "date",
+            "x-schema-org-property": "validThrough"
+          },
+          "company_name": {
+            "type": "string",
+            "title": "Company name",
+            "x-hm-group": "Company",
+            "maxLength": 80
+          },
+          "company": {
+            "type": "array",
+            "title": "Company",
+            "description": "The company profile for this job.",
+            "items": {
+              "type": "string"
+            },
+            "x-entity-schema": "company",
+            "x-multiple": false,
+            "maxItems": 1,
+            "x-hm-group": "Company"
+          },
+          "location": {
+            "type": "string",
+            "title": "Location",
+            "x-hm-group": "Location",
+            "maxLength": 80
+          },
+          "country": {
+            "type": "string",
+            "title": "Country",
+            "x-hm-group": "Location",
+            "description": "Two-letter ISO country code.",
+            "maxLength": 2
+          },
+          "workplace": {
+            "type": "string",
+            "title": "Workplace",
+            "x-hm-group": "Location",
+            "enum": [
+              "on_site",
+              "hybrid",
+              "remote"
+            ]
+          },
+          "remote_regions": {
+            "type": "array",
+            "title": "Remote regions",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 10,
+            "x-hm-group": "Location"
+          },
+          "employment_type": {
+            "type": "string",
+            "title": "Employment type",
+            "x-hm-group": "Job",
+            "enum": [
+              "FULL_TIME",
+              "PART_TIME",
+              "CONTRACTOR",
+              "TEMPORARY",
+              "INTERN"
+            ],
+            "x-schema-org-property": "employmentType"
+          },
+          "category": {
+            "type": "string",
+            "title": "Category",
+            "x-hm-group": "Job",
+            "enum": [
+              "design",
+              "product",
+              "engineering",
+              "research",
+              "content",
+              "marketing"
+            ],
+            "x-schema-org-property": "occupationalCategory"
+          },
+          "seniority": {
+            "type": "string",
+            "title": "Seniority",
+            "x-hm-group": "Job",
+            "enum": [
+              "junior",
+              "mid",
+              "senior",
+              "lead"
+            ]
+          },
+          "salary_min": {
+            "type": "number",
+            "title": "Salary minimum",
+            "minimum": 0,
+            "x-hm-group": "Pay"
+          },
+          "salary_max": {
+            "type": "number",
+            "title": "Salary maximum",
+            "minimum": 0,
+            "x-hm-group": "Pay"
+          },
+          "salary_currency": {
+            "type": "string",
+            "title": "Salary currency",
+            "x-hm-group": "Pay",
+            "maxLength": 3,
+            "default": "GBP"
+          },
+          "salary_period": {
+            "type": "string",
+            "title": "Salary period",
+            "x-hm-group": "Pay",
+            "enum": [
+              "YEAR",
+              "MONTH",
+              "DAY",
+              "HOUR"
+            ]
+          },
+          "apply_mode": {
+            "type": "string",
+            "title": "How to apply",
+            "x-hm-group": "Apply",
+            "enum": [
+              "on_site",
+              "link"
+            ],
+            "default": "on_site"
+          },
+          "apply_url": {
+            "type": "string",
+            "title": "Apply link",
+            "format": "uri"
+          },
+          "body": {
+            "type": "string",
+            "title": "Description",
+            "x-hm-group": "Job",
+            "x-hm-field": "richtext",
+            "x-schema-org-property": "description"
+          },
+          "benefits": {
+            "type": "array",
+            "title": "Benefits",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 12,
+            "x-hm-group": "Job",
+            "x-hm-field": "lines",
+            "x-schema-org-property": "jobBenefits"
+          },
+          "visa_sponsorship": {
+            "type": "boolean",
+            "title": "Visa sponsorship",
+            "x-hm-group": "Job"
+          }
+        }
+      }
+    }
+  ],
+  "categories": [
+    {
+      "slug": "career-advice",
+      "name": "Career advice"
+    }
+  ],
+  "pages": [
+    {
+      "home": true,
+      "name": "Home",
+      "sections": [
+        {
+          "id": "hero",
+          "type": "hero",
+          "content": {
+            "headline": "Design and product jobs across the North",
+            "subheadline": "<p>Open roles from independent studios, health teams and small software companies in Leeds, Manchester, York, Newcastle and beyond. Every job shows its salary.</p>",
+            "heroImage": "{{media:hero.png}}",
+            "imageAlt": "",
+            "primaryCta": "Browse jobs",
+            "ctaUrl": "/jobs",
+            "secondaryCta": "Post a job",
+            "secondaryCtaUrl": "/post-a-job",
+            "layout": "split"
+          }
+        },
+        {
+          "id": "featured",
+          "type": "entry_list",
+          "content": {
+            "heading": "Featured jobs",
+            "schema": "listing",
+            "filterAttr": "featured",
+            "filterValue": "true",
+            "order": "newest",
+            "limit": 4,
+            "display": "cards",
+            "showImage": false,
+            "showExcerpt": true
+          }
+        },
+        {
+          "id": "latest",
+          "type": "entry_list",
+          "content": {
+            "heading": "Latest jobs",
+            "schema": "listing",
+            "filterAttr": "status",
+            "filterValue": "open",
+            "order": "newest",
+            "limit": 8,
+            "display": "cards",
+            "showImage": false,
+            "showExcerpt": true
+          }
+        },
+        {
+          "id": "companies",
+          "type": "entry_list",
+          "content": {
+            "heading": "Companies hiring",
+            "schema": "company",
+            "order": "newest",
+            "limit": 8,
+            "display": "cards",
+            "showImage": false,
+            "showExcerpt": false
+          }
+        }
+      ]
+    },
+    {
+      "slug": "about",
+      "name": "About",
+      "description": "About Northern Design Jobs, a board for design and product work in the North.",
+      "content": "<p>Northern Design Jobs is an invented job board used as sample content. It lists design, product, engineering, research, content and marketing roles at small and mid-sized companies across the North of England, and remote roles open to people in the UK.</p><p>Every job on the board shows a salary or day rate, so you can decide whether it is worth an application before you write one.</p>"
+    },
+    {
+      "slug": "pricing",
+      "name": "Pricing",
+      "description": "What it costs to post a job.",
+      "content": "<h2>Post a job</h2><p>A single job post is £99 and stays live for 30 days. A pack of three posts is £249 and the credits last a year.</p><h2>Feature a job</h2><p>Add a featured placement for £49. Featured jobs sit at the top of the board and on the home page for 14 days.</p><p>Every post needs a salary or day rate. Closed and filled jobs come off the board but keep their page for applicants.</p>"
+    }
+  ],
+  "posts": [
+    {
+      "name": "Five portfolio habits hiring managers notice",
+      "days_ago": 9,
+      "category": "Career advice",
+      "category_slug": "career-advice",
+      "excerpt": "Short case studies, honest scope and one clear role per project make a portfolio easy to hire from.",
+      "featured_image": "{{media:post-portfolio.png}}",
+      "content": "<p>Hiring managers in design and product read a portfolio in a few minutes, usually between other tasks. The ones that stay in memory are not the most polished. They are the ones that make the reader's job easy.</p><h2>Say what you did</h2><p>Name your role on every project and be plain about the parts that were not yours. A team of six that shipped a booking flow is a good story. A solo claim that falls apart in the interview is not.</p><h2>Keep case studies short</h2><p>Open with the problem and the result, then show two or three decisions and what you would change. Skip the process diagram that every studio has.</p><h2>Show the dull parts</h2><p>Empty states, error messages and handover notes tell a hiring manager more about how you work than a hero screen does.</p>"
+    },
+    {
+      "name": "Reading salary bands in a job advert",
+      "days_ago": 21,
+      "category": "Career advice",
+      "category_slug": "career-advice",
+      "excerpt": "A range also tells you about the lower end. How to read the band, and what to ask before the second interview.",
+      "featured_image": "{{media:post-salary.png}}",
+      "content": "<p>A salary range on an advert is a useful start, and it pays to read it closely. The bottom of the range is usually what a new hire at the level can expect, and the top is for someone who has done the job before.</p><h2>Check the level</h2><p>Look at the seniority and the list of duties together. If the duties read as senior and the band as mid, ask how the company levels its roles.</p><h2>Ask early</h2><p>Ask for the band before the second interview if it is not listed. A day rate is not comparable to a yearly salary until you account for holiday, sick pay and gaps between contracts.</p>"
+    },
+    {
+      "name": "Preparing for a remote interview",
+      "days_ago": 30,
+      "category": "Career advice",
+      "category_slug": "career-advice",
+      "excerpt": "Practical notes for video interviews, take-home tasks and the first week of a remote role.",
+      "featured_image": "{{media:post-remote.png}}",
+      "content": "<p>Remote interviews reward preparation more than charm. A quiet room, a charged laptop and the interviewers' names written down remove most of the stress.</p><h2>Test the setup</h2><p>Join the call five minutes early, check your sound and keep a phone number to hand in case the link fails.</p><h2>Talk through take-home tasks</h2><p>When you are given a task, send a short note on how you approached it, what you left out and why. Reviewers read the note first.</p><h2>Ask about the first week</h2><p>Ask who you will work with in the first week and how the team shares progress. The answer says a lot about how the company works.</p>"
+    }
+  ],
+  "entries": {
+    "company": [
+      {
+        "name": "Fernwell Studio",
+        "slug": "fernwell-studio",
+        "attributes": {
+          "website": "https://fernwell-studio.example",
+          "about": "Fernwell Studio is a brand and product design studio working with regional makers, councils and health charities. The team of twenty shares one long table in a converted mill.",
+          "size": "s11_50",
+          "location": "Leeds",
+          "logo": "{{media:logo-fernwell-studio.png}}"
+        }
+      },
+      {
+        "name": "Oakthread",
+        "slug": "oakthread",
+        "attributes": {
+          "website": "https://oakthread.example",
+          "about": "Oakthread builds booking and ordering software for independent cafes and bakeries. Product, design and engineering sit in the same weekly planning.",
+          "size": "s51_200",
+          "location": "Manchester",
+          "logo": "{{media:logo-oakthread.png}}"
+        }
+      },
+      {
+        "name": "Moorbank Health",
+        "slug": "moorbank-health",
+        "attributes": {
+          "website": "https://moorbank-health.example",
+          "about": "Moorbank Health runs a network of community clinics and a patient app used across the region. The digital team designs for people who are tired, worried or in a hurry.",
+          "size": "s201_1000",
+          "location": "York",
+          "logo": "{{media:logo-moorbank-health.png}}"
+        }
+      },
+      {
+        "name": "Tarnbeck",
+        "slug": "tarnbeck",
+        "attributes": {
+          "website": "https://tarnbeck.example",
+          "about": "Tarnbeck makes planning tools for field research teams. The company is fully remote across UK time zones and meets in person twice a year.",
+          "size": "s11_50",
+          "location": "Remote, UK",
+          "logo": "{{media:logo-tarnbeck.png}}"
+        }
+      },
+      {
+        "name": "Kelda Labs",
+        "slug": "kelda-labs",
+        "attributes": {
+          "website": "https://kelda-labs.example",
+          "about": "Kelda Labs is a research and prototyping group inside a larger water-data business. It runs short studies and ships small internal products.",
+          "size": "s51_200",
+          "location": "Remote, UK",
+          "logo": "{{media:logo-kelda-labs.png}}"
+        }
+      },
+      {
+        "name": "Ghylls Media",
+        "slug": "ghylls-media",
+        "attributes": {
+          "website": "https://ghylls-media.example",
+          "about": "Ghylls Media publishes walking guides, a podcast and a weekly newsletter about the fells. Six people, one office above a bookshop.",
+          "size": "s1_10",
+          "location": "Kendal",
+          "logo": "{{media:logo-ghylls-media.png}}"
+        }
+      },
+      {
+        "name": "Scarth & Co",
+        "slug": "scarth-and-co",
+        "attributes": {
+          "website": "https://scarth-and-co.example",
+          "about": "Scarth & Co is a small marketing consultancy for independent retailers and venues. It has no logo yet and uses an initials tile.",
+          "size": "s11_50",
+          "location": "Newcastle"
+        }
+      },
+      {
+        "name": "Beckside Games",
+        "slug": "beckside-games",
+        "attributes": {
+          "website": "https://beckside-games.example",
+          "about": "Beckside Games makes cosy puzzle games for phones and consoles. Designers, artists and engineers work in small teams for each title.",
+          "size": "s51_200",
+          "location": "Sheffield",
+          "logo": "{{media:logo-beckside-games.png}}"
+        }
+      }
+    ],
+    "listing": [
+      {
+        "name": "Senior Brand Designer",
+        "slug": "senior-brand-designer-fernwell-studio",
+        "days_ago": 4,
+        "excerpt": "Fernwell Studio, Leeds. Full-time, £52k to £64k a year.",
+        "attributes": {
+          "status": "open",
+          "featured": false,
+          "company_name": "Fernwell Studio",
+          "company": [
+            "{{entity:fernwell-studio}}"
+          ],
+          "location": "Leeds",
+          "country": "GB",
+          "workplace": "hybrid",
+          "employment_type": "FULL_TIME",
+          "category": "design",
+          "seniority": "senior",
+          "salary_min": 52000,
+          "salary_max": 64000,
+          "salary_currency": "GBP",
+          "salary_period": "YEAR",
+          "apply_mode": "on_site",
+          "body": "<p>Fernwell Studio is looking for a Senior Brand Designer to join its team in Leeds. You will work closely with colleagues across design, product and engineering, and own your area from first sketch to release.</p><h2>What you will do</h2><ul><li>Lead and shape work from early discovery through to launch</li><li>Share progress openly in weekly reviews</li><li>Mentor and learn from the people around you</li></ul><h2>About you</h2><p>You have a portfolio or track record that shows clear thinking and care for detail, and you like explaining your decisions to people who were not in the room.</p>",
+          "benefits": [
+            "25 days holiday plus bank holidays",
+            "Pension with employer match"
+          ],
+          "visa_sponsorship": true,
+          "valid_through": "{{date:+2}}"
+        }
+      },
+      {
+        "name": "Junior Product Designer",
+        "slug": "junior-product-designer-fernwell-studio",
+        "days_ago": 12,
+        "excerpt": "Fernwell Studio, Leeds. Full-time, £32k to £38k a year.",
+        "attributes": {
+          "status": "open",
+          "featured": false,
+          "company_name": "Fernwell Studio",
+          "company": [
+            "{{entity:fernwell-studio}}"
+          ],
+          "location": "Leeds",
+          "country": "GB",
+          "workplace": "on_site",
+          "employment_type": "FULL_TIME",
+          "category": "design",
+          "seniority": "junior",
+          "salary_min": 32000,
+          "salary_max": 38000,
+          "salary_currency": "GBP",
+          "salary_period": "YEAR",
+          "apply_mode": "on_site",
+          "body": "<p>Fernwell Studio is looking for a Junior Product Designer to join its team in Leeds. You will work closely with colleagues across design, product and engineering, and own your area from first sketch to release.</p><h2>What you will do</h2><ul><li>Lead and shape work from early discovery through to launch</li><li>Share progress openly in weekly reviews</li><li>Mentor and learn from the people around you</li></ul><h2>About you</h2><p>You have a portfolio or track record that shows clear thinking and care for detail, and you like explaining your decisions to people who were not in the room.</p>",
+          "benefits": [
+            "25 days holiday plus bank holidays",
+            "Pension with employer match",
+            "Learning budget"
+          ],
+          "visa_sponsorship": false,
+          "valid_through": "{{date:+9}}"
+        }
+      },
+      {
+        "name": "Design Intern, Summer Placement",
+        "slug": "design-intern-summer-placement-fernwell-studio",
+        "days_ago": 20,
+        "excerpt": "Fernwell Studio, Leeds. Internship, £24k to £26k a year.",
+        "attributes": {
+          "status": "closed",
+          "featured": false,
+          "company_name": "Fernwell Studio",
+          "company": [
+            "{{entity:fernwell-studio}}"
+          ],
+          "location": "Leeds",
+          "country": "GB",
+          "workplace": "on_site",
+          "employment_type": "INTERN",
+          "category": "design",
+          "seniority": "junior",
+          "salary_min": 24000,
+          "salary_max": 26000,
+          "salary_currency": "GBP",
+          "salary_period": "YEAR",
+          "apply_mode": "on_site",
+          "body": "<p>Fernwell Studio is looking for a Design Intern, Summer Placement to join its team in Leeds. You will work closely with colleagues across design, product and engineering, and own your area from first sketch to release.</p><h2>What you will do</h2><ul><li>Lead and shape work from early discovery through to launch</li><li>Share progress openly in weekly reviews</li><li>Mentor and learn from the people around you</li></ul><h2>About you</h2><p>You have a portfolio or track record that shows clear thinking and care for detail, and you like explaining your decisions to people who were not in the room.</p>",
+          "benefits": [
+            "25 days holiday plus bank holidays",
+            "Pension with employer match"
+          ],
+          "visa_sponsorship": false,
+          "valid_through": "{{date:-3}}"
+        }
+      },
+      {
+        "name": "Lead Product Designer",
+        "slug": "lead-product-designer-oakthread",
+        "days_ago": 2,
+        "excerpt": "Oakthread, Manchester. Full-time, £68k to £82k a year.",
+        "attributes": {
+          "status": "open",
+          "featured": true,
+          "company_name": "Oakthread",
+          "company": [
+            "{{entity:oakthread}}"
+          ],
+          "location": "Manchester",
+          "country": "GB",
+          "workplace": "hybrid",
+          "employment_type": "FULL_TIME",
+          "category": "design",
+          "seniority": "lead",
+          "salary_min": 68000,
+          "salary_max": 82000,
+          "salary_currency": "GBP",
+          "salary_period": "YEAR",
+          "apply_mode": "on_site",
+          "body": "<p>Oakthread is looking for a Lead Product Designer to join its team in Manchester. You will work closely with colleagues across design, product and engineering, and own your area from first sketch to release.</p><h2>What you will do</h2><ul><li>Lead and shape work from early discovery through to launch</li><li>Share progress openly in weekly reviews</li><li>Mentor and learn from the people around you</li></ul><h2>About you</h2><p>You have a portfolio or track record that shows clear thinking and care for detail, and you like explaining your decisions to people who were not in the room.</p>",
+          "benefits": [
+            "25 days holiday plus bank holidays",
+            "Pension with employer match",
+            "Learning budget"
+          ],
+          "visa_sponsorship": false,
+          "featured_until": "{{date:+17}}",
+          "valid_through": "{{date:+23}}"
+        }
+      },
+      {
+        "name": "Product Manager, Ordering",
+        "slug": "product-manager-ordering-oakthread",
+        "days_ago": 9,
+        "excerpt": "Oakthread, Manchester. Full-time, £58k to £72k a year.",
+        "attributes": {
+          "status": "open",
+          "featured": false,
+          "company_name": "Oakthread",
+          "company": [
+            "{{entity:oakthread}}"
+          ],
+          "location": "Manchester",
+          "country": "GB",
+          "workplace": "hybrid",
+          "employment_type": "FULL_TIME",
+          "category": "product",
+          "seniority": "senior",
+          "salary_min": 58000,
+          "salary_max": 72000,
+          "salary_currency": "GBP",
+          "salary_period": "YEAR",
+          "apply_mode": "on_site",
+          "body": "<p>Oakthread is looking for a Product Manager, Ordering to join its team in Manchester. You will work closely with colleagues across design, product and engineering, and own your area from first sketch to release.</p><h2>What you will do</h2><ul><li>Lead and shape work from early discovery through to launch</li><li>Share progress openly in weekly reviews</li><li>Mentor and learn from the people around you</li></ul><h2>About you</h2><p>You have a portfolio or track record that shows clear thinking and care for detail, and you like explaining your decisions to people who were not in the room.</p>",
+          "benefits": [
+            "25 days holiday plus bank holidays",
+            "Pension with employer match"
+          ],
+          "visa_sponsorship": false,
+          "valid_through": "{{date:+30}}"
+        }
+      },
+      {
+        "name": "Front-end Engineer",
+        "slug": "front-end-engineer-oakthread",
+        "days_ago": 15,
+        "excerpt": "Oakthread, Manchester. Full-time, £54k to £68k a year.",
+        "attributes": {
+          "status": "open",
+          "featured": false,
+          "company_name": "Oakthread",
+          "company": [
+            "{{entity:oakthread}}"
+          ],
+          "location": "Manchester",
+          "country": "GB",
+          "workplace": "remote",
+          "employment_type": "FULL_TIME",
+          "category": "engineering",
+          "seniority": "mid",
+          "salary_min": 54000,
+          "salary_max": 68000,
+          "salary_currency": "GBP",
+          "salary_period": "YEAR",
+          "apply_mode": "link",
+          "body": "<p>Oakthread is looking for a Front-end Engineer to join its team in a remote-first team. You will work closely with colleagues across design, product and engineering, and own your area from first sketch to release.</p><h2>What you will do</h2><ul><li>Lead and shape work from early discovery through to launch</li><li>Share progress openly in weekly reviews</li><li>Mentor and learn from the people around you</li></ul><h2>About you</h2><p>You have a portfolio or track record that shows clear thinking and care for detail, and you like explaining your decisions to people who were not in the room.</p>",
+          "benefits": [
+            "25 days holiday plus bank holidays",
+            "Pension with employer match",
+            "Learning budget"
+          ],
+          "visa_sponsorship": false,
+          "remote_regions": [
+            "United Kingdom"
+          ],
+          "apply_url": "https://careers.oakthread.example/front-end-engineer",
+          "valid_through": "{{date:+8}}"
+        }
+      },
+      {
+        "name": "Content Designer",
+        "slug": "content-designer-oakthread",
+        "days_ago": 38,
+        "excerpt": "Oakthread, Manchester. Part-time, £36k to £44k a year.",
+        "attributes": {
+          "status": "closed",
+          "featured": false,
+          "company_name": "Oakthread",
+          "company": [
+            "{{entity:oakthread}}"
+          ],
+          "location": "Manchester",
+          "country": "GB",
+          "workplace": "hybrid",
+          "employment_type": "PART_TIME",
+          "category": "content",
+          "seniority": "mid",
+          "salary_min": 36000,
+          "salary_max": 44000,
+          "salary_currency": "GBP",
+          "salary_period": "YEAR",
+          "apply_mode": "on_site",
+          "body": "<p>Oakthread is looking for a Content Designer to join its team in Manchester. You will work closely with colleagues across design, product and engineering, and own your area from first sketch to release.</p><h2>What you will do</h2><ul><li>Lead and shape work from early discovery through to launch</li><li>Share progress openly in weekly reviews</li><li>Mentor and learn from the people around you</li></ul><h2>About you</h2><p>You have a portfolio or track record that shows clear thinking and care for detail, and you like explaining your decisions to people who were not in the room.</p>",
+          "benefits": [
+            "25 days holiday plus bank holidays",
+            "Pension with employer match"
+          ],
+          "visa_sponsorship": true,
+          "valid_through": "{{date:-2}}"
+        }
+      },
+      {
+        "name": "Senior UX Researcher",
+        "slug": "senior-ux-researcher-moorbank-health",
+        "days_ago": 6,
+        "excerpt": "Moorbank Health, York. Full-time, £50k to £62k a year.",
+        "attributes": {
+          "status": "open",
+          "featured": true,
+          "company_name": "Moorbank Health",
+          "company": [
+            "{{entity:moorbank-health}}"
+          ],
+          "location": "York",
+          "country": "GB",
+          "workplace": "hybrid",
+          "employment_type": "FULL_TIME",
+          "category": "research",
+          "seniority": "senior",
+          "salary_min": 50000,
+          "salary_max": 62000,
+          "salary_currency": "GBP",
+          "salary_period": "YEAR",
+          "apply_mode": "on_site",
+          "body": "<p>Moorbank Health is looking for a Senior UX Researcher to join its team in York. You will work closely with colleagues across design, product and engineering, and own your area from first sketch to release.</p><h2>What you will do</h2><ul><li>Lead and shape work from early discovery through to launch</li><li>Share progress openly in weekly reviews</li><li>Mentor and learn from the people around you</li></ul><h2>About you</h2><p>You have a portfolio or track record that shows clear thinking and care for detail, and you like explaining your decisions to people who were not in the room.</p>",
+          "benefits": [
+            "25 days holiday plus bank holidays",
+            "Pension with employer match",
+            "Learning budget"
+          ],
+          "visa_sponsorship": false,
+          "featured_until": "{{date:+21}}",
+          "valid_through": "{{date:+22}}"
+        }
+      },
+      {
+        "name": "Service Designer",
+        "slug": "service-designer-moorbank-health",
+        "days_ago": 14,
+        "excerpt": "Moorbank Health, York. Full-time, £46k to £56k a year.",
+        "attributes": {
+          "status": "filled",
+          "featured": false,
+          "company_name": "Moorbank Health",
+          "company": [
+            "{{entity:moorbank-health}}"
+          ],
+          "location": "York",
+          "country": "GB",
+          "workplace": "on_site",
+          "employment_type": "FULL_TIME",
+          "category": "design",
+          "seniority": "mid",
+          "salary_min": 46000,
+          "salary_max": 56000,
+          "salary_currency": "GBP",
+          "salary_period": "YEAR",
+          "apply_mode": "on_site",
+          "body": "<p>Moorbank Health is looking for a Service Designer to join its team in York. You will work closely with colleagues across design, product and engineering, and own your area from first sketch to release.</p><h2>What you will do</h2><ul><li>Lead and shape work from early discovery through to launch</li><li>Share progress openly in weekly reviews</li><li>Mentor and learn from the people around you</li></ul><h2>About you</h2><p>You have a portfolio or track record that shows clear thinking and care for detail, and you like explaining your decisions to people who were not in the room.</p>",
+          "benefits": [
+            "25 days holiday plus bank holidays",
+            "Pension with employer match"
+          ],
+          "visa_sponsorship": false,
+          "valid_through": "{{date:-4}}"
+        }
+      },
+      {
+        "name": "Product Owner, Patient App",
+        "slug": "product-owner-patient-app-moorbank-health",
+        "days_ago": 33,
+        "excerpt": "Moorbank Health, York. Full-time, £56k to £66k a year.",
+        "attributes": {
+          "status": "filled",
+          "featured": false,
+          "company_name": "Moorbank Health",
+          "company": [
+            "{{entity:moorbank-health}}"
+          ],
+          "location": "York",
+          "country": "GB",
+          "workplace": "hybrid",
+          "employment_type": "FULL_TIME",
+          "category": "product",
+          "seniority": "senior",
+          "salary_min": 56000,
+          "salary_max": 66000,
+          "salary_currency": "GBP",
+          "salary_period": "YEAR",
+          "apply_mode": "on_site",
+          "body": "<p>Moorbank Health is looking for a Product Owner, Patient App to join its team in York. You will work closely with colleagues across design, product and engineering, and own your area from first sketch to release.</p><h2>What you will do</h2><ul><li>Lead and shape work from early discovery through to launch</li><li>Share progress openly in weekly reviews</li><li>Mentor and learn from the people around you</li></ul><h2>About you</h2><p>You have a portfolio or track record that shows clear thinking and care for detail, and you like explaining your decisions to people who were not in the room.</p>",
+          "benefits": [
+            "25 days holiday plus bank holidays",
+            "Pension with employer match",
+            "Learning budget"
+          ],
+          "visa_sponsorship": false,
+          "valid_through": "{{date:-5}}"
+        }
+      },
+      {
+        "name": "Accessibility Specialist",
+        "slug": "accessibility-specialist-moorbank-health",
+        "days_ago": 18,
+        "excerpt": "Moorbank Health, York. Contract, £400 to £450 a day.",
+        "attributes": {
+          "status": "open",
+          "featured": false,
+          "company_name": "Moorbank Health",
+          "company": [
+            "{{entity:moorbank-health}}"
+          ],
+          "location": "York",
+          "country": "GB",
+          "workplace": "remote",
+          "employment_type": "CONTRACTOR",
+          "category": "design",
+          "seniority": "senior",
+          "salary_min": 400,
+          "salary_max": 450,
+          "salary_currency": "GBP",
+          "salary_period": "DAY",
+          "apply_mode": "on_site",
+          "body": "<p>Moorbank Health is looking for a Accessibility Specialist to join its team in a remote-first team. You will work closely with colleagues across design, product and engineering, and own your area from first sketch to release.</p><h2>What you will do</h2><ul><li>Lead and shape work from early discovery through to launch</li><li>Share progress openly in weekly reviews</li><li>Mentor and learn from the people around you</li></ul><h2>About you</h2><p>You have a portfolio or track record that shows clear thinking and care for detail, and you like explaining your decisions to people who were not in the room.</p>",
+          "benefits": [
+            "25 days holiday plus bank holidays",
+            "Pension with employer match"
+          ],
+          "visa_sponsorship": false,
+          "remote_regions": [
+            "United Kingdom",
+            "Ireland"
+          ],
+          "valid_through": "{{date:+14}}"
+        }
+      },
+      {
+        "name": "Staff Product Designer",
+        "slug": "staff-product-designer-tarnbeck",
+        "days_ago": 7,
+        "excerpt": "Tarnbeck, remote. Full-time, £72k to £88k a year.",
+        "attributes": {
+          "status": "open",
+          "featured": false,
+          "company_name": "Tarnbeck",
+          "company": [
+            "{{entity:tarnbeck}}"
+          ],
+          "location": "Remote",
+          "country": "GB",
+          "workplace": "remote",
+          "employment_type": "FULL_TIME",
+          "category": "design",
+          "seniority": "lead",
+          "salary_min": 72000,
+          "salary_max": 88000,
+          "salary_currency": "GBP",
+          "salary_period": "YEAR",
+          "apply_mode": "on_site",
+          "body": "<p>Tarnbeck is looking for a Staff Product Designer to join its team in a remote-first team. You will work closely with colleagues across design, product and engineering, and own your area from first sketch to release.</p><h2>What you will do</h2><ul><li>Lead and shape work from early discovery through to launch</li><li>Share progress openly in weekly reviews</li><li>Mentor and learn from the people around you</li></ul><h2>About you</h2><p>You have a portfolio or track record that shows clear thinking and care for detail, and you like explaining your decisions to people who were not in the room.</p>",
+          "benefits": [
+            "25 days holiday plus bank holidays",
+            "Pension with employer match",
+            "Learning budget"
+          ],
+          "visa_sponsorship": false,
+          "remote_regions": [
+            "United Kingdom",
+            "Ireland",
+            "Europe"
+          ],
+          "valid_through": "{{date:+21}}"
+        }
+      },
+      {
+        "name": "Product Marketing Manager",
+        "slug": "product-marketing-manager-tarnbeck",
+        "days_ago": 22,
+        "excerpt": "Tarnbeck, remote. Full-time, £48k to £60k a year.",
+        "attributes": {
+          "status": "open",
+          "featured": false,
+          "company_name": "Tarnbeck",
+          "company": [
+            "{{entity:tarnbeck}}"
+          ],
+          "location": "Remote",
+          "country": "GB",
+          "workplace": "remote",
+          "employment_type": "FULL_TIME",
+          "category": "marketing",
+          "seniority": "mid",
+          "salary_min": 48000,
+          "salary_max": 60000,
+          "salary_currency": "GBP",
+          "salary_period": "YEAR",
+          "apply_mode": "on_site",
+          "body": "<p>Tarnbeck is looking for a Product Marketing Manager to join its team in a remote-first team. You will work closely with colleagues across design, product and engineering, and own your area from first sketch to release.</p><h2>What you will do</h2><ul><li>Lead and shape work from early discovery through to launch</li><li>Share progress openly in weekly reviews</li><li>Mentor and learn from the people around you</li></ul><h2>About you</h2><p>You have a portfolio or track record that shows clear thinking and care for detail, and you like explaining your decisions to people who were not in the room.</p>",
+          "benefits": [
+            "25 days holiday plus bank holidays",
+            "Pension with employer match"
+          ],
+          "visa_sponsorship": true,
+          "remote_regions": [
+            "United Kingdom"
+          ],
+          "valid_through": "{{date:+28}}"
+        }
+      },
+      {
+        "name": "Back-end Engineer",
+        "slug": "back-end-engineer-tarnbeck",
+        "days_ago": 36,
+        "excerpt": "Tarnbeck, remote. Full-time, £60k to £76k a year.",
+        "attributes": {
+          "status": "closed",
+          "featured": false,
+          "company_name": "Tarnbeck",
+          "company": [
+            "{{entity:tarnbeck}}"
+          ],
+          "location": "Remote",
+          "country": "GB",
+          "workplace": "remote",
+          "employment_type": "FULL_TIME",
+          "category": "engineering",
+          "seniority": "senior",
+          "salary_min": 60000,
+          "salary_max": 76000,
+          "salary_currency": "GBP",
+          "salary_period": "YEAR",
+          "apply_mode": "on_site",
+          "body": "<p>Tarnbeck is looking for a Back-end Engineer to join its team in a remote-first team. You will work closely with colleagues across design, product and engineering, and own your area from first sketch to release.</p><h2>What you will do</h2><ul><li>Lead and shape work from early discovery through to launch</li><li>Share progress openly in weekly reviews</li><li>Mentor and learn from the people around you</li></ul><h2>About you</h2><p>You have a portfolio or track record that shows clear thinking and care for detail, and you like explaining your decisions to people who were not in the room.</p>",
+          "benefits": [
+            "25 days holiday plus bank holidays",
+            "Pension with employer match",
+            "Learning budget"
+          ],
+          "visa_sponsorship": false,
+          "remote_regions": [
+            "United Kingdom",
+            "Europe"
+          ],
+          "valid_through": "{{date:-4}}"
+        }
+      },
+      {
+        "name": "Prototyping Designer",
+        "slug": "prototyping-designer-kelda-labs",
+        "days_ago": 11,
+        "excerpt": "Kelda Labs, remote. Contract, £400 to £450 a day.",
+        "attributes": {
+          "status": "open",
+          "featured": false,
+          "company_name": "Kelda Labs",
+          "company": [
+            "{{entity:kelda-labs}}"
+          ],
+          "location": "Remote",
+          "country": "GB",
+          "workplace": "remote",
+          "employment_type": "CONTRACTOR",
+          "category": "design",
+          "seniority": "senior",
+          "salary_min": 400,
+          "salary_max": 450,
+          "salary_currency": "GBP",
+          "salary_period": "DAY",
+          "apply_mode": "link",
+          "body": "<p>Kelda Labs is looking for a Prototyping Designer to join its team in a remote-first team. You will work closely with colleagues across design, product and engineering, and own your area from first sketch to release.</p><h2>What you will do</h2><ul><li>Lead and shape work from early discovery through to launch</li><li>Share progress openly in weekly reviews</li><li>Mentor and learn from the people around you</li></ul><h2>About you</h2><p>You have a portfolio or track record that shows clear thinking and care for detail, and you like explaining your decisions to people who were not in the room.</p>",
+          "benefits": [
+            "25 days holiday plus bank holidays",
+            "Pension with employer match"
+          ],
+          "visa_sponsorship": false,
+          "remote_regions": [
+            "United Kingdom"
+          ],
+          "apply_url": "https://careers.kelda-labs.example/prototyping-designer",
+          "valid_through": "{{date:+13}}"
+        }
+      },
+      {
+        "name": "User Researcher",
+        "slug": "user-researcher-kelda-labs",
+        "days_ago": 3,
+        "excerpt": "Kelda Labs, remote. Full-time, £44k to £54k a year.",
+        "attributes": {
+          "status": "open",
+          "featured": true,
+          "company_name": "Kelda Labs",
+          "company": [
+            "{{entity:kelda-labs}}"
+          ],
+          "location": "Remote",
+          "country": "GB",
+          "workplace": "remote",
+          "employment_type": "FULL_TIME",
+          "category": "research",
+          "seniority": "mid",
+          "salary_min": 44000,
+          "salary_max": 54000,
+          "salary_currency": "GBP",
+          "salary_period": "YEAR",
+          "apply_mode": "on_site",
+          "body": "<p>Kelda Labs is looking for a User Researcher to join its team in a remote-first team. You will work closely with colleagues across design, product and engineering, and own your area from first sketch to release.</p><h2>What you will do</h2><ul><li>Lead and shape work from early discovery through to launch</li><li>Share progress openly in weekly reviews</li><li>Mentor and learn from the people around you</li></ul><h2>About you</h2><p>You have a portfolio or track record that shows clear thinking and care for detail, and you like explaining your decisions to people who were not in the room.</p>",
+          "benefits": [
+            "25 days holiday plus bank holidays",
+            "Pension with employer match",
+            "Learning budget"
+          ],
+          "visa_sponsorship": false,
+          "remote_regions": [
+            "United Kingdom",
+            "Ireland"
+          ],
+          "featured_until": "{{date:+19}}",
+          "valid_through": "{{date:+20}}"
+        }
+      },
+      {
+        "name": "Editor, Walking Guides",
+        "slug": "editor-walking-guides-ghylls-media",
+        "days_ago": 8,
+        "excerpt": "Ghylls Media, Kendal. Full-time, £34k to £40k a year.",
+        "attributes": {
+          "status": "open",
+          "featured": false,
+          "company_name": "Ghylls Media",
+          "company": [
+            "{{entity:ghylls-media}}"
+          ],
+          "location": "Kendal",
+          "country": "GB",
+          "workplace": "on_site",
+          "employment_type": "FULL_TIME",
+          "category": "content",
+          "seniority": "mid",
+          "salary_min": 34000,
+          "salary_max": 40000,
+          "salary_currency": "GBP",
+          "salary_period": "YEAR",
+          "apply_mode": "on_site",
+          "body": "<p>Ghylls Media is looking for a Editor, Walking Guides to join its team in Kendal. You will work closely with colleagues across design, product and engineering, and own your area from first sketch to release.</p><h2>What you will do</h2><ul><li>Lead and shape work from early discovery through to launch</li><li>Share progress openly in weekly reviews</li><li>Mentor and learn from the people around you</li></ul><h2>About you</h2><p>You have a portfolio or track record that shows clear thinking and care for detail, and you like explaining your decisions to people who were not in the room.</p>",
+          "benefits": [
+            "25 days holiday plus bank holidays",
+            "Pension with employer match"
+          ],
+          "visa_sponsorship": false,
+          "valid_through": "{{date:+27}}"
+        }
+      },
+      {
+        "name": "Newsletter Producer",
+        "slug": "newsletter-producer-ghylls-media",
+        "days_ago": 17,
+        "excerpt": "Ghylls Media, Kendal. Part-time, £26k to £30k a year.",
+        "attributes": {
+          "status": "open",
+          "featured": false,
+          "company_name": "Ghylls Media",
+          "company": [
+            "{{entity:ghylls-media}}"
+          ],
+          "location": "Kendal",
+          "country": "GB",
+          "workplace": "remote",
+          "employment_type": "PART_TIME",
+          "category": "content",
+          "seniority": "junior",
+          "salary_min": 26000,
+          "salary_max": 30000,
+          "salary_currency": "GBP",
+          "salary_period": "YEAR",
+          "apply_mode": "on_site",
+          "body": "<p>Ghylls Media is looking for a Newsletter Producer to join its team in a remote-first team. You will work closely with colleagues across design, product and engineering, and own your area from first sketch to release.</p><h2>What you will do</h2><ul><li>Lead and shape work from early discovery through to launch</li><li>Share progress openly in weekly reviews</li><li>Mentor and learn from the people around you</li></ul><h2>About you</h2><p>You have a portfolio or track record that shows clear thinking and care for detail, and you like explaining your decisions to people who were not in the room.</p>",
+          "benefits": [
+            "25 days holiday plus bank holidays",
+            "Pension with employer match",
+            "Learning budget"
+          ],
+          "visa_sponsorship": false,
+          "remote_regions": [
+            "United Kingdom"
+          ],
+          "valid_through": "{{date:+5}}"
+        }
+      },
+      {
+        "name": "Marketing Executive",
+        "slug": "marketing-executive-scarth-and-co",
+        "days_ago": 5,
+        "excerpt": "Scarth & Co, Newcastle. Full-time, £30k to £36k a year.",
+        "attributes": {
+          "status": "open",
+          "featured": false,
+          "company_name": "Scarth & Co",
+          "company": [
+            "{{entity:scarth-and-co}}"
+          ],
+          "location": "Newcastle",
+          "country": "GB",
+          "workplace": "on_site",
+          "employment_type": "FULL_TIME",
+          "category": "marketing",
+          "seniority": "junior",
+          "salary_min": 30000,
+          "salary_max": 36000,
+          "salary_currency": "GBP",
+          "salary_period": "YEAR",
+          "apply_mode": "link",
+          "body": "<p>Scarth & Co is looking for a Marketing Executive to join its team in Newcastle. You will work closely with colleagues across design, product and engineering, and own your area from first sketch to release.</p><h2>What you will do</h2><ul><li>Lead and shape work from early discovery through to launch</li><li>Share progress openly in weekly reviews</li><li>Mentor and learn from the people around you</li></ul><h2>About you</h2><p>You have a portfolio or track record that shows clear thinking and care for detail, and you like explaining your decisions to people who were not in the room.</p>",
+          "benefits": [
+            "25 days holiday plus bank holidays",
+            "Pension with employer match"
+          ],
+          "visa_sponsorship": true,
+          "apply_url": "https://careers.scarth-and-co.example/marketing-executive",
+          "valid_through": "{{date:+12}}"
+        }
+      },
+      {
+        "name": "Brand Strategist",
+        "slug": "brand-strategist-scarth-and-co",
+        "days_ago": 40,
+        "excerpt": "Scarth & Co, Newcastle. Full-time, £44k to £54k a year.",
+        "attributes": {
+          "status": "filled",
+          "featured": false,
+          "company_name": "Scarth & Co",
+          "company": [
+            "{{entity:scarth-and-co}}"
+          ],
+          "location": "Newcastle",
+          "country": "GB",
+          "workplace": "hybrid",
+          "employment_type": "FULL_TIME",
+          "category": "marketing",
+          "seniority": "senior",
+          "salary_min": 44000,
+          "salary_max": 54000,
+          "salary_currency": "GBP",
+          "salary_period": "YEAR",
+          "apply_mode": "on_site",
+          "body": "<p>Scarth & Co is looking for a Brand Strategist to join its team in Newcastle. You will work closely with colleagues across design, product and engineering, and own your area from first sketch to release.</p><h2>What you will do</h2><ul><li>Lead and shape work from early discovery through to launch</li><li>Share progress openly in weekly reviews</li><li>Mentor and learn from the people around you</li></ul><h2>About you</h2><p>You have a portfolio or track record that shows clear thinking and care for detail, and you like explaining your decisions to people who were not in the room.</p>",
+          "benefits": [
+            "25 days holiday plus bank holidays",
+            "Pension with employer match",
+            "Learning budget"
+          ],
+          "visa_sponsorship": false,
+          "valid_through": "{{date:-5}}"
+        }
+      },
+      {
+        "name": "Game UI Designer",
+        "slug": "game-ui-designer-beckside-games",
+        "days_ago": 1,
+        "excerpt": "Beckside Games, Sheffield. Full-time, £42k to £52k a year.",
+        "attributes": {
+          "status": "open",
+          "featured": true,
+          "company_name": "Beckside Games",
+          "company": [
+            "{{entity:beckside-games}}"
+          ],
+          "location": "Sheffield",
+          "country": "GB",
+          "workplace": "hybrid",
+          "employment_type": "FULL_TIME",
+          "category": "design",
+          "seniority": "mid",
+          "salary_min": 42000,
+          "salary_max": 52000,
+          "salary_currency": "GBP",
+          "salary_period": "YEAR",
+          "apply_mode": "on_site",
+          "body": "<p>Beckside Games is looking for a Game UI Designer to join its team in Sheffield. You will work closely with colleagues across design, product and engineering, and own your area from first sketch to release.</p><h2>What you will do</h2><ul><li>Lead and shape work from early discovery through to launch</li><li>Share progress openly in weekly reviews</li><li>Mentor and learn from the people around you</li></ul><h2>About you</h2><p>You have a portfolio or track record that shows clear thinking and care for detail, and you like explaining your decisions to people who were not in the room.</p>",
+          "benefits": [
+            "25 days holiday plus bank holidays",
+            "Pension with employer match"
+          ],
+          "visa_sponsorship": false,
+          "featured_until": "{{date:+14}}",
+          "valid_through": "{{date:+26}}"
+        }
+      },
+      {
+        "name": "Game Producer",
+        "slug": "game-producer-beckside-games",
+        "days_ago": 13,
+        "excerpt": "Beckside Games, Sheffield. Full-time, £46k to £58k a year.",
+        "attributes": {
+          "status": "open",
+          "featured": false,
+          "company_name": "Beckside Games",
+          "company": [
+            "{{entity:beckside-games}}"
+          ],
+          "location": "Sheffield",
+          "country": "GB",
+          "workplace": "on_site",
+          "employment_type": "FULL_TIME",
+          "category": "product",
+          "seniority": "senior",
+          "salary_min": 46000,
+          "salary_max": 58000,
+          "salary_currency": "GBP",
+          "salary_period": "YEAR",
+          "apply_mode": "link",
+          "body": "<p>Beckside Games is looking for a Game Producer to join its team in Sheffield. You will work closely with colleagues across design, product and engineering, and own your area from first sketch to release.</p><h2>What you will do</h2><ul><li>Lead and shape work from early discovery through to launch</li><li>Share progress openly in weekly reviews</li><li>Mentor and learn from the people around you</li></ul><h2>About you</h2><p>You have a portfolio or track record that shows clear thinking and care for detail, and you like explaining your decisions to people who were not in the room.</p>",
+          "benefits": [
+            "25 days holiday plus bank holidays",
+            "Pension with employer match",
+            "Learning budget"
+          ],
+          "visa_sponsorship": false,
+          "apply_url": "https://careers.beckside-games.example/game-producer",
+          "valid_through": "{{date:+4}}"
+        }
+      },
+      {
+        "name": "Gameplay Engineer",
+        "slug": "gameplay-engineer-beckside-games",
+        "days_ago": 34,
+        "excerpt": "Beckside Games, Sheffield. Full-time, £52k to £66k a year.",
+        "attributes": {
+          "status": "closed",
+          "featured": false,
+          "company_name": "Beckside Games",
+          "company": [
+            "{{entity:beckside-games}}"
+          ],
+          "location": "Sheffield",
+          "country": "GB",
+          "workplace": "remote",
+          "employment_type": "FULL_TIME",
+          "category": "engineering",
+          "seniority": "mid",
+          "salary_min": 52000,
+          "salary_max": 66000,
+          "salary_currency": "GBP",
+          "salary_period": "YEAR",
+          "apply_mode": "on_site",
+          "body": "<p>Beckside Games is looking for a Gameplay Engineer to join its team in a remote-first team. You will work closely with colleagues across design, product and engineering, and own your area from first sketch to release.</p><h2>What you will do</h2><ul><li>Lead and shape work from early discovery through to launch</li><li>Share progress openly in weekly reviews</li><li>Mentor and learn from the people around you</li></ul><h2>About you</h2><p>You have a portfolio or track record that shows clear thinking and care for detail, and you like explaining your decisions to people who were not in the room.</p>",
+          "benefits": [
+            "25 days holiday plus bank holidays",
+            "Pension with employer match"
+          ],
+          "visa_sponsorship": false,
+          "remote_regions": [
+            "United Kingdom"
+          ],
+          "valid_through": "{{date:-3}}"
+        }
+      },
+      {
+        "name": "Junior Artist, Placement Year",
+        "slug": "junior-artist-placement-year-beckside-games",
+        "days_ago": 29,
+        "excerpt": "Beckside Games, Sheffield. Internship, £22k to £24k a year.",
+        "attributes": {
+          "status": "open",
+          "featured": false,
+          "company_name": "Beckside Games",
+          "company": [
+            "{{entity:beckside-games}}"
+          ],
+          "location": "Sheffield",
+          "country": "GB",
+          "workplace": "on_site",
+          "employment_type": "INTERN",
+          "category": "design",
+          "seniority": "junior",
+          "salary_min": 22000,
+          "salary_max": 24000,
+          "salary_currency": "GBP",
+          "salary_period": "YEAR",
+          "apply_mode": "on_site",
+          "body": "<p>Beckside Games is looking for a Junior Artist, Placement Year to join its team in Sheffield. You will work closely with colleagues across design, product and engineering, and own your area from first sketch to release.</p><h2>What you will do</h2><ul><li>Lead and shape work from early discovery through to launch</li><li>Share progress openly in weekly reviews</li><li>Mentor and learn from the people around you</li></ul><h2>About you</h2><p>You have a portfolio or track record that shows clear thinking and care for detail, and you like explaining your decisions to people who were not in the room.</p>",
+          "benefits": [
+            "25 days holiday plus bank holidays",
+            "Pension with employer match",
+            "Learning budget"
+          ],
+          "visa_sponsorship": false,
+          "valid_through": "{{date:+18}}"
+        }
+      }
+    ]
+  },
+  "menus": {
+    "header": [
+      {
+        "label": "Home",
+        "page": "home"
+      },
+      {
+        "label": "About",
+        "page": "about"
+      },
+      {
+        "label": "Pricing",
+        "page": "pricing"
+      }
+    ],
+    "footer": [
+      {
+        "label": "About",
+        "page": "about"
+      },
+      {
+        "label": "Pricing",
+        "page": "pricing"
+      }
+    ]
+  },
+  "screenshot": "/",
+  "shots": [
+    {
+      "name": "home",
+      "path": "/"
+    },
+    {
+      "name": "job",
+      "path": "/jobs/lead-product-designer-oakthread"
+    },
+    {
+      "name": "job-closed",
+      "path": "/jobs/design-intern-summer-placement-fernwell-studio"
+    },
+    {
+      "name": "company",
+      "path": "/companies/fernwell-studio"
+    },
+    {
+      "name": "company-no-logo",
+      "path": "/companies/scarth-and-co"
+    },
+    {
+      "name": "pricing",
+      "path": "/pricing"
+    },
+    {
+      "name": "not-found",
+      "path": "/no-such-page",
+      "status": 404
+    }
+  ]
+}
