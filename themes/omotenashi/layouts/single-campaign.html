@@ -15,4 +15,9 @@
 {{template "plugin/donations/donate_button" (dict "entry" .EntityID "label" (t . "give_to_this_appeal"))}}</section>
 </div>
 </div>
+{{with .Comments}}<section id="hm-comments" class="om-comments">
+<h2>{{t $ "comments_title"}}</h2>
+{{template "comments/form" $}}
+{{template "comments/list" $}}
+</section>{{end}}
 </article>{{end}}

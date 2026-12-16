@@ -17,4 +17,9 @@
 {{with $e}}<p class="om-entry__apply"><a class="om-btn om-btn--accent" href="{{cta (printf "%s?role=%s" (default "/get-involved/apply" $.Settings.apply_url) .Slug)}}">{{t $ "apply"}}</a></p>{{end}}
 </div>
 </div>
+{{with .Comments}}<section id="hm-comments" class="om-comments">
+<h2>{{t $ "comments_title"}}</h2>
+{{template "comments/form" $}}
+{{template "comments/list" $}}
+</section>{{end}}
 </article>{{end}}

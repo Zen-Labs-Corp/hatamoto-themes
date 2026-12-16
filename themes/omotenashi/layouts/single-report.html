@@ -4,4 +4,9 @@
 {{with $a.stats}}<div class="om-figs">{{template "section-dispatch" (dict "Type" "stats" "Content" (dict "variant" "bordered" "columns" 4 "stats" .))}}</div>{{end}}
 <div class="om-entry__prose">{{template "page-body" .}}</div>
 {{with $a.pdf}}<p class="om-entry__dl"><a class="om-btn om-btn--accent" href="{{cta .}}" download>{{t $ "download_report"}}</a></p>{{end}}
+{{with .Comments}}<section id="hm-comments" class="om-comments">
+<h2>{{t $ "comments_title"}}</h2>
+{{template "comments/form" $}}
+{{template "comments/list" $}}
+</section>{{end}}
 </article>{{end}}

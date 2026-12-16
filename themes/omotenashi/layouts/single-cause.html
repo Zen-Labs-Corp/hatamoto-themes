@@ -17,4 +17,9 @@
 {{$rel := call .Related 3}}{{if $rel}}<section class="om-more"><h2 class="om-more__h">{{t . "more_from" .Site.Name}}</h2>
 <div class="om-grid">{{range $rel}}{{template "om-card" (dict "Item" . "H" 3)}}
 {{end}}</div></section>{{end}}
+{{with .Comments}}<section id="hm-comments" class="om-comments">
+<h2>{{t $ "comments_title"}}</h2>
+{{template "comments/form" $}}
+{{template "comments/list" $}}
+</section>{{end}}
 </article>{{end}}
