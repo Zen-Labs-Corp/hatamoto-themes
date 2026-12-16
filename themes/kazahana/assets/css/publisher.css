@@ -141,47 +141,48 @@
    classes (the section's own class first) and win without !important. Members
    pages render in <main> with no .kz-wrap, so the section gets its own side padding. */
 [class*="hm-section--members_"] { box-sizing: border-box; max-inline-size: var(--hm-container); margin-inline: auto; padding-inline: var(--kz-gap); }
-:is(.hm-section--members_signin, .hm-section--members_welcome, .hm-section--members_account) .hm-mb { max-inline-size: 30rem; margin-inline: auto; padding: clamp(1.4rem, 4vw, 2rem); border: 1px solid var(--kz-hair); border-radius: var(--hm-radius-sm); background: var(--kz-surface); color: var(--hm-text); font: 450 var(--kz-t17)/1.5 var(--kz-sans); }
+:is(.hm-section--members_signin, .hm-section--members_welcome, .hm-section--members_account) .hm-mb { max-inline-size: 30rem; margin-inline: auto; padding: 32px; border: 1px solid var(--kz-hair); border-radius: var(--hm-radius-lg); background: var(--hm-bg); color: var(--hm-text); font: 400 var(--kz-t16)/1.6 var(--kz-sans); }
 .hm-section--members_welcome .hm-mb { max-inline-size: 36rem; }
-[class*="hm-section--members_"] .hm-mb :is(h2, h3) { color: var(--hm-text); font-family: var(--kz-serif); font-weight: 600; letter-spacing: -.01em; line-height: 1.15; }
-[class*="hm-section--members_"] .hm-mb h2 { margin: 0 0 .6rem; font-size: var(--kz-t28); }
-[class*="hm-section--members_"] .hm-mb h3 { margin: 1.6rem 0 .5rem; font-size: var(--kz-t22); }
-[class*="hm-section--members_"] .hm-mb p { margin-block: 0 1rem; }
-[class*="hm-section--members_"] .hm-mb label { display: block; margin: 1rem 0 0; font: 600 var(--kz-t15)/1.4 var(--kz-sans); }
-[class*="hm-section--members_"] .hm-mb input[type="email"] { display: block; box-sizing: border-box; inline-size: 100%; max-inline-size: none; min-block-size: 3rem; margin-block-start: .35rem; padding: .7rem .9rem; border: 1px solid var(--kz-edge); border-radius: var(--hm-radius-sm); background: var(--kz-surface); color: var(--hm-text); font: 450 var(--kz-t17)/1.3 var(--kz-sans); }
-[class*="hm-section--members_"] .hm-mb button { min-block-size: 3rem; padding: 0 1.3rem; border: 1px solid var(--kz-primary); border-radius: var(--hm-radius-sm); background: var(--kz-primary); color: var(--kz-primary-ink); font: 600 var(--kz-t15)/1 var(--kz-sans); cursor: pointer; }
-[class*="hm-section--members_"] .hm-mb button:hover { border-color: var(--kz-primary-text); background: var(--kz-primary-text); }
-[class*="hm-section--members_"] .hm-mb a { color: var(--hm-text); text-decoration-color: var(--kz-primary); text-underline-offset: 3px; }
+[class*="hm-section--members_"] .hm-mb :is(h2, h3) { color: var(--hm-text); font-family: var(--kz-sans); font-weight: 500; letter-spacing: -.035em; line-height: 32px; }
+[class*="hm-section--members_"] .hm-mb h2 { margin: 0 0 8px; font-size: var(--kz-t24); }
+[class*="hm-section--members_"] .hm-mb h3 { margin: 24px 0 8px; font-size: var(--kz-t18); line-height: 28px; letter-spacing: -.02em; }
+[class*="hm-section--members_"] .hm-mb p { margin-block: 0 16px; color: var(--kz-ink-2); }
+[class*="hm-section--members_"] .hm-mb label { display: block; margin: 16px 0 0; font: 500 var(--kz-t14)/1.4 var(--kz-sans); }
+[class*="hm-section--members_"] .hm-mb input[type="email"] { display: block; box-sizing: border-box; inline-size: 100%; max-inline-size: none; min-block-size: 40px; margin-block-start: 4px; padding: 0 12px; border: 1px solid var(--kz-edge); border-radius: var(--hm-radius-sm); background: var(--hm-bg); color: var(--hm-text); font: 400 var(--kz-t14)/1.3 var(--kz-sans); }
+[class*="hm-section--members_"] .hm-mb button { min-block-size: 40px; padding: 0 16px; border: 1px solid var(--kz-primary); border-radius: var(--hm-radius-sm); background: var(--kz-primary); color: var(--kz-primary-ink); font: 500 var(--kz-t14)/1 var(--kz-sans); cursor: pointer; }
+[class*="hm-section--members_"] .hm-mb button:hover { border-color: var(--kz-primary); opacity: .88; }
+[class*="hm-section--members_"] .hm-mb a { color: var(--hm-text); text-decoration-color: var(--kz-hair-2); text-underline-offset: 4px; }
 /* the plugin dims small print to .75, which fails AA */
-[class*="hm-section--members_"] .hm-mb small { color: var(--kz-ink-2); font: 450 var(--kz-t13)/1.45 var(--kz-sans); opacity: 1; }
-/* flash messages: tinted, with an accent edge */
-[class*="hm-section--members_"] .hm-mb-flash { margin-block-end: 1.6rem; padding: .8rem 1rem; border: 1px solid var(--kz-hair-2); border-inline-start: 4px solid var(--kz-primary); border-radius: var(--hm-radius-sm); background: color-mix(in srgb, var(--kz-primary) 8%, var(--kz-surface)); color: var(--hm-text); font: 500 var(--kz-t15)/1.45 var(--kz-sans); }
+[class*="hm-section--members_"] .hm-mb small { color: var(--kz-ink-3); font: 400 var(--kz-t13)/20px var(--kz-sans); opacity: 1; }
+/* flash messages: washed, with an ink edge */
+[class*="hm-section--members_"] .hm-mb-flash { margin-block-end: 24px; padding: 12px 16px; border: 1px solid var(--kz-hair); border-inline-start: 2px solid var(--hm-text); border-radius: var(--hm-radius-sm); background: var(--kz-wash); color: var(--hm-text); font: 500 var(--kz-t14)/1.45 var(--kz-sans); }
 
-[class*="hm-section--members_"] .hm-mb form > p:has(> button) { margin-block-start: 1rem; }
+[class*="hm-section--members_"] .hm-mb form > p:has(> button) { margin-block-start: 16px; }
 
 /* welcome and account: the list checkboxes are switches (the native input stays focusable) */
-:is(.hm-section--members_welcome, .hm-section--members_account) .hm-mb form label { display: flex; align-items: center; gap: 12px; min-block-size: 44px; margin: 0; font-weight: 500; cursor: pointer; }
+:is(.hm-section--members_welcome, .hm-section--members_account) .hm-mb form label { display: flex; align-items: center; gap: 12px; min-block-size: 44px; margin: 0; color: var(--hm-text); font-weight: 500; cursor: pointer; }
 :is(.hm-section--members_welcome, .hm-section--members_account) .hm-mb input[type="checkbox"] { appearance: none; position: relative; flex: none; box-sizing: border-box; inline-size: 44px; block-size: 26px; margin: 0; border: 1px solid var(--kz-edge); border-radius: 99px; background: var(--kz-hair-2); cursor: pointer; transition: background-color .15s; }
-:is(.hm-section--members_welcome, .hm-section--members_account) .hm-mb input[type="checkbox"]::before { content: ""; position: absolute; inset-block-start: 2px; inset-inline-start: 2px; inline-size: 20px; block-size: 20px; border-radius: 50%; background: var(--kz-surface); box-shadow: 0 0 0 1px var(--kz-edge); transition: inset-inline-start .15s; }
-:is(.hm-section--members_welcome, .hm-section--members_account) .hm-mb input[type="checkbox"]:checked { border-color: var(--kz-primary); background: var(--kz-primary); }
+:is(.hm-section--members_welcome, .hm-section--members_account) .hm-mb input[type="checkbox"]::before { content: ""; position: absolute; inset-block-start: 2px; inset-inline-start: 2px; inline-size: 20px; block-size: 20px; border-radius: 50%; background: var(--hm-bg); box-shadow: 0 0 0 1px var(--kz-edge); transition: inset-inline-start .15s; }
+:is(.hm-section--members_welcome, .hm-section--members_account) .hm-mb input[type="checkbox"]:checked { border-color: var(--hm-text); background: var(--hm-text); }
 :is(.hm-section--members_welcome, .hm-section--members_account) .hm-mb input[type="checkbox"]:checked::before { inset-inline-start: 20px; box-shadow: none; }
 
 /* account: the plan as a definition-like block, quiet secondary buttons */
-.hm-section--members_account .hm-mb h2 + p:has(> strong:only-child) { display: flex; align-items: baseline; gap: 12px; margin-block-end: 0; padding: 12px 14px; border: 1px solid var(--kz-hair); border-radius: var(--hm-radius-sm); background: var(--kz-tint); }
-.hm-section--members_account .hm-mb h2 + p:has(> strong:only-child)::before { content: "Plan"; color: var(--kz-ink-2); font: 600 var(--kz-t13)/1 var(--kz-sans); letter-spacing: .06em; text-transform: uppercase; }
+.hm-section--members_account .hm-mb h2 + p:has(> strong:only-child) { display: flex; align-items: baseline; gap: 12px; margin-block-end: 0; padding: 12px 16px; border: 1px solid var(--kz-hair); border-radius: var(--hm-radius-md); background: var(--kz-wash); }
+.hm-section--members_account .hm-mb h2 + p:has(> strong:only-child)::before { content: "Plan"; color: var(--kz-ink-3); font: 400 var(--kz-t13)/1 var(--kz-sans); }
+.hm-section--members_account .hm-mb strong { color: var(--hm-text); font-weight: 500; }
 .hm-section--members_account .hm-mb ul { padding: 0; list-style: none; border-block-start: 1px solid var(--kz-hair); }
-.hm-section--members_account .hm-mb li { padding-block: .6rem; border-block-end: 1px solid var(--kz-hair); }
-.hm-section--members_account .hm-mb li a { font: 600 var(--kz-t17)/1.3 var(--kz-serif); text-decoration: none; }
+.hm-section--members_account .hm-mb li { padding-block: 8px; border-block-end: 1px solid var(--kz-hair); }
+.hm-section--members_account .hm-mb li a { font: 500 var(--kz-t16)/1.3 var(--kz-sans); text-decoration: none; }
 .hm-section--members_account .hm-mb li button, .hm-section--members_account .hm-mb form:last-child button { background: none; border-color: var(--kz-hair-2); color: var(--hm-text); }
-.hm-section--members_account .hm-mb li button:hover, .hm-section--members_account .hm-mb form:last-child button:hover { border-color: var(--hm-text); background: none; }
+.hm-section--members_account .hm-mb li button:hover, .hm-section--members_account .hm-mb form:last-child button:hover { border-color: var(--kz-edge); background: none; opacity: 1; }
 
 /* signup block: the inline subscribe line of the front page, one row, hairlines instead of a band.
    The label's text node is hidden by size; it stays the field's accessible name. */
-.hm-section--members_signup .hm-mb { max-inline-size: var(--kz-wrap); margin: 0 auto; padding: 28px 0; border-block: 1px solid var(--kz-hair); border-radius: 0; background: none; color: var(--hm-text); }
-.hm-section--members_signup .hm-mb h2 { font-size: var(--kz-t28); }
+.hm-section--members_signup .hm-mb { max-inline-size: var(--kz-wrap); margin: 0 auto; padding: 32px 0; border-block: 1px solid var(--kz-hair); border-radius: 0; background: none; color: var(--hm-text); }
+.hm-section--members_signup .hm-mb h2 { font-size: var(--kz-t24); }
 .hm-section--members_signup .hm-mb form { display: flex; flex-wrap: wrap; gap: 8px; align-items: stretch; max-inline-size: 36rem; margin: 0; }
 .hm-section--members_signup .hm-mb form label { flex: 1 1 14rem; margin: 0; font-size: 0; line-height: 0; }
-.hm-section--members_signup .hm-mb form input[type="email"] { margin: 0; border-color: var(--hm-text); }
+.hm-section--members_signup .hm-mb form input[type="email"] { margin: 0; }
 .hm-section--members_signup .hm-mb form p { flex: none; margin: 0; }
 .hm-section--members_signup .hm-mb form button { block-size: 100%; }
 @media (max-width: 479px) {
@@ -193,36 +194,37 @@
 /* pricing: a plan panel. The interval is a segmented control, the tiers are rows, the benefits
    open under the chosen tier, the submit is one accent bar (sticky on phones). */
 .hm-section--members_pricing { max-inline-size: 34rem; }
-.hm-section--members_pricing .hm-pricing { max-inline-size: none; margin: 0; padding: clamp(1.2rem, 4vw, 1.8rem); border: 1px solid var(--kz-hair); border-radius: var(--hm-radius-sm); background: var(--kz-surface); color: var(--hm-text); font: 450 var(--kz-t17)/1.5 var(--kz-sans); }
-.hm-section--members_pricing .hm-pricing h2 { margin: 0 0 1rem; }
+.hm-section--members_pricing .hm-pricing { max-inline-size: none; margin: 0; padding: 32px; border: 1px solid var(--kz-hair); border-radius: var(--hm-radius-lg); background: var(--hm-bg); color: var(--hm-text); font: 400 var(--kz-t16)/1.6 var(--kz-sans); }
+.hm-section--members_pricing .hm-pricing h2 { margin: 0 0 16px; }
 .hm-section--members_pricing .hm-pricing .hm-fs { position: relative; }
 .hm-section--members_pricing .hm-pricing .hm-fs > input[type="radio"] { position: absolute; inline-size: 1px; block-size: 1px; margin: 0; opacity: 0; }
-.hm-section--members_pricing .hm-pricing label.hm-int { display: inline-flex; align-items: center; box-sizing: border-box; min-block-size: 44px; margin: 0; padding: 0 18px; border: 1px solid var(--hm-text); background: var(--kz-surface); color: var(--hm-text); font: 600 var(--kz-t15)/1 var(--kz-sans); cursor: pointer; }
+.hm-section--members_pricing .hm-pricing label.hm-int { display: inline-flex; align-items: center; box-sizing: border-box; min-block-size: 36px; margin: 0; padding: 0 14px; border: 1px solid var(--kz-hair-2); background: var(--hm-bg); color: var(--hm-text); font: 500 var(--kz-t13)/1 var(--kz-sans); cursor: pointer; }
 .hm-section--members_pricing .hm-pricing label.hm-int:first-of-type { border-start-start-radius: var(--hm-radius-sm); border-end-start-radius: var(--hm-radius-sm); }
 .hm-section--members_pricing .hm-pricing label.hm-int + input + label.hm-int { margin-inline-start: -1px; border-start-end-radius: var(--hm-radius-sm); border-end-end-radius: var(--hm-radius-sm); }
 .hm-section--members_pricing .hm-pricing input:checked + label.hm-int { background: var(--hm-text); color: var(--hm-bg); }
-.hm-section--members_pricing .hm-pricing input:focus-visible + label.hm-int { position: relative; outline: 3px solid var(--kz-focus); outline-offset: 2px; }
-.hm-section--members_pricing .hm-pricing .hm-tiers { display: block; margin: 1.2rem 0 1rem; }
-.hm-section--members_pricing .hm-pricing .hm-tier { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 12px; flex: none; box-sizing: border-box; margin: -1px 0 0; padding: 16px; border: 1px solid var(--kz-hair-2); border-radius: 0; background: var(--kz-surface); cursor: pointer; }
+.hm-section--members_pricing .hm-pricing input:focus-visible + label.hm-int { position: relative; outline: 2px solid var(--kz-focus); outline-offset: 2px; }
+.hm-section--members_pricing .hm-pricing .hm-tiers { display: block; margin: 20px 0 16px; }
+.hm-section--members_pricing .hm-pricing .hm-tier { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 12px; flex: none; box-sizing: border-box; margin: 0 0 12px; padding: 16px; border: 1px solid var(--kz-hair-2); border-radius: var(--hm-radius-md); background: var(--hm-bg); cursor: pointer; }
 .hm-section--members_pricing .hm-pricing div.hm-tier { cursor: default; }
 .hm-section--members_pricing .hm-pricing .hm-tier > * { grid-column: 2; min-inline-size: 0; }
 .hm-section--members_pricing .hm-pricing .hm-tier > input { grid-column: 1; grid-row: 1; }
-.hm-section--members_pricing .hm-pricing .hm-tier:has(input:checked) { z-index: 1; border-color: var(--kz-primary); box-shadow: 0 0 0 1px var(--kz-primary); }
-.hm-section--members_pricing .hm-pricing .hm-tier p { margin: 6px 0 0; }
-.hm-section--members_pricing .hm-pricing .hm-tier strong { font: 650 var(--kz-t15)/1.3 var(--kz-sans); }
-.hm-section--members_pricing .hm-pricing .hm-tier input[type="radio"] { appearance: none; box-sizing: border-box; inline-size: 20px; block-size: 20px; margin: 0; border: 1px solid var(--kz-edge); border-radius: 50%; background: var(--kz-surface); cursor: pointer; }
-.hm-section--members_pricing .hm-pricing .hm-tier input[type="radio"]:checked { border-color: var(--kz-primary); background: radial-gradient(circle, var(--kz-primary) 0 4.5px, var(--kz-surface) 5px); }
-.hm-section--members_pricing .hm-pricing .hm-tier p:has(.hm-m) { margin-block-start: 2px; font: 560 var(--kz-t20)/1.3 var(--kz-serif); font-variant-numeric: lining-nums; }
-.hm-section--members_pricing .hm-pricing .hm-tier small { display: inline-block; padding: 4px 7px; border: 1px solid var(--kz-primary); border-radius: 2px; color: var(--kz-primary-text); font: 650 11px/1 var(--kz-sans); letter-spacing: .05em; text-transform: uppercase; opacity: 1; }
-.hm-section--members_pricing .hm-pricing .hm-tier ul { margin: 12px 0 0; padding: 0; list-style: none; border-block-start: 1px solid var(--kz-hair); }
-.hm-section--members_pricing .hm-pricing .hm-tier li { padding: 8px 0 8px 24px; border-block-end: 1px solid var(--kz-hair); font: 450 var(--kz-t15)/1.4 var(--kz-sans); position: relative; }
-.hm-section--members_pricing .hm-pricing .hm-tier li::before { content: "\2713"; content: "\2713" / ""; position: absolute; inset-inline-start: 2px; color: var(--kz-primary-text); font-weight: 700; }
+.hm-section--members_pricing .hm-pricing .hm-tier:has(input:checked) { padding: 15px; border: 2px solid var(--hm-text); }
+.hm-section--members_pricing .hm-pricing .hm-tier p { margin: 4px 0 0; }
+.hm-section--members_pricing .hm-pricing .hm-tier strong { font: 500 var(--kz-t14)/20px var(--kz-sans); }
+.hm-section--members_pricing .hm-pricing .hm-tier input[type="radio"] { appearance: none; box-sizing: border-box; inline-size: 16px; block-size: 16px; margin: 0; border: 1px solid var(--kz-edge); border-radius: 50%; background: var(--hm-bg); cursor: pointer; }
+.hm-section--members_pricing .hm-pricing .hm-tier input[type="radio"]:checked { border: 5px solid var(--hm-text); }
+.hm-section--members_pricing .hm-pricing .hm-tier p:has(.hm-m) { margin-block-start: 4px; color: var(--hm-text); font: 500 var(--kz-t28)/32px var(--kz-mono); letter-spacing: -.05em; }
+.hm-section--members_pricing .hm-pricing .hm-tier small { display: inline-block; padding: 2px 8px; border-radius: 4px; background: var(--kz-wash); color: var(--hm-text); font: 500 12px/1.4 var(--kz-sans); letter-spacing: 0; opacity: 1; }
+.hm-section--members_pricing .hm-pricing .hm-tier ul { margin: 12px 0 0; padding: 0; list-style: none; }
+.hm-section--members_pricing .hm-pricing .hm-tier li { position: relative; padding: 4px 0 4px 20px; color: var(--kz-ink-2); font: 400 var(--kz-t13)/20px var(--kz-sans); }
+.hm-section--members_pricing .hm-pricing .hm-tier li::before { content: "\2713"; content: "\2713" / ""; position: absolute; inset-inline-start: 2px; color: var(--kz-ink-2); font-weight: 400; }
 .hm-section--members_pricing .hm-pricing label.hm-tier:has(input:not(:checked)) ul { display: none; }
-.hm-section--members_pricing .hm-pricing .hm-tier a { color: var(--hm-text); font-weight: 600; }
-.hm-section--members_pricing .hm-pricing button[type="submit"] { inline-size: 100%; min-block-size: 3.25rem; font-size: var(--kz-t17); }
-.hm-section--members_pricing .hm-pricing form > p:has(> button[type="submit"]) { margin-block: 1rem .8rem; }
+.hm-section--members_pricing .hm-pricing .hm-tier a { color: var(--hm-text); font-weight: 500; }
+.hm-section--members_pricing .hm-pricing button[type="submit"] { inline-size: 100%; min-block-size: 40px; font-size: var(--kz-t14); }
+.hm-section--members_pricing .hm-pricing form > p:has(> button[type="submit"]) { margin-block: 16px 12px; }
 @media (max-width: 719px) {
-  .hm-section--members_pricing .hm-pricing form > p:has(> button[type="submit"]) { position: sticky; inset-block-end: 0; z-index: 2; margin-inline: calc(-1 * clamp(1.2rem, 4vw, 1.8rem)); padding: 12px clamp(1.2rem, 4vw, 1.8rem); border-block-start: 1px solid var(--kz-hair); background: var(--kz-surface); }
+  .hm-section--members_pricing .hm-pricing { padding: 20px; }
+  .hm-section--members_pricing .hm-pricing form > p:has(> button[type="submit"]) { position: sticky; inset-block-end: 0; z-index: 2; margin-inline: -20px; padding: 12px 20px; border-block-start: 1px solid var(--kz-hair); background: var(--hm-bg); }
 }
 /* a page with copy before the plans: the copy and the panel side by side */
 @media (min-width: 1024px) {
@@ -232,85 +234,82 @@
 }
 
 /* payment links: the plugin's button as an accent button */
-.pl-button-wrap .pl-button { box-sizing: border-box; min-block-size: 3rem; padding: 14px 28px; border-radius: var(--hm-radius-sm); background: var(--kz-primary); color: var(--kz-primary-ink); font: 600 var(--kz-t17)/1.2 var(--kz-sans); }
-.pl-button-wrap a.pl-button:hover { background: var(--kz-primary-text); filter: none; }
+.pl-button-wrap .pl-button { box-sizing: border-box; min-block-size: 40px; padding: 12px 24px; border-radius: var(--hm-radius-sm); background: var(--kz-primary); color: var(--kz-primary-ink); font: 500 var(--kz-t14)/1.2 var(--kz-sans); }
+.pl-button-wrap a.pl-button:hover { background: var(--kz-primary); opacity: .88; filter: none; }
 .pl-button-wrap .pl-button-off { background: var(--kz-hair-2); color: var(--kz-ink-2); }
 
 /* ---- kit text pages (single.html pages and the content section) ---- */
 /* the intro of a page that is followed by a members section keeps air above that section's top rule */
 .kz-article:has(+ .hm-section) { padding-block-end: 40px; }
 main .hm-content { box-sizing: border-box; max-inline-size: calc(var(--kz-col) + 2 * var(--kz-gap)); margin-inline: auto; padding-inline: var(--kz-gap); }
-.hm-content__eyebrow { margin: 0 0 14px; color: var(--kz-ink-2); font: 600 var(--kz-t13)/1.4 var(--kz-sans); letter-spacing: .06em; text-transform: uppercase; }
-.hm-content__headline { margin: 0 0 .6em; font: 600 36px/1.12 var(--kz-serif); font-variation-settings: "opsz" 36; letter-spacing: -.015em; overflow-wrap: anywhere; }
-.hm-content__body { font: 400 var(--kz-t20)/1.62 var(--kz-serif); }
-.hm-content__body > :is(p, ul, ol) { margin-block: 0 1em; }
+.hm-content__eyebrow { margin: 0 0 12px; color: var(--kz-ink-3); font: 400 var(--kz-t13)/20px var(--kz-sans); }
+.hm-content__headline { margin: 0 0 .6em; font: 500 var(--kz-t40)/44px var(--kz-sans); letter-spacing: -.045em; overflow-wrap: anywhere; }
+.hm-content__body { font: 400 var(--kz-t18)/30px var(--kz-sans); letter-spacing: -.011em; }
+.hm-content__body > :is(p, ul, ol) { margin-block: 0 20px; }
 /* a list that is only links reads as a numbered path; an h2 and its list as a recommendation group.
    Pages only: a post's own lists stay plain (a post has a byline). */
-:is(.kz-article:not(:has(.kz-post__by)) .kz-prose, .hm-content__body) > :not(h2) + :is(ol, ul):has(> li > a:only-child) { margin: 28px 0; padding: 0; list-style: none; counter-reset: kz-path; border-block-start: 1px solid var(--hm-text); }
+:is(.kz-article:not(:has(.kz-post__by)) .kz-prose, .hm-content__body) > :not(h2) + :is(ol, ul):has(> li > a:only-child) { margin: 28px 0; padding: 0; list-style: none; counter-reset: kz-path; border-block-start: 1px solid var(--kz-hair); }
 :is(.kz-article:not(:has(.kz-post__by)) .kz-prose, .hm-content__body) > :not(h2) + :is(ol, ul):has(> li > a:only-child) > li { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 16px; align-items: center; padding: 20px 0; border-block-end: 1px solid var(--kz-hair); counter-increment: kz-path; }
-:is(.kz-article:not(:has(.kz-post__by)) .kz-prose, .hm-content__body) > :not(h2) + :is(ol, ul):has(> li > a:only-child) > li::before { content: counter(kz-path); color: var(--kz-primary-text); font: italic 500 40px/1 var(--kz-serif); font-variant-numeric: lining-nums; text-align: end; }
-:is(.kz-article:not(:has(.kz-post__by)) .kz-prose, .hm-content__body) > :not(h2) + :is(ol, ul):has(> li > a:only-child) > li > a { font: 600 var(--kz-t22)/1.25 var(--kz-serif); text-decoration: none; overflow-wrap: anywhere; }
-:is(.kz-article:not(:has(.kz-post__by)) .kz-prose, .hm-content__body) > h2 + :is(ul, ol) { margin: 0 0 1.6em; padding: 0; list-style: none; border-block-start: 1px solid var(--kz-hair-2); }
-:is(.kz-article:not(:has(.kz-post__by)) .kz-prose, .hm-content__body) > h2 + :is(ul, ol) > li { padding: 12px 0; border-block-end: 1px solid var(--kz-hair); font: 450 var(--kz-t17)/1.45 var(--kz-sans); }
-:is(.kz-article:not(:has(.kz-post__by)) .kz-prose, .hm-content__body) > h2 + :is(ul, ol) > li > a:first-child { font: 600 var(--kz-t20)/1.3 var(--kz-serif); text-decoration-color: var(--kz-primary); text-underline-offset: 3px; }
+:is(.kz-article:not(:has(.kz-post__by)) .kz-prose, .hm-content__body) > :not(h2) + :is(ol, ul):has(> li > a:only-child) > li::before { content: counter(kz-path); color: var(--kz-ink-3); font: 500 var(--kz-t20)/1 var(--kz-mono); font-variant-numeric: tabular-nums; text-align: end; }
+:is(.kz-article:not(:has(.kz-post__by)) .kz-prose, .hm-content__body) > :not(h2) + :is(ol, ul):has(> li > a:only-child) > li > a { font: 500 var(--kz-t20)/28px var(--kz-sans); letter-spacing: -.025em; text-decoration: none; overflow-wrap: anywhere; }
+:is(.kz-article:not(:has(.kz-post__by)) .kz-prose, .hm-content__body) > h2 + :is(ul, ol) { margin: 0 0 32px; padding: 0; list-style: none; border-block-start: 1px solid var(--kz-hair); }
+:is(.kz-article:not(:has(.kz-post__by)) .kz-prose, .hm-content__body) > h2 + :is(ul, ol) > li { padding: 12px 0; border-block-end: 1px solid var(--kz-hair); font: 400 var(--kz-t16)/1.5 var(--kz-sans); }
+:is(.kz-article:not(:has(.kz-post__by)) .kz-prose, .hm-content__body) > h2 + :is(ul, ol) > li > a:first-child { font: 500 var(--kz-t18)/28px var(--kz-sans); letter-spacing: -.02em; text-decoration-color: var(--kz-hair-2); text-underline-offset: 4px; }
 @media (max-width: 719px) {
-  :is(.kz-article:not(:has(.kz-post__by)) .kz-prose, .hm-content__body) > :not(h2) + :is(ol, ul):has(> li > a:only-child) > li { grid-template-columns: 40px minmax(0, 1fr); gap: 12px; }
-  :is(.kz-article:not(:has(.kz-post__by)) .kz-prose, .hm-content__body) > :not(h2) + :is(ol, ul):has(> li > a:only-child) > li::before { font-size: 30px; }
-  .hm-content__headline { font-size: 32px; }
+  :is(.kz-article:not(:has(.kz-post__by)) .kz-prose, .hm-content__body) > :not(h2) + :is(ol, ul):has(> li > a:only-child) > li { grid-template-columns: 32px minmax(0, 1fr); gap: 12px; }
+  :is(.kz-article:not(:has(.kz-post__by)) .kz-prose, .hm-content__body) > :not(h2) + :is(ol, ul):has(> li > a:only-child) > li::before { font-size: var(--kz-t18); }
+  .hm-content__headline { font-size: var(--kz-t32); line-height: 36px; }
 }
 
 /* ---- episodes ---- */
-.kz-ep-body { padding-block-start: 28px; }
+.kz-ep-body { padding-block-start: 32px; }
 /* native controls only: the page works without script */
-.kz-player { display: flex; align-items: center; gap: 16px; margin: 24px 0 0; padding: 16px 20px; border: 1px solid var(--hm-text); background: var(--kz-surface); }
+.kz-player { display: flex; align-items: center; gap: 16px; margin: 24px 0 0; padding: 16px 20px; border: 1px solid var(--kz-hair); border-radius: var(--hm-radius-md); background: var(--hm-bg); }
 .kz-player > div { flex: 1; min-inline-size: 0; }
-.kz-ep-art { display: block; inline-size: 96px; block-size: 96px; margin-block-start: 24px; object-fit: cover; }
-.kz-player__art { flex: none; inline-size: 72px; block-size: 72px; object-fit: cover; }
+.kz-ep-art { display: block; inline-size: 96px; block-size: 96px; margin-block-start: 24px; border-radius: var(--hm-radius-md); object-fit: cover; }
+.kz-player__art { flex: none; inline-size: 72px; block-size: 72px; border-radius: var(--hm-radius-sm); object-fit: cover; }
 .kz-player .kz-label { margin: 0 0 8px; }
-.kz-player audio { display: block; inline-size: 100%; min-block-size: 44px; accent-color: var(--kz-primary); }
+.kz-player audio { display: block; inline-size: 100%; min-block-size: 44px; accent-color: var(--hm-text); }
 .kz-player p { margin: 6px 0 0; }
 .kz-player .kz-more { padding-block: 10px; }
 .kz-ep__all { margin-block-start: 1.5rem; }
-.kz-tr { margin-block-start: 2rem; border-block-start: 1px solid var(--hm-text); }
-.kz-tr summary { display: flex; align-items: center; min-block-size: 48px; font: 600 var(--kz-t15)/1.3 var(--kz-sans); cursor: pointer; }
-.kz-tr[open] summary { color: var(--kz-primary-text); }
-.kz-tr__body { padding: 0 0 1rem; font-size: 1.0625rem; }
+.kz-tr { margin-block-start: 32px; border-block-start: 1px solid var(--kz-hair); }
+.kz-tr summary { display: flex; align-items: center; min-block-size: 48px; font: 500 var(--kz-t14)/1.3 var(--kz-sans); cursor: pointer; }
+.kz-tr[open] summary { color: var(--hm-text); }
+.kz-tr__body { padding: 0 0 16px; font-size: var(--kz-t17); }
 /* numbered episode rows (podcast list, author page) */
-.kz-eps { margin: 0; padding: 0; list-style: none; border-block-start: 1px solid var(--hm-text); }
-.kz-eprow { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 22px; align-items: center; padding-block: 22px; border-block-end: 1px solid var(--kz-hair); }
-.kz-eprow--art { grid-template-columns: 64px minmax(0, 1fr) 96px; }
-.kz-eprow__no { margin: 0; color: var(--kz-primary-text); font: italic 500 40px/1 var(--kz-serif); font-variant-numeric: lining-nums; text-align: end; }
+.kz-eps { margin: 0; padding: 0; list-style: none; border-block-start: 1px solid var(--kz-hair); }
+.kz-eprow { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 24px; align-items: center; padding-block: 28px; border-block-end: 1px solid var(--kz-hair); }
+.kz-eprow--art { grid-template-columns: 56px minmax(0, 1fr) 96px; }
+.kz-eprow__no { margin: 0; color: var(--kz-ink-3); font: 400 var(--kz-t14)/1 var(--kz-mono); font-variant-numeric: tabular-nums; text-align: start; }
 .kz-eprow > div { min-inline-size: 0; }
-.kz-eprow h2, .kz-eprow h3 { margin: 4px 0; font: 600 23px/1.2 var(--kz-serif); letter-spacing: -.01em; overflow-wrap: anywhere; }
+.kz-eprow h2, .kz-eprow h3 { margin: 4px 0; font: 500 var(--kz-t20)/28px var(--kz-sans); letter-spacing: -.025em; overflow-wrap: anywhere; }
 .kz-eprow h2 a, .kz-eprow h3 a { text-decoration: none; }
-.kz-eprow h2 a:hover, .kz-eprow h3 a:hover { text-decoration: underline; text-decoration-color: var(--kz-primary); text-underline-offset: 4px; }
-.kz-eprow__dek { margin: 0; color: var(--kz-ink-2); font: 400 var(--kz-t17)/1.45 var(--kz-serif); }
-.kz-eprow__art { display: block; aspect-ratio: 1; overflow: hidden; background: var(--kz-hair); }
+.kz-eprow h2 a:hover, .kz-eprow h3 a:hover { text-decoration: underline; text-decoration-color: var(--kz-hair-2); text-underline-offset: 4px; }
+.kz-eprow__dek { margin: 0; color: var(--kz-ink-2); font: 400 var(--kz-t16)/1.6 var(--kz-sans); }
+.kz-eprow__art { display: block; aspect-ratio: 1; overflow: hidden; border-radius: var(--hm-radius-md); background: var(--kz-wash); }
 .kz-eprow__art img { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; }
 @media (max-width: 719px) {
   .kz-au .kz-chip { min-block-size: 44px; }
-  .kz-eprow, .kz-eprow--art { grid-template-columns: 40px minmax(0, 1fr); gap: 14px; }
-  .kz-eprow__no { font-size: 28px; }
-  .kz-eprow h2, .kz-eprow h3 { font-size: 19px; }
-  .kz-eprow__dek { font-size: 15px; }
+  .kz-eprow, .kz-eprow--art { grid-template-columns: 32px minmax(0, 1fr); gap: 12px; }
+  .kz-eprow h2, .kz-eprow h3 { font-size: var(--kz-t18); }
+  .kz-eprow__dek { font-size: var(--kz-t14); }
   .kz-eprow__art { display: none; }
-  .kz-player { padding-inline: 14px; }
+  .kz-player { padding-inline: 16px; }
   .kz-player__art { inline-size: 56px; block-size: 56px; }
 }
 
 /* ---- author page ---- */
-.kz-au { display: grid; grid-template-columns: 88px minmax(0, 1fr) auto; gap: 24px; align-items: start; padding-block-end: 28px; }
-.kz-au__ava { inline-size: 88px; block-size: 88px; border-radius: 50%; object-fit: cover; background: var(--kz-tint); }
-.kz-au__ava--initial { display: grid; place-items: center; box-sizing: border-box; border: 1px solid color-mix(in srgb, var(--kz-primary) 22%, transparent); color: var(--kz-primary-text); font: 650 32px/1 var(--kz-sans); letter-spacing: .02em; }
-.kz-au .kz-eyebrow { margin-block-end: 6px; }
-.kz-au .kz-eyebrow b { font-weight: 600; }
-.kz-au h1 { margin: 0 0 10px; font: 600 36px/1.12 var(--kz-serif); font-variation-settings: "opsz" 36; letter-spacing: -.015em; overflow-wrap: anywhere; }
-.kz-au__bio { max-inline-size: 36rem; margin: 0; color: var(--kz-ink-2); font: 400 var(--kz-t20)/1.5 var(--kz-serif); }
+.kz-au { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 24px; align-items: start; padding-block-end: 32px; }
+.kz-au__ava { inline-size: 64px; block-size: 64px; border-radius: 50%; object-fit: cover; background: var(--kz-wash); }
+.kz-au__ava--initial { display: grid; place-items: center; box-sizing: border-box; border: 1px solid var(--kz-hair); color: var(--hm-text); font: 500 var(--kz-t20)/1 var(--kz-sans); }
+.kz-au .kz-eyebrow { margin-block-end: 8px; }
+.kz-au .kz-eyebrow b { font-weight: 400; }
+.kz-au h1 { margin: 0 0 8px; font: 500 var(--kz-t40)/44px var(--kz-sans); letter-spacing: -.045em; overflow-wrap: anywhere; }
+.kz-au__bio { max-inline-size: 36rem; margin: 0; color: var(--kz-ink-2); font: 400 var(--kz-t18)/28px var(--kz-sans); letter-spacing: -.011em; }
 .kz-au .kz-chips { margin: 16px 0 0; padding: 0; list-style: none; }
-.kz-au .kz-chip { padding: 0 13px; min-block-size: 36px; display: inline-flex; align-items: center; border-color: var(--kz-hair-2); background: var(--kz-surface); color: var(--kz-ink-2); font-weight: 550; }
-.kz-au .kz-chip:hover { border-color: var(--hm-text); background: var(--kz-surface); color: var(--hm-text); }
 .kz-au__sub { align-self: center; }
-.kz-au__tab { margin: 0; border-block-start: 1px solid var(--hm-text); border-block-end: 1px solid var(--kz-hair); font: 600 var(--kz-t15)/1 var(--kz-sans); letter-spacing: 0; }
+.kz-au__tab { margin: 0; border-block: 1px solid var(--kz-hair); font: 500 var(--kz-t14)/1 var(--kz-sans); letter-spacing: 0; }
 .kz-au__tab span { display: inline-block; margin-block-end: -1px; padding: 14px 0 13px; border-block-end: 2px solid var(--hm-text); }
 .kz-au__pod { margin-block-start: 8px; padding-block-start: 24px; }
 .kz-au__pod .kz-eps { border-block-start: 0; }
@@ -319,16 +318,16 @@ main .hm-content { box-sizing: border-box; max-inline-size: calc(var(--kz-col) +
 .kz-months__nav { margin-block-end: 16px; }
 .kz-months__nav ol { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .kz-months__nav a { gap: 8px; }
-.kz-months__nav span { color: var(--kz-ink-2); font: 600 12px/1 var(--kz-sans); font-variant-numeric: tabular-nums; }
+.kz-months__nav span { color: var(--kz-ink-3); font: 400 12px/1 var(--kz-sans); font-variant-numeric: tabular-nums; }
 .kz-months__groups { min-inline-size: 0; }
-.kz-months__h { margin: 28px 0 0; color: var(--kz-primary-text); font: 600 var(--kz-t13)/1.4 var(--kz-sans); letter-spacing: .06em; text-transform: uppercase; }
+.kz-months__h { margin: 32px 0 0; color: var(--kz-ink-2); font: 500 var(--kz-t13)/20px var(--kz-sans); }
 .kz-months__groups > .kz-months__h:first-child { margin-block-start: 16px; }
-.kz-months__h + .kz-row { padding-block-start: 14px; }
+.kz-months__h + .kz-row { padding-block-start: 12px; }
 @media (max-width: 719px) {
-  .kz-au { grid-template-columns: 64px minmax(0, 1fr); gap: 16px; }
-  .kz-au__ava { inline-size: 64px; block-size: 64px; }
-  .kz-au__ava--initial { font-size: 24px; }
-  .kz-au h1 { font-size: 32px; }
-  .kz-au__bio { font-size: 17px; }
+  .kz-au { grid-template-columns: 48px minmax(0, 1fr); gap: 16px; }
+  .kz-au__ava { inline-size: 48px; block-size: 48px; }
+  .kz-au__ava--initial { font-size: var(--kz-t16); }
+  .kz-au h1 { font-size: var(--kz-t32); line-height: 36px; }
+  .kz-au__bio { font-size: var(--kz-t16); line-height: 24px; }
   .kz-au__sub { grid-column: 1 / -1; }
 }
