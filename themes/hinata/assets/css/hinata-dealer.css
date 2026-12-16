@@ -230,6 +230,13 @@
 /* finance and part exchange forms use the full content width on a car site */
 [data-hin-cars] .hm-form[action="/forms/listing-finance/submit"], [data-hin-cars] .hm-form[action="/forms/listing-part-exchange/submit"] { max-width: none; }
 
+/* the recently sold page lists results only: the car filter form is hidden and the results take the full width */
+[data-hin-cars] .hm-section--listing_search .lst-form[action="/recently-sold"] { display: none; }
+@media (min-width: 1024px) {
+  [data-hin-cars] .hm-section--listing_search .lst-search:has(.lst-form[action="/recently-sold"]) { grid-template-columns: minmax(0, 1fr); grid-template-areas: "count" "results" "pager"; }
+  [data-hin-cars] .hm-section--listing_search .lst-search:has(.lst-form[action="/recently-sold"]) > :not(.lst-form):not(.lst-count):not(.lst-results):not(.lst-pager) { grid-column: 1; }
+}
+
 /* ---- footer credit statement (section credit_statement, printed by the listings plugin) ---- */
 [data-hin-cars] .hin-footer .lst-credit, [data-hin-cars] .hin-footer [class^="lst-credit"] { max-width: 80ch; margin: 16px 0 0; color: #b5afa3; font-size: 13px; line-height: 1.5; }
 [data-hin-cars] .hin-footer .lst-credit a, [data-hin-cars] .hin-footer [class^="lst-credit"] a { color: #efebe3; }
