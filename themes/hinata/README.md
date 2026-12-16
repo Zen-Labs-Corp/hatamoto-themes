@@ -82,11 +82,12 @@ provides them shows them, and without one the space stays empty:
 
 ## The enquiry form
 
-The enquiry block shows the agent, a Request a viewing button, Call and Email, and a form
-when the site has one whose slug matches the **Enquiry form slug** setting (default
-`listing-enquiry`). Create the form in **Forms** with that slug; the theme loads it. To show
-the same form elsewhere, add a form section to a page or write `[form slug="listing-enquiry"]`
-in its text.
+The enquiry block shows the agent, Call and Email (on phones they sit in a bar at the
+bottom), and a Request a viewing button with the form when the form is loaded for the
+listing. Core loads a form only when the page references it, so the block shows the form
+only if a form with the **Enquiry form slug** (default `listing-enquiry`) is referenced by
+the listing, for example `[form slug="listing-enquiry"]` in its description. Without it the
+block offers Call and Email.
 
 ## Fonts
 
