@@ -40,6 +40,7 @@ media resolve next to it and in `site-types/<type>`.
                "email": "...", "currency": "GBP",              // every other key is copied into the business
                "opening_hours": [{"days": ["Monday"], "opens": "09:00", "closes": "18:00"}],
                "contact_points": [{"type": "sales", "name": "WhatsApp", "phone": "+44 ..."}]}, // profile as is (not validated)
+                                                               // business does not resolve {{media:...}} references
   "media": [                                                   // generated PNGs, uploaded to the library;
     {"name": "hero.png", "w": 1600, "h": 1000,                 // "{{media:hero.png}}" anywhere below
      "colours": ["#a", "#b", "#c"], "style": "arcs"},          // becomes its URL. style: arcs, dots,
