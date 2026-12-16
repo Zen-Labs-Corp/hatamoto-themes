@@ -13,7 +13,7 @@
 {{template "header" .}}
 <main id="main-content" tabindex="-1"{{with .EntityID}} {{hment .}}{{end}}>
 {{template "content" .}}
-{{$cta := default "/donate" .Settings.header_cta_url}}{{if eq .Path (printf "%s/thanks" $cta)}}<div class="om-wrap om-share">{{template "plugin/share_buttons/links" .}}</div>{{end}}
+{{if eq .Path "/donate/thanks"}}<div class="om-wrap om-share">{{template "plugin/share_buttons/links" .}}</div>{{end}}
 </main>
 {{template "footer" .}}
 {{template "scripts" .}}
