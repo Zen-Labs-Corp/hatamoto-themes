@@ -1,0 +1,84 @@
+/* Hinata place variant: rows, printed index, hours, place page, category and area pages.
+   Loads after hinata-listing.css and before hinata.css (bytewise bundle order). Everything is
+   scoped to [data-hin-places] or to classes only the place templates print. */
+:root[data-hin-places] { --hin-paper-2: #f1ebdd; --hin-card: #fffdf8; --hin-rule: #ddd5c5; --hin-rule-2: #c3b9a5; --hin-accent-soft: color-mix(in srgb, var(--hm-primary) 18%, #fff); }
+:root[data-hin-places][data-theme="dark"] { --hin-paper-2: #1e1d1a; --hin-card: #1b1a18; --hin-rule: #34322d; --hin-rule-2: #4a4740; --hin-accent: color-mix(in srgb, var(--hm-primary) 40%, #ffb4a8); --hin-on-accent: #2a0d0a; --hin-accent-soft: color-mix(in srgb, var(--hm-primary) 25%, #151513); }
+[data-hin-places] .hin-body h1, [data-hin-places] .hin-body h2 { font-weight: 600; letter-spacing: -.015em; }
+
+/* ---- entry rows ---- */
+.hin-rows { display: grid; gap: 0; border-top: 1px solid var(--hin-rule); }
+.hin-row { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 4px 16px; padding: 16px 0; border-bottom: 1px solid var(--hin-rule); }
+.hin-row__paid { grid-column: 1 / -1; margin: 0; color: var(--hin-muted); font: 600 12px/1.3 var(--hin-font); letter-spacing: .08em; text-transform: uppercase; }
+.hin-row__ph { aspect-ratio: 4 / 3; align-self: start; overflow: hidden; border-radius: var(--hin-radius); background: var(--hin-paper-2); }
+.hin-row__ph img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.hin-row__body { min-width: 0; }
+.hin-row__h { margin: 0 0 4px; font-size: 19px; line-height: 1.25; overflow-wrap: anywhere; }
+.hin-row__h a { display: inline-block; min-height: 24px; color: var(--hin-ink); text-decoration: none; }
+.hin-row__h a:hover { text-decoration: underline; }
+.hin-row__sub { margin: 0; color: var(--hin-muted); font-size: 14px; }
+.hin-row__sub:empty { display: none; }
+.hin-row__sum { margin: 6px 0 0; max-width: 62ch; font-size: 15px; line-height: 1.5; }
+.hin-row__status { margin: 8px 0 0; padding: 4px 8px; width: max-content; max-width: 100%; border-radius: var(--hin-radius); background: var(--hin-accent-soft); font-size: 13px; font-weight: 600; }
+.hin-row--feat { padding-inline-start: 12px; border-inline-start: 4px solid var(--hin-accent); background: var(--hin-accent-soft); }
+@media (min-width: 720px) { .hin-row { grid-template-columns: 112px minmax(0, 1fr); gap: 4px 24px; } .hin-row__h { font-size: 22px; } }
+[data-hin-places] .hin-featured .hin-grid { grid-template-columns: minmax(0, 1fr); gap: 0; border-top: 1px solid var(--hin-rule); }
+
+/* ---- printed index ---- */
+.hin-browse { padding-block: 0; }
+.hin-index { display: none; gap: 8px 48px; }
+.hin-index__grp { break-inside: avoid; margin-bottom: 24px; }
+.hin-index__grp h3 { margin: 0 0 8px; padding-bottom: 6px; border-bottom: 2px solid var(--hin-ink); font-size: 18px; }
+.hin-index__grp h3 a { color: var(--hin-ink); text-decoration: none; }
+.hin-index ul { margin: 0; padding: 0; list-style: none; }
+.hin-index li a { display: flex; align-items: baseline; gap: 8px; min-height: 44px; padding-block: 10px; color: var(--hin-ink); text-decoration: none; }
+.hin-index li a::after { content: ""; order: 1; flex: 1; min-width: 12px; border-bottom: 1px dotted var(--hin-rule-2); }
+.hin-index__n { order: 2; color: var(--hin-muted); font-variant-numeric: tabular-nums; }
+.hin-index li a:hover { text-decoration: underline; }
+.hin-tiles-sm { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.hin-tiles-sm a { display: flex; align-items: center; min-height: 56px; padding: 8px 12px; border: 1px solid var(--hin-rule-2); border-radius: var(--hin-radius); background: var(--hin-card); color: var(--hin-ink); font-weight: 600; text-decoration: none; overflow-wrap: anywhere; }
+@media (min-width: 720px) {
+  .hin-index { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hin-tiles-sm { display: none; }
+}
+@media (min-width: 1024px) { .hin-index { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* ---- hours ---- */
+.hin-hours { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.hin-hours caption { padding-bottom: 8px; text-align: start; }
+.hin-hours th, .hin-hours td { padding: 8px 0; border-bottom: 1px solid var(--hin-rule); font-size: 15px; font-weight: 400; }
+.hin-hours th { text-align: start; }
+.hin-hours td { text-align: end; }
+.hin-hours__note { margin: 8px 0 0; color: var(--hin-muted); font-size: 14px; }
+
+/* ---- place page ---- */
+.hin-place__head { padding-block: 8px 16px; }
+.hin-place__head h1 { margin: 0 0 8px; font-size: 32px; line-height: 1.1; overflow-wrap: anywhere; }
+@media (min-width: 720px) { .hin-place__head h1 { font-size: 44px; } }
+.hin-place__sub { margin: 0 0 12px; color: var(--hin-muted); }
+.hin-place__sub a { color: var(--hin-ink); }
+.hin-place__status { width: max-content; max-width: 100%; margin: 0 0 12px; padding: 8px 12px; border-inline-start: 4px solid var(--hin-accent); background: var(--hin-accent-soft); font-weight: 600; }
+.hin-acts { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
+.hin-pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.hin-pills li { padding: 6px 12px; border: 1px solid var(--hin-rule-2); border-radius: var(--hin-radius); background: var(--hin-card); font-size: 14px; }
+.hin-place__rail { display: grid; gap: 16px; align-content: start; min-width: 0; padding: 18px; border: 1px solid var(--hin-rule-2); border-radius: var(--hin-radius); background: var(--hin-card); }
+.hin-place__rail p { margin: 0; overflow-wrap: anywhere; }
+.hin-place__rail a { color: var(--hin-ink); }
+.hin-share { padding-top: 8px; border-top: 1px solid var(--hin-rule); font-size: 14px; }
+@media (min-width: 1024px) { .hin-place .hin-detail__grid { grid-template-columns: minmax(0, 1fr) 350px; } }
+
+/* ---- category and area pages ---- */
+.hin-refpage .hin-wrap { padding-block: 8px 24px; }
+.hin-refpage h1 { margin: 24px 0 12px; font-size: 36px; line-height: 1.1; overflow-wrap: anywhere; }
+@media (min-width: 720px) { .hin-refpage h1 { font-size: 48px; } }
+.hin-refpage .hin-lede { max-width: 62ch; margin: 0 0 20px; font-size: 18px; line-height: 1.55; }
+.hin-chiprow { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 28px; padding: 0; list-style: none; }
+.hin-chiprow a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--hin-rule-2); border-radius: var(--hin-radius); background: var(--hin-card); color: var(--hin-ink); font-weight: 600; text-decoration: none; }
+.hin-chiprow a:hover { background: var(--hin-paper-2); }
+.hin-refpage .hin-sec h2 { margin: 28px 0 12px; font-size: 26px; }
+.hin-refpage .hin-empty { padding: 24px 0; color: var(--hin-muted); }
+
+/* ---- what + where search ---- */
+.hin-hero--place .hin-search--ww { display: grid; gap: 12px; max-width: 720px; }
+.hin-hero--place .hin-search--ww input[type="search"] { width: 100%; min-height: 48px; padding: 10px 12px; border: 1px solid var(--hin-rule-2); border-radius: var(--hin-radius); background: var(--hin-paper); color: var(--hin-ink); font: 400 16px/1.4 var(--hin-font); }
+.hin-hero--place .hin-search--ww .hin-btn { min-height: 48px; }
+@media (min-width: 720px) { .hin-hero--place .hin-search--ww { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) auto; align-items: end; } }
