@@ -80,9 +80,10 @@
 .kz-gate .kz-gate__alt { margin: 14px 0 0; font: 450 var(--kz-t15)/1.4 var(--kz-sans); }
 .kz-gate__alt a { color: var(--hm-text); font-weight: 600; text-decoration-color: var(--kz-primary); text-underline-offset: 3px; }
 /* picker: one form, radios and :has, no JS. Scoped to .kz-gate--picker, except .kz-field (the rail email field reuses it) */
-.kz-field { display: flex; min-inline-size: 0; border: 1px solid var(--kz-edge); background: var(--hm-bg); }
-.kz-field input { flex: 1; min-inline-size: 0; min-block-size: 46px; box-sizing: border-box; border: 0; padding: 0 14px; background: transparent; color: var(--hm-text); font: 400 var(--kz-t15) var(--kz-sans); }
-.kz-field:focus-within { outline: 2px solid var(--kz-primary); outline-offset: 2px; }
+.kz-field { display: flex; min-inline-size: 0; border: 1px solid var(--kz-edge); border-radius: var(--hm-radius-sm); background: var(--hm-bg); }
+.kz-field input { flex: 1; min-inline-size: 0; min-block-size: 40px; box-sizing: border-box; border: 0; padding: 0 12px; background: transparent; color: var(--hm-text); font: 400 var(--kz-t14) var(--kz-sans); }
+.kz-field input::placeholder { color: var(--kz-ink-3); opacity: 1; }
+.kz-field:focus-within { outline: 2px solid var(--kz-focus); outline-offset: 2px; }
 .kz-field input:focus { outline: 0; }
 .kz-gate--picker { text-align: start; }
 .kz-gate--picker h2 { margin-block-end: 18px; }
