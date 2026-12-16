@@ -11,7 +11,7 @@
 </div>
 <div class="om-entry__side">
 {{template "om-receipt" (dict "Heading" (t . "gift_examples") "Items" $a.gift_examples "Strings" .Strings)}}
-<div class="om-give">{{template "plugin/donations/donate_button" (dict "entry" $e "label" (t . "donate_to_this"))}}</div>
+<div class="om-give">{{template "plugin/donations/donate_button" (dict "entry" .EntityID "label" (t . "donate_to_this"))}}</div>
 </div>
 </div>
 {{$rel := call .Related 3}}{{if $rel}}<section class="om-more"><h2 class="om-more__h">{{t . "more_from" .Site.Name}}</h2>

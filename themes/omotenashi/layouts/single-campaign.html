@@ -10,9 +10,9 @@
 </div>
 <div class="om-entry__side">
 <section class="om-appeal" aria-labelledby="om-appeal-h"><h2 id="om-appeal-h" class="om-vh">{{if $e}}{{$e.Title}}{{end}}</h2>
-{{template "plugin/donations/progress" (dict "entry" $e)}}
+{{template "plugin/donations/progress" (dict "entry" .EntityID)}}
 {{if $a.goal_amount}}<p class="om-appeal__lag">{{t . "totals_lag"}}</p>{{end}}
-{{template "plugin/donations/donate_button" (dict "entry" $e "label" (t . "give_to_this_appeal"))}}</section>
+{{template "plugin/donations/donate_button" (dict "entry" .EntityID "label" (t . "give_to_this_appeal"))}}</section>
 </div>
 </div>
 </article>{{end}}
