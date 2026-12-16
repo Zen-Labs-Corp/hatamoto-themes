@@ -77,6 +77,20 @@ The theme calls no plugin function. It calls four partials, each with an empty f
 | `plugin/donations/donate_button` | donations: the give button on cause and campaign pages |
 | `plugin/share_buttons/links` | share-buttons: on campaign pages and the thank-you page |
 
+### Plugin markup the theme styles
+
+The donations plugin's class names are not fixed yet, so the theme styles by structure.
+Plugin authors can align to these hooks (`assets/css/omotenashi-plugins.css`):
+
+| Selector | Styles |
+| --- | --- |
+| `.om-appeal progress`, `dl`/`dt`/`dd`, `a` | progress bar, figures and the give link on campaign pages |
+| `.om-give a` | the give link on cause pages |
+| `.om-trust` | the footer trust line |
+| `main fieldset`, `legend`, `label` with a radio, `input`, `select`, `button[type=submit]` | forms: radio groups as ledger rows with an accent bar on the chosen row, 44 px targets |
+| `.om-share .share-buttons__list`, `.share-buttons__link` | share-buttons links |
+| `.hm-stats__number`, `.hm-stats__label` | the core stats section |
+
 The base layout carries the `plugin-head` and `plugin-body` slots (popups and others).
 
 ## Sections
