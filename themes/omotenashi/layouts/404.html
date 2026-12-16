@@ -2,5 +2,5 @@
 <p class="om-notfound__code om-mono" aria-hidden="true">404</p>
 <h1 class="om-phead__title">{{t . "not_found_title"}}</h1>
 <p class="om-phead__lede">{{t . "not_found_text"}}</p>
-<p class="om-story__actions"><a class="om-btn om-btn--accent" href="/">{{t . "back_home"}}</a>{{with .Site.HeaderCTA}}<a class="om-btn" href="{{cta .URL}}">{{.Label}}</a>{{else}}<a class="om-btn" href="{{cta (default "/donate" .Settings.header_cta_url)}}">{{default "Donate" .Settings.header_cta_label}}</a>{{end}}</p>
+<p class="om-story__actions"><a class="om-btn om-btn--accent" href="{{localeURL . "/"}}">{{t . "back_home"}}</a>{{with .Site.HeaderCTA}}<a class="om-btn" href="{{cta .URL}}">{{.Label}}</a>{{else}}<a class="om-btn" href="{{localeURL . (default "/donate" .Settings.header_cta_url)}}">{{default "Donate" .Settings.header_cta_label}}</a>{{end}}</p>
 </section>{{end}}

@@ -14,7 +14,7 @@
 {{with $a.commitment}}<dt>{{t $ "commitment"}}</dt><dd>{{.}}</dd>{{end}}
 {{with $a.checks}}<dt>{{t $ "checks"}}</dt><dd>{{t $ (printf "checks_%v" .)}}</dd>{{end}}
 </dl>
-{{with $e}}<p class="om-entry__apply"><a class="om-btn om-btn--accent" href="{{cta (printf "%s?role=%s" (default "/get-involved/apply" $.Settings.apply_url) .Slug)}}">{{t $ "apply"}}</a></p>{{end}}
+{{with $e}}<p class="om-entry__apply"><a class="om-btn om-btn--accent" href="{{localeURL $ (printf "%s?role=%s" (default "/get-involved/apply" $.Settings.apply_url) .Slug)}}">{{t $ "apply"}}</a></p>{{end}}
 </div>
 </div>
 {{with .Comments}}<section id="hm-comments" class="om-comments">
