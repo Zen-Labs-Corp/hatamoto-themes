@@ -40,6 +40,23 @@ Colours, fonts and corners follow **Theme > Colours and fonts**: paper is the ba
 colour, ink the text colour and accent the primary colour. Tints, lines and muted text are
 mixed from paper and ink, so any palette stays coherent.
 
+## Contrast
+
+Measured WCAG contrast ratios of the default palettes (text needs 4.5:1, control borders 3:1):
+
+| Pair | Light | Dark |
+| --- | --- | --- |
+| Ink on paper | 15.4 | 14.9 |
+| Muted text (68% ink) on paper | 5.7 | 7.3 |
+| Muted text on tint (7% ink) | 4.9 | 6.3 |
+| Text on accent fill | 5.7 (white on #B83A26) | 5.2 (paper on #D9644D) |
+| Link on paper (links are ink, underlined) | 15.4 | 14.9 |
+| Accent fill against paper | 5.1 | 5.2 |
+| Control border (55% ink) on paper | 3.8 | 4.5 |
+
+The accent is only ever a fill; it is not used as text colour. Rules and dividers (22% ink)
+are decoration, not a control border. In dark mode the text on the accent is the paper colour.
+
 ## The header button
 
 The header carries one action button. The theme prints it from `header_cta_label` and
