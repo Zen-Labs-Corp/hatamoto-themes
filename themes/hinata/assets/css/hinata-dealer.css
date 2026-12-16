@@ -147,6 +147,7 @@
 [data-hin-cars] .hm-section--listing_search .lst-results { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px 24px; margin: 0; padding: 0; list-style: none; }
 [data-hin-cars] .hm-section--listing_search .lst-card { position: relative; display: grid; align-content: start; gap: 8px; min-width: 0; }
 [data-hin-cars] .hm-section--listing_search .lst-card img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; background: var(--hin-paper-2); }
+[data-hin-cars] .hm-section--listing_search .lst-card:not(:has(img))::before { content: "Photo to come"; display: grid; place-items: center; aspect-ratio: 3 / 2; background: repeating-linear-gradient(135deg, var(--hin-paper-2) 0 10px, var(--hin-paper) 10px 20px); color: var(--hin-muted); font: 600 13px/1 var(--hin-font); }
 [data-hin-cars] .hm-section--listing_search .lst-price { position: absolute; inset-inline-end: 12px; top: 12px; margin: 0; padding: 8px 10px; background: var(--hin-accent); color: var(--hin-on-accent); font: 800 23px/1 var(--hin-font); font-stretch: 116%; font-variant-numeric: tabular-nums; }
 [data-hin-cars] .hm-section--listing_search .lst-name { color: var(--hin-ink); font: 650 18px/1.25 var(--hin-font); overflow-wrap: anywhere; }
 [data-hin-cars] .hm-section--listing_search .lst-place { margin: 0; color: var(--hin-muted); font-size: 14.5px; }
