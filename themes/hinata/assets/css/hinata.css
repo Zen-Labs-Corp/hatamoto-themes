@@ -1,0 +1,140 @@
+/* Hinata: tokens, global rules, header, footer and the restyle of the built-in
+   theme's hm-* sections. Component styles live in hinata-listing.css and
+   hinata-realty.css. The engine bundles base.css, then assets/css/*.css sorted,
+   so this file loads last: it must not repeat a selector those two files set.
+   Colour, type and corner tokens come from Theme > Colours and fonts. */
+
+@font-face { font-family: "Mona Sans"; src: url(../fonts/mona-sans/mona-sans-vf.woff2) format("woff2"); font-weight: 200 900; font-stretch: 75% 125%; font-display: swap; }
+@font-face { font-family: "Spectral"; src: url(../fonts/spectral/spectral-300.woff2) format("woff2"); font-weight: 300; font-style: normal; font-display: swap; }
+@font-face { font-family: "Spectral"; src: url(../fonts/spectral/spectral-300-italic.woff2) format("woff2"); font-weight: 300; font-style: italic; font-display: swap; }
+@font-face { font-family: "Spectral"; src: url(../fonts/spectral/spectral-400.woff2) format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Spectral"; src: url(../fonts/spectral/spectral-400-italic.woff2) format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Spectral"; src: url(../fonts/spectral/spectral-500.woff2) format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Spectral"; src: url(../fonts/spectral/spectral-600.woff2) format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
+
+:root {
+  /* ---- palette (light): paper, ink and one accent ---- */
+  --hm-primary: #1e4b3b;          /* the owner's primary colour replaces this */
+  --hm-bg: #f5f2ec;
+  --hm-text: #1d1c19;
+  --hin-paper: var(--hm-bg);
+  --hin-paper-2: #ebe6dc;
+  --hin-card: #fbf9f5;
+  --hin-ink: var(--hm-text);
+  --hin-ink-2: #57534b;
+  --hin-muted: #6b665c;
+  --hin-rule: #d6d0c4;
+  --hin-rule-2: #bdb6a8;
+  --hin-accent: var(--hm-primary);
+  --hin-on-accent: #f5f2ec;
+  --hin-accent-soft: #dfe8e1;
+  --hin-footer: #0c0c0b;
+  /* the built-in theme's names, so its sections follow paper and ink */
+  --hm-sumi: var(--hin-ink);
+  --hm-hai: var(--hin-ink-2);
+  --hm-label: var(--hin-muted);
+  --hm-hair: var(--hin-rule);
+  --hm-shiro: var(--hin-paper-2);
+  --hm-kasumi: var(--hin-paper-2);
+  --hm-shu: var(--hin-accent);
+
+  /* ---- type ---- */
+  --hm-font: "Mona Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --hm-font-heading: "Spectral", Georgia, "Times New Roman", serif;
+  --hm-font-mono: var(--hm-font);
+  --hin-font: var(--hm-font);
+  --hin-font-head: var(--hm-font-heading);
+
+  /* ---- shape and rhythm ---- */
+  --hm-radius-sm: 2px;
+  --hm-radius-md: 2px;
+  --hm-radius-lg: 2px;
+  --hin-radius: var(--hm-radius-sm);
+  --hm-container: 82.5rem;
+  --hin-pad: 20px;
+  --hin-section: 44px;
+}
+
+:root[data-theme="dark"] {
+  --hm-bg: #151513;
+  --hm-text: #efebe3;
+  --hin-paper-2: #1e1d1a;
+  --hin-card: #1b1a18;
+  --hin-ink-2: #c3bdb1;
+  --hin-muted: #a39d91;
+  --hin-rule: #34322d;
+  --hin-rule-2: #4a4740;
+  --hin-accent: color-mix(in srgb, var(--hm-primary) 35%, #8fc2a8);
+  --hin-on-accent: #10231b;
+  --hin-accent-soft: #233a30;
+  color-scheme: dark;
+}
+
+[data-hin-density="compact"] { --hin-section: 32px; }
+@media (min-width: 720px) { :root { --hin-pad: 32px; --hin-section: 64px; } [data-hin-density="compact"] { --hin-section: 44px; } }
+@media (min-width: 1280px) { :root { --hin-pad: 40px; } }
+
+/* ---- global ---- */
+body.hin-body { margin: 0; background: var(--hin-paper); color: var(--hin-ink); font-family: var(--hin-font); font-size: 16px; line-height: 1.55; font-variant-numeric: lining-nums tabular-nums; -webkit-font-smoothing: antialiased; }
+@media (min-width: 720px) { body.hin-body { font-size: 17px; } }
+.hin-body h1, .hin-body h2, .hin-body h3, .hin-body h4 { font-family: var(--hin-font-head); font-weight: 300; line-height: 1.12; letter-spacing: -.01em; color: var(--hin-ink); }
+.hin-body a { color: var(--hin-accent); text-underline-offset: .18em; }
+.hin-body :focus-visible { outline: 2px solid var(--hin-accent); outline-offset: 3px; }
+.hin-body img { max-width: 100%; height: auto; }
+.hm-section { padding-block: var(--hin-section); }
+
+.hin-wrap { width: min(100% - 2 * var(--hin-pad), var(--hm-container)); margin-inline: auto; }
+.hin-label { font: 600 12.5px/1.3 var(--hin-font); font-stretch: 112%; letter-spacing: .09em; text-transform: uppercase; color: var(--hin-muted); }
+.hin-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 20px; border: 1px solid var(--hin-ink); border-radius: var(--hin-radius); background: transparent; color: var(--hin-ink); font: 600 15px/1 var(--hin-font); text-decoration: none; cursor: pointer; }
+.hin-body .hin-btn { color: var(--hin-ink); }
+.hin-btn:hover { background: var(--hin-paper-2); }
+.hin-btn--primary, .hin-body .hin-btn--primary { background: var(--hin-accent); border-color: var(--hin-accent); color: var(--hin-on-accent); }
+.hin-btn--primary:hover { background: var(--hin-accent); filter: brightness(1.12); }
+
+/* restyle of the built-in sections */
+.hm-btn { border-radius: var(--hin-radius); }
+
+/* ---- header ---- */
+.hin-header { position: sticky; top: 0; z-index: 20; background: var(--hin-paper); border-bottom: 1px solid var(--hin-rule); }
+.hin-util { border-bottom: 1px solid var(--hin-rule); font-size: 13.5px; color: var(--hin-muted); }
+.hin-util__inner { display: flex; flex-wrap: wrap; gap: 4px 24px; min-height: 32px; align-items: center; }
+.hin-util a { color: var(--hin-ink-2); text-decoration: none; margin-inline-start: auto; }
+.hin-header__inner { display: flex; align-items: center; gap: 24px; min-height: 64px; }
+.hin-body .hin-brand { color: var(--hin-ink); text-decoration: none; font: 400 24px/1 var(--hin-font-head); letter-spacing: -.01em; }
+.hin-nav { display: none; gap: 4px 24px; margin-inline-start: auto; }
+.hin-body .hin-nav a { color: var(--hin-ink-2); text-decoration: none; font-size: 15px; padding-block: 6px; border-bottom: 1px solid transparent; }
+.hin-body .hin-nav a:hover, .hin-body .hin-nav a[aria-current] { color: var(--hin-ink); border-bottom-color: var(--hin-ink); }
+.hin-header__end { display: flex; align-items: center; gap: 12px; margin-inline-start: auto; }
+.hin-nav ~ .hin-header__end { margin-inline-start: 0; }
+.hin-mode { display: inline-grid; place-items: center; inline-size: 40px; block-size: 40px; border: 1px solid var(--hin-rule-2); border-radius: var(--hin-radius); background: none; color: var(--hin-ink); cursor: pointer; }
+.hin-mode[hidden] { display: none; }
+.hin-mode svg { inline-size: 18px; block-size: 18px; }
+.hin-sun, [data-theme="dark"] .hin-moon { display: none; }
+[data-theme="dark"] .hin-sun { display: block; }
+.hin-header__cta { min-height: 40px; }
+.hin-menu { position: relative; }
+.hin-menu__toggle { list-style: none; display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border: 1px solid var(--hin-rule-2); border-radius: var(--hin-radius); font-weight: 600; font-size: 15px; cursor: pointer; }
+.hin-menu__toggle::-webkit-details-marker { display: none; }
+.hin-menu__panel { position: absolute; inset-inline-end: 0; top: calc(100% + 8px); z-index: 30; display: grid; min-width: 220px; padding: 8px 16px; background: var(--hin-paper); border: 1px solid var(--hin-rule-2); }
+.hin-body .hin-menu__panel a { padding: 10px 0; color: var(--hin-ink); text-decoration: none; border-bottom: 1px solid var(--hin-rule); }
+.hin-body .hin-menu__panel a:last-child { border-bottom: 0; }
+@media (min-width: 1024px) {
+  .hin-nav { display: flex; }
+  .hin-menu { display: none; }
+}
+
+/* ---- footer ---- */
+.hin-footer { margin-block-start: var(--hin-section); padding-block: 48px 32px; background: var(--hin-footer); color: #b5afa3; font-size: 14.5px; }
+.hin-footer__top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 32px; }
+.hin-footer__brand { margin: 0; color: #efebe3; font: 400 24px/1.2 var(--hin-font-head); }
+.hin-footer__brand span { display: block; margin-top: 6px; color: #b5afa3; font: 400 14.5px/1.4 var(--hin-font); }
+.hin-footer__contact { font-style: normal; line-height: 1.6; }
+.hin-footer__nav { display: flex; flex-wrap: wrap; gap: 24px 48px; }
+.hin-footer__nav ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.hin-footer__title { margin: 0 0 8px; color: #efebe3; font-weight: 600; }
+.hin-body .hin-footer a { color: inherit; text-decoration: none; }
+.hin-body .hin-footer a:hover { color: #fff; text-decoration: underline; }
+.hin-social { display: flex; gap: 16px; list-style: none; padding: 0; margin: 32px 0 0; }
+.hin-footer__legal { margin: 32px 0 0; padding-top: 16px; border-top: 1px solid #34322d; font-size: 13px; }
