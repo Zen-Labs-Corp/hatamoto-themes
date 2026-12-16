@@ -1,0 +1,10 @@
+{{define "content"}}{{$e := .Entity}}{{$a := .Attrs}}{{$cur := default "£" .Settings.currency_symbol}}{{$title := .Page.Name}}{{with $e}}{{$title = .Title}}{{end}}{{$img := ""}}{{with $a.image}}{{$img = imgsrc .}}{{end}}{{if not $img}}{{with $e}}{{with .Image}}{{$img = imgsrc .}}{{end}}{{end}}{{end}}
+<article class="hin-area">
+{{with $img}}<figure class="hin-areahero"><img src="{{.}}" alt="{{$title}}" width="1600" height="640">{{with $a.summary}}<figcaption class="hin-areahero__cap">{{.}}</figcaption>{{end}}</figure>
+{{end}}<div class="hin-wrap hin-area__body">
+<h1>{{$title}}</h1>
+{{if not $img}}{{with $a.summary}}<p class="hin-lede">{{.}}</p>
+{{end}}{{end}}{{template "page-body" .}}
+{{$homes := ""}}{{if .EntityID}}{{$homes = query (dict "schema" "listing" "ref" "area" "ref_to" .EntityID "limit" 12)}}{{end}}{{with $homes}}{{with .Items}}<section class="hin-sec" aria-labelledby="hin-homes-h"><h2 id="hin-homes-h">Homes in {{$title}} now</h2>
+<div class="hin-grid">{{range .}}{{template "hin-listing-card" (dict "Item" . "Cur" $cur "Variant" $.Settings.listing_variant)}}{{end}}</div></section>
+{{end}}{{end}}</div></article>{{end}}

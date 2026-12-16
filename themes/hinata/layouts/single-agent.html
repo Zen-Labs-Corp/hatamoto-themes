@@ -1,0 +1,12 @@
+{{define "content"}}{{$e := .Entity}}{{$a := .Attrs}}{{$cur := default "£" .Settings.currency_symbol}}{{$title := .Page.Name}}{{with $e}}{{$title = .Title}}{{end}}{{$photo := ""}}{{with $a.photo}}{{$photo = imgsrc .}}{{end}}{{if not $photo}}{{with $e}}{{with .Image}}{{$photo = imgsrc .}}{{end}}{{end}}{{end}}
+<article class="hin-wrap hin-person"><header class="hin-person__hd">
+{{with $photo}}<img src="{{.}}" alt="{{$title}}" width="320" height="400">{{else}}<div class="hin-person__ph" role="img" aria-label="Portrait to come"><span>Portrait to come</span></div>{{end}}
+<div><h1>{{$title}}</h1>
+{{with $a.role}}<p class="hin-label">{{.}}</p>
+{{end}}{{with $a.bio}}<p class="hin-lede">{{.}}</p>
+{{end}}{{if or $a.languages $a.phone $a.email}}<dl class="hin-kv">{{with $a.languages}}<dt>Languages</dt><dd>{{join . ", "}}</dd>{{end}}{{with $a.phone}}<dt>Phone</dt><dd><a href="{{telHref .}}">{{.}}</a></dd>{{end}}{{with $a.email}}<dt>Email</dt><dd><a href="{{safeHref (printf "mailto:%s" .)}}">{{.}}</a></dd>{{end}}</dl>
+{{end}}</div></header>
+{{template "page-body" .}}
+{{$homes := ""}}{{if .EntityID}}{{$homes = query (dict "schema" "listing" "ref" "contact" "ref_to" .EntityID "limit" 12)}}{{end}}{{with $homes}}{{with .Items}}<section class="hin-sec" aria-labelledby="hin-homes-h"><h2 id="hin-homes-h">{{index (split $title " ") 0}}'s homes</h2>
+<div class="hin-grid">{{range .}}{{template "hin-listing-card" (dict "Item" . "Cur" $cur "Variant" $.Settings.listing_variant)}}{{end}}</div></section>
+{{end}}{{end}}</article>{{end}}
