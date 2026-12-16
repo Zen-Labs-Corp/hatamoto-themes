@@ -1,0 +1,16 @@
+{
+  "x-hm-section": {"title": "Story hero", "description": "The lead block of a page: a big headline with a short line and up to two buttons beside it, and a photo with a caption underneath", "example": {"headline": "Hot meals, warm homes, a neighbour at the door", "line": "Everything we do is run by volunteers and paid for by gifts.", "button_label": "Donate", "button_url": "/donate", "button2_label": "How your gift helps", "button2_url": "/causes"}},
+  "type": "object",
+  "required": ["headline"],
+  "properties": {
+    "headline": {"type": "string", "title": "Headline", "x-hm-field": "plaintext"},
+    "line": {"type": "string", "title": "Line beside the headline", "x-hm-field": "plaintext"},
+    "image": {"type": "string", "title": "Photo", "x-hm-field": "image"},
+    "image_alt": {"type": "string", "title": "Photo description", "x-hm-field": "plaintext"},
+    "caption": {"type": "string", "title": "Caption", "x-hm-field": "plaintext"},
+    "button_label": {"type": "string", "title": "Button text", "x-hm-field": "plaintext"},
+    "button_url": {"type": "string", "title": "Button link", "x-hm-field": "url"},
+    "button2_label": {"type": "string", "title": "Second button text", "x-hm-field": "plaintext"},
+    "button2_url": {"type": "string", "title": "Second button link", "x-hm-field": "url"}
+  }
+}
