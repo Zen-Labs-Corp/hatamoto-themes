@@ -14,7 +14,7 @@ const i = home.sections.findIndex((x) => x.type === 'hero');
 if (i < 0) throw new Error('dealer seed home has no hero section');
 const hero = home.sections[i].content;
 
-// Replace the home hero with the theme's vehicle search card, then featured cars.
+// Replace the home hero with the theme's vehicle search card; the seed's own featured sections stay as they are.
 home.sections.splice(
   i,
   1,
@@ -34,11 +34,6 @@ home.sections.splice(
         { label: 'Under £10,000', href: '/used-cars?max=10000' },
       ],
     },
-  },
-  {
-    id: 'featured-cars',
-    type: 'featured_entries',
-    content: { heading: 'Featured cars', schema: 'listing', attr: 'featured', limit: 3, linkUrl: '/used-cars', linkText: 'All used cars' },
   },
 );
 
