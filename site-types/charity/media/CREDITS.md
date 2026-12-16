@@ -17,3 +17,9 @@ not the volunteers or staff of the invented sample charity.
 | volunteers-sorting.jpg | 6995201 | not recorded | https://www.pexels.com/photo/6995201/ |
 | warm-homes.jpg | 12644994 | not recorded | https://www.pexels.com/photo/12644994/ |
 | winter-soup.jpg | 5820105 | not recorded | https://www.pexels.com/photo/5820105/ |
+
+## Other files
+
+| File | Source |
+|---|---|
+| impact-report-2025.pdf | generated for this repository (invented text), Apache-2.0 like the rest of the repository |
