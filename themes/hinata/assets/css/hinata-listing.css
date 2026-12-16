@@ -108,7 +108,8 @@
 .hin-seg input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
 .hin-seg span { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; font: 600 15px/1 var(--hin-font); }
 .hin-seg input:checked + span { background: var(--hin-ink); color: var(--hin-paper); }
-.hin-seg label:has(input:focus-visible) { outline: 2px solid var(--hin-accent); outline-offset: -4px; }
+.hin-seg label:has(input:focus-visible) { outline: 2px solid var(--hin-ink); outline-offset: -4px; }
+.hin-seg label:has(input:checked:focus-visible) { outline-color: var(--hin-paper); }
 @media (min-width: 1024px) { .hin-split__list .hin-rail { grid-template-columns: auto 1fr 1fr 1fr auto; align-items: end; } .hin-split__list .hin-rail__acts { grid-column: auto; } }
 @media (min-width: 720px) and (max-width: 1023px) { .hin-rail { grid-template-columns: 1fr 1fr; } .hin-rail__pair { grid-column: 1 / -1; } }
 
