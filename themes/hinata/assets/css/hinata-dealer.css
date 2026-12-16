@@ -27,10 +27,13 @@
 @media (min-width: 1024px) {
   .hin-ledger.hin-ledger--vehicle { grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); }
   .hin-ledger.hin-ledger--vehicle > div,
+  .hin-ledger.hin-ledger--vehicle > div:nth-child(even),
+  .hin-ledger.hin-ledger--vehicle > div:first-child,
   .hin-ledger.hin-ledger--vehicle > div:nth-child(3n),
   .hin-ledger.hin-ledger--vehicle > div:nth-last-child(-n+3):nth-child(3n+1),
   .hin-ledger.hin-ledger--vehicle > div:nth-last-child(-n+2):nth-child(3n+2),
   .hin-ledger.hin-ledger--vehicle > div:last-child { margin-inline-end: 16px; border-bottom: 0; border-inline-end: 1px solid var(--hin-rule); }
+  .hin-ledger.hin-ledger--vehicle dd { font-size: 19px; overflow-wrap: normal; }
   .hin-ledger.hin-ledger--vehicle > div:last-child { margin-inline-end: 0; border-inline-end: 0; }
 }
 .hin-facts.hin-facts--vehicle { margin: 0; padding: 0; border-top: 1px solid var(--hin-rule); border-bottom: 1px solid var(--hin-rule); font: 600 14px/1 var(--hin-font); font-variant-numeric: tabular-nums; }
@@ -89,3 +92,19 @@
 .hin-venq .hm-form__field--radio:has(input[name="time_window"]) .hm-form__check:has(input:focus-visible) { outline: 2px solid var(--hin-ink); outline-offset: 2px; }
 .hin-venq .hm-form__field--radio:has(input[name="time_window"]) input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
 .hin-venq .hm-form__field--radio:has(input[name="time_window"]) .hm-form__check { position: relative; }
+
+/* ---- car page ---- */
+.hin-vsub { margin: 0; color: var(--hin-ink-2); font-size: 18px; }
+.hin-pill { display: inline-block; justify-self: start; margin: 0; padding: 6px 12px; border: 1px solid var(--hin-ink); border-radius: 999px; font: 600 13px/1 var(--hin-font); letter-spacing: .04em; }
+.hin-pill--sold { background: var(--hin-ink); color: var(--hin-paper); }
+.hin-vbox { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center; justify-content: space-between; margin: 30px 0 0; padding: 16px 18px; border: 1px solid var(--hin-ink); background: var(--hin-card); }
+.hin-vbox p { margin: 0; }
+.hin-vdetail .hin-feats li::before { background: var(--hin-ink); }
+.hin-vdetail .hin-detail__main h2 { margin-top: 40px; }
+.hin-vdetail .hin-detail__main h2:first-child { margin-top: 0; }
+.hin-vdetail .hin-sec { grid-column: 1 / -1; }
+@media (max-width: 719px) {
+  .hin-vrail { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 14px; margin-inline: calc(var(--hin-pad) * -1); padding: 0 var(--hin-pad) 6px; }
+  .hin-vrail > * { flex: 0 0 82%; scroll-snap-align: start; }
+}
+.hin-vdetail .hin-ledger--vehicle { margin-bottom: 32px; }
