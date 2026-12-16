@@ -7,7 +7,7 @@
 {{with $a.skills}}<ul class="om-skills">{{range .}}<li>{{.}}</li>
 {{end}}</ul>{{end}}
 </div>
-<aside class="om-entry__side">
+<div class="om-entry__side">
 <dl class="om-spec">
 {{with $a.where}}<dt>{{t $ "where"}}</dt><dd>{{.}}</dd>{{end}}
 {{with $a.when}}<dt>{{t $ "when"}}</dt><dd>{{.}}</dd>{{end}}
@@ -15,6 +15,6 @@
 {{with $a.checks}}<dt>{{t $ "checks"}}</dt><dd>{{t $ (printf "checks_%v" .)}}</dd>{{end}}
 </dl>
 {{with $e}}<p class="om-entry__apply"><a class="om-btn om-btn--accent" href="{{cta (printf "%s?role=%s" (default "/get-involved/apply" $.Settings.apply_url) .Slug)}}">{{t $ "apply"}}</a></p>{{end}}
-</aside>
+</div>
 </div>
 </article>{{end}}

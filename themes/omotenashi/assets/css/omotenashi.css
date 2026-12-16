@@ -117,6 +117,9 @@
 .om-body .om-btn--accent { border-color: var(--hm-primary); background: var(--hm-primary); color: var(--om-on-accent); }
 .om-btn--accent:hover { background: var(--hm-primary); filter: brightness(.9); }
 .om-btn--ghost { background: transparent; }
+/* the built-in sections' buttons (cta, hero, ...) wear the same look */
+.om-body .hm-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px 22px; border: 2px solid var(--hm-primary); border-radius: var(--hm-radius-sm); background: var(--hm-primary); color: var(--om-on-accent); font: 700 var(--om-t-meta)/1.2 var(--hm-font); text-decoration: none; }
+.om-body .hm-btn--secondary { border-color: var(--hm-text); background: transparent; color: var(--hm-text); }
 
 /* mobile menu: <details>, no script */
 .om-menu { display: none; position: relative; }
@@ -165,9 +168,12 @@
   .om-brand { font-size: 20px; }
   .om-header__cta { padding-inline: 14px; }
   .om-mode { inline-size: 44px; }
-  .om-brand__name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-inline-size: 28vw; }
+  .om-brand__name { display: block; max-inline-size: 30vw; line-height: 1.1; overflow-wrap: anywhere; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* standalone links of the built-in sections: 44px targets */
+.om-body .hm-features__link { display: inline-flex; align-items: center; min-height: 44px; }

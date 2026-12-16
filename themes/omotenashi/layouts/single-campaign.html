@@ -8,11 +8,11 @@
 {{template "om-receipt" (dict "Heading" (t . "gift_examples") "Items" $a.gift_examples "Strings" .Strings)}}
 <div class="om-share">{{template "plugin/share_buttons/links" .}}</div>
 </div>
-<aside class="om-entry__side">
+<div class="om-entry__side">
 <section class="om-appeal" aria-labelledby="om-appeal-h"><h2 id="om-appeal-h" class="om-vh">{{if $e}}{{$e.Title}}{{end}}</h2>
 {{template "plugin/donations/progress" (dict "entry" $e)}}
 {{if $a.goal_amount}}<p class="om-appeal__lag">{{t . "totals_lag"}}</p>{{end}}
 {{template "plugin/donations/donate_button" (dict "entry" $e "label" (t . "give_to_this_appeal"))}}</section>
-</aside>
+</div>
 </div>
 </article>{{end}}

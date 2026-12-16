@@ -98,11 +98,12 @@ The base layout carries the `plugin-head` and `plugin-body` slots (popups and ot
 For `scripts/kit-theme-sections.txt` of the kits:
 
 ```
-omotenashi story_hero      headline, line, image, image_alt, caption, button_label, button_url, button2_label, button2_url
-omotenashi card_grid       heading, intro, schema, limit, link_label, link_url
-omotenashi donate_form     plugin section (donations); the theme styles it
-omotenashi designation_totals  plugin section (donations); the theme styles it
-omotenashi stats           core section: heading, stats[]
+# omotenashi 0.1: story_hero: headline,line,image,image_alt,caption,button_label,button_url,button2_label,button2_url; card_grid: heading,intro,schema,limit,link_label,link_url; stats (core): heading,stats[]; donate_form, designation_totals (donations plugin)
+omotenashi story_hero
+omotenashi card_grid
+omotenashi donate_form
+omotenashi designation_totals
+omotenashi stats
 ```
 
 ## Extending for another kit
