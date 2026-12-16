@@ -27,7 +27,7 @@ page keeps rendering.
 | --- | --- | --- |
 | Colour mode | `light` | what a first visit shows: `light`, `dark` or `auto` (follows the system); visitors can still switch |
 | Spacing | `comfortable` | `compact` tightens the space between sections |
-| Listing layout | `auto` | which facts a listing shows: `auto`, `home` or `vehicle`; `auto` picks `vehicle` when the entry has a make and a mileage, `home` when it has bedrooms, tenure, property type or energy rating |
+| Listing layout | `auto` | which facts a listing shows: `auto`, `home`, `vehicle` or `place`; `auto` picks `vehicle` when the entry has a make and a mileage, `home` when it has bedrooms, tenure, property type or energy rating, `place` when it has categories or a trading status. A site with categories also gets place-style category and area pages; set `home` or `vehicle` to keep those layouts everywhere |
 | Text on the accent colour | `light` | `dark` suits a bright accent such as yellow: text on accent fills, links and focus rings turn dark, and dark mode keeps the accent as set |
 | Currency symbol | `£` | printed before every price |
 | Enquiry form slug | `listing-enquiry` | the form the enquiry block asks the site to show |
@@ -52,6 +52,7 @@ that supports `ref` in templates (core v1.5.6 or later).
 | Section | Props |
 | --- | --- |
 | `search_hero` | `headline`, `lede`, `image`, `imageAlt`, `action`, `buyLabel`, `rentLabel`, `areaLabel`, `maxLabel`; with `variant` set to `vehicle` it is the car search card: `status`, `makeLabel`, `modelLabel`, `priceLabel`, `mileageLabel`, `submitLabel`, `chips` (`label`, `href`) |
+| `ref_index` | `heading`, `schema` (`category` or `area`), `counts` (show entry counts, default on), `linkText`, `linkUrl` |
 | `featured_entries` | `heading`, `schema` (default `listing`), `attr` (default `featured`), `limit`, `linkText`, `linkUrl` |
 | `valuation_band` | `heading`, `text`, `ctaLabel`, `ctaUrl` |
 | `reviews_band` | `score`, `count`, `source`, `quotes` (`text`, `name`) |
@@ -73,6 +74,12 @@ A kit that adds another listing type can reuse these. Each is a `define` in `par
 | `hin-listing-enquiry-vehicle` | the layout root (`listing-enquiry-vehicle.html`) |
 | `hin-listing-vehicle` | the layout root; the whole car page (`listing-vehicle.html`) |
 | `hin-search-hero-vehicle` | the `search_hero` section view (`search-hero-vehicle.html`) |
+| `hin-entry-row` | `dict "Item" <related item>`; one place as a row, with no rating (`entry-row.html`) |
+| `hin-hours` | `dict "Hours" <hours list> "Note" <hours note>`; the opening hours table, nothing without hours (`hours.html`) |
+| `hin-ref-index` | `dict "Schema" "category"\|"area" "Attr" <attribute> "Counts" <bool> "Base" <url base> "Limit" <number>`; the printed index (`ref-index.html`) |
+| `hin-ref-page` | `dict "Root" <layout root> "Attr" "categories"\|"area" "Schema" "category"\|"area"`; a category or area page (`ref-page.html`) |
+| `hin-listing-place` | the layout root; the whole place page (`listing-place.html`) |
+| `hin-search-hero-place` | the `search_hero` section view for `variant: place` (`search-hero-place.html`) |
 
 `hin-listing-facts` picks the facts block named by the variant: `listing-facts-<variant>.html`
 defines `hin-listing-facts-<variant>`. `auto` chooses `home` when the entry has bedrooms,
@@ -91,6 +98,8 @@ provides them shows them, and without one the space stays empty:
 - `credit_statement` in the footer, above the copyright line; it prints when the listings plugin
   provides the section and nothing otherwise
 
+The slots for a local business site are listed under [Local business sites](#local-business-sites).
+
 ## Dealer sites
 
 For a used car dealer:
@@ -107,6 +116,36 @@ Theme sections a dealer kit can use: `search_hero` (with `variant` set to `vehic
 `featured_entries`, `reviews_band` and `valuation_band` (for a part exchange teaser). Plugin and
 core sections the theme styles: `listing_search`, `payment_estimate`, `listing_alerts` and
 `contact_form` (the `listing-enquiry` form shows its kind choice as two tabs on a car page).
+
+## Local business sites
+
+For a local directory (cafes, trades, shops):
+
+- **Listing layout** `auto` is enough: a site with categories gets the place layout;
+- `search_hero` with `variant` set to `place` is a what and where search. It sends `q` (the
+  text) and `area` (the last segment of the area URL) to **Search results page**;
+- the `ref_index` section prints the category index: top level categories as headings, the next
+  level as links with the number of places (`counts`); it shows nothing when the site has none;
+- a category page and an area page show the intro, the sub-categories or sub-areas, and the places
+  that reference that category or area directly, as rows. "See all" goes to the search page;
+- the place page shows the name, trading status, Call, Website and Directions buttons, the opening
+  hours table, features, the map and the About text, with the reviews and claim slots below.
+
+Rows drawn by the theme show no rating: the plugin draws ratings.
+
+Plugin and core blocks the theme styles on a place site. The wrapper is styled; the markup is the
+plugin's:
+
+| Slot | What it is |
+| --- | --- |
+| `claim_badge` | the claim this business link on a place page |
+| `listing_reviews` | the reviews summary, list, owner reply and review form on a place page |
+| `listing_map` | the map on a place page |
+| `placed_entries` | sponsored places drawn as rows |
+| `latest_reviews` | the latest reviews list |
+| `contributor_dashboard` | sign in, the owner's places and the claim code |
+| `listing_submit` | the add your business form |
+| `placement_plans` | the advertise plans with a radio choice |
 
 ## The enquiry form
 

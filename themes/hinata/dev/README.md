@@ -44,3 +44,26 @@ node themes/hinata/dev/shoot-dealer.mjs http://127.0.0.1:<port> build/shots/hina
 ```
 
 Repeat with `--no-phone` on both the seed and the shoot script to check that the phone bar is absent.
+
+## Place variant
+
+The place page, category and area pages and the what and where search are checked on the
+`directory` site type. The plugin markup a bare dev site cannot print lives in
+`place-fixture.html`; `shoot-place.mjs` swaps it into the seed pages.
+
+- `place-seed.mjs`: writes `build/dev/hinata-place-seed.json` from `site-types/directory/seed.json`
+  (home hero replaced by the place `search_hero`, a Browse index and featured places, red accent).
+  `--home-variant` writes `build/dev/hinata-place-home-seed.json` with Listing layout set to
+  `home`: area pages must fall back to the realty layout.
+- `place-fixture.html`: the structure of the account, add a place, advertise, sponsored places,
+  latest reviews and place reviews blocks, with invented content. It is copied in shape: re-copy
+  it whenever the plugin markup changes.
+- `shoot-place.mjs`: light and dark shots at 1440 and 390 of every seed page and fixture, plus
+  scripts off; fails on console errors, wrong status, overflow, a missing or repeated h1, a place
+  with hours but no hours table, and a page without `data-hin-places`.
+
+```sh
+node themes/hinata/dev/place-seed.mjs
+DEV_SITE_SEED=build/dev/hinata-place-seed.json scripts/dev-site.sh directory themes/hinata --serve
+node themes/hinata/dev/shoot-place.mjs http://127.0.0.1:<port> build/shots/hinata-place-extra
+```
