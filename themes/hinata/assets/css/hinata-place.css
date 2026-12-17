@@ -210,3 +210,43 @@
   :root[data-hin-places]:not([data-hin-cars]) .lst-search.lst-split > .lst-map-slot { grid-column: 4; grid-row: 2 / span 10; position: sticky; top: 16px; margin: 0; }
   :root[data-hin-places]:not([data-hin-cars]) .lst-search.lst-split .lst-results.lst-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* ---- account, sign-in, claim (contributor_dashboard) ---- */
+:root[data-hin-places] { --hin-danger: #a1281d; }
+:root[data-hin-places][data-theme="dark"] { --hin-danger: #f19a8f; }
+:root[data-hin-places]:not([data-hin-cars]) .lst-dash { display: grid; gap: 20px; }
+:root[data-hin-places]:not([data-hin-cars]) .lst-dash > * { margin: 0; }
+:root[data-hin-places]:not([data-hin-cars]) .lst-dash :is(.lst-dash-signout, .lst-dash-signout-all, .lst-dash-delete) { max-width: none; padding: 0; border: 0; background: none; }
+:root[data-hin-places]:not([data-hin-cars]) .lst-dash :is(.lst-dash-signout, .lst-dash-signout-all) button { background: transparent; border-color: var(--hin-ink); color: var(--hin-ink); }
+:root[data-hin-places]:not([data-hin-cars]) .lst-dash :is(.lst-dash-signout, .lst-dash-signout-all) button:hover { background: var(--hin-paper-2); }
+:root[data-hin-places]:not([data-hin-cars]) .lst-dash .lst-dash-delete { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding-top: 20px; border-top: 1px solid var(--hin-rule); }
+:root[data-hin-places]:not([data-hin-cars]) .lst-dash .lst-dash-delete label { display: flex; align-items: center; gap: 8px; margin: 0; font-weight: 400; font-size: 15px; }
+:root[data-hin-places]:not([data-hin-cars]) .lst-dash .lst-dash-delete input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--hin-danger); }
+:root[data-hin-places]:not([data-hin-cars]) .lst-dash :is(.lst-dash-delete button, button[value="delete"]) { background: transparent; border-color: var(--hin-danger); color: var(--hin-danger); }
+:root[data-hin-places]:not([data-hin-cars]) .lst-dash :is(.lst-dash-delete button, button[value="delete"]):hover { background: var(--hin-danger); color: var(--hin-paper); }
+:root[data-hin-places]:not([data-hin-cars]) .lst-dash :is(button, input, select):focus-visible { outline: 2px solid var(--hin-ink); outline-offset: 2px; }
+:root[data-hin-places]:not([data-hin-cars]) .lst-dash-me { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+:root[data-hin-places]:not([data-hin-cars]) .lst-dash-message { padding: 12px 16px; border-inline-start: 4px solid var(--hin-accent); background: var(--hin-accent-soft); }
+:root[data-hin-places]:not([data-hin-cars]) .lst-dash-note { color: var(--hin-muted); font-size: 14px; }
+:root[data-hin-places]:not([data-hin-cars]) .lst-dash-title { margin: 0; }
+:root[data-hin-places]:not([data-hin-cars]) .lst-dash-list ul { margin: 0; padding: 0; list-style: none; }
+:root[data-hin-places]:not([data-hin-cars]) .lst-dash-item { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 12px; padding: 16px 0; border-bottom: 1px solid var(--hin-rule); }
+:root[data-hin-places]:not([data-hin-cars]) .lst-dash-item > a:first-child { color: var(--hin-ink); font-weight: 600; }
+:root[data-hin-places]:not([data-hin-cars]) .lst-dash-reviews { flex: 1 1 100%; display: grid; gap: 16px; }
+:root[data-hin-places]:not([data-hin-cars]) .lst-dash-reviews h3 { margin: 0; font-size: 16px; }
+:root[data-hin-places]:not([data-hin-cars]) .lst-dash-review-item { display: grid; gap: 8px; padding-top: 12px; border-top: 1px solid var(--hin-rule); }
+:root[data-hin-places]:not([data-hin-cars]) .lst-dash-review-item p { margin: 0; }
+:root[data-hin-places]:not([data-hin-cars]) .lst-dash-review-item details summary { display: inline-flex; align-items: center; min-height: 44px; color: var(--hin-ink-2); cursor: pointer; text-decoration: underline; }
+:root[data-hin-places]:not([data-hin-cars]) .lst-dash-state { padding: 2px 8px; border-radius: var(--hin-radius); background: var(--hin-accent-soft); font-size: 13px; font-weight: 600; }
+/* claim: each method a 44px row, the code a wide single field */
+:root[data-hin-places]:not([data-hin-cars]) .lst-dash-claim { display: grid; gap: 20px; }
+:root[data-hin-places]:not([data-hin-cars]) .lst-dash-claim > * { margin: 0; }
+:root[data-hin-places]:not([data-hin-cars]) .lst-dash-claim form { display: grid; gap: 12px; max-width: 40rem; }
+:root[data-hin-places]:not([data-hin-cars]) .lst-dash-claim form h3 { margin: 0; }
+:root[data-hin-places]:not([data-hin-cars]) .lst-dash-claim form > p { margin: 0; }
+:root[data-hin-places]:not([data-hin-cars]) .lst-dash-claim form label { display: grid; gap: 6px; }
+:root[data-hin-places]:not([data-hin-cars]) .lst-dash-claim label:has(> input[type="radio"]) { display: flex; align-items: flex-start; gap: 10px; min-height: 44px; margin: 0; padding: 10px 12px; border: 1px solid var(--hin-rule-2); border-radius: var(--hin-radius); font-weight: 400; font-size: 15px; }
+:root[data-hin-places]:not([data-hin-cars]) .lst-dash-claim label:has(> input[type="radio"]:checked) { border-color: var(--hin-ink); box-shadow: inset 0 0 0 1px var(--hin-ink); }
+:root[data-hin-places]:not([data-hin-cars]) .lst-dash-claim input[type="radio"] { width: 20px; height: 20px; margin: 0; accent-color: var(--hin-accent); }
+:root[data-hin-places]:not([data-hin-cars]) .lst-dash-claim input[name="code"] { max-width: 12ch; font-size: 22px; letter-spacing: .3em; text-align: center; }
+:root[data-hin-places]:not([data-hin-cars]) .lst-dash-done { padding: 12px 16px; border-inline-start: 4px solid var(--hin-accent); background: var(--hin-accent-soft); }
