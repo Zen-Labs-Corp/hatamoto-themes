@@ -25,12 +25,12 @@
 {{with $it.Excerpt}}<span class="hg-card__ex">{{.}}</span>{{end}}
 <span class="hg-card__by">{{template "hg-date" $it.PublishedAt}}</span>
 </a></li>{{end}}
-{{/* hg-row: a journal list row. dict "Item" . */}}
-{{define "hg-row"}}{{$it := .Item}}<li class="hg-row">
-<a class="hg-row__img" href="{{$it.URL}}" tabindex="-1" aria-hidden="true">{{template "hg-thumb" dict "Item" $it "Sizes" "96px"}}</a>
-<h3 class="hg-row__title"><a href="{{$it.URL}}">{{$it.Title}}</a></h3>
-{{with $it.Category}}{{template "hg-chip" dict "Label" . "Ghost" true}}{{else}}<span></span>{{end}}
-<span class="hg-label hg-row__date">{{template "hg-date" $it.PublishedAt}}</span>
+{{/* hg-row: a journal list row: photo, title, excerpt, topic and date, and an arrow. data-hg-t carries the topic for the home filters. dict "Item" . */}}
+{{define "hg-row"}}{{$it := .Item}}<li class="hg-row" data-hg-t="{{lower $it.Category}}">
+<a class="hg-row__img" href="{{$it.URL}}" tabindex="-1" aria-hidden="true">{{template "hg-thumb" dict "Item" $it "Sizes" "112px"}}</a>
+<div class="hg-row__main"><h3 class="hg-row__title"><a href="{{$it.URL}}">{{$it.Title}}</a></h3>{{with $it.Excerpt}}<p class="hg-row__ex">{{.}}</p>{{end}}
+<p class="hg-row__meta">{{with $it.Category}}{{template "hg-chip" dict "Label" . "Ghost" true}}{{end}}<span class="hg-label">{{template "hg-date" $it.PublishedAt}}</span></p></div>
+<span class="hg-row__go" aria-hidden="true">{{template "hg-icon" "arrow"}}</span>
 </li>{{end}}
 {{/* hg-grid-card: a grid card (image, chip and date, title, excerpt). dict "Item" . */}}
 {{define "hg-grid-card"}}{{$it := .Item}}<li class="hg-card hg-card--grid">

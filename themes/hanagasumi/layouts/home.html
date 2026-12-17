@@ -1,18 +1,11 @@
-{{define "content"}}{{$arch := default "/blog" .Settings.archive_url}}{{$r := query (dict "schema" "post" "limit" 12)}}{{$cats := terms "category" 50}}
+{{define "content"}}{{$r := query (dict "schema" "post" "limit" 12)}}{{$cats := terms "category" 50}}
 {{$rail := 0}}{{if .Settings.story_rail}}{{$rail = 6}}{{end}}
 {{template "hg-home-hero" dict "Root" . "R" $r "Cats" $cats}}
 {{template "hg-home-marquee" dict "Cats" $cats}}
 {{if .Settings.story_rail}}{{template "hg-home-rail" dict "R" $r "N" 6}}{{end}}
 {{template "hg-home-bento" dict "R" $r "From" $rail "Root" .}}
 {{template "hg-home-essay" dict "R" $r}}
-{{if gt $r.Total $rail}}<section class="hg-wrap hg-journal" aria-labelledby="hg-journal-h">
-<div class="hg-sech"><h2 id="hg-journal-h">From the journal</h2>
-{{if $cats}}<nav class="hg-chips" aria-label="Topics">{{template "hg-chip" dict "Label" "All" "URL" (cta $arch)}}{{range $cats}}{{template "hg-chip" dict "Label" .Name "URL" .URL "Ghost" true}}{{end}}</nav>{{end}}</div>
-<ul class="hg-list">{{range $i, $p := $r.Items}}{{if ge $i $rail}}{{template "hg-row" dict "Item" $p}}{{end}}{{end}}</ul>
-<p class="hg-more"><a class="hg-btn hg-btn--line" href="{{cta $arch}}">All stories <span aria-hidden="true">&rarr;</span></a></p>
-</section>{{end}}
-{{if .Settings.show_newsletter}}<section class="hg-wrap hg-wrap--panel" aria-labelledby="hg-news-h"><div class="hg-panel">
-<div><h2 id="hg-news-h">Follow {{.Site.Name}}</h2><p>New stories, whenever they go up.</p></div>
-<div class="hg-panel__act">{{template "hg-subscribe" dict "Root" . "Class" "hg-btn hg-btn--primary"}}</div>
-</div></section>{{end}}
+{{template "hg-home-topics" dict "Cats" (terms "category" 5)}}
+{{template "hg-home-journal" dict "Root" . "Cats" $cats}}
+{{if .Settings.show_newsletter}}{{template "hg-home-news" dict "Root" . "R" $r}}{{end}}
 {{end}}

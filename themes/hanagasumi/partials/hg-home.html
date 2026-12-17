@@ -43,3 +43,31 @@
 <cite>From &ldquo;{{$e.Title}}&rdquo;</cite>
 <a class="hg-btn" href="{{$e.URL}}">Read the story {{template "hg-icon" "arrow"}}</a></div>
 </section>{{end}}{{end}}
+{{/* hg-home-topics: up to five category shelves, each with the newest story's photo in an arch. dict "Cats" terms */}}
+{{define "hg-home-topics"}}{{with .Cats}}<section class="hg-sec hg-shelves" aria-labelledby="hg-topics-h"><div class="hg-wrap">
+<div class="hg-sech"><div><span class="hg-label">04 / Topics</span><h2 id="hg-topics-h">Pick a <em>direction</em></h2></div><p>Every story sits on one of these shelves.</p></div>
+<div class="hg-topics">{{range .}}{{$p := query (dict "schema" "post" "term" (printf "category:%s" .Slug) "limit" 1)}}<a class="hg-topic" href="{{.URL}}"><span class="hg-ph">{{with $p.Items}}{{template "hg-thumb" dict "Item" (index . 0) "Sizes" "240px"}}{{end}}</span><span class="hg-topic__n"><b>{{.Name}}</b><span class="hg-label">{{.Count}} {{if eq .Count 1}}story{{else}}stories{{end}}</span></span></a>{{end}}</div>
+</div></section>{{end}}{{end}}
+{{/* hg-home-journal: the newest eight stories as a list with topic filters, beside an about box and the most read. dict "Root" . "Cats" terms */}}
+{{define "hg-home-journal"}}{{$root := .Root}}{{$arch := cta (default "/blog" $root.Settings.archive_url)}}{{$j := query (dict "schema" "post" "limit" 8)}}
+{{if $j.Items}}<section class="hg-sec hg-jsec" aria-labelledby="hg-journal-h"><div class="hg-wrap hg-journal">
+<div>
+<div class="hg-sech"><div><span class="hg-label">05 / Journal</span><h2 id="hg-journal-h">From the <em>journal</em></h2></div></div>
+{{if .Cats}}<nav class="hg-filters" aria-label="Topics" data-hg-filters>{{template "hg-chip" dict "Label" "All" "URL" $arch "Ghost" true}}{{range .Cats}}<a class="hg-chip hg-chip--ghost" href="{{.URL}}" data-hg-f="{{lower .Name}}">{{.Name}}</a>{{end}}</nav>{{end}}
+<ul class="hg-list">{{range $j.Items}}{{template "hg-row" dict "Item" .}}{{end}}</ul>
+<p class="hg-more"><a class="hg-btn hg-btn--line" href="{{$arch}}">Older stories {{template "hg-icon" "arrow"}}</a></p>
+</div>
+{{$about := ""}}{{range (query (dict "schema" "page" "limit" 50)).Items}}{{if hasSuffix .URL "/about"}}{{$about = .}}{{end}}{{end}}
+<aside class="hg-aside" aria-label="About and most read">
+<div class="hg-box hg-about"><span class="hg-ph">{{if $about}}{{if $about.Image}}{{template "hg-thumb" dict "Item" $about "Sizes" "340px"}}{{end}}{{end}}</span>
+<div class="hg-box__in"><span class="hg-label">About</span><h3>{{$root.Site.Name}}</h3>{{with default $about.Excerpt $root.Site.Tagline}}<p>{{.}}</p>{{end}}{{if $about}}<p><a class="hg-btn hg-btn--line" href="{{$about.URL}}">More about us {{template "hg-icon" "arrow"}}</a></p>{{end}}</div></div>
+{{with popular "post" 4 30}}<div class="hg-box hg-most"><div class="hg-box__in"><span class="hg-label">Most read</span><ol>{{range .}}<li><a href="{{.URL}}">{{.Title}}</a></li>{{end}}</ol></div></div>{{end}}
+</aside>
+</div></section>{{end}}{{end}}
+{{/* hg-home-news: the subscribe call over the last story photo, on a frosted panel. dict "Root" . "R" query */}}
+{{define "hg-home-news"}}{{$img := ""}}{{range .R.Items}}{{if .Image}}{{$img = .}}{{end}}{{end}}
+<section class="hg-wrap hg-newsec" aria-labelledby="hg-news-h"><div class="hg-news">
+{{if $img}}<img src="{{imgsrc $img.Image}}"{{with srcset $img.Image}} srcset="{{.}}" sizes="(max-width: 1360px) 100vw, 1320px"{{end}} alt="" aria-hidden="true" loading="lazy">{{end}}
+<div class="hg-news__panel"><div><span class="hg-label">Letters</span><h2 id="hg-news-h">New stories, <em>whenever</em> they go up.</h2><p>One note per story, with the photos we did not have room for.</p></div>
+<div class="hg-news__act">{{template "hg-subscribe" dict "Root" .Root "Class" "hg-btn"}}<a class="hg-news__rss" href="/feed.xml">Or follow along by RSS</a></div></div>
+</div></section>{{end}}
