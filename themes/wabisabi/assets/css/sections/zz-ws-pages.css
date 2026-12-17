@@ -8,8 +8,11 @@
 .hm-hero--centered:not(:has(.hm-hero__media)) .hm-hero__subheadline { max-width: 520px; margin-inline: auto; }
 
 /* ---- pricing: compare table in its own hairline panel ---- */
-.hm-pricing, .hm-pricing__matrix { min-width: 0; max-width: 100%; }
-.hm-pricing__matrix { position: relative; margin-top: var(--ws-s16); border: 1px solid var(--ws-line); border-radius: var(--ws-r-2xl); background: var(--ws-surface); overflow-x: auto; }
+.hm-pricing { min-width: 0; } /* keep hm-container's max-width: the tiers and table align with the page container */
+.hm-pricing__matrix { min-width: 0; max-width: 100%; }
+.hm-pricing__matrix { position: relative; margin-top: var(--ws-s16); border: 1px solid var(--ws-line); border-radius: var(--ws-r-2xl); overflow-x: auto;
+  /* edge shadows show that the table scrolls sideways */
+  background: linear-gradient(90deg, var(--ws-surface), transparent) 0 0 / 28px 100% no-repeat local, linear-gradient(270deg, var(--ws-surface), transparent) 100% 0 / 28px 100% no-repeat local, linear-gradient(90deg, var(--ws-line-strong), transparent) 0 0 / 10px 100% no-repeat scroll, linear-gradient(270deg, var(--ws-line-strong), transparent) 100% 0 / 10px 100% no-repeat scroll, var(--ws-surface); }
 .hm-pricing__matrix-heading { margin: 0; padding: var(--ws-s6) var(--ws-s6) var(--ws-s2); font-size: var(--ws-text-headline); letter-spacing: -.02em; font-weight: 600; }
 .hm-pricing__table { min-width: 34rem; font-size: 14px; }
 .hm-pricing__table th, .hm-pricing__table td { padding: 13px 14px; border-bottom: 1px solid var(--ws-line); color: var(--ws-ink-2); }
@@ -19,6 +22,12 @@
 .hm-pricing__table tbody th[scope="row"] { font-weight: 400; color: var(--ws-ink); }
 .hm-pricing__table tbody:last-child tr:last-child > * { border-bottom: 0; }
 .hm-pricing__group th { padding-block: 10px; background: var(--ws-sunk); font-family: var(--ws-mono); font-size: var(--ws-text-data); font-weight: 500; letter-spacing: .02em; text-transform: uppercase; color: var(--ws-ink-3); }
+@media (max-width: 599px) {
+  .hm-pricing__table { min-width: 0; font-size: 13px; }
+  .hm-pricing__table th, .hm-pricing__table td { padding: 11px 8px; }
+  .hm-pricing__table th:first-child, .hm-pricing__table td:first-child { padding-left: 14px; }
+  .hm-pricing__matrix-heading { padding-inline: 14px; }
+}
 .hm-pricing__mark--yes::before { content: "\2713"; color: var(--ws-primary-strong); font-weight: 600; }
 .hm-pricing__mark--no::before { content: "\2013"; color: var(--ws-quiet); font-weight: 400; }
 
