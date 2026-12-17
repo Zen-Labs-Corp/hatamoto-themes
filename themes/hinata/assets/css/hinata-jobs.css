@@ -61,16 +61,26 @@
 .hin-body .hin-jmeta a { color: var(--hin-muted); }
 .hin-jform { margin-top: 40px; scroll-margin-top: 112px; }
 .hin-jnotice { max-width: 66ch; margin: 0 0 16px; padding: 12px 16px; border: 1px solid var(--hin-rule-2); border-inline-start: 4px solid var(--hin-ink); border-radius: var(--hin-radius); background: var(--hin-card); font-size: 15px; overflow-wrap: anywhere; }
-.hin-jcard { display: none; border: 1.5px solid var(--hin-ink); border-radius: var(--hin-radius); background: var(--hin-card); }
+.hin-jrail { display: none; }
+.hin-jcard { border: 1.5px solid var(--hin-ink); border-radius: var(--hin-radius); background: var(--hin-card); }
 .hin-jcard__pay { margin: 0; padding: 18px 18px 0; font: 700 30px/1.1 var(--hin-font); letter-spacing: -.015em; font-variant-numeric: tabular-nums; }
 .hin-jcard__pay .hin-jpay__per { display: block; margin-top: 6px; }
 .hin-jcard__type { margin: 6px 0 0; padding-inline: 18px; color: var(--hin-ink-2); }
 .hin-jcard__acts { display: grid; margin: 0; padding: 18px; }
 .hin-jcard__foot { margin: 0; padding: 12px 18px; border-top: 1px solid var(--hin-rule); color: var(--hin-muted); font-size: 14px; }
 @media (min-width: 1024px) {
-  .hin-jcard { display: block; position: sticky; top: 112px; }
-  .hin-job .hin-detail__grid:not(:has(.hin-jcard)) { grid-template-columns: minmax(0, 1fr); }
+  .hin-jrail { display: grid; gap: 16px; align-content: start; position: sticky; top: 112px; }
+  .hin-job .hin-detail__grid:not(:has(.hin-jrail)) { grid-template-columns: minmax(0, 1fr); }
+  .hin-jhow { display: none; }
 }
+.hin-body .hin-jcard__h { margin: 14px 0 0; padding-inline: 18px; font: 650 17px/1.2 var(--hin-font); letter-spacing: -.01em; }
+.hin-jcard__foot a { overflow-wrap: anywhere; }
+.hin-jco-card { padding: 16px 18px; border: 1px solid var(--hin-rule-2); border-radius: var(--hin-radius); }
+.hin-jco-card__hd { display: flex; align-items: center; gap: 12px; }
+.hin-jco-card__n { margin: 0; min-width: 0; font: 650 17px/1.25 var(--hin-font); overflow-wrap: anywhere; }
+.hin-body .hin-jco-card__n a { color: var(--hin-ink); text-decoration: none; }
+.hin-body .hin-jco-card__n a:hover { text-decoration: underline; }
+.hin-jco-card__l { margin: 10px 0 0; color: var(--hin-ink-2); font-size: 15px; }
 .hin-job .hin-sec { padding-top: 8px; }
 .hin-job .hin-detail__main .hin-prose { padding: 0; border-top: 0; }
 .hin-job .hin-prose :is(h2, h3) { margin: 28px 0 10px; font: 650 22px/1.2 var(--hin-font); letter-spacing: -.01em; }
