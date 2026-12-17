@@ -19,3 +19,27 @@
 <div class="hg-petals" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></section>{{end}}
 {{/* hg-home-marquee: the topics as a scrolling outline-text strip (a second, hidden copy makes the loop seamless). dict "Cats" terms */}}
 {{define "hg-home-marquee"}}{{with .Cats}}<div class="hg-marq"><div class="hg-marq__track"><nav aria-label="Topics">{{range .}}<a href="{{.URL}}">{{.Name}}</a>{{end}}</nav><div aria-hidden="true">{{range .}}<a href="{{.URL}}" tabindex="-1">{{.Name}}</a>{{end}}</div></div></div>{{end}}{{end}}
+{{/* hg-home-rail: the newest stories in a sideways scrolling list with progress marks and (with script) arrows. dict "R" query "N" 6 */}}
+{{define "hg-home-rail"}}{{$n := .N}}<section class="hg-sec hg-rail" aria-labelledby="hg-latest-h">
+<div class="hg-wrap hg-sech"><div><span class="hg-label">01 / Latest</span><h2 id="hg-latest-h">Fresh off the <em>notebook</em></h2></div><p>The newest stories. Scroll sideways, or use the arrows.</p></div>
+{{if .R.Items}}<ul class="hg-track" tabindex="0" aria-label="Latest stories, scroll sideways" data-hg-track>{{range $i, $p := .R.Items}}{{if lt $i $n}}{{template "hg-card" dict "Item" $p "No" (add $i 1) "Lead" (eq $i 0)}}{{end}}{{end}}</ul>
+<div class="hg-wrap hg-rail__foot"><span class="hg-prog" aria-hidden="true" data-hg-progress>{{range $i, $p := .R.Items}}{{if lt $i $n}}<b{{if eq $i 0}} class="is-on"{{end}}></b>{{end}}{{end}}</span>
+<span class="hg-arrows"><button type="button" class="hg-iconbtn" data-hg-js hidden data-hg-prev aria-label="Previous stories">{{template "hg-icon" "prev"}}</button><button type="button" class="hg-iconbtn" data-hg-js hidden data-hg-next aria-label="Next stories">{{template "hg-icon" "next"}}</button></span></div>
+{{else}}<p class="hg-wrap hg-empty">No stories yet. Publish a post and it shows up here.</p>{{end}}
+</section>{{end}}
+{{/* hg-home-bento: four photo tiles and a count tile, starting at item From (so the rail's stories are not repeated). dict "R" query "From" 6 "Root" . */}}
+{{define "hg-home-bento"}}{{$from := .From}}{{$to := add .From 4}}{{$count := 0}}{{range $i, $p := .R.Items}}{{if and (ge $i $from) (lt $i $to)}}{{$count = add $count 1}}{{end}}{{end}}
+{{if $count}}<section class="hg-sec hg-season" aria-labelledby="hg-season-h"><div class="hg-wrap">
+<div class="hg-sech"><div><span class="hg-label">02 / This season</span><h2 id="hg-season-h">Long reads for <em>short days</em></h2></div><a class="hg-btn hg-btn--line" href="{{cta (default "/blog" .Root.Settings.archive_url)}}">All stories {{template "hg-icon" "arrow"}}</a></div>
+<div class="hg-bento">{{range $i, $p := .R.Items}}{{if and (ge $i $from) (lt $i $to)}}{{$k := sub $i $from}}
+<a class="hg-tile hg-t{{add $k 1}}" href="{{$p.URL}}"><span class="hg-ph">{{template "hg-thumb" dict "Item" $p "Sizes" "(max-width: 560px) 100vw, (max-width: 900px) 50vw, 640px"}}</span><span class="hg-tile__body">{{if or $p.Category $p.ReadingTime}}<span class="hg-chip">{{with $p.Category}}{{.}}{{end}}{{if and $p.Category $p.ReadingTime}} &middot; {{end}}{{with $p.ReadingTime}}{{.}} min{{end}}</span>{{end}}<h3>{{$p.Title}}</h3>{{if or (eq $k 0) (eq $k 3)}}{{with $p.Excerpt}}<span class="hg-tile__ex">{{.}}</span>{{end}}{{end}}</span></a>
+{{if eq $k 1}}<div class="hg-tile hg-tile--note"><b>{{$.R.Total}}</b><span>{{if eq $.R.Total 1}}story{{else}}stories{{end}} so far</span></div>{{end}}{{end}}{{end}}</div>
+</div></section>{{end}}{{end}}
+{{/* hg-home-essay: the newest story's excerpt as a full-width quote over its photo. dict "R" query */}}
+{{define "hg-home-essay"}}{{with .R.Items}}{{$e := index . 0}}<section class="hg-essay" aria-labelledby="hg-essay-h">
+{{with $e.Image}}<img src="{{imgsrc .}}"{{with srcset .}} srcset="{{.}}" sizes="100vw"{{end}} alt="" aria-hidden="true" data-hg-parallax loading="lazy">{{end}}
+<div class="hg-wrap hg-essay__in"><span class="hg-label">03 / From the journal</span>
+<blockquote id="hg-essay-h">{{default $e.Title $e.Excerpt}}</blockquote>
+<cite>From &ldquo;{{$e.Title}}&rdquo;</cite>
+<a class="hg-btn" href="{{$e.URL}}">Read the story {{template "hg-icon" "arrow"}}</a></div>
+</section>{{end}}{{end}}

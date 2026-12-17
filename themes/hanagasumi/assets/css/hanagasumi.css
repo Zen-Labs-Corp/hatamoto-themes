@@ -304,16 +304,11 @@ a:hover > .hg-ph img, .hg-ph:hover img { transform: scale(1.045); }
 .hg-footer__bottom { display: flex; justify-content: space-between; gap: 1rem; margin: 0; padding: 1.1rem .75rem 0; font: 400 var(--hg-fs-xs)/1.4 var(--hg-mono); color: var(--hg-muted); }
 .hg-footer__bottom a { color: inherit; }
 
-/* ---- home: split stage ---- */
-.hg-stage { padding-inline-start: max(1.75rem, calc((100vw - var(--hg-max)) / 2 + 1.75rem)); }
 .hg-chip i { inline-size: .375rem; block-size: .375rem; border-radius: 50%; background: currentColor; }
 .hg-rail { grid-row: 1; min-inline-size: 0; max-inline-size: 100%; }
-.hg-track { display: flex; align-items: flex-start; gap: 1.75rem; list-style: none; margin: 0; padding: 3rem 1.75rem 2.5rem 1.5rem; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: 1.5rem; scrollbar-width: thin; scrollbar-color: var(--hg-primary) transparent; }
-/* with script the prev/next buttons take over, so the bar goes; without it the bar is the mouse way to reach the later cards */
-[data-hg-js] .hg-track { scrollbar-width: none; }
-.hg-card { flex: 0 0 18.75rem; scroll-snap-align: start; display: flex; flex-direction: column; gap: .75rem; min-inline-size: 0; }
-.hg-card--lead { flex-basis: 23.75rem; }
-.hg-track > .hg-card:nth-child(even) { margin-block-start: 7.5rem; }
+.hg-card { display: flex; flex-direction: column; gap: .75rem; min-inline-size: 0; }
+.hg-card > a { display: flex; flex-direction: column; gap: .75rem; min-inline-size: 0; color: inherit; text-decoration: none; }
+.hg-card > a:hover .hg-card__title { color: var(--hg-primary-text); }
 .hg-card__meta { display: flex; justify-content: space-between; align-items: center; }
 .hg-card__img, .hg-row__img { display: block; position: relative; overflow: hidden; background: var(--hg-tint); }
 .hg-card__img { aspect-ratio: 4 / 5; border-radius: var(--hg-radius-lg); }
@@ -325,11 +320,7 @@ a:hover > .hg-ph img, .hg-ph:hover img { transform: scale(1.045); }
 .hg-card__title a:hover, .hg-row__title a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .hg-card__ex { margin: 0; font-size: var(--hg-fs-sm); color: var(--hg-muted); }
 .hg-card__by { display: flex; justify-content: space-between; gap: .75rem; margin: 0; font: 400 var(--hg-fs-xs)/1.2 var(--hg-mono); color: var(--hg-muted); }
-.hg-stage__foot { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; padding: 0 max(1.75rem, calc((100vw - var(--hg-max)) / 2 + 1.75rem)) 1.75rem 0; }
-.hg-progress { display: flex; align-items: center; gap: .375rem; }
-.hg-progress b { inline-size: 1.375rem; block-size: .375rem; border-radius: var(--hg-radius-pill); background: var(--hg-line); }
-.hg-progress b.is-on { inline-size: 2.75rem; background: var(--hg-primary); }
-.hg-arrows { display: flex; gap: .5rem; }
+/* ---- home lists (rail, bento and essay live in hg-home.css) ---- */
 .hg-empty { margin: 4rem 0; color: var(--hg-muted); }
 
 /* ---- home: journal list and newsletter panel ---- */
@@ -462,11 +453,6 @@ a:hover > .hg-ph img, .hg-ph:hover img { transform: scale(1.045); }
   .hg-footer__grid { grid-template-columns: 1fr 1fr; padding-block-start: 1.75rem; }
   .hg-footer__brand { grid-column: 1 / -1; }
   .hg-footer__bottom { flex-direction: column; gap: .5rem; }
-  .hg-stage { padding-inline: 0; }
-  .hg-track { padding: 1.5rem 1.125rem; scroll-padding-inline: 1.125rem; }
-  .hg-card, .hg-card--lead { flex-basis: 78vw; }
-  .hg-track > .hg-card:nth-child(even) { margin-block-start: 2.5rem; }
-  .hg-stage__foot { padding: 0 1.125rem 1.5rem; }
   .hg-wrap { padding: 3rem 1.125rem; }
   .hg-wrap--panel { padding-block-start: 0; }
   .hg-sech { flex-direction: column; align-items: flex-start; }
