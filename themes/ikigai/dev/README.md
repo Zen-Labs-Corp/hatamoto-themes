@@ -84,3 +84,28 @@ so the script writes both straight into the site's database (`phone` and
 `hatamoto_theme_settings`; the running site picks the change up within seconds.
 The database is found through `DATABASE_URL`, else the dev site under
 `/tmp/hm-theme-site.*` whose log shows the base port.
+
+## Salon seed
+
+`salon-seed.json` is `site-types/salon/seed.json` plus a business block (name,
+address, opening hours, GBP currency, so the footer hours and the price list
+have data) and a header button, `Book` pointing at `/appointments` (the source
+of the Book link for the fallback buttons and the phone Book bar). The Book
+entry is dropped from the header menu so it is not shown twice. Regenerate when
+`site-types/salon` changes:
+
+```sh
+jq '.business = {"name":"Linden Row","type":"HairSalon","phone":"07700 900123","email":"hello@example.com","currency":"GBP",
+      "address":{"street":"12 Linden Row","city":"Exampleton","postal_code":"EX1 2AB","country":"GB"},
+      "opening_hours":[{"days":["Tuesday","Wednesday","Thursday","Friday"],"opens":"09:00","closes":"19:00"},{"days":["Saturday"],"opens":"09:00","closes":"17:00"}]}
+    | .site.header_button = {"text":"Book","url":"/appointments"}
+    | .menus.header |= map(select(.label != "Book"))' site-types/salon/seed.json > themes/ikigai/dev/salon-seed.json
+```
+
+Run it (the theme's own `dev/seed.json` would otherwise replace the salon seed):
+
+```sh
+DEV_SITE_SEED=themes/ikigai/dev/salon-seed.json scripts/dev-site.sh salon themes/ikigai --serve
+```
+
+`salon-variants.json` holds the settings sets for `shoot-salon.mjs`.
