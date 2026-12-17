@@ -1,0 +1,21 @@
+{{/* Home sections: one define per section, all named hg-home-*. layouts/home.html calls them in order. */}}
+{{/* hg-home-hero: name, tagline, subscribe pill, stats, photo collage with the badge and the featured story. dict "Root" . "R" query "Cats" terms */}}
+{{define "hg-home-hero"}}{{$v := .Root}}{{$r := .R}}
+{{/* the site name in two lines: all but the last word, then the last word in the accent */}}
+{{$words := split (trim $v.Site.Name) " "}}{{$n := len $words}}{{$l1 := ""}}{{$l2 := ""}}{{range $i, $w := $words}}{{if lt $i (sub $n 1)}}{{$l1 = print $l1 " " $w}}{{else}}{{$l2 = $w}}{{end}}{{end}}{{$l1 = trim $l1}}{{if not (or $l1 $l2)}}{{$l2 = "Home"}}{{end}}
+{{$old := query (dict "schema" "post" "order" "published_at" "limit" 1)}}{{$since := ""}}{{with $old.Items}}{{with index . 0}}{{if not .PublishedAt.IsZero}}{{$since = formatDate .PublishedAt "2006"}}{{end}}{{end}}{{end}}
+<section class="hg-welcome" aria-labelledby="hg-home-title"><div class="hg-wrap hg-welcome__grid"><div class="hg-welcome__text">
+<p class="hg-welcome__meta">{{with $r.Total}}<span class="hg-chip"><i aria-hidden="true"></i>{{.}} {{if eq . 1}}story{{else}}stories{{end}}</span>{{end}}{{with $since}}<span class="hg-chip hg-chip--ghost">Since {{.}}</span>{{end}}</p>
+<h1 id="hg-home-title">{{with $l1}}<span>{{.}}</span>{{end}}<span class="hg-accent">{{$l2}}</span><span class="hg-kanji" aria-hidden="true">花霞</span></h1>
+{{with $v.Site.Tagline}}<p class="hg-welcome__tag">{{.}}</p>{{end}}
+{{if $v.Settings.show_newsletter}}<p class="hg-sub"><span>New stories, whenever they go up.</span>{{template "hg-subscribe" dict "Root" $v "Class" "hg-btn"}}</p>{{end}}
+<dl class="hg-stats"><div><dt>Stories</dt><dd>{{$r.Total}}</dd></div><div><dt>Topics</dt><dd>{{len .Cats}}</dd></div>{{with $since}}<div><dt>Since</dt><dd>{{.}}</dd></div>{{end}}</dl></div>
+{{with $r.Items}}{{$f := index . 0}}<div class="hg-collage">
+<div class="hg-badge" aria-hidden="true"><svg viewBox="0 0 116 116" focusable="false"><defs><path id="hg-badge-path" d="M58 58m-44 0a44 44 0 1 1 88 0a44 44 0 1 1-88 0"/></defs><text><textPath href="#hg-badge-path">{{$v.Site.Name}} &middot; {{$r.Total}} stories &middot; {{year}} &middot;</textPath></text></svg><b class="hg-petal"></b></div>
+<div class="hg-ph hg-collage__main">{{template "hg-thumb" dict "Item" $f "Sizes" "(max-width: 900px) 100vw, 640px" "Eager" true}}</div>
+{{if gt (len .) 1}}<div class="hg-ph hg-collage__small">{{template "hg-thumb" dict "Item" (index . 1) "Sizes" "260px"}}</div>{{end}}
+<a class="hg-feat" href="{{$f.URL}}"><span class="hg-feat__row"><span class="hg-label">Featured{{with $f.Category}} &middot; {{.}}{{end}}</span>{{with $f.ReadingTime}}<span class="hg-label">{{.}} min</span>{{end}}</span><h2>{{$f.Title}}</h2>{{with $f.Excerpt}}<span class="hg-feat__row"><span>{{.}}</span><span class="hg-feat__go">{{template "hg-icon" "arrow"}}</span></span>{{end}}</a>
+</div>{{end}}</div>
+<div class="hg-petals" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></section>{{end}}
+{{/* hg-home-marquee: the topics as a scrolling outline-text strip (a second, hidden copy makes the loop seamless). dict "Cats" terms */}}
+{{define "hg-home-marquee"}}{{with .Cats}}<div class="hg-marq"><div class="hg-marq__track"><nav aria-label="Topics">{{range .}}<a href="{{.URL}}">{{.Name}}</a>{{end}}</nav><div aria-hidden="true">{{range .}}<a href="{{.URL}}" tabindex="-1">{{.Name}}</a>{{end}}</div></div></div>{{end}}{{end}}
