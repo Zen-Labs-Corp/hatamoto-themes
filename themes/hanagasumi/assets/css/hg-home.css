@@ -88,7 +88,7 @@
 }
 
 /* ---- story rail: sideways scroll-snap list ---- */
-.hg-rail { position: relative; padding-block-end: 0; }
+.hg-rail { position: relative; }
 .hg-track { --hg-rp: max(var(--hg-gut), calc((100vw - var(--hg-wrap)) / 2 + var(--hg-gut))); display: flex; align-items: flex-start; gap: 1.5rem; margin: 0; padding: 0 var(--hg-gut) 1rem var(--hg-rp); list-style: none; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline-start: var(--hg-rp); scrollbar-width: thin; scrollbar-color: var(--hg-primary) transparent; }
 /* with script the arrows take over, so the bar goes; without it the bar is the mouse way to the later cards */
 [data-hg-js] .hg-track { scrollbar-width: none; }
