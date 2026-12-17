@@ -4,7 +4,7 @@
 <div class="ik-footer__brand"><a class="ik-brand" href="/" aria-label="{{.Site.Name}}, home">{{if .Site.LogoURL}}<img src="{{imgsrc .Site.LogoURL}}" alt="{{.Site.Name}}" height="32">{{else}}<span class="ik-brand__mark" aria-hidden="true"></span><span class="ik-brand__name">{{.Site.Name}}</span>{{end}}</a>
 {{with .Site.Tagline}}<p class="ik-footer__desc">{{.}}</p>
 {{end}}{{if and (not $own) (or $ph $em)}}<div class="ik-footer__contact"><h2 class="ik-footer__title">Contact</h2><ul>{{with $em}}<li><a href="{{safeHref (printf "mailto:%s" .)}}">{{.}}</a></li>{{end}}{{with $ph}}<li><a href="{{telHref .}}">{{.}}</a></li>{{end}}</ul></div>
-{{end}}</div>
+{{end}}{{if .Settings.footer_hours}}{{template "ik-footer-hours" .}}{{end}}</div>
 {{range $items}}{{if .Children}}<nav class="ik-footer__col" aria-label="{{.Label}}"><h2 class="ik-footer__title">{{.Label}}</h2><ul>{{range .Children}}<li>{{template "nav-link" dict "Item" . "Path" $.Path}}</li>{{end}}</ul></nav>
 {{end}}{{end}}{{if $loose}}<nav class="ik-footer__col ik-footer__col--links" aria-label="Footer"><h2 class="ik-footer__title">Links</h2><ul>{{range $items}}{{if not .Children}}<li>{{template "nav-link" dict "Item" . "Path" $.Path}}</li>{{end}}{{end}}</ul></nav>
 {{end}}{{if and $own (or $ph $em)}}<div class="ik-footer__col ik-footer__col--contact"><h2 class="ik-footer__title">Contact</h2><ul>{{with $em}}<li><a href="{{safeHref (printf "mailto:%s" .)}}">{{.}}</a></li>{{end}}{{with $ph}}<li><a href="{{telHref .}}">{{.}}</a></li>{{end}}</ul></div>
