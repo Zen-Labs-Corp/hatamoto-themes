@@ -87,17 +87,18 @@
   --hm-shadow-sm: var(--ws-shadow-sm); --hm-shadow-md: var(--ws-shadow-md); --hm-shadow-lg: var(--ws-shadow-lg);
 }
 
-/* Dark: values from the design; --hm-primary changes only while the owner has not set a primary. */
+/* Dark: values from the design. --hm-primary is never redefined here, so an owner-set primary survives;
+   the lighter dark-mode accent is derived from it (80% primary, 20% white: the design green for the default primary). */
 :root[data-theme="dark"] {
   --hm-bg: #0b0b0c;
   --hm-text: #f4f4f5;
-  --hm-primary: #2fb58f;
+  --ws-primary: color-mix(in srgb, var(--hm-primary) 80%, #fff);
   --ws-field-ink: var(--ws-ink);
-  --ws-primary-hover: color-mix(in srgb, var(--hm-primary) 85%, #fff);
-  --ws-primary-strong: var(--hm-primary);
-  --ws-primary-subtle: color-mix(in srgb, var(--hm-primary) 14%, #0b0b0c);
-  --ws-primary-soft: color-mix(in srgb, var(--hm-primary) 26%, #0b0b0c);
-  --ws-primary-mist: color-mix(in srgb, var(--hm-primary) 50%, #0b0b0c);
+  --ws-primary-hover: color-mix(in srgb, var(--ws-primary) 85%, #fff);
+  --ws-primary-strong: var(--ws-primary);
+  --ws-primary-subtle: color-mix(in srgb, var(--ws-primary) 14%, #0b0b0c);
+  --ws-primary-soft: color-mix(in srgb, var(--ws-primary) 26%, #0b0b0c);
+  --ws-primary-mist: color-mix(in srgb, var(--ws-primary) 50%, #0b0b0c);
   --ws-on-primary: #0b0b0c;
   --ws-surface: #121214; --ws-muted: #17171a; --ws-sunk: #0f0f11;
   --ws-ink-2: #a1a1aa; --ws-ink-3: #8b8b94; --ws-quiet: #62626b;
@@ -107,8 +108,8 @@
   --ws-field:
     radial-gradient(120% 90% at 15% 10%, var(--ws-primary-soft) 0, transparent 55%),
     radial-gradient(90% 80% at 85% 25%, var(--ws-primary-mist) 0, transparent 60%),
-    radial-gradient(110% 100% at 50% 110%, color-mix(in srgb, var(--hm-primary) 75%, #000) 0, transparent 65%),
-    linear-gradient(180deg, var(--ws-primary-subtle), color-mix(in srgb, var(--hm-primary) 30%, #0b0b0c));
+    radial-gradient(110% 100% at 50% 110%, color-mix(in srgb, var(--ws-primary) 75%, #000) 0, transparent 65%),
+    linear-gradient(180deg, var(--ws-primary-subtle), color-mix(in srgb, var(--ws-primary) 30%, #0b0b0c));
   color-scheme: dark;
 }
 
