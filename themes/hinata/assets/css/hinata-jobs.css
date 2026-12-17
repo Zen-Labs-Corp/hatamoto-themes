@@ -247,3 +247,6 @@
 .hin-stats dd { margin: 0; font: 650 24px/1.1 var(--hin-font); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 .hin-stats dt { order: 2; margin-top: 6px; color: var(--hin-muted); font-size: 14px; }
 .hin-company .hin-crumbs { padding-bottom: 0; }
+
+/* ---- heading font: the job board uses the sans heading style on every page, serif headings stay on other site types ---- */
+:root[data-hin-jobs] .hin-body :is(h1, h2, h3, h4) { font-family: var(--hin-font); font-weight: 650; letter-spacing: -.01em; }
