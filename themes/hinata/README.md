@@ -27,7 +27,7 @@ page keeps rendering.
 | --- | --- | --- |
 | Colour mode | `light` | what a first visit shows: `light`, `dark` or `auto` (follows the system); visitors can still switch |
 | Spacing | `comfortable` | `compact` tightens the space between sections |
-| Listing layout | `auto` | which facts a listing shows: `auto`, `home`, `vehicle` or `place`; `auto` picks `vehicle` when the entry has a make and a mileage, `home` when it has bedrooms, tenure, property type or energy rating, `place` when it has categories or a trading status. A site with categories also gets place-style category and area pages; set `home` or `vehicle` to keep those layouts everywhere |
+| Listing layout | `auto` | which facts a listing shows: `auto`, `home`, `vehicle`, `place` or `job`; `auto` picks `job` when the entry has an employment type, `vehicle` when the entry has a make and a mileage, `home` when it has bedrooms, tenure, property type or energy rating, `place` when it has categories or a trading status. A site with categories also gets place-style category and area pages; set `home` or `vehicle` to keep those layouts everywhere |
 | Text on the accent colour | `light` | `dark` suits a bright accent such as yellow: text on accent fills, links and focus rings turn dark, and dark mode keeps the accent as set |
 | Currency symbol | `£` | printed before every price |
 | Enquiry form slug | `listing-enquiry` | the form the enquiry block asks the site to show |
@@ -44,14 +44,14 @@ home needs (bedrooms, tenure, council tax, energy rating, floor plans). A vehicl
 that supports `ref` in templates (core v1.5.6 or later).
 
 **Layouts owned:** `base`, `archive-listing` (search results), `single-listing`,
-`archive-agent`, `single-agent`, `archive-area`, `single-area`, `404`. Everything else
+`archive-agent`, `single-agent`, `archive-area`, `single-area`, `archive-company`, `single-company`, `404`. Everything else
 (pages, posts, forms) comes from the built-in theme, restyled with paper and ink.
 
 **Sections:**
 
 | Section | Props |
 | --- | --- |
-| `search_hero` | `headline`, `lede`, `image`, `imageAlt`, `action`, `buyLabel`, `rentLabel`, `areaLabel`, `maxLabel`; with `variant` set to `vehicle` it is the car search card: `status`, `makeLabel`, `modelLabel`, `priceLabel`, `mileageLabel`, `submitLabel`, `chips` (`label`, `href`) |
+| `search_hero` | `headline`, `lede`, `image`, `imageAlt`, `action`, `buyLabel`, `rentLabel`, `areaLabel`, `maxLabel`; with `variant` set to `vehicle` it is the car search card: `status`, `makeLabel`, `modelLabel`, `priceLabel`, `mileageLabel`, `submitLabel`, `chips` (`label`, `href`); with `variant` set to `jobs` it is a job search: `qLabel`, `submitLabel`, `status` |
 | `ref_index` | `heading`, `schema` (`category` or `area`), `counts` (show entry counts, default on), `linkText`, `linkUrl` |
 | `featured_entries` | `heading`, `schema` (default `listing`), `attr` (default `featured`), `limit`, `linkText`, `linkUrl` |
 | `valuation_band` | `heading`, `text`, `ctaLabel`, `ctaUrl` |
@@ -80,6 +80,13 @@ A kit that adds another listing type can reuse these. Each is a `define` in `par
 | `hin-ref-page` | `dict "Root" <layout root> "Attr" "categories"\|"area" "Schema" "category"\|"area"`; a category or area page (`ref-page.html`) |
 | `hin-listing-place` | the layout root; the whole place page (`listing-place.html`) |
 | `hin-search-hero-place` | the `search_hero` section view for `variant: place` (`search-hero-place.html`) |
+| `hin-search-hero-jobs` | the `search_hero` section view for `variant: jobs` (`search-hero-jobs.html`) |
+| `hin-job-row` | `dict "Item" <related item> "Cur" <currency symbol> "Variant" <listing_variant>`; one job as a row (`job-row.html`) |
+| `hin-job-tile` | `dict "Name" <company name> "Logo" <image src or empty> "Size" "sm"\|"lg"`; the logo or an initials tile (`job-row.html`) |
+| `hin-job-salary` | `dict "A" <attrs>`; `£55k-£68k a year`, nothing without a minimum (`job-row.html`) |
+| `hin-job-ago` | `dict "T" <time>`; today, N days ago or the date (`job-row.html`) |
+| `hin-listing-job` | the layout root; the whole job page (`listing-job.html`) |
+| `hin-job-apply-bar` | `dict "Href" <apply url>`; the Apply bar fixed to the bottom on phones (`job-apply-bar.html`) |
 
 `hin-listing-facts` picks the facts block named by the variant: `listing-facts-<variant>.html`
 defines `hin-listing-facts-<variant>`. `auto` chooses `home` when the entry has bedrooms,
@@ -167,6 +174,35 @@ The theme calls no plugin function. It calls one plugin partial, with an empty f
 | --- | --- |
 | `plugin/listings/claim_badge` | listings: the claim link or "✓ Claimed" on a place page |
 
+## Job board sites
+
+For a job board (listings with an employment type, companies as their own type):
+
+- **Listing layout** `auto` is enough: a listing with an employment type gets the job layout and
+  the page carries `data-hin-jobs`. Set **Search results page** to `/jobs`, or whatever page holds
+  the search;
+- `search_hero` with `variant` set to `jobs` is a one box search; it sends `q` to **Search results
+  page**;
+- a job shows its salary with a hyphen (`£55k-£68k a year`), the type, the place and the age of the
+  posting. A company with no logo gets a tile with its initials;
+- **Apply:** a job with `apply_mode` set to `link` points Apply at `/p/listings/out/<id>`. Any other
+  open job points it at the form named by **Enquiry form slug** (default `listing-enquiry`), under a
+  line saying who gets the application and that it is kept for 180 days, linked to `/candidate-privacy`.
+  The Apply card shows on desktop and the bar on phones. A closed or filled job shows "This job is closed"
+  and no Apply;
+- on-site Apply needs the page to load the enquiry form; the kit or core provides this. An open job on a
+  page without the form shows a "How to apply" block instead: the company website when it has one, else a
+  line telling the candidate to contact the employer;
+- on a phone the filters of the search page are a two column grid of selects in a plain GET form, not a
+  sheet: they work without JavaScript;
+- company pages list the company's open jobs; `archive-company` is used when the site gives the
+  company type a page of its own.
+
+Plugin blocks the theme styles on a job board: `listing_search` (filter rail and rows),
+`contributor_dashboard` (jobs, applications with a stage control, sign in), `listing_submit`,
+`placement_plans` (package cards), `listing_alerts`. The wrapper is styled; the markup is the
+plugin's.
+
 ## The enquiry form
 
 The enquiry block shows the agent, Call and Email (on phones they sit in a bar at the
@@ -180,6 +216,16 @@ block offers Call and Email.
 
 Mona Sans and Spectral, both SIL Open Font License 1.1, self-hosted from
 `assets/fonts/` with their licence texts.
+
+## Sections
+
+For `scripts/kit-theme-sections.txt` of the kits:
+
+```
+# hinata 0.5: search_hero (variant jobs): headline,lede,image,imageAlt,action,qLabel,submitLabel,status; featured_entries: heading,schema,attr,limit,linkText,linkUrl; listing_search, listing_submit, placement_plans, contributor_dashboard, listing_alerts (listings plugin)
+hinata search_hero
+hinata featured_entries
+```
 
 ## Develop
 

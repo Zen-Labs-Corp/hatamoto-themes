@@ -1,0 +1,16 @@
+{{/* A company (job boards): tile or logo, about, size, website, location, and its open jobs. */}}
+{{define "content"}}{{$a := .Attrs}}{{$cur := default "£" .Settings.currency_symbol}}{{$title := .Page.Name}}{{with .Entity}}{{$title = .Title}}{{end}}{{$logo := ""}}{{with $a.logo}}{{with imgsrc .}}{{$logo = .}}{{end}}{{end}}
+{{$size := index (dict "s1_10" "1-10 people" "s11_50" "11-50 people" "s51_200" "51-200 people" "s201_1000" "201-1,000 people" "s1000_plus" "1,000+ people") (printf "%v" $a.size)}}
+{{$jobs := ""}}{{if .EntityID}}{{$jobs = query (dict "schema" "listing" "ref" "company" "ref_to" .EntityID "limit" 50)}}{{end}}{{$n := 0}}{{with $jobs}}{{range .Items}}{{if eq (printf "%v" (default "open" .Attrs.status)) "open"}}{{$n = add $n 1}}{{end}}{{end}}{{end}}
+<article class="hin-wrap hin-company">
+<nav class="hin-crumbs" aria-label="Breadcrumb"><a href="/companies">Companies</a> / <span aria-current="page">{{$title}}</span></nav>
+<header class="hin-jhd">{{template "hin-job-tile" dict "Name" $title "Logo" $logo "Size" "lg"}}
+<div class="hin-jhd__t"><h1>{{$title}}</h1></div></header>
+{{if or $size $n}}<dl class="hin-stats">{{with $size}}<div><dd>{{.}}</dd><dt>Size</dt></div>{{end}}{{if $n}}<div><dd>{{$n}}</dd><dt>Open jobs</dt></div>{{end}}</dl>
+{{end}}{{if or $a.website $a.location}}<dl class="hin-kv hin-company__kv">{{with $a.website}}<dt>Website</dt><dd><a href="{{safeHref .}}" rel="noopener">{{.}}</a></dd>{{end}}{{with $a.location}}<dt>Location</dt><dd>{{.}}</dd>{{end}}</dl>
+{{end}}{{with $a.about}}<div class="hin-prose"><p>{{.}}</p></div>
+{{end}}{{template "page-body" .}}
+<section class="hin-sec" aria-labelledby="hin-open-h"><h2 id="hin-open-h">Open jobs ({{$n}})</h2>
+{{if gt $n 0}}<div class="hin-rows">{{with $jobs}}{{range .Items}}{{if eq (printf "%v" (default "open" .Attrs.status)) "open"}}{{template "hin-job-row" (dict "Item" . "Cur" $cur "Variant" $.Settings.listing_variant)}}{{end}}{{end}}{{end}}</div>
+{{else}}<p class="hin-empty">No open jobs right now.</p>{{end}}</section>
+</article>{{end}}

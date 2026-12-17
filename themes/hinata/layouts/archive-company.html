@@ -1,0 +1,8 @@
+{{/* All companies (job boards): a tile, the name and the location. */}}
+{{define "content"}}{{$r := query (dict "schema" "company" "order" "name" "limit" 100)}}<section class="hin-wrap hin-company-list">
+<header class="hin-sec__head"><h1>{{default "Companies" .Page.Name}}</h1>
+{{with .Page.Description}}<p class="hin-lede">{{.}}</p>
+{{end}}</header>
+{{with $r.Items}}<ul class="hin-jcos">{{range .}}{{$logo := ""}}{{with .Attrs.logo}}{{with imgsrc .}}{{$logo = .}}{{end}}{{end}}
+<li class="hin-jco">{{template "hin-job-tile" dict "Name" .Title "Logo" $logo "Size" "sm"}}<span class="hin-jco__t"><a href="{{.URL}}">{{.Title}}</a>{{with .Attrs.location}}<span class="hin-jco__loc">{{.}}</span>{{end}}</span></li>{{end}}</ul>
+{{else}}<p class="hin-empty">{{t . "nothing_here_yet"}}</p>{{end}}</section>{{end}}

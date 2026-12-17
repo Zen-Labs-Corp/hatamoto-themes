@@ -38,4 +38,4 @@ None online. The model is a good high-street agent's window card: a photo, a pri
 - Search hero with Buy and Rent, listing cards, results with a filter rail and a map slot, listing page with gallery, ledger, agent card and enquiry, agent and area pages.
 - Everything works with JavaScript off.
 - Map and payment estimate are slots filled by a plugin; the theme only reserves the space.
-- Out of scope: directory, dealer and jobs variants.
+- Out of scope: directory, dealer and jobs variants. The jobs variant is checked with `dev/jobs-seed.mjs`, `dev/jobs-fixture.html` and `dev/shoot-jobs.mjs`.

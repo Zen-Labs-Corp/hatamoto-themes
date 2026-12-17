@@ -1,0 +1,53 @@
+{{/* dot: the layout root. The job page: header, ledger, body, benefits, Apply card (desktop), apply form block, similar jobs. Open jobs also print the phone Apply bar after the article. */}}
+{{define "hin-listing-job"}}{{$e := .Entity}}{{$a := .Attrs}}{{$title := .Page.Name}}{{with $e}}{{$title = .Title}}{{end}}{{$co := printf "%v" (default "" $a.company_name)}}{{$cref := ref $a.company}}{{$logo := ""}}{{with $cref}}{{if not $co}}{{$co = .Title}}{{end}}{{with .Attrs.logo}}{{with imgsrc .}}{{$logo = .}}{{end}}{{end}}{{end}}
+{{$open := eq (printf "%v" (default "open" $a.status)) "open"}}{{$feat := eq (printf "%v" $a.featured) "true"}}{{$arch := default "/jobs" .Settings.listing_archive_url}}{{if eq $arch "/properties"}}{{$arch = "/jobs"}}{{end}}
+{{$slug := default "listing-enquiry" .Settings.enquiry_form}}{{$form := (index .Forms $slug).Slug}}{{$link := eq (printf "%v" $a.apply_mode) "link"}}{{$href := ""}}{{if and $open .EntityID}}{{if $link}}{{if $a.apply_url}}{{$href = printf "/p/listings/out/%s" .EntityID}}{{end}}{{else if $form}}{{$href = "#hin-apply"}}{{end}}{{end}}
+{{$site := ""}}{{with $cref}}{{with .Attrs.website}}{{$site = printf "%v" .}}{{end}}{{end}}{{$type := index (dict "FULL_TIME" "Full-time" "PART_TIME" "Part-time" "CONTRACTOR" "Contract" "TEMPORARY" "Temporary" "INTERN" "Internship") (printf "%v" $a.employment_type)}}{{$wp := index (dict "remote" "Remote" "hybrid" "Hybrid" "on_site" "On site") (printf "%v" $a.workplace)}}
+<article class="hin-wrap hin-detail hin-job">
+<nav class="hin-crumbs" aria-label="Breadcrumb"><a href="{{$arch}}">Jobs</a> / <span aria-current="page">{{$title}}</span></nav>
+{{if not $open}}<p class="hin-jclosed" role="status">This job is closed</p>
+{{end}}{{if and $form (or .FormError .Submitted)}}<p class="hin-jclosed hin-jstatus" role="status">{{if .FormError}}Your application was not sent. <a href="#hin-apply">Check the form</a>{{else}}Your application was sent. <a href="#hin-apply">See the details</a>{{end}}</p>
+{{end}}<header class="hin-jhd">{{template "hin-job-tile" dict "Name" $co "Logo" $logo "Size" "lg"}}
+<div class="hin-jhd__t">{{if $feat}}<p class="hin-jflag">Featured</p>{{end}}<h1>{{$title}}</h1>
+{{if $co}}<p class="hin-jhd__co">{{with $cref}}<a href="{{.URL}}">{{$co}}</a>{{else}}{{$co}}{{end}}</p>{{end}}</div></header>
+<div class="hin-detail__grid"><div class="hin-detail__main">
+{{if or $a.salary_min $type $a.location $wp $a.seniority $a.valid_through}}<dl class="hin-ledger hin-ledger--job">
+{{if $a.salary_min}}<div><dt>Salary</dt><dd>{{template "hin-job-salary" dict "A" $a}}</dd></div>{{end}}
+{{with $type}}<div><dt>Type</dt><dd>{{.}}</dd></div>{{end}}
+{{if or $a.location $wp $a.remote_regions}}<div><dt>Where</dt><dd>{{$sep := false}}{{with $a.location}}{{.}}{{$sep = true}}{{end}}{{with $wp}}{{if $sep}}, {{end}}{{.}}{{$sep = true}}{{end}}{{range $a.remote_regions}}{{if $sep}}, {{end}}{{.}}{{$sep = true}}{{end}}</dd></div>{{end}}
+{{with index (dict "junior" "Junior" "mid" "Mid level" "senior" "Senior" "lead" "Lead") (printf "%v" $a.seniority)}}<div><dt>Level</dt><dd>{{.}}</dd></div>{{end}}
+{{with $a.valid_through}}<div><dt>Closes</dt><dd>{{formatDate . "2 January 2006"}}</dd></div>{{end}}
+</dl>
+{{end}}<h2>About the job</h2>
+{{with $a.body}}<div class="hin-prose">{{sanitisedHTML .}}</div>{{else}}{{template "page-body" .}}{{end}}
+{{with $a.benefits}}<h2>What you get</h2>
+<ul class="hin-feats hin-jfeats">{{range .}}<li>{{.}}</li>{{end}}</ul>
+{{end}}{{if eq (printf "%v" $a.visa_sponsorship) "true"}}<p class="hin-jvisa">Visa sponsorship is available.</p>
+{{end}}<p class="hin-jmeta">{{with $e}}{{if not .PublishedAt.IsZero}}Posted {{template "hin-job-ago" dict "T" .PublishedAt}}{{end}}{{end}}{{with $a.valid_through}} · closes {{formatDate . "2 January 2006"}}{{end}} · <a href="/report?entry={{.Path}}">Report this job</a></p>
+{{if and $open $form (not $link)}}<section class="hin-jform" id="hin-apply" aria-label="Apply for this job">
+<p class="hin-jnotice">Your application goes to {{if $co}}{{$co}}{{else}}the employer{{end}}. We keep it for 180 days. <a href="/candidate-privacy">How we handle applications</a></p>
+{{template "section-dispatch" dict "Type" "contact_form" "Content" (dict "form_slug" $slug "heading" "Apply for this job") "Page" (dict "Forms" .Forms "Path" .Path "Submitted" .Submitted "FormError" .FormError)}}
+</section>
+{{end}}{{if and $open (not $href)}}<section class="hin-jform hin-jhow" aria-labelledby="hin-how-h"><h2 id="hin-how-h">How to apply</h2>
+{{if $site}}<p class="hin-jnotice">Apply through {{if $co}}{{$co}}'s{{else}}the employer's{{end}} website: <a href="{{safeHref $site}}" rel="noopener">{{$site}}</a></p>{{else}}<p class="hin-jnotice">How to apply: contact the employer.</p>{{end}}</section>
+{{end}}</div>
+{{$ncj := 0}}{{with $cref}}{{if .ID}}{{range (query (dict "schema" "listing" "ref" "company" "ref_to" .ID "limit" 50)).Items}}{{if eq (printf "%v" (default "open" .Attrs.status)) "open"}}{{$ncj = add $ncj 1}}{{end}}{{end}}{{end}}{{end}}
+{{if or $href $co (and $open (not $href))}}<aside class="hin-jrail" aria-label="Apply and company">
+{{if $href}}<div class="hin-jcard">
+{{if $a.salary_min}}<p class="hin-jcard__pay">{{template "hin-job-salary" dict "A" $a}}</p>{{end}}
+{{with $type}}<p class="hin-jcard__type">{{.}}</p>{{end}}
+<p class="hin-jcard__acts"><a class="hin-btn hin-btn--primary" href="{{$href}}">Apply now</a></p>
+{{if $link}}<p class="hin-jcard__foot">You apply on {{if $co}}{{$co}}'s{{else}}the employer's{{end}} own site.</p>{{else}}<p class="hin-jcard__foot">Apply on this site with your CV. {{if $co}}{{$co}}{{else}}The employer{{end}} replies to you directly.</p>{{end}}
+</div>{{else if $open}}<div class="hin-jcard">
+{{if $a.salary_min}}<p class="hin-jcard__pay">{{template "hin-job-salary" dict "A" $a}}</p>{{end}}
+{{with $type}}<p class="hin-jcard__type">{{.}}</p>{{end}}
+<h2 class="hin-jcard__h">How to apply</h2>
+{{if $site}}<p class="hin-jcard__foot">Apply through {{if $co}}{{$co}}'s{{else}}the employer's{{end}} website: <a href="{{safeHref $site}}" rel="noopener">{{$site}}</a></p>{{else}}<p class="hin-jcard__foot">Contact the employer to apply.</p>{{end}}
+</div>{{end}}
+{{if $co}}<div class="hin-jco-card"><div class="hin-jco-card__hd">{{template "hin-job-tile" dict "Name" $co "Logo" $logo}}<p class="hin-jco-card__n">{{with $cref}}<a href="{{.URL}}">{{$co}}</a>{{else}}{{$co}}{{end}}</p></div>
+{{if or $site $ncj}}<p class="hin-jco-card__l">{{if $site}}<a href="{{safeHref $site}}" rel="noopener">Website</a>{{end}}{{if and $site $ncj}} · {{end}}{{if $ncj}}{{with $cref}}<a href="{{.URL}}">{{$ncj}} open job{{if ne $ncj 1}}s{{end}}</a>{{end}}{{end}}</p>{{end}}</div>{{end}}
+</aside>{{end}}</div>
+{{$sim := ""}}{{with $e}}{{if $a.category}}{{$sim = query (dict "schema" "listing" "attr" "category" "eq" $a.category "limit" 12)}}{{else}}{{$sim = query (dict "schema" "listing" "limit" 12)}}{{end}}{{end}}{{with $sim}}{{if .Items}}{{$cur := default "£" $.Settings.currency_symbol}}{{$n := 0}}{{range .Items}}{{if and (lt $n 4) (ne .URL $e.URL) (eq (printf "%v" (default "open" .Attrs.status)) "open")}}{{$n = add $n 1}}{{end}}{{end}}{{if gt $n 0}}<section class="hin-sec" aria-labelledby="hin-similar-h"><h2 id="hin-similar-h">Similar jobs</h2>
+<div class="hin-rows">{{$m := 0}}{{range .Items}}{{if and (lt $m 4) (ne .URL $e.URL) (eq (printf "%v" (default "open" .Attrs.status)) "open")}}{{$m = add $m 1}}{{template "hin-job-row" (dict "Item" . "Cur" $cur "Variant" $.Settings.listing_variant)}}{{end}}{{end}}</div></section>
+{{end}}{{end}}{{end}}</article>
+{{if $href}}{{template "hin-job-apply-bar" dict "Href" $href}}{{end}}{{end}}

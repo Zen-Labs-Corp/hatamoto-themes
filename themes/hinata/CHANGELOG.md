@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.5.0
+
+Job boards: job rows, a job page with an Apply bar, company pages and the employer blocks. Realty, directory and dealer sites look the same as before.
+
+- Listings with an employment type, or Listing layout set to Job, show as rows: a company logo or an initials tile, title, company and place, workplace and type, salary (`£55k-£68k a year`) and how long ago it was posted. Featured jobs carry a bar and a "Featured" label.
+- The job page has the salary, type, place, level and closing date in a ledger, the description and benefits, an Apply card on desktop and a bar fixed to the bottom on phones. Jobs that apply by link go to the plugin's outbound route; jobs that apply on the site go to the application form, under a note on who receives it and how long it is kept. A closed or filled job says so, drops every Apply button and shows similar jobs.
+- Company pages (`single-company`, `archive-company`) show the logo or tile, size, website, location, the about text and the company's open jobs.
+- `search_hero` has a Jobs search type: one labelled search box that sends `q` to the jobs page.
+- The listings plugin's search page gets a filter rail beside the results on desktop and a two column filter grid on a phone, with every result as a row.
+- The application form (the `listing-enquiry` form) has labelled fields, 44 px controls, a visible file type and size hint and a boxed error summary.
+- Employer account, applications with a stage control, post a job, package cards and job alerts are styled in the same density, light and dark.
+- Realty, directory and dealer sites are unchanged.
+
 ## 0.4.1
 
 Local business sites: the search page and the account pages the listings plugin prints now match the theme.
