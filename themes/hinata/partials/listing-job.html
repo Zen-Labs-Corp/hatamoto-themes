@@ -23,7 +23,7 @@
 {{with $a.benefits}}<h2>What you get</h2>
 <ul class="hin-feats hin-jfeats">{{range .}}<li>{{.}}</li>{{end}}</ul>
 {{end}}{{if eq (printf "%v" $a.visa_sponsorship) "true"}}<p class="hin-jvisa">Visa sponsorship is available.</p>
-{{end}}<p class="hin-jmeta">{{with $e}}{{if not .PublishedAt.IsZero}}Posted {{template "hin-job-ago" dict "T" .PublishedAt}}{{end}}{{end}}{{with $a.valid_through}} · closes {{formatDate . "2 January 2006"}}{{end}} · <a href="/report">Report this job</a></p>
+{{end}}<p class="hin-jmeta">{{with $e}}{{if not .PublishedAt.IsZero}}Posted {{template "hin-job-ago" dict "T" .PublishedAt}}{{end}}{{end}}{{with $a.valid_through}} · closes {{formatDate . "2 January 2006"}}{{end}} · <a href="/report?entry={{.Path}}">Report this job</a></p>
 {{if and $open $form (not $link)}}<section class="hin-jform" id="hin-apply" aria-label="Apply for this job">
 <p class="hin-jnotice">Your application goes to {{if $co}}{{$co}}{{else}}the employer{{end}}. We keep it for 180 days. <a href="/candidate-privacy">How we handle applications</a></p>
 {{template "section-dispatch" dict "Type" "contact_form" "Content" (dict "form_slug" $slug "heading" "Apply for this job") "Page" (dict "Forms" .Forms "Path" .Path "Submitted" .Submitted "FormError" .FormError)}}
