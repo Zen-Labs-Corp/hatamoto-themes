@@ -281,8 +281,8 @@
 
 /* ---- place page: message form for claimed places only ----
    The theme cannot read the claimed state; the plugin's badge (span.lst-claimed) is the gate. */
-:root[data-hin-places]:not([data-hin-cars]) .hin-place__msg { display: none; }
-:root[data-hin-places]:not([data-hin-cars]) .hin-place:has(.hin-slot--claim .lst-claimed) .hin-place__msg { display: grid; gap: 12px; padding-top: 16px; border-top: 1px solid var(--hin-rule-2); }
+.hin-place__msg { display: none; }
+.hin-place:has(.hin-slot--claim .lst-claimed) .hin-place__msg { display: grid; gap: 12px; padding-top: 16px; border-top: 1px solid var(--hin-rule-2); }
 :root[data-hin-places]:not([data-hin-cars]) .hin-place__msg :is(h2, .hm-section, .hm-container) { margin: 0; padding: 0; }
 :root[data-hin-places]:not([data-hin-cars]) .hin-place__msg form { display: grid; gap: 12px; }
 :root[data-hin-places]:not([data-hin-cars]) .hin-place__msg :is(input:not([type="checkbox"], [type="radio"]), textarea, select) { width: 100%; min-height: 44px; }
