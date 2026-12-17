@@ -1,0 +1,136 @@
+{
+ "owner": {
+  "email": "owner@example.com",
+  "name": "Rowan Ellis",
+  "password": "theme-dev-password"
+ },
+ "site": {
+  "name": "Plain Services Ltd",
+  "tagline": "An agency with a services type",
+  "colour": "#0ea5e9"
+ },
+ "schemas": [
+  {
+   "slug": "service",
+   "name": "Services",
+   "like": "post",
+   "settings": {
+    "url_pattern": "/services/{slug}",
+    "archive_path": "/services"
+   },
+   "schema": {
+    "type": "object",
+    "title": "Service",
+    "properties": {
+     "summary": {
+      "type": "string",
+      "title": "Summary",
+      "x-hm-field": "plaintext"
+     }
+    }
+   }
+  },
+  {
+   "slug": "team-member",
+   "name": "Team",
+   "like": "post",
+   "settings": {
+    "url_pattern": "/team/{slug}",
+    "archive_path": "/team"
+   },
+   "schema": {
+    "type": "object",
+    "title": "Team member",
+    "properties": {
+     "bio": {
+      "type": "string",
+      "title": "Bio",
+      "x-hm-field": "plaintext"
+     }
+    }
+   }
+  }
+ ],
+ "pages": [
+  {
+   "home": true,
+   "name": "Home",
+   "description": "An agency.",
+   "sections": [
+    {
+     "id": "hero",
+     "type": "hero",
+     "content": {
+      "headline": "We do services",
+      "layout": "stack"
+     }
+    }
+   ]
+  }
+ ],
+ "entries": {
+  "service": [
+   {
+    "name": "SEO audit",
+    "slug": "seo-audit",
+    "days_ago": 5,
+    "excerpt": "A full review of your search presence.",
+    "content": "<p>We review your search presence and list the fixes.</p>",
+    "attributes": {
+     "summary": "A full review."
+    }
+   },
+   {
+    "name": "Content plan",
+    "slug": "content-plan",
+    "days_ago": 9,
+    "excerpt": "Twelve months of topics.",
+    "content": "<p>A plan of topics for the year.</p>",
+    "attributes": {
+     "summary": "Twelve months."
+    }
+   }
+  ],
+  "team-member": [
+   {
+    "name": "Sam Hart",
+    "slug": "sam",
+    "days_ago": 3,
+    "excerpt": "Founder.",
+    "content": "<p>Sam runs the agency.</p>",
+    "attributes": {
+     "bio": "Founder."
+    }
+   }
+  ]
+ },
+ "menus": {
+  "header": [
+   {
+    "label": "Services",
+    "archive": "service"
+   },
+   {
+    "label": "Team",
+    "archive": "team-member"
+   }
+  ]
+ },
+ "shots": [
+  {
+   "path": "/"
+  },
+  {
+   "path": "/services"
+  },
+  {
+   "path": "/services/seo-audit"
+  },
+  {
+   "path": "/team"
+  },
+  {
+   "path": "/team/sam"
+  }
+ ]
+}

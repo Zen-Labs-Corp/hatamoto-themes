@@ -1,5 +1,5 @@
 {{define "content"}}{{$e := .Entity}}{{$a := .Attrs}}{{$title := .Page.Name}}{{$img := ""}}{{with $e}}{{$title = .Title}}{{$img = .Image}}{{end}}{{with $a.image}}{{$img = .}}{{end}}{{$cur := ""}}{{with .Business}}{{$cur = .Currency}}{{end}}{{$hero := false}}{{range .Blocks}}{{if eq .Type "hero"}}{{$hero = true}}{{end}}{{end}}
-{{if $hero}}{{template "page-body" .}}{{else}}
+{{if not (or $a.duration_minutes $a.price_from)}}{{if and .Entity (not (and .Blocks (or (not .Body) (eq .SchemaSlug "page"))))}}{{template "article" .}}{{else}}{{template "page-body" .}}{{end}}{{else if $hero}}{{template "page-body" .}}{{else}}
 <article class="ik-wrap ik-entity ik-entity--service">
 {{with $img}}{{with imgsrc .}}<div class="ik-entity__media"><img src="{{.}}" alt="" loading="eager" decoding="async"></div>{{end}}{{end}}
 <div class="ik-entity__main">

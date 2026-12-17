@@ -1,5 +1,10 @@
 {{define "content"}}{{$r := query (dict "schema" .SchemaSlug "limit" 100)}}
+{{$book := false}}{{range $r.Items}}{{if or .Attrs.role .Attrs.days_in}}{{$book = true}}{{end}}{{end}}
+{{if not $book}}{{template "ik-pagehead" dict "Title" .Page.Name "Eyebrow" (t . "archive") "Lede" .Page.Description "Crumb" true}}
+<div class="ik-wrap ik-listing{{if .Settings.blog_sidebar}} ik-withside{{end}}"><div class="ik-main">
+{{template "post-list" .}}
+</div>{{if .Settings.blog_sidebar}}{{template "ik-sidebar" .}}{{end}}</div>{{else}}
 {{template "ik-pagehead" dict "Title" .Page.Name "Lede" .Page.Description "Crumb" true}}
 <div class="ik-wrap ik-catalogue">{{template "section-dispatch" dict "Type" "team_grid" "Content" (dict)}}
 {{with $r.Items}}<div class="ik-catalogue__own"><ul class="ik-people">{{range sortBy . "order" "Title"}}{{template "ik-person-card" .}}{{end}}</ul></div>{{end}}
-</div>{{end}}
+</div>{{end}}{{end}}
