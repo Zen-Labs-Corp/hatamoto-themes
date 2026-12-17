@@ -7,8 +7,7 @@
 <h1>{{if $e}}{{$e.Title}}{{else}}{{.Page.Name}}{{end}}</h1>
 {{with $e}}{{with .Excerpt}}<p class="ita-lede">{{.}}</p>
 {{end}}{{end}}{{with $a.summary}}{{if not (and $e $e.Excerpt)}}<p class="ita-lede">{{.}}</p>
-{{end}}{{end}}<div class="ita-entry__actions">
-{{with $e}}{{template "section-dispatch" dict "Type" "book_button" "Content" (dict "entity" .Slug)}}{{if eq .Schema "space"}}{{template "section-dispatch" dict "Type" "enquire_button" "Content" (dict "entity" .Slug)}}{{end}}{{end}}</div>
+{{end}}{{end}}<div class="ita-entry__actions">{{with $e}}{{if eq .Schema "experience"}}{{$c := dict "label" "Book this"}}{{with $a.code}}{{$c = dict "label" "Book this" "exp" .}}{{end}}{{template "section-dispatch" dict "Type" "tb_book_button" "Content" $c}}{{else if eq .Schema "space"}}{{template "section-dispatch" dict "Type" "tb_enquire_button" "Content" (dict "space" .Slug)}}{{end}}{{end}}</div>
 </div>
 {{with $e}}{{with .Image}}{{with imgsrc .}}<figure class="ita-r32"><img src="{{.}}" alt="" loading="eager"></figure>
 {{end}}{{end}}{{end}}</div>
