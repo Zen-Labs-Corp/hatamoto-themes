@@ -152,8 +152,27 @@ const company = (want) => async (page, where) => {
 for (const s of seed.shots) if (s.path.startsWith('/companies/')) {
   checks[s.name] = company(/scarth/.test(s.path) ? { initials: 'S' } : { logo: true, min: 1 });
 }
+// Search results (fixture search): the filter rail sits left of the rows on desktop, filters stay reachable and a GET form on phones.
+checks['fx-search'] = async (page, where, w) => {
+  const r = await page.evaluate(() => {
+    const f = document.querySelector('.lst-search > .lst-form');
+    const c = document.querySelector('.lst-search .lst-card');
+    const fb = f && f.getBoundingClientRect();
+    const cb = c && c.getBoundingClientRect();
+    const sels = [...document.querySelectorAll('.lst-form select')].map((e) => e.getBoundingClientRect());
+    return { get: !!f && f.method === 'get', fl: fb && fb.left, fr: fb && fb.right, ft: fb && fb.top, cl: cb && cb.left, ct: cb && cb.top, sel: sels.every((b) => b.width > 0 && b.height >= 43.5), rows: document.querySelectorAll('.lst-search .lst-card').length };
+  });
+  if (!r.get) problems.push(`${where}: the filter form is not a GET form`);
+  if (!r.sel) problems.push(`${where}: a filter select is hidden or under 44 px`);
+  if (r.rows < 2) problems.push(`${where}: ${r.rows} result rows`);
+  if (w >= 1024 && !(r.fr <= r.cl + 1 && r.ct - r.ft < 400)) problems.push(`${where}: filter rail not left of the rows (form right ${r.fr}, card left ${r.cl})`);
+};
+// The jobs search hero on the home page: a labelled q field, GET to /jobs, no script needed.
 checks.home = async (page, where) => {
   await rowsOk(page, where, 1);
+  const hero = await page.evaluate(() => { const f = document.querySelector('.hin-hero--jobs form'); const i = f && f.querySelector('input[name="q"]'); return f ? { method: f.method, action: new URL(f.action).pathname, labelled: !!(i && i.labels && i.labels.length), btn: f.querySelector('button').getBoundingClientRect().height } : null; });
+  if (!hero) problems.push(`${where}: no jobs search hero`);
+  else if (hero.method !== 'get' || hero.action !== '/jobs' || !hero.labelled || hero.btn < 44) problems.push(`${where}: jobs search hero is ${JSON.stringify(hero)}`);
   // The company with no logo (Scarth and Co) gets an initials tile.
   const sc = await page.evaluate(() => { const r = [...document.querySelectorAll('.hin-jrow')].find((x) => /Scarth/.test(x.textContent)); return r ? r.querySelector('.hin-jtile').textContent.trim() : null; });
   if (sc !== 'S') problems.push(`${where}: Scarth and Co tile is ${JSON.stringify(sc)}, want "S"`);

@@ -112,3 +112,57 @@
 .hin-body .hin-jco__t a:hover { text-decoration: underline; }
 .hin-jco__loc { color: var(--hin-muted); font-size: 14px; }
 @media (min-width: 720px) { .hin-jcos { grid-template-columns: 1fr 1fr; column-gap: 32px; } }
+
+/* ---- jobs search hero ---- */
+.hin-hero--jobs .hin-search--jobs { display: grid; gap: 12px; max-width: 720px; }
+.hin-hero--jobs .hin-search--jobs input[type="search"] { width: 100%; min-height: 48px; padding: 10px 12px; border: 1px solid var(--hin-rule-2); border-radius: var(--hin-radius); background: var(--hin-paper); color: var(--hin-ink); font: 400 16px/1.4 var(--hin-font); }
+.hin-hero--jobs .hin-search--jobs .hin-btn { min-height: 48px; }
+.hin-hero--jobs .hin-hero__status { margin: 12px 0 0; color: var(--hin-ink-2); font-size: 15px; }
+@media (min-width: 720px) { .hin-hero--jobs .hin-search--jobs { grid-template-columns: minmax(0, 1fr) auto; align-items: end; } }
+
+/* ---- results of the listings plugin's search, as job rows with a filter rail ----
+   The plugin prints a form, a count, an alert block, results and a pager; the theme cannot wrap them, so the
+   rail is a grid column and the cards are grid rows. Filters are plain selects in a GET form: no script. */
+:root[data-hin-jobs] .lst-search { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; width: min(100% - 2 * var(--hin-pad), var(--hm-container, 1320px)); margin-inline: auto; padding-block: 24px 48px; }
+:root[data-hin-jobs] .lst-search > * { min-width: 0; margin: 0; }
+:root[data-hin-jobs] .lst-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 14px; align-content: start; padding: 16px; border: 1px solid var(--hin-rule-2); border-radius: var(--hin-radius); background: var(--hin-card); }
+:root[data-hin-jobs] .lst-form > label { display: grid; gap: 6px; min-width: 0; font: 600 13px/1.3 var(--hin-font); }
+:root[data-hin-jobs] .lst-form > .lst-q, :root[data-hin-jobs] .lst-form > .lst-sort, :root[data-hin-jobs] .lst-form > button { grid-column: 1 / -1; }
+:root[data-hin-jobs] .lst-form > .lst-q { order: -1; }
+:root[data-hin-jobs] .lst-form :is(input:not([type="checkbox"], [type="radio"], [type="hidden"]), select) { box-sizing: border-box; width: 100%; min-width: 0; min-height: 44px; padding: 10px 12px; border: 1px solid var(--hin-rule-2); border-radius: var(--hin-radius); background: var(--hin-paper); color: var(--hin-ink); font: 400 16px/1.4 var(--hin-font); text-overflow: ellipsis; }
+:root[data-hin-jobs] .lst-form button[type="submit"] { min-height: 44px; padding: 0 24px; border: 1px solid var(--hin-accent); border-radius: var(--hin-radius); background: var(--hin-accent); color: var(--hin-on-accent); font: 600 16px/1 var(--hin-font); cursor: pointer; }
+:root[data-hin-jobs] .lst-form :focus-visible { outline: 2px solid var(--hin-ink); outline-offset: 2px; }
+:root[data-hin-jobs] .lst-count { font: 650 18px/1.2 var(--hin-font); font-variant-numeric: tabular-nums; }
+:root[data-hin-jobs] .lst-search .lst-alert { border: 0; background: transparent; }
+:root[data-hin-jobs] .lst-search .lst-alert > summary { display: inline-flex; align-items: center; min-height: 44px; padding: 0; color: var(--hin-accent-text, var(--hin-ink)); font-weight: 600; text-decoration: underline; cursor: pointer; }
+:root[data-hin-jobs] .lst-search .lst-alert[open] { padding: 0; border: 1px solid var(--hin-rule-2); border-radius: var(--hin-radius); background: var(--hin-card); }
+:root[data-hin-jobs] .lst-search .lst-alert[open] > summary { padding: 0 16px; }
+:root[data-hin-jobs] .lst-search .lst-featured { display: grid; gap: 0; padding: 0; border: 0; background: transparent; }
+:root[data-hin-jobs] .lst-search .lst-featured-label { margin: 0 0 8px; color: var(--hin-ink); font: 600 12.5px/1.3 var(--hin-font); letter-spacing: .08em; text-transform: uppercase; }
+:root[data-hin-jobs] .lst-search .lst-results { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--hin-rule); }
+:root[data-hin-jobs] .lst-search .lst-card { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "name status" "place place" "price price"; gap: 4px 12px; align-items: start; min-width: 0; margin: 0; padding: 16px 4px; border: 0; border-bottom: 1px solid var(--hin-rule); border-radius: 0; }
+:root[data-hin-jobs] .lst-search .lst-card:hover { background: var(--hin-card); }
+:root[data-hin-jobs] .lst-search .lst-card > * { margin: 0; min-width: 0; }
+:root[data-hin-jobs] .lst-search .lst-card > img, :root[data-hin-jobs] .lst-search .lst-card::before { display: none; }
+:root[data-hin-jobs] .lst-search .lst-name { grid-area: name; color: var(--hin-ink); font: 650 17.5px/1.25 var(--hin-font); letter-spacing: -.01em; text-decoration: none; overflow-wrap: anywhere; }
+:root[data-hin-jobs] .lst-search .lst-name:hover { text-decoration: underline; }
+:root[data-hin-jobs] .lst-search .lst-name:focus-visible { outline: 2px solid var(--hin-ink); outline-offset: 2px; }
+:root[data-hin-jobs] .lst-search .lst-place { grid-area: place; color: var(--hin-ink-2); font-size: 15px; }
+:root[data-hin-jobs] .lst-search .lst-price { grid-area: price; color: var(--hin-ink); font: 680 16px/1.2 var(--hin-font); font-variant-numeric: tabular-nums; }
+:root[data-hin-jobs] .lst-search .lst-price:empty, :root[data-hin-jobs] .lst-search .lst-card > span:empty { display: none; }
+:root[data-hin-jobs] .lst-search .lst-card > [class^="lst-tone-"] { grid-area: status; justify-self: end; color: var(--hin-ink-2); font: 600 13px/1.4 var(--hin-font); }
+:root[data-hin-jobs] .lst-search .lst-card > [class^="lst-tone-"]::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-inline-end: 6px; border-radius: 50%; background: currentColor; }
+:root[data-hin-jobs] .lst-search .lst-card-placed { box-shadow: inset 4px 0 0 var(--hin-accent); padding-inline-start: 16px; }
+:root[data-hin-jobs] .lst-search .lst-pager { display: flex; flex-wrap: wrap; gap: 8px; }
+:root[data-hin-jobs] .lst-search .lst-pager :is(a, span) { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0 14px; border: 1px solid var(--hin-rule-2); border-radius: var(--hin-radius); color: var(--hin-ink); text-decoration: none; }
+:root[data-hin-jobs] .lst-search .lst-pager [aria-current="page"] { border-color: var(--hin-ink); background: var(--hin-ink); color: var(--hin-paper); }
+@media (min-width: 720px) {
+  :root[data-hin-jobs] .lst-search .lst-card { grid-template-columns: minmax(0, 1fr) 170px auto; grid-template-areas: "name price status" "place price status"; gap: 4px 16px; padding: 16px 12px; }
+  :root[data-hin-jobs] .lst-search .lst-price { justify-self: end; align-self: center; text-align: right; font-size: 17px; }
+  :root[data-hin-jobs] .lst-search .lst-card-placed { padding-inline-start: 16px; }
+}
+@media (min-width: 1024px) {
+  :root[data-hin-jobs] .lst-search { grid-template-columns: 250px minmax(0, 1fr); column-gap: 44px; align-items: start; }
+  :root[data-hin-jobs] .lst-search > * { grid-column: 2; }
+  :root[data-hin-jobs] .lst-search > .lst-form { grid-column: 1; grid-row: 1 / span 20; position: sticky; top: 112px; grid-template-columns: minmax(0, 1fr); }
+}
