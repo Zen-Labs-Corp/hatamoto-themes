@@ -36,6 +36,10 @@
 .ik-entity__media img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--hm-radius-sm); }
 .ik-entity__kicker { color: var(--ik-primary-ink); font-size: var(--ik-fs-sm); letter-spacing: .08em; text-transform: uppercase; margin: 0; }
 .ik-entity__lede { font-size: var(--ik-fs-lg); color: var(--ik-muted); }
+/* head block: the facts, day strip and Book button each get their own air before the copy */
+.ik-entity__main > .ik-days { margin-block: var(--ik-s2) 0; }
+.ik-entity__book { margin-block: var(--ik-s3); }
+.ik-entity__book:empty { display: none; }
 .ik-facts { list-style: none; margin: var(--ik-s2) 0; padding: .75rem 0; display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; border-block: 1px solid var(--ik-line); }
 .ik-entity:has(.ik-entity__book .sbk-menu__price) .ik-facts__price { display: none; }
 .ik-entity__book:has(.sbk-book-btn) .ik-book-fallback { display: none; }
