@@ -60,7 +60,7 @@
 {{$about := ""}}{{range (query (dict "schema" "page" "limit" 50)).Items}}{{if hasSuffix .URL "/about"}}{{$about = .}}{{end}}{{end}}
 <aside class="hg-aside" aria-label="About and most read">
 <div class="hg-box hg-about"><span class="hg-ph">{{if $about}}{{if $about.Image}}{{template "hg-thumb" dict "Item" $about "Sizes" "340px"}}{{end}}{{end}}</span>
-<div class="hg-box__in"><span class="hg-label">About</span><h3>{{$root.Site.Name}}</h3>{{with default $about.Excerpt $root.Site.Tagline}}<p>{{.}}</p>{{end}}{{if $about}}<p><a class="hg-btn hg-btn--line" href="{{$about.URL}}">More about us {{template "hg-icon" "arrow"}}</a></p>{{end}}</div></div>
+<div class="hg-box__in"><span class="hg-label">About</span><h3>{{$root.Site.Name}}</h3>{{$ex := $root.Site.Tagline}}{{if and (not $ex) $about}}{{$ex = $about.Excerpt}}{{end}}{{with $ex}}<p>{{.}}</p>{{end}}{{if $about}}<p><a class="hg-btn hg-btn--line" href="{{$about.URL}}">More about us {{template "hg-icon" "arrow"}}</a></p>{{end}}</div></div>
 {{with popular "post" 4 30}}<div class="hg-box hg-most"><div class="hg-box__in"><span class="hg-label">Most read</span><ol>{{range .}}<li><a href="{{.URL}}">{{.Title}}</a></li>{{end}}</ol></div></div>{{end}}
 </aside>
 </div></section>{{end}}{{end}}
