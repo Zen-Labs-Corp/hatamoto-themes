@@ -154,6 +154,7 @@ async function inspect(page) {
       h1: q('h1'),
       rows: q('.ik-pricelist__row'),
       people: q('.ik-person'),
+      days: Object.fromEntries([...document.querySelectorAll('.ik-person')].map((p) => [p.querySelector('.ik-person__name').textContent.trim(), [...p.querySelectorAll('.ik-days__d')].map((d, i) => (d.classList.contains('is-in') ? i : -1)).filter((i) => i >= 0).join('')])),
       keepReading: bad.some((e) => e.textContent.includes('Keep reading')),
       timeEls: bad.reduce((n, e) => n + e.querySelectorAll('time').length, 0),
       body: document.body.innerText,
@@ -202,6 +203,11 @@ try {
         if (d.timeEls) fail(where, `${d.timeEls} <time> inside .ik-entity/.ik-catalogue`);
         if (shot.name === 'services' && d.rows < 8) fail(where, `${d.rows} .ik-pricelist__row, want >= 8`);
         if (shot.name === 'team' && d.people !== 6) fail(where, `${d.people} .ik-person, want 6`);
+        if (shot.name === 'team') {
+          // Mon=0 .. Sun=6: lists, "X to Y" ranges and a range with a bracketed note
+          const want = { Priya: '1245', Mia: '123', Sam: '2345', Kit: '134', Elif: '2345', Jo: '145' };
+          for (const [who, lit] of Object.entries(want)) if (d.days[who] !== lit) fail(where, `${who} days strip lit "${d.days[who]}", want "${lit}"`);
+        }
         if (/template:|executing/.test(d.body)) fail(where, 'template error text in the page (plugin-absent run)');
         for (const c of await contrast(page, s.hero_image === 'backdrop' && shot.name === 'home')) {
           if (c.ratio < c.min) fail(where, `contrast ${c.sel} ${c.ratio.toFixed(2)} < ${c.min}`);
