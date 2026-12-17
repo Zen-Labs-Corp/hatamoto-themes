@@ -143,7 +143,7 @@
 }
 
 /* ---- closing cta: the green field ---- */
-.hm-cta--tinted { --ws-cta-ink: color-mix(in srgb, var(--ws-primary-strong) 22%, #000); position: relative; overflow: hidden; width: min(100% - 3rem, var(--hm-container) - 3rem); padding: clamp(48px, 8vw, 104px) var(--ws-s6); border: 0; border-radius: var(--ws-r-3xl); background: var(--ws-field); color: var(--ws-cta-ink); }
+.hm-cta--tinted { --ws-cta-ink: var(--ws-field-ink); position: relative; overflow: hidden; width: min(100% - 3rem, var(--hm-container) - 3rem); padding: clamp(48px, 8vw, 104px) var(--ws-s6); border: 0; border-radius: var(--ws-r-3xl); background: var(--ws-field); color: var(--ws-cta-ink); }
 .hm-cta--tinted::after { content: ""; position: absolute; inset: 0; background-image: radial-gradient(#ffffff2e 1px, transparent 1px); background-size: 6px 6px; mask-image: linear-gradient(0deg, #000, transparent 75%); pointer-events: none; }
 .hm-cta--tinted > * { position: relative; z-index: 1; }
 .hm-cta__headline { font-size: var(--ws-text-h2); line-height: 1.06; letter-spacing: var(--ws-track-tight); }
@@ -153,3 +153,7 @@
 .hm-cta__actions { margin-top: 28px; }
 .hm-cta--tinted .hm-btn { background: var(--ws-gray-950); color: var(--ws-gray-0); }
 .hm-cta--tinted .hm-btn:hover { background: var(--ws-gray-800); }
+
+/* dark: the field is dark, so the closing cta turns light-on-dark */
+:root[data-theme="dark"] .hm-cta--tinted .hm-btn { background: var(--ws-btn); color: var(--ws-btn-ink); }
+:root[data-theme="dark"] .hm-cta--tinted .hm-btn:hover { background: color-mix(in srgb, var(--ws-btn) 88%, #000); }

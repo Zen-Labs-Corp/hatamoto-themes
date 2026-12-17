@@ -67,6 +67,7 @@
   --ws-section: clamp(4rem, 9vw, 7rem);
 
   /* the green field behind product shots and the closing CTA */
+  --ws-field-ink: color-mix(in srgb, var(--ws-primary-strong) 22%, #000); /* text on the field */
   --ws-field:
     radial-gradient(120% 90% at 15% 10%, var(--ws-primary-soft) 0, transparent 55%),
     radial-gradient(90% 80% at 85% 25%, var(--ws-primary-mist) 0, transparent 60%),
@@ -86,12 +87,28 @@
   --hm-shadow-sm: var(--ws-shadow-sm); --hm-shadow-md: var(--ws-shadow-md); --hm-shadow-lg: var(--ws-shadow-lg);
 }
 
+/* Dark: values from the design; --hm-primary changes only while the owner has not set a primary. */
 :root[data-theme="dark"] {
-  --hm-bg: #0f1115;
-  --hm-text: #e8eaee;
-  --ws-muted: #9aa1ad;
-  --ws-line: #262a31;
-  --ws-surface: #161920;
+  --hm-bg: #0b0b0c;
+  --hm-text: #f4f4f5;
+  --hm-primary: #2fb58f;
+  --ws-field-ink: var(--ws-ink);
+  --ws-primary-hover: color-mix(in srgb, var(--hm-primary) 85%, #fff);
+  --ws-primary-strong: var(--hm-primary);
+  --ws-primary-subtle: color-mix(in srgb, var(--hm-primary) 14%, #0b0b0c);
+  --ws-primary-soft: color-mix(in srgb, var(--hm-primary) 26%, #0b0b0c);
+  --ws-primary-mist: color-mix(in srgb, var(--hm-primary) 50%, #0b0b0c);
+  --ws-on-primary: #0b0b0c;
+  --ws-surface: #121214; --ws-muted: #17171a; --ws-sunk: #0f0f11;
+  --ws-ink-2: #a1a1aa; --ws-ink-3: #8b8b94; --ws-quiet: #62626b;
+  --ws-line: #232326; --ws-line-strong: #2f2f33;
+  --ws-shadow-sm: 0 1px 2px #00000066; --ws-shadow-card: 0 1px 0 #ffffff08 inset, 0 1px 3px #00000066;
+  --ws-shadow-md: 0 2px 8px #00000066; --ws-shadow-lg: 0 24px 64px -24px #000000cc;
+  --ws-field:
+    radial-gradient(120% 90% at 15% 10%, var(--ws-primary-soft) 0, transparent 55%),
+    radial-gradient(90% 80% at 85% 25%, var(--ws-primary-mist) 0, transparent 60%),
+    radial-gradient(110% 100% at 50% 110%, color-mix(in srgb, var(--hm-primary) 75%, #000) 0, transparent 65%),
+    linear-gradient(180deg, var(--ws-primary-subtle), color-mix(in srgb, var(--hm-primary) 30%, #0b0b0c));
   color-scheme: dark;
 }
 
