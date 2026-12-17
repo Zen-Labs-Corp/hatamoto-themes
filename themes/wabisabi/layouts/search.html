@@ -1,0 +1,16 @@
+{{define "content"}}<div class="ws-blog">
+<header class="ws-page-head ws-wrap">
+<span class="ws-eyebrow">{{t . "search"}}</span>
+<h1>{{if .Query}}&ldquo;{{.Query}}&rdquo;{{else}}{{t . "search"}}{{end}}</h1>
+<form class="ws-searchform" role="search" action="/search" method="get">
+<label class="hm-visually-hidden" for="hm-ws-q">{{t . "search_site_label"}}</label>
+<input id="hm-ws-q" type="search" name="q" value="{{.Query}}" placeholder="Search posts and pages" autocomplete="off">
+{{with .SearchType}}<input type="hidden" name="type" value="{{.}}">{{end}}
+<button class="ws-btn ws-btn--dark" type="submit">{{t . "search"}}</button>
+</form>
+{{if .Query}}{{with .Pagination}}<p role="status">{{.Total}} {{if eq .Total 1}}result{{else}}results{{end}}</p>{{end}}{{end}}
+</header>
+<div class="ws-wrap">
+{{if .Query}}{{template "ws-blog-body" dict "Root" . "View" "list" "Keep" "" "Lead" false}}{{else}}<p class="ws-empty">{{t . "search_prompt"}}</p>{{end}}
+</div>
+</div>{{end}}

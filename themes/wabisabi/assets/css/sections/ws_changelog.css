@@ -1,0 +1,24 @@
+/* ws_changelog: one release per block, date and version on the left. */
+.hm-section--ws_changelog { padding-block: 0 var(--ws-s24); }
+.ws-changelog { max-width: 960px; }
+.ws-release { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--ws-s4); padding: var(--ws-s10) 0; border-top: 1px solid var(--ws-line); }
+.ws-release__side { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; align-self: start; }
+.ws-release__side time { font-size: var(--ws-text-body); color: var(--ws-ink-2); }
+.ws-version { padding: 2px 8px; border: 1px solid var(--ws-line); border-radius: var(--ws-r-pill); background: var(--ws-sunk); color: var(--ws-ink-2); font-family: var(--ws-mono); font-size: var(--ws-text-data); }
+.ws-release__main { min-width: 0; }
+.ws-release h2 { margin: 0; font-size: var(--ws-text-display); line-height: 1.12; letter-spacing: var(--ws-track-tight); overflow-wrap: anywhere; text-wrap: balance; }
+.ws-release__body { max-width: 620px; margin-top: 12px; color: var(--ws-ink-2); }
+.ws-release__body > :first-child { margin-top: 0; }
+.ws-release__shot { margin: 22px 0 0; padding: var(--ws-s4); border-radius: var(--ws-r-2xl); background: var(--ws-field); }
+.ws-release__shot img { display: block; width: 100%; max-width: 520px; height: auto; margin-inline: auto; border-radius: var(--ws-r-xl); border: 1px solid var(--ws-line); }
+.ws-changes { display: grid; gap: 10px; margin: 22px 0 0; padding: 0; list-style: none; }
+.ws-changes li { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 12px; align-items: baseline; font-size: 14px; color: var(--ws-ink-2); }
+.ws-kind { justify-self: start; padding: 2px 8px; border: 1px solid var(--ws-line); border-radius: var(--ws-r-pill); font-size: var(--ws-text-data); font-weight: 500; }
+.ws-kind--new { border-color: transparent; background: var(--ws-primary-subtle); color: var(--ws-primary-strong); }
+.ws-kind--improved { background: var(--ws-muted); color: var(--ws-ink-2); }
+.ws-kind--fixed { background: var(--ws-sunk); color: var(--ws-ink-2); }
+@media (min-width: 45rem) {
+  .ws-release { grid-template-columns: 180px minmax(0, 1fr); gap: var(--ws-s10); padding: var(--ws-s12) 0; }
+  .ws-release__side { position: sticky; top: 80px; display: grid; gap: 8px; justify-items: start; }
+  .ws-release__shot { padding: 28px; }
+}

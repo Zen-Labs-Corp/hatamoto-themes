@@ -1,0 +1,27 @@
+/* ws_media: image + text, with an optional big figure (home statement, service blocks). */
+.hm-section--ws_media { padding-block: var(--ws-s16); }
+.hm-section--ws_media + .hm-section--ws_media { padding-top: 0; }
+.ws-media { display: grid; gap: var(--ws-s8); align-items: center; grid-template-columns: 1fr; }
+.ws-media__fig { margin: 0; font-size: var(--ws-text-mega); font-weight: 600; letter-spacing: -.06em; line-height: .85; color: var(--ws-primary-strong); }
+@supports (-webkit-background-clip: text) or (background-clip: text) {
+  .ws-media__fig { background: linear-gradient(180deg, var(--ws-primary-mist), var(--ws-primary) 60%, var(--ws-primary-hover)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+}
+.ws-media__eyebrow { margin: 0 0 12px; font-size: var(--ws-text-caption); font-weight: 500; color: var(--ws-ink-2); }
+.ws-media__heading { margin: 0; max-width: 18ch; font-size: var(--ws-text-display); line-height: 1.15; letter-spacing: var(--ws-track-tight); font-weight: 600; text-wrap: balance; }
+.ws-media__body { margin-top: 14px; max-width: 460px; color: var(--ws-ink-2); }
+.ws-media__body > :first-child { margin-top: 0; }
+.ws-media__body ul { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 9px; font-size: 14px; }
+.ws-media__body ul li { display: flex; gap: 9px; }
+.ws-media__body ul li::before { content: ""; flex: none; width: 9px; height: 5px; margin-top: 7px; border-left: 1.5px solid var(--ws-primary-strong); border-bottom: 1.5px solid var(--ws-primary-strong); transform: rotate(-45deg); }
+.ws-media__note { display: block; margin-top: 14px; font-size: var(--ws-text-caption); color: var(--ws-ink-3); }
+.ws-media__actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+.ws-media__img { position: relative; height: 320px; margin: 0; border: 1px solid var(--ws-line); border-radius: var(--ws-r-2xl); overflow: hidden; background: var(--ws-field); }
+.ws-media__img img { display: block; width: 100%; height: 100%; object-fit: cover; filter: saturate(.82) contrast(1.02); }
+@media (min-width: 56.25rem) {
+  .ws-media { grid-template-columns: 1fr 1fr; gap: var(--ws-s16); }
+  .ws-media--figure { grid-template-columns: auto 1fr 380px; gap: var(--ws-s12); }
+  .ws-media--figure .ws-media__img { height: 420px; }
+  .ws-media:not(.ws-media--figure) .ws-media__img { height: 380px; }
+  .ws-media--image-left .ws-media__text { order: 2; }
+  .ws-media--image-left .ws-media__img { order: 1; }
+}

@@ -1,0 +1,24 @@
+/* Plain pages (single-page) and the 404. The TOC and prose base live in ws-post.css. */
+.ws-doc { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: var(--ws-s12); padding: var(--ws-s16) 0; }
+.ws-doc--solo { grid-template-columns: minmax(0, 1fr); justify-items: center; }
+.ws-doc .ws-toc { position: sticky; top: 80px; align-self: start; }
+.ws-page .ws-prose h1 { margin: 0; font-size: var(--ws-text-display); line-height: 1.15; letter-spacing: var(--ws-track-tight); }
+.ws-page__meta { margin: 10px 0 32px; font-size: var(--ws-text-caption); color: var(--ws-ink-3); }
+.ws-page__meta:empty { display: none; }
+.ws-prose a { color: var(--ws-ink); text-decoration: underline; text-decoration-color: var(--ws-primary); text-underline-offset: 3px; }
+.ws-prose code { font-family: var(--ws-mono); font-size: .86em; padding: 2px 6px; border-radius: var(--ws-r-sm); background: var(--ws-muted); border: 1px solid var(--ws-line); color: var(--ws-ink); }
+@media (max-width: 820px) { .ws-doc { grid-template-columns: minmax(0, 1fr); gap: var(--ws-s6); padding: var(--ws-s8) 0; } .ws-doc .ws-toc { position: static; } }
+
+.ws-404 { text-align: center; padding: var(--ws-s24) 0; }
+.ws-mega-num { margin: 0; font-size: clamp(120px, 22vw, 220px); font-weight: 600; letter-spacing: -.06em; line-height: .85; color: var(--ws-primary-strong); }
+@supports (-webkit-background-clip: text) or (background-clip: text) {
+  .ws-mega-num { background: linear-gradient(180deg, var(--ws-primary-mist), var(--ws-primary) 60%, var(--ws-primary-hover)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+}
+.ws-404 h1 { margin-top: 8px; font-size: var(--ws-text-display); letter-spacing: var(--ws-track-tight); }
+.ws-404 p:not(.ws-mega-num) { margin: 10px auto 26px; max-width: 420px; color: var(--ws-ink-2); }
+.ws-404 .ws-btns { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.ws-404__list { list-style: none; padding: 0; margin: 40px auto 0; max-width: 460px; text-align: left; border: 1px solid var(--ws-line); border-radius: var(--ws-r-xl); overflow: hidden; }
+.ws-404__list a { display: flex; justify-content: space-between; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--ws-line); font-size: 14px; color: var(--ws-ink); text-decoration: none; }
+.ws-404__list li:last-child a { border-bottom: 0; }
+.ws-404__list a:hover { background: var(--ws-muted); }
+.ws-404__list small { color: var(--ws-ink-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }

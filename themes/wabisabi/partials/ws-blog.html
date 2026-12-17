@@ -1,0 +1,54 @@
+{{/* Wabisabi blog building blocks. Every define takes a dict, so layouts stay small. */}}
+
+{{/* ws-media-box: a post image, or a tile with the first letter of the title. Item, Sizes */}}
+{{define "ws-media-box"}}{{$i := .Item}}{{with $i.Image}}<img src="{{imgsrc .}}"{{with srcset .}} srcset="{{.}}" sizes="{{$.Sizes}}"{{end}} alt="" loading="lazy" decoding="async">{{else}}<span class="ws-tile" aria-hidden="true">{{printf "%.1s" $i.Title}}</span>{{end}}{{end}}
+
+{{/* ws-meta: category, date and reading time. Item, Date (show the date) */}}
+{{define "ws-meta"}}{{$i := .Item}}<p class="ws-meta">{{with $i.Category}}<span class="ws-cat">{{.}}</span>{{end}}{{if and .Date (not $i.PublishedAt.IsZero)}}{{if $i.Category}}<span class="ws-dot" aria-hidden="true"></span>{{end}}<time datetime="{{formatDate $i.PublishedAt "2006-01-02"}}">{{formatDate $i.PublishedAt "2 Jan 2006"}}</time>{{end}}{{with $i.ReadingTime}}<span class="ws-dot" aria-hidden="true"></span><span>{{t $.Root "min_read" .}}</span>{{end}}</p>{{end}}
+
+{{/* ws-blog-top: category pills, search and the Grid/List switch. Base (archive URL), Cur (current term URL), View ("grid", "list" or "" to hide the switch) */}}
+{{define "ws-blog-top"}}<div class="ws-blog-top">
+{{with terms "category" 8}}<nav class="ws-cats" aria-label="{{t $.Root "categories"}}"><a href="{{cta $.Base}}"{{if not $.Cur}} aria-current="page"{{end}}>All</a>{{range .}}<a href="{{.URL}}"{{if eq .URL $.Cur}} aria-current="page"{{end}}>{{.Name}}</a>{{end}}</nav>{{else}}<span></span>{{end}}
+<div class="ws-blog-tools">
+<form class="ws-search" role="search" action="/search" method="get"><label class="hm-visually-hidden" for="hm-ws-search-q">{{t $.Root "search"}}</label><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="7" cy="7" r="5"/><path d="m11 11 3.5 3.5"/></svg><input id="hm-ws-search-q" type="search" name="q" placeholder="{{t $.Root "search"}}" autocomplete="off"></form>
+{{if .View}}<nav class="ws-view" aria-label="View"><a href="?view=grid"{{if eq .View "grid"}} aria-current="true"{{end}}>Grid</a><a href="?view=list"{{if eq .View "list"}} aria-current="true"{{end}}>List</a></nav>{{end}}
+</div>
+</div>{{end}}
+
+{{/* ws-post-lead: the first post, large (grid view, page 1). Item */}}
+{{define "ws-post-lead"}}{{$i := .Item}}<article class="ws-post-lead">
+<a class="ws-img" href="{{$i.URL}}" tabindex="-1" aria-hidden="true">{{template "ws-media-box" dict "Item" $i "Sizes" "(min-width: 60rem) 40rem, 100vw"}}</a>
+<div><p class="ws-meta">{{with $i.Category}}<span class="ws-cat">{{.}}</span>{{end}}</p>
+<h2><a href="{{$i.URL}}">{{$i.Title}}</a></h2>
+{{with $i.Excerpt}}<p class="ws-post-lead__ex">{{.}}</p>{{end}}
+{{template "ws-byline" dict "Root" .Root "Item" $i}}</div>
+</article>{{end}}
+
+{{/* ws-byline: author (when named), date and reading time. Item */}}
+{{define "ws-byline"}}{{$i := .Item}}<p class="ws-meta ws-meta--by">{{with $i.Author}}<span>{{.}}</span>{{end}}{{if not $i.PublishedAt.IsZero}}{{if $i.Author}}<span class="ws-dot" aria-hidden="true"></span>{{end}}<time datetime="{{formatDate $i.PublishedAt "2006-01-02"}}">{{formatDate $i.PublishedAt "2 Jan 2006"}}</time>{{end}}{{with $i.ReadingTime}}<span class="ws-dot" aria-hidden="true"></span><span>{{t $.Root "min_read" .}}</span>{{end}}</p>{{end}}
+
+{{/* ws-post-card: a grid card. Item, Level (2 or 3), Date */}}
+{{define "ws-post-card"}}{{$i := .Item}}<article class="ws-post-card">
+<a class="ws-img" href="{{$i.URL}}" tabindex="-1" aria-hidden="true">{{template "ws-media-box" dict "Item" $i "Sizes" "(min-width: 60rem) 24rem, (min-width: 40rem) 50vw, 100vw"}}</a>
+{{if eq .Level 3}}<h3><a href="{{$i.URL}}">{{$i.Title}}</a></h3>{{else}}<h2><a href="{{$i.URL}}">{{$i.Title}}</a></h2>{{end}}
+{{with $i.Excerpt}}<p>{{.}}</p>{{end}}
+{{template "ws-meta" dict "Root" .Root "Item" $i "Date" .Date}}
+</article>{{end}}
+
+{{/* ws-post-row: a list row, date | title and excerpt | thumbnail. Item */}}
+{{define "ws-post-row"}}{{$i := .Item}}<article class="ws-row">
+{{if $i.PublishedAt.IsZero}}<span></span>{{else}}<time datetime="{{formatDate $i.PublishedAt "2006-01-02"}}">{{formatDate $i.PublishedAt "2 Jan 2006"}}</time>{{end}}
+<div>{{with $i.Category}}<span class="ws-cat">{{.}}</span>{{end}}<h2><a href="{{$i.URL}}">{{$i.Title}}</a></h2>{{with $i.Excerpt}}<p>{{.}}</p>{{end}}</div>
+<a class="ws-img" href="{{$i.URL}}" tabindex="-1" aria-hidden="true">{{template "ws-media-box" dict "Item" $i "Sizes" "(min-width: 60rem) 14rem, 40vw"}}</a>
+</article>{{end}}
+
+{{/* ws-pager: Pg (the .Pagination), View ("list"/"grid" when the page must keep it, else ""). Own links because .Pagination.URL drops the view parameter. */}}
+{{define "ws-pager"}}{{with .Pg}}{{if gt .TotalPages 1}}{{$v := $.View}}{{$p := .Page}}{{$n := .TotalPages}}<nav class="ws-pager" aria-label="{{t $.Root "pager_label"}}">
+<span>Page {{$p}} of {{$n}}</span>
+<ul class="ws-pages">{{if .HasPrev}}<li><a rel="prev" href="{{if $v}}{{if gt (sub $p 1) 1}}?page={{sub $p 1}}&amp;view={{$v}}{{else}}?view={{$v}}{{end}}{{else}}{{.PrevURL}}{{end}}" aria-label="{{t $.Root "pager_previous"}}">&larr;</a></li>{{end}}{{range $i := seq $n}}{{$k := add $i 1}}{{if or (eq $k 1) (eq $k $n) (and (ge $k (sub $p 2)) (le $k (add $p 2)))}}<li><a href="{{if $v}}{{if gt $k 1}}?page={{$k}}&amp;view={{$v}}{{else}}?view={{$v}}{{end}}{{else}}{{$.Pg.URL $k}}{{end}}"{{if eq $k $p}} aria-current="page" aria-label="{{t $.Root "pager_page_current" $k}}"{{else}} aria-label="{{t $.Root "pager_page" $k}}"{{end}}>{{$k}}</a></li>{{else if or (eq $k (sub $p 3)) (eq $k (add $p 3))}}<li><span aria-hidden="true">&hellip;</span></li>{{end}}{{end}}{{if .HasNext}}<li><a rel="next" href="{{if $v}}?page={{add $p 1}}&amp;view={{$v}}{{else}}{{.NextURL}}{{end}}" aria-label="{{t $.Root "pager_next"}}">&rarr;</a></li>{{end}}</ul>
+</nav>{{end}}{{end}}{{end}}
+
+{{/* ws-blog-body: grid or list of .Items plus the pager. Root, View, Keep (view value to keep in pager links), Lead (lead card on page 1 of the grid) */}}
+{{define "ws-blog-body"}}{{$r := .Root}}{{if $r.Items}}{{if eq .View "list"}}<div class="ws-list">{{range $r.Items}}{{template "ws-post-row" dict "Item" .}}
+{{end}}</div>{{else}}{{$lead := and .Lead (or (not $r.Pagination) (eq $r.Pagination.Page 1))}}{{$lvl := 2}}{{if $lead}}{{$lvl = 3}}{{end}}{{if $lead}}{{template "ws-post-lead" dict "Root" $r "Item" (index $r.Items 0)}}{{end}}<div class="ws-grid">{{range $i, $it := $r.Items}}{{if not (and $lead (eq $i 0))}}{{template "ws-post-card" dict "Root" $r "Item" $it "Level" $lvl "Date" true}}
+{{end}}{{end}}</div>{{end}}{{template "ws-pager" dict "Root" $r "Pg" $r.Pagination "View" .Keep}}{{else}}<p class="ws-empty">{{if $r.Query}}{{t $r "no_results_for"}} &ldquo;{{$r.Query}}&rdquo;{{else}}{{t $r "nothing_here_yet"}}{{end}}</p>{{end}}{{end}}

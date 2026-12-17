@@ -1,0 +1,106 @@
+{
+  "name": "wabisabi",
+  "version": "0.1.0",
+  "description": "SaaS landing theme in white, neutral grey and one green: a product shot on a green field, bento features, pricing, customer stories, a blog in grid or list, and a changelog.",
+  "screenshot": "assets/screenshot.png",
+  "csp": {
+    "strictScripts": true
+  },
+  "builder": {
+    "tokens": true,
+    "parts": [
+      "header",
+      "footer",
+      "single",
+      "archive"
+    ]
+  },
+  "settings_schema": {
+    "type": "object",
+    "properties": {
+      "color_mode": {
+        "type": "string",
+        "title": "Colour mode",
+        "description": "What a first-time visitor sees. Visitors can still switch with the header toggle.",
+        "enum": [
+          "light",
+          "dark",
+          "auto"
+        ],
+        "default": "auto"
+      },
+      "density": {
+        "type": "string",
+        "title": "Spacing",
+        "enum": [
+          "comfortable",
+          "compact"
+        ],
+        "default": "comfortable"
+      },
+      "app_url": {
+        "type": "string",
+        "format": "uri",
+        "title": "App address",
+        "description": "Your product's dashboard. When empty, Sign in and Dashboard are hidden.",
+        "default": ""
+      },
+      "signin_url": {
+        "type": "string",
+        "format": "uri",
+        "title": "Sign-in address",
+        "description": "Optional. Defaults to the app address.",
+        "default": ""
+      },
+      "cta_label": {
+        "type": "string",
+        "title": "Header button text",
+        "description": "The primary button in the header. Defaults to the site's header button, then Start free.",
+        "default": ""
+      },
+      "cta_url": {
+        "type": "string",
+        "title": "Header button link",
+        "description": "Where the header button, the footer sign-up link and the post tile go. Defaults to the site's header button, then /#pricing.",
+        "default": ""
+      },
+      "status_url": {
+        "type": "string",
+        "format": "uri",
+        "title": "Status page",
+        "description": "Shows the status pill in the footer when set.",
+        "default": ""
+      },
+      "status_label": {
+        "type": "string",
+        "title": "Status pill text",
+        "description": "The words in the footer status pill. Defaults to Status.",
+        "default": ""
+      },
+      "capture_text": {
+        "type": "string",
+        "title": "Footer sign-up hint",
+        "description": "Optional grey text beside the footer sign-up button, such as an example email. Hidden when empty.",
+        "default": ""
+      },
+      "newsletter_title": {
+        "type": "string",
+        "title": "Post call-to-action title",
+        "description": "Heading of the tile at the end of every post. The tile is hidden when empty.",
+        "default": ""
+      },
+      "newsletter_text": {
+        "type": "string",
+        "title": "Post call-to-action text",
+        "description": "One line under the tile heading.",
+        "default": ""
+      },
+      "footer_tagline": {
+        "type": "string",
+        "title": "Footer tagline",
+        "description": "Defaults to the site tagline.",
+        "default": ""
+      }
+    }
+  }
+}

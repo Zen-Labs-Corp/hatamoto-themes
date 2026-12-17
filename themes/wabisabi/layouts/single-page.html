@@ -1,0 +1,11 @@
+{{define "content"}}{{if and .Blocks (or (not .Body) (eq .SchemaSlug "page"))}}{{template "page-body" .}}{{else}}{{$e := .Entity}}{{$t := toc .Body}}{{$items := index $t "items"}}
+<article class="ws-page ws-wrap">
+<div class="ws-doc{{if not $items}} ws-doc--solo{{end}}">
+{{if $items}}<nav class="ws-toc" aria-label="On this page"><b>On this page</b><ol>{{range $items}}<li><a href="#{{.ID}}">{{.Text}}</a></li>{{end}}</ol></nav>{{end}}
+<div class="ws-prose hm-prose hm-entry">
+<h1>{{if $e}}{{$e.Title}}{{else}}{{.Page.Name}}{{end}}</h1>
+<p class="ws-page__meta">{{with $e}}{{with .Excerpt}}{{.}}{{end}}{{if not .UpdatedAt.IsZero}}{{if .Excerpt}} · {{end}}Updated <time datetime="{{formatDate .UpdatedAt "2006-01-02"}}">{{formatDate .UpdatedAt "2 January"}}</time>{{end}}{{end}}</p>
+{{index $t "html"}}
+</div>
+</div>
+</article>{{end}}{{end}}

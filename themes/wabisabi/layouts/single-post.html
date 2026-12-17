@@ -1,0 +1,34 @@
+{{define "content"}}{{$e := .Entity}}{{$t := toc .Body}}{{$items := index $t "items"}}{{$abs := print .BaseURL $e.URL}}{{$mins := readingTime .Body}}{{$ctaURL := "/#pricing"}}{{$ctaLabel := "Start free"}}{{with .Site.HeaderCTA}}{{$ctaURL = .URL}}{{$ctaLabel = .Label}}{{end}}{{with .Settings.cta_url}}{{$ctaURL = .}}{{end}}{{with .Settings.cta_label}}{{$ctaLabel = .}}{{end}}
+<article class="ws-post">
+<div class="ws-wrap">
+<header class="ws-post__head">
+<nav class="ws-crumbs" aria-label="{{t $ "breadcrumb"}}"><a href="/blog">Blog</a>{{with $e.Categories}}{{with index . 0}}<span aria-hidden="true">/</span><a class="ws-cat" href="{{.URL}}">{{.Name}}</a>{{end}}{{end}}</nav>
+<h1>{{$e.Title}}</h1>
+{{with $e.Excerpt}}<p class="ws-post__lede">{{.}}</p>{{end}}
+<p class="ws-meta">{{with $e.Author}}{{with .Avatar}}<img src="{{imgsrc .}}" alt="" width="22" height="22">{{end}}<span>{{if .URL}}<a href="{{.URL}}">{{.Name}}</a>{{else}}{{.Name}}{{end}}</span>{{end}}{{if not $e.PublishedAt.IsZero}}{{if $e.Author}}<span class="ws-dot" aria-hidden="true"></span>{{end}}<time datetime="{{formatDate $e.PublishedAt "2006-01-02"}}">{{formatDate $e.PublishedAt "2 January 2006"}}</time>{{end}}{{with $mins}}<span class="ws-dot" aria-hidden="true"></span><span>{{t $ "min_read" .}}</span>{{end}}</p>
+</header>
+{{with $e.Image}}{{$ps := picturesources . "(min-width: 75rem) 75rem, 100vw"}}<figure class="ws-post__cover">{{if $ps}}<picture>{{$ps}}{{end}}<img src="{{imgsrc .}}"{{with srcset .}} srcset="{{.}}" sizes="(min-width: 75rem) 75rem, 100vw"{{end}} alt="{{with $e.Attributes.featured_image_alt}}{{.}}{{end}}" fetchpriority="high">{{if $ps}}</picture>{{end}}</figure>{{end}}
+<div class="ws-post__grid{{if not $items}} ws-post__grid--solo{{end}}">
+<aside class="ws-post__side" aria-label="Share{{if $items}} and contents{{end}}">
+<div class="ws-share"><b>Share</b><span><a href="mailto:?subject={{$e.Title}}&amp;body={{$abs}}" aria-label="Share by email">@</a><a href="{{$e.URL}}" aria-label="Permalink">#</a></span></div>
+{{if $items}}<nav class="ws-toc" aria-label="In this post"><b>In this post</b><ol>{{range $items}}<li><a href="#{{.ID}}">{{.Text}}</a></li>{{end}}</ol></nav>{{end}}
+</aside>
+<div class="ws-post__main">
+<div class="ws-prose hm-prose hm-entry">{{index $t "html"}}</div>
+{{range .Blocks}}{{template "section" .}}
+{{end}}
+{{with $e.Tags}}<footer class="ws-post__tags">{{template "term-chips" dict "Terms" . "Label" (t $ "tags")}}</footer>{{end}}
+{{with $e.Author}}<aside class="ws-author" aria-label="{{t $ "about_the_author"}}">{{with .Avatar}}<img src="{{imgsrc .}}" alt="" width="56" height="56">{{end}}<div><b>{{t $ "written_by"}} {{if .URL}}<a href="{{.URL}}">{{.Name}}</a>{{else}}{{.Name}}{{end}}</b>{{with .JobTitle}}<span>{{.}}</span>{{end}}{{with .Bio}}<span>{{.}}</span>{{end}}</div></aside>{{end}}
+{{with .Settings.newsletter_title}}<aside class="ws-newsletter" aria-label="{{.}}"><div><p class="ws-newsletter__h">{{.}}</p>{{with $.Settings.newsletter_text}}<p>{{.}}</p>{{end}}</div><a class="ws-btn ws-btn--dark" href="{{cta $ctaURL}}">{{$ctaLabel}}</a></aside>{{end}}
+</div>
+</div>
+</div>
+</article>
+{{with .Comments}}<section class="hm-container hm-comments" id="hm-comments" aria-labelledby="hm-comments-h"><h2 id="hm-comments-h" class="hm-comments__title">{{t $ "comments_title"}}</h2>
+<link rel="stylesheet" href="/theme/assets/comments.css">
+{{template "comments/form" $}}{{template "comments/list" $}}</section>
+{{end}}{{with related . 3}}<section class="ws-wrap ws-related" aria-labelledby="hm-ws-related-h">
+<div class="ws-related__head"><h2 id="hm-ws-related-h">{{t $ "keep_reading"}}</h2><a class="ws-btn ws-btn--ghost ws-arrow" href="/blog">All posts</a></div>
+<div class="ws-grid">{{range .}}{{template "ws-post-card" dict "Root" $ "Item" . "Level" 3 "Date" false}}
+{{end}}</div>
+</section>{{end}}{{end}}

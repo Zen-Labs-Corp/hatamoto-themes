@@ -1,0 +1,18 @@
+{
+  "x-hm-section": {"title": "Changelog", "description": "Release notes, newest first: date and version beside a title, text, an optional image and a New / Improved / Fixed list", "example": {"releases": [{"date": "17 March 2026", "version": "2.14", "title": "Automatic reminders", "body": "<p>What changed, in a sentence or two.</p>", "changes": [{"kind": "new", "text": "Reminder schedules per client."}, {"kind": "fixed", "text": "A small fix."}]}]}},
+  "type": "object",
+  "properties": {
+    "releases": {"type": "array", "title": "Releases", "x-hm-item-label": "release", "items": {"type": "object", "properties": {
+      "date": {"type": "string", "title": "Date", "x-hm-field": "plaintext"},
+      "version": {"type": "string", "title": "Version", "x-hm-field": "plaintext"},
+      "title": {"type": "string", "title": "Title", "x-hm-field": "plaintext"},
+      "body": {"type": "string", "title": "Text", "x-hm-field": "richtext"},
+      "image": {"type": "string", "title": "Image", "x-hm-field": "image"},
+      "imageAlt": {"type": "string", "title": "Image description", "x-hm-field": "plaintext"},
+      "changes": {"type": "array", "title": "Changes", "x-hm-item-label": "change", "items": {"type": "object", "properties": {
+        "kind": {"type": "string", "title": "Kind", "enum": ["new", "improved", "fixed"], "default": "new"},
+        "text": {"type": "string", "title": "Text", "x-hm-field": "plaintext"}
+      }}}
+    }}}
+  }
+}

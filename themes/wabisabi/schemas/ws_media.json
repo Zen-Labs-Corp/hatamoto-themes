@@ -1,0 +1,18 @@
+{
+  "x-hm-section": {"title": "Image and text", "description": "A photo or product shot beside text, with an optional big figure", "example": {"figure": "94%", "heading": "of invoices are paid within terms.", "body": "<p>One supporting paragraph.</p>", "layout": "image-right"}},
+  "type": "object",
+  "properties": {
+    "eyebrow": {"type": "string", "title": "Eyebrow", "x-hm-field": "plaintext"},
+    "figure": {"type": "string", "title": "Big figure", "x-hm-field": "plaintext"},
+    "heading": {"type": "string", "title": "Heading", "x-hm-field": "plaintext"},
+    "body": {"type": "string", "title": "Text", "x-hm-field": "richtext"},
+    "note": {"type": "string", "title": "Small note", "x-hm-field": "plaintext"},
+    "image": {"type": "string", "title": "Image", "x-hm-field": "image"},
+    "imageAlt": {"type": "string", "title": "Image description", "x-hm-field": "plaintext"},
+    "layout": {"type": "string", "title": "Layout", "enum": ["image-right", "image-left"], "default": "image-right"},
+    "ctas": {"type": "array", "title": "Buttons", "x-hm-item-label": "button", "items": {"type": "object", "properties": {
+      "text": {"type": "string", "title": "Text", "x-hm-field": "plaintext"},
+      "url": {"type": "string", "title": "URL", "x-hm-field": "url"}
+    }}}
+  }
+}

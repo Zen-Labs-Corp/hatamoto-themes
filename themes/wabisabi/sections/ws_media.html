@@ -1,0 +1,11 @@
+{{define "section-ws_media"}}{{$c := .Content}}<div class="hm-container ws-media ws-media--{{if eq $c.layout "image-left"}}image-left{{else}}image-right{{end}}{{if $c.figure}} ws-media--figure{{end}}">
+  {{with $c.figure}}<p class="ws-media__fig" {{hmf "figure"}}>{{.}}</p>{{end}}
+  <div class="ws-media__text">
+    {{with $c.eyebrow}}<p class="ws-media__eyebrow" {{hmf "eyebrow"}}>{{.}}</p>{{end}}
+    {{with $c.heading}}<h2 class="ws-media__heading" {{hmf "heading"}}>{{.}}</h2>{{end}}
+    {{with $c.body}}<div class="ws-media__body hm-prose" data-hm-kind="richtext" {{hmf "body"}}>{{.}}</div>{{end}}
+    {{with $c.note}}<small class="ws-media__note" {{hmf "note"}}>{{.}}</small>{{end}}
+    {{if $c.ctas}}<div class="ws-media__actions">{{range $i, $b := $c.ctas}}{{with $b.text}}<a class="hm-btn{{if ne $i 0}} hm-btn--secondary{{end}}" href="{{cta $b.url}}" {{hmf "ctas" $i "text"}}>{{.}}</a>{{end}}{{end}}</div>{{end}}
+  </div>
+  {{with $c.image}}{{with imgsrc .}}<figure class="ws-media__img"><img src="{{.}}" alt="{{$c.imageAlt}}" loading="lazy" decoding="async"></figure>{{end}}{{end}}
+</div>{{end}}
