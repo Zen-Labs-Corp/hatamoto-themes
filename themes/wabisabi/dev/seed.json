@@ -936,6 +936,88 @@
       ]
     },
     {
+      "slug": "changelog",
+      "name": "Changelog",
+      "description": "New features, improvements and fixes in every Ledgerly release.",
+      "sections": [
+        {
+          "id": "hero",
+          "type": "hero",
+          "content": {
+            "eyebrow": "Changelog",
+            "headline": "What we shipped.",
+            "subheadline": "<p>New features, improvements and fixes, every two weeks.</p>",
+            "layout": "centered"
+          }
+        },
+        {
+          "id": "releases",
+          "type": "ws_changelog",
+          "content": {
+            "releases": [
+              {
+                "date": "17 March 2026",
+                "version": "2.14",
+                "title": "Automatic reminders",
+                "body": "<p>Reminders now send on their own. Pick the days once and Ledgerly follows up until the invoice is paid, then cancels whatever is left.</p>",
+                "image": "{{media:timeline.png}}",
+                "imageAlt": "A timeline of three reminders before an invoice is paid",
+                "changes": [
+                  {
+                    "kind": "new",
+                    "text": "Reminder schedules per client."
+                  },
+                  {
+                    "kind": "improved",
+                    "text": "Replies from a client now pause the schedule."
+                  },
+                  {
+                    "kind": "fixed",
+                    "text": "Reminders no longer go out on public holidays in Ireland."
+                  }
+                ]
+              },
+              {
+                "date": "3 March 2026",
+                "version": "2.13",
+                "title": "Bank payments in 12 more countries",
+                "body": "<p>Clients in Australia, Canada and ten EU countries can now pay by bank transfer from the invoice email.</p>",
+                "changes": [
+                  {
+                    "kind": "new",
+                    "text": "Bank transfer in AU, CA, AT, BE, DK, FI, IE, IT, LU, NL, PT and SE."
+                  },
+                  {
+                    "kind": "improved",
+                    "text": "Accountant sync posts payments in under a minute."
+                  },
+                  {
+                    "kind": "fixed",
+                    "text": "Invoice PDFs kept the old logo after a change."
+                  }
+                ]
+              },
+              {
+                "date": "17 February 2026",
+                "version": "2.12",
+                "title": "Late fees in Australia and New Zealand",
+                "changes": [
+                  {
+                    "kind": "new",
+                    "text": "Late fees for AU and NZ invoices, with the legal limits built in."
+                  },
+                  {
+                    "kind": "fixed",
+                    "text": "The Team plan showed the wrong user count on the billing page."
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
       "slug": "privacy",
       "name": "Privacy",
       "description": "How Ledgerly handles your data.",
@@ -1196,6 +1278,10 @@
     {
       "name": "post",
       "path": "/blog/how-to-write-a-payment-reminder"
+    },
+    {
+      "name": "changelog",
+      "path": "/changelog"
     },
     {
       "name": "privacy",

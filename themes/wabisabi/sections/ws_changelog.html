@@ -1,0 +1,11 @@
+{{define "section-ws_changelog"}}{{$c := .Content}}<div class="ws-changelog hm-container">
+{{range $i, $r := $c.releases}}<section class="ws-release" id="ws-rel-{{$i}}" aria-labelledby="ws-rel-h-{{$i}}">
+<div class="ws-release__side">{{with $r.date}}<time {{hmf "releases" $i "date"}}>{{.}}</time>{{end}}{{with $r.version}}<span class="ws-version" {{hmf "releases" $i "version"}}>v{{.}}</span>{{end}}</div>
+<div class="ws-release__main">
+{{with $r.title}}<h2 id="ws-rel-h-{{$i}}" {{hmf "releases" $i "title"}}>{{.}}</h2>{{end}}
+{{with $r.body}}<div class="ws-release__body hm-prose" data-hm-kind="richtext" {{hmf "releases" $i "body"}}>{{.}}</div>{{end}}
+{{with $r.image}}{{with imgsrc .}}<figure class="ws-release__shot"><img src="{{.}}" alt="{{$r.imageAlt}}" loading="lazy" decoding="async"></figure>{{end}}{{end}}
+{{with $r.changes}}<ul class="ws-changes">{{range $j, $ch := .}}<li><span class="ws-kind ws-kind--{{if eq $ch.kind "fixed"}}fixed{{else if eq $ch.kind "improved"}}improved{{else}}new{{end}}">{{if eq $ch.kind "fixed"}}Fixed{{else if eq $ch.kind "improved"}}Improved{{else}}New{{end}}</span><span {{hmf "releases" $i "changes" $j "text"}}>{{$ch.text}}</span></li>{{end}}</ul>{{end}}
+</div>
+</section>
+{{end}}</div>{{end}}
