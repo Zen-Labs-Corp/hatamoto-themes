@@ -36,8 +36,8 @@ page keeps rendering.
 | `density` | `comfortable` | `compact` tightens the space between sections |
 | `app_url` | empty | your product's dashboard; the header's **Dashboard** link points here. When empty, **Sign in** and **Dashboard** are both hidden |
 | `signin_url` | empty | where **Sign in** goes; falls back to `app_url` |
-| `cta_label` | `Start free` | text of the primary header button |
-| `cta_url` | `/#pricing` | link of the header button, the footer sign-up link and the newsletter tile |
+| `cta_label` | empty | text of the primary button; empty uses the site's header button, then `Start free` |
+| `cta_url` | empty | link of the button, the footer sign-up link, the 404 page and the post tile; empty uses the site's header button, then `/#pricing` |
 | `status_url` | empty | shows a status pill in the footer |
 | `status_label` | `Status` | the words in the status pill |
 | `capture_text` | empty | grey hint beside the footer sign-up button, such as an example email |

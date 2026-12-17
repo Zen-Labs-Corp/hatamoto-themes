@@ -1,8 +1,8 @@
-{{define "content"}}<section class="ws-404 ws-wrap">
+{{define "content"}}{{$ctaURL := "/#pricing"}}{{$ctaLabel := "Start free"}}{{with .Site.HeaderCTA}}{{$ctaURL = .URL}}{{$ctaLabel = .Label}}{{end}}{{with .Settings.cta_url}}{{$ctaURL = .}}{{end}}{{with .Settings.cta_label}}{{$ctaLabel = .}}{{end}}<section class="ws-404 ws-wrap">
 <p class="ws-mega-num" aria-hidden="true">404</p>
 <h1>{{t . "not_found_title"}}</h1>
 <p>{{t . "not_found_message"}}</p>
-<div class="ws-btns"><a class="ws-btn ws-btn--dark" href="/">{{t . "back_to_home"}}</a><a class="ws-btn ws-btn--ghost" href="{{cta (default "/#pricing" .Settings.cta_url)}}">{{default "Start free" .Settings.cta_label}}</a></div>
+<div class="ws-btns"><a class="ws-btn ws-btn--dark" href="/">{{t . "back_to_home"}}</a><a class="ws-btn ws-btn--ghost" href="{{cta $ctaURL}}">{{$ctaLabel}}</a></div>
 {{with recent "post" 3}}<ul class="ws-404__list" aria-label="{{t $ "keep_reading"}}">{{range .}}<li><a href="{{.URL}}">{{.Title}}<small>{{.URL}}</small></a></li>
 {{end}}</ul>{{end}}
 </section>{{end}}

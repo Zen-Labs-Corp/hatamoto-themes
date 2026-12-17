@@ -1,4 +1,4 @@
-{{define "footer"}}{{$ctaURL := default "/#pricing" .Settings.cta_url}}{{$ctaLabel := default "Start free" .Settings.cta_label}}{{with .Site.HeaderCTA}}{{if not $.Settings.cta_label}}{{$ctaLabel = .Label}}{{end}}{{if not $.Settings.cta_url}}{{$ctaURL = .URL}}{{end}}{{end -}}
+{{define "footer"}}{{$ctaURL := "/#pricing"}}{{$ctaLabel := "Start free"}}{{with .Site.HeaderCTA}}{{$ctaURL = .URL}}{{$ctaLabel = .Label}}{{end}}{{with .Settings.cta_url}}{{$ctaURL = .}}{{end}}{{with .Settings.cta_label}}{{$ctaLabel = .}}{{end -}}
 <footer class="ws-footer">
 <div class="ws-wrap">
 <div class="ws-footer__top">

@@ -1,4 +1,4 @@
-{{define "header"}}{{$app := default "" .Settings.app_url}}{{$in := default $app .Settings.signin_url}}{{$ctaURL := default "/#pricing" .Settings.cta_url}}{{$ctaLabel := default "Start free" .Settings.cta_label}}{{with .Site.HeaderCTA}}{{if not $.Settings.cta_label}}{{$ctaLabel = .Label}}{{end}}{{if not $.Settings.cta_url}}{{$ctaURL = .URL}}{{end}}{{end -}}
+{{define "header"}}{{$app := default "" .Settings.app_url}}{{$in := default $app .Settings.signin_url}}{{$ctaURL := "/#pricing"}}{{$ctaLabel := "Start free"}}{{with .Site.HeaderCTA}}{{$ctaURL = .URL}}{{$ctaLabel = .Label}}{{end}}{{with .Settings.cta_url}}{{$ctaURL = .}}{{end}}{{with .Settings.cta_label}}{{$ctaLabel = .}}{{end -}}
 <header class="ws-header">
 <div class="ws-wrap ws-header__in">
 <a class="ws-logo" href="/" aria-label="{{.Site.Name}}, home">{{if .Site.LogoURL}}<img src="{{imgsrc .Site.LogoURL}}" alt="" height="26">{{else}}<span class="ws-logo__mark" aria-hidden="true">{{initial .Site.Name}}</span>{{end}}<span class="ws-logo__name">{{.Site.Name}}</span></a>
