@@ -72,20 +72,23 @@
   var filters = $('[data-hg-filters]');
   var rows = $$('.hg-list > li');
   if (filters && rows.length) {
-    var chips = $$('a', filters).map(function (a) {
-      var b = doc.createElement('button');
-      b.type = 'button';
-      b.className = a.className;
-      b.textContent = a.textContent;
-      b.setAttribute('data-t', a.getAttribute('data-hg-f') || '');
-      filters.replaceChild(b, a);
-      return b;
+    /* a chip filters only when a row carries its topic; the others stay plain links to the category page */
+    var topics = rows.map(function (li) { return li.getAttribute('data-hg-t') || ''; });
+    var chips = $$('a', filters).filter(function (a) {
+      var t = a.getAttribute('data-hg-f') || '';
+      return t === '' || topics.indexOf(t) !== -1;
     });
     var pick = function (t) {
-      chips.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-t') === t)); });
+      chips.forEach(function (a) { a.setAttribute('aria-pressed', String((a.getAttribute('data-hg-f') || '') === t)); });
       rows.forEach(function (li) { li.hidden = t !== '' && li.getAttribute('data-hg-t') !== t; });
     };
-    chips.forEach(function (b) { b.addEventListener('click', function () { pick(b.getAttribute('data-t')); }); });
+    chips.forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
+        e.preventDefault();
+        pick(a.getAttribute('data-hg-f') || '');
+      });
+    });
     pick('');
   }
 
