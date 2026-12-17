@@ -6,6 +6,7 @@
 <article class="hin-wrap hin-detail hin-job">
 <nav class="hin-crumbs" aria-label="Breadcrumb"><a href="{{$arch}}">&lsaquo; Jobs</a></nav>
 {{if not $open}}<p class="hin-jclosed" role="status">This job is closed</p>
+{{end}}{{if and $form (or .FormError .Submitted)}}<p class="hin-jclosed hin-jstatus" role="status">{{if .FormError}}Your application was not sent. <a href="#hin-apply">Check the form</a>{{else}}Your application was sent. <a href="#hin-apply">See the details</a>{{end}}</p>
 {{end}}<header class="hin-jhd">{{template "hin-job-tile" dict "Name" $co "Logo" $logo "Size" "lg"}}
 <div class="hin-jhd__t">{{if $feat}}<p class="hin-jflag">Featured</p>{{end}}<h1>{{$title}}</h1>
 {{if $co}}<p class="hin-jhd__co">{{with $cref}}<a href="{{.URL}}">{{$co}}</a>{{else}}{{$co}}{{end}}</p>{{end}}</div></header>
