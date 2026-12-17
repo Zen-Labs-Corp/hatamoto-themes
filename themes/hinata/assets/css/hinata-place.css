@@ -87,12 +87,16 @@
    The listings plugin's class names are not fixed yet, so these rules use the section wrapper
    (.hm-section--<type>, .hin-slot--<x>) and plain elements. Re-check against
    dev/place-fixture.html whenever the plugin markup changes. */
-[data-hin-places] :is(.hm-section--contributor_dashboard, .hm-section--listing_submit, .hm-section--placement_plans, .hm-section--listing_search) form { max-width: 40rem; padding: 24px; border: 1px solid var(--hin-rule); border-radius: var(--hin-radius); background: var(--hin-card); }
-[data-hin-places] .hm-section--listing_search form { max-width: none; }
-[data-hin-places] :is(.hm-section--contributor_dashboard, .hm-section--listing_submit, .hm-section--placement_plans, .hm-section--listing_search) label { display: block; margin-bottom: 6px; font: 600 13px/1.3 var(--hin-font); }
-[data-hin-places] :is(.hm-section--contributor_dashboard, .hm-section--listing_submit, .hm-section--placement_plans, .hm-section--listing_search) :is(input:not([type="radio"], [type="checkbox"]), select, textarea) { width: 100%; min-height: 44px; padding: 10px 12px; border: 1px solid var(--hin-rule-2); border-radius: var(--hin-radius); background: var(--hin-paper); color: var(--hin-ink); font: 400 16px/1.4 var(--hin-font); }
-[data-hin-places] :is(.hm-section--contributor_dashboard, .hm-section--listing_submit, .hm-section--placement_plans, .hm-section--listing_search) :is(input, select, textarea):focus-visible { outline: 2px solid var(--hin-ink); outline-offset: 2px; }
-[data-hin-places] :is(.hm-section--contributor_dashboard, .hm-section--listing_submit, .hm-section--placement_plans, .hm-section--listing_search) button { min-height: 44px; padding: 0 20px; border: 1px solid var(--hin-accent); border-radius: var(--hin-radius); background: var(--hin-accent); color: var(--hin-on-accent); font: 600 15px/1 var(--hin-font); cursor: pointer; }
+/* every listings section root is section.lst inside the engine wrapper: give it the page width */
+:root[data-hin-places]:not([data-hin-cars]) .hm-section > .lst { width: min(100% - 2 * var(--hin-pad), var(--hm-container)); margin-inline: auto; }
+:root[data-hin-places]:not([data-hin-cars]) .hm-section > .lst > h2:first-child { margin-top: 0; }
+[data-hin-places] .lst :is(p, label, li, td) { overflow-wrap: anywhere; }
+@media (max-width: 719px) { [data-hin-places] :is(.hm-section--contributor_dashboard, .hm-section--listing_submit, .hm-section--placement_plans) form { padding: 16px; max-width: none; } }
+[data-hin-places] :is(.hm-section--contributor_dashboard, .hm-section--listing_submit, .hm-section--placement_plans) form { max-width: 40rem; padding: 24px; border: 1px solid var(--hin-rule); border-radius: var(--hin-radius); background: var(--hin-card); }
+[data-hin-places] :is(.hm-section--contributor_dashboard, .hm-section--listing_submit, .hm-section--placement_plans) label { display: block; margin-bottom: 6px; font: 600 13px/1.3 var(--hin-font); }
+[data-hin-places] :is(.hm-section--contributor_dashboard, .hm-section--listing_submit, .hm-section--placement_plans) :is(input:not([type="radio"], [type="checkbox"]), select, textarea) { width: 100%; min-height: 44px; padding: 10px 12px; border: 1px solid var(--hin-rule-2); border-radius: var(--hin-radius); background: var(--hin-paper); color: var(--hin-ink); font: 400 16px/1.4 var(--hin-font); }
+[data-hin-places] :is(.hm-section--contributor_dashboard, .hm-section--listing_submit, .hm-section--placement_plans) :is(input, select, textarea):focus-visible { outline: 2px solid var(--hin-ink); outline-offset: 2px; }
+[data-hin-places] :is(.hm-section--contributor_dashboard, .hm-section--listing_submit, .hm-section--placement_plans) button { min-height: 44px; padding: 0 20px; border: 1px solid var(--hin-accent); border-radius: var(--hin-radius); background: var(--hin-accent); color: var(--hin-on-accent); font: 600 15px/1 var(--hin-font); cursor: pointer; }
 [data-hin-places] :is(.hm-section--contributor_dashboard, .hm-section--placement_plans) table { width: 100%; border-collapse: collapse; }
 [data-hin-places] :is(.hm-section--contributor_dashboard, .hm-section--placement_plans) :is(th, td) { padding: 10px 8px; border-bottom: 1px solid var(--hin-rule); text-align: start; }
 @media (max-width: 719px) {
@@ -103,16 +107,183 @@
 }
 [data-hin-places] .hm-section--placement_plans :is(fieldset, [role="radiogroup"]) { margin: 0 0 16px; padding: 0; border: 0; }
 [data-hin-places] .hm-section--placement_plans fieldset label { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 8px 12px; border: 1px solid var(--hin-rule-2); border-radius: var(--hin-radius); }
-[data-hin-places] .hin-slot--reviews :is(ol, ul) { margin: 0; padding: 0; list-style: none; }
-[data-hin-places] .hin-slot--reviews :is(ol, ul) > li { padding: 16px 0; border-top: 1px solid var(--hin-rule); }
-[data-hin-places] .hin-slot--reviews blockquote { margin: 8px 0 0; padding-inline-start: 12px; border-inline-start: 3px solid var(--hin-accent); }
+[data-hin-places] .lst-reviews-block :is(ol, ul) { margin: 0; padding: 0; list-style: none; }
+[data-hin-places] .lst-reviews-block :is(ol, ul) > li { padding: 16px 0; border-top: 1px solid var(--hin-rule); }
+[data-hin-places] .lst-reviews-block blockquote { margin: 8px 0 0; padding-inline-start: 12px; border-inline-start: 3px solid var(--hin-accent); }
 [data-hin-places] .hin-slot--claim { margin-block: 8px; }
-[data-hin-places] :is(.hm-section--placed_entries, .hm-section--latest_reviews, .hm-section--listing_search) :is(ol, ul) { margin: 0; padding: 0; list-style: none; }
-[data-hin-places] :is(.hm-section--placed_entries, .hm-section--latest_reviews, .hm-section--listing_search) :is(ol, ul) > li { padding: 16px 0; border-bottom: 1px solid var(--hin-rule); }
-[data-hin-places] :is(.hm-section--placed_entries, .hm-section--latest_reviews, .hm-section--listing_search) :is(ol, ul) > li a { color: var(--hin-ink); }
+[data-hin-places] :is(.hm-section--latest_reviews) :is(ol, ul) { margin: 0; padding: 0; list-style: none; }
+[data-hin-places] :is(.hm-section--latest_reviews) :is(ol, ul) > li { padding: 16px 0; border-bottom: 1px solid var(--hin-rule); }
+[data-hin-places] :is(.hm-section--latest_reviews) :is(ol, ul) > li a { color: var(--hin-ink); }
 /* place gallery: the mockup's mosaic, one large image and two stacked thumbs, no empty column */
 @media (min-width: 720px) {
   .hin-place .hin-gal__all { grid-template-columns: 2fr 1fr; }
   .hin-place .hin-gal__all li:nth-child(n+4) { display: none; }
   .hin-place .hin-gal__all li:nth-child(2):last-child { grid-row: span 2; }
 }
+
+/* ---- places search (listing_search) ----
+   Own block: the search is no longer part of the shared plugin form and list rules above.
+   Layout: filter bar in row 1, toolbar in row 2 (count, ranking link, view switch), the rest full width. */
+:root[data-hin-places]:not([data-hin-cars]) .lst-search { display: grid; grid-template-columns: max-content minmax(0, 1fr) max-content; gap: 12px 20px; align-items: center; }
+:root[data-hin-places]:not([data-hin-cars]) .lst-search > * { grid-column: 1 / -1; min-width: 0; margin: 0; }
+:root[data-hin-places]:not([data-hin-cars]) .lst-search > .lst-form { grid-row: 1; }
+:root[data-hin-places]:not([data-hin-cars]) .lst-search > .lst-count { grid-row: 2; grid-column: 1; font: 650 18px/1.2 var(--hin-font); }
+:root[data-hin-places]:not([data-hin-cars]) .lst-search > .lst-ranking { grid-row: 2; grid-column: 2; justify-self: start; color: var(--hin-ink-2); font-size: 14px; }
+:root[data-hin-places]:not([data-hin-cars]) .lst-search > .lst-views { grid-row: 2; grid-column: 3; display: inline-flex; border: 1px solid var(--hin-rule-2); border-radius: var(--hin-radius); }
+:root[data-hin-places]:not([data-hin-cars]) .lst-views :is(a, span) { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; color: var(--hin-ink); text-decoration: none; }
+:root[data-hin-places]:not([data-hin-cars]) .lst-views a:hover { background: var(--hin-paper-2); }
+:root[data-hin-places]:not([data-hin-cars]) .lst-views [aria-current] { background: var(--hin-ink); color: var(--hin-paper); font-weight: 600; }
+:root[data-hin-places]:not([data-hin-cars]) .lst-views:not(:has(a)) { display: none; }
+@media (max-width: 519px) {
+  :root[data-hin-places]:not([data-hin-cars]) .lst-search > .lst-views { grid-row: auto; grid-column: 1 / -1; justify-self: start; }
+}
+/* filter bar */
+:root[data-hin-places]:not([data-hin-cars]) .lst-form { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: end; padding: 16px; border: 1px solid var(--hin-rule-2); border-radius: var(--hin-radius); background: var(--hin-card); }
+:root[data-hin-places]:not([data-hin-cars]) .lst-form > label { display: grid; gap: 6px; flex: 1 1 160px; margin: 0; font: 600 13px/1.3 var(--hin-font); }
+:root[data-hin-places]:not([data-hin-cars]) .lst-form > .lst-q { order: -2; flex: 2 1 260px; }
+:root[data-hin-places]:not([data-hin-cars]) .lst-form > .lst-filter:has(select[name="area"]) { order: -1; flex: 1.4 1 200px; }
+:root[data-hin-places]:not([data-hin-cars]) .lst-form > .lst-filter:has(input[type="checkbox"]) { display: flex; align-items: center; gap: 8px; flex: 0 0 auto; min-height: 44px; }
+:root[data-hin-places]:not([data-hin-cars]) .lst-form :is(input:not([type="checkbox"], [type="radio"], [type="hidden"]), select) { width: 100%; min-height: 44px; padding: 10px 12px; border: 1px solid var(--hin-rule-2); border-radius: var(--hin-radius); background: var(--hin-paper); color: var(--hin-ink); font: 400 16px/1.4 var(--hin-font); }
+:root[data-hin-places]:not([data-hin-cars]) .lst-form input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--hin-accent); }
+:root[data-hin-places]:not([data-hin-cars]) .lst-form button[type="submit"] { flex: 0 0 auto; min-height: 44px; padding: 0 24px; border: 1px solid var(--hin-accent); border-radius: var(--hin-radius); background: var(--hin-accent); color: var(--hin-on-accent); font: 600 15px/1 var(--hin-font); cursor: pointer; }
+:root[data-hin-places]:not([data-hin-cars]) .lst-form .lst-near { min-height: 44px; padding: 0 16px; border: 1px solid var(--hin-ink); border-radius: var(--hin-radius); background: transparent; color: var(--hin-ink); font: 600 15px/1 var(--hin-font); cursor: pointer; }
+:root[data-hin-places]:not([data-hin-cars]) .lst-form .lst-near[hidden] { display: none; }
+:root[data-hin-places]:not([data-hin-cars]) .lst-form :focus-visible { outline: 2px solid var(--hin-ink); outline-offset: 2px; }
+@media (min-width: 1024px) { :root[data-hin-places]:not([data-hin-cars]) .lst-form > .lst-q, :root[data-hin-places]:not([data-hin-cars]) .lst-form > .lst-filter:has(select[name="area"]) { flex-basis: 40%; } }
+/* "Email me new matches" */
+:root[data-hin-places]:not([data-hin-cars]) .lst-alert { border: 1px solid var(--hin-rule-2); border-radius: var(--hin-radius); background: var(--hin-card); }
+:root[data-hin-places]:not([data-hin-cars]) .lst-alert summary { display: flex; align-items: center; min-height: 44px; padding: 0 16px; font-weight: 600; cursor: pointer; }
+:root[data-hin-places]:not([data-hin-cars]) .lst-alert summary:focus-visible { outline: 2px solid var(--hin-ink); outline-offset: -4px; }
+:root[data-hin-places]:not([data-hin-cars]) .lst-alert-form { display: grid; gap: 10px; padding: 0 16px 16px; }
+:root[data-hin-places]:not([data-hin-cars]) .lst-alert-form p { margin: 0; }
+:root[data-hin-places]:not([data-hin-cars]) .lst-alert-form label { display: flex; align-items: center; gap: 8px; min-height: 44px; margin: 0; font-weight: 400; }
+:root[data-hin-places]:not([data-hin-cars]) .lst-alert-form .lst-alert-email { display: grid; gap: 6px; font-weight: 600; font-size: 13px; }
+:root[data-hin-places]:not([data-hin-cars]) .lst-alert-form button { justify-self: start; min-height: 44px; padding: 0 20px; border: 1px solid var(--hin-accent); border-radius: var(--hin-radius); background: var(--hin-accent); color: var(--hin-on-accent); font: 600 15px/1 var(--hin-font); cursor: pointer; }
+:root[data-hin-places]:not([data-hin-cars]) .lst-alert-form :is(input:not([type="radio"], [type="hidden"]), select) { width: 100%; min-height: 44px; padding: 10px 12px; border: 1px solid var(--hin-rule-2); border-radius: var(--hin-radius); background: var(--hin-paper); color: var(--hin-ink); font: 400 16px/1.4 var(--hin-font); }
+:root[data-hin-places]:not([data-hin-cars]) .lst-alert-note { color: var(--hin-muted); font-size: 14px; }
+
+/* ---- result cards, list rows, featured band, pager, hints, map split ----
+   Keyed on .lst so the home placed block and the advertise page share the card look. */
+:root[data-hin-places]:not([data-hin-cars]) .lst .lst-results { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px 24px; margin: 0; padding: 0; list-style: none; }
+@media (min-width: 720px) { :root[data-hin-places]:not([data-hin-cars]) .lst .lst-results.lst-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { :root[data-hin-places]:not([data-hin-cars]) .lst .lst-results.lst-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+:root[data-hin-places]:not([data-hin-cars]) .lst .lst-card { position: relative; display: grid; align-content: start; gap: 6px; min-width: 0; margin: 0; padding: 0; border: 0; }
+:root[data-hin-places]:not([data-hin-cars]) .lst .lst-card img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--hin-radius); background: var(--hin-paper-2); }
+:root[data-hin-places]:not([data-hin-cars]) .lst .lst-card:not(:has(img))::before { content: ""; aspect-ratio: 3 / 2; border-radius: var(--hin-radius); background: var(--hin-paper-2); }
+:root[data-hin-places]:not([data-hin-cars]) .lst .lst-card p { margin: 0; }
+:root[data-hin-places]:not([data-hin-cars]) .lst .lst-name { color: var(--hin-ink); font: 600 19px/1.25 var(--hin-font); text-decoration: none; overflow-wrap: anywhere; }
+:root[data-hin-places]:not([data-hin-cars]) .lst .lst-name:hover { text-decoration: underline; }
+:root[data-hin-places]:not([data-hin-cars]) .lst .lst-name:focus-visible { outline: 2px solid var(--hin-ink); outline-offset: 2px; }
+:root[data-hin-places]:not([data-hin-cars]) .lst :is(.lst-place, .lst-distance) { color: var(--hin-muted); font-size: 14px; }
+:root[data-hin-places]:not([data-hin-cars]) .lst .lst-rating { color: var(--hin-ink); font-size: 14px; letter-spacing: .02em; }
+:root[data-hin-places]:not([data-hin-cars]) .lst .lst-rating:not([aria-label]) { color: var(--hin-muted); font-style: italic; letter-spacing: 0; }
+:root[data-hin-places]:not([data-hin-cars]) .lst :is(.lst-price, .lst-reduced):empty, :root[data-hin-places]:not([data-hin-cars]) .lst .lst-card > span:empty { display: none; }
+:root[data-hin-places]:not([data-hin-cars]) .lst .lst-card [class^="lst-tone-"]:not(:empty) { justify-self: start; padding: 3px 8px; border-radius: var(--hin-radius); background: var(--hin-accent-soft); font-size: 13px; font-weight: 600; }
+:root[data-hin-places]:not([data-hin-cars]) .lst .lst-reduced { justify-self: start; padding: 3px 8px; border-radius: var(--hin-radius); background: var(--hin-ink); color: var(--hin-paper); font-size: 13px; font-weight: 600; }
+:root[data-hin-places]:not([data-hin-cars]) .lst .lst-price { font-weight: 650; }
+:root[data-hin-places]:not([data-hin-cars]) .lst :is(.lst-placed, .lst-featured-label) { margin: 0; color: var(--hin-ink-2); font: 600 12px/1.3 var(--hin-font); letter-spacing: .08em; text-transform: uppercase; }
+:root[data-hin-places]:not([data-hin-cars]) .lst .lst-featured-label a { letter-spacing: 0; text-transform: none; font-weight: 400; margin-inline-start: 8px; }
+:root[data-hin-places]:not([data-hin-cars]) .lst-featured { display: grid; gap: 14px; padding: 16px; border-inline-start: 4px solid var(--hin-accent); background: var(--hin-accent-soft); }
+:root[data-hin-places]:not([data-hin-cars]) .lst .lst-cta { justify-self: start; display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--hin-ink); border-radius: var(--hin-radius); color: var(--hin-ink); text-decoration: none; }
+/* list view: rows */
+:root[data-hin-places]:not([data-hin-cars]) .lst .lst-results.lst-list { gap: 0; border-top: 1px solid var(--hin-rule); }
+:root[data-hin-places]:not([data-hin-cars]) .lst .lst-list .lst-card { grid-template-columns: 112px minmax(0, 1fr); column-gap: 20px; padding-block: 16px; border-bottom: 1px solid var(--hin-rule); }
+:root[data-hin-places]:not([data-hin-cars]) .lst .lst-list .lst-card > img { grid-row: 1 / span 6; }
+:root[data-hin-places]:not([data-hin-cars]) .lst .lst-list .lst-card:not(:has(img))::before { grid-row: 1 / span 6; }
+:root[data-hin-places]:not([data-hin-cars]) .lst .lst-list .lst-card > :not(img) { grid-column: 2; }
+@media (max-width: 519px) { :root[data-hin-places]:not([data-hin-cars]) .lst .lst-list .lst-card { grid-template-columns: 84px minmax(0, 1fr); column-gap: 14px; } }
+/* pager, no results, hints, map note */
+:root[data-hin-places]:not([data-hin-cars]) .lst-pager { display: flex; flex-wrap: wrap; gap: 8px; }
+:root[data-hin-places]:not([data-hin-cars]) .lst-pager :is(a, span) { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0 14px; border: 1px solid var(--hin-rule-2); border-radius: var(--hin-radius); color: var(--hin-ink); text-decoration: none; }
+:root[data-hin-places]:not([data-hin-cars]) .lst-pager a:hover { background: var(--hin-paper-2); }
+:root[data-hin-places]:not([data-hin-cars]) .lst-pager [aria-current="page"] { background: var(--hin-ink); border-color: var(--hin-ink); color: var(--hin-paper); }
+:root[data-hin-places]:not([data-hin-cars]) .lst-search :is(.lst-none, .lst-map-note) { padding: 16px; border: 1px solid var(--hin-rule-2); border-radius: var(--hin-radius); background: var(--hin-card); }
+:root[data-hin-places]:not([data-hin-cars]) .lst-hints { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+:root[data-hin-places]:not([data-hin-cars]) .lst-hints li { padding: 0; border: 0; }
+:root[data-hin-places]:not([data-hin-cars]) .lst-hints a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--hin-rule-2); border-radius: var(--hin-radius); background: var(--hin-card); color: var(--hin-ink); }
+/* map split: map.js adds .lst-split; the plugin's map.css splits from 1024px. The filter bar spans both columns. */
+@media (min-width: 1024px) {
+  :root[data-hin-places]:not([data-hin-cars]) .lst-search.lst-split { grid-template-columns: max-content minmax(0, 1fr) max-content minmax(0, .85fr); row-gap: 0; align-items: start; }
+  :root[data-hin-places]:not([data-hin-cars]) .lst-search.lst-split > * { margin-bottom: 12px; }
+  :root[data-hin-places]:not([data-hin-cars]) .lst-search.lst-split > :not(.lst-form, .lst-map-slot, .lst-count, .lst-ranking, .lst-views) { grid-column-end: 4; }
+  :root[data-hin-places]:not([data-hin-cars]) .lst-search.lst-split > .lst-form { grid-column: 1 / -1; }
+  :root[data-hin-places]:not([data-hin-cars]) .lst-search.lst-split > .lst-map-slot { grid-column: 4; grid-row: 2 / span 10; position: sticky; top: 16px; margin: 0; }
+  :root[data-hin-places]:not([data-hin-cars]) .lst-search.lst-split .lst-results.lst-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ---- account, sign-in, claim (contributor_dashboard) ---- */
+:root[data-hin-places] { --hin-danger: #a1281d; }
+:root[data-hin-places][data-theme="dark"] { --hin-danger: #f19a8f; }
+:root[data-hin-places]:not([data-hin-cars]) .lst-dash { display: grid; gap: 20px; }
+:root[data-hin-places]:not([data-hin-cars]) .lst-dash > * { margin: 0; }
+:root[data-hin-places]:not([data-hin-cars]) .lst-dash :is(.lst-dash-signout, .lst-dash-signout-all, .lst-dash-delete) { max-width: none; padding: 0; border: 0; background: none; }
+:root[data-hin-places]:not([data-hin-cars]) .lst-dash :is(.lst-dash-signout, .lst-dash-signout-all) button { background: transparent; border-color: var(--hin-ink); color: var(--hin-ink); }
+:root[data-hin-places]:not([data-hin-cars]) .lst-dash :is(.lst-dash-signout, .lst-dash-signout-all) button:hover { background: var(--hin-paper-2); }
+:root[data-hin-places]:not([data-hin-cars]) .lst-dash .lst-dash-delete { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding-top: 20px; border-top: 1px solid var(--hin-rule); }
+:root[data-hin-places]:not([data-hin-cars]) .lst-dash .lst-dash-delete label { display: flex; align-items: center; gap: 8px; margin: 0; font-weight: 400; font-size: 15px; }
+:root[data-hin-places]:not([data-hin-cars]) .lst-dash .lst-dash-delete input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--hin-danger); }
+:root[data-hin-places]:not([data-hin-cars]) .lst-dash :is(.lst-dash-delete button, button[value="delete"]) { background: transparent; border-color: var(--hin-danger); color: var(--hin-danger); }
+:root[data-hin-places]:not([data-hin-cars]) .lst-dash :is(.lst-dash-delete button, button[value="delete"]):hover { background: var(--hin-danger); color: var(--hin-paper); }
+:root[data-hin-places]:not([data-hin-cars]) .lst-dash :is(button, input, select):focus-visible { outline: 2px solid var(--hin-ink); outline-offset: 2px; }
+:root[data-hin-places]:not([data-hin-cars]) .lst-dash-me { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+:root[data-hin-places]:not([data-hin-cars]) .lst-dash-message { padding: 12px 16px; border-inline-start: 4px solid var(--hin-accent); background: var(--hin-accent-soft); }
+:root[data-hin-places]:not([data-hin-cars]) .lst-dash-note { color: var(--hin-muted); font-size: 14px; }
+:root[data-hin-places]:not([data-hin-cars]) .lst-dash-title { margin: 0; }
+:root[data-hin-places]:not([data-hin-cars]) .lst-dash-list ul { margin: 0; padding: 0; list-style: none; }
+:root[data-hin-places]:not([data-hin-cars]) .lst-dash-item { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 12px; padding: 16px 0; border-bottom: 1px solid var(--hin-rule); }
+:root[data-hin-places]:not([data-hin-cars]) .lst-dash-item > a:first-child { color: var(--hin-ink); font-weight: 600; }
+:root[data-hin-places]:not([data-hin-cars]) .lst-dash-reviews { flex: 1 1 100%; display: grid; gap: 16px; }
+:root[data-hin-places]:not([data-hin-cars]) .lst-dash-reviews h3 { margin: 0; font-size: 16px; }
+:root[data-hin-places]:not([data-hin-cars]) .lst-dash-review-item { display: grid; gap: 8px; padding-top: 12px; border-top: 1px solid var(--hin-rule); }
+:root[data-hin-places]:not([data-hin-cars]) .lst-dash-review-item p { margin: 0; }
+:root[data-hin-places]:not([data-hin-cars]) .lst-dash-review-item details summary { display: inline-flex; align-items: center; min-height: 44px; color: var(--hin-ink-2); cursor: pointer; text-decoration: underline; }
+:root[data-hin-places]:not([data-hin-cars]) .lst-dash-state { padding: 2px 8px; border-radius: var(--hin-radius); background: var(--hin-accent-soft); font-size: 13px; font-weight: 600; }
+/* claim: each method a 44px row, the code a wide single field */
+:root[data-hin-places]:not([data-hin-cars]) .lst-dash-claim { display: grid; gap: 20px; }
+:root[data-hin-places]:not([data-hin-cars]) .lst-dash-claim > * { margin: 0; }
+:root[data-hin-places]:not([data-hin-cars]) .lst-dash-claim form { display: grid; gap: 12px; max-width: 40rem; }
+:root[data-hin-places]:not([data-hin-cars]) .lst-dash-claim form h3 { margin: 0; }
+:root[data-hin-places]:not([data-hin-cars]) .lst-dash-claim form > p { margin: 0; }
+:root[data-hin-places]:not([data-hin-cars]) .lst-dash-claim form label { display: grid; gap: 6px; }
+:root[data-hin-places]:not([data-hin-cars]) .lst-dash-claim label:has(> input[type="radio"]) { display: flex; align-items: flex-start; gap: 10px; min-height: 44px; margin: 0; padding: 10px 12px; border: 1px solid var(--hin-rule-2); border-radius: var(--hin-radius); font-weight: 400; font-size: 15px; }
+:root[data-hin-places]:not([data-hin-cars]) .lst-dash-claim label:has(> input[type="radio"]:checked) { border-color: var(--hin-ink); box-shadow: inset 0 0 0 1px var(--hin-ink); }
+:root[data-hin-places]:not([data-hin-cars]) .lst-dash-claim input[type="radio"] { width: 20px; height: 20px; margin: 0; accent-color: var(--hin-accent); }
+:root[data-hin-places]:not([data-hin-cars]) .lst-dash-claim input[name="code"] { max-width: 12ch; font-size: 22px; letter-spacing: .3em; text-align: center; }
+:root[data-hin-places]:not([data-hin-cars]) .lst-dash-done { padding: 12px 16px; border-inline-start: 4px solid var(--hin-accent); background: var(--hin-accent-soft); }
+
+/* ---- reviews block, claim badge, home latest reviews ---- */
+:root[data-hin-places]:not([data-hin-cars]) .lst-reviews-block { display: grid; gap: 16px; }
+:root[data-hin-places]:not([data-hin-cars]) .lst-reviews-block > * { margin: 0; }
+:root[data-hin-places]:not([data-hin-cars]) .lst-summary { font-size: 18px; font-weight: 600; }
+:root[data-hin-places]:not([data-hin-cars]) .lst-stars { color: var(--hin-ink); letter-spacing: .08em; }
+:root[data-hin-places]:not([data-hin-cars]) .lst-reviews-block .lst-reviews > li > p { margin: 4px 0; }
+:root[data-hin-places]:not([data-hin-cars]) .lst-reply { margin-top: 12px; padding: 12px 16px; border-inline-start: 3px solid var(--hin-accent); background: var(--hin-paper-2); }
+:root[data-hin-places]:not([data-hin-cars]) .lst-reply p { margin: 4px 0; }
+:root[data-hin-places]:not([data-hin-cars]) .lst-report { margin-top: 8px; font-size: 14px; }
+:root[data-hin-places]:not([data-hin-cars]) .lst-report summary { display: inline-flex; align-items: center; min-height: 44px; color: var(--hin-ink-2); cursor: pointer; text-decoration: underline; }
+:root[data-hin-places]:not([data-hin-cars]) .lst-report form { display: grid; gap: 10px; max-width: 40rem; margin-top: 8px; padding: 16px; border: 1px solid var(--hin-rule); border-radius: var(--hin-radius); background: var(--hin-card); }
+:root[data-hin-places]:not([data-hin-cars]) .lst-reviews-block > form.lst-form { display: grid; gap: 12px; max-width: 40rem; padding: 20px; border: 1px solid var(--hin-rule-2); border-radius: var(--hin-radius); background: var(--hin-card); }
+:root[data-hin-places]:not([data-hin-cars]) .lst-reviews-block form label { display: grid; gap: 6px; margin: 0; font: 600 13px/1.3 var(--hin-font); }
+:root[data-hin-places]:not([data-hin-cars]) .lst-reviews-block :is(input:not([type="radio"], [type="checkbox"], [type="hidden"]), select) { width: 100%; min-height: 44px; padding: 10px 12px; border: 1px solid var(--hin-rule-2); border-radius: var(--hin-radius); background: var(--hin-paper); color: var(--hin-ink); font: 400 16px/1.4 var(--hin-font); }
+:root[data-hin-places]:not([data-hin-cars]) .lst-reviews-block fieldset { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; border: 0; }
+:root[data-hin-places]:not([data-hin-cars]) .lst-reviews-block fieldset legend { margin-bottom: 6px; padding: 0; font: 600 13px/1.3 var(--hin-font); }
+:root[data-hin-places]:not([data-hin-cars]) .lst-reviews-block fieldset label { display: inline-flex; align-items: center; gap: 6px; min-width: 56px; min-height: 44px; padding: 0 12px; border: 1px solid var(--hin-rule-2); border-radius: var(--hin-radius); font-size: 16px; font-weight: 400; }
+:root[data-hin-places]:not([data-hin-cars]) .lst-reviews-block fieldset label:has(:checked) { border-color: var(--hin-ink); background: var(--hin-accent-soft); }
+:root[data-hin-places]:not([data-hin-cars]) .lst-reviews-block label:has(> input[type="checkbox"]) { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; font-weight: 400; }
+:root[data-hin-places]:not([data-hin-cars]) .lst-reviews-block input[type="checkbox"], :root[data-hin-places]:not([data-hin-cars]) .lst-reviews-block input[type="radio"] { accent-color: var(--hin-accent); }
+:root[data-hin-places]:not([data-hin-cars]) .lst-reviews-block button { justify-self: start; min-height: 44px; padding: 0 20px; border: 1px solid var(--hin-accent); border-radius: var(--hin-radius); background: var(--hin-accent); color: var(--hin-on-accent); font: 600 15px/1 var(--hin-font); cursor: pointer; }
+:root[data-hin-places]:not([data-hin-cars]) .lst-reviews-block :focus-visible { outline: 2px solid var(--hin-ink); outline-offset: 2px; }
+:root[data-hin-places]:not([data-hin-cars]) :is(.lst-review-links, .lst-more) { color: var(--hin-muted); font-size: 14px; }
+:root[data-hin-places]:not([data-hin-cars]) .lst-claimed { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: var(--hin-radius); background: var(--hin-accent-soft); color: var(--hin-ink); font-size: 13px; font-weight: 600; }
+:root[data-hin-places]:not([data-hin-cars]) .lst-claim-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--hin-ink); font-size: 14px; }
+:root[data-hin-places]:not([data-hin-cars]) .lst-latest > h2 { margin: 0 0 8px; }
+:root[data-hin-places]:not([data-hin-cars]) .lst-latest .lst-reviews p { margin: 4px 0; }
+
+/* ---- place page: message form for claimed places only ----
+   The theme cannot read the claimed state; the plugin's badge (span.lst-claimed) is the gate. */
+.hin-place__msg { display: none; }
+.hin-place:has(.hin-slot--claim .lst-claimed) .hin-place__msg { display: grid; gap: 12px; padding-top: 16px; border-top: 1px solid var(--hin-rule-2); }
+:root[data-hin-places]:not([data-hin-cars]) .hin-place__msg :is(h2, .hm-section, .hm-container) { margin: 0; padding: 0; }
+:root[data-hin-places]:not([data-hin-cars]) .hin-place__msg form { display: grid; gap: 12px; }
+:root[data-hin-places]:not([data-hin-cars]) .hin-place__msg :is(input:not([type="checkbox"], [type="radio"]), textarea, select) { width: 100%; min-height: 44px; }
+:root[data-hin-places]:not([data-hin-cars]) .hin-place__msg button { min-height: 44px; }

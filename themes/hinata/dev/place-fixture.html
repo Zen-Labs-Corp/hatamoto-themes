@@ -1,93 +1,357 @@
-<!-- Dev only, never packaged. The structure of the blocks a place site prints that the theme
-     does not own (the listings plugin draws them), each wrapped the way the engine wraps a page
-     block. Copied in shape from the mockup; re-copy when the listings plugin ships its markup.
-     Content is invented (example.com, reserved phone numbers). shoot-place.mjs swaps one template
-     into main of a seed page. Templates: account (contributor_dashboard), submit (listing_submit),
-     plans (placement_plans), placed (placed_entries), latest (latest_reviews), reviews
-     (listing_reviews, goes after the place page content). -->
-<template id="account">
-<section class="hm-section hm-section--contributor_dashboard"><section class="lst lst-account">
-<h2>Your places</h2>
-<form method="post" action="/account/sign-in" class="lst-form lst-signin">
-<label>Email <input type="email" name="email" placeholder="you@example.com" autocomplete="email"></label>
-<button type="submit">Email me a sign-in link</button>
+<!-- Dev only, never packaged. Markup of the blocks a place site prints that the theme does not own
+     (the listings plugin draws them), copied from the listings 0.12.0 templates with every template
+     action replaced by an invented value (example.com, reserved phone numbers), each wrapped the way the
+     engine wraps a page block. Re-copy when the plugin markup changes. shoot-place.mjs swaps one template
+     into main of a seed page. Templates: search, search-map, search-list, search-none (listing_search),
+     signin, account, claim (contributor_dashboard), submit (listing_submit), plans (placement_plans),
+     placed (placed_entries), latest (latest_reviews), reviews (listing_reviews, after the place page
+     content), claimed (claim_badge, both states), place-msg (the message block of the place page). -->
+<template id="search">
+<section class="hm-section hm-section--listing_search"><section class="lst lst-search">
+<form method="get" action="/search" class="lst-form">
+<label class="lst-filter">Category <select name="f1"><option value="">All categories</option><option value="c1">Cafes</option><option value="c2">Plumbers</option></select></label>
+<label class="lst-filter">Rating <select name="f2"><option value="">Any rating</option><option value="4">4 and up</option><option value="3">3 and up</option></select></label>
+<label class="lst-filter">Claimed only <input type="checkbox" name="f3" value="1"></label>
+<label class="lst-filter">Where <select name="area"><option value="">Anywhere</option><option value="a1">Kettlewick</option><option value="a2">Corran</option></select></label>
+<label class="lst-q">What <input type="search" name="q" value="" placeholder="Name or service" maxlength="100"></label>
+<label class="lst-sort">Sort <select name="sort"><option value="new">Newest</option><option value="rating">Best rated</option><option value="reviews">Most reviews</option><option value="near">Nearest</option></select></label>
+<input type="hidden" name="near" value=""><button type="button" class="lst-near" data-lst-near hidden>Use my location</button>
+<button type="submit">Search</button>
 </form>
-<table class="lst-table"><thead><tr><th>Place</th><th>Status</th><th>Updated</th><th></th></tr></thead><tbody>
-<tr><td>Sample Bakery</td><td>Published</td><td>2 days ago</td><td><a href="/account/places/sample-bakery">Edit</a></td></tr>
-<tr><td>Example Plumbing</td><td>In review</td><td>Today</td><td><a href="/account/places/example-plumbing">Edit</a></td></tr>
-</tbody></table>
-<form method="post" action="/account/claim" class="lst-form lst-claim">
-<label>Claim code <input type="text" name="code" placeholder="ABCD-1234" maxlength="20"></label>
-<button type="submit">Claim this place</button>
+<p class="lst-count">9 places</p>
+<a class="lst-ranking" href="/ranking">How results are ranked</a>
+<details class="lst-alert"><summary>Email me new matches</summary>
+<form method="post" action="/p/listings/alerts" class="lst-alert-form">
+<p class="lst-alert-title">Get new places by email</p>
+<label class="lst-alert-email">Email <input type="email" name="email" required maxlength="254" autocomplete="email"></label>
+<label><input type="radio" name="frequency" value="daily" checked> Once a day</label>
+<label><input type="radio" name="frequency" value="instant"> As soon as one is added</label>
+<input type="hidden" name="s" value="x">
+<button type="submit">Create alert</button>
+<p class="lst-alert-note">You can stop it from any email.</p>
+</form></details>
+<p class="lst-views"><span aria-current="true" data-lst-view="grid">Grid</span> <a href="/search?view=list" data-lst-view="list">List</a> <a href="/search?view=map" data-lst-view="map">Map</a> </p>
+<section class="lst-featured"><p class="lst-featured-label">Featured · paid placement <a class="lst-ranking" href="/ranking">How results are ranked</a></p><ul class="lst-results lst-grid"><li class="lst-card lst-card-placed"><img src="/theme/assets/screenshot.png" alt="" loading="lazy"><p class="lst-price"></p><a class="lst-name" href="/places/harbour-fish-bar">Harbour Fish Bar</a><p class="lst-place">Kettlewick · Takeaways</p><span class="lst-tone-neutral"></span><p class="lst-rating" aria-label="4.7 / 5">★★★★★ 4.7 (58)</p><span class="lst-placed">Paid placement</span></li></ul></section>
+<ul class="lst-results lst-grid"><li class="lst-card"><img src="/theme/assets/screenshot.png" alt="" loading="lazy"><p class="lst-price"></p><a class="lst-name" href="/places/sample-bakery">Sample Bakery</a><p class="lst-place">Kettlewick · Cafes</p><span class="lst-tone-neutral"></span><p class="lst-rating" aria-label="4.8 / 5">★★★★★ 4.8 (37)</p></li>
+<li class="lst-card"><p class="lst-price"></p><a class="lst-name" href="/places/example-plumbing">Example Plumbing</a><p class="lst-place">Corran · Plumbers</p><span class="lst-tone-neutral"></span><p class="lst-distance">0.6 km</p><p class="lst-rating" aria-label="4.2 / 5">★★★★☆ 4.2 (12)</p></li>
+<li class="lst-card"><img src="/theme/assets/screenshot.png" alt="" loading="lazy"><p class="lst-price"></p><a class="lst-name" href="/places/the-copper-kettle">The Copper Kettle</a><p class="lst-place">Kettlewick · Cafes</p><span class="lst-tone-neutral"></span><p class="lst-rating">No reviews yet</p></li>
+<li class="lst-card"><img src="/theme/assets/screenshot.png" alt="" loading="lazy"><p class="lst-price"></p><a class="lst-name" href="/places/ashby-pipeworks">Ashby Pipeworks</a><p class="lst-place">Ashby · Plumbers</p><span class="lst-tone-neutral"></span><p class="lst-rating" aria-label="4.5 / 5">★★★★☆ 4.5 (9)</p></li>
+<li class="lst-card"><img src="/theme/assets/screenshot.png" alt="" loading="lazy"><p class="lst-price"></p><a class="lst-name" href="/places/long-name">The Extraordinarily Long Named Family Hardware and Garden Supplies Company of Kettlewick and Corran</a><p class="lst-place">Kettlewick · Hardware</p><span class="lst-tone-neutral"></span><p class="lst-rating" aria-label="3.9 / 5">★★★★☆ 3.9 (4)</p></li>
+<li class="lst-card"><p class="lst-price"></p><a class="lst-name" href="/places/mill-lane-books">Mill Lane Books</a><p class="lst-place">Corran · Bookshops</p><span class="lst-tone-neutral"></span><p class="lst-rating">No reviews yet</p></li>
+<li class="lst-card"><img src="/theme/assets/screenshot.png" alt="" loading="lazy"><p class="lst-price"></p><a class="lst-name" href="/places/north-star-cycles">North Star Cycles</a><p class="lst-place">Ashby · Bikes</p><span class="lst-tone-neutral"></span><p class="lst-rating" aria-label="5.0 / 5">★★★★★ 5.0 (2)</p></li></ul>
+
+<nav class="lst-pager"><a rel="prev" href="/search?page=1">Previous</a> <a href="/search?page=1">1</a> <span aria-current="page">2</span> <a href="/search?page=3">3</a> <a rel="next" href="/search?page=3">Next</a></nav>
+</section></section>
+</template>
+<template id="search-map">
+<section class="hm-section hm-section--listing_search"><section class="lst lst-search lst-split">
+<form method="get" action="/search" class="lst-form">
+<label class="lst-filter">Category <select name="f1"><option value="">All categories</option><option value="c1">Cafes</option><option value="c2">Plumbers</option></select></label>
+<label class="lst-filter">Rating <select name="f2"><option value="">Any rating</option><option value="4">4 and up</option><option value="3">3 and up</option></select></label>
+<label class="lst-filter">Claimed only <input type="checkbox" name="f3" value="1"></label>
+<label class="lst-filter">Where <select name="area"><option value="">Anywhere</option><option value="a1">Kettlewick</option><option value="a2">Corran</option></select></label>
+<label class="lst-q">What <input type="search" name="q" value="" placeholder="Name or service" maxlength="100"></label>
+<label class="lst-sort">Sort <select name="sort"><option value="new">Newest</option><option value="rating">Best rated</option><option value="reviews">Most reviews</option><option value="near">Nearest</option></select></label>
+<input type="hidden" name="near" value=""><button type="button" class="lst-near" data-lst-near hidden>Use my location</button>
+<button type="submit">Search</button>
+</form>
+<p class="lst-count">9 places</p>
+<a class="lst-ranking" href="/ranking">How results are ranked</a>
+<details class="lst-alert"><summary>Email me new matches</summary>
+<form method="post" action="/p/listings/alerts" class="lst-alert-form">
+<p class="lst-alert-title">Get new places by email</p>
+<label class="lst-alert-email">Email <input type="email" name="email" required maxlength="254" autocomplete="email"></label>
+<label><input type="radio" name="frequency" value="daily" checked> Once a day</label>
+<label><input type="radio" name="frequency" value="instant"> As soon as one is added</label>
+<input type="hidden" name="s" value="x">
+<button type="submit">Create alert</button>
+<p class="lst-alert-note">You can stop it from any email.</p>
+</form></details>
+<p class="lst-views"><a href="/search?view=grid" data-lst-view="grid">Grid</a> <a href="/search?view=list" data-lst-view="list">List</a> <span aria-current="true" data-lst-view="map">Map</span> </p>
+
+<ul class="lst-results lst-grid"><li class="lst-card"><img src="/theme/assets/screenshot.png" alt="" loading="lazy"><p class="lst-price"></p><a class="lst-name" href="/places/sample-bakery">Sample Bakery</a><p class="lst-place">Kettlewick · Cafes</p><span class="lst-tone-neutral"></span><p class="lst-rating" aria-label="4.8 / 5">★★★★★ 4.8 (37)</p></li>
+<li class="lst-card"><p class="lst-price"></p><a class="lst-name" href="/places/example-plumbing">Example Plumbing</a><p class="lst-place">Corran · Plumbers</p><span class="lst-tone-neutral"></span><p class="lst-distance">0.6 km</p><p class="lst-rating" aria-label="4.2 / 5">★★★★☆ 4.2 (12)</p></li>
+<li class="lst-card"><img src="/theme/assets/screenshot.png" alt="" loading="lazy"><p class="lst-price"></p><a class="lst-name" href="/places/the-copper-kettle">The Copper Kettle</a><p class="lst-place">Kettlewick · Cafes</p><span class="lst-tone-neutral"></span><p class="lst-rating">No reviews yet</p></li>
+<li class="lst-card"><img src="/theme/assets/screenshot.png" alt="" loading="lazy"><p class="lst-price"></p><a class="lst-name" href="/places/ashby-pipeworks">Ashby Pipeworks</a><p class="lst-place">Ashby · Plumbers</p><span class="lst-tone-neutral"></span><p class="lst-rating" aria-label="4.5 / 5">★★★★☆ 4.5 (9)</p></li>
+<li class="lst-card"><img src="/theme/assets/screenshot.png" alt="" loading="lazy"><p class="lst-price"></p><a class="lst-name" href="/places/long-name">The Extraordinarily Long Named Family Hardware and Garden Supplies Company of Kettlewick and Corran</a><p class="lst-place">Kettlewick · Hardware</p><span class="lst-tone-neutral"></span><p class="lst-rating" aria-label="3.9 / 5">★★★★☆ 3.9 (4)</p></li>
+<li class="lst-card"><p class="lst-price"></p><a class="lst-name" href="/places/mill-lane-books">Mill Lane Books</a><p class="lst-place">Corran · Bookshops</p><span class="lst-tone-neutral"></span><p class="lst-rating">No reviews yet</p></li>
+<li class="lst-card"><img src="/theme/assets/screenshot.png" alt="" loading="lazy"><p class="lst-price"></p><a class="lst-name" href="/places/north-star-cycles">North Star Cycles</a><p class="lst-place">Ashby · Bikes</p><span class="lst-tone-neutral"></span><p class="lst-rating" aria-label="5.0 / 5">★★★★★ 5.0 (2)</p></li></ul>
+<div class="lst-map-slot"><section class="lst lst-map-wrap"><div class="lst-map" style="height:70vh;background:#d9d4c7"></div></section></div>
+<nav class="lst-pager"><a rel="prev" href="/search?page=1">Previous</a> <a href="/search?page=1">1</a> <span aria-current="page">2</span> <a href="/search?page=3">3</a> <a rel="next" href="/search?page=3">Next</a></nav>
+</section></section>
+</template>
+<template id="search-list">
+<section class="hm-section hm-section--listing_search"><section class="lst lst-search">
+<form method="get" action="/search" class="lst-form">
+<label class="lst-filter">Category <select name="f1"><option value="">All categories</option><option value="c1">Cafes</option><option value="c2">Plumbers</option></select></label>
+<label class="lst-filter">Rating <select name="f2"><option value="">Any rating</option><option value="4">4 and up</option><option value="3">3 and up</option></select></label>
+<label class="lst-filter">Claimed only <input type="checkbox" name="f3" value="1"></label>
+<label class="lst-filter">Where <select name="area"><option value="">Anywhere</option><option value="a1">Kettlewick</option><option value="a2">Corran</option></select></label>
+<label class="lst-q">What <input type="search" name="q" value="" placeholder="Name or service" maxlength="100"></label>
+<label class="lst-sort">Sort <select name="sort"><option value="new">Newest</option><option value="rating">Best rated</option><option value="reviews">Most reviews</option><option value="near">Nearest</option></select></label>
+<input type="hidden" name="near" value=""><button type="button" class="lst-near" data-lst-near hidden>Use my location</button>
+<button type="submit">Search</button>
+</form>
+<p class="lst-count">9 places</p>
+<a class="lst-ranking" href="/ranking">How results are ranked</a>
+<details class="lst-alert"><summary>Email me new matches</summary>
+<form method="post" action="/p/listings/alerts" class="lst-alert-form">
+<p class="lst-alert-title">Get new places by email</p>
+<label class="lst-alert-email">Email <input type="email" name="email" required maxlength="254" autocomplete="email"></label>
+<label><input type="radio" name="frequency" value="daily" checked> Once a day</label>
+<label><input type="radio" name="frequency" value="instant"> As soon as one is added</label>
+<input type="hidden" name="s" value="x">
+<button type="submit">Create alert</button>
+<p class="lst-alert-note">You can stop it from any email.</p>
+</form></details>
+<p class="lst-views"><a href="/search?view=grid" data-lst-view="grid">Grid</a> <span aria-current="true" data-lst-view="list">List</span> <a href="/search?view=map" data-lst-view="map">Map</a> </p>
+
+<ul class="lst-results lst-list"><li class="lst-card"><img src="/theme/assets/screenshot.png" alt="" loading="lazy"><p class="lst-price"></p><a class="lst-name" href="/places/sample-bakery">Sample Bakery</a><p class="lst-place">Kettlewick · Cafes</p><span class="lst-tone-neutral"></span><p class="lst-rating" aria-label="4.8 / 5">★★★★★ 4.8 (37)</p></li>
+<li class="lst-card"><p class="lst-price"></p><a class="lst-name" href="/places/example-plumbing">Example Plumbing</a><p class="lst-place">Corran · Plumbers</p><span class="lst-tone-neutral"></span><p class="lst-distance">0.6 km</p><p class="lst-rating" aria-label="4.2 / 5">★★★★☆ 4.2 (12)</p></li>
+<li class="lst-card"><img src="/theme/assets/screenshot.png" alt="" loading="lazy"><p class="lst-price"></p><a class="lst-name" href="/places/the-copper-kettle">The Copper Kettle</a><p class="lst-place">Kettlewick · Cafes</p><span class="lst-tone-neutral"></span><p class="lst-rating">No reviews yet</p></li>
+<li class="lst-card"><img src="/theme/assets/screenshot.png" alt="" loading="lazy"><p class="lst-price"></p><a class="lst-name" href="/places/ashby-pipeworks">Ashby Pipeworks</a><p class="lst-place">Ashby · Plumbers</p><span class="lst-tone-neutral"></span><p class="lst-rating" aria-label="4.5 / 5">★★★★☆ 4.5 (9)</p></li>
+<li class="lst-card"><img src="/theme/assets/screenshot.png" alt="" loading="lazy"><p class="lst-price"></p><a class="lst-name" href="/places/long-name">The Extraordinarily Long Named Family Hardware and Garden Supplies Company of Kettlewick and Corran</a><p class="lst-place">Kettlewick · Hardware</p><span class="lst-tone-neutral"></span><p class="lst-rating" aria-label="3.9 / 5">★★★★☆ 3.9 (4)</p></li>
+<li class="lst-card"><p class="lst-price"></p><a class="lst-name" href="/places/mill-lane-books">Mill Lane Books</a><p class="lst-place">Corran · Bookshops</p><span class="lst-tone-neutral"></span><p class="lst-rating">No reviews yet</p></li>
+<li class="lst-card"><img src="/theme/assets/screenshot.png" alt="" loading="lazy"><p class="lst-price"></p><a class="lst-name" href="/places/north-star-cycles">North Star Cycles</a><p class="lst-place">Ashby · Bikes</p><span class="lst-tone-neutral"></span><p class="lst-rating" aria-label="5.0 / 5">★★★★★ 5.0 (2)</p></li></ul>
+
+<nav class="lst-pager"><a rel="prev" href="/search?page=1">Previous</a> <a href="/search?page=1">1</a> <span aria-current="page">2</span> <a href="/search?page=3">3</a> <a rel="next" href="/search?page=3">Next</a></nav>
+</section></section>
+</template>
+<template id="search-none">
+<section class="hm-section hm-section--listing_search"><section class="lst lst-search">
+<form method="get" action="/search" class="lst-form">
+<label class="lst-filter">Category <select name="f1"><option value="">All categories</option><option value="c1">Cafes</option><option value="c2">Plumbers</option></select></label>
+<label class="lst-filter">Rating <select name="f2"><option value="">Any rating</option><option value="4">4 and up</option><option value="3">3 and up</option></select></label>
+<label class="lst-filter">Claimed only <input type="checkbox" name="f3" value="1"></label>
+<label class="lst-filter">Where <select name="area"><option value="">Anywhere</option><option value="a1">Kettlewick</option><option value="a2">Corran</option></select></label>
+<label class="lst-q">What <input type="search" name="q" value="" placeholder="Name or service" maxlength="100"></label>
+<label class="lst-sort">Sort <select name="sort"><option value="new">Newest</option><option value="rating">Best rated</option><option value="reviews">Most reviews</option><option value="near">Nearest</option></select></label>
+<input type="hidden" name="near" value=""><button type="button" class="lst-near" data-lst-near hidden>Use my location</button>
+<button type="submit">Search</button>
+</form>
+<p class="lst-count">0 places</p>
+<a class="lst-ranking" href="/ranking">How results are ranked</a>
+<details class="lst-alert"><summary>Email me new matches</summary>
+<form method="post" action="/p/listings/alerts" class="lst-alert-form">
+<p class="lst-alert-title">Get new places by email</p>
+<label class="lst-alert-email">Email <input type="email" name="email" required maxlength="254" autocomplete="email"></label>
+<label><input type="radio" name="frequency" value="daily" checked> Once a day</label>
+<label><input type="radio" name="frequency" value="instant"> As soon as one is added</label>
+<input type="hidden" name="s" value="x">
+<button type="submit">Create alert</button>
+<p class="lst-alert-note">You can stop it from any email.</p>
+</form></details>
+<p class="lst-views"><span aria-current="true" data-lst-view="grid">Grid</span> <a href="/search?view=list" data-lst-view="list">List</a> <a href="/search?view=map" data-lst-view="map">Map</a> </p>
+
+<ul class="lst-results lst-grid"></ul>
+
+<p class="lst-none">No places match</p><ul class="lst-hints"><li><a href="/search">Clear the filters</a></li><li><a href="/search?area=a1">Try Kettlewick</a></li><li><a href="/add-business">Add a business</a></li></ul>
+</section></section>
+</template>
+<template id="signin">
+<section class="hm-section hm-section--contributor_dashboard"><section class="lst lst-dash">
+<form method="post" action="/p/listings/account/signin" class="lst-dash-signin">
+<h2 class="lst-dash-title">Sign in</h2>
+<label>Email <input type="email" name="email" required maxlength="254" autocomplete="email"></label>
+<input type="hidden" name="b" value="x">
+<button type="submit">Email me a sign-in link</button>
+<p class="lst-dash-note">We email you a link. No password.</p>
 </form>
 </section></section>
 </template>
-
+<template id="account">
+<section class="hm-section hm-section--contributor_dashboard"><section class="lst lst-dash">
+<p class="lst-dash-message" role="status">Your edit was sent for review.</p>
+<p class="lst-dash-me">Signed in as you@example.com</p>
+<form method="post" action="/p/listings/account/signout" class="lst-dash-signout"><input type="hidden" name="b" value="x"><input type="hidden" name="c" value="y"><button type="submit">Sign out</button></form>
+<div class="lst-dash-list">
+<h2 class="lst-dash-title">Your places</h2>
+<ul><li class="lst-dash-item"><a href="/places/sample-bakery">Sample Bakery</a> <span class="lst-dash-state">Claimed</span> <span class="lst-dash-messages">2 messages</span> <span class="lst-dash-rating">4.8 (37)</span> <a class="lst-dash-edit" href="/account/edit?e=1">Edit details</a>
+<div class="lst-dash-reviews"><h3>Reviews</h3>
+<div class="lst-dash-review-item"><p><span class="lst-dash-stars-text">★★★★★</span> Alex visited March 2026</p>
+<p>Lovely sourdough and quick service.</p>
+<form method="post" action="/p/listings/account/reply" class="lst-dash-reply"><label>Your reply <input type="text" name="text" required maxlength="2000" value=""></label>
+<input type="hidden" name="b" value="x"><input type="hidden" name="c" value="y"><button type="submit">Send reply</button></form>
+<details><summary>Report this review</summary>
+<form method="post" action="/p/listings/account/report" class="lst-dash-report"><label>Reason <select name="reason"><option value="fake">Not a real visit</option></select></label>
+<label>Details <input type="text" name="details" maxlength="1000"></label>
+<input type="hidden" name="review" value="r1"><button type="submit">Send report</button></form>
+</details></div></div></li>
+<li class="lst-dash-item"><a href="/places/example-plumbing">Example Plumbing</a> <span class="lst-dash-state">Waiting for a check</span></li></ul>
+<p class="lst-dash-note">We check every claim before a place is yours.</p>
+</div>
+<form method="post" action="/p/listings/account/signout-all" class="lst-dash-signout-all"><input type="hidden" name="b" value="x"><input type="hidden" name="c" value="y"><button type="submit">Sign out everywhere</button></form>
+<form method="post" action="/p/listings/account/delete-me" class="lst-dash-delete"><label><input type="checkbox" name="confirm" value="1" required> I understand this cannot be undone</label> <input type="hidden" name="b" value="x"><input type="hidden" name="c" value="y"><button type="submit">Delete my account</button></form>
+</section></section>
+</template>
+<template id="claim">
+<section class="hm-section hm-section--contributor_dashboard"><section class="lst lst-dash">
+<div class="lst-dash-claim">
+<h2 class="lst-dash-title">Claim Sample Bakery</h2>
+<form method="post" action="/p/listings/account/claim">
+<p>How should we check it is yours?</p>
+<label><input type="radio" name="method" value="email" checked> Email a code to e••••@example.com</label>
+<label><input type="radio" name="method" value="phone"> Text a code to •••• •• 0123</label>
+<label><input type="radio" name="method" value="manual"> Ask us to check by hand</label>
+<label>Anything we should know? <input type="text" name="note" maxlength="1000"></label>
+<input type="hidden" name="b" value="x"><input type="hidden" name="c" value="y">
+<button type="submit">Send the code</button>
+</form>
+<form method="post" action="/p/listings/account/claim/code">
+<h3>Enter your code</h3>
+<p>We sent a six digit code. It works for ten minutes.</p>
+<label>Code <input type="text" name="code" required inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code"></label>
+<input type="hidden" name="b" value="x"><input type="hidden" name="c" value="y">
+<button type="submit">Confirm</button>
+</form>
+<p class="lst-dash-note">Claiming is free. A place stays listed whether or not it is claimed.</p>
+</div>
+</section></section>
+</template>
 <template id="submit">
 <section class="hm-section hm-section--listing_submit"><section class="lst lst-submit">
-<h2>Add your business</h2>
-<form method="post" action="/add-a-place" class="lst-form">
-<label>Business name <input type="text" name="name" required></label>
-<label>Category <select name="category"><option value="">Choose one</option><option>Cafes</option><option>Plumbers</option></select></label>
-<label>Area <select name="area"><option value="">Choose one</option><option>Kettlewick</option><option>Corran</option></select></label>
-<label>Address <input type="text" name="address"></label>
-<label>Phone <input type="tel" name="phone" placeholder="020 7946 0000"></label>
-<label>Website <input type="url" name="website" placeholder="https://example.com"></label>
-<label>About <textarea name="about" rows="4"></textarea></label>
-<label class="lst-check"><input type="checkbox" name="terms" required> I run this business</label>
+<h2 class="lst-submit-title">Add your business</h2>
+<p class="lst-submit-message" role="status">That business is already listed. <a class="lst-submit-claim" href="/claim?t=e1">Claim it</a></p>
+<p class="lst-submit-signin">Sign in to add a business. <a href="/sign-in">Sign in</a></p>
+<form method="post" action="/p/listings/submit" class="lst-submit-form">
+<label>Business name <input type="text" name="name" required minlength="2" maxlength="120"></label>
+<label>Category <select name="category" required><option value="">Choose one</option><option value="c1">Cafes</option><option value="c2">Plumbers</option></select></label>
+<label>Area <select name="area"><option value="">Choose one</option><option value="a1">Kettlewick</option><option value="a2">Corran</option></select></label>
+<label>Address <input type="text" name="address" maxlength="200"></label>
+<label>Postcode <input type="text" name="postcode" required maxlength="12"></label>
+<label>Phone <input type="tel" name="phone" maxlength="30"></label>
+<label>Website <input type="url" name="website" maxlength="300"></label>
+<fieldset><legend>Opening hours</legend>
+<div class="lst-submit-hours-row"><span>Monday</span> <input type="text" name="oMonday" maxlength="5" placeholder="09:00"> <input type="text" name="cMonday" maxlength="5" placeholder="17:00"> <label><input type="checkbox" name="xMonday" value="1"> Closed</label></div>
+<div class="lst-submit-hours-row"><span>Tuesday</span> <input type="text" name="oTuesday" maxlength="5" placeholder="09:00"> <input type="text" name="cTuesday" maxlength="5" placeholder="17:00"> <label><input type="checkbox" name="xTuesday" value="1"> Closed</label></div>
+<div class="lst-submit-hours-row"><span>Wednesday</span> <input type="text" name="oWednesday" maxlength="5" placeholder="09:00"> <input type="text" name="cWednesday" maxlength="5" placeholder="17:00"> <label><input type="checkbox" name="xWednesday" value="1"> Closed</label></div>
+</fieldset>
+<input type="hidden" name="b" value="x"><input type="hidden" name="c" value="y">
 <button type="submit">Send for review</button>
 </form>
+<p class="lst-submit-note">We check every business before it appears.</p>
 </section></section>
 </template>
-
 <template id="plans">
 <section class="hm-section hm-section--placement_plans"><section class="lst lst-plans">
-<h2>Advertise your place</h2>
-<form method="post" action="/advertise" class="lst-form">
-<fieldset><legend>Choose a plan</legend>
-<label class="lst-plan"><input type="radio" name="plan" value="week" checked> <span>One week</span> <strong>£15</strong></label>
-<label class="lst-plan"><input type="radio" name="plan" value="month"> <span>One month</span> <strong>£45</strong></label>
-<label class="lst-plan"><input type="radio" name="plan" value="quarter"> <span>Three months</span> <strong>£110</strong></label>
-</fieldset>
-<button type="submit">Continue to payment</button>
-</form>
-</section></section>
-</template>
-
-<template id="placed">
-<section class="hm-section hm-section--placed_entries"><section class="lst lst-placed">
-<h2>Sponsored places</h2>
-<ul class="lst-rows">
-<li class="lst-row"><a class="lst-name" href="/places/sample-bakery">Sample Bakery</a><p class="lst-place">Bakers in Kettlewick</p><span class="lst-tone-sponsored">Sponsored</span></li>
-<li class="lst-row"><a class="lst-name" href="/places/example-plumbing">Example Plumbing</a><p class="lst-place">Plumbers in Corran</p><span class="lst-tone-sponsored">Sponsored</span></li>
+<h2 class="lst-plans-title">Advertise</h2>
+<p class="lst-plans-message" role="status">Your payment was received.</p>
+<div class="lst-plans-leave">
+<h3>Leave a placement</h3>
+<p>You can end a placement at any time.</p>
+<a class="lst-leave" href="/account" rel="noopener">Manage in your account</a>
+</div>
+<h3 class="lst-plans-subtitle">Placements</h3>
+<ul class="lst-plans-list"><li class="lst-plan"><span class="lst-plan-title">Category top</span> <span class="lst-plan-price">£20.00</span> <span class="lst-plan-days">30 days</span> <span class="lst-plan-status">2 of 3 slots free</span></li>
+<li class="lst-plan"><span class="lst-plan-title">Home page</span> <span class="lst-plan-price">£45.00</span> <span class="lst-plan-days">30 days</span> <span class="lst-plan-status">Full</span></li>
 </ul>
+<h3 class="lst-plans-subtitle">Your businesses</h3>
+<div class="lst-offer"><h4 class="lst-offer-name">Sample Bakery</h4>
+<form method="post" action="/p/listings/plans/buy" class="lst-option"><span>Category top · £20.00 · 30 days · Available</span>
+<input type="hidden" name="plan" value="p1"><input type="hidden" name="s" value="c1"><input type="hidden" name="e" value="e1"><button type="submit">Buy</button></form>
+<p class="lst-option lst-option-off">Home page · £45.00 · 30 days · Full</p>
+</div>
+<div class="lst-mine"><h3>Your placements</h3>
+<ul><li>Sample Bakery · Category top · Live until 3 May · £20.00</li></ul>
+<p class="lst-plans-note">We email you a week before a placement ends.</p>
+<p class="lst-plans-note">A receipt is emailed for every payment.</p></div>
+<p class="lst-plans-note">Placements are always labelled as paid and never change a rating.</p>
 </section></section>
 </template>
-
+<template id="placed">
+<section class="hm-section hm-section--placed_entries"><section class="lst lst-featured lst-home-placed"><ul class="lst-results lst-grid">
+<li class="lst-card lst-card-placed"><img src="/theme/assets/screenshot.png" alt="" loading="lazy">
+<p class="lst-price"></p><a class="lst-name" href="/places/x">Harbour Fish Bar</a>
+<p class="lst-place">Kettlewick · Takeaways</p>
+<span class="lst-placed">Paid placement</span></li>
+<li class="lst-card lst-card-placed"><img src="/theme/assets/screenshot.png" alt="" loading="lazy">
+<p class="lst-price"></p><a class="lst-name" href="/places/x">Sample Bakery</a>
+<p class="lst-place">Kettlewick · Cafes</p>
+<span class="lst-placed">Paid placement</span></li>
+<li class="lst-card lst-card-placed"><img src="/theme/assets/screenshot.png" alt="" loading="lazy">
+<p class="lst-price"></p><a class="lst-name" href="/places/x">Example Plumbing</a>
+<p class="lst-place">Corran · Plumbers</p>
+<span class="lst-placed">Paid placement</span></li>
+</ul></section></section>
+</template>
 <template id="latest">
 <section class="hm-section hm-section--latest_reviews"><section class="lst lst-latest">
 <h2>Latest reviews</h2>
 <ul class="lst-reviews">
-<li><p class="lst-stars">5 out of 5</p><a href="/places/sample-bakery">Sample Bakery</a><p>Friendly, quick and the bread was still warm.</p></li>
-<li><p class="lst-stars">4 out of 5</p><a href="/places/example-plumbing">Example Plumbing</a><p>Turned up on time and fixed the leak in an hour.</p></li>
+<li><p class="lst-stars" aria-label="5 out of 5">★★★★★</p><a href="/places/sample-bakery">Sample Bakery</a><p>Lovely sourdough and quick service.</p></li>
+<li><p class="lst-stars" aria-label="4 out of 5">★★★★☆</p><a href="/places/example-plumbing">Example Plumbing</a><p>Fixed the leak in an hour, tidy work.</p></li>
+<li><p class="lst-stars" aria-label="3 out of 5">★★★☆☆</p><a href="/places/the-copper-kettle">The Copper Kettle</a><p>Good coffee, slow on busy mornings.</p></li>
 </ul>
 </section></section>
 </template>
-
 <template id="reviews">
 <section class="hm-section hm-section--listing_reviews"><section class="lst lst-reviews-block" id="reviews">
 <h2>Reviews</h2>
-<p class="lst-summary"><span class="lst-stars">4.5 out of 5</span> from 12 reviews</p>
+<p class="lst-summary"><span class="lst-stars" aria-label="4.8 out of 5">★★★★★</span> 4.8 · 37 reviews</p>
 <ul class="lst-reviews">
-<li><p class="lst-stars">5 out of 5</p><p><strong>A. Sample</strong>, 3 weeks ago</p><p>Great service from start to finish.</p>
-<div class="lst-reply"><p><strong>Reply from the owner</strong></p><p>Thank you, see you again soon.</p></div></li>
-<li><p class="lst-stars">4 out of 5</p><p><strong>B. Example</strong>, last month</p><p>Good value, a little busy at lunchtime.</p></li>
+<li><p class="lst-stars" aria-label="★★★★★">★★★★★</p><p><strong>Alex</strong> visited March 2026</p><p>Lovely sourdough and quick service.</p>
+<div class="lst-reply"><p><strong>Reply from Sample Bakery</strong></p><p>Thank you, see you soon.</p></div>
+<details class="lst-report"><summary>Report this review</summary><form method="post" action="/p/listings/r/report" class="lst-form"><input type="hidden" name="review" value="r1"><input type="hidden" name="target" value="review">
+<label>Reason <select name="reason"><option value="fake">Not a real visit</option><option value="other">Other</option></select></label>
+<label>Details <input type="text" name="details" maxlength="1000"></label>
+<label>Your email (never shown) <input type="email" name="email" required></label>
+<button type="submit">Send report</button></form></details>
+<details class="lst-report"><summary>Report this reply</summary><form method="post" action="/p/listings/r/report" class="lst-form"><input type="hidden" name="review" value="r1"><input type="hidden" name="target" value="reply">
+<label>Reason <select name="reason"><option value="fake">Not a real visit</option><option value="other">Other</option></select></label>
+<label>Details <input type="text" name="details" maxlength="1000"></label>
+<label>Your email (never shown) <input type="email" name="email" required></label>
+<button type="submit">Send report</button></form></details>
+</li>
+<li><p class="lst-stars" aria-label="★★★★☆">★★★★☆</p><p><strong>Sam</strong> visited February 2026</p><p>Good, though the queue was long.</p>
+<details class="lst-report"><summary>Report this review</summary><form method="post" action="/p/listings/r/report" class="lst-form"><input type="hidden" name="review" value="r1"><input type="hidden" name="target" value="review">
+<label>Reason <select name="reason"><option value="fake">Not a real visit</option><option value="other">Other</option></select></label>
+<label>Details <input type="text" name="details" maxlength="1000"></label>
+<label>Your email (never shown) <input type="email" name="email" required></label>
+<button type="submit">Send report</button></form></details>
+</li>
 </ul>
-<form method="post" action="/reviews" class="lst-form">
-<label>Your rating <select name="rating"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select></label>
-<label>Your name <input type="text" name="name"></label>
-<label>Your review <textarea name="body" rows="4"></textarea></label>
-<button type="submit">Post review</button>
-</form>
+<p class="lst-more">35 more reviews are not shown here.</p>
+<form method="post" action="/p/listings/r/new" class="lst-form"><input type="hidden" name="e" value="e1">
+<fieldset><legend>Your rating</legend>
+<label><input type="radio" name="stars" value="5" required> 5</label>
+<label><input type="radio" name="stars" value="4" required> 4</label>
+<label><input type="radio" name="stars" value="3" required> 3</label>
+<label><input type="radio" name="stars" value="2" required> 2</label>
+<label><input type="radio" name="stars" value="1" required> 1</label>
+</fieldset>
+<label>Your review (at least 20 characters) <input type="text" name="text" required minlength="20" maxlength="1000"></label>
+<label>Visited <select name="month"><option value="2026-04">April 2026</option><option value="2026-03">March 2026</option></select></label>
+<label>Name shown <input name="name" maxlength="60" required></label>
+<label>Email (never shown) <input type="email" name="email" required></label>
+<label><input type="checkbox" name="declare" value="1" required> I have no link to this business and I was not paid or rewarded for this review.</label>
+<button type="submit">Send review</button></form>
+<p class="lst-review-links"><a href="/review-policy">How we check reviews</a> · <a href="/content-rules">Content rules</a></p>
 </section></section>
+</template>
+<template id="claimed">
+<p class="hin-fx-claim"><span class="lst-claimed">✓ Claimed</span> <a class="lst-claim-link" href="/claim?t=00000000-0000-4000-8000-000000000001">Is this yours? Claim it</a></p>
+</template>
+<template id="place-msg">
+<section class="hin-place__msg" aria-labelledby="hin-msg-h"><h2 id="hin-msg-h" class="hin-enquiry__h">Message this business</h2>
+<section class="hm-section hm-section--contact_form"><div class="hm-container hm-contact-form hm-contact-form--centered">
+<div class="hm-contact-form__intro"></div>
+<form class="hm-form" method="post" action="/forms/listing-enquiry/submit" data-hm-form-logic>
+<input type="hidden" name="_redirect" value="/">
+<input type="hidden" name="page_url" value="/">
+<div class="hm-form__hp" aria-hidden="true"><label>Leave this empty<input type="text" name="hm_website" tabindex="-1" autocomplete="off"></label></div>
+<div class="hm-form__field hm-form__field--text hm-form__field--full">
+<label class="hm-form__label" for="hm-form-listing-enquiry-name">Your name <abbr title="required">*</abbr></label>
+<input id="hm-form-listing-enquiry-name" name="name" type="text" required><small class="hm-form__error" id="hm-form-listing-enquiry-name-error" data-hm-error-for="name" hidden></small>
+</div>
+<div class="hm-form__field hm-form__field--email hm-form__field--full">
+<label class="hm-form__label" for="hm-form-listing-enquiry-email">Email <abbr title="required">*</abbr></label>
+<input id="hm-form-listing-enquiry-email" name="email" type="email" required><small class="hm-form__error" id="hm-form-listing-enquiry-email-error" data-hm-error-for="email" hidden></small>
+</div>
+<div class="hm-form__field hm-form__field--textarea hm-form__field--full">
+<label class="hm-form__label" for="hm-form-listing-enquiry-message">Message <abbr title="required">*</abbr></label>
+<textarea id="hm-form-listing-enquiry-message" name="message" rows="4" required></textarea><small class="hm-form__error" id="hm-form-listing-enquiry-message-error" data-hm-error-for="message" hidden></small>
+</div>
+<button class="hm-btn hm-form__submit" type="submit">Send</button>
+</form>
+</div></section></section>
 </template>

@@ -55,12 +55,16 @@ The place page, category and area pages and the what and where search are checke
   (home hero replaced by the place `search_hero`, a Browse index and featured places, red accent).
   `--home-variant` writes `build/dev/hinata-place-home-seed.json` with Listing layout set to
   `home`: area pages must fall back to the realty layout.
-- `place-fixture.html`: the structure of the account, add a place, advertise, sponsored places,
-  latest reviews and place reviews blocks, with invented content. It is copied in shape: re-copy
-  it whenever the plugin markup changes.
-- `shoot-place.mjs`: light and dark shots at 1440 and 390 of every seed page and fixture, plus
-  scripts off; fails on console errors, wrong status, overflow, a missing or repeated h1, a place
-  with hours but no hours table, and a page without `data-hin-places`.
+- `place-fixture.html`: the markup the listings plugin prints (copied from its templates, invented
+  content): `search`, `search-map`, `search-list`, `search-none`, `signin`, `account`, `claim`,
+  `submit`, `plans`, `placed`, `latest`, `reviews`, `claimed` (both badge states) and `place-msg`
+  (the message block of the place page). Re-copy it whenever the plugin markup changes.
+- `shoot-place.mjs`: light and dark shots at 1440 and 390 (800 too for the search fixtures) of every
+  seed page and fixture, plus scripts off; fails on console errors, wrong status, overflow, a missing
+  or repeated h1, a place with hours but no hours table, and a page without `data-hin-places`. It
+  also checks 3, 2 and 1 result columns at 1440, 800 and 390, card images inside their card, a 16 px
+  inset for every listings block at 390, the delete-account button not looking like the primary
+  action, the muted "No reviews yet" line, and the message form shown on a claimed place only.
 
 ```sh
 node themes/hinata/dev/place-seed.mjs
