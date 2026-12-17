@@ -8,7 +8,12 @@
   },
   "builder": {
     "tokens": true,
-    "parts": ["header", "footer", "single", "archive"]
+    "parts": [
+      "header",
+      "footer",
+      "single",
+      "archive"
+    ]
   },
   "settings_schema": {
     "type": "object",
@@ -17,14 +22,60 @@
         "type": "string",
         "title": "Colour mode",
         "description": "What a first-time visitor sees. Visitors can still switch with the header toggle.",
-        "enum": ["light", "dark", "auto"],
-        "default": "light"
+        "enum": [
+          "light",
+          "dark",
+          "auto"
+        ],
+        "default": "auto"
       },
       "density": {
         "type": "string",
         "title": "Spacing",
-        "enum": ["comfortable", "compact"],
+        "enum": [
+          "comfortable",
+          "compact"
+        ],
         "default": "comfortable"
+      },
+      "app_url": {
+        "type": "string",
+        "format": "uri",
+        "title": "App address",
+        "description": "Your product's dashboard. When empty, Sign in and Dashboard are hidden.",
+        "default": ""
+      },
+      "signin_url": {
+        "type": "string",
+        "format": "uri",
+        "title": "Sign-in address",
+        "description": "Optional. Defaults to the app address.",
+        "default": ""
+      },
+      "cta_label": {
+        "type": "string",
+        "title": "Header button text",
+        "description": "The primary button in the header.",
+        "default": "Start free"
+      },
+      "cta_url": {
+        "type": "string",
+        "title": "Header button link",
+        "description": "Where the header button and the footer sign-up link go.",
+        "default": "/#pricing"
+      },
+      "status_url": {
+        "type": "string",
+        "format": "uri",
+        "title": "Status page",
+        "description": "Shows the status pill in the footer when set.",
+        "default": ""
+      },
+      "footer_tagline": {
+        "type": "string",
+        "title": "Footer tagline",
+        "description": "Defaults to the site tagline.",
+        "default": ""
       }
     }
   }
