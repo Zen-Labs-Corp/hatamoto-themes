@@ -85,7 +85,7 @@
 [data-hin-jobs] .hm-form__field { gap: 6px; }
 [data-hin-jobs] .hm-form__label, [data-hin-jobs] .hm-form__group legend { display: block; color: var(--hin-ink); font: 600 15px/1.3 var(--hin-font); }
 [data-hin-jobs] .hm-form abbr[title] { text-decoration: none; }
-[data-hin-jobs] .hm-form :is(input[type="text"], input[type="email"], input[type="tel"], input[type="url"], input[type="date"], input[type="number"], input[type="file"], select, textarea) { box-sizing: border-box; width: 100%; min-height: 44px; padding: 10px 12px; border: 1px solid var(--hin-rule-2); border-radius: var(--hin-radius); background: var(--hin-paper); color: var(--hin-ink); font: 400 16px/1.4 var(--hin-font); }
+[data-hin-jobs] .hm-form :is(input[type="text"], input[type="email"], input[type="tel"], input[type="url"], input[type="date"], input[type="number"], input[type="file"], select, textarea) { box-sizing: border-box; width: 100%; min-height: 44px; padding: 10px 12px; border: 1px solid var(--hin-muted); border-radius: var(--hin-radius); background: var(--hin-paper); color: var(--hin-ink); font: 400 16px/1.4 var(--hin-font); }
 [data-hin-jobs] .hm-form textarea { min-height: 128px; }
 [data-hin-jobs] .hm-form input[type="file"]::file-selector-button { min-height: 32px; margin-inline-end: 12px; padding: 0 14px; border: 1px solid var(--hin-ink); border-radius: var(--hin-radius); background: transparent; color: var(--hin-ink); font: 600 14px/1 var(--hin-font); cursor: pointer; }
 [data-hin-jobs] .hm-form__help { color: var(--hin-ink-2); font-size: 14px; }
@@ -115,7 +115,7 @@
 
 /* ---- jobs search hero ---- */
 :root[data-hin-jobs] .hin-hero--jobs .hin-search--jobs { display: grid; gap: 12px; max-width: 720px; }
-.hin-hero--jobs .hin-search--jobs input[type="search"] { width: 100%; min-height: 48px; padding: 10px 12px; border: 1px solid var(--hin-rule-2); border-radius: var(--hin-radius); background: var(--hin-paper); color: var(--hin-ink); font: 400 16px/1.4 var(--hin-font); }
+.hin-hero--jobs .hin-search--jobs input[type="search"] { width: 100%; min-height: 48px; padding: 10px 12px; border: 1px solid var(--hin-muted); border-radius: var(--hin-radius); background: var(--hin-paper); color: var(--hin-ink); font: 400 16px/1.4 var(--hin-font); }
 .hin-hero--jobs .hin-search--jobs .hin-btn { min-height: 48px; }
 .hin-hero--jobs .hin-hero__status { margin: 12px 0 0; color: var(--hin-ink-2); font-size: 15px; }
 @media (min-width: 720px) { .hin-hero--jobs .hin-search--jobs { grid-template-columns: minmax(0, 1fr) auto; align-items: end; } }
@@ -129,7 +129,7 @@
 :root[data-hin-jobs] .lst-form > label { display: grid; gap: 6px; min-width: 0; font: 600 13px/1.3 var(--hin-font); }
 :root[data-hin-jobs] .lst-form > .lst-q, :root[data-hin-jobs] .lst-form > .lst-sort, :root[data-hin-jobs] .lst-form > button { grid-column: 1 / -1; }
 :root[data-hin-jobs] .lst-form > .lst-q { order: -1; }
-:root[data-hin-jobs] .lst-form :is(input:not([type="checkbox"], [type="radio"], [type="hidden"]), select) { box-sizing: border-box; width: 100%; min-width: 0; min-height: 44px; padding: 10px 12px; border: 1px solid var(--hin-rule-2); border-radius: var(--hin-radius); background: var(--hin-paper); color: var(--hin-ink); font: 400 16px/1.4 var(--hin-font); text-overflow: ellipsis; }
+:root[data-hin-jobs] .lst-form :is(input:not([type="checkbox"], [type="radio"], [type="hidden"]), select) { box-sizing: border-box; width: 100%; min-width: 0; min-height: 44px; padding: 10px 12px; border: 1px solid var(--hin-muted); border-radius: var(--hin-radius); background: var(--hin-paper); color: var(--hin-ink); font: 400 16px/1.4 var(--hin-font); text-overflow: ellipsis; }
 :root[data-hin-jobs] .lst-form button[type="submit"] { min-height: 44px; padding: 0 24px; border: 1px solid var(--hin-accent); border-radius: var(--hin-radius); background: var(--hin-accent); color: var(--hin-on-accent); font: 600 16px/1 var(--hin-font); cursor: pointer; }
 :root[data-hin-jobs] .lst-form :focus-visible { outline: 2px solid var(--hin-ink); outline-offset: 2px; }
 :root[data-hin-jobs] .lst-count { font: 650 18px/1.2 var(--hin-font); font-variant-numeric: tabular-nums; }
@@ -152,7 +152,7 @@
 :root[data-hin-jobs] .lst-search .lst-price:empty, :root[data-hin-jobs] .lst-search .lst-card > span:empty { display: none; }
 :root[data-hin-jobs] .lst-search .lst-card > [class^="lst-tone-"] { grid-area: status; justify-self: end; color: var(--hin-ink-2); font: 600 13px/1.4 var(--hin-font); }
 :root[data-hin-jobs] .lst-search .lst-card > [class^="lst-tone-"]::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-inline-end: 6px; border-radius: 50%; background: currentColor; }
-:root[data-hin-jobs] .lst-search .lst-card-placed { box-shadow: inset 4px 0 0 var(--hin-accent); padding-inline-start: 16px; }
+:root[data-hin-jobs] .lst-search .lst-card-placed { border-inline-start: 4px solid var(--hin-accent); padding-inline-start: 16px; }
 :root[data-hin-jobs] .lst-search .lst-pager { display: flex; flex-wrap: wrap; gap: 8px; }
 :root[data-hin-jobs] .lst-search .lst-pager :is(a, span) { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0 14px; border: 1px solid var(--hin-rule-2); border-radius: var(--hin-radius); color: var(--hin-ink); text-decoration: none; }
 :root[data-hin-jobs] .lst-search .lst-pager [aria-current="page"] { border-color: var(--hin-ink); background: var(--hin-ink); color: var(--hin-paper); }
@@ -228,7 +228,7 @@
 :root[data-hin-jobs] .lst-alerts form { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; max-width: none; margin: 0; padding: 0; border: 0; background: transparent; }
 :root[data-hin-jobs] .lst-alerts :is(select, button) { min-height: 44px; }
 :root[data-hin-jobs] .lst-alerts button { padding: 0 18px; border: 1px solid var(--hin-ink); border-radius: var(--hin-radius); background: transparent; color: var(--hin-ink); font: 600 15px/1 var(--hin-font); cursor: pointer; }
-:root[data-hin-jobs] .lst-alerts select { padding: 8px 10px; border: 1px solid var(--hin-rule-2); border-radius: var(--hin-radius); background: var(--hin-paper); color: var(--hin-ink); font: 400 16px/1.4 var(--hin-font); }
+:root[data-hin-jobs] .lst-alerts select { padding: 8px 10px; border: 1px solid var(--hin-muted); border-radius: var(--hin-radius); background: var(--hin-paper); color: var(--hin-ink); font: 400 16px/1.4 var(--hin-font); }
 :root[data-hin-jobs] .lst-alerts > form:last-child { margin-top: 16px; }
 :root[data-hin-jobs] .lst-dash .lst-dash-delete label { min-height: 44px; }
 
