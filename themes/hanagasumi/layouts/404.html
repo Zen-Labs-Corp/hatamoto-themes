@@ -1,10 +1,8 @@
-{{define "content"}}<section class="hg-lost">
-<p class="hg-lost__num" aria-hidden="true">404</p>
-<div class="hg-lost__body">
-<span class="hg-chip">Lost, a little</span>
-<h1 class="hg-lost__title">This page wandered off</h1>
+{{define "content"}}<section class="hg-wrap hg-lost">
+<p class="hg-lost__num" aria-hidden="true">404<span class="hg-lost__petal"></span></p>
+<h1 class="hg-lost__title">This page drifted off</h1>
 <p class="hg-lost__lede">The address may have changed, or it has a typo. Try a search, or head back to the latest stories.</p>
 {{template "hg-search-form" dict "Root" . "Id" "lost"}}
-<p class="hg-lost__home"><a class="hg-btn hg-btn--line" href="/"><span aria-hidden="true">&larr;</span> Back home</a></p>
-</div>
+<p class="hg-lost__links"><a class="hg-btn" href="/">Home</a><a class="hg-btn hg-btn--line" href="{{cta (default "/blog" .Settings.archive_url)}}">Journal</a></p>
+{{template "hg-chip-row" dict "Terms" (terms "category" 8) "All" (cta (default "/blog" .Settings.archive_url)) "Cur" "-"}}
 </section>{{end}}

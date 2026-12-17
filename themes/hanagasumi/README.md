@@ -1,6 +1,6 @@
 # Hanagasumi
 
-Soft pastel blog theme: a split homepage with a sideways-scrolling story rail, rounded cards, pill chips and mono labels in rose on warm mist.
+Photo-led blog theme in cool mist and sakura rose: a hanko-seal header, a collage hero with falling petals, a sideways story rail, a bento of long reads, arch-shaped topics and a journal with filters, in light and dark.
 
 ![Hanagasumi](assets/screenshot.png)
 
@@ -21,10 +21,11 @@ page keeps rendering.
 
 ## What it ships
 
-- A partial theme: the shell (header, footer), home, single post, archive and category/tag listing, search and 404. Everything else (pages, authors) comes from the built-in theme.
-- A split homepage: intro and newsletter card beside a sideways-scrolling story rail, then a journal list and a newsletter panel.
-- Rounded cards, pill chips and mono labels in rose on warm mist. Light and dark.
-- A pill header with a menu sheet on small screens that works without JavaScript. JavaScript only adds the rail buttons, the contents highlight, copy link and the colour toggle.
+- A partial theme: the shell (header, footer), home, single post, archive and category/tag listing, author page, search and 404. Everything else comes from the built-in theme.
+- A hanko-style seal in the header when the site has no logo, and a pill header with a menu sheet on small screens that works without JavaScript.
+- A photo-led home: a collage hero with falling petals, a sideways story rail, a bento of long reads, arch-shaped topics, a full-width quote over a photo, and a journal list with topic filters. Photos are the featured images of your own posts and pages; where there is none, a soft gradient stands in.
+- Posts with a reading bar and an "On this page" list; an archive with a grid and list switch; styled forms and comments. Light and dark.
+- JavaScript only adds the rail arrows, the topic filters, the grid and list switch, reveal on scroll, the reading bar and contents highlight, and copy link. Without it every page is complete, and motion is off under reduced motion.
 
 ## Settings
 
@@ -34,15 +35,15 @@ page keeps rendering.
 | --- | --- | --- | --- |
 | `color_mode` | `light`, `dark`, `auto` | `auto` | What a first visit shows; `auto` follows the system. Visitors can still switch with the header toggle. |
 | `density` | `comfortable`, `compact` | `comfortable` | Spacing between sections. |
-| `story_rail` | on/off | on | The sideways-scrolling story rail on the home page. Off shows the intro and a plain journal list. |
+| `story_rail` | on/off | on | The sideways-scrolling rail of the six newest stories on the home page. |
 | `corner_style` | `soft`, `round` | `round` | Corner radius of cards, fields and images. |
-| `show_newsletter` | on/off | on | The subscribe card in the intro, the home panel and the footer button; they link to the header button, else the RSS feed. |
+| `show_newsletter` | on/off | on | The subscribe pill in the hero, the photo newsletter band and the footer button; they link to the header button, else the RSS feed. |
 | `archive_url` | text | empty (`/blog`) | Address of the post archive, starting with `/`, for the "All" chip, "All stories" and the back link on posts. |
 | `post_toc` | on/off | on | The "On this page" list on posts. |
 
 ## Colours and fonts
 
-**Theme > Colours** drives the accent; the text and soft tints of the accent are derived from it with `color-mix`, so any primary colour keeps readable contrast.
+**Theme > Colours** drives the accent; the text and soft tints of the accent are derived from it, so any primary colour keeps readable contrast. The surrounding greys are a cool mist.
 
 [Instrument Sans](https://fonts.google.com/specimen/Instrument+Sans) and [IBM Plex Mono](https://fonts.google.com/specimen/IBM+Plex+Mono), both under the SIL Open Font License 1.1, self-hosted in `assets/fonts/` with their licences.
 
