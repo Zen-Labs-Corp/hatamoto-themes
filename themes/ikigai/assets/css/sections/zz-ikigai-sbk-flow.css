@@ -22,7 +22,9 @@ section.sbk-voucher[data-state="form"] fieldset > div > label:has(> :is(input:no
 section.sbk-voucher .sbk-voucher__code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: clamp(1.5rem, 5vw, 2.25rem); letter-spacing: .12em; text-align: center; padding: var(--ik-s3); border: 2px dashed var(--hm-text); margin-block: var(--ik-s3); overflow-wrap: anywhere; }
 section.sbk-voucher:has(.sbk-voucher__code) { border: 1px solid var(--ik-line); background: var(--ik-surface); padding: var(--ik-s4) var(--ik-s3); }
 @media print {
-  .ik-header, .ik-footer, .ik-stickybook, .ik-topbar, .hm-skip, .sbk-voucher .sbk-book-btn, .sbk-hint { display: none !important; }
+  .ik-stickybook, .sbk-voucher .sbk-book-btn, .sbk-hint { display: none !important; }
+  /* only the page that shows a voucher code: other pages keep their header and footer on paper */
+  body:has(section.sbk-voucher .sbk-voucher__code) :is(.ik-header, .ik-footer, .ik-topbar, .hm-skip) { display: none !important; }
   section.sbk-voucher { border: 1px solid #000; background: #fff; color: #000; }
   section.sbk-voucher .sbk-voucher__code { border-color: #000; }
 }
