@@ -3,6 +3,7 @@
 .ik-stickybook { display: none; }
 @media (max-width: 640px) {
   .ik-stickybook { display: block; position: sticky; bottom: 0; z-index: 15; padding: .6rem var(--ik-gap) calc(.6rem + env(safe-area-inset-bottom)); background: var(--hm-bg); border-top: 1px solid var(--ik-line); }
+  body:has(.ik-stickybook) .hm-contact-float { bottom: calc(4.5rem + env(safe-area-inset-bottom)); }
   .ik-stickybook__btn { display: flex; justify-content: center; width: 100%; }
 }
 @media print { .ik-stickybook { display: none; } }

@@ -1,6 +1,6 @@
 {{/* ik-footer-hours: the opening hours table, else the hours note, else the site hours text; then the address. Prints nothing when there is none. Takes the page context. */}}
 {{define "ik-footer-hours"}}{{$rows := ""}}{{$note := .Site.Hours}}{{$street := ""}}{{$city := ""}}{{$zip := ""}}{{with .Business}}{{with .OpeningHours}}{{$rows = .}}{{end}}{{with .Hours}}{{$note = .}}{{end}}{{$street = .Address.Street}}{{$city = .Address.City}}{{$zip = .Address.PostalCode}}{{end}}
-{{if or $rows $note $street $city}}<div class="ik-hours"><h2 class="ik-footer__title">Opening hours</h2>
+{{if or $rows $note $street $city}}<div class="ik-hours">{{if or $rows $note}}<h2 class="ik-footer__title">Opening hours</h2>{{end}}
 {{with $rows}}<table class="ik-hours__table"><caption class="hm-visually-hidden">Opening hours</caption>{{range .}}<tr><th scope="row">{{join .Days ", "}}</th><td>{{if or .Opens .Closes}}<time>{{.Opens}}</time>&ndash;<time>{{.Closes}}</time>{{else}}Closed{{end}}</td></tr>{{end}}</table>
 {{else}}{{with $note}}<p class="ik-hours__note">{{.}}</p>{{end}}{{end}}
 {{if or $street $city}}<p class="ik-hours__addr">{{with $street}}{{.}}<br>{{end}}{{$city}}{{with $zip}} {{.}}{{end}}</p>{{end}}

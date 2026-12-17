@@ -79,7 +79,7 @@ const problems = [];
 const fail = (where, msg) => problems.push(`${where}: ${msg}`);
 
 // Text samples for AA (4.5:1; the hero headline is large text, 3:1). The backdrop hero is
-// white text on a scrim of rgb(12 10 8 / .5): worst case is the scrim over a white photo.
+// white text on a scrim of rgb(12 10 8 / .6): worst case is the scrim over a white photo.
 const SAMPLES = [
   ['body', 'body'], ['.ik-pricelist__meta', 4.5], ['.ik-pricelist__note', 4.5], ['.ik-person__role', 4.5],
   ['.ik-entity__kicker', 4.5], ['.ik-footer a', 4.5], ['.ik-hours__table td', 4.5], ['.hm-prose a', 4.5],
@@ -120,8 +120,10 @@ async function contrast(page, backdrop) {
     if (backdrop) {
       const h = document.querySelector('main > .hm-section--hero:first-child h1');
       if (h) {
-        const scrim = over([12, 10, 8, 0.5], [255, 255, 255, 1]);
+        const scrim = over([12, 10, 8, 0.6], [255, 255, 255, 1]);
         out.push({ sel: 'hero h1 on scrim (large text)', min: 3, ratio: ratio(rgba(getComputedStyle(h).color), scrim) });
+        const p = document.querySelector('main > .hm-section--hero:first-child p');
+        if (p) out.push({ sel: 'hero paragraph on scrim', min: 4.5, ratio: ratio(rgba(getComputedStyle(p).color), scrim) });
       }
     }
     return out;

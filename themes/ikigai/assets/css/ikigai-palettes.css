@@ -34,3 +34,12 @@
     --ik-primary-ink: oklch(from var(--hm-primary) max(l, 0.7) c h);
   }
 }
+/* No relative colour syntax (Safari 17 and older, Firefox ESR): ikigai.css cannot derive the footer
+   and button text from the preset, so the presets give literals. */
+@supports not (color: oklch(from red l c h)) {
+  :root[data-ik-palette="warm-neutral"] { --ik-footer-text: #221d19; }
+  :root[data-ik-palette="sage"] { --ik-footer-text: #1e2822; }
+  :root[data-ik-palette="dark-brass"] { --ik-on-primary: #151413; }
+}
+/* dark-brass is already dark: its page has one look, so the header toggle would only swap it for the navy dark palette */
+:root[data-ik-palette="dark-brass"] .ik-mode { display: none; }
