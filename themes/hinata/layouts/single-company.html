@@ -6,7 +6,8 @@
 <nav class="hin-crumbs" aria-label="Breadcrumb"><a href="/companies">Companies</a> / <span aria-current="page">{{$title}}</span></nav>
 <header class="hin-jhd">{{template "hin-job-tile" dict "Name" $title "Logo" $logo "Size" "lg"}}
 <div class="hin-jhd__t"><h1>{{$title}}</h1></div></header>
-{{if or $size $a.website $a.location}}<dl class="hin-kv hin-company__kv">{{with $size}}<dt>Size</dt><dd>{{.}}</dd>{{end}}{{with $a.website}}<dt>Website</dt><dd><a href="{{safeHref .}}" rel="noopener">{{.}}</a></dd>{{end}}{{with $a.location}}<dt>Location</dt><dd>{{.}}</dd>{{end}}</dl>
+{{if or $size $n}}<dl class="hin-stats">{{with $size}}<div><dd>{{.}}</dd><dt>Size</dt></div>{{end}}{{if $n}}<div><dd>{{$n}}</dd><dt>Open jobs</dt></div>{{end}}</dl>
+{{end}}{{if or $a.website $a.location}}<dl class="hin-kv hin-company__kv">{{with $a.website}}<dt>Website</dt><dd><a href="{{safeHref .}}" rel="noopener">{{.}}</a></dd>{{end}}{{with $a.location}}<dt>Location</dt><dd>{{.}}</dd>{{end}}</dl>
 {{end}}{{with $a.about}}<div class="hin-prose"><p>{{.}}</p></div>
 {{end}}{{template "page-body" .}}
 <section class="hin-sec" aria-labelledby="hin-open-h"><h2 id="hin-open-h">Open jobs ({{$n}})</h2>

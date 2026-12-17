@@ -242,4 +242,8 @@
 :root[data-hin-jobs] .lst-alerts > form:last-child { margin-top: 16px; }
 :root[data-hin-jobs] .lst-dash .lst-dash-delete label { min-height: 44px; }
 
-.hin-company-list .hin-sec__head h1 { overflow-wrap: anywhere; }.hin-company .hin-crumbs { padding-bottom: 0; }
+.hin-company-list .hin-sec__head h1 { overflow-wrap: anywhere; }.hin-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); margin: 24px 0 0; border-top: 2px solid var(--hin-ink); }
+.hin-stats > div { display: flex; flex-direction: column; padding: 16px 16px 16px 0; border-bottom: 1px solid var(--hin-rule); }
+.hin-stats dd { margin: 0; font: 650 24px/1.1 var(--hin-font); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.hin-stats dt { order: 2; margin-top: 6px; color: var(--hin-muted); font-size: 14px; }
+.hin-company .hin-crumbs { padding-bottom: 0; }
