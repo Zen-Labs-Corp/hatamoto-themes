@@ -1,0 +1,12 @@
+{{define "content"}}{{$e := .Entity}}{{$a := .Attrs}}{{$title := .Page.Name}}{{$img := ""}}{{with $e}}{{$title = .Title}}{{$img = .Image}}{{end}}{{with $a.photo}}{{$img = .}}{{end}}{{$hero := false}}{{range .Blocks}}{{if eq .Type "hero"}}{{$hero = true}}{{end}}{{end}}
+{{if $hero}}{{template "page-body" .}}{{else}}
+<article class="ik-wrap ik-entity ik-entity--person">
+{{with $img}}{{with imgsrc .}}<div class="ik-entity__media"><img src="{{.}}" alt="" loading="eager" decoding="async"></div>{{end}}{{end}}
+<div class="ik-entity__main">
+{{with $a.role}}<p class="ik-entity__kicker">{{.}}</p>{{end}}
+<h1 class="ik-entity__title">{{$title}}</h1>
+{{with $a.specialities}}<ul class="ik-facts">{{range .}}<li>{{.}}</li>{{end}}</ul>{{end}}
+{{with $a.days_in}}{{template "ik-days" .}}{{end}}
+<div class="ik-entity__book">{{with $e}}{{template "section-dispatch" dict "Type" "book_button" "Content" (dict "staff" .ID)}}{{end}}{{template "ik-book-link" dict "Root" $ "Label" (printf "Book with %s" $title) "Class" "ik-book-fallback"}}</div>
+{{if .Blocks}}{{template "page-body" .}}{{else}}{{with .Body}}<div class="hm-prose hm-entry ik-entity__body">{{.}}</div>{{end}}{{end}}
+</div></article>{{end}}{{end}}

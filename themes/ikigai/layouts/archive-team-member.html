@@ -1,0 +1,5 @@
+{{define "content"}}{{$r := query (dict "schema" .SchemaSlug "limit" 100)}}
+{{template "ik-pagehead" dict "Title" .Page.Name "Lede" .Page.Description "Crumb" true}}
+<div class="ik-wrap ik-catalogue">{{template "section-dispatch" dict "Type" "team_grid" "Content" (dict)}}
+{{with $r.Items}}<div class="ik-catalogue__own"><ul class="ik-people">{{range sortBy . "order" "Title"}}{{template "ik-person-card" .}}{{end}}</ul></div>{{end}}
+</div>{{end}}
