@@ -1,17 +1,25 @@
-{{define "footer"}}<footer class="ws-footer">
+{{define "footer"}}{{$ctaURL := default "/#pricing" .Settings.cta_url}}{{$ctaLabel := default "Start free" .Settings.cta_label}}{{with .Site.HeaderCTA}}{{if not $.Settings.cta_label}}{{$ctaLabel = .Label}}{{end}}{{if not $.Settings.cta_url}}{{$ctaURL = .URL}}{{end}}{{end -}}
+<footer class="ws-footer">
 <div class="ws-wrap">
 <div class="ws-footer__top">
-<p class="ws-footer__brand">{{.Site.Name}}{{with .Site.Tagline}}<span>{{.}}</span>{{end}}</p>
-{{if .Site.FooterNav}}<nav class="ws-footer__nav" aria-label="Footer">
-{{range .Site.FooterNav}}<div class="ws-footer__col">
-{{if .Children}}<p class="ws-footer__title">{{.Label}}</p>
-<ul>{{range .Children}}<li>{{template "nav-link" dict "Item" . "Path" $.Path}}</li>{{end}}</ul>{{else}}<ul><li>{{template "nav-link" dict "Item" . "Path" $.Path}}</li></ul>{{end}}
+<div class="ws-footer__brand">
+<a class="ws-logo" href="/" aria-label="{{.Site.Name}}, home">{{if .Site.LogoURL}}<img src="{{imgsrc .Site.LogoURL}}" alt="" height="26">{{else}}<span class="ws-logo__mark" aria-hidden="true">{{initial .Site.Name}}</span>{{end}}<span class="ws-logo__name">{{.Site.Name}}</span></a>
+{{with default .Site.Tagline .Settings.footer_tagline}}<p>{{.}}</p>
+{{end}}<a class="ws-capture" href="{{cta $ctaURL}}"><span aria-hidden="true">you@company.com</span><b class="ws-btn ws-btn--dark ws-btn--sm">{{$ctaLabel}}</b></a>
 </div>
-{{end}}</nav>
+{{if .Site.FooterNav}}<nav class="ws-footer__nav" aria-label="Footer">
+{{range .Site.FooterNav}}{{if .Children}}<div class="ws-footer__col"><p class="ws-mono">{{.Label}}</p>
+<ul>{{range .Children}}<li>{{template "nav-link" dict "Item" . "Path" $.Path}}</li>{{end}}</ul></div>
+{{end}}{{end}}</nav>
 {{end}}</div>
-{{if .Site.SocialLinks}}<ul class="ws-social">
+<div class="ws-footer__bar">
+<p>&copy; {{year}} {{.Site.Name}}</p>
+{{range .Site.FooterNav}}{{if not .Children}}{{template "nav-link" dict "Item" . "Path" $.Path}}
+{{end}}{{end}}{{with .Settings.status_url}}<a class="ws-status" href="{{cta .}}"><i aria-hidden="true"></i>All systems normal</a>
+{{end}}{{if .Site.SocialLinks}}<ul class="ws-social">
 {{range .Site.SocialLinks}}<li><a href="{{cta .URL}}" target="_blank" rel="noopener noreferrer">{{.Label}}</a></li>
 {{end}}</ul>
-{{end}}<p class="ws-footer__legal">&copy; {{year}} {{.Site.Name}}</p>
+{{end}}</div>
+<p class="ws-wordmark" aria-hidden="true">{{.Site.Name}}</p>
 </div>
 </footer>{{end}}

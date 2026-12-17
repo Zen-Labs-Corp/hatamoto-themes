@@ -55,3 +55,27 @@
 }
 @media (min-width: 900px) { .hm-show-mobile { display: none; } }
 @media (max-width: 899px) { .hm-show-desktop { display: none; } }
+
+/* ---- footer ---- */
+.ws-footer { margin-block-start: var(--ws-s24); border-top: 1px solid var(--ws-line); background: var(--ws-sunk); color: var(--ws-ink-2); overflow: hidden; }
+.ws-footer__top { display: grid; grid-template-columns: 1.4fr 3fr; gap: var(--ws-s8); padding: var(--ws-s16) 0 var(--ws-s12); }
+.ws-footer__brand p { margin: 14px 0 18px; max-width: 280px; font-size: 14px; color: var(--ws-ink-2); }
+.ws-capture { display: flex; align-items: center; gap: 6px; max-width: 320px; padding: 4px 4px 4px 12px; border: 1px solid var(--ws-line); border-radius: var(--ws-r-lg); background: var(--ws-surface); box-shadow: var(--ws-shadow-sm); }
+.ws-capture span { flex: 1; font-size: var(--ws-text-body); color: var(--ws-ink-3); text-align: left; }
+.ws-footer__nav { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--ws-s8); }
+.ws-footer__col .ws-mono { margin-bottom: 14px; }
+.ws-footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; font-size: 14px; }
+.ws-footer ul a, .ws-footer__bar > a { color: var(--ws-ink-2); }
+.ws-footer ul a:hover, .ws-footer__bar > a:hover { color: var(--ws-ink); }
+.ws-footer__bar { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; padding: 20px 0; border-top: 1px solid var(--ws-line); font-size: var(--ws-text-caption); color: var(--ws-ink-3); }
+.ws-footer__bar > p { margin-right: auto; }
+.ws-status { display: inline-flex; align-items: center; gap: 7px; padding: 4px 10px; border: 1px solid var(--ws-line); border-radius: var(--ws-r-pill); background: var(--ws-surface); }
+.ws-status i { width: 7px; height: 7px; border-radius: 50%; background: var(--ws-primary); box-shadow: 0 0 0 3px var(--ws-primary-subtle); }
+.ws-social { display: flex; flex-wrap: wrap; gap: 6px; }
+.ws-social a { display: inline-grid; place-items: center; height: 30px; padding: 0 10px; border: 1px solid var(--ws-line); border-radius: var(--ws-r-md); background: var(--ws-surface); color: var(--ws-ink-2); font-size: var(--ws-text-caption); }
+.ws-wordmark { margin: 8px 0 0; height: .62em; overflow: hidden; font-size: clamp(64px, 16vw, 200px); font-weight: 600; letter-spacing: -.07em; line-height: .75; text-align: center; white-space: nowrap; color: transparent; -webkit-text-stroke: 1px var(--ws-line-strong); user-select: none; }
+
+@media (max-width: 899px) {
+  .ws-footer__top { grid-template-columns: 1fr; }
+  .ws-footer__nav { grid-template-columns: repeat(2, 1fr); }
+}
