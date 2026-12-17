@@ -10,7 +10,7 @@
 {{define "ws-blog-top"}}<div class="ws-blog-top">
 {{with terms "category" 8}}<nav class="ws-cats" aria-label="Categories"><a href="{{cta $.Base}}"{{if not $.Cur}} aria-current="page"{{end}}>All</a>{{range .}}<a href="{{.URL}}"{{if eq .URL $.Cur}} aria-current="page"{{end}}>{{.Name}}</a>{{end}}</nav>{{else}}<span></span>{{end}}
 <div class="ws-blog-tools">
-<form class="ws-search" role="search" action="/search" method="get"><label class="hm-visually-hidden" for="ws-search-q">Search posts</label><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="7" cy="7" r="5"/><path d="m11 11 3.5 3.5"/></svg><input id="ws-search-q" type="search" name="q" placeholder="Search posts" autocomplete="off"></form>
+<form class="ws-search" role="search" action="/search" method="get"><label class="hm-visually-hidden" for="hm-ws-search-q">Search posts</label><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="7" cy="7" r="5"/><path d="m11 11 3.5 3.5"/></svg><input id="hm-ws-search-q" type="search" name="q" placeholder="Search posts" autocomplete="off"></form>
 {{if .View}}<nav class="ws-view" aria-label="View"><a href="?view=grid"{{if eq .View "grid"}} aria-current="true"{{end}}>Grid</a><a href="?view=list"{{if eq .View "list"}} aria-current="true"{{end}}>List</a></nav>{{end}}
 </div>
 </div>{{end}}

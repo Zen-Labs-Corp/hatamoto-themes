@@ -27,8 +27,8 @@
 {{with .Comments}}<section class="hm-container hm-comments" id="hm-comments" aria-labelledby="hm-comments-h"><h2 id="hm-comments-h" class="hm-comments__title">{{t $ "comments_title"}}</h2>
 <link rel="stylesheet" href="/theme/assets/comments.css">
 {{template "comments/form" $}}{{template "comments/list" $}}</section>
-{{end}}{{with related . 3}}<section class="ws-wrap ws-related" aria-labelledby="ws-related-h">
-<div class="ws-related__head"><h2 id="ws-related-h">{{t $ "keep_reading"}}</h2><a class="ws-btn ws-btn--ghost ws-arrow" href="/blog">All posts</a></div>
+{{end}}{{with related . 3}}<section class="ws-wrap ws-related" aria-labelledby="hm-ws-related-h">
+<div class="ws-related__head"><h2 id="hm-ws-related-h">{{t $ "keep_reading"}}</h2><a class="ws-btn ws-btn--ghost ws-arrow" href="/blog">All posts</a></div>
 <div class="ws-grid">{{range .}}{{template "ws-post-card" dict "Item" . "Level" 3 "Date" false}}
 {{end}}</div>
 </section>{{end}}{{end}}
