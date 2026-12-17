@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.4.1
+
+Local business sites: the search page and the account pages the listings plugin prints now match the theme.
+
+- Search results are cards in three columns (two on a tablet, one on a phone) with the photo, rating and "No reviews yet" in grey; the list view shows rows. The filters sit in one bar with What and Where first. Count, "How results are ranked" and the Grid, List and Map switch share one row; with a map the results and the map sit side by side.
+- Paid placements show in a marked "Featured" band; the pager, the no-results hints and the "Email me new matches" box are styled.
+- Every listings block (search, sign in, account, claim, add your business, advertise) keeps the page margins on a phone.
+- On the account page "Delete my account" is a red outline button and the sign-out buttons are secondary.
+- Place pages show "✓ Claimed" or an "Is this yours? Claim it" link next to the name when the listings plugin is installed, and a "Message this business" form for claimed places only. Without the plugin the page is unchanged.
+- The reviews block is styled wherever the plugin prints it. It is not yet shown on the place page itself: that needs a listings update.
+- Realty and dealer sites are unchanged.
+
 ## 0.4.0
 
 Local business sites: a place layout, category and area pages, a printed index and a what and where search. Realty and dealer sites look the same as before.

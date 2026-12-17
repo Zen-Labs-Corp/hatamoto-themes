@@ -129,23 +129,43 @@ For a local directory (cafes, trades, shops):
 - a category page and an area page show the intro, the sub-categories or sub-areas, and the places
   that reference that category or area directly, as rows. "See all" goes to **Search results page**, or `/search` when that is unset or still `/properties`;
 - the place page shows the name, trading status, Call, Website and Directions buttons, the opening
-  hours table, features, the map and the About text, with the reviews and claim slots below.
+  hours table, features, the map and the About text. With the listings plugin installed it also
+  shows the claim link or "✓ Claimed" under the name, and a "Message this business" form for
+  claimed places.
 
 Rows drawn by the theme show no rating: the plugin draws ratings.
 
 Plugin and core blocks the theme styles on a place site. The wrapper is styled; the markup is the
 plugin's:
 
-| Slot | What it is |
+| Block | What it is |
 | --- | --- |
-| `claim_badge` | the claim this business link on a place page |
-| `listing_reviews` | the reviews summary, list, owner reply and review form on a place page |
+| `listing_search` | the search page: filter bar, cards in a grid, list rows, the map split, pager, no-results hints and the alert box |
+| `claim_badge` | the claim link or "✓ Claimed" on a place page (see Plugins below) |
+| `listing_reviews` | the reviews summary, list, owner reply and review form; styled wherever the plugin prints it |
 | `listing_map` | the map on a place page |
-| `placed_entries` | sponsored places drawn as rows |
+| `placed_entries` | sponsored places drawn as cards in a featured band; the plugin prints no "How results are ranked" link here (the search section prints it from `text.ranking_path`) |
 | `latest_reviews` | the latest reviews list |
-| `contributor_dashboard` | sign in, the owner's places and the claim code |
+| `contributor_dashboard` | sign in, the owner's places and the claim code; sign out is secondary and delete is a red outline button |
 | `listing_submit` | the add your business form |
 | `placement_plans` | the advertise plans with a radio choice |
+
+The message form uses the form named by the `enquiry_form` setting (default `listing-enquiry`)
+and shows only when the badge says Claimed (a CSS `:has(.lst-claimed)` rule). Without CSS it shows
+on every place; the plugin then sends the message to the contact person or the site owner.
+
+`listing_reviews` prints nothing on the place page with listings 0.12: the plugin fills it only as
+a page block. The theme styles it and will show it on the place page once the plugin can print it
+from the layout.
+
+### Plugins
+
+The theme calls no plugin function. It calls one plugin partial, with an empty fallback in
+`partials/plugin-fallbacks.html`, so pages render as before when the plugin is not installed:
+
+| Partial | From |
+| --- | --- |
+| `plugin/listings/claim_badge` | listings: the claim link or "✓ Claimed" on a place page |
 
 ## The enquiry form
 
