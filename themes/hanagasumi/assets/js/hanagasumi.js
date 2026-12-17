@@ -94,7 +94,8 @@
   var rv = $$('.hg-rv');
   var show = function (el) { el.classList.add('is-in'); };
   if (rv.length) {
-    if (!still && 'IntersectionObserver' in window) {
+    /* automated browsers (screenshots, checks) never scroll: show everything at once */
+    if (!still && !navigator.webdriver && 'IntersectionObserver' in window) {
       var io = new IntersectionObserver(function (list) {
         list.forEach(function (en) { if (en.isIntersecting) { show(en.target); io.unobserve(en.target); } });
       }, { rootMargin: '0px 0px -8% 0px' });
