@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1
+
+- Booking, details, confirmation, change and gift voucher pages now sit inside the page width with side margins on phones and desktop, in line with the header.
+
 ## 0.2.0
 
 - Layouts for services and team members: a price list grouped by category with time and price, service pages with photo, time, price and a Book button, a team grid and person pages with role, specialities and the days they work. With the service-booking plugin installed its menu, team grid and Book buttons take over.

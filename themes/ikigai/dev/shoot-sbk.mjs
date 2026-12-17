@@ -87,7 +87,7 @@ function splice(c, html) {
   if (kind === 'catalogue') return html.replace('<div class="ik-wrap ik-catalogue">', (m) => m + c.html);
   if (kind === 'book') return html.replace('<div class="ik-entity__book">', (m) => m + c.html);
   return html.replace(/(<main id="main-content"[^>]*>)[\s\S]*?(<\/main>)/, (_, open, close) =>
-    `${open}<h1 class="hm-visually-hidden">${c.name}</h1><div class="hm-section"><div class="hm-container">${c.html}</div></div>${close}`);
+    `${open}<h1 class="hm-visually-hidden">${c.name}</h1><section class="hm-section hm-section--sbk_fixture">${c.html}</section>${close}`);
 }
 
 async function open(browser, c, w, js) {
