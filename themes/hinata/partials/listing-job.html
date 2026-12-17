@@ -4,7 +4,7 @@
 {{$slug := default "listing-enquiry" .Settings.enquiry_form}}{{$form := (index .Forms $slug).Slug}}{{$link := eq (printf "%v" $a.apply_mode) "link"}}{{$href := ""}}{{if and $open .EntityID}}{{if $link}}{{if $a.apply_url}}{{$href = printf "/p/listings/out/%s" .EntityID}}{{end}}{{else if $form}}{{$href = "#hin-apply"}}{{end}}{{end}}
 {{$site := ""}}{{with $cref}}{{with .Attrs.website}}{{$site = printf "%v" .}}{{end}}{{end}}{{$type := index (dict "FULL_TIME" "Full-time" "PART_TIME" "Part-time" "CONTRACTOR" "Contract" "TEMPORARY" "Temporary" "INTERN" "Internship") (printf "%v" $a.employment_type)}}{{$wp := index (dict "remote" "Remote" "hybrid" "Hybrid" "on_site" "On site") (printf "%v" $a.workplace)}}
 <article class="hin-wrap hin-detail hin-job">
-<nav class="hin-crumbs" aria-label="Breadcrumb"><a href="{{$arch}}">&lsaquo; Jobs</a></nav>
+<nav class="hin-crumbs" aria-label="Breadcrumb"><a href="{{$arch}}">Jobs</a> / <span aria-current="page">{{$title}}</span></nav>
 {{if not $open}}<p class="hin-jclosed" role="status">This job is closed</p>
 {{end}}{{if and $form (or .FormError .Submitted)}}<p class="hin-jclosed hin-jstatus" role="status">{{if .FormError}}Your application was not sent. <a href="#hin-apply">Check the form</a>{{else}}Your application was sent. <a href="#hin-apply">See the details</a>{{end}}</p>
 {{end}}<header class="hin-jhd">{{template "hin-job-tile" dict "Name" $co "Logo" $logo "Size" "lg"}}
