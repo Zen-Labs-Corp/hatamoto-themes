@@ -190,8 +190,9 @@ For a job board (listings with an employment type, companies as their own type):
   line saying who gets the application and that it is kept for 180 days, linked to `/candidate-privacy`.
   The Apply card shows on desktop and the bar on phones. A closed or filled job shows "This job is closed"
   and no Apply;
-- the application form is loaded only when the page names it, so the page that shows jobs must
-  reference the form (a section or shortcode naming `listing-enquiry`); without that, an on-site job shows no Apply;
+- on-site Apply needs the page to load the enquiry form; the kit or core provides this. An open job on a
+  page without the form shows a "How to apply" block instead: the company website when it has one, else a
+  line telling the candidate to contact the employer;
 - on a phone the filters of the search page are a two column grid of selects in a plain GET form, not a
   sheet: they work without JavaScript;
 - company pages list the company's open jobs; `archive-company` is used when the site gives the

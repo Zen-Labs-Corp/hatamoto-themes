@@ -27,6 +27,8 @@
 <p class="hin-jnotice">Your application goes to {{if $co}}{{$co}}{{else}}the employer{{end}}. We keep it for 180 days. <a href="/candidate-privacy">How we handle applications</a></p>
 {{template "section-dispatch" dict "Type" "contact_form" "Content" (dict "form_slug" $slug "heading" "Apply for this job") "Page" (dict "Forms" .Forms "Path" .Path "Submitted" .Submitted "FormError" .FormError)}}
 </section>
+{{end}}{{if and $open (not $href)}}{{$site := ""}}{{with $cref}}{{with .Attrs.website}}{{$site = printf "%v" .}}{{end}}{{end}}<section class="hin-jform hin-jhow" aria-labelledby="hin-how-h"><h2 id="hin-how-h">How to apply</h2>
+{{if $site}}<p class="hin-jnotice">Apply through {{if $co}}{{$co}}'s{{else}}the employer's{{end}} website: <a href="{{safeHref $site}}" rel="noopener">{{$site}}</a></p>{{else}}<p class="hin-jnotice">How to apply: contact the employer.</p>{{end}}</section>
 {{end}}</div>
 {{if $href}}<aside class="hin-jcard" aria-label="Apply">
 {{if $a.salary_min}}<p class="hin-jcard__pay">{{template "hin-job-salary" dict "A" $a}}</p>{{end}}

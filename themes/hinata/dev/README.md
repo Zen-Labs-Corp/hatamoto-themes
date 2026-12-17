@@ -90,10 +90,10 @@ The job rows, the job page, company pages, the apply form and the employer block
   off; fails on console errors, wrong status, overflow, a missing or repeated h1 and a page without
   `data-hin-jobs`. Its `checks` map holds the per-page checks.
 
-The dev site has no `listing-enquiry` form (the seed cannot create one) and the engine loads a form for a
-page only when the page names it, so an on-site job shows no Apply there; link-mode jobs do. To see the
-on-site Apply, insert the kit's `listing-enquiry` form into the dev database and add `[form slug="listing-enquiry"]`
-to the job's body, then run `shoot-jobs.mjs` with `QS="?v=1"` (a new query string skips the page cache).
+On-site Apply needs the page to load the enquiry form; the kit or core provides this. The dev site has no
+`listing-enquiry` form, so an on-site job shows the "How to apply" fallback there; link-mode jobs show Apply.
+To see the on-site Apply, insert the kit's `listing-enquiry` form into the dev database, then run
+`shoot-jobs.mjs` with `QS="?v=1"` (a new query string skips the page cache).
 
 ```sh
 node themes/hinata/dev/jobs-seed.mjs
