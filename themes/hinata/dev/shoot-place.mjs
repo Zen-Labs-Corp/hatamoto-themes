@@ -1,6 +1,6 @@
 // Dev only. Shoots every page of the place seed and the place fixture (dev/place-fixture.html)
 // inside seed pages, and checks the place journeys.
-// Usage: node themes/hinata/dev/shoot-place.mjs <base> <outdir>
+// Usage: node themes/hinata/dev/shoot-place.mjs <base> <outdir> [--only=<regex on the shot id>]
 // Run the site first, from the generated seed (see dev/README.md):
 //   node themes/hinata/dev/place-seed.mjs
 //   DEV_SITE_SEED=build/dev/hinata-place-seed.json scripts/dev-site.sh directory themes/hinata --serve
@@ -12,6 +12,8 @@ import { readFileSync, mkdirSync } from 'node:fs';
 
 const { chromium } = createRequire(new URL('../../../scripts/', import.meta.url))('playwright-core');
 const args = process.argv.slice(2).filter((a) => !a.startsWith('--'));
+const only = (process.argv.find((a) => a.startsWith('--only=')) || '').slice(7);
+const want = (id) => !only || new RegExp(only).test(id);
 const BASE = (args[0] || 'http://127.0.0.1:8080').replace(/\/$/, '');
 const OUT = args[1] || 'build/shots/hinata-place-extra';
 mkdirSync(OUT, { recursive: true });
@@ -105,7 +107,7 @@ async function checkPage(page, where, c, w) {
 for (const mode of ['light', 'dark']) {
   for (const w of [1440, 800, 390]) {
     for (const [id, c] of Object.entries(cases)) {
-      if (w === 800 && !id.startsWith('fx-search')) continue;
+      if ((w === 800 && !id.startsWith('fx-search')) || !want(id)) continue;
       const where = `${id} ${mode} ${w}`;
       const ctx = await browser.newContext({ viewport: { width: w, height: 900 }, colorScheme: mode });
       if (mode === 'dark') await ctx.addInitScript(() => localStorage.setItem('hm-theme', 'dark'));
@@ -113,6 +115,8 @@ for (const mode of ['light', 'dark']) {
       if (mode === 'dark' && (await page.evaluate(() => document.documentElement.dataset.theme)) !== 'dark' && c.status === 200) problems.push(`${where}: not dark`);
       await checkPage(page, where, c, w);
       await page.screenshot({ path: `${OUT}/${id}-${mode}-${w}.png`, fullPage: true });
+      // The inserted block alone, so a long seed page does not hide it.
+      if (c.host === 'main') await page.locator('main > :last-child').screenshot({ path: `${OUT}/${id}-${mode}-${w}-block.png` });
       console.log('ok  ', where);
       await ctx.close();
     }
@@ -121,7 +125,7 @@ for (const mode of ['light', 'dark']) {
 
 // Scripts off, 390 wide: every seed page still answers and keeps its h1 and hours.
 for (const [id, c] of Object.entries(cases)) {
-  if (c.host) continue;
+  if (c.host || !want(id)) continue;
   const where = `${id} nojs 390`;
   const ctx = await browser.newContext({ viewport: { width: 390, height: 900 }, javaScriptEnabled: false });
   const page = await open(ctx, where, c);
