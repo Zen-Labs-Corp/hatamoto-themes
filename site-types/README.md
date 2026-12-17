@@ -10,7 +10,7 @@ media resolve next to it and in `site-types/<type>`.
 | Type | The sample site | Pages it exercises |
 |---|---|---|
 | `business` | an advisory firm | section-built home, services with pricing, about with team, contact, posts |
-| `blog` | a travel and food journal | 10 posts in 5 categories, long-form typography, archive, category, author, search |
+| `blog` | a travel and food journal | 10 posts in 5 categories, long-form typography, archive, category, author, search; photos from Pexels (free to use, see `blog/media/CREDITS.md`) |
 | `portfolio` | a graphic designer | a `project` content type at `/work`, case studies with images, about, contact |
 | `docs` | a CLI tool's documentation | a `doc` content type at `/docs` with nested paths, group labels in the sidebar, callouts, titled code, big tables, a page without headings, a changelog |
 | `landing` | a SaaS product | one long page: hero, logos, bento features, steps, stats, pricing, FAQ, CTA |
@@ -102,7 +102,7 @@ All content is invented for the sample (names, companies, people, homes,
 addresses on reserved example domains and numbers). Where a sample uses the
 name of a real town, as `realty` does, it is only a fictional setting. Images
 are generated, or committed: photos for `hotel` (credits in
-`hotel/media/CREDITS.md`), synthetic illustrations for `realty`
+`hotel/media/CREDITS.md`), photos for `blog` (`blog/media/CREDITS.md`), synthetic illustrations for `realty`
 (`realty/media/CREDITS.md`), `dealer` (`dealer/media/CREDITS.md`) and `directory`
 (`directory/media/CREDITS.md`), generated images for `studio`
 (`studio/media/CREDITS.md`), `restaurant` and `jobs` (no files), photos for `salon`
