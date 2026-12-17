@@ -62,6 +62,9 @@ async function open(ctx, where, c) {
   if (!resp || resp.status() !== c.status) problems.push(`${where}: status ${resp && resp.status()}, want ${c.status}`);
   if (c.host) {
     const found = await page.evaluate(([html, tid, host, mode]) => {
+      // The fixture's placeholder photo becomes a photo the site really serves.
+      const photo = document.querySelector('img[src^="/media/"]');
+      if (photo) html = html.split('/theme/assets/screenshot.png').join(photo.getAttribute('src'));
       const t = new DOMParser().parseFromString(html, 'text/html').getElementById(tid);
       const el = document.querySelector(host);
       if (!t || !el) return false;
