@@ -19,7 +19,7 @@
 {{end}}
 {{with $e.Tags}}<footer class="ws-post__tags">{{template "term-chips" dict "Terms" . "Label" (t $ "tags")}}</footer>{{end}}
 {{with $e.Author}}<aside class="ws-author" aria-label="{{t $ "about_the_author"}}">{{with .Avatar}}<img src="{{imgsrc .}}" alt="" width="56" height="56">{{end}}<div><b>{{t $ "written_by"}} {{if .URL}}<a href="{{.URL}}">{{.Name}}</a>{{else}}{{.Name}}{{end}}</b>{{with .JobTitle}}<span>{{.}}</span>{{end}}{{with .Bio}}<span>{{.}}</span>{{end}}</div></aside>{{end}}
-<aside class="ws-newsletter" aria-label="{{default "Start free" .Settings.cta_label}}"><div><p class="ws-newsletter__h">Chase fewer invoices</p><p>Send your first reminder today. No card needed.</p></div><a class="ws-btn ws-btn--dark" href="{{cta (default "/#pricing" .Settings.cta_url)}}">{{default "Start free" .Settings.cta_label}}</a></aside>
+{{with .Settings.newsletter_title}}<aside class="ws-newsletter" aria-label="{{.}}"><div><p class="ws-newsletter__h">{{.}}</p>{{with $.Settings.newsletter_text}}<p>{{.}}</p>{{end}}</div><a class="ws-btn ws-btn--dark" href="{{cta (default "/#pricing" $.Settings.cta_url)}}">{{default "Start free" $.Settings.cta_label}}</a></aside>{{end}}
 </div>
 </div>
 </div>

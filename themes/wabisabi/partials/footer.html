@@ -5,7 +5,7 @@
 <div class="ws-footer__brand">
 <a class="ws-logo" href="/" aria-label="{{.Site.Name}}, home">{{if .Site.LogoURL}}<img src="{{imgsrc .Site.LogoURL}}" alt="" height="26">{{else}}<span class="ws-logo__mark" aria-hidden="true">{{initial .Site.Name}}</span>{{end}}<span class="ws-logo__name">{{.Site.Name}}</span></a>
 {{with default .Site.Tagline .Settings.footer_tagline}}<p>{{.}}</p>
-{{end}}<a class="ws-capture" href="{{cta $ctaURL}}"><span aria-hidden="true">you@company.com</span><b class="ws-btn ws-btn--dark ws-btn--sm">{{$ctaLabel}}</b></a>
+{{end}}<a class="ws-capture" href="{{cta $ctaURL}}">{{with .Settings.capture_text}}<span aria-hidden="true">{{.}}</span>{{end}}<b class="ws-btn ws-btn--dark ws-btn--sm">{{$ctaLabel}}</b></a>
 </div>
 {{if .Site.FooterNav}}<nav class="ws-footer__nav" aria-label="Footer">
 {{range .Site.FooterNav}}{{if .Children}}<div class="ws-footer__col"><p class="ws-mono">{{.Label}}</p>
@@ -15,7 +15,7 @@
 <div class="ws-footer__bar">
 <p>&copy; {{year}} {{.Site.Name}}</p>
 {{range .Site.FooterNav}}{{if not .Children}}{{template "nav-link" dict "Item" . "Path" $.Path}}
-{{end}}{{end}}{{with .Settings.status_url}}<a class="ws-status" href="{{cta .}}"><i aria-hidden="true"></i>All systems normal</a>
+{{end}}{{end}}{{with .Settings.status_url}}<a class="ws-status" href="{{cta .}}"><i aria-hidden="true"></i>{{default "Status" $.Settings.status_label}}</a>
 {{end}}{{if .Site.SocialLinks}}<ul class="ws-social">
 {{range .Site.SocialLinks}}<li><a href="{{cta .URL}}" target="_blank" rel="noopener noreferrer">{{.Label}}</a></li>
 {{end}}</ul>

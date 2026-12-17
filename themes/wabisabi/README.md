@@ -38,7 +38,11 @@ page keeps rendering.
 | `signin_url` | empty | where **Sign in** goes; falls back to `app_url` |
 | `cta_label` | `Start free` | text of the primary header button |
 | `cta_url` | `/#pricing` | link of the header button, the footer sign-up link and the newsletter tile |
-| `status_url` | empty | shows the "All systems normal" pill in the footer |
+| `status_url` | empty | shows a status pill in the footer |
+| `status_label` | `Status` | the words in the status pill |
+| `capture_text` | empty | grey hint beside the footer sign-up button, such as an example email |
+| `newsletter_title` | empty | heading of the tile at the end of every post; the tile is hidden when empty |
+| `newsletter_text` | empty | the line under that heading |
 | `footer_tagline` | site tagline | the line under the footer logo |
 
 Colours, fonts and corners follow **Theme > Colours and fonts**; the greens are derived from the primary colour.
