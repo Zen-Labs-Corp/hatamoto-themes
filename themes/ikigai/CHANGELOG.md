@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.2.0
 
 - Layouts for services and team members: a price list grouped by category with time and price, service pages with photo, time, price and a Book button, a team grid and person pages with role, specialities and the days they work. With the service-booking plugin installed its menu, team grid and Book buttons take over.
 - Styles for every service-booking page: choosing a time, your details, payment, confirmation, changing or cancelling, buying and printing a gift voucher. All work without JavaScript.
