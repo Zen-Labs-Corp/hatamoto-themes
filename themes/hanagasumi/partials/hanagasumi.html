@@ -32,11 +32,11 @@
 <p class="hg-row__meta">{{with $it.Category}}{{template "hg-chip" dict "Label" . "Ghost" true}}{{end}}<span class="hg-label">{{template "hg-date" $it.PublishedAt}}</span></p></div>
 <span class="hg-row__go" aria-hidden="true">{{template "hg-icon" "arrow"}}</span>
 </li>{{end}}
-{{/* hg-grid-card: a grid card (image, chip and date, title, excerpt). dict "Item" . */}}
+{{/* hg-grid-card: a grid card (image, chip and date, title, excerpt). dict "Item" . "H" 2 (heading level, 2 or 3) */}}
 {{define "hg-grid-card"}}{{$it := .Item}}<li class="hg-card hg-card--grid">
 <a class="hg-card__img hg-card__img--wide" href="{{$it.URL}}" tabindex="-1" aria-hidden="true">{{template "hg-thumb" dict "Item" $it "Sizes" "(max-width: 640px) 100vw, (max-width: 1000px) 50vw, 420px"}}</a>
 <div class="hg-card__meta">{{with $it.Category}}{{template "hg-chip" dict "Label" .}}{{else}}<span></span>{{end}}<span class="hg-label">{{template "hg-date" $it.PublishedAt}}</span></div>
-<h2 class="hg-card__title"><a href="{{$it.URL}}">{{$it.Title}}</a></h2>
+{{if eq (default 2 .H) 3}}<h3 class="hg-card__title"><a href="{{$it.URL}}">{{$it.Title}}</a></h3>{{else}}<h2 class="hg-card__title"><a href="{{$it.URL}}">{{$it.Title}}</a></h2>{{end}}
 {{with $it.Excerpt}}<p class="hg-card__ex">{{.}}</p>{{end}}
 </li>{{end}}
 {{/* hg-page-url: the address of page N of a listing. dict "N" 2 "Pg" .Pagination */}}
