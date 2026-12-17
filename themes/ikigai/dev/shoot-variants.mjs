@@ -83,7 +83,7 @@ const problems = [];
 const fail = (where, msg) => problems.push(`${where}: ${msg}`);
 const design = (where, msg) => (LENIENT ? console.log(`WARN ${where}: ${msg}`) : fail(where, msg));
 
-const FONTS = { inter: 'Inter', roboto: 'Roboto', 'open-sans': 'Open Sans', lato: 'Lato', montserrat: 'Montserrat', poppins: 'Poppins', 'source-sans-3': 'Source Sans 3', nunito: 'Nunito', raleway: 'Raleway', 'work-sans': 'Work Sans', merriweather: 'Merriweather', 'playfair-display': 'Playfair Display', lora: 'Lora', 'libre-baskerville': 'Libre Baskerville' };
+const FONTS = { inter: 'Inter', roboto: 'Roboto', 'open-sans': 'Open Sans', lato: 'Lato', montserrat: 'Montserrat', poppins: 'Poppins', 'source-sans-3': 'Source Sans 3', nunito: 'Nunito', raleway: 'Raleway', 'work-sans': 'Work Sans', merriweather: 'Merriweather', 'playfair-display': 'Playfair Display', lora: 'Lora', 'libre-baskerville': 'Libre Baskerville', 'bodoni-moda': 'Bodoni Moda', 'instrument-sans': 'Instrument Sans' };
 const first = (ff) => ff.split(',')[0].trim().replace(/^["']|["']$/g, '');
 
 // The contact form fixture: the built-in contact_form section's markup (the seed has no form).

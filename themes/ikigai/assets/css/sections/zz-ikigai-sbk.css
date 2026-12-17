@@ -1,0 +1,52 @@
+/* service-booking plugin sections (hooks .sbk-*). States come from attributes, never classes. */
+.sbk { --sbk-gap: var(--ik-s2); }
+.sbk h2 { font-size: var(--ik-fs-xl); }
+.sbk h3 { font-size: var(--ik-fs-lg); }
+.sbk-book-btn, .sbk button[type="submit"] { display: inline-block; padding: .7em 1.3em; font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; background: var(--hm-primary); color: var(--ik-on-primary); border: 2px solid var(--hm-primary); border-radius: var(--ik-radius-btn); }
+.sbk-book-btn:hover, .sbk button[type="submit"]:hover { filter: brightness(.94); }
+.sbk-book-btn:focus-visible, .sbk button:focus-visible { outline: 2px solid var(--ik-primary-ink); outline-offset: 2px; }
+
+/* service_menu: the visual language of .ik-pricelist */
+.sbk-menu ul { list-style: none; margin: 0; padding: 0; }
+.sbk-menu__cat { font-family: var(--hm-font-heading); font-size: var(--ik-fs-xl); margin: var(--ik-s4) 0 var(--ik-s2); }
+.sbk-menu__item { display: grid; grid-template-columns: 1fr auto; gap: .15rem 1rem; padding-block: .75rem; border-bottom: 1px solid var(--ik-line); }
+.sbk-menu__item > a:first-child { color: var(--hm-text); font-weight: 500; }
+.sbk-menu__time { color: var(--ik-muted); }
+span.sbk-menu__price { white-space: nowrap; }
+p.sbk-menu__price { margin: 0 0 .5rem; font-size: var(--ik-fs-lg); }
+.sbk-menu__item p { grid-column: 1 / -1; margin: 0; color: var(--ik-muted); font-size: var(--ik-fs-sm); }
+.sbk-menu__item .sbk-book-btn { justify-self: start; padding: .35rem .9rem; font-size: var(--ik-fs-sm); }
+
+/* team_grid */
+.sbk-team ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--ik-s4) var(--ik-gap); grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); }
+.sbk-team__card img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.sbk-team__card p { color: var(--ik-muted); margin: 0; }
+
+/* steps indicator */
+.sbk-steps { list-style: none; display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; padding: 0; margin: 0 0 var(--ik-s3); border-bottom: 1px solid var(--ik-line); }
+.sbk-step { color: var(--ik-muted); padding-block: .5rem; }
+.sbk-step[aria-current="step"] { color: var(--hm-text); font-weight: 600; box-shadow: inset 0 -2px 0 var(--hm-text); }
+.sbk-step small { font-size: var(--ik-fs-sm); color: var(--ik-muted); }
+
+/* slots */
+.sbk-slots nav[aria-label] p { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; }
+.sbk-slots nav[aria-label] a, .sbk nav[aria-label] span[aria-disabled="true"] { border: 1px solid var(--ik-line); padding: .35rem .7rem; color: var(--hm-text); text-decoration: none; border-radius: var(--ik-radius-btn); }
+.sbk nav[aria-label] a[aria-current] { background: var(--hm-text); color: var(--hm-bg); border-color: var(--hm-text); }
+.sbk nav[aria-label] span[aria-disabled="true"] { color: var(--ik-muted); opacity: .7; }
+.sbk fieldset { border: 0; padding: 0; margin: 0 0 var(--ik-s3); display: grid; gap: .5rem; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); }
+.sbk fieldset > legend, .sbk fieldset > p { grid-column: 1 / -1; }
+.sbk-slot label { display: flex; gap: .5rem; align-items: center; border: 1px solid var(--ik-line); padding: .6rem .75rem; cursor: pointer; border-radius: var(--hm-radius-sm); }
+.sbk-slot:has(input:checked) label { border-color: var(--hm-text); box-shadow: inset 0 0 0 1px var(--hm-text); }
+.sbk-slot:has(:focus-visible) label { outline: 2px solid var(--ik-primary-ink); outline-offset: 2px; }
+.sbk-slot:has(:disabled) label { opacity: .5; cursor: not-allowed; }
+.sbk-slot input { accent-color: var(--hm-primary); }
+.sbk-total { font-weight: 600; }
+.sbk [role="alert"] { border-inline-start: 3px solid var(--hm-primary); padding-inline-start: .75rem; }
+.sbk details summary { cursor: pointer; color: var(--ik-primary-ink); }
+
+/* notice (test visit, call to book) */
+.sbk-notice { border: 1px solid var(--ik-line); background: var(--ik-surface); padding: var(--ik-s3); }
+.sbk [hidden] { display: none !important; }
+
+/* flow sections stay a readable column; the menu and team grid use the full width */
+:is(.sbk-slots, .sbk-details, .sbk-pay, .sbk-confirmed, .sbk-manage, .sbk-voucher) { max-width: 46rem; }

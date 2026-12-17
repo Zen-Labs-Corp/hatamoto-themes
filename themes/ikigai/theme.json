@@ -122,7 +122,9 @@
           "merriweather",
           "playfair-display",
           "lora",
-          "libre-baskerville"
+          "libre-baskerville",
+          "bodoni-moda",
+          "instrument-sans"
         ],
         "default": "system"
       },
@@ -145,7 +147,9 @@
           "merriweather",
           "playfair-display",
           "lora",
-          "libre-baskerville"
+          "libre-baskerville",
+          "bodoni-moda",
+          "instrument-sans"
         ],
         "default": "system"
       },
@@ -180,6 +184,41 @@
           "compact"
         ],
         "default": "comfortable"
+      },
+      "palette": {
+        "type": "string",
+        "title": "Colour preset",
+        "description": "A ready palette for background, text, lines and accent. Your own colour settings still win, colour by colour. None keeps the theme's own palette.",
+        "enum": [
+          "none",
+          "warm-neutral",
+          "dark-brass",
+          "sage"
+        ],
+        "default": "none"
+      },
+      "hero_image": {
+        "type": "string",
+        "title": "Hero photo",
+        "description": "How a first hero shows its image: landscape beside the text, tall portrait beside the text, or behind the text (pairs with the transparent header).",
+        "enum": [
+          "landscape",
+          "portrait",
+          "backdrop"
+        ],
+        "default": "landscape"
+      },
+      "sticky_book": {
+        "type": "boolean",
+        "title": "Book bar on phones",
+        "description": "On phones, keep the header button (else the business booking link) in a bar at the bottom of the screen. Shown only when such a link exists.",
+        "default": false
+      },
+      "footer_hours": {
+        "type": "boolean",
+        "title": "Opening hours in the footer",
+        "description": "Show the opening hours and address from Settings > Business in the footer.",
+        "default": false
       }
     }
   }

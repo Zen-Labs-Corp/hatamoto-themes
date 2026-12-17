@@ -1,0 +1,30 @@
+/* service-booking flow: details, pay, confirmed, manage, gift vouchers. Sorts before zz-ikigai-sbk.css: only selectors it does not own. */
+.sbk p > label { display: grid; gap: .3rem; font-weight: 500; }
+.sbk :is(input[type="text"], input[type="email"], input[type="tel"], input[type="date"], select) { width: 100%; max-width: 100%; padding: .7em .8em; font: inherit; color: var(--hm-text); background: var(--hm-bg); border: 1px solid var(--ik-line); border-radius: var(--hm-radius-sm); }
+.sbk :is(input, select):focus-visible { outline: 2px solid var(--ik-primary-ink); outline-offset: 1px; }
+.sbk p > label:has(> input[type="checkbox"]) { display: flex; gap: .6rem; align-items: flex-start; font-weight: 400; }
+.sbk-summary { margin: 0 0 var(--ik-s2); }
+div.sbk-summary { border: 1px solid var(--ik-line); background: var(--ik-surface); padding: var(--ik-s2) var(--ik-s3); }
+div.sbk-summary p { margin: .25rem 0; }
+.sbk-policy, .sbk-hint { font-size: var(--ik-fs-sm); color: var(--ik-muted); }
+.sbk-pay strong { white-space: nowrap; }
+form.sbk-voucher { display: flex; flex-wrap: wrap; gap: .5rem; align-items: end; border-block: 1px dashed var(--ik-line); padding-block: var(--ik-s2); }
+.sbk-confirmed h2, .sbk-manage h2 { font-family: var(--hm-font-heading); }
+.sbk-manage [role="status"] { border-inline-start: 3px solid var(--hm-accent); padding-inline-start: .75rem; }
+
+/* gift vouchers: buy form (amount radios as pills) and the printable card */
+section.sbk-voucher[data-state="form"] fieldset > div > label { display: flex; gap: .5rem; align-items: center; border: 1px solid var(--ik-line); padding: .6rem .75rem; cursor: pointer; border-radius: var(--hm-radius-sm); font-weight: 400; }
+section.sbk-voucher[data-state="form"] fieldset > div > label:has(input:checked) { border-color: var(--hm-text); box-shadow: inset 0 0 0 1px var(--hm-text); }
+section.sbk-voucher[data-state="form"] fieldset > div > label:has(:focus-visible) { outline: 2px solid var(--ik-primary-ink); outline-offset: 2px; }
+section.sbk-voucher[data-state="form"] fieldset input[type="radio"] { width: auto; accent-color: var(--hm-primary); }
+section.sbk-voucher[data-state="form"] fieldset > div:has(> label > :is(input:not([type="radio"]), select)) { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: .5rem; align-items: stretch; }
+section.sbk-voucher[data-state="form"] fieldset > div > label:has(> :is(input:not([type="radio"]), select)) { display: grid; gap: .3rem; flex: 1 1 12rem; border: 0; padding: 0; cursor: auto; box-shadow: none; }
+section.sbk-voucher .sbk-voucher__code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: clamp(1.5rem, 5vw, 2.25rem); letter-spacing: .12em; text-align: center; padding: var(--ik-s3); border: 2px dashed var(--hm-text); margin-block: var(--ik-s3); overflow-wrap: anywhere; }
+section.sbk-voucher:has(.sbk-voucher__code) { border: 1px solid var(--ik-line); background: var(--ik-surface); padding: var(--ik-s4) var(--ik-s3); }
+@media print {
+  .ik-stickybook, .sbk-voucher .sbk-book-btn, .sbk-hint { display: none !important; }
+  /* only the page that shows a voucher code: other pages keep their header and footer on paper */
+  body:has(section.sbk-voucher .sbk-voucher__code) :is(.ik-header, .ik-footer, .ik-topbar, .hm-skip) { display: none !important; }
+  section.sbk-voucher { border: 1px solid #000; background: #fff; color: #000; }
+  section.sbk-voucher .sbk-voucher__code { border-color: #000; }
+}

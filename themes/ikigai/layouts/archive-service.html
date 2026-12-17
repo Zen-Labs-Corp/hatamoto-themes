@@ -1,0 +1,10 @@
+{{define "content"}}{{$cur := ""}}{{with .Business}}{{$cur = .Currency}}{{end}}{{$r := query (dict "schema" .SchemaSlug "limit" 100)}}
+{{$book := false}}{{range $r.Items}}{{if or .Attrs.duration_minutes .Attrs.price_from}}{{$book = true}}{{end}}{{end}}
+{{if not $book}}{{template "ik-pagehead" dict "Title" .Page.Name "Eyebrow" (t . "archive") "Lede" .Page.Description "Crumb" true}}
+<div class="ik-wrap ik-listing{{if .Settings.blog_sidebar}} ik-withside{{end}}"><div class="ik-main">
+{{template "post-list" .}}
+</div>{{if .Settings.blog_sidebar}}{{template "ik-sidebar" .}}{{end}}</div>{{else}}
+{{template "ik-pagehead" dict "Title" .Page.Name "Lede" .Page.Description "Crumb" true}}
+<div class="ik-wrap ik-catalogue">{{template "section-dispatch" dict "Type" "service_menu" "Content" (dict)}}
+{{with $r.Items}}<div class="ik-catalogue__own">{{range groupBy (sortBy . "order" "Title") "category"}}<section class="ik-pricelist"{{with .Key}} aria-label="{{.}}"{{end}}>{{with .Key}}<h2 class="ik-pricelist__cat">{{.}}</h2>{{else}}<span></span>{{end}}<ul>{{range .Items}}{{template "ik-pricelist-row" dict "Item" . "Cur" $cur}}{{end}}</ul></section>{{end}}</div>{{end}}
+</div>{{end}}{{end}}

@@ -1,0 +1,175 @@
+<!-- Dev only. Hand-written booking markup (invented text) used by shoot-sbk.mjs. Each fragment is
+     spliced into the salon dev site's page at its path; "page:" lines start a fragment. -->
+<!-- page: appointments-pick path=/appointments -->
+<section class="sbk sbk-slots">
+<ol class="sbk-steps"><li class="sbk-step" aria-current="step">Service <small>1 of 4</small></li><li class="sbk-step">Time <small>2 of 4</small></li><li class="sbk-step">Details <small>3 of 4</small></li><li class="sbk-step">Done <small>4 of 4</small></li></ol>
+<h2>Choose a service</h2>
+<ul><li><a href="/appointments?service=1">Root colour</a> <small>90 min</small></li><li><a href="/appointments?service=2">Cut and finish</a> <small>60 min</small></li><li><a href="/appointments?service=3">Blow dry</a> <small>45 min</small></li></ul>
+</section>
+<!-- page: appointments path=/appointments -->
+<section class="sbk sbk-slots">
+<ol class="sbk-steps"><li class="sbk-step">Service <small>1 of 4</small></li><li class="sbk-step" aria-current="step">Time <small>2 of 4</small></li><li class="sbk-step">Details <small>3 of 4</small></li><li class="sbk-step">Done <small>4 of 4</small></li></ol>
+<p role="alert">That time was just taken. Please choose another.</p>
+<h2>Book</h2>
+<ul><li>Root colour <small>90 min</small> <a href="/appointments">Remove</a></li><li>Blow dry <small>45 min</small> <a href="/appointments">Remove</a></li></ul>
+<details><summary>Add another service</summary><ul><li><a href="/appointments?service=2">Cut and finish</a></li><li><a href="/appointments?service=4">Toner</a></li></ul></details>
+<nav aria-label="With"><p>With <a href="/appointments">Anyone</a> <strong><a href="/appointments" aria-current="true">Priya</a></strong> <a href="/appointments">Marcus</a></p></nav>
+<nav aria-label="Day"><p><a href="/appointments">Earlier</a> <span aria-disabled="true">Mon 5</span> <strong><a href="/appointments" aria-current="date">Tue 6</a></strong> <a href="/appointments">Wed 7</a> <a href="/appointments">Thu 8</a> <a href="/appointments">Fri 9</a> <a href="/appointments">Later</a></p></nav>
+<p>You can book up to 60 days ahead.</p>
+<form method="post" action="/appointments">
+<fieldset><legend>Times on Tuesday 6 January 2026</legend>
+<p class="sbk-total">136 GBP in total</p>
+<div class="sbk-slot"><label><input type="radio" name="start" value="1" required> 09:00 to 11:15</label></div>
+<div class="sbk-slot"><label><input type="radio" name="start" value="2" required> 09:30 to 11:45</label></div>
+<div class="sbk-slot"><label><input type="radio" name="start" value="3" required> 10:00 to 12:15</label></div>
+<div class="sbk-slot"><label><input type="radio" name="start" value="4" required> 11:00 to 13:15</label></div>
+<div class="sbk-slot"><label><input type="radio" name="start" value="5" required> 13:00 to 15:15</label></div>
+<div class="sbk-slot"><label><input type="radio" name="start" value="6" required> 14:00 to 16:15</label></div>
+<div class="sbk-slot"><label><input type="radio" name="start" value="7" required> 15:30 to 17:45</label></div>
+<div class="sbk-slot"><label><input type="radio" name="start" value="8" required> 16:30 to 18:45</label></div>
+</fieldset>
+<input type="hidden" name="service" value="1"><input type="hidden" name="service" value="3"><input type="hidden" name="staff" value="1"><input type="hidden" name="date" value="2026-01-06"><input type="hidden" name="ft" value="x">
+<div hidden><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
+<button type="submit">Continue</button>
+</form>
+</section>
+<!-- page: notice path=/appointments -->
+<section class="sbk sbk-notice">
+<h2>Please book this one by phone</h2>
+<p>This treatment needs a short test visit first, so we take the booking ourselves.</p>
+<p><a href="tel:+447700900123">Call 07700 900123</a></p>
+<p><a href="mailto:hello@example.com">Email hello@example.com</a></p>
+<p><a href="/appointments">Choose a different service</a></p>
+</section>
+<!-- page: details path=/appointments/details -->
+<section class="sbk sbk-details">
+<ol class="sbk-steps"><li class="sbk-step">Service <small>1 of 4</small></li><li class="sbk-step">Time <small>2 of 4</small></li><li class="sbk-step" aria-current="step">Details <small>3 of 4</small></li><li class="sbk-step">Done <small>4 of 4</small></li></ol>
+<h2>Your details</h2>
+<p class="sbk-summary">Root colour with Priya on Tuesday 6 January 2026 at 09:00, 90 minutes, 68 GBP.</p>
+<p>We are holding this time for you until 09:15.</p>
+<p>Test visit: we need a short patch test at least 48 hours before.</p>
+<p role="alert">Please enter a valid email address.</p>
+<form method="post" action="/appointments/details">
+<p><label>Name <input type="text" name="name" required></label></p>
+<p><label>Email <input type="email" name="email" required></label></p>
+<p><label>Mobile <input type="tel" name="phone"></label></p>
+<fieldset><legend>Choose a time for your test visit</legend>
+<div class="sbk-slot"><label><input type="radio" name="test_start" value="a"> Wed 7 January, 12:00</label></div>
+<div class="sbk-slot"><label><input type="radio" name="test_start" value="b"> Thu 8 January, 17:30</label></div>
+<div class="sbk-slot"><label><input type="radio" name="test_start" value=""> I have already had one</label></div>
+</fieldset>
+<p class="sbk-policy"><label><input type="checkbox" name="policy" required> I have read the cancellation policy: changes up to 24 hours before are free.</label></p>
+<p><label><input type="checkbox" name="optin"> Send me news and offers by email.</label></p>
+<input type="hidden" name="t" value="x"><button type="submit">Continue</button>
+</form>
+</section>
+<!-- page: pay path=/appointments/details -->
+<section class="sbk sbk-pay">
+<ol class="sbk-steps"><li class="sbk-step">Service <small>1 of 4</small></li><li class="sbk-step">Time <small>2 of 4</small></li><li class="sbk-step" aria-current="step">Pay <small>3 of 4</small></li><li class="sbk-step">Done <small>4 of 4</small></li></ol>
+<h2>Pay your deposit</h2>
+<p class="sbk-summary">Root colour with Priya on Tuesday 6 January 2026 at 09:00.</p>
+<p>Deposit: <strong>20 GBP</strong></p>
+<p class="sbk-summary">Gift voucher LR7Q-2KD9-M4XA takes 20 GBP off.</p>
+<p>To pay now: <strong>0 GBP</strong></p>
+<p>The rest, 48 GBP, is paid at the salon.</p>
+<p class="sbk-policy">Deposits are refunded when you cancel up to 24 hours before.</p>
+<p>We are holding this time until 09:15.</p>
+<form class="sbk-voucher" method="post" action="/appointments/details"><p><label>Gift voucher code <input type="text" name="code"></label></p><input type="hidden" name="t" value="x"><button type="submit">Apply</button></form>
+<form method="post" action="/appointments/details"><p><label><input type="checkbox" name="agree" required> I agree to pay the deposit by card.</label></p><input type="hidden" name="t" value="x"><button type="submit">Pay 20 GBP</button><p class="sbk-hint">You will go to our payment provider and come back here.</p></form>
+</section>
+<!-- page: confirmed path=/appointments/confirmed -->
+<section class="sbk sbk-confirmed">
+<ol class="sbk-steps"><li class="sbk-step">Service <small>1 of 4</small></li><li class="sbk-step">Time <small>2 of 4</small></li><li class="sbk-step">Pay <small>3 of 4</small></li><li class="sbk-step" aria-current="step">Done <small>4 of 4</small></li></ol>
+<h2>You're booked</h2>
+<p>Thank you, Alex. A confirmation is on its way to your email.</p>
+<div class="sbk-summary"><p>Root colour <strong>Tuesday 6 January 2026, 09:00</strong></p><p>With Priya</p></div>
+<p>Root colour, 68 GBP.</p>
+<p><a href="/appointments/confirmed.ics">Add to calendar</a></p>
+<p><a href="/my-appointment">Change or cancel</a></p>
+<p>We will send a reminder the day before.</p>
+</section>
+<!-- page: manage path=/my-appointment -->
+<section class="sbk sbk-manage">
+<h2>Your appointment</h2>
+<p role="status">Your booking is confirmed.</p>
+<p>Your deposit of 20 GBP is held.</p>
+<div class="sbk-summary"><p>Root colour <strong>Tuesday 6 January 2026, 09:00</strong></p><p>With Priya</p></div>
+<p>You can change this free of charge until Monday 5 January, 09:00.</p>
+<p class="sbk-policy">Later changes may lose the deposit.</p>
+<p><a href="/my-appointment?step=move">Move to another time</a> <a href="/my-appointment?step=cancel">Cancel</a></p>
+</section>
+<!-- page: manage-move path=/my-appointment -->
+<section class="sbk sbk-manage">
+<h2>Your appointment</h2>
+<div class="sbk-summary"><p>Root colour <strong>Tuesday 6 January 2026, 09:00</strong></p></div>
+<h3>Move to another time</h3>
+<nav aria-label="Day"><p><a href="/my-appointment">Earlier</a> <span aria-disabled="true">Mon 12</span> <strong><a href="/my-appointment" aria-current="date">Tue 13</a></strong> <a href="/my-appointment">Wed 14</a> <a href="/my-appointment">Later</a></p></nav>
+<form method="post" action="/my-appointment">
+<fieldset><legend>Times on Tuesday 13 January 2026</legend>
+<div class="sbk-slot"><label><input type="radio" name="start" value="1" required> 09:00 to 10:30</label></div>
+<div class="sbk-slot"><label><input type="radio" name="start" value="2" required> 11:00 to 12:30</label></div>
+<div class="sbk-slot"><label><input type="radio" name="start" value="3" required> 14:00 to 15:30</label></div>
+</fieldset>
+<input type="hidden" name="t" value="x"><input type="hidden" name="date" value="2026-01-13"><button type="submit">Move</button>
+</form>
+<p><a href="/my-appointment">Keep my booking as it is</a></p>
+</section>
+<!-- page: manage-cancel path=/my-appointment -->
+<section class="sbk sbk-manage">
+<h2>Your appointment</h2>
+<div class="sbk-summary"><p>Root colour <strong>Tuesday 6 January 2026, 09:00</strong></p></div>
+<h3>Cancel?</h3>
+<p class="sbk-policy">Your deposit of 20 GBP will be refunded.</p>
+<form method="post" action="/my-appointment"><input type="hidden" name="t" value="x"><button type="submit">Yes, cancel my booking</button></form>
+<p><a href="/my-appointment?step=move">Move it instead</a></p>
+<p><a href="/my-appointment">Keep my booking</a></p>
+</section>
+<!-- page: gift-vouchers path=/gift-vouchers -->
+<section class="sbk sbk-voucher" data-state="form">
+<h2>Buy a gift voucher</h2>
+<p role="alert">Please enter an amount between 20 and 300.</p>
+<form method="post" action="/gift-vouchers">
+<fieldset><legend>Amount or treatment</legend>
+<div><label><input type="radio" name="amount" value="50"> 50 GBP</label></div>
+<div><label><input type="radio" name="amount" value="100"> 100 GBP</label></div>
+<div><label><input type="radio" name="amount" value="other"> Another amount</label> <label>Amount <input type="text" name="custom" inputmode="decimal"></label></div>
+<p class="sbk-hint">From 20 to 300 GBP.</p>
+<div><label><input type="radio" name="amount" value="service"> A treatment, for its price</label> <label>Treatment <select name="service"><option>Root colour</option><option>Cut and finish</option></select></label></div>
+</fieldset>
+<p><label>Your name <input type="text" name="buyer_name"></label></p>
+<p><label>Your email <input type="email" name="buyer_email"></label></p>
+<p><label>Their name <input type="text" name="to_name"></label></p>
+<p><label>Their email <input type="email" name="to_email"></label></p>
+<p><label>Send on <input type="date" name="send_on"></label></p>
+<p><label>Message <input type="text" name="message" maxlength="300"></label></p>
+<input type="hidden" name="ft" value="x"><div hidden><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
+<p>The voucher is valid for twelve months.</p>
+<button type="submit">Continue to payment</button>
+</form>
+</section>
+<!-- page: voucher path=/voucher -->
+<section class="sbk sbk-voucher" data-state="ok">
+<h2>Gift voucher</h2>
+<p class="sbk-summary">68 GBP for Root colour, 68 GBP left.</p>
+<p class="sbk-voucher__code">LR7Q-2KD9-M4XA</p>
+<p>For Sam</p><p>From Alex</p><p>Happy birthday, enjoy your day.</p>
+<p>Valid until 6 January 2027.</p>
+<p>Use this code when you book online.</p>
+<p><a class="sbk-book-btn" href="/appointments">Book with this voucher</a></p>
+<p class="sbk-hint">Print this page to give it by hand.</p>
+</section>
+<!-- page: services-plugin path=/services -->
+<section class="sbk sbk-menu"><h2>Our services</h2>
+<h3 class="sbk-menu__cat">Colour</h3>
+<ul><li class="sbk-menu__item"><a href="/services/root-colour">Root colour</a> <span class="sbk-menu__price">68 to 90</span><p><span class="sbk-menu__time">90 min</span> · <span>Priya or Marcus</span></p><a class="sbk-book-btn" href="/appointments?service=1">Book</a></li>
+<li class="sbk-menu__item"><a href="/services/toner">Toner</a> <span class="sbk-menu__price">30</span><p><span class="sbk-menu__time">30 min</span> · <span>Priya</span></p><a class="sbk-book-btn" href="/appointments?service=4">Book</a></li></ul>
+<h3 class="sbk-menu__cat">Cut</h3>
+<ul><li class="sbk-menu__item"><a href="/services/cut">Cut and finish</a> <span class="sbk-menu__price">45</span><p><span class="sbk-menu__time">60 min</span> · <span>Marcus</span></p><a class="sbk-book-btn" href="/appointments?service=2">Book</a></li></ul>
+</section>
+<!-- page: team-plugin path=/team -->
+<section class="sbk sbk-team"><h2>Our team</h2>
+<ul><li class="sbk-team__card"><h3><a href="/team/priya">Priya</a></h3><p>Senior colourist</p><p>Colour, balayage · In Tue, Wed, Thu</p><a class="sbk-book-btn" href="/appointments?staff=1">Book with Priya</a></li>
+<li class="sbk-team__card"><h3><a href="/team/marcus">Marcus</a></h3><p>Stylist</p><p>Cutting · In Thu, Fri, Sat</p><a class="sbk-book-btn" href="/appointments?staff=2">Book with Marcus</a></li></ul>
+</section>
+<!-- page: service-plugin path=/services/root-colour -->
+<div class="sbk"><p class="sbk-menu__price">68 to 90</p><a class="sbk-book-btn" href="/appointments?service=1">Book</a></div>
