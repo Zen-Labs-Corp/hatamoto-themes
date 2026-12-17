@@ -6,3 +6,6 @@ Development files, never packaged.
   in `scripts/dev-site.sh`. Same format, see `site-types/README.md`.
 - `site-type`: one line, the site type the theme is checked against
   (`business`, `blog`, `portfolio`, `docs`, `landing`, `restaurant`).
+
+`dev/seed.json` is `site-types/blog/seed.json` with `site.colour` set to the
+theme's rose (`#d43c74`); re-copy it when the shared blog seed changes.
