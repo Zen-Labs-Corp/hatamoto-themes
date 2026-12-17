@@ -98,3 +98,17 @@
 [data-hin-jobs] .hm-form__error:focus-visible { outline: 3px solid var(--hin-ink); outline-offset: 3px; }
 [data-hin-jobs] .hm-form [data-hm-error-for] { color: var(--hin-ink); font-weight: 600; }
 [data-hin-jobs] .hm-form__success { margin: 0 0 16px; padding: 14px 16px; border: 1.5px solid var(--hin-ink); border-radius: var(--hin-radius); background: var(--hin-card); color: var(--hin-ink); }
+
+/* ---- company page and company list ---- */
+.hin-company .hin-company__kv { margin: 18px 0 0; }
+.hin-company .hin-prose { max-width: 68ch; margin-top: 20px; padding: 0; border-top: 0; }
+.hin-company .hin-sec { margin-top: 40px; padding-top: 8px; }
+.hin-company .hin-sec h2 { margin: 0 0 12px; font: 650 22px/1.2 var(--hin-font); letter-spacing: -.01em; }
+.hin-company .hin-rows { border-top: 1px solid var(--hin-rule); }
+.hin-jcos { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--hin-rule); }
+.hin-jco { display: flex; align-items: center; gap: 14px; padding: 14px 12px; border-bottom: 1px solid var(--hin-rule); }
+.hin-jco__t { display: grid; min-width: 0; }
+.hin-body .hin-jco__t a { color: var(--hin-ink); font-weight: 650; text-decoration: none; }
+.hin-body .hin-jco__t a:hover { text-decoration: underline; }
+.hin-jco__loc { color: var(--hin-muted); font-size: 14px; }
+@media (min-width: 720px) { .hin-jcos { grid-template-columns: 1fr 1fr; column-gap: 32px; } }

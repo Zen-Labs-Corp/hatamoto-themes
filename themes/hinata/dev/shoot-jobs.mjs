@@ -134,6 +134,24 @@ const applyForm = (withError) => async (page, where) => {
 };
 checks['fx-apply'] = applyForm(false);
 checks['fx-apply-error'] = applyForm(true);
+// Company pages: a logo or an initials tile, the about text, and "Open jobs (N)" matching its rows.
+const company = (want) => async (page, where) => {
+  const r = await page.evaluate(() => {
+    const t = document.querySelector('.hin-company .hin-jhd .hin-jtile');
+    const h = document.querySelector('.hin-company .hin-sec h2');
+    return { tile: t ? t.textContent.trim() : null, img: !!(t && t.querySelector('img')), head: h ? h.textContent.trim() : '', rows: document.querySelectorAll('.hin-company .hin-jrow').length, about: !!document.querySelector('.hin-company .hin-prose') };
+  });
+  const n = Number((/\((\d+)\)/.exec(r.head) || [])[1]);
+  if (!/^Open jobs \(\d+\)$/.test(r.head)) problems.push(`${where}: heading ${JSON.stringify(r.head)}`);
+  else if (n !== r.rows) problems.push(`${where}: heading says ${n}, ${r.rows} rows`);
+  if (want.logo && !r.img) problems.push(`${where}: no logo image in the tile`);
+  if (want.initials && r.tile !== want.initials) problems.push(`${where}: tile ${JSON.stringify(r.tile)}, want ${want.initials}`);
+  if (want.min !== undefined && n < want.min) problems.push(`${where}: ${n} open jobs, want at least ${want.min}`);
+  if (!r.about) problems.push(`${where}: no about text`);
+};
+for (const s of seed.shots) if (s.path.startsWith('/companies/')) {
+  checks[s.name] = company(/scarth/.test(s.path) ? { initials: 'S' } : { logo: true, min: 1 });
+}
 checks.home = async (page, where) => {
   await rowsOk(page, where, 1);
   // The company with no logo (Scarth and Co) gets an initials tile.
