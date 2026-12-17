@@ -88,6 +88,17 @@
 .hm-section .tb-times { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
 .hm-section .tb-time { display: flex; align-items: center; justify-content: center; min-height: 48px; border: 1px solid var(--ita-field); background: var(--hm-surface); font: 500 18px/1 var(--hm-font); font-variant-numeric: lining-nums tabular-nums; }
 .hm-section .tb-time:has(input:checked) { background: var(--hm-primary); border-color: var(--hm-primary); color: var(--ita-on-accent); }
+/* The plugin's slot page: <li><form class="tb-time"><button>. The form is only a wrapper, so the chip border lives on the button alone. */
+.hm-section .tb-times > li > .tb-time { display: block; min-height: 0; border: 0; background: none; cursor: default; }
+.hm-section .tb-times > li > .tb-time button { box-sizing: border-box; display: flex; align-items: center; justify-content: center; width: 100%; min-height: 48px; padding: 0 12px; border: 1px solid var(--ita-field); border-radius: var(--hm-radius-sm); background: var(--hm-surface); color: var(--hm-text); font: 500 18px/1 var(--hm-font); font-variant-numeric: lining-nums tabular-nums; cursor: pointer; }
+.hm-section .tb-times > li > .tb-time button:hover { background: var(--hm-text); border-color: var(--hm-text); color: var(--hm-bg); }
+.hm-section .tb-times > li > .tb-time button:focus-visible { outline: 2px solid var(--hm-text); outline-offset: 2px; }
+/* The slot page puts header, search and services straight inside .tb-flow: one column, no empty second track. */
+.hm-section .tb-slots .tb-search { flex-wrap: wrap; margin-bottom: 8px; }
+.hm-section .tb-slots .tb-search .tb-btn { white-space: nowrap; }
+.hm-section .tb-slots .tb-service { margin-top: 28px; }
+.hm-section .tb-slots .tb-service h2 { margin: 0 0 14px; font-size: 24px; }
+.hm-section .tb-flow.tb-slots { display: block; max-width: 760px; margin-inline: 0; padding: 0; }
 .hm-section .tb-slots h4 { margin: 0 0 14px; font-size: 20px; }
 .hm-section .tb-is-soldout:is(.tb-date, .tb-time) { background: transparent; border-color: var(--ita-rule); color: var(--hm-muted); text-decoration: line-through; text-decoration-thickness: 1px; cursor: default; }
 .hm-section .tb-is-soldout em { text-decoration: none; display: block; }
