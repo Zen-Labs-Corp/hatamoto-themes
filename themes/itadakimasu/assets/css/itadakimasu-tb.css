@@ -29,13 +29,19 @@
 .hm-section .tb-quote { font-size: 22px; font-style: italic; }
 .hm-section .tb-ref { font-family: var(--hm-font-heading); font-size: 26px; letter-spacing: .04em; }
 
-/* ---- buttons (also the book_button and enquire_button partials) ---- */
+/* ---- buttons (also the tb_book_button and tb_enquire_button sections) ---- */
 .tb-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 24px; box-sizing: border-box; border: 1px solid var(--hm-primary); border-radius: var(--hm-radius-sm); background: var(--hm-primary); color: var(--ita-on-accent); font: 500 18px/1 var(--hm-font); letter-spacing: .02em; text-decoration: none; cursor: pointer; }
 .tb-btn:hover { filter: brightness(1.08); text-decoration: none; }
 .tb-btn--line { background: transparent; border-color: var(--hm-text); color: var(--hm-text); }
 .tb-btn--line:hover { filter: none; background: var(--hm-surface); }
 .tb-btn--ink { background: var(--hm-text); border-color: var(--hm-text); color: var(--hm-bg); }
 .tb-btn--wide { width: 100%; }
+/* The plugin prints its own <style> after this sheet, so scope these rules to beat it. */
+.ita-entry__actions .tb-book-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; box-sizing: border-box; border: 1px solid var(--hm-primary); border-radius: var(--hm-radius-sm); background: var(--hm-primary); color: var(--ita-on-accent); font: 500 18px/1 var(--hm-font); letter-spacing: .02em; text-decoration: none; cursor: pointer; }
+.ita-entry__actions .tb-book-btn:hover { filter: brightness(1.08); text-decoration: none; }
+.ita-entry__actions .tb-book-btn:focus-visible { outline: 2px solid var(--hm-text); outline-offset: 2px; }
+.ita-entry__actions .tb-book-btn[href^="/enquire"] { background: transparent; border-color: var(--hm-text); color: var(--hm-text); }
+.ita-entry__actions .tb-book-btn[href^="/enquire"]:hover { filter: none; background: var(--hm-surface); }
 .tb-btn--arrow::after, .hm-section .tb-arrow::after { content: "\2192"; font-family: Georgia, serif; }
 .hm-section .tb-arrow { text-decoration-thickness: 1px; }
 
