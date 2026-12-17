@@ -4,7 +4,8 @@
 .ws-header a, .ws-footer a { text-decoration: none; }
 .ws-header { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--ws-page) 82%, transparent); backdrop-filter: saturate(1.4) blur(12px); border-bottom: 1px solid var(--ws-line); }
 .ws-header__in { display: flex; align-items: center; height: 60px; gap: var(--ws-s6); }
-.ws-logo { display: flex; align-items: center; gap: 9px; font-weight: 600; font-size: 15px; letter-spacing: -.02em; color: var(--ws-ink); }
+.ws-logo { min-width: 0; display: flex; align-items: center; gap: 9px; font-weight: 600; font-size: 15px; letter-spacing: -.02em; color: var(--ws-ink); }
+.ws-logo__name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ws-logo img { width: auto; height: 26px; }
 .ws-logo__mark { width: 26px; height: 26px; border-radius: 8px; background: var(--ws-primary-strong); color: var(--ws-on-primary); display: grid; place-items: center; font-size: 14px; font-weight: 700; box-shadow: inset 0 -2px 0 #00000026; }
 .ws-nav { margin: 0 auto; }
@@ -15,8 +16,9 @@
 .ws-nav a:hover, .ws-nav summary:hover, .ws-drop[open] > summary { background: var(--ws-muted); color: var(--ws-ink); }
 .ws-nav a[aria-current="page"] { color: var(--ws-ink); }
 .ws-caret { width: 8px; height: 8px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg) translateY(-2px); opacity: .6; }
-.ws-actions { display: flex; align-items: center; gap: 6px; }
+.ws-actions { display: flex; align-items: center; gap: 6px; margin-left: auto; flex: none; }
 .ws-mode { display: inline-grid; place-items: center; width: 32px; height: 32px; border: 0; border-radius: var(--ws-r-md); background: none; color: var(--ws-ink-2); cursor: pointer; }
+.ws-mode[hidden] { display: none; }
 .ws-mode:hover { background: var(--ws-muted); color: var(--ws-ink); }
 .ws-mode svg { width: 16px; height: 16px; }
 .ws-sun, [data-theme="dark"] .ws-moon { display: none; }
@@ -50,9 +52,9 @@
 @media (max-width: 899px) {
   .ws-nav, .ws-actions .ws-hide-m { display: none; }
   .ws-header__in { gap: var(--ws-s3); }
-  .ws-actions { margin-left: auto; }
   .ws-burger { display: block; }
 }
+@media (max-width: 419px) { .ws-actions .ws-hide-xs { display: none; } } /* the mobile menu repeats the button */
 @media (min-width: 900px) { .hm-show-mobile { display: none; } }
 @media (max-width: 899px) { .hm-show-desktop { display: none; } }
 
