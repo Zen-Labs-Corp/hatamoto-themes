@@ -3,8 +3,8 @@
 <div class="ws-wrap ws-header__in">
 <a class="ws-logo" href="/" aria-label="{{.Site.Name}}, home">{{if .Site.LogoURL}}<img src="{{imgsrc .Site.LogoURL}}" alt="" height="26">{{else}}<span class="ws-logo__mark" aria-hidden="true">{{initial .Site.Name}}</span>{{end}}<span class="ws-logo__name">{{.Site.Name}}</span></a>
 {{with .Site.Nav}}<nav class="ws-nav" aria-label="Primary"><ul>
-{{range .}}{{if and .NoLink .Children}}<li><details class="ws-drop" name="ws-drop"><summary>{{.Label}}<i class="ws-caret" aria-hidden="true"></i></summary>
-<div class="ws-mega"><ul>{{range .Children}}<li>{{template "nav-link" dict "Item" . "Path" $.Path}}</li>{{end}}</ul>
+{{range .}}{{if .Children}}<li><details class="ws-drop" name="ws-drop"><summary>{{.Label}}<i class="ws-caret" aria-hidden="true"></i></summary>
+<div class="ws-mega"><ul>{{if not .NoLink}}<li>{{template "nav-link" dict "Item" . "Path" $.Path}}</li>{{end}}{{range .Children}}<li>{{template "nav-link" dict "Item" . "Path" $.Path}}</li>{{end}}</ul>
 <a class="ws-mega__side" href="{{cta $ctaURL}}"><b>{{$ctaLabel}}</b>{{with $.Site.Tagline}}<small>{{.}}</small>{{end}}</a></div>
 </details></li>
 {{else}}<li>{{template "nav-link" dict "Item" . "Path" $.Path}}</li>
@@ -17,7 +17,7 @@
 </div>
 <details class="ws-burger"><summary aria-label="Menu"><svg class="ws-burger__open" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 5h12M2 11h12"/></svg><svg class="ws-burger__close" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13"/></svg></summary>
 <div class="ws-mobile">
-{{with .Site.Nav}}<ul>{{range .}}{{if and .NoLink .Children}}<li class="ws-mobile__group"><p class="ws-mono">{{.Label}}</p><ul>{{range .Children}}<li>{{template "nav-link" dict "Item" . "Path" $.Path}}</li>{{end}}</ul></li>
+{{with .Site.Nav}}<ul>{{range .}}{{if .Children}}<li class="ws-mobile__group"><p class="ws-mono">{{.Label}}</p><ul>{{if not .NoLink}}<li>{{template "nav-link" dict "Item" . "Path" $.Path}}</li>{{end}}{{range .Children}}<li>{{template "nav-link" dict "Item" . "Path" $.Path}}</li>{{end}}</ul></li>
 {{else}}<li>{{template "nav-link" dict "Item" . "Path" $.Path}}</li>
 {{end}}{{end}}</ul>
 {{end}}<div class="ws-mobile__ctas">{{if $app}}<a class="ws-btn ws-btn--ghost" href="{{cta $in}}">Sign in</a>{{end}}<a class="ws-btn ws-btn--dark" href="{{cta $ctaURL}}">{{$ctaLabel}}</a></div>
