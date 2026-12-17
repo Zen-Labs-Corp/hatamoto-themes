@@ -7,8 +7,13 @@ Development files, never packaged.
 - `site-type`: one line, the site type the theme is checked against
   (`restaurant`).
 - `tb-fixture.html`: the table-booking plugin's sections and partials, one
-  `<template id>` per piece (`menu_board` is the plugin's real markup, the rest
-  an invented shape).
+  `<template id>` per piece (`menu_board`, `tb_book_button` and
+  `tb_enquire_button` are the plugin's real markup, the rest an invented shape).
+- `plugin-sections.txt`: the table-booking section names (`<plugin> <section>`).
+- `check-sections.sh`: fails when a template dispatches a section type that is
+  neither a theme section nor in `plugin-sections.txt` (the engine renders
+  nothing for an unknown type). `test-check-sections.sh` proves it. Neither
+  runs in `scripts/check.sh`; run them by hand after touching a dispatch.
 - `shoot-tb.mjs`, `shoot-dark.mjs`, `business-hours.mjs`: the dev scripts below.
 
 ## Dev seed
@@ -56,6 +61,6 @@ scripts/dev-site.sh restaurant themes/itadakimasu --serve
 | `node themes/itadakimasu/dev/business-hours.mjs <base> site-types/restaurant/seed.json` | sets a business profile through the API and checks that the footer and `/visit` print its hours and closures |
 
 `tb-fixture.html` is the plugin's markup as the theme assumes it, except
-`menu_board`, which is the plugin's real markup. When the plugin ships more
+`menu_board`, `tb_book_button` and `tb_enquire_button`, which are the plugin's real markup. When the plugin ships more
 sections, copy their markup into the fixture and adjust
 `assets/css/itadakimasu-tb.css`.

@@ -75,8 +75,8 @@ the schema; no other file or class name uses food words.
 The plugin's listing sections (`booking_widget`, `menu_board`, `experience_cards`,
 `space_cards`, `giftcard_cta`), its flow sections (`tb_slots`, `tb_details`,
 `tb_confirmed`, `tb_manage`, `tb_enquiry`, `tb_enquiry_sent`, `tb_gift_buy`,
-`tb_gift_thanks`, `tb_gift_balance`, `tb_gift_card`, `tb_notice`) and its `book_button`
-and `enquire_button` partials are styled by `assets/css/itadakimasu-tb.css`. The theme
+`tb_gift_thanks`, `tb_gift_balance`, `tb_gift_card`, `tb_notice`) and its `tb_book_button`
+and `tb_enquire_button` sections are styled by `assets/css/itadakimasu-tb.css`. The theme
 ships no section with those names, never names a plugin function, and a section whose
 plugin is absent prints nothing and takes no room.
 
