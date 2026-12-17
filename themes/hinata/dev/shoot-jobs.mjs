@@ -66,7 +66,7 @@ const shown = (page, sel) => page.evaluate((s) => { const e = document.querySele
 // bar (phones), the card (desktop) and #hin-apply. Apply is either all there or all absent, never partial.
 const jobPage = (open, mode) => async (page, where, w) => {
   const bar = await shown(page, '.hin-jbar');
-  const card = await shown(page, '.hin-jcard');
+  const card = await shown(page, '.hin-jcard a.hin-btn');
   const form = (await page.locator('#hin-apply').count()) > 0;
   const closed = (await page.locator('.hin-jclosed').count()) > 0;
   const href = await page.evaluate(() => { const a = document.querySelector('.hin-jcard a.hin-btn, .hin-jbar a'); return a ? a.getAttribute('href') : ''; });
