@@ -43,6 +43,25 @@ for (const [id, [path, host, mode]] of Object.entries(fx)) cases[`fx-${id}`] = {
 
 // Extra checks per shot id: async (page, where, w, mode) => void. Push to `problems`.
 const checks = {};
+// Every job row: a visible tile (initials or a logo), a title link, and the salary hyphenated.
+const rowsOk = async (page, where, min) => {
+  const rows = await page.evaluate(() => [...document.querySelectorAll('.hin-jrow')].map((r) => {
+    const t = r.querySelector('.hin-jtile');
+    const b = t && t.getBoundingClientRect();
+    return { tile: !!b && b.width > 0 && b.height > 0 && (t.textContent.trim() !== '' || !!t.querySelector('img')), link: !!r.querySelector('.hin-jrow__t a[href]'), pay: r.querySelector('.hin-jrow__pay').textContent };
+  }));
+  if (rows.length < min) problems.push(`${where}: ${rows.length} job rows, want at least ${min}`);
+  if (rows.some((r) => !r.tile)) problems.push(`${where}: a job row has no visible tile`);
+  if (rows.some((r) => !r.link)) problems.push(`${where}: a job row has no title link`);
+  if (rows.some((r) => /[\u2013\u2014]/.test(r.pay))) problems.push(`${where}: a salary has an en or em dash`);
+  if (!rows.some((r) => /^\s*[^\d\s]\d+k?-[^\d\s]\d+k?\s/.test(r.pay))) problems.push(`${where}: no hyphenated salary range`);
+};
+checks.home = async (page, where) => {
+  await rowsOk(page, where, 1);
+  // The company with no logo (Scarth and Co) gets an initials tile.
+  const sc = await page.evaluate(() => { const r = [...document.querySelectorAll('.hin-jrow')].find((x) => /Scarth/.test(x.textContent)); return r ? r.querySelector('.hin-jtile').textContent.trim() : null; });
+  if (sc !== 'S') problems.push(`${where}: Scarth and Co tile is ${JSON.stringify(sc)}, want "S"`);
+};
 
 const browser = await chromium.launch({ executablePath: process.env.CHROME || '/usr/bin/google-chrome', args: ['--no-sandbox'] });
 

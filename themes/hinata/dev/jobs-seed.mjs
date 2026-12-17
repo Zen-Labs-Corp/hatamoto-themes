@@ -30,6 +30,11 @@ home.sections = [
   { id: 'featured', type: 'featured_entries', content: { heading: 'Featured jobs', schema: 'listing', attr: 'featured', limit: 6, linkText: 'All jobs', linkUrl: '/jobs' } },
 ];
 
+// a featured job of the one company with no logo puts an initials tile on the home page
+const scarth = s.entries.listing.find((e) => e.slug === 'marketing-executive-scarth-and-co');
+if (!scarth) throw new Error('jobs seed has no Scarth and Co job');
+scarth.attributes.featured = true;
+
 // plain pages the fixtures are swapped into
 const plain = [
   ['jobs', 'Jobs', 'Every open job on the board.'],
