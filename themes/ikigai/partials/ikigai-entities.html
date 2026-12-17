@@ -1,0 +1,14 @@
+{{/* ik-duration: minutes (number) -> "45 min", "1 h", "1 h 30". Nothing for 0 or missing. */}}
+{{define "ik-duration"}}{{if .}}{{if lt (add . 0) 60}}{{.}} min{{else}}{{$h := div . 60}}{{$r := mod . 60}}{{$h}} h{{if $r}} {{printf "%02d" $r}}{{end}}{{end}}{{end}}{{end}}
+
+{{/* ik-price: dict "A" attrs "Cur" currency code. "from £68", "£68 to £90", "£68". Other codes print after the number. */}}
+{{define "ik-price"}}{{$a := .A}}{{$s := ""}}{{$post := ""}}{{if eq .Cur "GBP"}}{{$s = "£"}}{{else if eq .Cur "EUR"}}{{$s = "€"}}{{else if eq .Cur "USD"}}{{$s = "$"}}{{else if .Cur}}{{$post = printf " %s" .Cur}}{{end}}{{with $a.price_from}}{{$f := .}}{{with $a.price_to}}{{if ne (printf "%v" .) (printf "%v" $f)}}{{$s}}{{$f}}{{$post}} to {{$s}}{{.}}{{$post}}{{else}}{{$s}}{{$f}}{{$post}}{{end}}{{else}}from {{$s}}{{$f}}{{$post}}{{end}}{{end}}{{end}}
+
+{{/* ik-days: days_in string ("Tue, Wed, Fri, Sat") -> a Mon..Sun strip with the days in marked, plus a screen-reader sentence. Plain text when no English day name matches. */}}
+{{define "ik-days"}}{{$d := .}}{{$hit := false}}{{range split "Mon Tue Wed Thu Fri Sat Sun" " "}}{{if contains $d .}}{{$hit = true}}{{end}}{{end}}{{if $hit}}<p class="ik-days"><span class="hm-visually-hidden">In {{$d}}</span><span class="ik-days__strip" aria-hidden="true">{{range split "Mon Tue Wed Thu Fri Sat Sun" " "}}<span class="ik-days__d{{if contains $d .}} is-in{{end}}">{{slice . 0 1}}</span>{{end}}</span></p>{{else}}<p class="ik-days">In {{$d}}</p>{{end}}{{end}}
+
+{{/* ik-person-card: a RelatedItem (query result). Photo (attrs.photo, else .Image), name link, role, specialities, days. */}}
+{{define "ik-person-card"}}<li class="ik-person">{{$img := .Image}}{{with .Attrs.photo}}{{$img = .}}{{end}}{{with $img}}{{with imgsrc .}}<img class="ik-person__photo" src="{{.}}" alt="" loading="eager" decoding="async">{{end}}{{end}}<h2 class="ik-person__name"><a href="{{.URL}}">{{.Title}}</a></h2>{{with .Attrs.role}}<p class="ik-person__role">{{.}}</p>{{end}}{{with .Attrs.specialities}}<p class="ik-person__specs">{{range $i, $s := .}}{{if $i}} · {{end}}{{$s}}{{end}}</p>{{end}}{{with .Attrs.days_in}}{{template "ik-days" .}}{{end}}</li>{{end}}
+
+{{/* ik-pricelist-row: dict "Item" RelatedItem "Cur" code */}}
+{{define "ik-pricelist-row"}}{{$i := .Item}}{{$c := .Cur}}<li class="ik-pricelist__row"><a class="ik-pricelist__name" href="{{$i.URL}}">{{$i.Title}}</a><span class="ik-pricelist__leader" aria-hidden="true"></span><span class="ik-pricelist__meta">{{with $i.Attrs.duration_minutes}}<span class="ik-pricelist__time">{{template "ik-duration" .}}</span>{{end}}<span class="ik-pricelist__price">{{template "ik-price" dict "A" $i.Attrs "Cur" $c}}</span></span>{{with $i.Attrs.price_note}}<p class="ik-pricelist__note">{{.}}</p>{{end}}</li>{{end}}
