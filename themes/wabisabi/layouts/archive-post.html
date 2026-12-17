@@ -5,7 +5,7 @@
 {{with .Page.Description}}<p>{{.}}</p>{{end}}
 </header>
 <div class="ws-wrap">
-{{template "ws-blog-top" dict "Base" .Path "Cur" "" "View" $v}}
+{{template "ws-blog-top" dict "Root" . "Base" .Path "Cur" "" "View" $v}}
 {{template "ws-blog-body" dict "Root" . "View" $v "Keep" $keep "Lead" true}}
 </div>
 </div>{{end}}

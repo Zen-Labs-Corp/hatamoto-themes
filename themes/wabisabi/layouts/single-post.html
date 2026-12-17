@@ -2,10 +2,10 @@
 <article class="ws-post">
 <div class="ws-wrap">
 <header class="ws-post__head">
-<nav class="ws-crumbs" aria-label="Breadcrumb"><a href="/blog">Blog</a>{{with $e.Categories}}{{with index . 0}}<span aria-hidden="true">/</span><a class="ws-cat" href="{{.URL}}">{{.Name}}</a>{{end}}{{end}}</nav>
+<nav class="ws-crumbs" aria-label="{{t $ "breadcrumb"}}"><a href="/blog">Blog</a>{{with $e.Categories}}{{with index . 0}}<span aria-hidden="true">/</span><a class="ws-cat" href="{{.URL}}">{{.Name}}</a>{{end}}{{end}}</nav>
 <h1>{{$e.Title}}</h1>
 {{with $e.Excerpt}}<p class="ws-post__lede">{{.}}</p>{{end}}
-<p class="ws-meta">{{with $e.Author}}{{with .Avatar}}<img src="{{imgsrc .}}" alt="" width="22" height="22">{{end}}<span>{{if .URL}}<a href="{{.URL}}">{{.Name}}</a>{{else}}{{.Name}}{{end}}</span>{{end}}{{if not $e.PublishedAt.IsZero}}{{if $e.Author}}<span class="ws-dot" aria-hidden="true"></span>{{end}}<time datetime="{{formatDate $e.PublishedAt "2006-01-02"}}">{{formatDate $e.PublishedAt "2 January 2006"}}</time>{{end}}{{with $mins}}<span class="ws-dot" aria-hidden="true"></span><span>{{.}} min read</span>{{end}}</p>
+<p class="ws-meta">{{with $e.Author}}{{with .Avatar}}<img src="{{imgsrc .}}" alt="" width="22" height="22">{{end}}<span>{{if .URL}}<a href="{{.URL}}">{{.Name}}</a>{{else}}{{.Name}}{{end}}</span>{{end}}{{if not $e.PublishedAt.IsZero}}{{if $e.Author}}<span class="ws-dot" aria-hidden="true"></span>{{end}}<time datetime="{{formatDate $e.PublishedAt "2006-01-02"}}">{{formatDate $e.PublishedAt "2 January 2006"}}</time>{{end}}{{with $mins}}<span class="ws-dot" aria-hidden="true"></span><span>{{t $ "min_read" .}}</span>{{end}}</p>
 </header>
 {{with $e.Image}}{{$ps := picturesources . "(min-width: 75rem) 75rem, 100vw"}}<figure class="ws-post__cover">{{if $ps}}<picture>{{$ps}}{{end}}<img src="{{imgsrc .}}"{{with srcset .}} srcset="{{.}}" sizes="(min-width: 75rem) 75rem, 100vw"{{end}} alt="{{with $e.Attributes.featured_image_alt}}{{.}}{{end}}" fetchpriority="high">{{if $ps}}</picture>{{end}}</figure>{{end}}
 <div class="ws-post__grid{{if not $items}} ws-post__grid--solo{{end}}">
@@ -29,6 +29,6 @@
 {{template "comments/form" $}}{{template "comments/list" $}}</section>
 {{end}}{{with related . 3}}<section class="ws-wrap ws-related" aria-labelledby="hm-ws-related-h">
 <div class="ws-related__head"><h2 id="hm-ws-related-h">{{t $ "keep_reading"}}</h2><a class="ws-btn ws-btn--ghost ws-arrow" href="/blog">All posts</a></div>
-<div class="ws-grid">{{range .}}{{template "ws-post-card" dict "Item" . "Level" 3 "Date" false}}
+<div class="ws-grid">{{range .}}{{template "ws-post-card" dict "Root" $ "Item" . "Level" 3 "Date" false}}
 {{end}}</div>
 </section>{{end}}{{end}}
