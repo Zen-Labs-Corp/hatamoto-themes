@@ -1,8 +1,8 @@
 <!-- Dev only, never packaged. The table-booking plugin's sections and partials
      (class prefix tb-, state classes tb-is-soldout and tb-is-held, from the
      plugin contract C3), content invented, each section wrapped the way the
-     engine wraps a block. menu_board and menu_key are the plugin's real markup
-     as of its menus branch (style block included); the other pieces are an
+     engine wraps a block. menu_board, menu_key, tb_book_button and tb_enquire_button are the
+     plugin's real markup (style block included); the other pieces are an
      invented shape. Re-copy from the plugin when it ships more, then adjust
      assets/css/itadakimasu-tb.css.
      shoot-tb.mjs swaps one template into main of a seed page; the photo src
@@ -343,12 +343,18 @@
 <section class="hm-section hm-section--tb_notice"><div class="tb-notice"><h4>Closed for a private event</h4><p>We are closed on Saturday 19 December. Bookings reopen on Sunday.</p><p class="tb-checked">Posted on Friday 11 December.</p></div></section>
 </template>
 
-<template id="book_button">
-<div class="ita-wrap"><p class="tb-actions"><a class="tb-btn tb-book" href="/reserve">Book a table</a> <a class="tb-btn tb-btn--line tb-book" href="/reserve">Book a table</a> <a class="tb-btn tb-btn--ink tb-book" href="/reserve">Book a table</a></p></div>
+<template id="tb_book_button">
+<div class="ita-wrap"><div class="ita-entry__actions"><style>
+.tb-book-btn{display:inline-block;padding:.65rem 1.4rem;color:inherit;font:inherit;text-decoration:none;border:2px solid currentColor;border-radius:var(--tb-radius,6px)}
+.tb-book-btn:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+</style><a class="tb-book-btn" href="/reserve?exp=tasting-menu">Book this</a></div></div>
 </template>
 
-<template id="enquire_button">
-<div class="ita-wrap"><p class="tb-actions"><a class="tb-btn tb-btn--line tb-enquire" href="/enquire">Ask about a date</a> <a class="tb-btn tb-btn--arrow tb-enquire" href="/enquire">Ask about a date</a></p></div>
+<template id="tb_enquire_button">
+<div class="ita-wrap"><div class="ita-entry__actions"><style>
+.tb-book-btn{display:inline-block;padding:.65rem 1.4rem;color:inherit;font:inherit;text-decoration:none;border:2px solid currentColor;border-radius:var(--tb-radius,6px)}
+.tb-book-btn:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+</style><a class="tb-book-btn" href="/enquire?space=the-cellar">Ask about a date</a></div></div>
 </template>
 
 <template id="plugin-absent">
