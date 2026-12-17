@@ -1,5 +1,7 @@
 /* service-booking plugin sections (hooks .sbk-*). States come from attributes, never classes. */
 .sbk { --sbk-gap: var(--ik-s2); }
+/* Plugin sections arrive as .hm-section > .sbk with no container: give them the page gutter and width. */
+.hm-section > .sbk { width: min(100% - 2 * var(--ik-s3), var(--ik-container)); margin-inline: auto; padding-block: var(--ik-s4); }
 .sbk h2 { font-size: var(--ik-fs-xl); }
 .sbk h3 { font-size: var(--ik-fs-lg); }
 .sbk-book-btn, .sbk button[type="submit"] { display: inline-block; padding: .7em 1.3em; font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; background: var(--hm-primary); color: var(--ik-on-primary); border: 2px solid var(--hm-primary); border-radius: var(--ik-radius-btn); }
