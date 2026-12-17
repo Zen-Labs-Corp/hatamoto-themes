@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+- Layouts for services and team members: a price list grouped by category with time and price, service pages with photo, time, price and a Book button, a team grid and person pages with role, specialities and the days they work. With the service-booking plugin installed its menu, team grid and Book buttons take over.
+- Styles for every service-booking page: choosing a time, your details, payment, confirmation, changing or cancelling, buying and printing a gift voucher. All work without JavaScript.
+- Colour presets: warm neutral, dark with brass, and sage. Your own colour settings still win.
+- Hero photo setting: landscape, tall portrait, or behind the text.
+- Opening hours and address in the footer (off by default).
+- A Book bar at the bottom of the screen on phones (off by default).
+- Two more bundled fonts: Bodoni Moda and Instrument Sans.
+
 ## 0.1.0
 
 First release.

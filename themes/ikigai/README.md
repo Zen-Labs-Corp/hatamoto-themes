@@ -44,11 +44,15 @@ galleries, buttons, quotes, cover and media-and-text blocks).
 | `color_background` | string | `#rrggbb` or empty | empty |
 | `color_header_bg` | string | `#rrggbb` or empty | empty |
 | `color_footer_bg` | string | `#rrggbb` or empty | empty |
-| `font_heading` | string | `system`, `inter`, `roboto`, `open-sans`, `lato`, `montserrat`, `poppins`, `source-sans-3`, `nunito`, `raleway`, `work-sans`, `merriweather`, `playfair-display`, `lora`, `libre-baskerville` | `system` |
+| `font_heading` | string | `system`, `inter`, `roboto`, `open-sans`, `lato`, `montserrat`, `poppins`, `source-sans-3`, `nunito`, `raleway`, `work-sans`, `merriweather`, `playfair-display`, `lora`, `libre-baskerville`, `bodoni-moda`, `instrument-sans` | `system` |
 | `font_body` | string | same list | `system` |
 | `container_width` | string | `narrow` (960 px), `normal` (1200 px), `wide` (1400 px) | `normal` |
 | `button_radius` | string | `square`, `soft`, `round` | `soft` |
 | `density` | string | `comfortable`, `compact` | `comfortable` |
+| `palette` | string | `none`, `warm-neutral`, `dark-brass`, `sage` | `none` |
+| `hero_image` | string | `landscape`, `portrait`, `backdrop` | `landscape` |
+| `sticky_book` | boolean | `true`, `false` | `false` |
+| `footer_hours` | boolean | `true`, `false` | `false` |
 
 ### Colour mode
 
@@ -72,11 +76,38 @@ the choice is remembered. It works without JavaScript too: `dark` renders dark a
 
 ### Fonts
 
-Fourteen families are bundled and self-hosted, all under the SIL Open Font License 1.1
+Sixteen families are bundled and self-hosted, all under the SIL Open Font License 1.1
 (licence texts next to the files in `assets/fonts/`): Inter, Roboto, Open Sans, Lato,
 Montserrat, Poppins, Source Sans 3, Nunito, Raleway, Work Sans, Merriweather,
-Playfair Display, Lora and Libre Baskerville. Only the selected fonts download.
+Playfair Display, Lora, Libre Baskerville, Bodoni Moda and Instrument Sans. Only the selected fonts download.
 `system` uses the visitor's system font and downloads nothing.
+
+### Colour preset, hero photo, Book bar and footer hours
+
+- `palette` sets a ready background, text, line and accent colour set (a warm
+  neutral, dark with brass, or sage). Your own colour settings still win, colour by
+  colour.
+- `hero_image` places the first hero's photo beside the text (`landscape`, or a tall
+  `portrait`) or behind it under a dark scrim (`backdrop`, pairs with the
+  transparent header).
+- `sticky_book` keeps a Book button in a bar at the bottom of phone screens. It
+  appears only when a booking link exists.
+- `footer_hours` shows the opening hours and address in the footer.
+
+## Booking businesses
+
+The layouts `single-service`, `archive-service`, `single-team-member` and
+`archive-team-member` apply to content types with the slugs `service` and
+`team-member`: a price list grouped by category, a service page with time, price and
+a Book button, a team grid, and a person page with role, specialities and working
+days. With the service-booking plugin installed its menu, team grid and Book buttons
+take over, and the pages of its booking flow (choosing a time, details, payment,
+confirmation, changing or cancelling, gift vouchers) are styled and work without
+JavaScript.
+
+- The Book link comes from the site header button, else the booking
+  address in **Settings > Business**.
+- The footer hours come from **Settings > Business > Opening hours**.
 
 ## Develop
 
