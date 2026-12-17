@@ -3,8 +3,8 @@
    (sorted), then assets/css/sections/*.css, across the theme AND the built-in
    default theme it falls back to. So this file restyles the default's markup
    (hm-* classes) and styles this theme's own (hg-* classes).
-   Rules: only --hm-* tokens for colour, type and radius, so Theme > Colours and
-   fonts keeps working; no request to another host (fonts live in
+   Rules: only --hm-* / --hg-* tokens for colour, type and radius, so Theme >
+   Colours and fonts keeps working; no request to another host (fonts live in
    assets/fonts/, added with scripts/add-font.sh). */
 
 /* Instrument Sans (variable), OFL-1.1 (assets/fonts/instrument-sans/LICENSE.txt) */
@@ -15,25 +15,38 @@
 
 :root {
   /* ---- owner tokens (Theme > Colours and fonts replace these) ---- */
-  --hm-primary: #f5adc3;
-  --hm-bg: #fefbfa;
-  --hm-text: #3d3644;
+  --hm-primary: #d43c74;
+  --hm-bg: #ffffff;
+  --hm-text: #14141c;
 
-  /* ---- palette: flower mist (light) ---- */
+  /* ---- palette: cool haze, one rose ---- */
   --hg-paper: var(--hm-bg);
   --hg-ink: var(--hm-text);
-  --hg-surface: #ffffff;
-  --hg-tint: #fcf0f3;
-  --hg-muted: #71677a;
-  --hg-line: #f1e6e9;
-  --hg-sage: #a9c4b4;
   --hg-primary: var(--hm-primary);
-  /* text on primary fills: black or white, whichever the fill takes at 4.5:1 (see the @supports blocks) */
-  --hg-primary-ink: #1a1a1a;
-  /* accent text, links, chips: the owner's hue, darkened so it stays AA (L .46 is 7:1 on white; see the @supports block below) */
-  --hg-primary-text: color-mix(in srgb, var(--hg-primary) 22%, var(--hg-ink));
-  --hg-primary-soft: color-mix(in srgb, var(--hg-primary) 22%, var(--hg-surface));
-  --hg-shadow: 0 1px 2px rgba(61, 54, 68, .03), 0 8px 24px -14px rgba(61, 54, 68, .12);
+  --hg-haze: #f4f5fa;
+  --hg-haze-2: #eaecf5;
+  --hg-line: #e2e4ee;
+  --hg-line-2: #cfd2e0;
+  --hg-ink-2: #3a3c4c;
+  --hg-muted: #6a6d80;
+  --hg-lilac: #e9e8fb;
+  --hg-ai: #3e46a6;
+  /* fallbacks; the @supports block below derives them from --hg-primary */
+  --hg-sakura-deep: #a92559;
+  --hg-sakura-soft: #fce8f0;
+  /* button fill, and the text on it (black or white, see the @supports block) */
+  --hg-fill: var(--hg-primary);
+  --hg-primary-ink: #fff;
+  /* accent text, links, chips: the owner's hue, darkened so it stays AA */
+  --hg-primary-text: var(--hg-sakura-deep);
+  --hg-card: var(--hg-paper);
+  --hg-glass: rgb(255 255 255 / .72);
+  --hg-shadow: 0 1px 2px rgb(20 20 28 / .04), 0 18px 40px -24px rgb(20 20 28 / .22);
+  /* names the component rules below still use */
+  --hg-surface: var(--hg-paper);
+  --hg-tint: var(--hg-haze);
+  --hg-primary-soft: var(--hg-sakura-soft);
+  --hg-sage: var(--hg-lilac);
   color-scheme: light;
 
   /* ---- type ---- */
@@ -47,18 +60,20 @@
   --hg-fs-lg: 1.375rem;
   --hg-fs-xl: clamp(1.75rem, 2.6vw, 2.25rem);
   --hg-fs-2xl: clamp(2.5rem, 5vw, 4.25rem);
+  --hg-fs-hero: clamp(3.6rem, 9vw, 8.4rem);
   --hg-lh: 1.6;
 
   /* ---- shape ---- */
-  --hm-radius-sm: 10px;
-  --hm-radius-md: 16px;
-  --hm-radius-lg: 24px;
+  --hm-radius-sm: 12px;
+  --hm-radius-md: 18px;
+  --hm-radius-lg: 28px;
   --hg-radius-xs: calc(var(--hm-radius-sm) * .6);
   --hg-radius-sm: var(--hm-radius-sm);
   --hg-radius-md: var(--hm-radius-md);
   --hg-radius-lg: var(--hm-radius-lg);
   --hg-radius-xl: calc(var(--hm-radius-lg) * 4 / 3);
   --hg-radius-pill: 999px;
+  --hg-petal: 150% 0 150% 0;
 
   /* ---- spacing ---- */
   --hg-space-1: .25rem;
@@ -70,105 +85,174 @@
   --hg-space-7: 3rem;
   --hg-space-8: 4.5rem;
   --hg-max: 1360px;
+  --hg-wrap: 1320px;
+  --hg-gut: clamp(1rem, 4vw, 2.5rem);
   --hm-container: var(--hg-max);
   --hg-gap: clamp(1rem, 3vw, 2rem);
   --hg-section: clamp(4rem, 9vw, 7rem);
+  --hg-pad: 1.5rem;
 
   /* ---- the default theme's names, so its sections follow this palette ---- */
   --hm-sumi: var(--hg-ink);
   --hm-sumi-soft: var(--hg-ink);
-  --hm-kinu: var(--hg-tint);
+  --hm-kinu: var(--hg-haze);
   --hm-hai: var(--hg-muted);
   --hm-label: var(--hg-muted);
   --hm-hair: var(--hg-line);
-  --hm-shiro: var(--hg-surface);
-  --hm-kasumi: var(--hg-tint);
+  --hm-shiro: var(--hg-paper);
+  --hm-kasumi: var(--hg-haze);
   --hm-shu: var(--hg-primary-text);
   --hm-focus: var(--hg-primary-text);
   --ht-line: var(--hg-line);
 }
 
 /* corner style: Soft tightens the radii. :where() keeps it at the same weight as the owner's Theme > Colours and fonts radii, which come later and win. */
-:root:where([data-hg-corner="soft"]) { --hm-radius-sm: 6px; --hm-radius-md: 10px; --hm-radius-lg: 14px; }
+:root:where([data-hg-corner="soft"]) { --hm-radius-sm: 6px; --hm-radius-md: 10px; --hm-radius-lg: 16px; }
 
+/* density: Compact tightens section and card spacing */
+:root[data-hg-density="compact"] { --hg-section: clamp(2.5rem, 6vw, 4.5rem); --hg-gap: clamp(.75rem, 2vw, 1.25rem); --hg-pad: 1rem; }
+
+@supports (color: oklch(from red l c h)) {
+  :root {
+    /* the fill never lighter than L .58 (white text stays readable); text accent L .46 */
+    --hg-fill: oklch(from var(--hg-primary) min(l, .58) c h);
+    --hg-primary-text: oklch(from var(--hg-primary) min(l, .46) min(c, .17) h);
+    --hg-sakura-deep: var(--hg-primary-text);
+    --hg-sakura-soft: color-mix(in oklab, var(--hg-primary) 12%, var(--hg-paper));
+  }
+}
 @supports (color: color(from red xyz x y z)) {
   /* relative luminance y of the fill: white text at or below .179, black above it. That is where both reach the same contrast, 4.5:1 or better for any fill. */
-  :root { --hg-primary-ink: color(from var(--hg-primary) xyz-d65 calc(clamp(0, (.179 - y) * 1000, 1) * .95047) clamp(0, (.179 - y) * 1000, 1) calc(clamp(0, (.179 - y) * 1000, 1) * 1.08883)); }
+  :root { --hg-primary-ink: color(from var(--hg-fill) xyz-d65 calc(clamp(0, (.179 - y) * 1000, 1) * .95047) clamp(0, (.179 - y) * 1000, 1) calc(clamp(0, (.179 - y) * 1000, 1) * 1.08883)); }
 }
 
-/* ---- palette (dark): the system choice, the toggle, or the owner's default ---- */
-:root[data-theme="dark"],
-:root[data-hg-mode="dark"]:not([data-theme]):not([data-hg-js]) {
+/* ---- palette (dark): the toggle, the system choice, or the owner's default ---- */
+:root[data-theme="dark"] {
   color-scheme: dark;
-  --hg-paper: #24202a;
-  --hg-ink: #f6eff3;
-  --hg-surface: #2d2833;
-  --hg-tint: #362f3d;
-  --hg-muted: #b6abb9;
-  --hg-line: #403847;
-  --hg-sage: #9bb7a6;
-  --hg-primary: color-mix(in srgb, var(--hm-primary) 60%, #fff);
+  --hg-paper: #0e0f17;
+  --hg-ink: #eef0f9;
+  --hg-haze: #151724;
+  --hg-haze-2: #1c1f2f;
+  --hg-line: #262a3d;
+  --hg-line-2: #363b52;
+  --hg-ink-2: #c6c9da;
+  --hg-muted: #9093aa;
+  --hg-lilac: #1d1d38;
+  --hg-ai: #9aa1f2;
+  --hg-sakura-soft: #2a1724;
+  --hg-primary: color-mix(in srgb, var(--hm-primary) 70%, #fff);
+  --hg-fill: var(--hg-primary);
   --hg-primary-text: color-mix(in srgb, var(--hm-primary) 30%, #fff);
-  --hg-primary-soft: color-mix(in srgb, var(--hg-primary) 14%, var(--hg-surface));
-  --hg-shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 10px 30px -12px rgba(0, 0, 0, .6);
+  --hg-glass: rgb(14 15 23 / .7);
+  --hg-shadow: 0 1px 2px rgb(0 0 0 / .3), 0 18px 40px -20px rgb(0 0 0 / .7);
   --hm-bg: var(--hg-paper);
   --hm-text: var(--hg-ink);
-  /* the built-in theme sets its own dark values on this same selector; map them again so its sections follow the plum palette */
+  /* the built-in theme sets its own dark values on this same selector; map them again so its sections follow this palette */
   --hm-sumi: var(--hg-ink);
   --hm-sumi-soft: var(--hg-ink);
   --hm-hai: var(--hg-muted);
   --hm-label: var(--hg-muted);
   --hm-hair: var(--hg-line);
-  --hm-shiro: var(--hg-surface);
-  --hm-kinu: var(--hg-tint);
-  --hm-kasumi: var(--hg-tint);
+  --hm-shiro: var(--hg-paper);
+  --hm-kinu: var(--hg-haze);
+  --hm-kasumi: var(--hg-haze);
   --hm-focus: var(--hg-primary-text);
 }
+/* owner default "dark", before the toggle script has set data-theme (and without script) */
+:root[data-hg-mode="dark"]:not([data-theme]):not([data-hg-js]) {
+  color-scheme: dark;
+  --hg-paper: #0e0f17;
+  --hg-ink: #eef0f9;
+  --hg-haze: #151724;
+  --hg-haze-2: #1c1f2f;
+  --hg-line: #262a3d;
+  --hg-line-2: #363b52;
+  --hg-ink-2: #c6c9da;
+  --hg-muted: #9093aa;
+  --hg-lilac: #1d1d38;
+  --hg-ai: #9aa1f2;
+  --hg-sakura-soft: #2a1724;
+  --hg-primary: color-mix(in srgb, var(--hm-primary) 70%, #fff);
+  --hg-fill: var(--hg-primary);
+  --hg-primary-text: color-mix(in srgb, var(--hm-primary) 30%, #fff);
+  --hg-glass: rgb(14 15 23 / .7);
+  --hg-shadow: 0 1px 2px rgb(0 0 0 / .3), 0 18px 40px -20px rgb(0 0 0 / .7);
+  --hm-bg: var(--hg-paper);
+  --hm-text: var(--hg-ink);
+  --hm-sumi: var(--hg-ink);
+  --hm-sumi-soft: var(--hg-ink);
+  --hm-hai: var(--hg-muted);
+  --hm-label: var(--hg-muted);
+  --hm-hair: var(--hg-line);
+  --hm-shiro: var(--hg-paper);
+  --hm-kinu: var(--hg-haze);
+  --hm-kasumi: var(--hg-haze);
+  --hm-focus: var(--hg-primary-text);
+}
+@supports (color: oklch(from red l c h)) {
+  /* dark accent text keeps the owner's hue but never drops below L .78, so a navy or black brand colour still reads on the dark paper */
+  :root[data-theme="dark"],
+  :root[data-hg-mode="dark"]:not([data-theme]):not([data-hg-js]) { --hg-primary-text: oklch(from var(--hm-primary) max(l, .78) min(c, .14) h); }
+}
+
+/* ---- base ---- */
+*, *::before, *::after { box-sizing: border-box; }
+body { font-family: var(--hm-font); font-size: var(--hg-fs-md); line-height: var(--hg-lh); color: var(--hg-ink); background: var(--hg-paper); -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+h1, h2, h3, h4 { font-family: var(--hm-font-heading); font-weight: 600; letter-spacing: -.03em; line-height: 1.08; }
+::selection { background: var(--hg-sakura-soft); color: var(--hg-ink); }
+:focus-visible { outline: 2px solid var(--hg-primary-text); outline-offset: 3px; }
+img, svg { max-inline-size: 100%; }
+.hm-section { padding-block: var(--hg-section); }
+/* the built-in theme's container (author page, builder sections) lines up with the header and footer edge */
+.hm-container { padding-inline: 1.75rem; }
+
+/* ---- reveal on scroll: only with script, never with reduced motion ---- */
+:root[data-hg-js] .hg-rv:not(.is-in) { opacity: 0; transform: translateY(18px); }
+.hg-rv { transition: opacity .6s ease, transform .6s cubic-bezier(.2, .7, .2, 1); }
+@media (prefers-reduced-motion: reduce) {
+  .hg-rv { opacity: 1 !important; transform: none !important; }
+  *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}
+
+/* ---- atoms ---- */
+.hg-icon { display: block; inline-size: 1.0625rem; block-size: 1.0625rem; }
+.hg-wrap { max-inline-size: var(--hg-wrap); margin-inline: auto; padding-inline: var(--hg-gut); }
+.hg-sec { padding-block: var(--hg-section); }
+.hg-label { margin: 0; font: 500 var(--hg-fs-xs)/1.2 var(--hg-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--hg-muted); }
+.hg-num { font-family: var(--hg-mono); font-variant-numeric: tabular-nums; }
+.hg-chip { display: inline-flex; align-items: center; gap: .45rem; padding: .42rem .75rem; border-radius: var(--hg-radius-pill); background: var(--hg-sakura-soft); color: var(--hg-primary-text); font: 500 .72rem/1 var(--hg-mono); letter-spacing: .04em; text-decoration: none; white-space: nowrap; border: 1px solid transparent; }
+.hg-chip span { opacity: .75; }
+.hg-chip--ghost { background: transparent; border-color: var(--hg-line-2); color: var(--hg-ink-2); }
+.hg-chip--glass { background: var(--hg-glass); color: var(--hg-ink); border-color: var(--hg-line); backdrop-filter: blur(10px); }
+a.hg-chip:hover { border-color: var(--hg-primary-text); }
+a.hg-chip[aria-current] { background: var(--hg-sakura-soft); border-color: transparent; color: var(--hg-primary-text); }
+.hg-btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; padding: .85rem 1.3rem; border-radius: var(--hg-radius-pill); background: var(--hg-fill); color: var(--hg-primary-ink); font: 600 var(--hg-fs-sm)/1 var(--hm-font); text-decoration: none; border: 1px solid transparent; cursor: pointer; transition: transform .2s, filter .2s; }
+.hg-btn:hover { filter: brightness(.94); transform: translateY(-1px); }
+.hg-btn--primary { background: var(--hg-fill); color: var(--hg-primary-ink); }
+.hg-btn--line { background: transparent; color: var(--hg-ink); border-color: var(--hg-line-2); }
+.hg-btn--line:hover { background: var(--hg-haze); filter: none; }
+.hg-btn--block { inline-size: 100%; }
+.hg-iconbtn { display: inline-grid; place-items: center; inline-size: 2.5rem; block-size: 2.5rem; flex: none; border-radius: 50%; border: 1px solid var(--hg-line); background: var(--hg-card); color: var(--hg-ink); text-decoration: none; cursor: pointer; padding: 0; transition: border-color .2s; }
+.hg-iconbtn:hover { border-color: var(--hg-primary-text); color: var(--hg-primary-text); }
+.hg-iconbtn[hidden], [data-hg-js][hidden] { display: none !important; }
+.hg-iconbtn:disabled { opacity: .4; cursor: default; }
+.hg-social { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; margin: 0; padding: 0; }
+.hg-sr { position: absolute; inline-size: 1px; block-size: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.hg-petal { border-radius: var(--hg-petal); }
+/* image box: the image covers it; empty, a soft gradient with the initial letter centred */
+.hg-ph { position: relative; overflow: hidden; border-radius: var(--hm-radius-md); background: linear-gradient(135deg, var(--hg-sakura-soft), var(--hg-lilac) 55%, var(--hg-haze-2)); display: grid; place-items: center; color: var(--hg-primary-text); font: 600 2rem/1 var(--hm-font-heading); }
+.hg-ph img { inline-size: 100%; block-size: 100%; object-fit: cover; display: block; transition: transform .8s cubic-bezier(.2, .7, .2, 1); }
+a:hover > .hg-ph img, .hg-ph:hover img { transform: scale(1.045); }
+/* section head: label, heading with an accented <em>, side text */
+.hg-sech { display: flex; align-items: end; justify-content: space-between; flex-wrap: wrap; gap: 1rem 2rem; margin-block-end: 2.5rem; }
+.hg-sech h2 { font-size: var(--hg-fs-2xl); margin-block-start: .6rem; }
+.hg-sech em { font-style: normal; color: var(--hg-primary-text); }
+.hg-sech p { margin: 0; color: var(--hg-muted); max-inline-size: 28rem; }
 
 /* home without the story rail: one column */
 .hg-stage--plain { grid-template-columns: 1fr; min-block-size: 0; }
 .hg-stage--plain .hg-intro { min-block-size: 0; gap: 2rem; }
-
-@supports (color: oklch(from red l c h)) {
-  :root { --hg-primary-text: oklch(from var(--hg-primary) min(l, .46) min(c, .15) h); }
-  /* dark accent text keeps the owner's hue but never drops below L .78, so a navy or black brand colour still reads on the plum paper and chips */
-  :root[data-theme="dark"],
-  :root[data-hg-mode="dark"]:not([data-theme]):not([data-hg-js]) { --hg-primary-text: oklch(from var(--hm-primary) max(l, .78) min(c, .12) h); }
-}
-/* ---- base ---- */
-body { font-family: var(--hm-font); font-size: var(--hg-fs-md); line-height: var(--hg-lh); color: var(--hg-ink); background: var(--hg-paper); -webkit-font-smoothing: antialiased; }
-h1, h2, h3, h4 { font-family: var(--hm-font-heading); font-weight: 600; letter-spacing: -.02em; }
-:focus-visible { outline: 2px solid var(--hg-primary-text); outline-offset: 2px; }
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
-}
-
-[data-hg-density="compact"] { --hg-section: clamp(2.5rem, 6vw, 4.5rem); }
-.hm-section { padding-block: var(--hg-section); }
-img, svg { max-inline-size: 100%; }
-/* the built-in theme's container (author page, builder sections) lines up with the header and footer edge */
-.hm-container { padding-inline: 1.75rem; }
-
-/* ---- atoms ---- */
-.hg-icon { display: block; inline-size: 1.0625rem; block-size: 1.0625rem; }
-.hg-label { margin: 0; font: 500 var(--hg-fs-xs)/1.2 var(--hg-mono); letter-spacing: .06em; color: var(--hg-muted); }
-.hg-chip { display: inline-flex; align-items: center; gap: .4rem; padding: .45rem .7rem; border-radius: var(--hg-radius-pill); background: var(--hg-primary-soft); color: var(--hg-primary-text); font: 500 var(--hg-fs-xs)/1 var(--hg-mono); letter-spacing: .04em; text-decoration: none; border: 1px solid transparent; }
-.hg-chip span { opacity: .75; }
-.hg-chip--ghost { background: transparent; border-color: var(--hg-line); color: var(--hg-ink); }
-a.hg-chip:hover { border-color: var(--hg-primary-text); }
-a.hg-chip[aria-current] { background: var(--hg-primary-soft); border-color: transparent; color: var(--hg-primary-text); }
-.hg-btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; padding: .75rem 1.1rem; border-radius: var(--hg-radius-pill); background: var(--hg-tint); color: var(--hg-ink); font: 600 var(--hg-fs-sm)/1 var(--hm-font); text-decoration: none; border: 1px solid transparent; cursor: pointer; }
-.hg-btn--primary { background: var(--hg-primary); color: var(--hg-primary-ink); }
-.hg-btn--line { background: transparent; border-color: var(--hg-line); }
-.hg-btn--block { inline-size: 100%; }
-.hg-btn:hover { filter: brightness(.97); }
-.hg-iconbtn { display: inline-grid; place-items: center; inline-size: 2.5rem; block-size: 2.5rem; flex: none; border-radius: 50%; border: 1px solid var(--hg-line); background: var(--hg-surface); color: var(--hg-ink); text-decoration: none; cursor: pointer; padding: 0; }
-.hg-iconbtn:hover { border-color: var(--hg-primary-text); color: var(--hg-primary-text); }
-.hg-social { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; margin: 0; padding: 0; }
-.hg-sr { position: absolute; inline-size: 1px; block-size: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-.hg-iconbtn[hidden], [data-hg-js][hidden] { display: none !important; }
-.hg-iconbtn:disabled { opacity: .4; cursor: default; }
 
 /* ---- header ---- */
 .hg-header { position: relative; z-index: 20; }
