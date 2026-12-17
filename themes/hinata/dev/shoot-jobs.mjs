@@ -168,6 +168,38 @@ checks['fx-search'] = async (page, where, w) => {
   if (w >= 1024 && !(r.fr <= r.cl + 1 && r.ct - r.ft < 400)) problems.push(`${where}: filter rail not left of the rows (form right ${r.fr}, card left ${r.cl})`);
 };
 // The jobs search hero on the home page: a labelled q field, GET to /jobs, no script needed.
+// Employer, post, plans and alerts fixtures: nothing overflows (phones are checked by checkPage), every button and
+// select is at least 44 px tall, every visible control has a label, and the stage control is reachable by keyboard.
+const blocks = (extra) => async (page, where) => {
+  const r = await page.evaluate(() => {
+    const out = { small: [], unlabelled: [] };
+    for (const c of document.querySelectorAll('.lst button, .lst select, .lst input:not([type=hidden]), .lst textarea')) {
+      const b = c.getBoundingClientRect();
+      if (b.width === 0 || b.height === 0) continue;
+      const box = c.type === 'checkbox' ? c.closest('label').getBoundingClientRect() : b;
+      if (box.height < 43.5) out.small.push(`${c.tagName.toLowerCase()}${c.name ? '[' + c.name + ']' : ''} ${Math.round(box.height)}`);
+      if (c.tagName !== 'BUTTON' && !(c.labels && c.labels.length) && !c.getAttribute('aria-label')) out.unlabelled.push(c.name);
+    }
+    return out;
+  });
+  if (r.small.length) problems.push(`${where}: controls under 44 px: ${[...new Set(r.small)].join(', ')}`);
+  if (r.unlabelled.length) problems.push(`${where}: controls without a label: ${r.unlabelled.join(', ')}`);
+  if (extra) await extra(page, where);
+};
+checks['fx-dash'] = blocks(async (page, where) => {
+  await page.locator('.lst-dash-stage select').first().focus();
+  const ok = await page.evaluate(() => document.activeElement && document.activeElement.closest('.lst-dash-stage') !== null);
+  if (!ok) problems.push(`${where}: the stage control cannot take keyboard focus`);
+  await page.keyboard.press('Tab');
+  if (!(await page.evaluate(() => document.activeElement && document.activeElement.closest('.lst-dash-stage') !== null))) problems.push(`${where}: Tab leaves the stage control before its Save button`);
+});
+checks['fx-submit'] = blocks();
+checks['fx-alerts'] = blocks();
+checks['fx-plans'] = blocks(async (page, where, w) => {
+  const cols = await page.evaluate(() => new Set([...document.querySelectorAll('.lst-plans-list > .lst-plan')].map((e) => Math.round(e.getBoundingClientRect().left))).size);
+  if (w >= 1024 && cols !== 3) problems.push(`${where}: ${cols} package columns, want 3`);
+  if (w < 720 && cols !== 1) problems.push(`${where}: ${cols} package columns, want 1`);
+});
 checks.home = async (page, where) => {
   await rowsOk(page, where, 1);
   const hero = await page.evaluate(() => { const f = document.querySelector('.hin-hero--jobs form'); const i = f && f.querySelector('input[name="q"]'); return f ? { method: f.method, action: new URL(f.action).pathname, labelled: !!(i && i.labels && i.labels.length), btn: f.querySelector('button').getBoundingClientRect().height } : null; });
