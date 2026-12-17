@@ -1,0 +1,1 @@
+{{define "content"}}{{template "hg-listing" dict "Root" . "Kicker" "Author" "Title" .Author.Name "Lede" (default .Author.JobTitle .Author.Bio) "Chips" false "All" (cta (default "/blog" .Settings.archive_url)) "Cur" "" "Variant" "grid" "Person" true "Avatar" .Author.Avatar}}{{end}}

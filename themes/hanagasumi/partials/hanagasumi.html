@@ -47,16 +47,35 @@
 <ul>{{range $i := seq $n}}{{$k := add $i 1}}{{if or (eq $k 1) (eq $k $n) (and (ge $k (sub $p 1)) (le $k (add $p 1)))}}<li><a href="{{template "hg-page-url" dict "N" $k "Pg" $pg}}"{{if eq $k $p}} aria-current="page" aria-label="Page {{$k}}, current page"{{else}} aria-label="Page {{$k}}"{{end}}>{{$k}}</a></li>{{else if or (and (eq $k 2) (gt $p 3)) (and (eq $k (sub $n 1)) (lt $p (sub $n 2)))}}<li><span aria-hidden="true">&hellip;</span></li>{{end}}{{end}}</ul>
 {{if lt $p $n}}<a class="hg-pager__dir" rel="next" href="{{template "hg-page-url" dict "N" (add $p 1) "Pg" $pg}}" aria-label="Older stories"><span aria-hidden="true">&rarr;</span></a>{{else}}<span class="hg-pager__dir" aria-hidden="true">&rarr;</span>{{end}}
 </nav>{{end}}{{end}}{{end}}
-{{/* hg-grid: the listing's cards, an empty state and the pager. dict "Root" . "Empty" "text" */}}
-{{define "hg-grid"}}{{$v := .Root}}{{if $v.Items}}<ul class="hg-grid">{{range $v.Items}}{{template "hg-grid-card" dict "Item" .}}{{end}}</ul>
-{{template "hg-pager" dict "Pg" $v.Pagination}}{{else}}<p class="hg-empty">{{.Empty}}</p>{{end}}{{end}}
+{{/* hg-wide-card: the lead story of a listing, image beside chip, title, excerpt and byline. dict "Item" . */}}
+{{define "hg-wide-card"}}{{$it := .Item}}<article class="hg-wide-card">
+<a class="hg-ph hg-wide-card__img" href="{{$it.URL}}" tabindex="-1" aria-hidden="true">{{template "hg-thumb" dict "Item" $it "Sizes" "(max-width: 820px) 100vw, 780px" "Eager" true}}</a>
+<div class="hg-wide-card__b">{{with $it.Category}}<span>{{template "hg-chip" dict "Label" .}}</span>{{end}}<h2><a href="{{$it.URL}}">{{$it.Title}}</a></h2>{{with $it.Excerpt}}<p>{{.}}</p>{{end}}
+<p class="hg-label">{{with $it.Author}}{{.}}{{end}}{{if not $it.PublishedAt.IsZero}}{{with $it.Author}} &middot; {{end}}{{template "hg-date" $it.PublishedAt}}{{end}}{{with $it.ReadingTime}} &middot; {{.}} min{{end}}</p></div>
+</article>{{end}}
+{{/* hg-hcard: a horizontal listing row: image, number, title, excerpt, date. dict "Item" . "No" 1 */}}
+{{define "hg-hcard"}}{{$it := .Item}}<li class="hg-hcard">
+<a class="hg-ph hg-hcard__img" href="{{$it.URL}}" tabindex="-1" aria-hidden="true">{{template "hg-thumb" dict "Item" $it "Sizes" "(max-width: 820px) 100vw, 640px"}}</a>
+<div class="hg-hcard__b"><span class="hg-num">{{printf "%02d" .No}}</span>{{with $it.Category}}<span>{{template "hg-chip" dict "Label" .}}</span>{{end}}<h2><a href="{{$it.URL}}">{{$it.Title}}</a></h2>{{with $it.Excerpt}}<p>{{.}}</p>{{end}}
+<p class="hg-label">{{template "hg-date" $it.PublishedAt}}{{with $it.ReadingTime}} &middot; {{.}} min{{end}}</p></div>
+</li>{{end}}
+{{/* hg-grid: the listing's stories, an empty state and the pager. Variant "grid" (default) leads with a wide card on page 1 and fills three columns; "hlist" is a list of horizontal cards. dict "Root" . "Empty" "text" "Variant" "grid" */}}
+{{define "hg-grid"}}{{$v := .Root}}<div class="hg-wrap hg-listing__body">{{if $v.Items}}{{$first := true}}{{with $v.Pagination}}{{if gt .Page 1}}{{$first = false}}{{end}}{{end}}
+{{if eq (default "grid" .Variant) "hlist"}}<ul class="hg-hlist" data-hg-view-list>{{range $i, $it := $v.Items}}{{template "hg-hcard" dict "Item" $it "No" (add $i 1)}}{{end}}</ul>
+{{else}}{{if $first}}{{template "hg-wide-card" dict "Item" (index $v.Items 0)}}{{end}}
+<ul class="hg-grid3 hg-grid3--archive">{{range $i, $it := $v.Items}}{{if or (gt $i 0) (not $first)}}{{template "hg-grid-card" dict "Item" $it}}{{end}}{{end}}</ul>{{end}}
+{{template "hg-pager" dict "Pg" $v.Pagination}}{{else}}<p class="hg-empty">{{.Empty}}</p>{{end}}</div>{{end}}
 {{/* hg-chip-row: category chips with "All" first. dict "Terms" . "All" url "Cur" url ("" = All is current) */}}
 {{define "hg-chip-row"}}{{if .Terms}}<nav class="hg-chips" aria-label="Topics">{{template "hg-chip" dict "Label" "All" "URL" .All "Ghost" (ne .Cur "") "Current" (eq .Cur "")}}{{range .Terms}}{{template "hg-chip" dict "Label" .Name "URL" .URL "Ghost" (ne $.Cur .URL) "Current" (eq $.Cur .URL)}}{{end}}</nav>{{end}}{{end}}
-{{/* hg-listing: heading with count, chip row and the grid. dict "Root" . "Kicker" "" "Title" "" "Lede" "" "Chips" bool "All" url "Cur" url */}}
-{{define "hg-listing"}}{{$v := .Root}}<section class="hg-archive">
-<header class="hg-archive__head"><div><span class="hg-label">{{.Kicker}}</span><h1 class="hg-archive__title">{{.Title}}{{with $v.Pagination}}{{if .Total}}<sup class="hg-count" aria-label="{{.Total}} in total">{{printf "%02d" .Total}}</sup>{{end}}{{end}}</h1>{{with .Lede}}<p class="hg-archive__lede">{{.}}</p>{{end}}</div>
-{{if .Chips}}{{template "hg-chip-row" dict "Terms" (terms "category" 12) "All" .All "Cur" .Cur}}{{end}}</header>
-{{template "hg-grid" dict "Root" $v "Empty" "Nothing here yet. Check back soon."}}
+{{/* hg-listing: page head with count and search, the topic chips and view switch, the stories. dict "Root" . "Kicker" "" "Title" "" "Lede" "" "Chips" bool "All" url "Cur" url "Variant" "grid"|"hlist" "Photo" bool (photo header from the first story) "Person" bool "Avatar" "" */}}
+{{define "hg-listing"}}{{$v := .Root}}{{$var := default "grid" .Variant}}{{$cover := ""}}{{if .Photo}}{{with $v.Items}}{{with index . 0}}{{$cover = .Image}}{{end}}{{end}}{{end}}<section class="hg-archive">
+{{if $cover}}<header class="hg-cathd"><img src="{{imgsrc $cover}}"{{with srcset $cover}} srcset="{{.}}" sizes="100vw"{{end}} alt="" aria-hidden="true" fetchpriority="high"><div class="hg-wrap hg-cathd__in">
+<nav class="hg-crumbs hg-crumbs--light" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="{{.All}}">Journal</a><span aria-hidden="true">/</span><span>{{.Title}}</span></nav>
+<h1>{{.Title}}</h1>{{with .Lede}}<p>{{.}}</p>{{end}}{{with $v.Pagination}}{{if .Total}}<p class="hg-cathd__m"><span class="hg-chip hg-chip--glass">{{.Total}} {{if eq .Total 1}}story{{else}}stories{{end}}</span></p>{{end}}{{end}}</div></header>
+{{else}}<header class="hg-pagehd"><div class="hg-wrap hg-pagehd__in">{{if .Person}}<div class="hg-pagehd__who">{{with .Avatar}}<img class="hg-avatar hg-avatar--lg" src="{{imgsrc .}}" alt="" width="88" height="88">{{else}}{{template "hg-seal" .Title}}{{end}}{{end}}<div><span class="hg-label">{{.Kicker}}</span><h1>{{.Title}}{{with $v.Pagination}}{{if .Total}}<sup class="hg-count" aria-label="{{.Total}} in total">{{printf "%02d" .Total}}</sup>{{end}}{{end}}</h1>{{with .Lede}}<p>{{.}}</p>{{end}}</div>{{if .Person}}</div>{{end}}
+{{template "hg-search-form" dict "Root" $v "Id" "list" "Placeholder" "Search the journal"}}</div></header>{{end}}
+{{if .Chips}}<div class="hg-wrap hg-toolbar">{{if $cover}}<span class="hg-label">Other topics</span>{{end}}{{template "hg-chip-row" dict "Terms" (terms "category" 12) "All" .All "Cur" .Cur}}{{if eq $var "grid"}}<div class="hg-seg" data-hg-js hidden data-hg-seg role="group" aria-label="View"><button type="button" aria-pressed="true" data-hg-view="grid">Grid</button><button type="button" aria-pressed="false" data-hg-view="list">List</button></div>{{end}}</div>{{end}}
+{{template "hg-grid" dict "Root" $v "Empty" "Nothing here yet. Check back soon." "Variant" $var}}
 </section>{{end}}
 {{/* hg-search-form: the pill search field (GET /search). dict "Root" . "Id" "x" "Placeholder" "" */}}
 {{define "hg-search-form"}}<form class="hg-search" role="search" action="/search" method="get"><label class="hg-sr" for="hg-q-{{.Id}}">Search the site</label><input id="hg-q-{{.Id}}" type="search" name="q" value="{{.Root.Query}}" placeholder="{{default "Search the journal" .Placeholder}}" autocomplete="off">{{with .Root.SearchType}}<input type="hidden" name="type" value="{{.}}">{{end}}<button type="submit" class="hg-btn hg-btn--primary">Search</button></form>{{end}}

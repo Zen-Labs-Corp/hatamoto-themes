@@ -328,18 +328,6 @@ a:hover > .hg-ph img, .hg-ph:hover img { transform: scale(1.045); }
 .hg-archive__title { margin: .6rem 0 0; font-size: var(--hg-fs-2xl); line-height: 1; letter-spacing: -.03em; overflow-wrap: anywhere; }
 .hg-count { margin-inline-start: .5rem; vertical-align: top; font: 500 var(--hg-fs-sm)/1 var(--hg-mono); letter-spacing: 0; color: var(--hg-primary-text); }
 .hg-archive__lede { margin: 1rem 0 0; max-inline-size: 52ch; color: var(--hg-muted); }
-.hg-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem 1.75rem; align-items: start; max-inline-size: var(--hg-max); margin: 0 auto; padding: 0 1.75rem; list-style: none; }
-.hg-card--grid { flex: none; }
-.hg-grid > li:nth-child(3n + 2) { transform: translateY(3rem); }
-.hg-card__img--wide { aspect-ratio: 16 / 10; }
-.hg-archive > .hg-empty { max-inline-size: var(--hg-max); margin-inline: auto; padding: 2rem 1.75rem; }
-.hg-pager { display: flex; justify-content: center; align-items: center; gap: .375rem; padding: 6rem 1.75rem var(--hg-space-8); }
-.hg-pager ul { display: flex; gap: .375rem; list-style: none; margin: 0; padding: 0; }
-.hg-pager a, .hg-pager__dir, .hg-pager li > span { display: grid; place-items: center; min-inline-size: 2.625rem; block-size: 2.625rem; padding-inline: .875rem; border-radius: var(--hg-radius-pill); border: 1px solid var(--hg-line); font: 500 var(--hg-fs-sm)/1 var(--hg-mono); color: var(--hg-ink); text-decoration: none; }
-.hg-pager li > span { border-color: transparent; color: var(--hg-muted); }
-.hg-pager a:hover { border-color: var(--hg-primary-text); }
-.hg-pager a[aria-current] { background: var(--hg-primary); color: var(--hg-primary-ink); border-color: var(--hg-primary); }
-.hg-pager span.hg-pager__dir { opacity: .4; }
 
 /* ---- search and 404 ---- */
 .hg-search { display: flex; gap: .375rem; padding: .375rem; max-inline-size: 27.5rem; border-radius: var(--hg-radius-pill); background: var(--hg-surface); border: 1px solid var(--hg-line); }
@@ -381,19 +369,8 @@ a:hover > .hg-ph img, .hg-ph:hover img { transform: scale(1.045); }
   .hg-footer__brand { grid-column: 1 / -1; }
   .hg-footer__bottom { flex-direction: column; gap: .5rem; }
   .hg-archive__head { padding: 3rem 1.125rem 1.5rem; }
-  .hg-grid { padding-inline: 1.125rem; }
-  .hg-pager { padding: 3rem 1.125rem; }
   .hg-lost { grid-template-columns: 1fr; gap: 1rem; padding: 3.5rem 1.125rem; }
   .hg-searchpage__form { padding-inline: 1.125rem; }
-}
-@media (max-width: 1000px) {
-  .hg-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .hg-grid > li:nth-child(3n + 2) { transform: none; }
-  .hg-grid > li:nth-child(even) { transform: translateY(3rem); }
-}
-@media (max-width: 640px) {
-  .hg-grid { grid-template-columns: minmax(0, 1fr); }
-  .hg-grid > li:nth-child(even) { transform: none; }
 }
 
 /* last, so it wins over the fills above at equal weight; :root keeps it above them anyway */
