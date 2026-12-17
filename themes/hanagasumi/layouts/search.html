@@ -1,6 +1,13 @@
-{{define "content"}}<section class="hg-archive hg-searchpage">
-<header class="hg-archive__head"><div><span class="hg-label">Find</span><h1 class="hg-archive__title">{{if .Query}}Results for &ldquo;{{.Query}}&rdquo;{{else}}Search{{end}}</h1></div></header>
-<div class="hg-searchpage__form">{{template "hg-search-form" dict "Root" . "Id" "page"}}
-{{if .Query}}{{with .Pagination}}<p class="hg-label hg-searchpage__count" role="status">{{.Total}} {{if eq .Total 1}}result{{else}}results{{end}}</p>{{end}}{{end}}</div>
-{{if .Query}}{{template "hg-grid" dict "Root" . "Empty" "Nothing matched. Try fewer or different words."}}{{else}}<p class="hg-empty">Type a word or phrase to search.</p>{{end}}
+{{define "content"}}<section class="hg-searchpage">
+<header class="hg-pagehd hg-pagehd--search"><div class="hg-wrap"><span class="hg-label">Find</span>
+<h1>{{if .Query}}Results for <em>&ldquo;{{.Query}}&rdquo;</em>{{else}}Search{{end}}</h1>
+{{template "hg-search-form" dict "Root" . "Id" "page" "Placeholder" "Search the journal"}}
+{{if .Query}}{{with .Pagination}}<p class="hg-label hg-searchpage__count" role="status">{{.Total}} {{if eq .Total 1}}result{{else}}results{{end}}</p>{{end}}{{end}}</div></header>
+{{if .Items}}{{template "hg-grid" dict "Root" . "Variant" "hlist"}}
+{{else}}<div class="hg-wrap hg-listing__body"><div class="hg-empty-state">
+<span class="hg-empty-state__art" aria-hidden="true"><i></i><i></i><i></i></span>
+<h2>{{if .Query}}Nothing matched{{else}}What are you looking for?{{end}}</h2>
+<p>{{if .Query}}Try fewer or different words, or browse a topic.{{else}}Type a word or phrase above, or browse a topic.{{end}}</p>
+{{template "hg-chip-row" dict "Terms" (terms "category" 8) "All" (cta (default "/blog" .Settings.archive_url)) "Cur" "-"}}
+<a class="hg-btn hg-btn--line" href="{{cta (default "/blog" .Settings.archive_url)}}"><span aria-hidden="true">&larr;</span> Back to the journal</a></div></div>{{end}}
 </section>{{end}}

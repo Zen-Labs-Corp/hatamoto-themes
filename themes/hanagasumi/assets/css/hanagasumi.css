@@ -324,10 +324,7 @@ a:hover > .hg-ph img, .hg-ph:hover img { transform: scale(1.045); }
 .hg-chips { display: flex; flex-wrap: wrap; gap: .5rem; }
 
 /* ---- archive and taxonomy ---- */
-.hg-archive__head { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: 1.5rem; max-inline-size: var(--hg-max); margin-inline: auto; padding: var(--hg-space-8) 1.75rem var(--hg-space-6); }
-.hg-archive__title { margin: .6rem 0 0; font-size: var(--hg-fs-2xl); line-height: 1; letter-spacing: -.03em; overflow-wrap: anywhere; }
 .hg-count { margin-inline-start: .5rem; vertical-align: top; font: 500 var(--hg-fs-sm)/1 var(--hg-mono); letter-spacing: 0; color: var(--hg-primary-text); }
-.hg-archive__lede { margin: 1rem 0 0; max-inline-size: 52ch; color: var(--hg-muted); }
 
 /* ---- search and 404 ---- */
 .hg-search { display: flex; gap: .375rem; padding: .375rem; max-inline-size: 27.5rem; border-radius: var(--hg-radius-pill); background: var(--hg-surface); border: 1px solid var(--hg-line); }
@@ -335,16 +332,6 @@ a:hover > .hg-ph img, .hg-ph:hover img { transform: scale(1.045); }
 .hg-search input[type="search"] { flex: 1; min-inline-size: 0; padding: 0 .9rem; border: 0; background: transparent; color: var(--hg-ink); font: 400 var(--hg-fs-sm)/2.5rem var(--hg-mono); }
 .hg-search input[type="search"]:focus { outline: none; }
 .hg-search input::placeholder { color: var(--hg-muted); opacity: 1; }
-.hg-searchpage__form { max-inline-size: var(--hg-max); margin-inline: auto; padding: 0 1.75rem 2.5rem; display: grid; gap: 1rem; justify-items: start; }
-.hg-searchpage__count { margin: 0; }
-.hg-lost { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; max-inline-size: var(--hg-max); margin-inline: auto; padding: var(--hg-space-8) 1.75rem; }
-.hg-lost__num { margin: 0; font: 600 clamp(6rem, 16vw, 13rem)/.85 var(--hm-font-heading); letter-spacing: -.06em; color: var(--hg-primary-text); background: linear-gradient(180deg, var(--hg-primary-text), var(--hg-primary-soft)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
-@supports not ((background-clip: text) or (-webkit-background-clip: text)) { .hg-lost__num { background: none; -webkit-text-fill-color: currentColor; } }
-.hg-lost__body { display: grid; justify-items: start; gap: 1rem; min-inline-size: 0; }
-.hg-lost__title { margin: .25rem 0 0; font-size: var(--hg-fs-xl); line-height: 1.15; overflow-wrap: anywhere; }
-.hg-lost__lede { margin: 0 0 .75rem; color: var(--hg-muted); }
-.hg-lost__home { margin: .25rem 0 0; }
-.hg-lost .hg-search { inline-size: 100%; }
 
 /* a long menu would push the Subscribe button off the screen: switch to the menu sheet sooner (separate rules, so a browser without :has just keeps the 860px switch) */
 @media (max-width: 1240px) {
@@ -368,9 +355,6 @@ a:hover > .hg-ph img, .hg-ph:hover img { transform: scale(1.045); }
   .hg-footer__grid { grid-template-columns: 1fr 1fr; padding-block-start: 1.75rem; }
   .hg-footer__brand { grid-column: 1 / -1; }
   .hg-footer__bottom { flex-direction: column; gap: .5rem; }
-  .hg-archive__head { padding: 3rem 1.125rem 1.5rem; }
-  .hg-lost { grid-template-columns: 1fr; gap: 1rem; padding: 3.5rem 1.125rem; }
-  .hg-searchpage__form { padding-inline: 1.125rem; }
 }
 
 /* last, so it wins over the fills above at equal weight; :root keeps it above them anyway */
