@@ -1,0 +1,36 @@
+/* Colour presets (setting "palette"). :root[data-ik-palette] (0,2,0) beats the plain :root
+   rules of ikigai.css; that file's dark-mode rules tie and load later, so dark mode keeps
+   the theme's own dark palette. Owner colours win through the var() chain: Theme > Colours
+   (--ik-t-*) first, then the colour settings (--ik-c-*), then the preset value. */
+:root[data-ik-palette="warm-neutral"] {
+  --hm-primary: var(--ik-t-primary, var(--ik-c-primary, #7a2e26));
+  --hm-accent: var(--ik-c-accent, #7a2e26);
+  --hm-text: var(--ik-t-text, var(--ik-c-text, #221d19));
+  --hm-bg: var(--ik-t-bg, var(--ik-c-bg, #f3eee6));
+  --ik-surface: #e8e0d4; --ik-line: #d3c8b9; --ik-muted: #6a5f55;
+  --ik-footer-bg: var(--ik-c-footer-bg, #e8e0d4);
+}
+:root[data-ik-palette="dark-brass"] {
+  --hm-primary: var(--ik-t-primary, var(--ik-c-primary, #c9a15a));
+  --hm-accent: var(--ik-c-accent, #c9a15a);
+  --hm-text: var(--ik-t-text, var(--ik-c-text, #eee8de));
+  --hm-bg: var(--ik-t-bg, var(--ik-c-bg, #151413));
+  --ik-surface: #201e1c; --ik-line: #3a3632; --ik-muted: #aba195;
+  --ik-footer-bg: var(--ik-c-footer-bg, #0e0d0c);
+  --ik-primary-ink: var(--hm-primary);
+  color-scheme: dark;
+}
+:root[data-ik-palette="sage"] {
+  --hm-primary: var(--ik-t-primary, var(--ik-c-primary, #4f6249));
+  --hm-accent: var(--ik-c-accent, #4f6249);
+  --hm-text: var(--ik-t-text, var(--ik-c-text, #1e2822));
+  --hm-bg: var(--ik-t-bg, var(--ik-c-bg, #eef0ea));
+  --ik-surface: #e1e5db; --ik-line: #c9d0c3; --ik-muted: #56625a;
+  --ik-footer-bg: var(--ik-c-footer-bg, #e1e5db);
+}
+/* Primary as text on the dark preset: lifted, not the darkened light-mode ink. */
+@supports (color: oklch(from red l c h)) {
+  :root[data-ik-palette="dark-brass"] {
+    --ik-primary-ink: oklch(from var(--hm-primary) max(l, 0.7) c h);
+  }
+}
