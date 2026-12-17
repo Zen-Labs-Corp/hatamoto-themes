@@ -38,8 +38,8 @@ const fx = {
   submit: ['/post-a-job', 'main', 'append'],
   plans: ['/post-a-job', 'main', 'append'],
   alerts: ['/job-alerts', 'main', 'append'],
-  apply: [JOB, 'main', 'append'],
-  'apply-error': [JOB, 'main', 'append'],
+  apply: [JOB, '.hin-detail__main', 'append'],
+  'apply-error': [JOB, '.hin-detail__main', 'append'],
 };
 cases['job-link'] = { path: '/jobs/front-end-engineer-oakthread', status: 200 };
 for (const [id, [path, host, mode]] of Object.entries(fx)) cases[`fx-${id}`] = { path, status: 200, host, mode, tid: id };
@@ -91,6 +91,49 @@ const jobPage = (open, mode) => async (page, where, w) => {
 checks.job = jobPage(true, 'on_site');
 checks['job-link'] = jobPage(true, 'link');
 checks['job-closed'] = jobPage(false);
+// The apply form (fixtures apply and apply-error): labels, 44 px targets, the file hint, keyboard reach, error contrast.
+const applyForm = (withError) => async (page, where) => {
+  const r = await page.evaluate(() => {
+    const out = { unlabelled: [], small: [], hint: false, errBox: false, contrast: 0 };
+    const controls = [...document.querySelectorAll('#hin-apply input, #hin-apply select, #hin-apply textarea, #hin-apply button')].filter((e) => e.type !== 'hidden' && !e.closest('.hm-form__hp'));
+    for (const c of controls) {
+      const isBtn = c.tagName === 'BUTTON';
+      if (!isBtn && !(c.labels && c.labels.length) && !c.getAttribute('aria-label')) out.unlabelled.push(c.name);
+      // a checkbox is as big as its label row
+      const box = (c.type === 'checkbox' ? c.closest('label') : c).getBoundingClientRect();
+      if (box.height < 43.5) out.small.push(`${c.name || c.type} ${Math.round(box.height)}`);
+    }
+    const file = document.querySelector('#hin-apply input[type="file"]');
+    const help = file && file.closest('.hm-form__field').querySelector('.hm-form__help');
+    out.hint = !!help && help.getBoundingClientRect().height > 0 && /\d+ MB/.test(help.textContent);
+    const lum = (c) => { const [r, g, b] = c.match(/[\d.]+/g).slice(0, 3).map(Number).map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+    const bgOf = (e) => { for (; e; e = e.parentElement) { const b = getComputedStyle(e).backgroundColor; if (!/rgba\(.*, 0\)|transparent/.test(b)) return b; } return 'rgb(255, 255, 255)'; };
+    const err = document.querySelector('#hin-apply .hm-form__error');
+    if (err) {
+      out.errBox = err.getBoundingClientRect().height > 0 && err.getAttribute('role') === 'alert' && getComputedStyle(err).borderTopWidth !== '0px';
+      const [a, b] = [lum(getComputedStyle(err).color), lum(bgOf(err))].sort((x, y) => y - x);
+      out.contrast = (a + 0.05) / (b + 0.05);
+    }
+    return out;
+  });
+  if (r.unlabelled.length) problems.push(`${where}: controls without a label: ${r.unlabelled.join(', ')}`);
+  if (r.small.length) problems.push(`${where}: targets under 44 px: ${r.small.join(', ')}`);
+  if (!r.hint) problems.push(`${where}: the CV field has no visible type and size hint`);
+  if (withError) {
+    if (!r.errBox) problems.push(`${where}: no boxed error summary with role alert`);
+    if (r.contrast < 4.5) problems.push(`${where}: error text contrast ${r.contrast.toFixed(2)}, want 4.5`);
+  }
+  // Keyboard: Tab from the first field reaches the file input.
+  await page.locator('#hin-apply input[name="name"]').focus();
+  let reached = false;
+  for (let i = 0; i < 6 && !reached; i++) {
+    await page.keyboard.press('Tab');
+    reached = await page.evaluate(() => document.activeElement && document.activeElement.type === 'file');
+  }
+  if (!reached) problems.push(`${where}: Tab does not reach the file input`);
+};
+checks['fx-apply'] = applyForm(false);
+checks['fx-apply-error'] = applyForm(true);
 checks.home = async (page, where) => {
   await rowsOk(page, where, 1);
   // The company with no logo (Scarth and Co) gets an initials tile.

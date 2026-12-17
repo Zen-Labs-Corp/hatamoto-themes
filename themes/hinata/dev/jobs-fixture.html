@@ -4,8 +4,8 @@
      listing_submit, placement_plans, listing_alerts) and of the core contact_form section for the
      listing-enquiry form (a file field with its hint, a consent line, an error summary), each wrapped the way the
      engine wraps a page block. Content is invented (example.com). Re-copy when the plugin or core
-     markup changes. shoot-jobs.mjs swaps one template into main of a seed page; the apply form goes
-     into the open job page. Templates: search, dash, submit, plans, alerts, apply, apply-error. -->
+     markup changes. shoot-jobs.mjs swaps one template into main of a seed page; the apply forms (the #hin-apply block
+     the job page prints) go into the job page. Templates: search, dash, submit, plans, alerts, apply, apply-error. -->
 <template id="search">
 <section class="hm-section hm-section--listing_search"><section class="lst lst-search">
 <form method="get" action="/jobs" class="lst-form">
@@ -124,6 +124,8 @@
 </section></section>
 </template>
 <template id="apply">
+<section class="hin-jform" id="hin-apply" aria-label="Apply for this job">
+<p class="hin-jnotice">Your application goes to Oakthread. We keep it for 180 days. <a href="/candidate-privacy">How we handle applications</a></p>
 <div class="hm-container hm-contact-form hm-contact-form--centered">
   <div class="hm-contact-form__intro"><h2 class="hm-contact-form__heading">Apply for this job</h2></div>
   
@@ -133,7 +135,7 @@
     <div class="hm-form__field hm-form__field--text"><label class="hm-form__label" for="hm-form-listing-enquiry-name">Name <abbr title="Required">*</abbr></label><input id="hm-form-listing-enquiry-name" name="name" type="text" required></div>
     <div class="hm-form__field hm-form__field--email"><label class="hm-form__label" for="hm-form-listing-enquiry-email">Email <abbr title="Required">*</abbr></label><input id="hm-form-listing-enquiry-email" name="email" type="email" required></div>
     <div class="hm-form__field hm-form__field--tel"><label class="hm-form__label" for="hm-form-listing-enquiry-phone">Phone</label><input id="hm-form-listing-enquiry-phone" name="phone" type="tel"></div>
-    <div class="hm-form__field hm-form__field--file"><label class="hm-form__label" for="hm-form-listing-enquiry-cv">CV <abbr title="Required">*</abbr></label><input id="hm-form-listing-enquiry-cv" name="cv" type="file" required><small class="hm-form__help">PDF or DOCX, up to 10 MB</small></div>
+    <div class="hm-form__field hm-form__field--file"><label class="hm-form__label" for="hm-form-listing-enquiry-cv">CV <abbr title="Required">*</abbr></label><input id="hm-form-listing-enquiry-cv" name="cv" type="file" required><small class="hm-form__help">.pdf, .docx · 10 MB</small></div>
     <div class="hm-form__field hm-form__field--url"><label class="hm-form__label" for="hm-form-listing-enquiry-profile_url">Profile link</label><input id="hm-form-listing-enquiry-profile_url" name="profile_url" type="url"></div>
     <div class="hm-form__field hm-form__field--textarea"><label class="hm-form__label" for="hm-form-listing-enquiry-note">Note</label><textarea id="hm-form-listing-enquiry-note" name="note" rows="5"></textarea></div>
     <div class="hm-form__field hm-form__field--select"><label class="hm-form__label" for="hm-form-listing-enquiry-right_to_work">Right to work <abbr title="Required">*</abbr></label><select id="hm-form-listing-enquiry-right_to_work" name="right_to_work" required><option value="">Choose one</option><option value="yes">Yes</option><option value="sponsorship">I would need sponsorship</option><option value="unsure">Not sure</option></select></div>
@@ -141,8 +143,11 @@
     <button class="hm-btn hm-form__submit" type="submit">Send application</button>
   </form>
 </div>
+</section>
 </template>
 <template id="apply-error">
+<section class="hin-jform" id="hin-apply" aria-label="Apply for this job">
+<p class="hin-jnotice">Your application goes to Oakthread. We keep it for 180 days. <a href="/candidate-privacy">How we handle applications</a></p>
 <div class="hm-container hm-contact-form hm-contact-form--centered">
   <div class="hm-contact-form__intro"><h2 class="hm-contact-form__heading">Apply for this job</h2></div>
   <p class="hm-form__error" role="alert" tabindex="-1">Please check the form and try again.</p>
@@ -152,7 +157,7 @@
     <div class="hm-form__field hm-form__field--text"><label class="hm-form__label" for="hm-form-listing-enquiry-name">Name <abbr title="Required">*</abbr></label><input id="hm-form-listing-enquiry-name" name="name" type="text" required></div>
     <div class="hm-form__field hm-form__field--email"><label class="hm-form__label" for="hm-form-listing-enquiry-email">Email <abbr title="Required">*</abbr></label><input id="hm-form-listing-enquiry-email" name="email" type="email" required></div>
     <div class="hm-form__field hm-form__field--tel"><label class="hm-form__label" for="hm-form-listing-enquiry-phone">Phone</label><input id="hm-form-listing-enquiry-phone" name="phone" type="tel"></div>
-    <div class="hm-form__field hm-form__field--file"><label class="hm-form__label" for="hm-form-listing-enquiry-cv">CV <abbr title="Required">*</abbr></label><input id="hm-form-listing-enquiry-cv" name="cv" type="file" required><small class="hm-form__help">PDF or DOCX, up to 10 MB</small></div>
+    <div class="hm-form__field hm-form__field--file"><label class="hm-form__label" for="hm-form-listing-enquiry-cv">CV <abbr title="Required">*</abbr></label><input id="hm-form-listing-enquiry-cv" name="cv" type="file" required><small class="hm-form__help">.pdf, .docx · 10 MB</small></div>
     <div class="hm-form__field hm-form__field--url"><label class="hm-form__label" for="hm-form-listing-enquiry-profile_url">Profile link</label><input id="hm-form-listing-enquiry-profile_url" name="profile_url" type="url"></div>
     <div class="hm-form__field hm-form__field--textarea"><label class="hm-form__label" for="hm-form-listing-enquiry-note">Note</label><textarea id="hm-form-listing-enquiry-note" name="note" rows="5"></textarea></div>
     <div class="hm-form__field hm-form__field--select"><label class="hm-form__label" for="hm-form-listing-enquiry-right_to_work">Right to work <abbr title="Required">*</abbr></label><select id="hm-form-listing-enquiry-right_to_work" name="right_to_work" required><option value="">Choose one</option><option value="yes">Yes</option><option value="sponsorship">I would need sponsorship</option><option value="unsure">Not sure</option></select></div>
@@ -160,4 +165,5 @@
     <button class="hm-btn hm-form__submit" type="submit">Send application</button>
   </form>
 </div>
+</section>
 </template>

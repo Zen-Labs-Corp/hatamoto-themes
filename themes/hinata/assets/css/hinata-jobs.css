@@ -77,3 +77,24 @@
 .hin-job .hin-prose h3 { font-size: 18px; }
 .hin-job .hin-prose :is(h2, h3):first-child { margin-top: 0; }
 .hin-jform .hm-contact-form__heading { margin: 0 0 16px; font: 650 24px/1.2 var(--hin-font); letter-spacing: -.01em; }
+
+/* ---- apply form (the core contact_form for the listing-enquiry form) ---- */
+.hin-job #hin-apply .hm-contact-form { max-width: none; padding: 20px; border: 1.5px solid var(--hin-ink); border-radius: var(--hin-radius); background: var(--hin-card); }
+.hin-jform .hm-contact-form__intro { margin: 0; }
+[data-hin-jobs] .hm-form { gap: 20px; }
+[data-hin-jobs] .hm-form__field { gap: 6px; }
+[data-hin-jobs] .hm-form__label, [data-hin-jobs] .hm-form__group legend { display: block; color: var(--hin-ink); font: 600 15px/1.3 var(--hin-font); }
+[data-hin-jobs] .hm-form abbr[title] { text-decoration: none; }
+[data-hin-jobs] .hm-form :is(input[type="text"], input[type="email"], input[type="tel"], input[type="url"], input[type="date"], input[type="number"], input[type="file"], select, textarea) { box-sizing: border-box; width: 100%; min-height: 44px; padding: 10px 12px; border: 1px solid var(--hin-rule-2); border-radius: var(--hin-radius); background: var(--hin-paper); color: var(--hin-ink); font: 400 16px/1.4 var(--hin-font); }
+[data-hin-jobs] .hm-form textarea { min-height: 128px; }
+[data-hin-jobs] .hm-form input[type="file"]::file-selector-button { min-height: 32px; margin-inline-end: 12px; padding: 0 14px; border: 1px solid var(--hin-ink); border-radius: var(--hin-radius); background: transparent; color: var(--hin-ink); font: 600 14px/1 var(--hin-font); cursor: pointer; }
+[data-hin-jobs] .hm-form__help { color: var(--hin-ink-2); font-size: 14px; }
+[data-hin-jobs] .hm-form :is(.hm-form__check, .hm-form__consent) { display: flex; align-items: center; gap: 10px; min-height: 44px; }
+[data-hin-jobs] .hm-form :is(.hm-form__check, .hm-form__consent) input { flex: none; width: 22px; height: 22px; margin: 0; accent-color: var(--hin-accent); }
+[data-hin-jobs] .hm-form__submit { min-height: 48px; padding: 0 28px; border: 1px solid var(--hin-accent); border-radius: var(--hin-radius); background: var(--hin-accent); color: var(--hin-on-accent); font: 600 16px/1 var(--hin-font); }
+[data-hin-jobs] .hm-form__submit:hover { filter: brightness(1.12); }
+/* Error summary: boxed with an ink border and a bar, ink text (AA in both modes); it shows when focused. */
+[data-hin-jobs] .hm-form__error { max-width: none; margin: 0 0 16px; padding: 14px 16px; border: 1.5px solid var(--hin-ink); border-inline-start-width: 6px; border-radius: var(--hin-radius); background: var(--hin-paper); color: var(--hin-ink); font-weight: 600; }
+[data-hin-jobs] .hm-form__error:focus-visible { outline: 3px solid var(--hin-ink); outline-offset: 3px; }
+[data-hin-jobs] .hm-form [data-hm-error-for] { color: var(--hin-ink); font-weight: 600; }
+[data-hin-jobs] .hm-form__success { margin: 0 0 16px; padding: 14px 16px; border: 1.5px solid var(--hin-ink); border-radius: var(--hin-radius); background: var(--hin-card); color: var(--hin-ink); }
