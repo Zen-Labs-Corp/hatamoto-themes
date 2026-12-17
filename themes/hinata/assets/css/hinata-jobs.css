@@ -110,6 +110,11 @@
 [data-hin-jobs] .hm-form__success { margin: 0 0 16px; padding: 14px 16px; border: 1.5px solid var(--hin-ink); border-radius: var(--hin-radius); background: var(--hin-card); color: var(--hin-ink); }
 
 /* ---- company page and company list ---- */
+.hin-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); margin: 24px 0 0; border-top: 2px solid var(--hin-ink); }
+.hin-stats > div { display: flex; flex-direction: column; padding: 16px 16px 16px 0; border-bottom: 1px solid var(--hin-rule); }
+.hin-stats dd { margin: 0; font: 650 24px/1.1 var(--hin-font); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.hin-stats dt { order: 2; margin-top: 6px; color: var(--hin-muted); font-size: 14px; }
+.hin-company .hin-crumbs { padding-bottom: 0; }
 .hin-company .hin-company__kv { margin: 18px 0 0; }
 .hin-company .hin-prose { max-width: 68ch; margin-top: 20px; padding: 0; border-top: 0; }
 .hin-company .hin-sec { margin-top: 40px; padding-top: 8px; }
@@ -242,11 +247,15 @@
 :root[data-hin-jobs] .lst-alerts > form:last-child { margin-top: 16px; }
 :root[data-hin-jobs] .lst-dash .lst-dash-delete label { min-height: 44px; }
 
-.hin-company-list .hin-sec__head h1 { overflow-wrap: anywhere; }.hin-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); margin: 24px 0 0; border-top: 2px solid var(--hin-ink); }
-.hin-stats > div { display: flex; flex-direction: column; padding: 16px 16px 16px 0; border-bottom: 1px solid var(--hin-rule); }
-.hin-stats dd { margin: 0; font: 650 24px/1.1 var(--hin-font); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
-.hin-stats dt { order: 2; margin-top: 6px; color: var(--hin-muted); font-size: 14px; }
-.hin-company .hin-crumbs { padding-bottom: 0; }
-
+.hin-company-list .hin-sec__head h1 { overflow-wrap: anywhere; }
 /* ---- heading font: the job board uses the sans heading style on every page, serif headings stay on other site types ---- */
 :root[data-hin-jobs] .hin-body :is(h1, h2, h3, h4) { font-family: var(--hin-font); font-weight: 650; letter-spacing: -.01em; }
+
+/* ---- apply form: dashed CV drop area, segmented Yes/No choices ---- */
+[data-hin-jobs] .hm-form input[type="file"] { padding: 14px; border-style: dashed; background: var(--hin-card); }
+[data-hin-jobs] .hm-form__group:has(input[type="radio"]) { display: flex; flex-wrap: wrap; gap: 0; padding: 0; border: 0; }
+[data-hin-jobs] .hm-form__group:has(input[type="radio"]) legend { flex: 0 0 100%; margin-bottom: 6px; padding: 0; }
+[data-hin-jobs] .hm-form__group label:has(input[type="radio"]) { position: relative; display: inline-flex; align-items: center; justify-content: center; min-width: 88px; min-height: 44px; padding: 0 18px; border: 1px solid var(--hin-ink); margin-inline-end: -1px; font: 600 15px/1 var(--hin-font); cursor: pointer; }
+[data-hin-jobs] .hm-form__group label:has(input[type="radio"]) input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+[data-hin-jobs] .hm-form__group label:has(input[type="radio"]:checked) { background: var(--hin-ink); color: var(--hin-paper); }
+[data-hin-jobs] .hm-form__group label:has(input[type="radio"]:focus-visible) { outline: 3px solid var(--hin-ink); outline-offset: 2px; }
