@@ -1,0 +1,13 @@
+{{define "content"}}{{$e := .Entity}}{{$a := .Attrs}}{{$title := .Page.Name}}{{$img := ""}}{{with $e}}{{$title = .Title}}{{$img = .Image}}{{end}}{{with $a.image}}{{$img = .}}{{end}}{{$cur := ""}}{{with .Business}}{{$cur = .Currency}}{{end}}{{$hero := false}}{{range .Blocks}}{{if eq .Type "hero"}}{{$hero = true}}{{end}}{{end}}
+{{if $hero}}{{template "page-body" .}}{{else}}
+<article class="ik-wrap ik-entity ik-entity--service">
+{{with $img}}{{with imgsrc .}}<div class="ik-entity__media"><img src="{{.}}" alt="" loading="eager" decoding="async"></div>{{end}}{{end}}
+<div class="ik-entity__main">
+{{with $a.category}}<p class="ik-entity__kicker">{{.}}</p>{{end}}
+<h1 class="ik-entity__title">{{$title}}</h1>
+{{with $a.summary}}{{if not (contains (plainText $.Body) .)}}<p class="ik-entity__lede">{{.}}</p>{{end}}{{end}}
+{{if or $a.duration_minutes $a.price_from $a.price_note}}<ul class="ik-facts">{{with $a.duration_minutes}}<li>{{template "ik-duration" .}}</li>{{end}}{{if $a.price_from}}<li class="ik-facts__price">{{template "ik-price" dict "A" $a "Cur" $cur}}</li>{{end}}{{with $a.price_note}}<li>{{.}}</li>{{end}}</ul>{{end}}
+<div class="ik-entity__book">{{with $e}}{{template "section-dispatch" dict "Type" "book_button" "Content" (dict "service" .ID)}}{{end}}{{template "ik-book-link" dict "Root" $ "Class" "ik-book-fallback"}}</div>
+{{if .Blocks}}{{template "page-body" .}}{{else}}{{with .Body}}<div class="hm-prose hm-entry ik-entity__body">{{.}}</div>{{end}}{{end}}
+{{with $a.aftercare}}{{if not (contains (plainText $.Body) (index . 0))}}<h2>Aftercare</h2><ul class="ik-entity__list">{{range .}}<li>{{.}}</li>{{end}}</ul>{{end}}{{end}}
+</div></article>{{end}}{{end}}
