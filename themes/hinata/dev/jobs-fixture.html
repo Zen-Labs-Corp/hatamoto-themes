@@ -1,0 +1,163 @@
+<!-- Dev only, never packaged. Markup of the blocks a jobs site prints that the theme does not own
+     (the listings plugin and the core contact form draw them), in the shape of the listings plugin
+     sections (search with a job filter set, contributor_dashboard with entries, applications and stages,
+     listing_submit, placement_plans, listing_alerts) and of the core contact_form section for the
+     listing-enquiry form (a file field with its hint, a consent line, an error summary), each wrapped the way the
+     engine wraps a page block. Content is invented (example.com). Re-copy when the plugin or core
+     markup changes. shoot-jobs.mjs swaps one template into main of a seed page; the apply form goes
+     into the open job page. Templates: search, dash, submit, plans, alerts, apply, apply-error. -->
+<template id="search">
+<section class="hm-section hm-section--listing_search"><section class="lst lst-search">
+<form method="get" action="/jobs" class="lst-form">
+<label class="lst-filter">Category <select name="f1"><option value="">Any</option><option value="design">Design</option><option value="product">Product</option><option value="engineering">Engineering</option><option value="research">Research</option></select></label>
+<label class="lst-filter">Employment type <select name="f2"><option value="">Any</option><option value="FULL_TIME">Full-time</option><option value="PART_TIME">Part-time</option><option value="CONTRACTOR">Contract</option><option value="INTERN">Internship</option></select></label>
+<label class="lst-filter">Workplace <select name="f3"><option value="">Any</option><option value="remote">Remote</option><option value="hybrid">Hybrid</option><option value="on_site">On site</option></select></label>
+<label class="lst-filter">Seniority <select name="f4"><option value="">Any</option><option value="junior">Junior</option><option value="mid">Mid</option><option value="senior">Senior</option><option value="lead">Lead</option></select></label>
+<label class="lst-filter">Minimum salary <select name="min"><option value="">Any</option><option value="30000">£30,000</option><option value="50000">£50,000</option><option value="70000">£70,000</option></select></label>
+<label class="lst-q">Search <input type="search" name="q" value="" placeholder="Job title or company" maxlength="100"></label>
+<label class="lst-sort">Sort <select name="sort"><option value="newest" selected>Newest</option><option value="price">Salary, low to high</option><option value="-price">Salary, high to low</option></select></label>
+<button type="submit">Search</button>
+</form>
+<p class="lst-count">38 jobs</p>
+<details class="lst-alert"><summary>Email me new jobs like these</summary>
+<form method="post" action="/p/listings/alerts" class="lst-alert-form">
+<p class="lst-alert-title">Get new jobs by email</p>
+<label class="lst-alert-email">Email <input type="email" name="email" required maxlength="254" autocomplete="email"></label>
+<label><input type="radio" name="frequency" value="daily" checked> Once a day</label>
+<label><input type="radio" name="frequency" value="instant"> As soon as one is added</label>
+<input type="hidden" name="s" value="x">
+<button type="submit">Create alert</button>
+<p class="lst-alert-note">You can stop it from any email.</p>
+</form></details>
+<section class="lst-featured"><p class="lst-featured-label">Featured · paid placement</p><ul class="lst-results lst-grid"><li class="lst-card lst-card-placed"><p class="lst-price">£62k-£74k a year</p><a class="lst-name" href="/jobs/oakthread-1">Lead product designer</a><p class="lst-place">Oakthread · Manchester · Remote · Full-time</p><span class="lst-tone-available">Open</span></li></ul></section>
+<ul class="lst-results lst-grid"><li class="lst-card"><p class="lst-price">£52k-£64k a year</p><a class="lst-name" href="/jobs/fernwell-1">Senior brand designer</a><p class="lst-place">Fernwell Studio · Leeds · Hybrid · Full-time</p><span class="lst-tone-available">Open</span></li><li class="lst-card"><p class="lst-price">£62k-£74k a year</p><a class="lst-name" href="/jobs/oakthread-1">Lead product designer</a><p class="lst-place">Oakthread · Manchester · Remote · Full-time</p><span class="lst-tone-available">Open</span></li><li class="lst-card"><p class="lst-price">£48k-£58k a year</p><a class="lst-name" href="/jobs/moorbank-1">Senior UX researcher</a><p class="lst-place">Moorbank Health · York · Hybrid · Full-time</p><span class="lst-tone-available">Open</span></li><li class="lst-card"><p class="lst-price">£320-£400 a day</p><a class="lst-name" href="/jobs/kelda-1">Prototyping designer</a><p class="lst-place">Kelda Labs · Newcastle · On site · Contract</p><span class="lst-tone-available">Open</span></li><li class="lst-card"><p class="lst-price">£28k-£32k a year</p><a class="lst-name" href="/jobs/scarth-1">Marketing executive</a><p class="lst-place">Scarth and Co · Leeds · On site · Part-time</p><span class="lst-tone-available">Open</span></li><li class="lst-card"><p class="lst-price">£70k-£85k a year</p><a class="lst-name" href="/jobs/long-1">The Extraordinarily Long Titled Principal Staff Product Design Lead for Accessibility and Inclusive Research Programmes</a><p class="lst-place">A Company With A Remarkably Long Name Limited · Manchester · Remote · Full-time</p><span class="lst-tone-available">Open</span></li></ul>
+<nav class="lst-pager"><span aria-current="page">1</span> <a href="?page=2">2</a> <a href="?page=3">3</a> <a rel="next" href="?page=2">Next</a></nav>
+</section></section>
+</template>
+<template id="dash">
+<section class="hm-section hm-section--contributor_dashboard"><section class="lst lst-dash">
+<p class="lst-dash-message" role="status">Your job was renewed.</p>
+<p class="lst-dash-me">Signed in as you@example.com</p>
+<form method="post" action="/p/listings/account/signout" class="lst-dash-signout"><input type="hidden" name="b" value="x"><input type="hidden" name="c" value="y"><button type="submit">Sign out</button></form>
+<div class="lst-dash-entries">
+<h2 class="lst-dash-title">Your jobs</h2>
+<table><thead><tr><th>Job</th><th>Status</th><th>Days left</th><th>Applications</th><th>Clicks</th><th></th></tr></thead>
+<tbody><tr class="lst-dash-entry"><td><a href="/jobs/lead-product-designer-oakthread">Lead product designer</a></td><td>Live</td><td>21</td><td><a href="/account?responses=1">7</a></td><td>112</td>
+<td><a class="lst-dash-edit" href="/account/edit?e=1">Edit</a> <form method="post" action="/p/listings/account/close" class="lst-dash-close"><input type="hidden" name="b" value="x"><input type="hidden" name="c" value="y"><button type="submit">Close</button></form></td></tr>
+<tr class="lst-dash-entry"><td><a href="/jobs/front-end-engineer-oakthread">Front-end engineer</a></td><td>Waiting for a check</td><td>30</td><td>0</td><td>0</td>
+<td><a class="lst-dash-edit" href="/account/edit?e=2">Edit</a></td></tr>
+<tr class="lst-dash-entry"><td><a href="/jobs/content-designer-oakthread">Content designer</a></td><td>Closed</td><td>0</td><td>12</td><td>240</td>
+<td><form method="post" action="/p/listings/account/renew" class="lst-dash-renew"><input type="hidden" name="b" value="x"><input type="hidden" name="c" value="y"><button type="submit">Renew</button></form></td></tr></tbody></table>
+</div>
+<div class="lst-dash-responses">
+<h2 class="lst-dash-title">Applications for Lead product designer</h2>
+<p><a class="lst-dash-back" href="/account">Back to your jobs</a> <a class="lst-dash-export" href="/account/responses.csv">Download as CSV</a></p>
+<form method="post" action="/p/listings/account/digest" class="lst-dash-digest"><label>Email me <select name="mode"><option value="each" selected>Each application</option><option value="daily">A daily summary</option></select></label>
+<label>At <select name="hour"><option value="8" selected>08:00</option><option value="12">12:00</option></select></label>
+<input type="hidden" name="b" value="x"><input type="hidden" name="c" value="y"><button type="submit">Save</button></form>
+<table><thead><tr><th>Name</th><th>Applied</th><th>Stage</th><th>Note</th><th></th></tr></thead>
+<tbody><tr class="lst-dash-response"><td>Alex Example</td><td>2 days ago</td>
+<td><form method="post" action="/p/listings/account/stage" class="lst-dash-stage"><select name="stage" aria-label="Stage"><option value="new" selected>New</option><option value="shortlisted">Shortlisted</option><option value="interview">Interview</option><option value="declined">Declined</option></select> <input type="hidden" name="b" value="x"><input type="hidden" name="c" value="y"><button type="submit">Save</button></form></td>
+<td><form method="post" action="/p/listings/account/note" class="lst-dash-note-form"><input type="text" name="note" maxlength="1000" value="" aria-label="Note"> <input type="hidden" name="b" value="x"><input type="hidden" name="c" value="y"><button type="submit">Save</button></form></td>
+<td><form method="post" action="/p/listings/account/file" class="lst-dash-link"><input type="hidden" name="b" value="x"><input type="hidden" name="c" value="y"><button type="submit">Open CV</button></form> <form method="post" action="/p/listings/account/decline" class="lst-dash-decline"><input type="hidden" name="b" value="x"><input type="hidden" name="c" value="y"><button type="submit">Decline</button></form></td></tr>
+<tr class="lst-dash-response"><td>Sam Sample</td><td>5 days ago</td>
+<td><form method="post" action="/p/listings/account/stage" class="lst-dash-stage"><select name="stage" aria-label="Stage"><option value="new">New</option><option value="shortlisted" selected>Shortlisted</option><option value="interview">Interview</option><option value="declined">Declined</option></select> <input type="hidden" name="b" value="x"><input type="hidden" name="c" value="y"><button type="submit">Save</button></form></td>
+<td><form method="post" action="/p/listings/account/note" class="lst-dash-note-form"><input type="text" name="note" maxlength="1000" value="Strong portfolio" aria-label="Note"> <input type="hidden" name="b" value="x"><input type="hidden" name="c" value="y"><button type="submit">Save</button></form></td>
+<td><form method="post" action="/p/listings/account/file" class="lst-dash-link"><input type="hidden" name="b" value="x"><input type="hidden" name="c" value="y"><button type="submit">Open CV</button></form></td></tr></tbody></table>
+</div>
+<form method="post" action="/p/listings/account/signout-all" class="lst-dash-signout-all"><input type="hidden" name="b" value="x"><input type="hidden" name="c" value="y"><button type="submit">Sign out everywhere</button></form>
+<form method="post" action="/p/listings/account/delete-me" class="lst-dash-delete"><label><input type="checkbox" name="confirm" value="1" required> I understand this cannot be undone</label> <input type="hidden" name="b" value="x"><input type="hidden" name="c" value="y"><button type="submit">Delete my account</button></form>
+</section></section>
+</template>
+<template id="submit">
+<section class="hm-section hm-section--listing_submit"><section class="lst lst-submit">
+<h2 class="lst-submit-title">Post a job</h2>
+<p class="lst-submit-message" role="status">Your job was sent for review.</p>
+<form method="post" action="/p/listings/submit" class="lst-submit-form">
+<label>Job title <input type="text" name="name" required minlength="2" maxlength="120"></label>
+<label>Company name <input type="text" name="company_name" required maxlength="80"></label>
+<label>Employment type <select name="employment_type" required><option value="">Choose one</option><option value="FULL_TIME">Full-time</option><option value="PART_TIME">Part-time</option><option value="CONTRACTOR">Contract</option></select></label>
+<label>Workplace <select name="workplace"><option value="">Choose one</option><option value="remote">Remote</option><option value="hybrid">Hybrid</option><option value="on_site">On site</option></select></label>
+<label>Location <input type="text" name="location" maxlength="80"></label>
+<label>Salary from <input type="number" name="salary_min" required min="0"></label>
+<label>Salary to <input type="number" name="salary_max" min="0"></label>
+<label>How people apply <select name="apply_mode"><option value="on_site">On this site</option><option value="link">On your own site</option></select></label>
+<label>Description <textarea name="body" rows="8" required></textarea></label>
+<input type="hidden" name="b" value="x"><input type="hidden" name="c" value="y">
+<button type="submit">Send for review</button>
+</form>
+<p class="lst-submit-note">We check every job before it appears.</p>
+</section></section>
+</template>
+<template id="plans">
+<section class="hm-section hm-section--placement_plans"><section class="lst lst-plans">
+<h2 class="lst-plans-title">Choose a package</h2>
+<p class="lst-plans-message" role="status">Your payment was received.</p>
+<ul class="lst-plans-list"><li class="lst-plan"><span class="lst-plan-title">Standard</span> <span class="lst-plan-price">£99.00</span> <span class="lst-plan-days">30 days</span> <span class="lst-plan-status">Available</span></li>
+<li class="lst-plan"><span class="lst-plan-title">Featured</span> <span class="lst-plan-price">£199.00</span> <span class="lst-plan-days">30 days</span> <span class="lst-plan-status">2 of 4 slots free</span></li>
+<li class="lst-plan"><span class="lst-plan-title">Top of the board</span> <span class="lst-plan-price">£349.00</span> <span class="lst-plan-days">30 days</span> <span class="lst-plan-status">Full</span></li></ul>
+<h3 class="lst-plans-subtitle">Your jobs</h3>
+<div class="lst-offer"><h4 class="lst-offer-name">Lead product designer</h4>
+<form method="post" action="/p/listings/plans/buy" class="lst-option"><span>Featured · £199.00 · 30 days · Available</span>
+<input type="hidden" name="plan" value="p1"><input type="hidden" name="s" value="c1"><input type="hidden" name="e" value="e1"><button type="submit">Buy</button></form>
+<p class="lst-option lst-option-off">Top of the board · £349.00 · 30 days · Full</p>
+</div>
+<div class="lst-mine"><h3>Your placements</h3>
+<ul><li>Lead product designer · Featured · Live until 3 May · £199.00</li></ul>
+<p class="lst-plans-note">A receipt is emailed for every payment.</p></div>
+<p class="lst-plans-note">Featured jobs are always labelled and never change the order of the rest.</p>
+</section></section>
+</template>
+<template id="alerts">
+<section class="hm-section hm-section--listing_alerts"><section class="lst lst-alerts">
+<p class="lst-alerts-message" role="status">Your alert was updated.</p>
+<h2 class="lst-alerts-title">Your job alerts</h2>
+<p class="lst-alerts-email">you@example.com</p>
+<ul class="lst-alerts-list"><li class="lst-alert-item"><span class="lst-alert-title">Design jobs, remote</span>
+<form method="post" action="/p/listings/alerts/update"><input type="hidden" name="t" value="x"><input type="hidden" name="id" value="a1"><select name="frequency" aria-label="How often"><option value="daily" selected>Once a day</option><option value="instant">As soon as one is added</option></select> <button type="submit">Change</button></form>
+<form method="post" action="/p/listings/alerts/unsubscribe"><input type="hidden" name="t" value="x"><input type="hidden" name="id" value="a1"><button type="submit">Delete</button></form></li>
+<li class="lst-alert-item"><span class="lst-alert-title">Research jobs, Leeds</span> <span class="lst-alert-state">Waiting for you to confirm</span>
+<form method="post" action="/p/listings/alerts/update"><input type="hidden" name="t" value="x"><input type="hidden" name="id" value="a2"><select name="frequency" aria-label="How often"><option value="daily">Once a day</option><option value="instant" selected>As soon as one is added</option></select> <button type="submit">Change</button></form>
+<form method="post" action="/p/listings/alerts/confirm"><input type="hidden" name="t" value="x"><input type="hidden" name="id" value="a2"><button type="submit">Confirm this alert</button></form>
+<form method="post" action="/p/listings/alerts/unsubscribe"><input type="hidden" name="t" value="x"><input type="hidden" name="id" value="a2"><button type="submit">Delete</button></form></li></ul>
+<form method="post" action="/p/listings/alerts/unsubscribe"><input type="hidden" name="t" value="x"><input type="hidden" name="all" value="1"><button type="submit">Delete all my alerts</button></form>
+</section></section>
+</template>
+<template id="apply">
+<div class="hm-container hm-contact-form hm-contact-form--centered">
+  <div class="hm-contact-form__intro"><h2 class="hm-contact-form__heading">Apply for this job</h2></div>
+  
+  <form class="hm-form" method="post" action="/forms/listing-enquiry/submit" enctype="multipart/form-data" data-hm-form="listing-enquiry">
+    <input type="hidden" name="_redirect" value="/jobs/x"><input type="hidden" name="page_url" value="/jobs/x">
+    <div class="hm-form__hp" aria-hidden="true"><label>Leave this empty<input type="text" name="hm_website" tabindex="-1" autocomplete="off"></label></div>
+    <div class="hm-form__field hm-form__field--text"><label class="hm-form__label" for="hm-form-listing-enquiry-name">Name <abbr title="Required">*</abbr></label><input id="hm-form-listing-enquiry-name" name="name" type="text" required></div>
+    <div class="hm-form__field hm-form__field--email"><label class="hm-form__label" for="hm-form-listing-enquiry-email">Email <abbr title="Required">*</abbr></label><input id="hm-form-listing-enquiry-email" name="email" type="email" required></div>
+    <div class="hm-form__field hm-form__field--tel"><label class="hm-form__label" for="hm-form-listing-enquiry-phone">Phone</label><input id="hm-form-listing-enquiry-phone" name="phone" type="tel"></div>
+    <div class="hm-form__field hm-form__field--file"><label class="hm-form__label" for="hm-form-listing-enquiry-cv">CV <abbr title="Required">*</abbr></label><input id="hm-form-listing-enquiry-cv" name="cv" type="file" required><small class="hm-form__help">PDF or DOCX, up to 10 MB</small></div>
+    <div class="hm-form__field hm-form__field--url"><label class="hm-form__label" for="hm-form-listing-enquiry-profile_url">Profile link</label><input id="hm-form-listing-enquiry-profile_url" name="profile_url" type="url"></div>
+    <div class="hm-form__field hm-form__field--textarea"><label class="hm-form__label" for="hm-form-listing-enquiry-note">Note</label><textarea id="hm-form-listing-enquiry-note" name="note" rows="5"></textarea></div>
+    <div class="hm-form__field hm-form__field--select"><label class="hm-form__label" for="hm-form-listing-enquiry-right_to_work">Right to work <abbr title="Required">*</abbr></label><select id="hm-form-listing-enquiry-right_to_work" name="right_to_work" required><option value="">Choose one</option><option value="yes">Yes</option><option value="sponsorship">I would need sponsorship</option><option value="unsure">Not sure</option></select></div>
+    <div class="hm-form__field hm-form__field--consent"><label class="hm-form__consent"><input type="checkbox" id="hm-form-listing-enquiry-consent" name="consent" value="Yes" required> <span><a href="/candidate-privacy" rel="noopener">I agree to how my application is handled</a> <abbr title="Required">*</abbr></span></label></div>
+    <button class="hm-btn hm-form__submit" type="submit">Send application</button>
+  </form>
+</div>
+</template>
+<template id="apply-error">
+<div class="hm-container hm-contact-form hm-contact-form--centered">
+  <div class="hm-contact-form__intro"><h2 class="hm-contact-form__heading">Apply for this job</h2></div>
+  <p class="hm-form__error" role="alert" tabindex="-1">Please check the form and try again.</p>
+  <form class="hm-form" method="post" action="/forms/listing-enquiry/submit" enctype="multipart/form-data" data-hm-form="listing-enquiry">
+    <input type="hidden" name="_redirect" value="/jobs/x"><input type="hidden" name="page_url" value="/jobs/x">
+    <div class="hm-form__hp" aria-hidden="true"><label>Leave this empty<input type="text" name="hm_website" tabindex="-1" autocomplete="off"></label></div>
+    <div class="hm-form__field hm-form__field--text"><label class="hm-form__label" for="hm-form-listing-enquiry-name">Name <abbr title="Required">*</abbr></label><input id="hm-form-listing-enquiry-name" name="name" type="text" required></div>
+    <div class="hm-form__field hm-form__field--email"><label class="hm-form__label" for="hm-form-listing-enquiry-email">Email <abbr title="Required">*</abbr></label><input id="hm-form-listing-enquiry-email" name="email" type="email" required></div>
+    <div class="hm-form__field hm-form__field--tel"><label class="hm-form__label" for="hm-form-listing-enquiry-phone">Phone</label><input id="hm-form-listing-enquiry-phone" name="phone" type="tel"></div>
+    <div class="hm-form__field hm-form__field--file"><label class="hm-form__label" for="hm-form-listing-enquiry-cv">CV <abbr title="Required">*</abbr></label><input id="hm-form-listing-enquiry-cv" name="cv" type="file" required><small class="hm-form__help">PDF or DOCX, up to 10 MB</small></div>
+    <div class="hm-form__field hm-form__field--url"><label class="hm-form__label" for="hm-form-listing-enquiry-profile_url">Profile link</label><input id="hm-form-listing-enquiry-profile_url" name="profile_url" type="url"></div>
+    <div class="hm-form__field hm-form__field--textarea"><label class="hm-form__label" for="hm-form-listing-enquiry-note">Note</label><textarea id="hm-form-listing-enquiry-note" name="note" rows="5"></textarea></div>
+    <div class="hm-form__field hm-form__field--select"><label class="hm-form__label" for="hm-form-listing-enquiry-right_to_work">Right to work <abbr title="Required">*</abbr></label><select id="hm-form-listing-enquiry-right_to_work" name="right_to_work" required><option value="">Choose one</option><option value="yes">Yes</option><option value="sponsorship">I would need sponsorship</option><option value="unsure">Not sure</option></select></div>
+    <div class="hm-form__field hm-form__field--consent"><label class="hm-form__consent"><input type="checkbox" id="hm-form-listing-enquiry-consent" name="consent" value="Yes" required> <span><a href="/candidate-privacy" rel="noopener">I agree to how my application is handled</a> <abbr title="Required">*</abbr></span></label></div>
+    <button class="hm-btn hm-form__submit" type="submit">Send application</button>
+  </form>
+</div>
+</template>
