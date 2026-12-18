@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.6.1
+
+- The "Email me new matches" box and the RSS link on the homes search are styled: the box title is
+  styled as a heading, the link is a small target of its own.
+- The property page shows "Request a viewing" and the form on core v1.5.9 or later; the README says so.
+  On a site installed from the realty kit, set Search results page to `/property-for-sale` in the theme settings; the kit does not set it.
+
 ## 0.6.0
 
 - The footer shows a “Powered by Hatamoto CMS” link to hatamoto.dev after the copyright.

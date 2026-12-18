@@ -30,8 +30,8 @@ page keeps rendering.
 | Listing layout | `auto` | which facts a listing shows: `auto`, `home`, `vehicle`, `place` or `job`; `auto` picks `job` when the entry has an employment type, `vehicle` when the entry has a make and a mileage, `home` when it has bedrooms, tenure, property type or energy rating, `place` when it has categories or a trading status. A site with categories also gets place-style category and area pages; set `home` or `vehicle` to keep those layouts everywhere |
 | Text on the accent colour | `light` | `dark` suits a bright accent such as yellow: text on accent fills, links and focus rings turn dark, and dark mode keeps the accent as set |
 | Currency symbol | `£` | printed before every price |
-| Enquiry form slug | `listing-enquiry` | the form the enquiry block asks the site to show |
-| Search results page | `/properties` | where the search hero submits; a car search card falls back to `/used-cars` while this still holds `/properties` |
+| Enquiry form slug | `listing-enquiry` | the form the enquiry block asks the site to show; the property page needs core v1.5.9 or later to offer it |
+| Search results page | `/properties` | where the search hero submits; a car search card falls back to `/used-cars` while this still holds `/properties`; a site installed from the realty kit has no `/properties` page, so set it to `/property-for-sale` |
 | Show “Powered by Hatamoto CMS” | on | the link to hatamoto.dev after the copyright in the footer |
 
 Colours, fonts and corners follow **Theme > Colours and fonts**. In dark mode the accent

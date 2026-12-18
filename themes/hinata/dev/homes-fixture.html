@@ -1,0 +1,149 @@
+<!-- Dev only, never packaged. The listings search section (plugins/listings sections/listing_search.html)
+     printed by hand with homes content (invented: prices, places, example names), each template wrapped the
+     way the engine wraps a page block. Re-copy it when the plugin markup changes. shoot-homes.mjs swaps one
+     template into the page head of /fees. Templates: sale-grid (Homes for sale, with a featured home and the
+     pager), sale-list, rent-grid (To rent), none (no results and hints), home-featured (the featured block on the home). -->
+<template id="sale-grid">
+<section class="hm-section hm-section--listing_search"><section class="lst lst-search">
+<form method="get" action="/property-for-sale" class="lst-form">
+<label class="lst-filter">Area <select name="area"><option value="">Anywhere</option><option value="Kettlewick">Kettlewick</option><option value="Corran">Corran</option><option value="Ashby">Ashby</option></select></label>
+<label class="lst-filter">Property type <select name="f1"><option value="">Any</option><option value="House">House</option><option value="Flat">Flat</option><option value="Bungalow">Bungalow</option><option value="Cottage">Cottage</option></select></label>
+<label class="lst-filter">Bedrooms <select name="f2"><option value="">Any</option><option value="1+">1+</option><option value="2+">2+</option><option value="3+">3+</option><option value="4+">4+</option></select></label>
+<label class="lst-filter">Min price <input type="number" name="min" value="" min="0" step="5000"></label>
+<label class="lst-filter">Max price <input type="number" name="max" value="" min="0" step="5000"></label>
+<label class="lst-filter">New homes only <input type="checkbox" name="f3" value="1"></label>
+<label class="lst-q">Search <input type="search" name="q" value="" placeholder="Street, town or keyword" maxlength="100"></label>
+<label class="lst-sort">Sort <select name="sort"><option value="newest" selected>Newest</option><option value="price">Price, low to high</option><option value="-price">Price, high to low</option></select></label>
+<input type="hidden" name="near" value=""><button type="button" class="lst-near" data-lst-near hidden>Use my location</button>
+<button type="submit">Search</button>
+</form>
+<p class="lst-count">6 homes</p>
+<a class="lst-ranking" href="/ranking">How results are ranked</a>
+<details class="lst-alert"><summary>Email me new matches</summary>
+<form method="post" action="/p/listings/alerts" class="lst-alert-form">
+<p class="lst-alert-title">Get new homes by email</p>
+<label class="lst-alert-email">Email <input type="email" name="email" required maxlength="254" autocomplete="email"></label>
+<label><input type="radio" name="frequency" value="daily" checked> Once a day</label>
+<label><input type="radio" name="frequency" value="instant"> As soon as one is listed</label>
+<input type="hidden" name="s" value="x">
+<button type="submit">Create alert</button>
+<p class="lst-alert-note">You can stop it from any email.</p>
+</form></details>
+<p class="lst-feed"><a href="/property-for-sale/feed.xml" rel="alternate" type="application/rss+xml">New homes feed (RSS)</a></p>
+<p class="lst-views"><span aria-current="true" data-lst-view="grid">Grid</span> <a href="/property-for-sale?view=list" data-lst-view="list">List</a> </p>
+<section class="lst-featured"><p class="lst-featured-label">Featured homes <a class="lst-ranking" href="/ranking">How results are ranked</a></p><ul class="lst-results lst-grid"><li class="lst-card lst-card-placed"><img src="/theme/assets/screenshot.png" alt="" loading="lazy"><p class="lst-price">£425,000</p><a class="lst-name" href="/property/harbour-view-terrace">Harbour View Terrace</a><p class="lst-place">Kettlewick · Terraced house</p><span class="lst-tone-ok">For sale</span><span class="lst-placed">Featured</span></li></ul></section>
+<ul class="lst-results lst-grid"><li class="lst-card"><img src="/theme/assets/screenshot.png" alt="" loading="lazy"><span class="lst-reduced">Reduced</span><p class="lst-price">£425,000</p><a class="lst-name" href="/property/harbour-view-terrace">Harbour View Terrace</a><p class="lst-place">Kettlewick · Terraced house</p><span class="lst-tone-ok">For sale</span></li>
+<li class="lst-card"><img src="/theme/assets/screenshot.png" alt="" loading="lazy"><p class="lst-price">£315,000</p><a class="lst-name" href="/property/fore-lane-cottage">Fore Lane Cottage</a><p class="lst-place">Corran · Cottage</p><span class="lst-tone-ok">For sale</span></li>
+<li class="lst-card"><p class="lst-price">£228,500</p><a class="lst-name" href="/property/ashby-mill-apartment">Ashby Mill Apartment</a><p class="lst-place">Ashby · Apartment</p><span class="lst-tone-warn">Under offer</span></li>
+<li class="lst-card"><img src="/theme/assets/screenshot.png" alt="" loading="lazy"><span class="lst-reduced">Reduced</span><p class="lst-price">£1,150,000</p><a class="lst-name" href="/property/the-old-schoolhouse-with-converted-barn,-orchard-and-far-too-long-a-name-to-fit">The Old Schoolhouse with Converted Barn, Orchard and Far Too Long a Name to Fit</a><p class="lst-place">Kettlewick · Detached house</p><span class="lst-tone-ok">For sale</span></li>
+<li class="lst-card"><img src="/theme/assets/screenshot.png" alt="" loading="lazy"><p class="lst-price">£189,950</p><a class="lst-name" href="/property/quay-street-flat">Quay Street Flat</a><p class="lst-place">Corran · Flat</p><span class="lst-tone-ok">For sale</span></li>
+<li class="lst-card"><img src="/theme/assets/screenshot.png" alt="" loading="lazy"><p class="lst-price">£367,000</p><a class="lst-name" href="/property/mill-lane-bungalow">Mill Lane Bungalow</a><p class="lst-place">Ashby · Bungalow</p><span class="lst-tone-ok">For sale</span></li></ul>
+<nav class="lst-pager"><a rel="prev" href="?page=1">Previous</a> <a href="?page=1">1</a> <span aria-current="page">2</span> <a href="?page=3">3</a> <a rel="next" href="?page=3">Next</a></nav>
+</section></section>
+</template>
+<template id="sale-list">
+<section class="hm-section hm-section--listing_search"><section class="lst lst-search">
+<form method="get" action="/property-for-sale" class="lst-form">
+<label class="lst-filter">Area <select name="area"><option value="">Anywhere</option><option value="Kettlewick">Kettlewick</option><option value="Corran">Corran</option><option value="Ashby">Ashby</option></select></label>
+<label class="lst-filter">Property type <select name="f1"><option value="">Any</option><option value="House">House</option><option value="Flat">Flat</option><option value="Bungalow">Bungalow</option><option value="Cottage">Cottage</option></select></label>
+<label class="lst-filter">Bedrooms <select name="f2"><option value="">Any</option><option value="1+">1+</option><option value="2+">2+</option><option value="3+">3+</option><option value="4+">4+</option></select></label>
+<label class="lst-filter">Min price <input type="number" name="min" value="" min="0" step="5000"></label>
+<label class="lst-filter">Max price <input type="number" name="max" value="" min="0" step="5000"></label>
+<label class="lst-filter">New homes only <input type="checkbox" name="f3" value="1"></label>
+<label class="lst-q">Search <input type="search" name="q" value="" placeholder="Street, town or keyword" maxlength="100"></label>
+<label class="lst-sort">Sort <select name="sort"><option value="newest" selected>Newest</option><option value="price">Price, low to high</option><option value="-price">Price, high to low</option></select></label>
+<input type="hidden" name="near" value=""><button type="button" class="lst-near" data-lst-near hidden>Use my location</button>
+<button type="submit">Search</button>
+</form>
+<p class="lst-count">6 homes</p>
+<a class="lst-ranking" href="/ranking">How results are ranked</a>
+<details class="lst-alert"><summary>Email me new matches</summary>
+<form method="post" action="/p/listings/alerts" class="lst-alert-form">
+<p class="lst-alert-title">Get new homes by email</p>
+<label class="lst-alert-email">Email <input type="email" name="email" required maxlength="254" autocomplete="email"></label>
+<label><input type="radio" name="frequency" value="daily" checked> Once a day</label>
+<label><input type="radio" name="frequency" value="instant"> As soon as one is listed</label>
+<input type="hidden" name="s" value="x">
+<button type="submit">Create alert</button>
+<p class="lst-alert-note">You can stop it from any email.</p>
+</form></details>
+<p class="lst-feed"><a href="/property-for-sale/feed.xml" rel="alternate" type="application/rss+xml">New homes feed (RSS)</a></p>
+<p class="lst-views"><a href="/property-for-sale?view=grid" data-lst-view="grid">Grid</a> <span aria-current="true" data-lst-view="list">List</span> </p>
+<ul class="lst-results lst-list"><li class="lst-card"><img src="/theme/assets/screenshot.png" alt="" loading="lazy"><span class="lst-reduced">Reduced</span><p class="lst-price">£425,000</p><a class="lst-name" href="/property/harbour-view-terrace">Harbour View Terrace</a><p class="lst-place">Kettlewick · Terraced house</p><span class="lst-tone-ok">For sale</span></li>
+<li class="lst-card"><img src="/theme/assets/screenshot.png" alt="" loading="lazy"><p class="lst-price">£315,000</p><a class="lst-name" href="/property/fore-lane-cottage">Fore Lane Cottage</a><p class="lst-place">Corran · Cottage</p><span class="lst-tone-ok">For sale</span></li>
+<li class="lst-card"><p class="lst-price">£228,500</p><a class="lst-name" href="/property/ashby-mill-apartment">Ashby Mill Apartment</a><p class="lst-place">Ashby · Apartment</p><span class="lst-tone-warn">Under offer</span></li>
+<li class="lst-card"><img src="/theme/assets/screenshot.png" alt="" loading="lazy"><span class="lst-reduced">Reduced</span><p class="lst-price">£1,150,000</p><a class="lst-name" href="/property/the-old-schoolhouse-with-converted-barn,-orchard-and-far-too-long-a-name-to-fit">The Old Schoolhouse with Converted Barn, Orchard and Far Too Long a Name to Fit</a><p class="lst-place">Kettlewick · Detached house</p><span class="lst-tone-ok">For sale</span></li>
+<li class="lst-card"><img src="/theme/assets/screenshot.png" alt="" loading="lazy"><p class="lst-price">£189,950</p><a class="lst-name" href="/property/quay-street-flat">Quay Street Flat</a><p class="lst-place">Corran · Flat</p><span class="lst-tone-ok">For sale</span></li>
+<li class="lst-card"><img src="/theme/assets/screenshot.png" alt="" loading="lazy"><p class="lst-price">£367,000</p><a class="lst-name" href="/property/mill-lane-bungalow">Mill Lane Bungalow</a><p class="lst-place">Ashby · Bungalow</p><span class="lst-tone-ok">For sale</span></li></ul>
+<nav class="lst-pager"><a rel="prev" href="?page=1">Previous</a> <a href="?page=1">1</a> <span aria-current="page">2</span> <a href="?page=3">3</a> <a rel="next" href="?page=3">Next</a></nav>
+</section></section>
+</template>
+<template id="rent-grid">
+<section class="hm-section hm-section--listing_search"><section class="lst lst-search">
+<form method="get" action="/property-to-rent" class="lst-form">
+<label class="lst-filter">Area <select name="area"><option value="">Anywhere</option><option value="Kettlewick">Kettlewick</option><option value="Corran">Corran</option><option value="Ashby">Ashby</option></select></label>
+<label class="lst-filter">Property type <select name="f1"><option value="">Any</option><option value="House">House</option><option value="Flat">Flat</option><option value="Bungalow">Bungalow</option><option value="Cottage">Cottage</option></select></label>
+<label class="lst-filter">Bedrooms <select name="f2"><option value="">Any</option><option value="1+">1+</option><option value="2+">2+</option><option value="3+">3+</option><option value="4+">4+</option></select></label>
+<label class="lst-filter">Min price <input type="number" name="min" value="" min="0" step="5000"></label>
+<label class="lst-filter">Max price <input type="number" name="max" value="" min="0" step="5000"></label>
+<label class="lst-filter">New homes only <input type="checkbox" name="f3" value="1"></label>
+<label class="lst-q">Search <input type="search" name="q" value="" placeholder="Street, town or keyword" maxlength="100"></label>
+<label class="lst-sort">Sort <select name="sort"><option value="newest" selected>Newest</option><option value="price">Price, low to high</option><option value="-price">Price, high to low</option></select></label>
+<input type="hidden" name="near" value=""><button type="button" class="lst-near" data-lst-near hidden>Use my location</button>
+<button type="submit">Search</button>
+</form>
+<p class="lst-count">3 homes</p>
+<a class="lst-ranking" href="/ranking">How results are ranked</a>
+<details class="lst-alert"><summary>Email me new matches</summary>
+<form method="post" action="/p/listings/alerts" class="lst-alert-form">
+<p class="lst-alert-title">Get new homes by email</p>
+<label class="lst-alert-email">Email <input type="email" name="email" required maxlength="254" autocomplete="email"></label>
+<label><input type="radio" name="frequency" value="daily" checked> Once a day</label>
+<label><input type="radio" name="frequency" value="instant"> As soon as one is listed</label>
+<input type="hidden" name="s" value="x">
+<button type="submit">Create alert</button>
+<p class="lst-alert-note">You can stop it from any email.</p>
+</form></details>
+<p class="lst-feed"><a href="/property-for-sale/feed.xml" rel="alternate" type="application/rss+xml">New homes feed (RSS)</a></p>
+<p class="lst-views"><span aria-current="true" data-lst-view="grid">Grid</span> <a href="/property-to-rent?view=list" data-lst-view="list">List</a> </p>
+<ul class="lst-results lst-grid"><li class="lst-card"><img src="/theme/assets/screenshot.png" alt="" loading="lazy"><p class="lst-price">£1,150 pcm</p><a class="lst-name" href="/property/fore-lane-flat">Fore Lane Flat</a><p class="lst-place">Corran · Flat</p><span class="lst-tone-ok">To let</span></li>
+<li class="lst-card"><p class="lst-price">£780 pcm</p><a class="lst-name" href="/property/station-road-studio">Station Road Studio</a><p class="lst-place">Kettlewick · Studio</p><span class="lst-tone-ok">To let</span></li>
+<li class="lst-card"><img src="/theme/assets/screenshot.png" alt="" loading="lazy"><p class="lst-price">£1,850 pcm</p><a class="lst-name" href="/property/orchard-house">Orchard House</a><p class="lst-place">Ashby · Detached house</p><span class="lst-tone-warn">Let agreed</span></li></ul>
+</section></section>
+</template>
+<template id="none">
+<section class="hm-section hm-section--listing_search"><section class="lst lst-search">
+<form method="get" action="/property-for-sale" class="lst-form">
+<label class="lst-filter">Area <select name="area"><option value="">Anywhere</option><option value="Kettlewick">Kettlewick</option><option value="Corran">Corran</option><option value="Ashby">Ashby</option></select></label>
+<label class="lst-filter">Property type <select name="f1"><option value="">Any</option><option value="House">House</option><option value="Flat">Flat</option><option value="Bungalow">Bungalow</option><option value="Cottage">Cottage</option></select></label>
+<label class="lst-filter">Bedrooms <select name="f2"><option value="">Any</option><option value="1+">1+</option><option value="2+">2+</option><option value="3+">3+</option><option value="4+">4+</option></select></label>
+<label class="lst-filter">Min price <input type="number" name="min" value="" min="0" step="5000"></label>
+<label class="lst-filter">Max price <input type="number" name="max" value="" min="0" step="5000"></label>
+<label class="lst-filter">New homes only <input type="checkbox" name="f3" value="1"></label>
+<label class="lst-q">Search <input type="search" name="q" value="" placeholder="Street, town or keyword" maxlength="100"></label>
+<label class="lst-sort">Sort <select name="sort"><option value="newest" selected>Newest</option><option value="price">Price, low to high</option><option value="-price">Price, high to low</option></select></label>
+<input type="hidden" name="near" value=""><button type="button" class="lst-near" data-lst-near hidden>Use my location</button>
+<button type="submit">Search</button>
+</form>
+<p class="lst-count">0 homes</p>
+<a class="lst-ranking" href="/ranking">How results are ranked</a>
+<details class="lst-alert"><summary>Email me new matches</summary>
+<form method="post" action="/p/listings/alerts" class="lst-alert-form">
+<p class="lst-alert-title">Get new homes by email</p>
+<label class="lst-alert-email">Email <input type="email" name="email" required maxlength="254" autocomplete="email"></label>
+<label><input type="radio" name="frequency" value="daily" checked> Once a day</label>
+<label><input type="radio" name="frequency" value="instant"> As soon as one is listed</label>
+<input type="hidden" name="s" value="x">
+<button type="submit">Create alert</button>
+<p class="lst-alert-note">You can stop it from any email.</p>
+</form></details>
+<p class="lst-feed"><a href="/property-for-sale/feed.xml" rel="alternate" type="application/rss+xml">New homes feed (RSS)</a></p>
+<p class="lst-views"><span aria-current="true" data-lst-view="grid">Grid</span> <a href="/property-for-sale?view=list" data-lst-view="list">List</a> </p>
+<ul class="lst-results lst-grid"></ul>
+<p class="lst-none">No homes match. Try one of these.</p><ul class="lst-hints"><li><a href="?area=">Any area</a></li><li><a href="?max=">Remove the price limit</a></li><li><a href="?f2=">Any number of bedrooms</a></li></ul>
+</section></section>
+</template>
+<template id="home-featured">
+<section class="hm-section hm-section--placed_entries"><section class="lst"><section class="lst-featured"><p class="lst-featured-label">Featured homes <a class="lst-ranking" href="/ranking">How results are ranked</a></p><ul class="lst-results lst-grid"><li class="lst-card lst-card-placed"><img src="/theme/assets/screenshot.png" alt="" loading="lazy"><p class="lst-price">£425,000</p><a class="lst-name" href="/property/harbour-view-terrace">Harbour View Terrace</a><p class="lst-place">Kettlewick · Terraced house</p><span class="lst-tone-ok">For sale</span><span class="lst-placed">Featured</span></li></ul></section>
+</section></section>
+</template>
