@@ -1,10 +1,19 @@
 # Changelog
 
-## 1.2.0
+## 2.0.0
 
-- The footer shows a “Powered by Hatamoto CMS” link to hatamoto.dev after the copyright.
-  Turn it off in the theme settings (`show_credit`, on by default).
-  A builder footer part replaces the theme footer, so the link is absent on a site that uses one.
+A new look built on the IBM Carbon design system. This is a major release: two settings were removed.
+
+- Removed settings: Footer grain (`footer_grain`) and House outline on the hero (`hero_house_mark`). Values stored for them are ignored.
+- New settings: Grid lines on the hero (`hero_grid_lines`, on) and Photo tone (`photo_tone`, mono or natural, mono).
+- Grey and ink palette with one accent (light: white, dark: Gray 100), IBM Plex Sans and Plex Mono instead of Figtree, a 16-column grid, square 48px buttons and Carbon form fields.
+- Dark 48px shell header with an accent underline on the current page and a full-height header button; a side panel menu on small screens that works without JavaScript.
+- Home sections redrawn: photo hero with a card and caption, centred logo row, centred statement, photo cards, stats over a photo, case study with a before and after table, progress steps, one large quote with logo tabs, post tiles, FAQ with a contact card, photo call-to-action band.
+- New section options (all optional): hero card and third button; content `statement` layout; photo and alt text on features; link and link text on card columns; photo, logo, button and before/after rows on split; background photo on stats; `progress` and `timeline` layouts and done steps on process steps; logo per testimonial; side card on FAQ; `anchors` style on link directory; eyebrow and photo on call to action.
+- Service pages: at-a-glance hero, sticky anchor bar, a week-by-week timeline chart, data tables and a single-price box.
+- New archive, category, post (sticky table of contents, author box), search and 404 layouts.
+- Large "Let's talk." footer on the dark background with link columns and Back to top.
+- The footer shows a “Powered by Hatamoto CMS” link to hatamoto.dev after the copyright. Turn it off with the `show_credit` setting (on by default). A builder footer part replaces the theme footer, so the link is absent on a site that uses one.
 
 ## 1.1.0
 
