@@ -6,7 +6,8 @@
 {{end}}{{range $a.gallery}}{{with imgsrc .}}{{if ne . $fs}}{{$i = add $i 1}}<li><img src="{{.}}" alt="Photo {{$i}} of {{$total}}" loading="lazy" width="600" height="400"></li>
 {{end}}{{end}}{{end}}</ul></div>
 {{end}}<header class="hin-titleblock">{{template "hin-listing-slip" $a}}<h1>{{$title}}</h1>
-{{if or $a.address_line $a.town $a.postcode}}<p class="hin-addr">{{with $a.address_line}}{{.}}{{end}}{{if and $a.address_line $a.town}}, {{end}}{{with $a.town}}{{.}}{{end}} {{with $a.postcode}}{{.}}{{end}}</p>
+{{if eq (printf "%v" $a.location_precision) "area"}}{{with $a.town}}<p class="hin-addr">{{.}}</p>
+{{end}}{{else if or $a.address_line $a.town $a.postcode}}<p class="hin-addr">{{with $a.address_line}}{{.}}{{end}}{{if and $a.address_line $a.town}}, {{end}}{{with $a.town}}{{.}}{{end}} {{with $a.postcode}}{{.}}{{end}}</p>
 {{end}}{{template "hin-listing-price" dict "A" $a "Cur" $cur "Big" true}}</header>
 {{template "hin-listing-facts" dict "A" $a "Mode" "ledger" "Variant" .Settings.listing_variant "Cur" $cur}}
 {{with $e}}{{template "section-dispatch" dict "Type" "payment_estimate" "Content" (dict "entry" .ID)}}{{end}}
