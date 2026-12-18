@@ -17,7 +17,10 @@
 {{if .Body}}<div class="hm-prose hm-entry ht-prose">{{$b.HTML}}</div>{{end}}
 {{range .Blocks}}{{template "section" .}}
 {{end}}
-<div class="ht-share"><span class="ht-share__label">Share</span><a href="mailto:?subject={{$e.Title}}&amp;body={{$e.URL}}" aria-label="Share by email"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true" focusable="false"><rect x="2.5" y="4.5" width="15" height="11"/><path d="M3 5.5l7 5.5 7-5.5"/></svg></a></div>
+{{$li := "https://www.linkedin.com/sharing/share-offsite/?url="}}<div class="ht-share"><span class="ht-share__label">Share</span>
+<a href="{{$li}}{{$e.URL}}" rel="noopener" aria-label="Share on LinkedIn"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M3 7.5h3V17H3zM4.5 3a1.7 1.7 0 110 3.4 1.7 1.7 0 010-3.4zM8.5 7.5h2.9v1.3c.5-.9 1.6-1.5 3-1.5 2.9 0 3.6 1.9 3.6 4.4V17h-3v-4.7c0-1.1 0-2.4-1.5-2.4s-1.7 1.1-1.7 2.3V17h-3z"/></svg></a>
+<a href="mailto:?subject={{$e.Title}}&amp;body={{$e.URL}}" aria-label="Share by email"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true" focusable="false"><rect x="2.5" y="4.5" width="15" height="11"/><path d="M3 5.5l7 5.5 7-5.5"/></svg></a>
+<a href="{{$e.URL}}" aria-label="Link to this post"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M8 12l4-4M7.2 9.3L5.7 10.8a3 3 0 004.2 4.2l1.5-1.5M12.8 10.7l1.5-1.5a3 3 0 00-4.2-4.2L8.6 6.5"/></svg></a></div>
 {{with $e.Tags}}<footer class="ht-posttags">{{template "term-chips" dict "Terms" . "Label" (t $ "tags")}}</footer>{{end}}
 {{if and $e.Author (ne $e.Schema "page")}}{{with $e.Author}}<aside class="ht-author" aria-label="{{t $ "about_the_author"}}">
 {{with .Avatar}}<img class="ht-ph ht-author__av" src="{{imgsrc .}}" alt="" width="64" height="64">{{else}}<span class="ht-byline__av ht-byline__av--init ht-author__av" aria-hidden="true">{{printf "%.1s" .Name}}</span>{{end}}

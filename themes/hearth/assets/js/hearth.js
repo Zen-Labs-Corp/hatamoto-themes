@@ -1,4 +1,4 @@
-/* Hearth: testimonial tabs. Without JS every quote stays visible, stacked;
+/* Hearth: testimonial tabs and the active item of a post's table of contents. Without JS every quote stays visible, stacked;
    with it the quotes become a tablist (arrow keys, Home, End). */
 (function () {
   'use strict';
@@ -27,4 +27,17 @@
     $$('[data-ht-js][hidden]', box).forEach(function (el) { el.hidden = false; });
     show(0, false);
   });
+  // "On this page": mark the link of the heading being read (aria-current).
+  var toc = $$('.ht-toc a[href^="#"]');
+  if (toc.length && 'IntersectionObserver' in window) {
+    var heads = toc.map(function (a) { return document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1))); });
+    var mark = function (i) { toc.forEach(function (a, j) { if (i === j) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); }); };
+    var seen = {};
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { seen[heads.indexOf(e.target)] = e.isIntersecting; });
+      for (var i = 0; i < heads.length; i++) if (seen[i]) return mark(i);
+    }, { rootMargin: '-72px 0px -60% 0px' });
+    heads.forEach(function (h) { if (h) io.observe(h); });
+    mark(0);
+  }
 })();
