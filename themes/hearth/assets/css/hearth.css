@@ -7,15 +7,11 @@
    sheets. Only --hm-* tokens for colour, type and radius, so Theme > Colours and
    fonts keeps working; fonts are self-hosted in assets/fonts/. */
 
-/* Figtree, OFL-1.1, self-hosted (assets/fonts/figtree/LICENSE.txt) */
-@font-face { font-family: "Figtree"; src: url("/theme/assets/fonts/figtree/figtree-latin-300-italic.woff2") format("woff2"); font-weight: 300; font-style: italic; font-display: swap; }
-@font-face { font-family: "Figtree"; src: url("/theme/assets/fonts/figtree/figtree-latin-300-normal.woff2") format("woff2"); font-weight: 300; font-style: normal; font-display: swap; }
-@font-face { font-family: "Figtree"; src: url("/theme/assets/fonts/figtree/figtree-latin-400-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
-@font-face { font-family: "Figtree"; src: url("/theme/assets/fonts/figtree/figtree-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
-@font-face { font-family: "Figtree"; src: url("/theme/assets/fonts/figtree/figtree-latin-500-italic.woff2") format("woff2"); font-weight: 500; font-style: italic; font-display: swap; }
-@font-face { font-family: "Figtree"; src: url("/theme/assets/fonts/figtree/figtree-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
-@font-face { font-family: "Figtree"; src: url("/theme/assets/fonts/figtree/figtree-latin-600-italic.woff2") format("woff2"); font-weight: 600; font-style: italic; font-display: swap; }
-@font-face { font-family: "Figtree"; src: url("/theme/assets/fonts/figtree/figtree-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+/* IBM Plex Sans and Mono, OFL-1.1, self-hosted (assets/fonts/ibm-plex-*/LICENSE.txt) */
+@font-face { font-family: "IBM Plex Sans"; src: url("/theme/assets/fonts/ibm-plex-sans/ibm-plex-sans-latin-300-normal.woff2") format("woff2"); font-weight: 300; font-style: normal; font-display: swap; }
+@font-face { font-family: "IBM Plex Sans"; src: url("/theme/assets/fonts/ibm-plex-sans/ibm-plex-sans-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "IBM Plex Sans"; src: url("/theme/assets/fonts/ibm-plex-sans/ibm-plex-sans-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; src: url("/theme/assets/fonts/ibm-plex-mono/ibm-plex-mono-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
 
 :root {
   /* ---- palette (light) ---- */
@@ -47,7 +43,8 @@
   --hm-focus: var(--hm-text);       /* ink on paper; the dark bands and footer override it below */
 
   /* ---- type ---- */
-  --hm-font: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --hm-font: "IBM Plex Sans", system-ui, sans-serif;
+  --ht-mono: "IBM Plex Mono", ui-monospace, monospace;
   --hm-font-heading: var(--hm-font);
   --ht-fs-display: clamp(2.6rem, 6vw, 4rem);
   --ht-fs-h2: clamp(1.9rem, 3.6vw, 2.75rem);
