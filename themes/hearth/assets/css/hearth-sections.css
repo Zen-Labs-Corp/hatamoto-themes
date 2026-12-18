@@ -227,3 +227,44 @@
   .ht-body .ht-case__body { padding: var(--s12) var(--s10); }
   .ht-body .ht-case--text-left .ht-case__img { order: 2; }
 }
+
+/* ---- process_steps: progress indicator and timeline chart ---- */
+.ht-body .hm-process--progress, .ht-body .hm-process--timeline { max-width: var(--ht-max); padding-block: var(--ht-section); }
+.ht-body .ht-steps { display: grid; grid-template-columns: 1fr; gap: 0; margin: 0; padding: 0; list-style: none; }
+.ht-body .ht-step { position: relative; display: block; margin: 0; padding: 0 0 var(--s7) var(--s5); border-left: 2px solid var(--ht-line-strong); }
+.ht-body .ht-step.is-done { border-left-color: var(--ht-accent); }
+.ht-body .ht-step__dot { display: flex; align-items: center; gap: var(--s3); margin: 0 0 var(--s5); font: 400 var(--ht-label)/1rem var(--ht-mono); letter-spacing: .32px; }
+.ht-body .ht-step__dot svg { inline-size: 16px; block-size: 16px; flex: none; color: var(--ht-accent); }
+.ht-body .ht-step:not(.is-done) .ht-step__dot svg { color: var(--ht-ink-2); }
+.ht-body .ht-step .hm-process__title { margin: 0 0 var(--s3); font-size: var(--ht-h3); }
+.ht-body .ht-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.ht-body .ht-step .hm-process__description > :first-child { margin-top: 0; }
+.ht-body .ht-step .hm-process__description > :last-child { margin-bottom: 0; }
+@media (min-width: 672px) {
+  .ht-body .ht-steps { grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--s1); }
+  .ht-body .ht-step { padding: var(--s4) var(--s6) var(--s6) 0; border-left: 0; border-top: 2px solid var(--ht-line-strong); }
+  .ht-body .ht-step.is-done { border-top-color: var(--ht-accent); }
+  .ht-body .ht-step__dot { margin-top: var(--s3); }
+}
+
+.ht-body .ht-legend { display: flex; flex-wrap: wrap; gap: var(--s5); margin: 0; font-size: var(--ht-label); color: var(--ht-ink-2); }
+.ht-legend span { display: flex; align-items: center; gap: var(--s3); }
+.ht-legend i { display: inline-block; width: 16px; height: 8px; }
+.ht-lg-us { background: var(--ht-accent); }
+.ht-lg-you { background: var(--ht-ink-2); }
+.ht-legend .ht-lg-ms { width: 10px; height: 10px; transform: rotate(45deg); border: 2px solid var(--ht-ink); background: var(--ht-bg); }
+.ht-body .ht-gantt-wrap { overflow-x: auto; border: 1px solid var(--ht-line); }
+.ht-body .ht-gantt { min-width: 44rem; }
+.ht-body .ht-g-row { display: grid; grid-template-columns: 12rem minmax(0, 1fr); min-height: 48px; border-bottom: 1px solid var(--ht-line); }
+.ht-body .ht-g-row:last-child { border-bottom: 0; }
+.ht-body .ht-g-name { position: sticky; left: 0; z-index: 3; display: flex; align-items: center; padding: 0 var(--s5); background: var(--ht-layer); border-right: 1px solid var(--ht-line); font-size: var(--ht-body-1); }
+.ht-body .ht-g-weeks { position: relative; display: grid; grid-template-columns: repeat(var(--weeks), minmax(0, 1fr)); align-items: center; background-image: linear-gradient(90deg, var(--ht-line) 1px, transparent 1px); background-size: calc(100% / var(--weeks)) 100%; }
+.ht-body .ht-g-head .ht-g-name, .ht-body .ht-g-head .ht-g-weeks span { font: 400 var(--ht-label)/1rem var(--ht-mono); color: var(--ht-ink-2); }
+.ht-body .ht-g-head .ht-g-weeks span { padding-left: var(--s3); }
+.ht-body .ht-bar { grid-row: 1; grid-column: var(--s) / var(--e); align-self: stretch; display: flex; align-items: center; min-width: 0; margin: 10px 2px; padding: 0 var(--s3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 400 var(--ht-label)/1 var(--ht-font); letter-spacing: .32px; }
+.ht-body .ht-bar--us { background: var(--ht-accent); color: var(--ht-on-accent); }
+.ht-body .ht-bar--you { background: var(--ht-ink-2); color: var(--ht-bg); }
+.ht-body .ht-g-text { grid-row: 1; grid-column: 1 / -1; padding: 0 var(--s3); font-size: var(--ht-label); color: var(--ht-ink-2); }
+.ht-body .ht-ms { grid-row: 1; grid-column: var(--s); justify-self: start; z-index: 2; width: 12px; height: 12px; margin-left: -6px; transform: rotate(45deg); border: 2px solid var(--ht-ink); background: var(--ht-bg); }
+.ht-body .ht-gantt-note { margin-top: var(--s5); }
+.ht-body .ht-head-row .ht-muted { margin-top: var(--s3); }

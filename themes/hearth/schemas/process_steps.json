@@ -1,0 +1,27 @@
+{
+  "x-hm-section": {"title": "Process steps", "description": "Numbered steps; also emits HowTo structured data",
+    "example": {
+      "eyebrow": "How it works",
+      "heading": "Three simple steps",
+      "subheading": "Follow these steps from start to finish.",
+      "steps": [{"number": "1", "title": "First step", "description": "Describe what happens in this step."}, {"number": "2", "title": "Second step", "description": "Describe what happens next."}, {"number": "3", "title": "Third step", "description": "Describe the final step."}]
+    }
+  },
+  "type": "object",
+  "properties": {
+    "eyebrow": {"type": "string", "title": "Eyebrow", "x-hm-field": "plaintext"},
+    "heading": {"type": "string", "title": "Heading", "default": "Our Process", "x-hm-field": "plaintext"},
+    "subheading": {"type": "string", "title": "Subheading", "x-hm-field": "plaintext"},
+    "layout": {"type": "string", "title": "Layout", "enum": ["list", "cards", "progress", "timeline"], "default": "list"},
+    "steps": {"type": "array", "title": "Steps", "x-hm-alias": ["items"], "items": {"type": "object", "properties": {
+      "number": {"type": "string", "title": "Number (milestone week in timeline)", "x-hm-field": "plaintext"},
+      "label": {"type": "string", "title": "Label (bar text in timeline)", "x-hm-field": "plaintext"},
+      "title": {"type": "string", "title": "Title", "x-hm-alias": ["heading"], "x-hm-field": "plaintext"},
+      "description": {"type": "string", "title": "Description", "x-hm-field": "richtext"},
+      "code": {"type": "string", "title": "Code (cards layout; weeks as start-end in timeline)", "x-hm-field": "code"},
+      "where": {"type": "string", "title": "Where (for example Settings › Site; us or you in timeline)", "x-hm-field": "plaintext"},
+      "whereUrl": {"type": "string", "title": "Where link", "x-hm-field": "url"},
+      "done": {"type": "boolean", "title": "Done (progress layout)"}
+    }}}
+  }
+}
