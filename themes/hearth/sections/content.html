@@ -4,6 +4,8 @@
   <h2 class="ht-statement__text"><span {{hmf "headline"}}>{{$c.headline}}</span></h2>
   {{with $c.body}}<div class="ht-statement__body" {{hmf "body"}} data-hm-kind="richtext">{{.}}</div>{{end}}
 </div>
+{{else if eq (printf "%v" $c.layout) "figure"}}{{with $c.image}}<figure class="ht-wrap ht-figure"><div class="ht-ratio ht-ratio--21x8"><img class="ht-ph" src="{{imgsrc .}}" alt="{{$c.imageAlt}}" loading="eager" {{hmf "image"}}></div>
+  <figcaption class="ht-figure__cap" {{hmf "body"}} data-hm-kind="richtext">{{$c.body}}</figcaption></figure>{{end}}
 {{else if eq $c.layout "essay"}}<div class="hm-container hm-content hm-content--essay">
   <aside class="hm-content__aside">{{with $c.asideGlyph}}<span class="hm-content__glyph" aria-hidden="true" {{hmf "asideGlyph"}}>{{.}}</span>{{end}}{{with $c.asideText}}<p class="hm-content__aside-text" {{hmf "asideText"}}>{{.}}</p>{{end}}</aside>
   <div class="hm-content__main">

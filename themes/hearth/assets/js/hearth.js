@@ -40,4 +40,17 @@
     heads.forEach(function (h) { if (h) io.observe(h); });
     mark(0);
   }
+  // Anchor bar: underline the tab of the section being read (aria-current).
+  var tabs = $$('.ht-anchors__tab[href^="#"]');
+  if (tabs.length && 'IntersectionObserver' in window) {
+    var secs = tabs.map(function (a) { return document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1))); });
+    var on = function (i) { tabs.forEach(function (a, j) { if (i === j) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); }); };
+    var vis = {};
+    var io2 = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { vis[secs.indexOf(e.target)] = e.isIntersecting; });
+      for (var i = 0; i < secs.length; i++) if (vis[i]) return on(i);
+    }, { rootMargin: '-112px 0px -55% 0px' });
+    secs.forEach(function (s) { if (s) io2.observe(s); });
+    on(0);
+  }
 })();

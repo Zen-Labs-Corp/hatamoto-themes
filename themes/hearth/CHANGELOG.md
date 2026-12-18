@@ -13,6 +13,7 @@ A new look built on the IBM Carbon design system. This is a major release: two s
 - Service pages: at-a-glance hero, sticky anchor bar, a week-by-week timeline chart, data tables and a single-price box.
 - New archive, category, post (sticky table of contents, author box), search and 404 layouts.
 - Large "Let's talk." footer on the dark background with link columns and Back to top.
+- Service pages: the anchor bar sits directly under the hero and underlines the section being read; the content section has a `figure` layout (photo with a caption). Archive rows with two posts fill the width; hero buttons stack full width on small screens.
 - The footer shows a “Powered by Hatamoto CMS” link to hatamoto.dev after the copyright. Turn it off with the `show_credit` setting (on by default). A builder footer part replaces the theme footer, so the link is absent on a site that uses one.
 
 ## 1.1.0

@@ -428,10 +428,13 @@
 }
 
 /* ---- link_directory anchors: sticky tab bar under the header ---- */
-.ht-body .hm-section:has(.ht-anchors) { position: sticky; top: 48px; z-index: 20; padding-block: 0; background: var(--ht-bg); border-bottom: 1px solid var(--ht-line); }
+.ht-body .hm-section:has(.ht-anchors) { position: sticky; top: 48px; z-index: 20; padding-block: 0; background: var(--ht-bg); border-block: 1px solid var(--ht-line); }
+.ht-body .ht-figure { margin-block: var(--s8) 0; }
+.ht-body .ht-figure__cap { margin-top: var(--s3); color: var(--ht-ink-2); font: var(--ht-label)/1rem var(--ht-mono); }
 .ht-body .hm-section { scroll-margin-top: 96px; }
 .ht-body .ht-anchors__in { display: flex; align-items: stretch; gap: 0; overflow-x: auto; scrollbar-width: none; }
 .ht-body .ht-anchors__tab { display: flex; align-items: center; flex: none; min-height: 48px; margin-bottom: -1px; padding: 0 var(--s5); border-bottom: 2px solid transparent; color: var(--ht-ink-2); font-size: var(--ht-body-1); text-decoration: none; white-space: nowrap; }
+.ht-body .ht-anchors__tab[aria-current] { border-bottom-color: var(--ht-accent); color: var(--ht-ink); }
 .ht-body .ht-anchors__tab:hover { background: var(--ht-layer-hover); color: var(--ht-ink); }
 .ht-body .ht-anchors__tab:focus-visible { outline: 2px solid var(--ht-focus); outline-offset: -2px; }
 .ht-body .ht-anchors__cta { flex: none; position: sticky; right: 0; min-width: 0; margin-left: auto; white-space: nowrap; }
