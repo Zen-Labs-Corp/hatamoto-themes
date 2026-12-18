@@ -172,6 +172,21 @@ checks['fx-search'] = async (page, where, w) => {
   if (!r.sel) problems.push(`${where}: a filter select is hidden or under 44 px`);
   if (r.rows < 2) problems.push(`${where}: ${r.rows} result rows`);
   if (w >= 1024 && !(r.fr <= r.cl + 1 && r.ct - r.ft < 400)) problems.push(`${where}: filter rail not left of the rows (form right ${r.fr}, card left ${r.cl})`);
+  // Filters as pills on phones (the pill is the label that wraps the select) and a filled look for a filter with a value.
+  const f = await page.evaluate((phone) => {
+    const drawn = (s) => (phone ? s.closest('label') : s);
+    const filled = document.querySelector('.lst-filter select[name="f2"]');
+    const empty = document.querySelector('.lst-filter select[name="f1"]');
+    return {
+      radii: [...document.querySelectorAll('.lst-filter select')].map((s) => parseFloat(getComputedStyle(drawn(s)).borderTopLeftRadius)),
+      filled: filled && getComputedStyle(drawn(filled)).backgroundColor,
+      empty: empty && getComputedStyle(drawn(empty)).backgroundColor,
+      tag: getComputedStyle(document.querySelector('.lst-card-placed'), '::after').content,
+    };
+  }, w < 720);
+  if (w < 720 && f.radii.some((x) => !(x >= 20))) problems.push(`${where}: a filter is not a pill (radii ${f.radii.join(', ')})`);
+  if (!f.filled || f.filled === f.empty) problems.push(`${where}: a filter with a value is not drawn filled (${f.filled} against ${f.empty})`);
+  if (!/Featured/.test(f.tag)) problems.push(`${where}: the paid result card has no Featured tag (content ${f.tag})`);
 };
 // The jobs search hero on the home page: a labelled q field, GET to /jobs, no script needed.
 // Employer, post, plans and alerts fixtures: nothing overflows (phones are checked by checkPage), every button and
@@ -212,11 +227,41 @@ checks['fx-credits'] = blocks(async (page, where, w) => {
   if (w >= 1024 && cols !== 3) problems.push(`${where}: ${cols} package columns, want 3`);
   if (w < 720 && cols !== 1) problems.push(`${where}: ${cols} package columns, want 1`);
 });
-checks.home = async (page, where) => {
+// Plugin-only pages take the page name as the h1.
+for (const [id, name] of [['jobs', 'Jobs'], ['employers', 'Employers']]) {
+  checks[id] = async (page, where) => {
+    const h = (await page.locator('h1').allInnerTexts()).map((x) => x.trim());
+    if (h.length !== 1 || h[0] !== name) problems.push(`${where}: h1 is ${JSON.stringify(h)}, want "${name}"`);
+  };
+}
+// Header and footer of a jobs site (menu items from the kit): the utility strip, the Post a job button, the footer columns.
+const chrome = async (page, where, w) => {
+  const r = await page.evaluate(() => ({
+    util: [...document.querySelectorAll('.hin-jutil a')].map((a) => a.textContent.trim()),
+    cta: (document.querySelector('.hin-header__cta') || {}).textContent,
+    navPost: !!document.querySelector('.hin-nav a[href="/post-a-job"]'),
+    cols: new Set([...document.querySelectorAll('.hin-footer__brand, .hin-footer__col')].map((e) => Math.round(e.getBoundingClientRect().left))).size,
+  }));
+  if (w >= 1024) {
+    if (r.util.join('|') !== 'Job alerts|Pricing|Employers') problems.push(`${where}: header strip is ${JSON.stringify(r.util)}`);
+    if (r.navPost) problems.push(`${where}: the main nav still has Post a job`);
+  }
+  if ((r.cta || '').trim() !== 'Post a job') problems.push(`${where}: header button is ${JSON.stringify(r.cta)}, want "Post a job"`);
+  if (w === 1440 && r.cols !== 4) problems.push(`${where}: ${r.cols} footer columns, want 4`);
+  if (w === 390 && r.cols !== 2) problems.push(`${where}: ${r.cols} footer columns, want 2`);
+};
+checks.home = async (page, where, w) => {
   await rowsOk(page, where, 1);
-  const hero = await page.evaluate(() => { const f = document.querySelector('.hin-hero--jobs form'); const i = f && f.querySelector('input[name="q"]'); return f ? { method: f.method, action: new URL(f.action).pathname, labelled: !!(i && i.labels && i.labels.length), btn: f.querySelector('button').getBoundingClientRect().height } : null; });
+  const hero = await page.evaluate(() => {
+    const f = document.querySelector('.hin-hero--jobs form');
+    const i = f && f.querySelector('input[name="q"]');
+    const s = f && f.querySelector('select[name="f2"]');
+    const tops = f ? [i, s, f.querySelector('button')].map((e) => e && e.getBoundingClientRect().top) : [];
+    return f ? { method: f.method, action: new URL(f.action).pathname, labelled: !!(i && i.labels && i.labels.length), where: !!(s && s.labels && s.labels.length), btn: f.querySelector('button').getBoundingClientRect().height, tops } : null;
+  });
   if (!hero) problems.push(`${where}: no jobs search hero`);
-  else if (hero.method !== 'get' || hero.action !== '/jobs' || !hero.labelled || hero.btn < 44) problems.push(`${where}: jobs search hero is ${JSON.stringify(hero)}`);
+  else if (hero.method !== 'get' || hero.action !== '/jobs' || !hero.labelled || !hero.where || hero.btn < 44) problems.push(`${where}: jobs search hero is ${JSON.stringify(hero)}`);
+  else if (w >= 720 && Math.max(...hero.tops) - Math.min(...hero.tops) > 4) problems.push(`${where}: hero controls are not in one row (tops ${hero.tops.join(', ')})`);
   // The company with no logo (Scarth and Co) gets an initials tile.
   const sc = await page.evaluate(() => { const r = [...document.querySelectorAll('.hin-jrow')].find((x) => /Scarth/.test(x.textContent)); return r ? r.querySelector('.hin-jtile').textContent.trim() : null; });
   if (sc !== 'S') problems.push(`${where}: Scarth and Co tile is ${JSON.stringify(sc)}, want "S"`);
@@ -249,6 +294,7 @@ async function checkPage(page, where, id, c, w, mode) {
   if (!(await page.evaluate(() => document.documentElement.hasAttribute('data-hin-jobs')))) problems.push(`${where}: no data-hin-jobs on html`);
   const h1 = await page.locator('h1').count();
   if (h1 !== 1) problems.push(`${where}: ${h1} h1 elements`);
+  await chrome(page, where, w);
   if (checks[id]) await checks[id](page, where, w, mode);
 }
 
