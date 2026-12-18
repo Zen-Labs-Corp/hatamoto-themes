@@ -1,0 +1,14 @@
+{{define "section-faq"}}{{$c := .Content}}{{$v := printf "%v" (default "accordion" $c.variant)}}
+<div class="hm-faq hm-faq--{{$v}} ht-faq ht-wrap ht-grid">
+  <div class="ht-faq__lead">
+    {{with $c.subheading}}<p class="hm-faq__subheading ht-eyebrow" {{hmf "subheading"}}>{{.}}</p>{{end}}
+    <h2 class="hm-faq__heading ht-h5" {{hmf "heading"}}>{{default "Frequently Asked Questions" $c.heading}}</h2>
+    {{if $c.asideTitle}}<div class="ht-ask"><p class="ht-ask__title" {{hmf "asideTitle"}}>{{$c.asideTitle}}</p>{{with $c.asideText}}<p class="ht-muted" {{hmf "asideText"}}>{{.}}</p>{{end}}{{with $c.asideLinkText}}<a class="ht-link-arrow" href="{{cta $c.asideLinkUrl}}"><span {{hmf "asideLinkText"}}>{{.}}</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true" focusable="false"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a>{{end}}</div>{{end}}
+  </div>
+  <div class="hm-faq__list ht-faq__list{{if eq $v "cards"}} ht-faq__list--cards{{else}} ht-acc{{end}}">
+    {{range $i, $f := $c.faqs}}{{if eq $v "cards"}}<div class="hm-faq__item ht-faq__card"><h3 class="hm-faq__question" {{hmf "faqs" $i "question"}}>{{$f.question}}</h3><div class="hm-faq__answer ht-acc__body hm-prose" {{hmf "faqs" $i "answer"}} data-hm-kind="richtext">{{$f.answer}}</div></div>
+    {{else}}<details class="hm-faq__item"{{if eq $i 0}} open{{end}}><summary class="hm-faq__question"><span {{hmf "faqs" $i "question"}}>{{$f.question}}</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true" focusable="false"><path d="M3 6l5 5 5-5"/></svg></summary><div class="hm-faq__answer ht-acc__body hm-prose" {{hmf "faqs" $i "answer"}} data-hm-kind="richtext">{{$f.answer}}</div></details>
+    {{end}}{{end}}
+  </div>
+</div>
+{{end}}
