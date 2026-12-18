@@ -182,8 +182,16 @@ For a job board (listings with an employment type, companies as their own type):
 - **Listing layout** `auto` is enough: a listing with an employment type gets the job layout and
   the page carries `data-hin-jobs`. Set **Search results page** to `/jobs`, or whatever page holds
   the search;
-- `search_hero` with `variant` set to `jobs` is a one box search; it sends `q` to **Search results
-  page**;
+- `search_hero` with `variant` set to `jobs` asks What (`q`) and Where in one row and sends both to
+  **Search results page**. Where is the workplace filter (Anywhere, Remote, Hybrid, On site); its key is the
+  section prop `whereKey` (default `f2`, the jobs kit's workplace filter);
+- the header: when the menu has items whose address is `/job-alerts`, `/pricing` or `/employers`, they sit in a
+  strip above the header and not in the main nav (the phone Menu keeps every item). An item for `/post-a-job`
+  is the header button when no header button is set. On a menu without those addresses nothing moves. The footer
+  menu is laid out in three columns beside the brand (two on phones);
+- a page that starts with a listings block (`listing_search`, `contributor_dashboard`, `listing_submit`,
+  `placement_plans`, `listing_alerts`) or with `featured_entries` or `ref_index`, and has no heading of its own,
+  shows the page name as its h1;
 - a job shows its salary with a hyphen (`£55k-£68k a year`), the type, the place and the age of the
   posting. A company with no logo gets a tile with its initials;
 - **Apply:** a job with `apply_mode` set to `link` points Apply at `/p/listings/out/<id>`. Any other
@@ -191,11 +199,13 @@ For a job board (listings with an employment type, companies as their own type):
   line saying who gets the application and that it is kept for 180 days, linked to `/candidate-privacy`.
   The Apply card shows on desktop and the bar on phones. A closed or filled job shows "This job is closed"
   and no Apply;
-- on-site Apply needs the page to load the enquiry form; the kit or core provides this. An open job on a
+- on-site Apply needs core v1.5.9 or later, which loads the enquiry form on the job page. The apply block
+  shows its notice beside the form from 1200 px, and the form heading is "Apply to <company>". An open job on a
   page without the form shows a "How to apply" block instead: the company website when it has one, else a
   line telling the candidate to contact the employer;
-- on a phone the filters of the search page are a two column grid of selects in a plain GET form, not a
-  sheet: they work without JavaScript;
+- the filters of the search page are a plain GET form that works without JavaScript: a facet rail beside
+  the results from 1024 px, and pills that wrap on phones. A filter with a value is drawn filled. A paid
+  result carries a Featured tag;
 - company pages list the company's open jobs; `archive-company` is used when the site gives the
   company type a page of its own.
 
@@ -223,7 +233,7 @@ Mona Sans and Spectral, both SIL Open Font License 1.1, self-hosted from
 For `scripts/kit-theme-sections.txt` of the kits:
 
 ```
-# hinata 0.5: search_hero (variant jobs): headline,lede,image,imageAlt,action,qLabel,submitLabel,status; featured_entries: heading,schema,attr,limit,linkText,linkUrl; listing_search, listing_submit, placement_plans, contributor_dashboard, listing_alerts (listings plugin)
+# hinata 0.5: search_hero (variant jobs): headline,lede,image,imageAlt,action,qLabel,whereLabel,whereKey,submitLabel,status; featured_entries: heading,schema,attr,limit,linkText,linkUrl; listing_search, listing_submit, placement_plans, contributor_dashboard, listing_alerts (listings plugin)
 hinata search_hero
 hinata featured_entries
 ```
