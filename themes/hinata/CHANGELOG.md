@@ -2,9 +2,9 @@
 
 ## 0.6.2
 
-- Job boards: when the menu has them, Job alerts, Pricing and Employers sit in a small strip above the header, and Post a job is the header button. The footer has four columns.
+- Job boards: when the menu has them, Job alerts, Pricing and Employers sit in a small strip above the header, and Post a job is the header button (it stays in the menu when the site sets its own header button). The footer has four columns.
 - The jobs search hero asks What and Where (Anywhere, Remote, Hybrid, On site). Where sends the workplace filter; the section prop `whereKey` names it (default `f2`).
-- Search filters are a facet rail on desktop and a set of pills on phones. A filter with a value is drawn filled. Paid results carry a Featured tag.
+- Search filters are a facet rail on desktop and a set of pills on phones. A filter with a value is drawn filled. Paid results carry a Featured tag, and the paid placement text stays for screen readers. On phones the header fits one row.
 - Credit packages show as cards, the alerts sign-up is a card, the employer page has a header row with Sign out, and applicant stages are pills.
 - On wide screens the apply block shows its notice beside the form. The form heading names the company, and the success line reads "Application sent. We emailed you a copy; the employer replies to you directly."
 - A page that starts with a listings block (search, dashboard, packages, alerts, submit form) or a featured or index section, and has no heading of its own, shows the page name as its heading.
