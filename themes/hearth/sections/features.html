@@ -15,7 +15,7 @@
     </li>{{end}}
   </ol>{{else}}<ul class="hm-features__list ht-cards ht-cards--{{default 3 $c.columns}}">
     {{range $i, $f := $c.features}}<li class="hm-features__item ht-card ht-reveal{{if $f.image}} ht-card--photo{{end}}">
-      {{with $f.image}}{{with imgsrc .}}<div class="ht-ratio"><img class="ht-ph" src="{{.}}" alt="{{$f.imageAlt}}" loading="lazy" decoding="async" {{hmf "features" $i "image"}}></div>{{end}}{{end}}
+      {{with $f.image}}{{with imgsrc .}}<div class="ht-ratio"><img class="ht-ph" src="{{.}}" alt="{{$f.imageAlt}}" loading="eager" decoding="async" {{hmf "features" $i "image"}}></div>{{end}}{{end}}
       <div class="ht-card__body">
         {{with $f.number}}<span class="hm-features__number ht-meta" {{hmf "features" $i "number"}}>{{.}}</span>{{end}}{{template "ht-feature-meta" (dict "f" $f "i" $i)}}
         <h3 class="hm-features__title ht-h4" {{hmf "features" $i "title"}}>{{if $f.link}}<a class="ht-card__link" href="{{cta $f.link}}">{{$f.title}}</a>{{else}}{{$f.title}}{{end}}</h3>

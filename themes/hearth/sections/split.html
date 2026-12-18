@@ -3,9 +3,9 @@
 {{with $c.lede}}<div class="hm-split__lede ht-lede hm-prose" data-hm-kind="richtext" {{hmf "lede"}}>{{.}}</div>{{end}}{{end}}
 {{define "section-split"}}{{$c := .Content}}{{$img := ""}}{{with $c.image}}{{$img = imgsrc .}}{{end}}{{$left := ne (printf "%v" $c.layout) "text-right"}}
 {{if and $img $c.rows (eq (printf "%v" $c.rowsStyle) "before-after")}}<div class="hm-split ht-case{{if $left}} ht-case--text-left{{end}}">
-  <div class="ht-case__img ht-reveal"><img class="ht-ph" src="{{$img}}" alt="{{$c.imageAlt}}" loading="lazy" decoding="async" {{hmf "image"}}></div>
+  <div class="ht-case__img ht-reveal"><img class="ht-ph" src="{{$img}}" alt="{{$c.imageAlt}}" loading="eager" decoding="async" {{hmf "image"}}></div>
   <div class="hm-split__text ht-case__body">
-    {{with $c.logo}}{{with imgsrc .}}<img class="ht-case__logo" src="{{.}}" alt="{{$c.logoAlt}}" height="30" loading="lazy" decoding="async">{{end}}{{end}}
+    {{with $c.logo}}{{with imgsrc .}}<img class="ht-case__logo" src="{{.}}" alt="{{$c.logoAlt}}" height="30" loading="eager" decoding="async">{{end}}{{end}}
     {{template "ht-split-head" $c}}
     <table class="ht-ba"><thead><tr><td></td><th scope="col" {{hmf "beforeLabel"}}>{{default "Before" $c.beforeLabel}}</th><th scope="col" {{hmf "afterLabel"}}>{{default "After" $c.afterLabel}}</th></tr></thead>
       <tbody>{{range $i, $r := $c.rows}}<tr><th scope="row" {{hmf "rows" $i "term"}}>{{$r.term}}</th><td {{hmf "rows" $i "description"}}>{{$r.description}}</td><td {{hmf "rows" $i "after"}}><b>{{$r.after}}</b></td></tr>{{end}}</tbody></table>
@@ -21,7 +21,7 @@
     {{with $c.footnote}}<div class="hm-split__footnote hm-prose" data-hm-kind="richtext" {{hmf "footnote"}}>{{.}}</div>{{end}}
     {{template "ht-split-btn" (dict "c" $c)}}
   </div>
-  {{if $img}}<div class="ht-split__img ht-reveal"><div class="ht-ratio"><img class="ht-ph" src="{{$img}}" alt="{{$c.imageAlt}}" loading="lazy" decoding="async" {{hmf "image"}}></div></div>
+  {{if $img}}<div class="ht-split__img ht-reveal"><div class="ht-ratio"><img class="ht-ph" src="{{$img}}" alt="{{$c.imageAlt}}" loading="eager" decoding="async" {{hmf "image"}}></div></div>
   {{else if $c.panel}}<div class="hm-split__panel ht-split__img">{{template "code-panel" $c}}</div>{{end}}
 </div>
 {{end}}{{end}}
