@@ -150,7 +150,9 @@
   :root[data-hin-jobs] .hin-footer__top { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 3fr); align-items: start; }
   :root[data-hin-jobs] .hin-footer__brand { grid-column: 1; }
   :root[data-hin-jobs] .hin-footer__contact { grid-column: 1; }
-  :root[data-hin-jobs] .hin-footer__nav { grid-column: 2; grid-row: 1 / span 2; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(3, auto); grid-auto-flow: column; gap: 8px 32px; }
+  :root[data-hin-jobs] .hin-footer__nav { grid-column: 2; grid-row: 1 / span 2; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 32px; align-items: start; }
+  /* a flat menu of up to 9 links fills three columns downwards; groups or longer menus fill across, one group per cell */
+  :root[data-hin-jobs] .hin-footer__nav:not(:has(.hin-footer__title, .hin-footer__col:nth-child(10))) { grid-template-rows: repeat(3, auto); grid-auto-flow: column; }
 }
 
 /* ---- results of the listings plugin's search, as job rows with a filter rail ----
