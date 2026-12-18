@@ -47,6 +47,7 @@ page keeps rendering.
 | Price line under the sign-up field (`rail_price_line`) | text | empty | A short line under the email field of the masthead, for example "Free. Pro is 90 EUR a year:", followed by a link to `/subscribe`. Shown only with Sign in and account links on. Empty hides it. |
 | Colour mode (`color_mode`) | `light`, `dark`, `auto` | `auto` | What a first visit shows; `auto` follows the system. Visitors can still switch with the header toggle. |
 | Spacing (`density`) | `comfortable`, `compact` | `comfortable` | `compact` tightens the space between sections. |
+| Show “Powered by Hatamoto CMS” (`show_credit`) | boolean | `true` | the link to hatamoto.dev after the copyright in the footer |
 
 Colours, fonts and corners follow **Theme > Colours and fonts**. The theme ships Geist and Geist Mono (SIL OFL-1.1), self-hosted.
 

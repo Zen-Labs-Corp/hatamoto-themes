@@ -23,6 +23,6 @@
 {{if .Site.SocialLinks}}<ul class="yg-social">
 {{range .Site.SocialLinks}}<li><a href="{{cta .URL}}" target="_blank" rel="noopener noreferrer">{{.Label}}</a></li>
 {{end}}</ul>
-{{end}}<p class="yg-footer__legal">&copy; {{year}} {{.Site.Name}}</p>
+{{end}}<p class="yg-footer__legal">&copy; {{year}} {{.Site.Name}}{{if ne (printf "%v" $.Settings.show_credit) "false"}} &middot; <a class="yg-credit" href="https://hatamoto.dev">Powered by Hatamoto CMS</a>{{end}}</p>
 </div>
 </footer>{{end}}

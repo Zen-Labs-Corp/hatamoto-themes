@@ -13,7 +13,7 @@
 {{end}}{{end}}</nav>
 {{end}}</div>
 <div class="ws-footer__bar">
-<p>&copy; {{year}} {{.Site.Name}}</p>
+<p>&copy; {{year}} {{.Site.Name}}{{if ne (printf "%v" $.Settings.show_credit) "false"}} &middot; <a class="ws-credit" href="https://hatamoto.dev">Powered by Hatamoto CMS</a>{{end}}</p>
 {{range .Site.FooterNav}}{{if not .Children}}{{template "nav-link" dict "Item" . "Path" $.Path}}
 {{end}}{{end}}{{with .Settings.status_url}}<a class="ws-status" href="{{cta .}}"><i aria-hidden="true"></i>{{default "Status" $.Settings.status_label}}</a>
 {{end}}{{if .Site.SocialLinks}}<ul class="ws-social">

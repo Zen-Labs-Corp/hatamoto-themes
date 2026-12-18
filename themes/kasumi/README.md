@@ -47,6 +47,7 @@ page keeps rendering.
 | `primary` | `#rrggbb` text | empty | buttons, the header action, links and focus rings; empty is the studio green (or the colour set in **Theme > Colours and fonts**) |
 | `secondary` | `#rrggbb` text | empty | the sand bands, chips and badges; empty is the studio sand |
 | `crest` | image URL | empty | a round mark before the studio name in the header; empty shows the name only |
+| `show_credit` | boolean | `true` | the “Powered by Hatamoto CMS” link to hatamoto.dev after the copyright in the footer |
 
 Text on the two colours is computed for contrast (white or near-black, whichever reads better),
 and links, focus rings and the section bands stay readable in light and dark, whichever colours

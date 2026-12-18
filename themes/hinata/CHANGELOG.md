@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.0
+
+- The footer shows a “Powered by Hatamoto CMS” link to hatamoto.dev after the copyright.
+  Turn it off in the theme settings (`show_credit`, on by default).
+  A builder footer part replaces the theme footer, so the link is absent on a site that uses one.
+
 ## 0.5.1
 
 The search on a homes site (realty) is styled. The filter bar, the Grid and List switch, the "Email me new matches" box and the result cards showed as bare browser controls and full-width images; they now look like the places search. Cars, places and jobs sites are unchanged.

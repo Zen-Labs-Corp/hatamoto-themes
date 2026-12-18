@@ -47,6 +47,7 @@ page keeps rendering.
 | About statement (`about_statement`) | text | empty | The large line in the home page about band. Empty uses "About" and the site name. |
 | Show topics (`show_topics`) | on/off | on | The three categories with the most posts on the home page. |
 | Generated art (`generated_art`) | on/off | on | Pattern art for posts and topics without an image. Off gives text-only cards. |
+| Show “Powered by Hatamoto CMS” (`show_credit`) | on/off | on | the link to hatamoto.dev after the copyright in the footer |
 
 ## Colours and fonts
 

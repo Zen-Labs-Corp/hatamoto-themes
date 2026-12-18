@@ -13,6 +13,6 @@
 {{end}}<li><a href="/feed.xml">RSS feed</a></li><li><a href="/atom.xml">Atom feed</a></li>
 </ul></div>
 </div>
-<p class="km-footer__legal"><span>&copy; {{year}} {{.Site.Name}}</span><span>Colophon</span></p>
+<p class="km-footer__legal"><span>&copy; {{year}} {{.Site.Name}}{{if ne (printf "%v" $.Settings.show_credit) "false"}} &middot; <a class="km-credit" href="https://hatamoto.dev">Powered by Hatamoto CMS</a>{{end}}</span><span>Colophon</span></p>
 </div>
 </footer>{{end}}

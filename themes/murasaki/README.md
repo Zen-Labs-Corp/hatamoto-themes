@@ -32,6 +32,7 @@ page keeps rendering.
 | Header button label (`header_cta_label`) | text | empty | shows a button in the header; empty means none; a button set in the site menu always wins |
 | Header button address (`header_cta_url`) | text | `/contact` | where the header button goes |
 | Hero accent (`hero_accent`) | on/off | on | the last sentence of the home headline in the accent colour |
+| Show “Powered by Hatamoto CMS” (`show_credit`) | on/off | on | the link to hatamoto.dev after the copyright in the footer |
 
 ## Colours and fonts
 

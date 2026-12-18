@@ -6,6 +6,6 @@
 {{if .Site.SocialLinks}}<ul class="km-social">
 {{range .Site.SocialLinks}}<li><a href="{{cta .URL}}" target="_blank" rel="noopener noreferrer">{{.Label}}</a></li>
 {{end}}</ul>
-{{end}}<p class="km-footer__legal">&copy; {{year}} {{.Site.Name}}</p>
+{{end}}<p class="km-footer__legal">&copy; {{year}} {{.Site.Name}}{{if ne (printf "%v" $.Settings.show_credit) "false"}} &middot; <a class="km-credit" href="https://hatamoto.dev">Powered by Hatamoto CMS</a>{{end}}</p>
 </div>
 </footer>{{end}}

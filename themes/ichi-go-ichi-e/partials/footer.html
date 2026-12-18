@@ -14,7 +14,7 @@
 {{end}}</nav>
 {{end}}</div>
 <div class="ig-footer__base">
-<p class="ig-footer__legal">&copy; {{year}} {{.Site.Name}}</p>
+<p class="ig-footer__legal">&copy; {{year}} {{.Site.Name}}{{if ne (printf "%v" $.Settings.show_credit) "false"}} &middot; <a class="ig-credit" href="https://hatamoto.dev">Powered by Hatamoto CMS</a>{{end}}</p>
 {{if .Site.SocialLinks}}<ul class="ig-social">
 {{range .Site.SocialLinks}}<li><a href="{{cta .URL}}" target="_blank" rel="noopener noreferrer">{{.Label}}</a></li>
 {{end}}</ul>

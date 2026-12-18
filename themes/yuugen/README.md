@@ -55,6 +55,7 @@ when the site has no rooms or offers, so it is safe to leave on any page.
 | `density` | `comfortable`, `compact` | `comfortable` | `compact` tightens the space between sections |
 | `hero_scrim` | 0 to 60 | `35` | how much the hero photo is darkened behind the headline, in percent |
 | `show_booking_bar` | `true`, `false` | `true` | the booking bar on the home, room and offer pages |
+| `show_credit` | `true`, `false` | `true` | the “Powered by Hatamoto CMS” link to hatamoto.dev after the copyright in the footer |
 
 Colours, fonts and corners follow **Theme > Colours and fonts**.
 

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.0
+
+- The footer shows a “Powered by Hatamoto CMS” link to hatamoto.dev after the copyright.
+  Turn it off in the theme settings (`show_credit`, on by default).
+  A builder footer part replaces the theme footer, so the link is absent on a site that uses one.
+
 ## 0.1.1
 
 - Fix: private room pages now show the plugin's "Ask about a date" button and experience pages its "Book this" button, each linking to the right room or experience. They called section names the plugin does not ship, so nothing rendered. The buttons take the theme's button look.

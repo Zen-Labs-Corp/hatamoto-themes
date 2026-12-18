@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.0
+
+- The footer shows a “Powered by Hatamoto CMS” link to hatamoto.dev after the copyright.
+  Turn it off in the theme settings (`show_credit`, on by default).
+  A builder footer part replaces the theme footer, so the link is absent on a site that uses one.
+
 ## 0.3.0
 
 - Redesign: a photo-led look in cool mist and sakura rose, with no warm tones, in light and dark.

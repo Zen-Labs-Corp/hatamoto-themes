@@ -53,6 +53,7 @@ galleries, buttons, quotes, cover and media-and-text blocks).
 | `hero_image` | string | `landscape`, `portrait`, `backdrop` | `landscape` |
 | `sticky_book` | boolean | `true`, `false` | `false` |
 | `footer_hours` | boolean | `true`, `false` | `false` |
+| `show_credit` | boolean | `true`, `false` | `true` |
 
 ### Colour mode
 

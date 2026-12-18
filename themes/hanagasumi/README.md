@@ -40,6 +40,7 @@ page keeps rendering.
 | `show_newsletter` | on/off | on | The subscribe pill in the hero, the photo newsletter band and the footer button; they link to the header button, else the RSS feed. |
 | `archive_url` | text | empty (`/blog`) | Address of the post archive, starting with `/`, for the "All" chip, "All stories" and the back link on posts. |
 | `post_toc` | on/off | on | The "On this page" list on posts. |
+| `show_credit` | on/off | on | the “Powered by Hatamoto CMS” link to hatamoto.dev after the copyright in the footer |
 
 ## Colours and fonts
 

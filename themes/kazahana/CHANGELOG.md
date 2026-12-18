@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.5.0
+
+- The footer shows a “Powered by Hatamoto CMS” link to hatamoto.dev after the copyright.
+  Turn it off in the theme settings (`show_credit`, on by default).
+  A builder footer part replaces the theme footer, so the link is absent on a site that uses one.
+
 ## 1.4.0
 
 - New look: Geist for everything (Geist Mono for the cut line and plan prices), white, grey and black, two weights, hairlines, 6/8/12 px corners. The accent is neutral by default and still follows your colour setting. Dark mode is black with light grey text.

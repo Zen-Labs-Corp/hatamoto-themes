@@ -44,6 +44,7 @@ page keeps rendering.
 | Button address (`cta_url`) | URL | `/feed.xml` | Where the button leads; empty hides it. |
 | Footer quote (`footer_quote`) | text | empty | The italic line under the footer logo. Empty uses the site tagline. |
 | Address of the post archive (`archive_url`) | URL | `/blog` | Where the "Latest" links lead. |
+| Show “Powered by Hatamoto CMS” (`show_credit`) | boolean | `true` | the link to hatamoto.dev after the copyright in the footer |
 
 ## Colours and fonts
 

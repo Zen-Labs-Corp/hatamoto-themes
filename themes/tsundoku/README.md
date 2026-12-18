@@ -40,6 +40,7 @@ page keeps rendering.
 | Show the newsletter tile (`show_newsletter`) | on/off | on | The tile links to the site's header button when there is one, else to `/feed.xml`. Off lets the pile take the full row. |
 | Archive path (`archive_path`) | text | empty | Where the "Start reading" and "Browse the journal" links go, e.g. `/blog`. Empty works it out from the newest post's address, and hides the links when that gives no path. |
 | Corners (`corners`) | `rounded`, `soft`, `square` | `rounded` | The corner radius of tiles and cards. Pills and buttons stay round. |
+| Show “Powered by Hatamoto CMS” (`show_credit`) | boolean | `true` | the link to hatamoto.dev after the copyright in the footer |
 
 ## Colours and fonts
 

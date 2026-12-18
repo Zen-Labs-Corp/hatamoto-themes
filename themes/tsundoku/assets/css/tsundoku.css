@@ -329,3 +329,7 @@ a.tk-pager__a:hover { background: var(--tk-pop); color: var(--tk-pop-ink); }
 @media (prefers-reduced-motion: no-preference) { .tk-nf__pile i:nth-child(1) { animation: tk-wobble 3.2s ease-in-out infinite alternate; transform-origin: 0 100%; } }
 @keyframes tk-wobble { to { transform: rotate(-9deg) translateY(2px); } }
 @media (max-width: 820px) { .tk-nf { grid-template-columns: 1fr; } .tk-nf__pile { inline-size: 9rem; } }
+
+/* "Powered by Hatamoto CMS" footer link (setting show_credit) */
+.tk-credit { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.tk-credit:hover, .tk-credit:focus-visible { color: inherit; text-decoration-thickness: 2px; }

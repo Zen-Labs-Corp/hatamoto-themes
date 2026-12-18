@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.0
+
+- The footer shows a “Powered by Hatamoto CMS” link to hatamoto.dev after the copyright.
+  Turn it off in the theme settings (`show_credit`, on by default).
+  A builder footer part replaces the theme footer, so the link is absent on a site that uses one.
+
 ## 1.1.0
 
 - Comments: the comment form and thread on posts and pages now use Hearth's own type, colours and

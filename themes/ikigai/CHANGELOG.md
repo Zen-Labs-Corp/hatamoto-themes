@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.0
+
+- The footer shows a “Powered by Hatamoto CMS” link to hatamoto.dev after the copyright.
+  Turn it off in the theme settings (`show_credit`, on by default).
+  A builder footer part replaces the theme footer, so the link is absent on a site that uses one.
+
 ## 0.2.1
 
 - Booking, details, confirmation, change and gift voucher pages now sit inside the page width with side margins on phones and desktop, in line with the header.

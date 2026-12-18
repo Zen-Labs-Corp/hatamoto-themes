@@ -49,6 +49,7 @@ page keeps rendering.
 | Show the homepage's own sections (`home_sections`) | off | Renders the sections of the page set as the homepage (for example ones built in the Page Builder) between the headline and the topic index. Off keeps the automatic journal only. |
 | Address of the post archive (`archive_url`) | `/blog` | Where "More writing" and "All posts" lead. Set it to the archive address of your posts. |
 | Colour mode (`color_mode`) | `light` | What a first visit shows: `light`, `dark` or `auto` (follows the system). Visitors can still switch with the header toggle. |
+| Show “Powered by Hatamoto CMS” (`show_credit`) | `true` | the link to hatamoto.dev after the copyright in the footer |
 
 Colours, fonts and corners follow **Theme > Colours and fonts**; the accent colour is your primary colour. In dark mode the accent is lightened for text so it stays readable.
 

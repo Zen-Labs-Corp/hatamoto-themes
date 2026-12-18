@@ -44,6 +44,7 @@ page keeps rendering.
 | `newsletter_title` | empty | heading of the tile at the end of every post; the tile is hidden when empty |
 | `newsletter_text` | empty | the line under that heading |
 | `footer_tagline` | site tagline | the line under the footer logo |
+| `show_credit` | `true` | the “Powered by Hatamoto CMS” link to hatamoto.dev after the copyright in the footer |
 
 Colours, fonts and corners follow **Theme > Colours and fonts**; the greens are derived from the primary colour.
 

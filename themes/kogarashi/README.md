@@ -34,6 +34,7 @@ page keeps rendering.
 | `grid_columns` | `2`, `3` | `2` | Post card columns on the home page; `3` applies on screens 1400 px wide and up. |
 | `show_excerpts` | on/off | on | Short excerpt under each post title on cards and list rows. |
 | `density` | `comfortable`, `compact` | `comfortable` | `compact` tightens the space between builder sections. |
+| `show_credit` | boolean | `true` | the “Powered by Hatamoto CMS” link to hatamoto.dev after the copyright in the footer |
 
 Colours, fonts and corners follow **Theme > Colours and fonts**. The accent is the
 Primary colour. In dark mode the theme uses its own derived palette, so the owner

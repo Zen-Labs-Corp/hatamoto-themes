@@ -27,6 +27,7 @@ page keeps rendering.
 | --- | --- | --- |
 | Colour mode | `light` | what a first visit shows: `light`, `dark` or `auto` (follows the system); visitors can still switch |
 | Spacing | `comfortable` | `compact` tightens the space between sections |
+| Show “Powered by Hatamoto CMS” | on | the link to hatamoto.dev after the copyright in the footer |
 
 Colours, fonts and corners follow **Theme > Colours and fonts**.
 
