@@ -257,7 +257,7 @@
 /* employer header: who is signed in and the Sign out button on one row (hinata-place.css sets the grid, so more specificity) */
 :root[data-hin-jobs]:not([data-hin-cars]) .lst.lst-dash { grid-template-columns: minmax(0, 1fr) auto; column-gap: 16px; }
 :root[data-hin-jobs]:not([data-hin-cars]) .lst.lst-dash > * { grid-column: 1 / -1; }
-:root[data-hin-jobs]:not([data-hin-cars]) .lst.lst-dash > .lst-dash-me { grid-column: 1; align-self: end; align-items: center; box-sizing: border-box; min-height: 61px; padding-block-end: 16px; border-bottom: 1px solid var(--hin-rule); font-weight: 650; }
+:root[data-hin-jobs]:not([data-hin-cars]) .lst.lst-dash > .lst-dash-me { grid-column: 1; min-width: 0; overflow-wrap: anywhere; align-self: end; align-items: center; box-sizing: border-box; min-height: 61px; padding-block-end: 16px; border-bottom: 1px solid var(--hin-rule); font-weight: 650; }
 :root[data-hin-jobs]:not([data-hin-cars]) .lst.lst-dash > .lst-dash-signout { grid-column: 2; align-self: end; padding-block-end: 16px; border-bottom: 1px solid var(--hin-rule); }
 @media (max-width: 719px) {
   :root[data-hin-jobs] .lst-dash :is(.lst-dash-entry, .lst-dash-response) { margin-bottom: 12px; padding: 12px 14px; border: 1px solid var(--hin-rule-2); border-radius: var(--hin-radius); background: var(--hin-card); }

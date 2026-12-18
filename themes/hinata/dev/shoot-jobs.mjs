@@ -213,6 +213,15 @@ checks['fx-dash'] = blocks(async (page, where) => {
   if (!ok) problems.push(`${where}: the stage control cannot take keyboard focus`);
   await page.keyboard.press('Tab');
   if (!(await page.evaluate(() => document.activeElement && document.activeElement.closest('.lst-dash-stage') !== null))) problems.push(`${where}: Tab leaves the stage control before its Save button`);
+  // A long address wraps inside its own column and never paints over Sign out.
+  const gap = await page.evaluate(() => {
+    const me = document.querySelector('.lst-dash-me');
+    me.textContent = 'Signed in as firstname.lastname@company-example.co.uk';
+    const m = me.getBoundingClientRect();
+    const o = document.querySelector('.lst-dash-signout').getBoundingClientRect();
+    return o.left - m.right;
+  });
+  if (gap < 0) problems.push(`${where}: the signed-in address overlaps Sign out by ${-gap}px`);
 });
 checks['fx-submit'] = blocks();
 checks['fx-alerts'] = blocks();
