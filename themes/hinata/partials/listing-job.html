@@ -6,7 +6,7 @@
 <article class="hin-wrap hin-detail hin-job">
 <nav class="hin-crumbs" aria-label="Breadcrumb"><a href="{{$arch}}">Jobs</a> / <span aria-current="page">{{$title}}</span></nav>
 {{if not $open}}<p class="hin-jclosed" role="status">This job is closed</p>
-{{end}}{{if and $form (or .FormError .Submitted)}}<p class="hin-jclosed hin-jstatus" role="status">{{if .FormError}}Your application was not sent. <a href="#hin-apply">Check the form</a>{{else}}Your application was sent. <a href="#hin-apply">See the details</a>{{end}}</p>
+{{end}}{{if and $form (or .FormError .Submitted)}}<p class="hin-jclosed hin-jstatus" role="status">{{if .FormError}}Your application was not sent. <a href="#hin-apply">Check the form</a>{{else}}Application sent. We emailed you a copy; the employer replies to you directly.{{end}}</p>
 {{end}}<header class="hin-jhd">{{template "hin-job-tile" dict "Name" $co "Logo" $logo "Size" "lg"}}
 <div class="hin-jhd__t">{{if $feat}}<p class="hin-jflag">Featured</p>{{end}}<h1>{{$title}}</h1>
 {{if $co}}<p class="hin-jhd__co">{{with $cref}}<a href="{{.URL}}">{{$co}}</a>{{else}}{{$co}}{{end}}</p>{{end}}</div></header>
@@ -24,9 +24,9 @@
 <ul class="hin-feats hin-jfeats">{{range .}}<li>{{.}}</li>{{end}}</ul>
 {{end}}{{if eq (printf "%v" $a.visa_sponsorship) "true"}}<p class="hin-jvisa">Visa sponsorship is available.</p>
 {{end}}<p class="hin-jmeta">{{with $e}}{{if not .PublishedAt.IsZero}}Posted {{template "hin-job-ago" dict "T" .PublishedAt}}{{end}}{{end}}{{with $a.valid_through}} · closes {{formatDate . "2 January 2006"}}{{end}} · <a href="/report?entry={{.Path}}">Report this job</a></p>
-{{if and $open $form (not $link)}}<section class="hin-jform" id="hin-apply" aria-label="Apply for this job">
+{{$ah := "Apply for this job"}}{{with $co}}{{$ah = printf "Apply to %s" .}}{{end}}{{if and $open $form (not $link)}}<section class="hin-jform" id="hin-apply" aria-label="Apply for this job">
 <p class="hin-jnotice">Your application goes to {{if $co}}{{$co}}{{else}}the employer{{end}}. We keep it for 180 days. <a href="/candidate-privacy">How we handle applications</a></p>
-{{template "section-dispatch" dict "Type" "contact_form" "Content" (dict "form_slug" $slug "heading" "Apply for this job") "Page" (dict "Forms" .Forms "Path" .Path "Submitted" .Submitted "FormError" .FormError)}}
+{{template "section-dispatch" dict "Type" "contact_form" "Content" (dict "form_slug" $slug "heading" $ah) "Page" (dict "Forms" .Forms "Path" .Path "Submitted" .Submitted "FormError" .FormError)}}
 </section>
 {{end}}{{if and $open (not $href)}}<section class="hin-jform hin-jhow" aria-labelledby="hin-how-h"><h2 id="hin-how-h">How to apply</h2>
 {{if $site}}<p class="hin-jnotice">Apply through {{if $co}}{{$co}}'s{{else}}the employer's{{end}} website: <a href="{{safeHref $site}}" rel="noopener">{{$site}}</a></p>{{else}}<p class="hin-jnotice">How to apply: contact the employer.</p>{{end}}</section>

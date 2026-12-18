@@ -87,6 +87,11 @@
 .hin-job .hin-prose h3 { font-size: 18px; }
 .hin-job .hin-prose :is(h2, h3):first-child { margin-top: 0; }
 .hin-jform .hm-contact-form__heading { margin: 0 0 16px; font: 650 24px/1.2 var(--hin-font); letter-spacing: -.01em; }
+@media (min-width: 1200px) {
+  :root[data-hin-jobs] .hin-job #hin-apply { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); gap: 24px; align-items: start; }
+  :root[data-hin-jobs] .hin-job #hin-apply > .hin-jnotice { grid-column: 1; position: sticky; top: 112px; margin: 0; padding: 16px; background: var(--hin-card); }
+  :root[data-hin-jobs] .hin-job #hin-apply > :not(.hin-jnotice) { grid-column: 2; }
+}
 
 /* ---- apply form (the core contact_form for the listing-enquiry form) ---- */
 .hin-job #hin-apply .hm-contact-form { max-width: none; padding: 20px; border: 1.5px solid var(--hin-ink); border-radius: var(--hin-radius); background: var(--hin-card); }
