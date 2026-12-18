@@ -5,7 +5,7 @@
 {{if and (eq $mode "photo") (ne (printf "%v" $.Settings.hero_grid_lines) "false")}}<div class="ht-gridlines" aria-hidden="true">{{range seq 16}}<span></span>{{end}}</div>{{end}}
 <div class="ht-wrap ht-grid">
   <div class="ht-hero__text">
-    {{with $c.eyebrow}}<p class="ht-eyebrow" {{hmf "eyebrow"}}>{{.}}</p>{{end}}
+    {{if eq $mode "glance"}}<nav class="ht-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">{{$c.headline}}</li></ol></nav>{{with $c.eyebrow}}<p class="ht-tag" {{hmf "eyebrow"}}>{{.}}</p>{{end}}{{else}}{{with $c.eyebrow}}<p class="ht-eyebrow" {{hmf "eyebrow"}}>{{.}}</p>{{end}}{{end}}
     <h1 class="ht-display" {{hmf "headline"}}>{{$c.headline}}</h1>
     {{with $c.subheadline}}<div class="ht-lede" {{hmf "subheadline"}} data-hm-kind="richtext">{{.}}</div>{{end}}
     {{if $c.ctas}}<div class="ht-hero__actions">{{range $i, $b := $c.ctas}}{{if lt $i 2}}{{with $b.text}}<a class="ht-btn{{if eq $i 1}} ht-btn--tertiary{{end}}" href="{{cta $b.url}}"><span {{hmf "ctas" $i "text"}}>{{.}}</span>{{template "ht-arrow"}}</a>{{end}}{{end}}{{end}}</div>
