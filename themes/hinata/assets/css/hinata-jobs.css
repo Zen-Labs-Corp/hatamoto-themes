@@ -135,6 +135,19 @@
 .hin-hero--jobs .hin-hero__status { margin: 12px 0 0; color: var(--hin-ink-2); font-size: 15px; }
 @media (min-width: 720px) { .hin-hero--jobs .hin-search--jobs { grid-template-columns: minmax(0, 1fr) auto; align-items: end; } }
 
+/* ---- jobs header strip and footer ----
+   The strip holds the employer and alert links of the menu; the footer menu is laid out as brand + 3 columns. Markup is
+   the theme's own, so only the jobs site changes. */
+:root[data-hin-jobs] .hin-jutil { display: flex; flex-wrap: wrap; gap: 0 20px; margin-inline-start: auto; }
+:root[data-hin-jobs] .hin-jutil a { display: inline-flex; align-items: center; min-height: 32px; margin-inline-start: 0; color: var(--hin-ink-2); }
+:root[data-hin-jobs] .hin-footer__nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 24px; }
+@media (min-width: 1024px) {
+  :root[data-hin-jobs] .hin-footer__top { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 3fr); align-items: start; }
+  :root[data-hin-jobs] .hin-footer__brand { grid-column: 1; }
+  :root[data-hin-jobs] .hin-footer__contact { grid-column: 1; }
+  :root[data-hin-jobs] .hin-footer__nav { grid-column: 2; grid-row: 1 / span 2; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(3, auto); grid-auto-flow: column; gap: 8px 32px; }
+}
+
 /* ---- results of the listings plugin's search, as job rows with a filter rail ----
    The plugin prints a form, a count, an alert block, results and a pager; the theme cannot wrap them, so the
    rail is a grid column and the cards are grid rows. Filters are plain selects in a GET form: no script. */
