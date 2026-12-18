@@ -45,6 +45,7 @@ page keeps rendering.
 | Footer quote (`footer_quote`) | text | empty | The italic line in the footer; empty uses the site tagline. |
 | Home page sections (`home_sections`) | on/off | off | Prints the blocks of the home page built in the editor below the post grid. |
 | Address of the post archive (`archive_url`) | text | `/blog` | Where "Latest" points. |
+| Show “Powered by Hatamoto CMS” (`show_credit`) | boolean | `true` | the link to hatamoto.dev after the copyright in the footer |
 
 Colours, fonts and corners follow **Theme > Colours and fonts**. The stock forest primary turns lime in dark mode; any other primary you pick is lightened for dark.
 

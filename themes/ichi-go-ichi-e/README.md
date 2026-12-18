@@ -34,6 +34,7 @@ page keeps rendering.
 | Currency symbol | `£` | printed before every price; set it to the currency chosen in the cart |
 | Shop line | empty | the line above the header, parts separated by ` · `, for example `Free UK delivery over £50 · Collect in shop`. Phones show the first part. Empty: opening hours and street from the site settings |
 | Delivery note on product pages | empty | a short line about posting, collecting and returns, shown under "Delivery and returns" on every product page. Empty hides it |
+| Show “Powered by Hatamoto CMS” | on | the link to hatamoto.dev after the copyright in the footer |
 
 Colours, fonts and corners follow **Theme > Colours and fonts**; the accent is the primary colour.
 

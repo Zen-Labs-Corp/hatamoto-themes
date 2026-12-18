@@ -364,3 +364,7 @@ main:has(> .uk-news) + .uk-footer { margin-block-start: 0; }
 @media (max-width: 799px) { .uk-nf { grid-template-columns: 1fr; gap: 16px; padding-block: 40px; } }
 /* Builder logo strip: let the static track shrink and wrap instead of being clipped on narrow screens. */
 .hm-logo-strip--static .hm-logo-strip__track { flex: 1 1 0; min-inline-size: 0; }
+
+/* "Powered by Hatamoto CMS" footer link (setting show_credit) */
+.uk-credit { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.uk-credit:hover, .uk-credit:focus-visible { color: inherit; text-decoration-thickness: 2px; }

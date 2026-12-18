@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.0
+
+- The footer shows a “Powered by Hatamoto CMS” link to hatamoto.dev after the copyright.
+  Turn it off in the theme settings (`show_credit`, on by default).
+  A builder footer part replaces the theme footer, so the link is absent on a site that uses one.
+
 ## 0.1.4
 
 - A tab bar that is wider than the page fades at the edge where more tabs wait, and the fade follows the scroll.

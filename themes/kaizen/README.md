@@ -29,6 +29,7 @@ page keeps rendering.
 | Show the latest entry card | on | the large card above the index on the first page of the home page |
 | Show the footer status strip | on | the strip with status, local time, viewport and entry count |
 | Show the large footer wordmark | on | the outlined site name at the bottom of the footer |
+| Show “Powered by Hatamoto CMS” | on | the link to hatamoto.dev after the copyright in the footer |
 
 Colours, fonts and corners follow **Theme > Colours and fonts**.
 

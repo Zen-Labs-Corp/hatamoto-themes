@@ -11,6 +11,6 @@
 {{end}}<nav class="hg-footer__col" aria-label="Follow"><h2 class="hg-label">Follow</h2><a href="/feed.xml">RSS</a>{{range .Site.SocialLinks}}<a href="{{cta .URL}}" target="_blank" rel="noopener noreferrer">{{.Label}}</a>{{end}}</nav>
 </div>
 <p class="hg-footer__big" aria-hidden="true">{{.Site.Name}}</p>
-<p class="hg-footer__bottom"><span>&copy; {{year}} {{.Site.Name}}</span><span>Theme: hanagasumi</span></p>
+<p class="hg-footer__bottom"><span>&copy; {{year}} {{.Site.Name}}{{if ne (printf "%v" $.Settings.show_credit) "false"}} &middot; <a class="hg-credit" href="https://hatamoto.dev">Powered by Hatamoto CMS</a>{{end}}</span><span>Theme: hanagasumi</span></p>
 </div>
 </footer>{{end}}

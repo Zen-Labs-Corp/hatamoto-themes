@@ -15,6 +15,6 @@
 </div>
 </div>
 {{template "ng-still" dict "Class" "ng-footer__sea"}}
-<p class="ng-footer__legal">&copy; {{year}} {{.Site.Name}}</p>
+<p class="ng-footer__legal">&copy; {{year}} {{.Site.Name}}{{if ne (printf "%v" $.Settings.show_credit) "false"}} &middot; <a class="ng-credit" href="https://hatamoto.dev">Powered by Hatamoto CMS</a>{{end}}</p>
 </div>
 </footer>{{end}}

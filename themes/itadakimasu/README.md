@@ -44,6 +44,7 @@ the page paints.
 | Service line | empty | a short line under the header, such as today's service or a closure |
 | Sold-out items | `strike` | `strike` crosses sold-out items through and says so in words, `hide` removes them |
 | Visit page path | `/visit` | the page that also prints hours, address and directions |
+| Show “Powered by Hatamoto CMS” | on | the link to hatamoto.dev after the copyright in the footer |
 
 Colours, fonts and corners follow **Theme > Colours and fonts**; a primary colour set
 there wins over the palette.

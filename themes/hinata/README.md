@@ -32,6 +32,7 @@ page keeps rendering.
 | Currency symbol | `£` | printed before every price |
 | Enquiry form slug | `listing-enquiry` | the form the enquiry block asks the site to show |
 | Search results page | `/properties` | where the search hero submits; a car search card falls back to `/used-cars` while this still holds `/properties` |
+| Show “Powered by Hatamoto CMS” | on | the link to hatamoto.dev after the copyright in the footer |
 
 Colours, fonts and corners follow **Theme > Colours and fonts**. In dark mode the accent
 lightens so text on it keeps its contrast.

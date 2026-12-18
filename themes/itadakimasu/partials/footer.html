@@ -14,7 +14,7 @@
 <ul>{{range .Children}}<li>{{template "nav-link" dict "Item" . "Path" $.Path}}</li>{{end}}</ul></div>
 {{end}}{{end}}</nav>
 {{end}}<div class="ita-footer__legal">
-<p>&copy; {{year}} {{.Site.Name}}</p>
+<p>&copy; {{year}} {{.Site.Name}}{{if ne (printf "%v" $.Settings.show_credit) "false"}} &middot; <a class="ita-credit" href="https://hatamoto.dev">Powered by Hatamoto CMS</a>{{end}}</p>
 {{if .Site.SocialLinks}}<ul class="ita-social">{{range .Site.SocialLinks}}<li><a href="{{cta .URL}}" target="_blank" rel="noopener noreferrer">{{.Label}}</a></li>{{end}}</ul>
 {{end}}</div>
 </div>

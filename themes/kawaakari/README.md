@@ -54,6 +54,7 @@ entity pages) come from the built-in theme, so every page keeps rendering.
 | Edit link base | empty | joined with each page's source path to show "Edit this page"; empty hides it |
 | Copy page and AI menu | on | the Copy page menu and the "Use with AI" block in the rail |
 | Ctrl K and / open search | on | the keyboard shortcuts and the `Ctrl K` hint in the search fields |
+| Show “Powered by Hatamoto CMS” | on | the link to hatamoto.dev after the copyright in the footer |
 
 The header and footer show the logo set in **Settings > General** (a wide wordmark works, it is drawn 24 px
 high) and keep the site name for screen readers only: when a logo is set it replaces the visible name,

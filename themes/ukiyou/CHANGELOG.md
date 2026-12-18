@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.0
+
+- The footer shows a “Powered by Hatamoto CMS” link to hatamoto.dev after the copyright. It replaces the old "Built with Hatamoto" link, which had no setting.
+  Turn it off in the theme settings (`show_credit`, on by default).
+  A builder footer part replaces the theme footer, so the link is absent on a site that uses one.
+
 ## 0.2.0
 
 - Comments: when the owner turns comments on, posts and pages show the comment form and the thread

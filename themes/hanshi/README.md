@@ -64,6 +64,7 @@ working.
 | Post index sidebar | on | shown when a post has two or more headings |
 | Newsletter address | empty | adds an Email link and a Subscribe button |
 | Let visitors try the presets | off | a small Theme panel for demo sites |
+| Show “Powered by Hatamoto CMS” | on | the link to hatamoto.dev after the copyright in the footer |
 
 ## Notes
 

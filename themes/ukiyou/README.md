@@ -46,6 +46,7 @@ page keeps rendering.
 | Subscribe link (`subscribe_url`) | URL | empty | Where the Subscribe button and band lead. Both stay hidden while this is empty. |
 | Subscribe headline (`subscribe_headline`) | text | `New stories, twice a month. Nothing else.` | Headline of the subscribe band on the home page. |
 | Accent (`accent`) | `saffron`, `brick`, `teal` | `saffron` | The colour of rules, bars, numerals and the Subscribe button. |
+| Show “Powered by Hatamoto CMS” (`show_credit`) | boolean | `true` | the link to hatamoto.dev after the copyright in the footer |
 
 ## Colours and fonts
 

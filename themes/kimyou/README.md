@@ -41,6 +41,7 @@ page keeps rendering.
 | Show the shelf (`show_shelf`) | on/off | on | The shelf of categories on the home page. |
 | Books category (`books_category`) | category slug | `books` | The category shown in "On books". Empty, or a slug that does not exist, hides the section. |
 | Ornaments (`ornaments`) | `full`, `quiet` | `full` | `quiet` drops the drop cap, section signs, fleurons, roman numerals and "Chapter" labels, and sets titles upright. |
+| Show “Powered by Hatamoto CMS” (`show_credit`) | boolean | `true` | the link to hatamoto.dev after the copyright in the footer |
 
 Colours, fonts and corners follow **Theme > Colours and fonts**. The paper, shelf and cloth tones are the theme's own, set for contrast on the default palette.
 

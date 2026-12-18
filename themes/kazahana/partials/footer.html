@@ -1,5 +1,5 @@
 {{define "footer"}}<footer class="kz-footer"><div class="kz-wrap kz-footer__in">
-<p class="kz-footer__copy">&copy; {{year}} {{.Site.Name}}</p>
+<p class="kz-footer__copy">&copy; {{year}} {{.Site.Name}}{{if ne (printf "%v" $.Settings.show_credit) "false"}} &middot; <a class="kz-credit" href="https://hatamoto.dev">Powered by Hatamoto CMS</a>{{end}}</p>
 {{if or .Site.FooterNav .Settings.members_links}}<nav class="kz-footer__links" aria-label="Footer"><ul>{{range .Site.FooterNav}}<li>{{template "nav-link" dict "Item" . "Path" $.Path}}</li>{{range .Children}}<li>{{template "nav-link" dict "Item" . "Path" $.Path}}</li>{{end}}
 {{end}}{{if .Settings.members_links}}<li><a href="/signin">Sign in</a></li>
 <li><a href="/account">Account</a></li>

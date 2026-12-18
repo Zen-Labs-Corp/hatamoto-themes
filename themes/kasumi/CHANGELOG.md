@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.0
+
+- The footer shows a “Powered by Hatamoto CMS” link to hatamoto.dev after the copyright.
+  Turn it off in the theme settings (`show_credit`, on by default).
+  A builder footer part replaces the theme footer, so the link is absent on a site that uses one.
+
 ## 0.1.1
 
 - Booking: on the pay step each pass or membership option shows its radio on the same line as its name, in normal case; the terms checkbox too.

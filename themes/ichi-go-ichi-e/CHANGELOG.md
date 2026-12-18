@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.0
+
+- The footer shows a “Powered by Hatamoto CMS” link to hatamoto.dev after the copyright.
+  Turn it off in the theme settings (`show_credit`, on by default).
+  A builder footer part replaces the theme footer, so the link is absent on a site that uses one.
+
 ## 0.2.0
 
 - New look: Libre Caslon Display and Text with Instrument Sans (replacing the old fonts), warm paper with one brown accent, square corners, no shadows.

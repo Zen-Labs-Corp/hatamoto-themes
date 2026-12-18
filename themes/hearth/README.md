@@ -34,6 +34,7 @@ page keeps rendering.
 | Footer grain | on | a fine film grain over the footer band |
 | House outline on the hero | on | a thin house outline across the split hero on wide screens |
 | Footer email | empty | an email address next to the phone number in the footer |
+| Show “Powered by Hatamoto CMS” | on | the link to hatamoto.dev after the copyright in the footer |
 
 Colours, fonts and corners follow **Theme > Colours and fonts**.
 

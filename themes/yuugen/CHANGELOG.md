@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.0
+
+- The footer shows a “Powered by Hatamoto CMS” link to hatamoto.dev after the copyright.
+  Turn it off in the theme settings (`show_credit`, on by default).
+  A builder footer part replaces the theme footer, so the link is absent on a site that uses one.
+
 ## 0.1.1
 
 - Room cards and the room page show the room's price from the stay-booking plugin (its `room_from_price` section), styled as "from EUR 139 a night"; nothing shows without the plugin. The theme-own `from_price` room attribute is no longer read.
