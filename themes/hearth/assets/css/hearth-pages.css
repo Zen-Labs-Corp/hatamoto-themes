@@ -128,3 +128,76 @@
   .ht-body .ht-post--feature .ht-post__body { justify-content: center; padding: var(--s8) var(--s8) var(--s10); }
   .ht-body .ht-post--feature .ht-post__title { font-size: var(--ht-h4); line-height: 1.29; }
 }
+
+/* ---- single post: header, TOC aside, prose, share, author, more posts ---- */
+.ht-body .ht-posthead { padding-block: var(--s10); }
+.ht-body .ht-posthead__in { grid-column: 1 / -1; display: flex; flex-direction: column; align-items: flex-start; gap: var(--s5); }
+.ht-body .ht-posthead .ht-crumbs ol { margin-bottom: 0; }
+.ht-body .ht-tag--link { align-self: flex-start; color: var(--ht-ink-2); text-decoration: none; }
+.ht-body .ht-tag--link:hover { background: var(--ht-layer-hover); color: var(--ht-ink); }
+.ht-body .ht-posthead__title { max-width: 22ch; margin: 0; font-size: clamp(2.625rem, 4vw, 3.75rem); font-weight: 300; line-height: 1.12; letter-spacing: -.01em; }
+.ht-body .ht-byline { display: flex; align-items: center; gap: var(--s4); margin-top: var(--s3); font-size: var(--ht-body-1); }
+.ht-body .ht-byline__av { display: block; inline-size: 40px; block-size: 40px; border-radius: 0; object-fit: cover; }
+.ht-body .ht-byline__av--init { display: flex; align-items: center; justify-content: center; background: var(--ht-ink); color: var(--ht-bg); font-weight: 600; text-transform: uppercase; }
+.ht-body .ht-byline__name { font-weight: 600; }
+.ht-body .ht-byline__name a { color: var(--ht-ink); text-decoration: none; }
+.ht-body .ht-byline__meta { display: flex; gap: var(--s4); color: var(--ht-ink-2); }
+.ht-body .ht-postbody { padding-block: var(--s10) var(--ht-section); row-gap: var(--s7); }
+.ht-body .ht-postbody__aside, .ht-body .ht-postbody__main { grid-column: 1 / -1; min-width: 0; }
+.ht-body .ht-toc { display: flex; flex-direction: column; font-size: var(--ht-body-1); }
+.ht-body .ht-toc__label { margin-bottom: var(--s4); font: 400 var(--ht-label)/1rem var(--ht-mono); letter-spacing: .32px; color: var(--ht-ink-2); }
+.ht-body .ht-toc a { padding: var(--s3) 0 var(--s3) var(--s4); border-left: 2px solid var(--ht-line); color: var(--ht-ink-2); text-decoration: none; }
+.ht-body .ht-toc a:hover { color: var(--ht-ink); border-left-color: var(--ht-ink-2); }
+.ht-body .ht-toc a:focus-visible { outline: 2px solid var(--ht-focus); outline-offset: -2px; }
+.ht-body .ht-toc .ht-toc__sub { padding-left: var(--s7); }
+@media (min-width: 1056px) {
+  .ht-body .ht-postbody__aside { grid-column: 1 / 5; }
+  .ht-body .ht-postbody__aside .ht-toc { position: sticky; top: 72px; }
+  .ht-body .ht-postbody__main { grid-column: 5 / 14; }
+}
+/* prose */
+.ht-body .ht-prose { max-width: none; color: var(--ht-ink); font-size: var(--ht-body-2); line-height: 1.6; }
+.ht-body .ht-prose > :first-child { margin-top: 0; }
+.ht-body .ht-prose p { margin: 0 0 var(--s6); }
+.ht-body .ht-prose h2 { margin: var(--s10) 0 var(--s5); scroll-margin-top: 72px; font-size: var(--ht-h5); font-weight: 300; line-height: 1.25; }
+.ht-body .ht-prose h3 { margin: var(--s8) 0 var(--s4); scroll-margin-top: 72px; font-size: var(--ht-h3); }
+.ht-body .ht-prose a { color: var(--ht-link); text-decoration: underline; text-underline-offset: 2px; }
+.ht-body .ht-prose ul, .ht-body .ht-prose ol { margin: 0 0 var(--s6); padding-left: var(--s6); }
+.ht-body .ht-prose li { margin-bottom: var(--s3); }
+.ht-body .ht-prose blockquote { margin: var(--s8) 0; padding: 0 0 0 var(--s6); border: 0; border-left: 4px solid var(--ht-accent); color: var(--ht-ink); font-size: var(--ht-h4); font-weight: 300; line-height: 1.29; }
+.ht-body .ht-prose blockquote p { margin: 0; }
+.ht-body .ht-prose blockquote p + p, .ht-body .ht-prose blockquote cite { display: block; margin-top: var(--s4); font: 400 var(--ht-label)/1rem var(--ht-mono); letter-spacing: .32px; font-style: normal; color: var(--ht-ink-2); }
+.ht-body .ht-prose blockquote p + p em { font-style: normal; }
+.ht-body .ht-prose figure { margin: var(--s8) 0; }
+.ht-body .ht-prose figure:has(img + img) { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: var(--s5); }
+.ht-body .ht-prose figure:has(img + img) figcaption { grid-column: 1 / -1; }
+.ht-body .ht-prose figure:has(img + img) img { height: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.ht-body .ht-prose img { display: block; width: 100%; height: auto; border-radius: 0; }
+.ht-body .ht-prose figcaption { margin-top: var(--s3); font: 400 var(--ht-label)/1rem var(--ht-mono); letter-spacing: .32px; color: var(--ht-ink-2); }
+.ht-body .ht-prose p:has(> strong:first-child) { margin-block: var(--s8); padding: var(--s5); border-left: 3px solid var(--ht-accent); background: var(--ht-layer); font-size: var(--ht-body-1); }
+.ht-body .ht-prose code { padding: 0 var(--s2); background: var(--ht-layer); border-radius: 0; font-family: var(--ht-mono); font-size: .875em; }
+.ht-body .ht-prose pre { overflow-x: auto; margin: 0 0 var(--s6); padding: var(--s5); background: var(--ht-layer); border-radius: 0; font-size: .875rem; }
+.ht-body .ht-prose pre code { padding: 0; background: none; }
+.ht-body .ht-prose table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; font-size: var(--ht-body-1); }
+.ht-body .ht-prose th, .ht-body .ht-prose td { padding: var(--s3) var(--s5); border-bottom: 1px solid var(--ht-line); text-align: left; }
+.ht-body .ht-prose thead th { background: var(--ht-layer); font-weight: 600; }
+/* share, tags, author, more posts */
+.ht-body .ht-share { display: flex; align-items: center; gap: var(--s3); margin-top: var(--s9); padding-top: var(--s5); border-top: 1px solid var(--ht-line); }
+.ht-body .ht-share__label { margin-right: var(--s3); font: 400 var(--ht-label)/1rem var(--ht-mono); letter-spacing: .32px; color: var(--ht-ink-2); }
+.ht-body .ht-share a { display: flex; align-items: center; justify-content: center; inline-size: 48px; block-size: 48px; border: 1px solid var(--ht-line-strong); color: var(--ht-ink); }
+.ht-body .ht-share a:hover { background: var(--ht-layer-hover); }
+.ht-share svg { inline-size: 20px; block-size: 20px; }
+.ht-body .ht-posttags { margin-top: var(--s6); }
+.ht-body .ht-posttags .hm-chips { display: flex; flex-wrap: wrap; gap: var(--s3); margin: 0; padding: 0; list-style: none; }
+.ht-body .ht-posttags .hm-chip { display: inline-flex; align-items: center; min-height: 2rem; padding: 0 var(--s4); border: 1px solid var(--ht-line-strong); border-radius: 0; background: none; color: var(--ht-ink); font-size: var(--ht-body-1); text-decoration: none; }
+.ht-body .ht-author { display: flex; gap: var(--s5); margin-top: var(--s8); padding: var(--s6) var(--s5); background: var(--ht-layer); }
+.ht-body .ht-author__av { flex: none; inline-size: 64px; block-size: 64px; border-radius: 0; object-fit: cover; }
+.ht-body .ht-author__name { margin: 0; font-size: var(--ht-h3); font-weight: 400; }
+.ht-body .ht-author__role { margin: var(--s2) 0 0; font: 400 var(--ht-label)/1rem var(--ht-mono); letter-spacing: .32px; color: var(--ht-ink-2); }
+.ht-body .ht-author .ht-muted { margin: var(--s3) 0 0; font-size: var(--ht-body-1); }
+.ht-body .ht-author .ht-link-arrow { margin-top: var(--s4); }
+.ht-body .ht-more { margin-top: var(--s10); }
+.ht-body .ht-more__title { margin: 0 0 var(--s6); font-size: var(--ht-h5); font-weight: 300; line-height: 1.25; }
+.ht-body .ht-more .ht-posts { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 672px) { .ht-body .ht-more .ht-posts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.ht-body .ht-postbody .hm-comments { margin-top: var(--s10); }
