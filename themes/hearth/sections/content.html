@@ -12,6 +12,13 @@
     <div class="hm-content__body hm-prose" {{hmf "body"}} data-hm-kind="richtext">{{$c.body}}</div>
   </div>
 </div>
+{{else if $c.eyebrow}}<div class="hm-container hm-content ht-content--lead ht-grid">
+  <header class="ht-c-lead">
+    <p class="ht-eyebrow" {{hmf "eyebrow"}}>{{$c.eyebrow}}</p>
+    {{with $c.headline}}<h2 class="hm-content__headline" {{hmf "headline"}}>{{.}}</h2>{{end}}
+  </header>
+  <div class="hm-content__body hm-prose ht-c-main" {{hmf "body"}} data-hm-kind="richtext">{{$c.body}}</div>
+</div>
 {{else}}<div class="hm-container hm-content">
   {{with $c.headline}}<h2 class="hm-content__headline" {{hmf "headline"}}>{{.}}</h2>{{end}}
   <div class="hm-content__body hm-prose" {{hmf "body"}} data-hm-kind="richtext">{{$c.body}}</div>
