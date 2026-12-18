@@ -25,7 +25,12 @@
 .ht-body .ht-hero .ht-grid { position: relative; row-gap: var(--s7); }
 .ht-body .ht-hero__text { grid-column: 1 / -1; min-width: 0; }
 .ht-body .ht-hero__text .ht-eyebrow { margin: 0; }
-.ht-body .ht-hero__actions { display: flex; flex-wrap: wrap; gap: var(--s5); margin-top: var(--s8); }
+.ht-body .ht-hero__actions { display: flex; flex-direction: column; gap: var(--s5); margin-top: var(--s8); }
+.ht-body .ht-hero__actions .ht-btn { width: 100%; }
+@media (min-width: 672px) {
+  .ht-body .ht-hero__actions { flex-direction: row; flex-wrap: wrap; }
+  .ht-body .ht-hero__actions .ht-btn { width: auto; }
+}
 .ht-body .ht-hero--photo .ht-lede { max-width: 36rem; }
 .ht-body .ht-hero__photo { grid-column: 1 / -1; position: relative; margin-top: var(--s7); }
 .ht-body .ht-hero__caption { display: flex; justify-content: space-between; gap: var(--s5); padding: var(--s4) 0; border-bottom: 1px solid var(--ht-line); font: var(--ht-label)/1rem var(--ht-mono); color: var(--ht-ink-2); }
