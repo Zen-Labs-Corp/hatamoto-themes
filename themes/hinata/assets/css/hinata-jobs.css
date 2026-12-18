@@ -195,6 +195,34 @@
   :root[data-hin-jobs] .lst-search > .lst-form { grid-column: 1; grid-row: 1 / span 20; position: sticky; top: 112px; grid-template-columns: minmax(0, 1fr); }
 }
 
+/* ---- search facets, filter pills and the Featured tag ----
+   A filter with a value is drawn filled. At >= 1024 the form is a facet rail (one group per filter, no box). On phones
+   each filter is a pill holding its label and select; the pills wrap, because the plugin prints the filters, the search
+   box and the button as siblings and CSS cannot split them into a scrolling row. */
+:root[data-hin-jobs] .lst-form .lst-filter select:has(option:checked:not([value=""])) { border-color: var(--hin-ink); background: var(--hin-ink); color: var(--hin-paper); }
+:root[data-hin-jobs] .lst-form select option { background: var(--hin-paper); color: var(--hin-ink); }
+:root[data-hin-jobs] .lst-search .lst-card-placed { grid-template-areas: "flag flag" "name status" "place place" "price price"; }
+:root[data-hin-jobs] .lst-search .lst-card-placed .lst-placed { display: none; }
+/* decorative: the group label above the results already says Featured */
+:root[data-hin-jobs] .lst-search .lst-card-placed::after { content: "Featured"; content: "Featured" / ""; grid-area: flag; justify-self: start; padding: 2px 8px; border: 1px solid var(--hin-ink); border-radius: var(--hin-radius); color: var(--hin-ink); font: 600 12px/1.4 var(--hin-font); }
+@media (max-width: 719px) {
+  :root[data-hin-jobs] .lst-form { display: flex; flex-wrap: wrap; gap: 8px; }
+  :root[data-hin-jobs] .lst-form > .lst-q, :root[data-hin-jobs] .lst-form > .lst-sort, :root[data-hin-jobs] .lst-form > button { flex: 1 1 100%; }
+  :root[data-hin-jobs] .lst-form > .lst-filter { display: inline-flex; align-items: center; gap: 6px; padding-inline-start: 14px; border: 1px solid var(--hin-muted); border-radius: 999px; background: var(--hin-paper); font: 600 13px/1.3 var(--hin-font); }
+  :root[data-hin-jobs] .lst-form > .lst-filter select { width: auto; max-width: 12rem; padding-inline: 4px 12px; border: 0; background: transparent; }
+  :root[data-hin-jobs] .lst-form > .lst-filter:has(option:checked:not([value=""])) { border-color: var(--hin-ink); background: var(--hin-ink); color: var(--hin-paper); }
+  :root[data-hin-jobs] .lst-form .lst-filter select:has(option:checked:not([value=""])) { background: transparent; color: var(--hin-paper); }
+}
+@media (min-width: 720px) {
+  :root[data-hin-jobs] .lst-search .lst-card-placed { grid-template-areas: "flag flag flag" "name price status" "place price status"; }
+}
+@media (min-width: 1024px) {
+  :root[data-hin-jobs] .lst-search > .lst-form { gap: 0; padding: 0; border: 0; background: transparent; }
+  :root[data-hin-jobs] .lst-form > label:not(.lst-q) { gap: 8px; padding-block: 14px; border-top: 1px solid var(--hin-rule); color: var(--hin-muted); font: 600 12.5px/1.3 var(--hin-font); letter-spacing: .08em; text-transform: uppercase; }
+  :root[data-hin-jobs] .lst-form > .lst-q { padding-block: 0 14px; color: var(--hin-muted); font: 600 12.5px/1.3 var(--hin-font); letter-spacing: .08em; text-transform: uppercase; }
+  :root[data-hin-jobs] .lst-form > button[type="submit"] { width: 100%; margin-block-start: 14px; }
+}
+
 /* ---- employer flows and alerts in the jobs density ----
    Sign-in, account, pager and the plain form look come from hinata-place.css (shared with place sites).
    Here: tables of jobs and applications, the stage control, package cards, the job form, alert rows.
