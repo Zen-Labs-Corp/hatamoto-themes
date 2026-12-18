@@ -1,0 +1,83 @@
+/* Hearth pages: prose, the about and contact pages, and the core page
+   sections we do not override (content, team, contact_info, contact_form).
+   CSS only, on core markup. Every rule is prefixed .ht-body so it wins over
+   the core section sheets, which load after this file. */
+
+/* ---- content: essay (aside note + large light paragraphs) and stack ---- */
+.ht-body .hm-content { max-width: var(--ht-max); }
+.ht-body .hm-content--essay { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s6) var(--ht-gutter); align-items: start; }
+.ht-body .hm-content--essay .hm-content__aside { display: block; position: static; }
+.ht-body .hm-content__aside-text { margin: 0; font: 400 var(--ht-label)/1.5rem var(--ht-mono); letter-spacing: .32px; color: var(--ht-ink-2); white-space: pre-line; }
+.ht-body .hm-content__eyebrow { margin: 0 0 var(--s4); font: 400 var(--ht-label)/1rem var(--ht-mono); letter-spacing: .32px; text-transform: none; color: var(--ht-ink-2); }
+.ht-body .hm-content__headline { margin: 0 0 var(--s5); font-size: var(--ht-h5); font-weight: 300; line-height: 1.25; }
+.ht-body .hm-content--essay .hm-prose { font-size: var(--ht-h4); font-weight: 300; line-height: 1.4; color: var(--ht-ink); }
+.ht-body .hm-content--essay .hm-prose p { margin: 0 0 var(--s6); }
+.ht-body .hm-content--essay .hm-prose h3 { margin: var(--s8) 0 var(--s4); font-size: var(--ht-h3); }
+.ht-body .hm-content--essay .hm-prose code { background: var(--ht-layer); border-radius: 0; }
+.ht-body .hm-content:not(.hm-content--essay) .hm-content__body { max-width: 44rem; }
+@media (min-width: 1056px) {
+  .ht-body .hm-content--essay { grid-template-columns: repeat(16, minmax(0, 1fr)); }
+  .ht-body .hm-content--essay .hm-content__aside { grid-column: 1 / 5; }
+  .ht-body .hm-content--essay .hm-content__main { grid-column: 5 / 14; }
+}
+
+/* ---- team: 3 columns, 4:5 photos ---- */
+.ht-body .hm-team { max-width: var(--ht-max); }
+.ht-body .hm-team__header { max-width: none; margin: 0 0 var(--s8); }
+.ht-body .hm-team__subheading { order: -1; margin: 0 0 var(--s4); font: 400 var(--ht-label)/1rem var(--ht-mono); letter-spacing: .32px; color: var(--ht-ink-2); }
+.ht-body .hm-team__subheading::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 8px; background: var(--ht-accent); }
+.ht-body .hm-team__header { display: flex; flex-direction: column; }
+.ht-body .hm-team__heading { margin: 0; font-size: var(--ht-h5); font-weight: 300; line-height: 1.25; }
+.ht-body .hm-team__list { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s8) var(--ht-gutter); margin: 0; padding: 0; list-style: none; }
+.ht-body .hm-team .hm-team__member { display: flex; flex-direction: column; gap: var(--s3); margin: 0; padding: 0; border: 0; border-radius: 0; box-shadow: none; background: none; text-align: left; }
+.ht-body .hm-team__photo { display: block; width: 100%; aspect-ratio: 4 / 5; margin: 0 0 var(--s3); border-radius: 0; object-fit: cover; background: var(--ht-layer); }
+[data-ht-photo="mono"] .ht-body .hm-team__photo { filter: grayscale(1) contrast(1.04); transition: filter var(--ht-mod) var(--ht-ease); }
+[data-ht-photo="mono"] .ht-body .hm-team__member:hover .hm-team__photo { filter: none; }
+.ht-body .hm-team__name { margin: 0; font-size: var(--ht-h3); }
+.ht-body .hm-team__title { margin: 0; font: 400 var(--ht-label)/1rem var(--ht-mono); letter-spacing: .32px; color: var(--ht-ink-2); }
+.ht-body .hm-team__bio { margin: var(--s3) 0 0; color: var(--ht-ink-2); font-size: var(--ht-body-1); }
+.ht-body .hm-team__social { display: flex; gap: var(--s5); margin: var(--s3) 0 0; padding: 0; list-style: none; }
+.ht-body .hm-team__social a { color: var(--ht-link); }
+@media (min-width: 672px) { .ht-body .hm-team__list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1056px) {
+  .ht-body .hm-team { display: grid; grid-template-columns: repeat(16, minmax(0, 1fr)); column-gap: var(--ht-gutter); row-gap: var(--s7); }
+  .ht-body .hm-team__header { grid-column: 1 / 5; margin: 0; }
+  .ht-body .hm-team__list { grid-column: 5 / -1; }
+}
+@media (min-width: 672px) { .ht-body .hm-team--cols-2 .hm-team__list { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ht-body .hm-team--cols-4 .hm-team__list { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+/* ---- contact_info: layer card with a hairline list ---- */
+.ht-body .hm-contact-info { max-width: var(--ht-max); }
+.ht-body .hm-contact-info__heading { margin: 0 0 var(--s5); font: 400 var(--ht-label)/1rem var(--ht-mono); letter-spacing: .32px; color: var(--ht-ink-2); }
+.ht-body .hm-contact-info__heading::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 8px; background: var(--ht-accent); }
+.ht-body .hm-contact-info__body { display: flex; flex-direction: column; gap: 0; padding: var(--s3) var(--s5); background: var(--ht-layer); border: 0; border-radius: 0; font-size: var(--ht-body-1); }
+.ht-body .hm-contact-info__body > * { margin: 0; padding: var(--s4) 0; border-top: 1px solid var(--ht-line-strong); font-style: normal; }
+.ht-body .hm-contact-info__body > :first-child { border-top: 0; }
+.ht-body .hm-contact-info__address { display: flex; flex-direction: column; }
+.ht-body .hm-contact-info__channels { display: flex; flex-direction: column; gap: var(--s3); list-style: none; padding-inline: 0; }
+.ht-body .hm-contact-info__channels a, .ht-body .hm-contact-info__map-link a { color: var(--ht-link); }
+.ht-body .hm-contact-info__hours { display: flex; flex-direction: column; gap: var(--s3); }
+.ht-body .hm-contact-info__hours-row { display: flex; justify-content: space-between; gap: var(--s5); }
+.ht-body .hm-contact-info__hours dt { font-weight: 600; }
+.ht-body .hm-contact-info__hours dd { margin: 0; color: var(--ht-ink-2); }
+.ht-body .hm-contact-info__map { padding: 0; border-top: 0; }
+.ht-body .hm-contact-info__map iframe { display: block; width: 100%; border: 0; }
+.ht-body .hm-contact-info--inline .hm-contact-info__body { flex-direction: row; flex-wrap: wrap; gap: var(--s3) var(--s8); }
+.ht-body .hm-contact-info--inline .hm-contact-info__body > * { border-top: 0; }
+@media (min-width: 1056px) {
+  .ht-body .hm-contact-info--card, .ht-body .hm-contact-info--stacked { display: grid; grid-template-columns: repeat(16, minmax(0, 1fr)); column-gap: var(--ht-gutter); }
+  .ht-body .hm-contact-info--card > *, .ht-body .hm-contact-info--stacked > * { grid-column: 1 / 7; }
+}
+
+/* ---- contact_form: intro and Carbon notifications ---- */
+.ht-body .hm-contact-form { max-width: 46rem; margin-inline: auto; }
+@media (min-width: 1056px) { .ht-body .hm-contact-form { max-width: var(--ht-max); } .ht-body .hm-contact-form > * { max-width: 46rem; } }
+.ht-body .hm-contact-form__heading { margin: 0 0 var(--s4); font-size: var(--ht-h5); font-weight: 300; line-height: 1.25; }
+.ht-body .hm-contact-form__subheading { margin: 0 0 var(--s6); color: var(--ht-ink-2); }
+.ht-body .hm-form__success, .ht-body .hm-form__error { margin: 0 0 var(--s5); padding: var(--s4) var(--s5); border-left: 3px solid var(--ht-accent); background: var(--ht-layer); color: var(--ht-ink); font-size: var(--ht-body-1); }
+.ht-body .hm-form__success { border-left-color: var(--ht-success, #24a148); }
+.ht-body .hm-form__error { border-left-color: var(--ht-danger, #da1e28); }
+
+/* ---- generic rhythm: one gap between neighbouring sections, page headers sit flush ---- */
+.ht-body .hm-section:has(.ht-hero--header, .ht-hero--glance) { padding-block: 0; }
+.ht-body .hm-section:not(:has(.ht-hero)) + .hm-section:is(.hm-section--content, .hm-section--team, .hm-section--contact_info, .hm-section--contact_form, .hm-section--card_columns, .hm-section--pricing) { padding-top: 0; }
