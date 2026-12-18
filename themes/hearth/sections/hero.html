@@ -22,7 +22,7 @@
   </aside>{{end}}
   {{if $img}}<div class="ht-hero__photo">
     <div class="ht-ratio ht-ratio--21x8"><img class="ht-ph" src="{{$img}}" alt="{{$c.imageAlt}}" loading="eager" decoding="async"></div>
-    {{if eq $mode "photo"}}{{with $c.panel}}{{if or .title .code}}{{$link := dict}}{{if gt (len $c.ctas) 2}}{{$link = index $c.ctas 2}}{{end}}
+    {{if eq $mode "photo"}}{{with $c.panel}}{{if or .title .code}}{{$link := dict}}{{with $c.ctas}}{{if gt (len .) 2}}{{$link = index . 2}}{{end}}{{end}}
     {{if $link.url}}<a class="ht-hero-card" href="{{cta $link.url}}">{{template "ht-hero-card-body" (dict "p" . "l" $link)}}</a>{{else}}<div class="ht-hero-card">{{template "ht-hero-card-body" (dict "p" . "l" $link)}}</div>{{end}}
     {{end}}{{end}}
     {{with $c.stripItems}}<div class="ht-hero__caption">{{range $i, $t := .}}<span {{hmf "stripItems" $i}}>{{$t}}</span>{{end}}</div>{{end}}{{end}}
