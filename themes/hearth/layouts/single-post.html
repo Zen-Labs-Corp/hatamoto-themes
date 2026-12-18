@@ -26,7 +26,7 @@
 {{with call .Related 2}}<nav class="ht-more" aria-label="More posts"><h2 class="ht-more__title">More posts</h2><div class="ht-posts">{{range .}}{{template "ht-post-tile" .}}{{end}}</div></nav>{{end}}
 {{with .Comments}}<section class="hm-container hm-comments" id="hm-comments" aria-labelledby="hm-comments-h"><h2 id="hm-comments-h" class="hm-comments__title">{{t $ "comments_title"}}</h2>
 <link rel="stylesheet" href="/theme/assets/comments.css">
-{{template "comments/form" $}}{{template "comments/list" $}}</section>
+{{template "comments/list" $}}{{template "comments/form" $}}</section>
 {{end}}
 </div>
 </div>
