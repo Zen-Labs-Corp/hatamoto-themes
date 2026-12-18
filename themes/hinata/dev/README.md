@@ -79,26 +79,31 @@ The job rows, the job page, company pages, the apply form and the employer block
 `jobs-fixture.html`; `shoot-jobs.mjs` swaps it into the seed pages.
 
 - `jobs-seed.mjs`: writes `build/dev/hinata-jobs-seed.json` from `site-types/jobs/seed.json` (home hero
-  replaced by the jobs `search_hero`, a featured jobs section, cobalt accent, plain pages `jobs`,
-  `post-a-job`, `employers`, `job-alerts` and `candidate-privacy`, Listing archive URL `/jobs`).
+  replaced by the jobs `search_hero`, a featured jobs section, cobalt accent, the kit's header and footer
+  menus as `url` items, pages `jobs`, `post-a-job`, `employers`, `job-alerts` and `candidate-privacy`, Listing
+  archive URL `/jobs`). `jobs` and `employers` are builder pages that start with a listings-style block, as in the
+  kit, so they check the page-name h1).
   `--forced` writes `build/dev/hinata-jobs-forced-seed.json`: the realty dev seed with Listing layout
   set to Job, a smoke test of the job templates on listings with no job fields.
 - `jobs-fixture.html`: the markup the listings plugin and core print (invented content): `search`,
-  `dash` (entries, applications, stages), `submit`, `plans`, `alerts`, `apply` and `apply-error` (the
+  `dash` (entries, applications, stages), `submit`, `plans`, `credits` (the kit's packages), `alerts`,
+  `alerts-signup`, `apply` and `apply-error` (the
   `listing-enquiry` form with its CV field, hint and error summary). Re-copy it whenever that markup changes.
 - `shoot-jobs.mjs`: light and dark shots at 1440 and 390 of every seed page and fixture, plus scripts
   off; fails on console errors, wrong status, overflow, a missing or repeated h1 and a page without
   `data-hin-jobs`. Its `checks` map holds the per-page checks.
 
-On-site Apply needs the page to load the enquiry form; the kit or core provides this. The dev site has no
+On-site Apply needs core v1.5.9 or later, which loads the enquiry form on the job page. The dev site has no
 `listing-enquiry` form, so an on-site job shows the "How to apply" fallback there; link-mode jobs show Apply.
-To see the on-site Apply, insert the kit's `listing-enquiry` form into the dev database, then run
-`shoot-jobs.mjs` with `QS="?v=1"` (a new query string skips the page cache).
+`shoot-jobs.mjs --apply` inserts the kit's `listing-enquiry` form into the dev database (`DATABASE_URL` overrides
+the connection; it needs `psql`), checks the job page at 1440 and 390 (form with a file field, the 180-day notice,
+Apply card or bar), and removes the form again:
 
 ```sh
 node themes/hinata/dev/jobs-seed.mjs
 DEV_SITE_SEED=build/dev/hinata-jobs-seed.json scripts/dev-site.sh jobs themes/hinata --serve
 node themes/hinata/dev/shoot-jobs.mjs http://127.0.0.1:<port> build/shots/hinata-jobs
+node themes/hinata/dev/shoot-jobs.mjs http://127.0.0.1:<port> build/shots/hinata-jobs --apply
 ```
 
 ## Homes search

@@ -2,7 +2,7 @@
 // Usage: node themes/hinata/dev/jobs-seed.mjs [--forced]
 // Then: DEV_SITE_SEED=build/dev/hinata-jobs-seed.json scripts/dev-site.sh jobs themes/hinata --serve
 // The home hero becomes the jobs search_hero, the latest and company lists give way to featured_entries,
-// and plain pages (jobs, post-a-job, employers, job-alerts, candidate-privacy) are added: shoot-jobs.mjs
+// and pages (jobs, post-a-job, employers, job-alerts, candidate-privacy) are added, with the kit menus: shoot-jobs.mjs
 // swaps the plugin and form fixtures (dev/jobs-fixture.html) into them.
 // --forced writes build/dev/hinata-jobs-forced-seed.json instead: the realty dev seed with Listing layout
 // set to Job, a smoke test of the job templates on listings that have no job fields.
@@ -43,9 +43,26 @@ const plain = [
   ['job-alerts', 'Job alerts', 'Manage your job alerts.'],
   ['candidate-privacy', 'How we handle applications', 'Applications go to the company you apply to and are kept for 180 days.'],
 ];
+// /jobs and /employers are builder pages whose first block is not a headline (the kit has only a plugin
+// section there, which prints no h1); featured_entries stands in for it until shoot-jobs.mjs swaps the fixture in
+const builder = new Set(['jobs', 'employers']);
 for (const [slug, name, text] of plain) {
-  if (!s.pages.some((p) => p.slug === slug)) s.pages.push({ slug, name, description: text, content: `<p>${text}</p>` });
+  if (s.pages.some((p) => p.slug === slug)) continue;
+  const page = { slug, name, description: text };
+  if (builder.has(slug)) {
+    page.sections = [{ id: 'list', type: 'featured_entries', content: { heading: name, schema: 'listing', attr: 'featured', limit: 3 } }];
+  } else {
+    page.content = `<p>${text}</p>`;
+  }
+  s.pages.push(page);
 }
+
+// the kit's menus: flat url items, 7 in the header and 9 in the footer
+const links = (items) => items.map(([label, url]) => ({ label, url }));
+s.menus = {
+  header: links([['Jobs', '/jobs'], ['Remote', '/remote-jobs'], ['Companies', '/companies'], ['Job alerts', '/job-alerts'], ['Pricing', '/pricing'], ['Employers', '/employers'], ['Post a job', '/post-a-job']]),
+  footer: links([['About', '/about'], ['Contact', '/contact'], ['Help', '/help'], ['Jobs', '/jobs'], ['Companies', '/companies'], ['Post a job', '/post-a-job'], ['Privacy', '/candidate-privacy'], ['Terms', '/terms'], ['Cookies', '/cookies']]),
+};
 s.shots = [
   ...s.shots,
   ...plain.filter(([slug]) => slug !== 'candidate-privacy').map(([slug]) => ({ name: slug, path: `/${slug}` })),

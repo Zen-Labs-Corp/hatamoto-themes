@@ -1,10 +1,11 @@
-{{/* dot: section dot (.Content, .Settings). One search box for job boards: q (text), GET to the jobs page. No script. */}}
+{{/* dot: section dot (.Content, .Settings). What + where search for job boards, GET to the jobs page. No script. The plugin reads one q, so Where is the workplace filter select (key whereKey, default f2, the kit's workplace filter); its values are the workplace values of the job page. */}}
 {{define "hin-search-hero-jobs"}}{{$c := .Content}}{{$arch := default "/jobs" .Settings.listing_archive_url}}{{if eq $arch "/properties"}}{{$arch = "/jobs"}}{{end}}{{$act := default $arch $c.action}}{{if eq $act "/properties"}}{{$act = $arch}}{{end}}{{$img := ""}}{{with $c.image}}{{$img = imgsrc .}}{{end}}
 <div class="hin-wrap hin-hero hin-hero--jobs{{if $img}} hin-hero--photo{{end}}"><div class="hin-hero__copy">
 <h1 class="hin-hero__h" {{hmf "headline"}}>{{default "Find your next job" $c.headline}}</h1>
 {{with $c.lede}}<p class="hin-lede" {{hmf "lede"}}>{{.}}</p>{{end}}
 <form class="hin-search hin-search--jobs" method="get" action="{{cta $act}}" role="search" aria-label="Search jobs">
-<label class="hin-search__f"><span class="hin-label" {{hmf "qLabel"}}>{{default "What" $c.qLabel}}</span><input type="search" name="q" placeholder="Product designer, researcher" autocomplete="off"></label>
+<label class="hin-search__f"><span class="hin-label" {{hmf "qLabel"}}>{{default "What" $c.qLabel}}</span><input type="search" name="q" placeholder="Job title or company" autocomplete="off"></label>
+<label class="hin-search__f"><span class="hin-label" {{hmf "whereLabel"}}>{{default "Where" $c.whereLabel}}</span><select name="{{default "f2" $c.whereKey}}"><option value="">Anywhere</option><option value="remote">Remote</option><option value="hybrid">Hybrid</option><option value="on_site">On site</option></select></label>
 <button class="hin-btn hin-btn--primary" type="submit">{{default "Search jobs" $c.submitLabel}}</button></form>
 {{with $c.status}}<p class="hin-hero__status">{{.}}</p>{{end}}
 </div>{{with $img}}<div class="hin-hero__ph"><img src="{{.}}" alt="{{$c.imageAlt}}" width="900" height="760"></div>{{end}}</div>{{end}}

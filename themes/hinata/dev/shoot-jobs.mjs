@@ -1,6 +1,9 @@
 // Dev only. Shoots every page of the jobs seed and the jobs fixtures (dev/jobs-fixture.html) inside
 // seed pages, and checks the jobs journeys.
 // Usage: node themes/hinata/dev/shoot-jobs.mjs <base> <outdir> [--only=<regex on the shot id>]
+//        node themes/hinata/dev/shoot-jobs.mjs <base> <outdir> --apply
+// --apply adds the kit's listing-enquiry form to the dev database (DATABASE_URL overrides the connection),
+// checks the job page apply block on core v1.5.9 or later, and removes the form again. It needs psql.
 // Run the site first, from the generated seed (see dev/README.md):
 //   node themes/hinata/dev/jobs-seed.mjs
 //   DEV_SITE_SEED=build/dev/hinata-jobs-seed.json scripts/dev-site.sh jobs themes/hinata --serve
@@ -8,7 +11,8 @@
 // horizontal overflow, a missing or repeated h1 and a page without data-hin-jobs on <html>.
 // `checks` maps a shot id to extra checks; later steps of the jobs work add to it.
 import { createRequire } from 'node:module';
-import { readFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, mkdirSync, existsSync, readdirSync, statSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
 
 const { chromium } = createRequire(new URL('../../../scripts/', import.meta.url))('playwright-core');
 const args = process.argv.slice(2).filter((a) => !a.startsWith('--'));
@@ -37,7 +41,9 @@ const fx = {
   dash: ['/employers', 'main', 'append'],
   submit: ['/post-a-job', 'main', 'append'],
   plans: ['/post-a-job', 'main', 'append'],
+  credits: ['/post-a-job', 'main', 'append'],
   alerts: ['/job-alerts', 'main', 'append'],
+  'alerts-signup': ['/job-alerts', 'main', 'append'],
   apply: [JOB, '.hin-detail__main', 'append'],
   'apply-error': [JOB, '.hin-detail__main', 'append'],
 };
@@ -166,6 +172,21 @@ checks['fx-search'] = async (page, where, w) => {
   if (!r.sel) problems.push(`${where}: a filter select is hidden or under 44 px`);
   if (r.rows < 2) problems.push(`${where}: ${r.rows} result rows`);
   if (w >= 1024 && !(r.fr <= r.cl + 1 && r.ct - r.ft < 400)) problems.push(`${where}: filter rail not left of the rows (form right ${r.fr}, card left ${r.cl})`);
+  // Filters as pills on phones (the pill is the label that wraps the select) and a filled look for a filter with a value.
+  const f = await page.evaluate((phone) => {
+    const drawn = (s) => (phone ? s.closest('label') : s);
+    const filled = document.querySelector('.lst-filter select[name="f2"]');
+    const empty = document.querySelector('.lst-filter select[name="f1"]');
+    return {
+      radii: [...document.querySelectorAll('.lst-filter select')].map((s) => parseFloat(getComputedStyle(drawn(s)).borderTopLeftRadius)),
+      filled: filled && getComputedStyle(drawn(filled)).backgroundColor,
+      empty: empty && getComputedStyle(drawn(empty)).backgroundColor,
+      tag: getComputedStyle(document.querySelector('.lst-card-placed'), '::after').content,
+    };
+  }, w < 720);
+  if (w < 720 && f.radii.some((x) => !(x >= 20))) problems.push(`${where}: a filter is not a pill (radii ${f.radii.join(', ')})`);
+  if (!f.filled || f.filled === f.empty) problems.push(`${where}: a filter with a value is not drawn filled (${f.filled} against ${f.empty})`);
+  if (!/Featured/.test(f.tag)) problems.push(`${where}: the paid result card has no Featured tag (content ${f.tag})`);
 };
 // The jobs search hero on the home page: a labelled q field, GET to /jobs, no script needed.
 // Employer, post, plans and alerts fixtures: nothing overflows (phones are checked by checkPage), every button and
@@ -176,7 +197,7 @@ const blocks = (extra) => async (page, where) => {
     for (const c of document.querySelectorAll('.lst button, .lst select, .lst input:not([type=hidden]), .lst textarea')) {
       const b = c.getBoundingClientRect();
       if (b.width === 0 || b.height === 0) continue;
-      const box = c.type === 'checkbox' ? c.closest('label').getBoundingClientRect() : b;
+      const box = c.type === 'checkbox' || c.type === 'radio' ? c.closest('label').getBoundingClientRect() : b;
       if (box.height < 43.5) out.small.push(`${c.tagName.toLowerCase()}${c.name ? '[' + c.name + ']' : ''} ${Math.round(box.height)}`);
       if (c.tagName !== 'BUTTON' && !(c.labels && c.labels.length) && !c.getAttribute('aria-label')) out.unlabelled.push(c.name);
     }
@@ -192,19 +213,64 @@ checks['fx-dash'] = blocks(async (page, where) => {
   if (!ok) problems.push(`${where}: the stage control cannot take keyboard focus`);
   await page.keyboard.press('Tab');
   if (!(await page.evaluate(() => document.activeElement && document.activeElement.closest('.lst-dash-stage') !== null))) problems.push(`${where}: Tab leaves the stage control before its Save button`);
+  // A long address wraps inside its own column and never paints over Sign out.
+  const gap = await page.evaluate(() => {
+    const me = document.querySelector('.lst-dash-me');
+    me.textContent = 'Signed in as firstname.lastname@company-example.co.uk';
+    const m = me.getBoundingClientRect();
+    const o = document.querySelector('.lst-dash-signout').getBoundingClientRect();
+    return o.left - m.right;
+  });
+  if (gap < 0) problems.push(`${where}: the signed-in address overlaps Sign out by ${-gap}px`);
 });
 checks['fx-submit'] = blocks();
 checks['fx-alerts'] = blocks();
+checks['fx-alerts-signup'] = blocks();
 checks['fx-plans'] = blocks(async (page, where, w) => {
   const cols = await page.evaluate(() => new Set([...document.querySelectorAll('.lst-plans-list > .lst-plan')].map((e) => Math.round(e.getBoundingClientRect().left))).size);
   if (w >= 1024 && cols !== 3) problems.push(`${where}: ${cols} package columns, want 3`);
   if (w < 720 && cols !== 1) problems.push(`${where}: ${cols} package columns, want 1`);
 });
-checks.home = async (page, where) => {
+checks['fx-credits'] = blocks(async (page, where, w) => {
+  const cols = await page.evaluate(() => new Set([...document.querySelectorAll('.lst-credits > .lst-credit-plan')].map((e) => Math.round(e.getBoundingClientRect().left))).size);
+  if (w >= 1024 && cols !== 3) problems.push(`${where}: ${cols} package columns, want 3`);
+  if (w < 720 && cols !== 1) problems.push(`${where}: ${cols} package columns, want 1`);
+});
+// Plugin-only pages take the page name as the h1.
+for (const [id, name] of [['jobs', 'Jobs'], ['employers', 'Employers']]) {
+  checks[id] = async (page, where) => {
+    const h = (await page.locator('h1').allInnerTexts()).map((x) => x.trim());
+    if (h.length !== 1 || h[0] !== name) problems.push(`${where}: h1 is ${JSON.stringify(h)}, want "${name}"`);
+  };
+}
+// Header and footer of a jobs site (menu items from the kit): the utility strip, the Post a job button, the footer columns.
+const chrome = async (page, where, w) => {
+  const r = await page.evaluate(() => ({
+    util: [...document.querySelectorAll('.hin-jutil a')].map((a) => a.textContent.trim()),
+    cta: (document.querySelector('.hin-header__cta') || {}).textContent,
+    navPost: !!document.querySelector('.hin-nav a[href="/post-a-job"]'),
+    cols: new Set([...document.querySelectorAll('.hin-footer__brand, .hin-footer__col')].map((e) => Math.round(e.getBoundingClientRect().left))).size,
+  }));
+  if (w >= 1024) {
+    if (r.util.join('|') !== 'Job alerts|Pricing|Employers') problems.push(`${where}: header strip is ${JSON.stringify(r.util)}`);
+    if (r.navPost) problems.push(`${where}: the main nav still has Post a job`);
+  }
+  if ((r.cta || '').trim() !== 'Post a job') problems.push(`${where}: header button is ${JSON.stringify(r.cta)}, want "Post a job"`);
+  if (w === 1440 && r.cols !== 4) problems.push(`${where}: ${r.cols} footer columns, want 4`);
+  if (w === 390 && r.cols !== 2) problems.push(`${where}: ${r.cols} footer columns, want 2`);
+};
+checks.home = async (page, where, w) => {
   await rowsOk(page, where, 1);
-  const hero = await page.evaluate(() => { const f = document.querySelector('.hin-hero--jobs form'); const i = f && f.querySelector('input[name="q"]'); return f ? { method: f.method, action: new URL(f.action).pathname, labelled: !!(i && i.labels && i.labels.length), btn: f.querySelector('button').getBoundingClientRect().height } : null; });
+  const hero = await page.evaluate(() => {
+    const f = document.querySelector('.hin-hero--jobs form');
+    const i = f && f.querySelector('input[name="q"]');
+    const s = f && f.querySelector('select[name="f2"]');
+    const tops = f ? [i, s, f.querySelector('button')].map((e) => e && e.getBoundingClientRect().top) : [];
+    return f ? { method: f.method, action: new URL(f.action).pathname, labelled: !!(i && i.labels && i.labels.length), where: !!(s && s.labels && s.labels.length), btn: f.querySelector('button').getBoundingClientRect().height, tops } : null;
+  });
   if (!hero) problems.push(`${where}: no jobs search hero`);
-  else if (hero.method !== 'get' || hero.action !== '/jobs' || !hero.labelled || hero.btn < 44) problems.push(`${where}: jobs search hero is ${JSON.stringify(hero)}`);
+  else if (hero.method !== 'get' || hero.action !== '/jobs' || !hero.labelled || !hero.where || hero.btn < 44) problems.push(`${where}: jobs search hero is ${JSON.stringify(hero)}`);
+  else if (w >= 720 && Math.max(...hero.tops) - Math.min(...hero.tops) > 4) problems.push(`${where}: hero controls are not in one row (tops ${hero.tops.join(', ')})`);
   // The company with no logo (Scarth and Co) gets an initials tile.
   const sc = await page.evaluate(() => { const r = [...document.querySelectorAll('.hin-jrow')].find((x) => /Scarth/.test(x.textContent)); return r ? r.querySelector('.hin-jtile').textContent.trim() : null; });
   if (sc !== 'S') problems.push(`${where}: Scarth and Co tile is ${JSON.stringify(sc)}, want "S"`);
@@ -237,8 +303,86 @@ async function checkPage(page, where, id, c, w, mode) {
   if (!(await page.evaluate(() => document.documentElement.hasAttribute('data-hin-jobs')))) problems.push(`${where}: no data-hin-jobs on html`);
   const h1 = await page.locator('h1').count();
   if (h1 !== 1) problems.push(`${where}: ${h1} h1 elements`);
+  await chrome(page, where, w);
   if (checks[id]) await checks[id](page, where, w, mode);
 }
+
+// ---- apply form (core v1.5.9 fills .Forms on entity pages) ------------------------------------
+// --apply: an open on-site job shows #hin-apply with the form, the 180-day notice, the Apply card (desktop) and
+// the Apply bar (phones) once the site has the kit's listing-enquiry form. The dev seed cannot create a form,
+// so it is inserted into the dev database for this run and deleted afterwards when this run added it.
+function psqlBin() {
+  const which = spawnSync('sh', ['-c', 'command -v psql'], { encoding: 'utf8' }).stdout.trim();
+  if (which) return which;
+  const dirs = existsSync('/usr/lib/postgresql') ? readdirSync('/usr/lib/postgresql').sort((a, b) => a.localeCompare(b, undefined, { numeric: true })) : [];
+  if (!dirs.length) throw new Error('no psql (add it to PATH)');
+  return `/usr/lib/postgresql/${dirs[dirs.length - 1]}/bin/psql`;
+}
+
+function connection() {
+  if (process.env.DATABASE_URL) return [process.env.DATABASE_URL];
+  const port = new URL(BASE).port;
+  const sites = readdirSync('/tmp').filter((d) => d.startsWith('hm-theme-site.')).map((d) => `/tmp/${d}`)
+    .filter((d) => existsSync(`${d}/pg/postmaster.pid`))
+    .sort((a, b) => statSync(`${b}/pg/postmaster.pid`).mtimeMs - statSync(`${a}/pg/postmaster.pid`).mtimeMs);
+  const own = sites.find((d) => existsSync(`${d}/server.log`) && readFileSync(`${d}/server.log`, 'utf8').includes(`addr=127.0.0.1:${port}`));
+  const dir = own || sites[0];
+  if (!dir) throw new Error('no running dev site under /tmp/hm-theme-site.* (set DATABASE_URL)');
+  const lines = readFileSync(`${dir}/pg/postmaster.pid`, 'utf8').split('\n');
+  return ['-h', lines[4], '-p', lines[3], '-U', 'hatamoto', 'site'];
+}
+
+function sql(q) {
+  const r = spawnSync(psqlBin(), [...connection(), '-qtAX', '-v', 'ON_ERROR_STOP=1', '-c', q], { encoding: 'utf8' });
+  if (r.status !== 0) throw new Error(`psql: ${r.stderr.trim()}`);
+  return r.stdout.trim();
+}
+
+// the kit's listing-enquiry form: same field names and types, retention 180 days
+const applyFields = [
+  { id: 'name', type: 'text', label: 'Name', name: 'name', required: true, position: 0 },
+  { id: 'email', type: 'email', label: 'Email', name: 'email', required: true, position: 1 },
+  { id: 'phone', type: 'phone', label: 'Phone', name: 'phone', required: false, position: 2 },
+  { id: 'cv', type: 'file', label: 'CV', name: 'cv', required: true, validation: { accept: ['pdf', 'docx'], max_mb: 10 }, position: 3 },
+  { id: 'profile_url', type: 'url', label: 'Profile link', name: 'profile_url', required: false, position: 4 },
+  { id: 'note', type: 'textarea', label: 'Note', name: 'note', required: false, position: 5 },
+  { id: 'right_to_work', type: 'select', label: 'Right to work', name: 'right_to_work', required: true, position: 6,
+    options: [{ label: 'Yes', value: 'yes' }, { label: 'I would need sponsorship', value: 'sponsorship' }, { label: 'Not sure', value: 'unsure' }] },
+  { id: 'consent', type: 'consent', label: 'I agree to share this application with the employer named on this job, kept for 180 days', name: 'consent', required: true, link: '/candidate-privacy', position: 7 },
+];
+
+async function checkApply() {
+  let inserted = false;
+  if (sql(`select count(*) from hatamoto_forms where slug = 'listing-enquiry'`) === '0') {
+    const fields = JSON.stringify(applyFields).replace(/'/g, "''");
+    sql(`insert into hatamoto_forms (name, slug, fields, settings) values ('Job application', 'listing-enquiry', '${fields}'::jsonb, '{"store_submissions": true, "retention_days": 180, "success_message": "Thank you. Your application has been sent."}'::jsonb)`);
+    inserted = true;
+  }
+  try {
+    for (const w of [1440, 390]) {
+      const where = `apply ${w}`;
+      const ctx = await browser.newContext({ viewport: { width: w, height: 900 } });
+      // ?v=1 is a new query string: it skips the page cache, so the form just inserted shows.
+      const page = await open(ctx, where, { path: `${JOB}${JOB.includes('?') ? '&' : '?'}v=1`, status: 200 });
+      await jobPage(true, 'on_site')(page, where, w);
+      if ((await page.locator('#hin-apply form').count()) < 1) problems.push(`${where}: no <form> in #hin-apply`);
+      if ((await page.locator('#hin-apply input[type="file"]').count()) < 1) problems.push(`${where}: no file field in #hin-apply`);
+      const notice = page.locator('#hin-apply .hin-jnotice');
+      if (!(await notice.count()) || !(await notice.first().isVisible()) || !/We keep it for 180 days/.test(await notice.first().innerText())) problems.push(`${where}: the 180-day notice is missing or hidden`);
+      if (w === 390 && (await page.evaluate(() => document.documentElement.scrollWidth)) > 391) problems.push(`${where}: horizontal overflow`);
+      await page.screenshot({ path: `${OUT}/apply-${w}.png`, fullPage: true });
+      console.log('ok  ', where);
+      await ctx.close();
+    }
+  } finally {
+    if (inserted) sql(`delete from hatamoto_forms where slug = 'listing-enquiry'`);
+  }
+  await browser.close();
+  if (problems.length) { console.error(problems.join('\n')); process.exit(1); }
+  console.log('shoot-jobs apply: OK');
+}
+
+if (process.argv.includes('--apply')) { await checkApply(); process.exit(0); }
 
 for (const mode of ['light', 'dark']) {
   for (const w of [1440, 390]) {

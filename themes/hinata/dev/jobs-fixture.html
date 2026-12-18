@@ -1,21 +1,22 @@
 <!-- Dev only, never packaged. Markup of the blocks a jobs site prints that the theme does not own
      (the listings plugin and the core contact form draw them), in the shape of the listings plugin
      sections (search with a job filter set, contributor_dashboard with entries, applications and stages,
-     listing_submit, placement_plans, listing_alerts) and of the core contact_form section for the
+     listing_submit, placement_plans, listing_alerts), listings 0.16 and of the core contact_form section for the
      listing-enquiry form (a file field with its hint, a consent line, an error summary), each wrapped the way the
      engine wraps a page block. Content is invented (example.com). Re-copy when the plugin or core
      markup changes. shoot-jobs.mjs swaps one template into main of a seed page; the apply forms (the #hin-apply block
-     the job page prints) go into the job page. Templates: search, dash, submit, plans, alerts, apply, apply-error. -->
+     the job page prints) go into the job page. Templates: search, dash, submit, plans, credits, alerts, alerts-signup, apply, apply-error. -->
 <template id="search">
 <section class="hm-section hm-section--listing_search"><section class="lst lst-search">
 <form method="get" action="/jobs" class="lst-form">
-<label class="lst-filter">Category <select name="f1"><option value="">Any</option><option value="design">Design</option><option value="product">Product</option><option value="engineering">Engineering</option><option value="research">Research</option></select></label>
-<label class="lst-filter">Employment type <select name="f2"><option value="">Any</option><option value="FULL_TIME">Full-time</option><option value="PART_TIME">Part-time</option><option value="CONTRACTOR">Contract</option><option value="INTERN">Internship</option></select></label>
-<label class="lst-filter">Workplace <select name="f3"><option value="">Any</option><option value="remote">Remote</option><option value="hybrid">Hybrid</option><option value="on_site">On site</option></select></label>
-<label class="lst-filter">Seniority <select name="f4"><option value="">Any</option><option value="junior">Junior</option><option value="mid">Mid</option><option value="senior">Senior</option><option value="lead">Lead</option></select></label>
-<label class="lst-filter">Minimum salary <select name="min"><option value="">Any</option><option value="30000">£30,000</option><option value="50000">£50,000</option><option value="70000">£70,000</option></select></label>
-<label class="lst-q">Search <input type="search" name="q" value="" placeholder="Job title or company" maxlength="100"></label>
-<label class="lst-sort">Sort <select name="sort"><option value="newest" selected>Newest</option><option value="price">Salary, low to high</option><option value="-price">Salary, high to low</option></select></label>
+<label class="lst-filter">Category <select name="f1"><option value="">Any category</option><option value="design">Design</option><option value="product">Product</option><option value="engineering">Engineering</option><option value="research">Research</option></select></label>
+<label class="lst-filter">Workplace <select name="f2"><option value="">Anywhere</option><option value="on_site">On site</option><option value="hybrid">Hybrid</option><option value="remote" selected>Remote</option></select></label>
+<label class="lst-filter">Type <select name="f3"><option value="">Any type</option><option value="FULL_TIME" selected>Full-time</option><option value="PART_TIME">Part-time</option><option value="CONTRACTOR">Contract</option><option value="INTERN">Internship</option></select></label>
+<label class="lst-filter">Seniority <select name="f4"><option value="">Any seniority</option><option value="junior">Junior</option><option value="mid">Mid</option><option value="senior">Senior</option><option value="lead">Lead</option></select></label>
+<label class="lst-filter">Salary at least <select name="f5"><option value="">Any salary</option><option value="20000">£20,000</option><option value="30000">£30,000</option><option value="50000">£50,000</option><option value="70000">£70,000</option><option value="100000">£100,000</option></select></label>
+<label class="lst-filter">Posted within <select name="f6"><option value="">Any time</option><option value="1">1 day</option><option value="3">3 days</option><option value="7">7 days</option><option value="14">14 days</option><option value="30">30 days</option></select></label>
+<label class="lst-q">Search jobs <input type="search" name="q" value="" placeholder="Job title or company" maxlength="100"></label>
+<label class="lst-sort">Sort <select name="sort"><option value="newest" selected>Newest</option><option value="oldest">Oldest</option></select></label>
 <button type="submit">Search</button>
 </form>
 <p class="lst-count">38 jobs</p>
@@ -29,7 +30,8 @@
 <button type="submit">Create alert</button>
 <p class="lst-alert-note">You can stop it from any email.</p>
 </form></details>
-<section class="lst-featured"><p class="lst-featured-label">Featured · paid placement</p><ul class="lst-results lst-grid"><li class="lst-card lst-card-placed"><p class="lst-price">£62k-£74k a year</p><a class="lst-name" href="/jobs/oakthread-1">Lead product designer</a><p class="lst-place">Oakthread · Manchester · Remote · Full-time</p><span class="lst-tone-available">Open</span></li></ul></section>
+<p class="lst-feed"><a href="/jobs/feed.xml" rel="alternate" type="application/rss+xml">Jobs feed</a></p>
+<section class="lst-featured"><p class="lst-featured-label">Featured · paid placement</p><ul class="lst-results lst-grid"><li class="lst-card lst-card-placed"><p class="lst-price">£62k-£74k a year</p><a class="lst-name" href="/jobs/oakthread-1">Lead product designer</a><p class="lst-place">Oakthread · Manchester · Remote · Full-time</p><span class="lst-tone-available">Open</span><span class="lst-placed">Featured · paid placement</span></li></ul></section>
 <ul class="lst-results lst-grid"><li class="lst-card"><p class="lst-price">£52k-£64k a year</p><a class="lst-name" href="/jobs/fernwell-1">Senior brand designer</a><p class="lst-place">Fernwell Studio · Leeds · Hybrid · Full-time</p><span class="lst-tone-available">Open</span></li><li class="lst-card"><p class="lst-price">£62k-£74k a year</p><a class="lst-name" href="/jobs/oakthread-1">Lead product designer</a><p class="lst-place">Oakthread · Manchester · Remote · Full-time</p><span class="lst-tone-available">Open</span></li><li class="lst-card"><p class="lst-price">£48k-£58k a year</p><a class="lst-name" href="/jobs/moorbank-1">Senior UX researcher</a><p class="lst-place">Moorbank Health · York · Hybrid · Full-time</p><span class="lst-tone-available">Open</span></li><li class="lst-card"><p class="lst-price">£320-£400 a day</p><a class="lst-name" href="/jobs/kelda-1">Prototyping designer</a><p class="lst-place">Kelda Labs · Newcastle · On site · Contract</p><span class="lst-tone-available">Open</span></li><li class="lst-card"><p class="lst-price">£28k-£32k a year</p><a class="lst-name" href="/jobs/scarth-1">Marketing executive</a><p class="lst-place">Scarth and Co · Leeds · On site · Part-time</p><span class="lst-tone-available">Open</span></li><li class="lst-card"><p class="lst-price">£70k-£85k a year</p><a class="lst-name" href="/jobs/long-1">The Extraordinarily Long Titled Principal Staff Product Design Lead for Accessibility and Inclusive Research Programmes</a><p class="lst-place">A Company With A Remarkably Long Name Limited · Manchester · Remote · Full-time</p><span class="lst-tone-available">Open</span></li></ul>
 <nav class="lst-pager"><span aria-current="page">1</span> <a href="?page=2">2</a> <a href="?page=3">3</a> <a rel="next" href="?page=2">Next</a></nav>
 </section></section>
@@ -106,6 +108,55 @@
 <ul><li>Lead product designer · Featured · Live until 3 May · £199.00</li></ul>
 <p class="lst-plans-note">A receipt is emailed for every payment.</p></div>
 <p class="lst-plans-note">Featured jobs are always labelled and never change the order of the rest.</p>
+</section></section>
+</template>
+<template id="credits">
+<section class="hm-section hm-section--placement_plans"><section class="lst lst-credits">
+<h2 class="lst-plans-title">Choose a package</h2>
+<p class="lst-credits-balance">2 credits left</p>
+<div class="lst-credit-plan">
+<h3 class="lst-plan-title">Single post</h3>
+<p class="lst-plan-price">£99</p>
+<p class="lst-plan-grants">1 job · 30 days</p>
+<form method="post" action="/p/listings/plans/buy">
+<input type="hidden" name="cplan" value="single">
+<label class="lst-credit-addon"><input type="checkbox" name="addon" value="featured"> Feature this job for 7 days</label>
+<input type="hidden" name="b" value="x"><input type="hidden" name="c" value="y">
+<button type="submit">Buy</button>
+</form></div>
+<div class="lst-credit-plan">
+<h3 class="lst-plan-title">3-pack</h3>
+<p class="lst-plan-price">£249</p>
+<p class="lst-plan-grants">3 jobs · 30 days each</p>
+<form method="post" action="/p/listings/plans/buy">
+<input type="hidden" name="cplan" value="three">
+<label class="lst-credit-addon"><input type="checkbox" name="addon" value="featured"> Feature one job for 7 days</label>
+<input type="hidden" name="b" value="x"><input type="hidden" name="c" value="y">
+<button type="submit">Buy</button>
+</form></div>
+<div class="lst-credit-plan">
+<h3 class="lst-plan-title">Featured upgrade</h3>
+<p class="lst-plan-price">£149</p>
+<p class="lst-plan-grants">1 job · 30 days · Top of search and home page for 7 days</p>
+<form method="post" action="/p/listings/plans/buy">
+<input type="hidden" name="cplan" value="featured">
+<input type="hidden" name="b" value="x"><input type="hidden" name="c" value="y">
+<button type="submit">Buy</button>
+</form></div>
+<p class="lst-plans-note">Use your credits within 12 months.</p>
+</section></section>
+</template>
+<template id="alerts-signup">
+<section class="hm-section hm-section--listing_alerts"><section class="lst lst-alerts">
+<form method="post" action="/p/listings/alerts" class="lst-alert-form">
+<p class="lst-alert-title">Get new jobs by email</p>
+<label class="lst-alert-email">Email <input type="email" name="email" required maxlength="254" autocomplete="email"></label>
+<label><input type="radio" name="frequency" value="daily" checked> Once a day</label>
+<label><input type="radio" name="frequency" value="instant"> As soon as one is added</label>
+<input type="hidden" name="s" value="x">
+<button type="submit">Create alert</button>
+<p class="lst-alert-note">You can stop it from any email.</p>
+</form>
 </section></section>
 </template>
 <template id="alerts">
