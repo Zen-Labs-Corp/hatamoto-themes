@@ -80,6 +80,8 @@
 
 /* ---- generic rhythm: one gap between neighbouring sections, page headers sit flush ---- */
 .ht-body .hm-section:has(.ht-hero--header, .ht-hero--glance) { padding-block: 0; }
+/* a section wrapper and the block inside it must not both pad: the block owns the spacing */
+.ht-body .hm-section:is(.hm-section--hero, .hm-section--logo_strip, .hm-section--features, .hm-section--stats, .hm-section--split, .hm-section--process_steps, .hm-section--testimonials, .hm-section--entry_list, .hm-section--faq, .hm-section--cta) { padding-block: 0; }
 .ht-body .hm-section:not(:has(.ht-hero)) + .hm-section:is(.hm-section--content, .hm-section--team, .hm-section--contact_info, .hm-section--contact_form, .hm-section--card_columns, .hm-section--pricing) { padding-top: 0; }
 
 /* ---- archive and taxonomy: page header, switcher, post tiles, pager ---- */
