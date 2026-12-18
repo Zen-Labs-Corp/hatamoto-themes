@@ -1,0 +1,65 @@
+/* Hearth sections: one block per section type, every rule prefixed .ht-body
+   so it wins over the default theme's section sheets, which load after this
+   file. Shared helpers (display type, ratio boxes, arrow links, definition
+   lists) are defined where they are first used. */
+
+/* ---- shared helpers ---- */
+.ht-body .ht-display { margin: var(--s6) 0 var(--s7); font-weight: 300; }
+.ht-body .ht-lede { max-width: 40rem; color: var(--ht-ink-2); font-size: var(--ht-body-2); }
+.ht-body .ht-lede > :first-child { margin-top: 0; }
+.ht-body .ht-lede > :last-child { margin-bottom: 0; }
+.ht-body .ht-ratio { position: relative; overflow: hidden; aspect-ratio: 4 / 3; background: var(--ht-layer); }
+.ht-body .ht-ratio--21x8 { aspect-ratio: 4 / 3; }
+@media (min-width: 672px) { .ht-body .ht-ratio--21x8 { aspect-ratio: 21 / 8; } }
+.ht-body .ht-ratio img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ht-body .ht-link-arrow { display: inline-flex; align-items: center; gap: var(--s3); color: var(--ht-link); font-size: var(--ht-body-1); letter-spacing: .16px; }
+.ht-link-arrow svg { inline-size: 16px; block-size: 16px; }
+.ht-body .ht-slist { margin: var(--s5) 0; }
+.ht-body .ht-slist > div { display: grid; grid-template-columns: 6.5rem 1fr; gap: var(--s5); padding: var(--s4) 0; border-top: 1px solid var(--ht-line-strong); font-size: var(--ht-body-1); }
+.ht-body .ht-slist dt { color: var(--ht-ink-2); }
+.ht-body .ht-slist dd { margin: 0; }
+.ht-body .ht-note { margin: 0; color: var(--ht-ink-2); font-size: var(--ht-body-1); }
+
+/* ---- hero: photo (home), glance (service), header (pages) ---- */
+.ht-body .ht-hero { position: relative; display: block; overflow: hidden; padding-block: var(--s10) 0; text-align: left; background: none; }
+.ht-body .ht-hero .ht-grid { position: relative; row-gap: var(--s7); }
+.ht-body .ht-hero__text { grid-column: 1 / -1; min-width: 0; }
+.ht-body .ht-hero__text .ht-eyebrow { margin: 0; }
+.ht-body .ht-hero__actions { display: flex; flex-wrap: wrap; gap: var(--s5); margin-top: var(--s8); }
+.ht-body .ht-hero--photo .ht-lede { max-width: 36rem; }
+.ht-body .ht-hero__photo { grid-column: 1 / -1; position: relative; margin-top: var(--s7); }
+.ht-body .ht-hero__caption { display: flex; justify-content: space-between; gap: var(--s5); padding: var(--s4) 0; border-bottom: 1px solid var(--ht-line); font: var(--ht-label)/1rem var(--ht-mono); color: var(--ht-ink-2); }
+.ht-body .ht-hero-card { position: static; display: flex; flex-direction: column; gap: var(--s3); width: 100%; padding: var(--s5) 0; background: var(--ht-bg); color: var(--ht-ink); text-decoration: none; border-bottom: 1px solid var(--ht-line); }
+.ht-body a.ht-hero-card:hover { background: var(--ht-layer); color: var(--ht-ink); }
+.ht-hero-card b { font-weight: 400; font-size: var(--ht-h3); line-height: 1.3; }
+.ht-hero-card__text { color: var(--ht-ink-2); font-size: var(--ht-body-2); }
+.ht-body .ht-hero-card .ht-link-arrow { margin-top: var(--s3); }
+@media (min-width: 672px) {
+  .ht-body .ht-hero { padding-top: var(--s12); }
+  .ht-body .ht-hero__photo { margin-top: var(--s11); }
+  .ht-body .ht-hero-card { position: absolute; right: 0; bottom: 41px; width: min(24rem, 100%); padding: var(--s6) var(--s5); border: 0; border-top: 3px solid var(--ht-accent); }
+}
+@media (min-width: 1056px) {
+  .ht-body .ht-hero--photo .ht-hero__text { grid-column: 1 / 13; }
+}
+
+/* hairlines behind the home hero: 16 columns, desktop only */
+.ht-body .ht-gridlines { display: none; position: absolute; inset: 0; max-width: var(--ht-max); margin-inline: auto; padding-inline: var(--ht-margin); pointer-events: none; }
+@media (min-width: 1056px) {
+  .ht-body .ht-gridlines { display: grid; grid-template-columns: repeat(16, minmax(0, 1fr)); column-gap: var(--ht-gutter); }
+  .ht-gridlines span { border-inline: 1px solid var(--ht-line); opacity: .55; }
+}
+
+/* service hero: text left, "At a glance" card right */
+.ht-body .ht-hero--glance { padding-block: var(--s10); }
+.ht-body .ht-glance { grid-column: 1 / -1; align-self: end; padding: var(--s6) var(--s5); background: var(--ht-layer); }
+.ht-body .ht-glance .ht-eyebrow { margin: 0; }
+@media (min-width: 1056px) {
+  .ht-body .ht-hero--glance .ht-hero__text { grid-column: 1 / 9; }
+  .ht-body .ht-glance { grid-column: 11 / -1; }
+}
+
+/* page header: eyebrow, display headline, lede */
+.ht-body .ht-hero--header { padding-block: var(--s10) var(--s11); border-bottom: 1px solid var(--ht-line); }
+@media (min-width: 1056px) { .ht-body .ht-hero--header .ht-hero__text { grid-column: 1 / 11; } }
+.ht-body .ht-hero--header .ht-display, .ht-body .ht-hero--glance .ht-display { margin-block: var(--s5) var(--s6); }

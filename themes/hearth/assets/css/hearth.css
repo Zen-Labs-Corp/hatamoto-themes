@@ -186,21 +186,21 @@ html { scroll-behavior: smooth; scroll-padding-top: 4rem; -webkit-text-size-adju
 .ht-eyebrow::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 8px; background: var(--ht-accent); }
 
 /* ---- buttons: 48px, square, label left, arrow right ---- */
-.ht-btn, .ht-body .hm-btn {
+.ht-body .ht-btn, .ht-body .hm-btn {
   display: inline-flex; align-items: center; justify-content: space-between; gap: var(--s7); min-height: var(--ht-control); min-width: 10rem;
   padding: 0 var(--s5); border: 1px solid transparent; border-radius: 0; background: var(--ht-accent); color: var(--ht-on-accent);
   font: 400 var(--ht-body-1)/1.29 var(--ht-font); letter-spacing: .16px; text-align: left; text-decoration: none; cursor: pointer;
   transition: background var(--ht-fast) var(--ht-ease), color var(--ht-fast), border-color var(--ht-fast);
 }
-.ht-btn:hover, .ht-body .hm-btn:hover { background: var(--ht-accent-hover); color: var(--ht-on-accent); filter: none; text-decoration: none; }
+.ht-body .ht-btn:hover, .ht-body .hm-btn:hover { background: var(--ht-accent-hover); color: var(--ht-on-accent); filter: none; text-decoration: none; }
 .ht-btn svg { inline-size: 16px; block-size: 16px; margin-left: auto; fill: currentColor; flex: none; }
-.ht-btn--secondary, .ht-body .hm-btn--secondary { background: #393939; color: #fff; }
-.ht-btn--secondary:hover, .ht-body .hm-btn--secondary:hover { background: #4c4c4c; color: #fff; }
-[data-theme="dark"] .ht-btn--secondary, [data-theme="dark"] .ht-body .hm-btn--secondary { background: #6f6f6f; }
-.ht-btn--tertiary { border-color: var(--ht-ink); background: transparent; color: var(--ht-ink); }
-.ht-btn--tertiary:hover { background: var(--ht-ink); color: var(--ht-bg); }
-.ht-btn--ghost { min-width: 0; background: transparent; color: var(--ht-link); }
-.ht-btn--ghost:hover { background: var(--ht-layer-hover); color: var(--ht-link); }
+.ht-body .ht-btn--secondary, .ht-body .hm-btn--secondary { background: #393939; color: #fff; }
+.ht-body .ht-btn--secondary:hover, .ht-body .hm-btn--secondary:hover { background: #4c4c4c; color: #fff; }
+[data-theme="dark"] .ht-body .ht-btn--secondary, [data-theme="dark"] .ht-body .hm-btn--secondary { background: #6f6f6f; }
+.ht-body .ht-btn--tertiary { border-color: var(--ht-ink); background: transparent; color: var(--ht-ink); }
+.ht-body .ht-btn--tertiary:hover { background: var(--ht-ink); color: var(--ht-bg); }
+.ht-body .ht-btn--ghost { min-width: 0; background: transparent; color: var(--ht-link); }
+.ht-body .ht-btn--ghost:hover { background: var(--ht-layer-hover); color: var(--ht-link); }
 
 /* ---- fields: filled, 1px bottom rule, 2px focus outline ---- */
 .ht-body input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=hidden]), .ht-body select, .ht-body textarea {
