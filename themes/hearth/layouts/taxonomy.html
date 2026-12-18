@@ -1,0 +1,14 @@
+{{define "content"}}<div class="ht-hero ht-hero--header ht-pagehead"><div class="ht-wrap ht-grid"><div class="ht-hero__text">
+{{template "ht-crumbs" dict "V" . "Current" .Term.Name}}
+<p class="ht-eyebrow">{{if eq .Term.Kind "tag"}}{{t . "tag"}}{{else}}{{t . "category"}}{{end}}</p>
+<h1 class="ht-display">{{.Term.Name}}</h1>
+{{with .Term.Description}}<p class="ht-lede">{{.}}</p>{{end}}
+{{with .Pagination}}<p class="ht-lede">{{if eq .Total 1}}{{t $ "post_count_one" .Total}}{{else}}{{t $ "post_count_other" .Total}}{{end}}</p>{{end}}
+{{$all := ""}}{{range $i, $c := .VisibleCrumbs}}{{if and (eq $i 1) $c.Href (not $c.Current)}}{{$all = $c.Href}}{{end}}{{end}}
+{{if eq .Term.Kind "category"}}{{template "ht-switcher" dict "Label" (t . "categories") "All" $all "AllOn" false "AllLabel" "All" "Active" .Term.Slug}}{{end}}
+</div></div></div>
+<div class="ht-wrap ht-listing">
+{{if .Items}}<div class="ht-posts">{{range .Items}}{{template "ht-post-tile" .}}{{end}}</div>
+{{template "ht-pager" .}}
+{{else}}<p class="hm-empty">{{t . "nothing_here_yet"}}</p>{{end}}
+</div>{{end}}

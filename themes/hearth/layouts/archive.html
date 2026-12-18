@@ -1,0 +1,14 @@
+{{define "content"}}<div class="ht-hero ht-hero--header ht-pagehead"><div class="ht-wrap ht-grid"><div class="ht-hero__text">
+{{template "ht-crumbs" dict "V" . "Current" .Page.Name}}
+<p class="ht-eyebrow">{{t . "archive"}}</p>
+<h1 class="ht-display">{{.Page.Name}}</h1>
+{{with .Page.Description}}<p class="ht-lede">{{.}}</p>{{end}}
+{{template "ht-switcher" dict "Label" (t . "categories") "All" .Path "AllOn" true "AllLabel" "All" "Active" ""}}
+</div></div></div>
+<div class="ht-wrap ht-listing">
+{{if .Items}}{{$first := true}}{{if and .Pagination (gt .Pagination.Page 1)}}{{$first = false}}{{end}}
+{{if $first}}{{template "ht-post-feature" index .Items 0}}<div class="ht-posts">{{range $i, $it := .Items}}{{if gt $i 0}}{{template "ht-post-tile" $it}}{{end}}{{end}}</div>
+{{else}}<div class="ht-posts">{{range .Items}}{{template "ht-post-tile" .}}{{end}}</div>{{end}}
+{{template "ht-pager" .}}
+{{else if eq .SchemaSlug "post"}}{{template "archive-empty" .}}{{else}}<p class="hm-empty">{{t . "nothing_here_yet"}}</p>{{end}}
+</div>{{end}}
