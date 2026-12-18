@@ -130,10 +130,10 @@
 
 /* ---- jobs search hero ---- */
 :root[data-hin-jobs] .hin-hero--jobs .hin-search--jobs { display: grid; gap: 12px; max-width: 720px; }
-.hin-hero--jobs .hin-search--jobs input[type="search"] { width: 100%; min-height: 48px; padding: 10px 12px; border: 1px solid var(--hin-muted); border-radius: var(--hin-radius); background: var(--hin-paper); color: var(--hin-ink); font: 400 16px/1.4 var(--hin-font); }
+.hin-hero--jobs .hin-search--jobs input[type="search"], .hin-hero--jobs .hin-search--jobs select { width: 100%; min-height: 48px; padding: 10px 12px; border: 1px solid var(--hin-muted); border-radius: var(--hin-radius); background: var(--hin-paper); color: var(--hin-ink); font: 400 16px/1.4 var(--hin-font); }
 .hin-hero--jobs .hin-search--jobs .hin-btn { min-height: 48px; }
 .hin-hero--jobs .hin-hero__status { margin: 12px 0 0; color: var(--hin-ink-2); font-size: 15px; }
-@media (min-width: 720px) { .hin-hero--jobs .hin-search--jobs { grid-template-columns: minmax(0, 1fr) auto; align-items: end; } }
+@media (min-width: 720px) { .hin-hero--jobs .hin-search--jobs { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) auto; align-items: end; } }
 
 /* ---- jobs header strip and footer ----
    The strip holds the employer and alert links of the menu; the footer menu is laid out as brand + 3 columns. Markup is
