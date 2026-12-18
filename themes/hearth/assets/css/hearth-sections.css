@@ -110,7 +110,7 @@
 .ht-body .ht-head-row .ht-eyebrow { margin: 0 0 var(--s4); }
 .ht-body .ht-head-row--center { justify-content: center; text-align: center; }
 .ht-body .ht-head-row--center > div { max-width: 40rem; }
-.ht-body .hm-features { padding-block: var(--ht-section); }
+.ht-body .hm-features { padding-block: 0; }
 
 .ht-body .ht-cards { display: grid; grid-template-columns: 1fr; gap: var(--ht-gutter); margin: 0; padding: 0; list-style: none; border: 0; background: none; }
 .ht-body .ht-card { position: relative; display: flex; flex-direction: column; margin: 0; padding: 0; border: 0; border-bottom: 1px solid var(--ht-line); border-radius: 0; background: none; color: var(--ht-ink); }
@@ -230,7 +230,7 @@
 }
 
 /* ---- process_steps: progress indicator and timeline chart ---- */
-.ht-body .hm-process--progress, .ht-body .hm-process--timeline { max-width: var(--ht-max); padding-block: var(--ht-section); }
+.ht-body .hm-process--progress, .ht-body .hm-process--timeline { max-width: var(--ht-max); padding-block: 0; }
 .ht-body .ht-steps { display: grid; grid-template-columns: 1fr; gap: 0; margin: 0; padding: 0; list-style: none; }
 .ht-body .ht-step { position: relative; display: block; margin: 0; padding: 0 0 var(--s7) var(--s5); border-left: 2px solid var(--ht-line-strong); }
 .ht-body .ht-step.is-done { border-left-color: var(--ht-accent); }
@@ -271,7 +271,7 @@
 .ht-body .ht-head-row .ht-muted { margin-top: var(--s3); }
 
 /* ---- testimonials: tabs with one big quote, tiles, inverse strip ---- */
-.ht-body .hm-testimonials--featured, .ht-body .hm-testimonials--grid { padding-block: var(--ht-section); }
+.ht-body .hm-testimonials--featured, .ht-body .hm-testimonials--grid { padding-block: 0; }
 .ht-body .ht-quotes { text-align: center; }
 .ht-body .ht-qtabs { display: inline-flex; max-width: 100%; margin: 0 0 var(--s9); overflow-x: auto; border-bottom: 1px solid var(--ht-line); }
 .ht-body .ht-qtabs[hidden] { display: none; }
@@ -312,7 +312,7 @@
 @media (min-width: 1056px) { .ht-body .ht-strip__logo { grid-column: 1 / 7; } .ht-body .ht-strip__quote { grid-column: 9 / -1; } }
 
 /* ---- entry_list: post tiles on a 1px grid ---- */
-.ht-body .hm-entry-list { position: relative; max-width: var(--ht-max); padding-block: var(--ht-section); }
+.ht-body .hm-entry-list { position: relative; max-width: var(--ht-max); padding-block: 0; }
 .ht-body .hm-entry-list__header { display: flex; flex-direction: column; max-width: none; margin: 0 0 var(--s8); }
 .ht-body .hm-entry-list__subheading { order: -1; margin: 0 0 var(--s4); font: 400 var(--ht-label)/1rem var(--ht-mono); letter-spacing: .32px; color: var(--ht-ink-2); }
 .ht-body .hm-entry-list__subheading::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 8px; background: var(--ht-accent); }
@@ -341,11 +341,11 @@
 @media (min-width: 672px) { .ht-body .hm-entry-list--cards .hm-entry-list__list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 1056px) {
   .ht-body .hm-entry-list--cards .hm-entry-list__list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .ht-body .hm-entry-list__more { position: absolute; top: calc(var(--ht-section) + 1.25rem); right: var(--ht-margin); margin: 0; }
+  .ht-body .hm-entry-list__more { position: absolute; top: 1.25rem; right: var(--ht-margin); margin: 0; }
 }
 
 /* ---- faq: accordion and the side card ---- */
-.ht-body .hm-faq.ht-faq { max-width: var(--ht-max); padding-block: var(--ht-section); row-gap: var(--s7); }
+.ht-body .hm-faq.ht-faq { max-width: var(--ht-max); padding-block: 0; row-gap: var(--s7); }
 .ht-body .ht-faq__lead, .ht-body .ht-faq__list { grid-column: 1 / -1; min-width: 0; }
 .ht-body .ht-faq__lead .ht-eyebrow { margin: 0 0 var(--s4); }
 .ht-body .ht-faq .hm-faq__heading { margin: 0; font-size: var(--ht-h5); font-weight: 300; line-height: 1.25; }
