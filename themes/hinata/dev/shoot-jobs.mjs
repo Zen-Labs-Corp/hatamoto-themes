@@ -182,7 +182,7 @@ const blocks = (extra) => async (page, where) => {
     for (const c of document.querySelectorAll('.lst button, .lst select, .lst input:not([type=hidden]), .lst textarea')) {
       const b = c.getBoundingClientRect();
       if (b.width === 0 || b.height === 0) continue;
-      const box = c.type === 'checkbox' ? c.closest('label').getBoundingClientRect() : b;
+      const box = c.type === 'checkbox' || c.type === 'radio' ? c.closest('label').getBoundingClientRect() : b;
       if (box.height < 43.5) out.small.push(`${c.tagName.toLowerCase()}${c.name ? '[' + c.name + ']' : ''} ${Math.round(box.height)}`);
       if (c.tagName !== 'BUTTON' && !(c.labels && c.labels.length) && !c.getAttribute('aria-label')) out.unlabelled.push(c.name);
     }
