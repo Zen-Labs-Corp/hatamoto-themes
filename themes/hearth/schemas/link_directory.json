@@ -1,0 +1,41 @@
+{
+  "x-hm-section": {
+    "title": "Link directory",
+    "description": "Columns of grouped links, like a sitemap",
+    "example": {
+      "eyebrow": "Directory",
+      "heading": "Useful links",
+      "subheading": "Group links into columns.",
+      "columns": [
+        {
+          "heading": "Column one",
+          "links": [
+            {"text": "First link", "href": "#"},
+            {"text": "Second link", "href": "#"}
+          ]
+        },
+        {
+          "heading": "Column two",
+          "links": [
+            {"text": "Third link", "href": "#"},
+            {"text": "Fourth link", "href": "#"}
+          ]
+        }
+      ]
+    }
+  },
+  "type": "object",
+  "properties": {
+    "eyebrow": {"type": "string", "title": "Eyebrow", "x-hm-field": "plaintext"},
+    "heading": {"type": "string", "title": "Heading", "x-hm-alias": ["headline"], "x-hm-field": "plaintext"},
+    "subheading": {"type": "string", "title": "Subheading", "x-hm-field": "plaintext"},
+    "variant": {"type": "string", "title": "Style", "enum": ["directory", "anchors"], "default": "directory"},
+    "columns": {"type": "array", "title": "Columns", "items": {"type": "object", "properties": {
+      "heading": {"type": "string", "title": "Column heading", "x-hm-field": "plaintext"},
+      "links": {"type": "array", "title": "Links", "items": {"type": "object", "properties": {
+        "text": {"type": "string", "title": "Text", "x-hm-field": "plaintext"},
+        "href": {"type": "string", "title": "URL", "x-hm-field": "url"}
+      }}}
+    }}}
+  }
+}

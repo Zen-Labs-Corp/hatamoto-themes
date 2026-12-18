@@ -1,0 +1,45 @@
+{
+  "x-hm-section": {"title": "Split", "description": "Text column beside a code panel",
+    "example": {
+      "eyebrow": "Details",
+      "heading": "A heading for this section",
+      "lede": "Explain the idea in a sentence or two, with an example alongside.",
+      "rows": [{"term": "First term", "description": "What the first term means."}, {"term": "Second term", "description": "What the second term means."}],
+      "panel": {"title": "example.txt", "code": "Replace this with your own example."}
+    }
+  },
+  "type": "object",
+  "properties": {
+    "eyebrow": {"type": "string", "title": "Eyebrow", "x-hm-field": "plaintext"},
+    "heading": {"type": "string", "title": "Heading", "x-hm-alias": ["headline"], "x-hm-field": "plaintext"},
+    "lede": {"type": "string", "title": "Lede", "x-hm-field": "richtext"},
+    "footnote": {"type": "string", "title": "Footnote", "x-hm-field": "richtext"},
+    "layout": {"type": "string", "title": "Layout", "enum": ["text-left", "text-right"], "default": "text-left"},
+    "ratio": {"type": "string", "title": "Column ratio", "enum": ["even", "wide-code"], "default": "even"},
+    "panelHeight": {"type": "string", "title": "Panel height", "description": "match stretches the code panel to the height of the text column", "enum": ["auto", "match"], "default": "auto"},
+    "rowsStyle": {"type": "string", "title": "Rows style", "enum": ["definitions", "chips-grid", "before-after"], "default": "definitions"},
+    "image": {"type": "string", "title": "Photo", "x-hm-field": "image"},
+    "imageAlt": {"type": "string", "title": "Photo description", "x-hm-field": "plaintext"},
+    "logo": {"type": "string", "title": "Logo (before-after)", "x-hm-field": "image"},
+    "logoAlt": {"type": "string", "title": "Logo description", "x-hm-field": "plaintext"},
+    "buttonText": {"type": "string", "title": "Button text", "x-hm-field": "plaintext"},
+    "buttonUrl": {"type": "string", "title": "Button URL", "x-hm-field": "url"},
+    "beforeLabel": {"type": "string", "title": "Before label (before-after)", "x-hm-field": "plaintext", "default": "Before"},
+    "afterLabel": {"type": "string", "title": "After label (before-after)", "x-hm-field": "plaintext", "default": "After"},
+    "rows": {"type": "array", "title": "Rows", "items": {"type": "object", "properties": {
+      "term": {"type": "string", "title": "Term", "x-hm-field": "plaintext"},
+      "description": {"type": "string", "title": "Description", "x-hm-field": "plaintext"},
+      "after": {"type": "string", "title": "After (before-after table)", "x-hm-field": "plaintext"}
+    }}},
+    "panel": {"type": "object", "title": "Code panel", "properties": {
+      "title": {"type": "string", "title": "Title", "x-hm-field": "plaintext"},
+      "meta": {"type": "string", "title": "Meta", "x-hm-field": "plaintext"},
+      "language": {"type": "string", "title": "Language", "enum": ["go", "js", "html", "sh", "json", "text"]},
+      "code": {"type": "string", "title": "Code", "x-hm-field": "code"}
+    }},
+    "outputs": {"type": "array", "title": "Outputs", "items": {"type": "object", "properties": {
+      "label": {"type": "string", "title": "Label", "x-hm-field": "plaintext"},
+      "value": {"type": "string", "title": "Value", "x-hm-field": "plaintext"}
+    }}}
+  }
+}

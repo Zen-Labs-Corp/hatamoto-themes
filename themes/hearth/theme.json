@@ -1,7 +1,7 @@
 {
   "name": "hearth",
-  "version": "1.2.0",
-  "description": "Warm, photo-led theme for home builders and trades: split heroes, full-bleed photo bands, a step-by-step process list and a terracotta footer.",
+  "version": "2.0.0",
+  "description": "Minimal business theme on the IBM Carbon design system: grey and ink with one accent, a 16-column grid, square 48px controls, mono photos and a dark shell header.",
   "screenshot": "assets/screenshot.png",
   "csp": {
     "strictScripts": true
@@ -38,22 +38,38 @@
         ],
         "default": "comfortable"
       },
+      "hero_grid_lines": {
+        "type": "boolean",
+        "title": "Grid lines on the hero",
+        "description": "Faint 16-column hairlines behind the hero on wide screens.",
+        "default": true
+      },
+      "photo_tone": {
+        "type": "string",
+        "title": "Photo tone",
+        "description": "Mono shows photos in greyscale with colour on hover; natural keeps their colour.",
+        "enum": [
+          "mono",
+          "natural"
+        ],
+        "default": "mono"
+      },
       "header_cta_label": {
         "type": "string",
         "title": "Header button label",
         "description": "Used only when the site has no header button of its own (Theme settings). Needs an address too; empty hides it.",
-        "default": ""
+        "default": "Book a first call"
       },
       "header_cta_url": {
         "type": "string",
         "title": "Header button address",
         "description": "Where the fallback button leads, in the header, the menu and the footer.",
-        "default": ""
+        "default": "/contact"
       },
       "footer_headline": {
         "type": "string",
         "title": "Footer headline",
-        "description": "The large line in the terracotta footer band.",
+        "description": "The large line in the dark footer.",
         "default": "Let's talk."
       },
       "footer_lead": {
@@ -61,18 +77,6 @@
         "title": "Footer text",
         "description": "The short line under the footer headline.",
         "default": "Tell us what you need and we will get back to you."
-      },
-      "footer_grain": {
-        "type": "boolean",
-        "title": "Footer grain",
-        "description": "A fine film grain over the footer band.",
-        "default": true
-      },
-      "hero_house_mark": {
-        "type": "boolean",
-        "title": "House outline on the hero",
-        "description": "A thin house outline drawn across the split hero on wide screens.",
-        "default": true
       },
       "footer_email": {
         "type": "string",

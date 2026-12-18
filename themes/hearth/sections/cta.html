@@ -1,9 +1,13 @@
-{{define "section-cta"}}{{$c := .Content}}{{$photo := ""}}{{with $c.backgroundImage}}{{$photo = imgsrc .}}{{end}}
-<div class="hm-container hm-cta hm-cta--{{default "plain" $c.backgroundStyle}}{{if $photo}} hm-cta--has-photo{{end}}">
-  {{if $photo}}<img class="ht-band__img" src="{{$photo}}" alt="" decoding="async">{{end}}
-  {{with $c.eyebrow}}<p class="hm-cta__eyebrow" {{hmf "eyebrow"}}>{{.}}</p>{{end}}
-  <h2 class="hm-cta__headline" {{hmf "headline"}}>{{$c.headline}}</h2>
-  {{with $c.subheadline}}<div class="hm-cta__subheadline" {{hmf "subheadline"}} data-hm-kind="richtext">{{.}}</div>{{end}}
-  {{with $c.buttonText}}<p class="hm-cta__actions"><a class="hm-btn" href="{{cta $c.buttonUrl}}" {{hmf "buttonText"}}>{{.}}</a></p>{{end}}
+{{define "section-cta"}}{{$c := .Content}}{{$style := printf "%v" (default "plain" $c.backgroundStyle)}}{{$photo := ""}}{{if eq $style "photo"}}{{with $c.backgroundImage}}{{$photo = imgsrc .}}{{end}}{{end}}
+<div class="hm-cta hm-cta--{{$style}} ht-cta-band{{if $photo}} hm-cta--has-photo ht-cta-band--photo{{end}}">
+  <div class="ht-wrap ht-grid ht-cta-band__in">
+    <div class="ht-cta-band__text">
+      {{with $c.eyebrow}}<p class="hm-cta__eyebrow ht-eyebrow" {{hmf "eyebrow"}}>{{.}}</p>{{end}}
+      <h2 class="hm-cta__headline" {{hmf "headline"}}>{{$c.headline}}</h2>
+      {{with $c.subheadline}}<div class="hm-cta__subheadline ht-lede" {{hmf "subheadline"}} data-hm-kind="richtext">{{.}}</div>{{end}}
+      {{with $c.buttonText}}<p class="hm-cta__actions"><a class="ht-btn" href="{{cta $c.buttonUrl}}"><span {{hmf "buttonText"}}>{{.}}</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true" focusable="false"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a></p>{{end}}
+    </div>
+    {{if $photo}}<div class="ht-cta-band__photo ht-reveal"><div class="ht-ratio"><img class="ht-ph" src="{{$photo}}" alt="" loading="eager"></div></div>{{end}}
+  </div>
 </div>
 {{end}}

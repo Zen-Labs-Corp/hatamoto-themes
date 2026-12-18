@@ -1,0 +1,18 @@
+{{define "stats-num"}}{{if eq (printf "%T" .) "float64"}}{{if lt . 1000000.0}}{{.}}{{else}}{{printf "%.0f" .}}{{end}}{{else}}{{.}}{{end}}{{end}}
+{{define "section-stats"}}{{$c := .Content}}{{$v := default "simple" $c.variant}}{{$img := ""}}{{if eq (printf "%v" $v) "photo"}}{{with $c.backgroundImage}}{{$img = imgsrc .}}{{end}}{{end}}
+<div class="hm-stats hm-stats--{{$v}} hm-stats--cols-{{default 4 $c.columns}} ht-stats{{if eq (printf "%v" $v) "photo"}} ht-stats--photo{{if $img}} ht-stats--has-photo{{end}}{{end}}">
+  {{if $img}}<img class="ht-ph ht-stats__bg" src="{{$img}}" alt="{{$c.imageAlt}}" loading="eager">{{end}}
+  <div class="ht-stats__in ht-wrap">
+    {{if or $c.heading $c.subheading}}<header class="hm-stats__header ht-stats__head">
+      {{with $c.subheading}}<p class="hm-stats__subheading ht-eyebrow" {{hmf "subheading"}}>{{.}}</p>{{end}}
+      {{with $c.heading}}<h2 class="hm-stats__heading ht-h6" {{hmf "heading"}}>{{.}}</h2>{{end}}
+    </header>{{end}}
+    {{if $c.stats}}<dl class="hm-stats__list ht-pstats">
+      {{range $i, $s := $c.stats}}<div class="hm-stats__item">
+        <dt class="hm-stats__label" {{hmf "stats" $i "label"}}>{{$s.label}}</dt>
+        <dd class="hm-stats__value"><span class="hm-stats__number">{{if $s.prefix}}<span {{hmf "stats" $i "prefix"}}>{{$s.prefix}}</span>{{end}}<span {{hmf "stats" $i "value"}}>{{template "stats-num" $s.value}}</span>{{if $s.suffix}}<small {{hmf "stats" $i "suffix"}}>{{$s.suffix}}</small>{{end}}</span>
+          {{if $s.description}}<span class="hm-stats__description" {{hmf "stats" $i "description"}}>{{$s.description}}</span>{{end}}</dd>
+      </div>{{end}}
+    </dl>{{end}}
+  </div>
+</div>{{end}}

@@ -1,0 +1,46 @@
+{{define "ht-process-ld"}}{{if .c.steps}}<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":{{.name}},"step":[{{range $i, $s := .c.steps}}{{if $i}},{{end}}{{$t := plainText $s.description}}{"@type":"HowToStep","name":{{$s.title}},"text":{{if $t}}{{$t}}{{else}}{{$s.title}}{{end}}}{{end}}]}</script>{{end}}{{end}}
+{{define "ht-process-head"}}{{$c := .c}}{{if or $c.eyebrow .name $c.subheading}}<header class="ht-head-row{{if .center}} ht-head-row--center{{end}}"><div>
+    {{with $c.eyebrow}}<p class="ht-eyebrow" {{hmf "eyebrow"}}>{{.}}</p>{{end}}
+    <h2 class="hm-process__heading ht-h5" {{hmf "heading"}}>{{.name}}</h2>
+    {{if and .sub $c.subheading}}<p class="hm-process__subheading ht-muted" {{hmf "subheading"}}>{{$c.subheading}}</p>{{end}}
+  </div>{{if .legend}}<p class="ht-legend" aria-hidden="true"><span><i class="ht-lg-us"></i>We lead</span><span><i class="ht-lg-you"></i>Your team leads</span><span><i class="ht-lg-ms"></i>Milestone</span></p>{{end}}</header>{{end}}{{end}}
+{{define "section-process_steps"}}{{$c := .Content}}{{$name := default "Our Process" (default .Title $c.heading)}}{{$layout := printf "%v" $c.layout}}
+{{if eq $layout "progress"}}<div class="hm-process hm-process--progress ht-wrap">
+  {{template "ht-process-head" (dict "c" $c "name" $name "center" true "sub" true)}}
+  <ol class="hm-process__steps ht-steps">
+    {{range $i, $s := $c.steps}}<li class="hm-process__step ht-step{{if $s.done}} is-done{{end}}">
+      <div class="ht-step__dot">{{if $s.done}}<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.5"/><path d="M5 8.2l2.1 2.1L11 6.2"/></svg>{{else}}<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.5"/></svg>{{end}}
+        <span class="ht-step__label">{{with $s.number}}<span {{hmf "steps" $i "number"}}>{{.}}</span>{{end}}{{if and $s.number $s.label}} · {{end}}{{with $s.label}}<span {{hmf "steps" $i "label"}}>{{.}}</span>{{end}}</span><span class="ht-sr">{{if $s.done}}Completed{{else}}Not started{{end}}</span></div>
+      <h3 class="hm-process__title" {{hmf "steps" $i "title"}}>{{$s.title}}</h3>
+      {{with $s.description}}<div class="hm-process__description ht-muted hm-prose" {{hmf "steps" $i "description"}} data-hm-kind="richtext">{{.}}</div>{{end}}
+    </li>{{end}}
+  </ol>
+  {{template "ht-process-ld" (dict "c" $c "name" $name)}}
+</div>
+{{else if eq $layout "timeline"}}{{$weeks := 0}}{{range $c.steps}}{{$p := split (printf "%v" .code) "-"}}{{if gt (len $p) 1}}{{$st := atoi (index $p 0)}}{{$en := atoi (index $p 1)}}{{if and (gt $st 0) (gt $en $st)}}{{if gt (sub $en 1) $weeks}}{{$weeks = sub $en 1}}{{end}}{{end}}{{end}}{{end}}{{if lt $weeks 1}}{{$weeks = 10}}{{end}}{{if gt $weeks 52}}{{$weeks = 52}}{{end}}
+<div class="hm-process hm-process--timeline ht-wrap">
+  {{template "ht-process-head" (dict "c" $c "name" $name "legend" true)}}
+  <div class="ht-gantt-wrap" tabindex="0" role="region" aria-label="{{$name}}">
+    <div class="ht-gantt" role="table" aria-label="{{$name}}" style="--weeks:{{printf "%d" $weeks}}">
+      <div class="ht-g-row ht-g-head" role="row"><span class="ht-g-name" role="columnheader">Workstream</span><div class="ht-g-weeks">{{range seq $weeks}}<span role="columnheader">W{{add . 1}}</span>{{end}}</div></div>
+      {{$open := false}}{{$prev := ""}}{{range $i, $s := $c.steps}}{{if or (not $open) (ne (printf "%v" $s.title) $prev)}}{{if $open}}</div></div>{{end}}<div class="ht-g-row" role="row"><span class="ht-g-name" role="rowheader" {{hmf "steps" $i "title"}}>{{$s.title}}</span><div class="ht-g-weeks" role="cell">{{$open = true}}{{$prev = printf "%v" $s.title}}{{end}}
+        {{$p := split (printf "%v" $s.code) "-"}}{{$st := 0}}{{$en := 0}}{{if gt (len $p) 1}}{{$st = atoi (index $p 0)}}{{$en = atoi (index $p 1)}}{{end}}
+        {{if and (gt $st 0) (gt $en $st)}}{{if gt $st $weeks}}{{$st = $weeks}}{{end}}{{if gt $en (add $weeks 1)}}{{$en = add $weeks 1}}{{end}}{{if le $en $st}}{{$en = add $st 1}}{{end}}<span class="ht-bar ht-bar--{{if eq (printf "%v" $s.where) "you"}}you{{else}}us{{end}}" style="--s:{{printf "%d" $st}};--e:{{printf "%d" $en}}" {{hmf "steps" $i "label"}}>{{$s.label}}</span>{{else}}{{with $s.label}}<span class="ht-g-text" {{hmf "steps" $i "label"}}>{{.}}</span>{{end}}{{end}}
+        {{with $s.number}}{{$m := atoi .}}{{if gt $m 0}}{{if gt $m (add $weeks 1)}}{{$m = add $weeks 1}}{{end}}<span class="ht-ms" style="--s:{{printf "%d" $m}}" role="img" aria-label="Milestone, week {{$m}}"></span>{{end}}{{end}}
+      {{end}}{{if $open}}</div></div>{{end}}
+    </div>
+  </div>
+  {{with $c.subheading}}<p class="ht-muted ht-gantt-note" {{hmf "subheading"}}>{{.}}</p>{{end}}
+</div>
+{{else}}
+<div class="hm-container hm-process{{if eq $c.layout "cards"}} hm-process--cards{{end}}">
+  {{with $c.eyebrow}}<p class="hm-process__eyebrow" {{hmf "eyebrow"}}>{{.}}</p>{{end}}
+  <h2 class="hm-process__heading" {{hmf "heading"}}>{{$name}}</h2>
+  {{with $c.subheading}}<p class="hm-process__subheading" {{hmf "subheading"}}>{{.}}</p>{{end}}
+  <ol class="hm-process__steps">
+    {{range $i, $s := $c.steps}}{{if eq $c.layout "cards"}}<li class="hm-process__step"><span class="hm-process__marker" {{if $s.label}}{{hmf "steps" $i "label"}}{{else}}{{hmf "steps" $i "number"}}{{end}}>{{if $s.label}}{{$s.label}}{{else}}{{$s.number}}{{end}}</span><div class="hm-process__content"><h3 class="hm-process__title" {{hmf "steps" $i "title"}}>{{$s.title}}</h3>{{with $s.description}}<div class="hm-process__description hm-prose" {{hmf "steps" $i "description"}} data-hm-kind="richtext">{{.}}</div>{{end}}{{with $s.code}}<pre class="hm-code"><code data-hm-kind="code" {{hmf "steps" $i "code"}}>{{.}}</code></pre>{{end}}{{with $s.where}}<p class="hm-process__where">{{if $s.whereUrl}}<a href="{{cta $s.whereUrl}}" {{hmf "steps" $i "where"}}>{{.}}</a>{{else}}<span {{hmf "steps" $i "where"}}>{{.}}</span>{{end}}</p>{{end}}</div></li>{{else}}<li class="hm-process__step"><span class="hm-process__marker" aria-hidden="true">{{if $s.label}}{{$s.label}}{{else if $s.number}}{{$s.number}}{{end}}</span><div class="hm-process__content"><h3 class="hm-process__title" {{hmf "steps" $i "title"}}>{{$s.title}}</h3>{{with $s.description}}<div class="hm-process__description hm-prose" {{hmf "steps" $i "description"}} data-hm-kind="richtext">{{.}}</div>{{end}}{{with $s.where}}<p class="hm-process__where">{{if $s.whereUrl}}<a href="{{cta $s.whereUrl}}" {{hmf "steps" $i "where"}}>{{.}}</a>{{else}}<span {{hmf "steps" $i "where"}}>{{.}}</span>{{end}}</p>{{end}}</div></li>{{end}}
+    {{end}}
+  </ol>
+  {{if $c.steps}}<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":{{$name}},"step":[{{range $i, $s := $c.steps}}{{if $i}},{{end}}{{$t := plainText $s.description}}{"@type":"HowToStep","name":{{$s.title}},"text":{{if $t}}{{$t}}{{else}}{{$s.title}}{{end}}}{{end}}]}</script>{{end}}
+</div>
+{{end}}{{end}}

@@ -1,0 +1,21 @@
+{
+  "x-hm-section": {
+    "title": "Content",
+    "description": "Heading with a rich-text body",
+    "example": {
+      "headline": "A heading for this section",
+      "body": "Write the main text of this section here. Replace this sample with your own words."
+    }
+  },
+  "type": "object",
+  "properties": {
+    "layout": {"type": "string", "title": "Layout", "enum": ["stack", "essay", "statement", "figure"], "default": "stack"},
+    "eyebrow": {"type": "string", "title": "Eyebrow (essay, statement)", "x-hm-field": "plaintext"},
+    "asideGlyph": {"type": "string", "title": "Aside glyph (essay)", "x-hm-field": "plaintext"},
+    "asideText": {"type": "string", "title": "Aside text (essay)", "x-hm-field": "plaintext"},
+    "headline": {"type": "string", "title": "Heading", "x-hm-alias": ["heading"], "x-hm-field": "plaintext"},
+    "image": {"type": "string", "title": "Photo (figure)", "x-hm-field": "image"},
+    "imageAlt": {"type": "string", "title": "Photo description (figure)", "x-hm-field": "plaintext"},
+    "body": {"type": "string", "title": "Body (caption in figure)", "x-hm-field": "richtext"}
+  }
+}

@@ -1,4 +1,4 @@
-# Hearth: design brief
+# Hearth: design brief (2.0)
 
 ## Theme
 
@@ -6,30 +6,67 @@
 - Type: `business`
 - Prefix: `ht`
 - Title: `Hearth`
-- Description: `Warm, photo-led theme for home builders and trades: split heroes, full-bleed photo bands, a step-by-step process list and a terracotta footer.`
-- Palette light: paper `#f2eee7`, surface `#fbf9f5`, ink `#2f2f2f`, muted `#5c5852` (AA on paper),
-  line `#d9d2c7`, primary `#c4492d` (terracotta, AA for text on paper; owner can change), primary
-  ink on primary `#ffffff`, footer gradient `#d65a3a -> #b23f2a`.
-- Palette dark: paper `#1c1a18`, surface `#262320`, ink `#f0ebe3`, muted `#b3aca2`, line `#3b3632`,
-  primary `#e9785a`.
-- Dark mode: `auto` (follows the system, with the template's colour-mode setting).
-- Fonts: `figtree` (Fontsource, OFL) for headings and body (weights 300, 400, 500, 600).
-- Scale: dramatic for display (hero h1 clamp ~2.6rem -> 4rem), tight line-height on headings.
-- Signature details:
-  1. Round outlined arrow buttons (circle + arrow) next to text links and on feature rows.
-  2. Edge-bleed split rows (image to the viewport edge, text in the content column) with an
-     optional thin outline house mark drawn over the split on the hero.
-  3. Terracotta gradient footer band with grain, a big CTA headline and "Back to top".
-- Layouts owned: shell (header with mobile nav, footer), `home`, `page` (section styles), `archive`
-  (2-up image grid with a type label), `single` (title, label, stacked gallery-friendly content),
-  `404`, `search`. Section CSS overrides: `hero` (split variant), `split`, `features`,
-  `process_steps` (hairline rows with icon), `cta` (photo band), `contact_info`, `contact_form`,
-  `card_columns`, `testimonials`, `stats`, `faq`, `team`, `pricing`, `logo_strip`. No own sections.
-- Settings (`settings_schema`, beyond the template's colour mode and spacing):
-  - `header_cta_label` and `header_cta_url` (text and url, default empty; fallback when the site has no header button).
-  - `footer_headline` (text, default "Let's talk.").
-  - `footer_lead` (text, default "Tell us what you need and we will get back to you.").
-  - `footer_grain` (boolean, default true).
-  - `hero_house_mark` (boolean, default true).
-- Out of scope: sliders, scroll animations, own section types, any client content.
+- Description: `Minimal business theme on the IBM Carbon design system: grey and ink with one accent, a 16-column grid, square 48px controls, mono photos and a dark shell header.`
+- Design system: IBM Carbon v11, White theme in light mode and Gray 100 in dark mode.
+- Palette light: background `#ffffff`, layer `#f4f4f4`, layer hover `#e8e8e8`, line `#e0e0e0`,
+  strong line `#8d8d8d`, ink `#161616`, ink 2 `#525252`, ink 3 `#6f6f6f`, inverse `#161616`,
+  accent `#0f62fe` (the owner can change it), accent hover `#0050e6`, focus `#0f62fe`, error
+  `#da1e28`, success `#24a148`. Status colours only in forms and notices.
+- Palette dark: background `#161616`, layer `#262626`, layer hover `#333333`, line `#393939`,
+  strong line `#6f6f6f`, ink `#f4f4f4`, ink 2 `#c6c6c6`, ink 3 `#a8a8a8`, inverse `#0b0b0b`,
+  accent `#4589ff`, link `#78a9ff`, focus `#ffffff`, error `#fa4d56`, success `#42be65`.
+- Dark mode: `auto` (follows the system), with a header toggle.
+- Fonts: IBM Plex Sans (300, 400, 600) for text and headings, light 300 for display; IBM Plex Mono
+  (400) for labels, eyebrows and meta. Both self-hosted (OFL).
+- Type scale: label 12/16, body 14/20 and 16/24, headings 20/28, 28/36 and 32/40 light, display
+  `clamp(2.625rem, 5.4vw, 4.75rem)` light.
+- Spacing: 2 4 8 12 16 24 32 40 48 64 80 96 160; section padding 96 (compact 64).
+- Grid: 16 columns from 1056px (8 at 672px, 4 below), 32px gutter, 32px page margin (16 on
+  mobile), maximum width 1584.
+- Shape: radius 0. Buttons are 48px with the label left and a 16px arrow right. Fields are filled
+  with the layer colour and a 1px bottom rule; focus is a 2px outline; invalid is a 2px error
+  outline with an icon and helper text.
 
+## Signature details
+
+1. Dark 48px shell header: brand, nav with a 3px accent underline on the current page, search and
+   colour-mode icons, the header button flush right as a full-height accent block. On small
+   screens a side panel menu that works without JavaScript.
+2. Faint 16-column hairlines behind the hero (setting `hero_grid_lines`).
+3. Mono photos by default (setting `photo_tone`), colour on hover.
+4. A square 8px accent marker before Plex Mono eyebrow labels.
+5. Tiles separated by 1px gaps, and hairline structured lists.
+6. A large light "Let's talk." footer on the inverse background, link columns and a bottom bar
+   with "Back to top".
+
+## Surfaces
+
+Only built-in section types are restyled; fields a section lacks are added as optional schema
+properties. No own section types.
+
+- Home: hero with a photo, a card and a caption row; centred logo row; centred statement with a
+  bar of three facts; three photo cards; stats over a darkened photo; case study with a before and
+  after table; progress steps; one large quote with logo tabs; latest posts as tiles; FAQ with a
+  contact card; call-to-action band with a photo.
+- Services: page header, tiles with tags and checklists, split rows, pricing tiles with the
+  popular one outlined.
+- Service detail page (`/finance-foundations`): at-a-glance hero, sticky anchor bar, numbered
+  signals, a 10-week timeline chart, a deliverables data table, a single-price box, FAQ, related
+  tiles.
+- About, contact (card plus form with error states), archive, post (sticky table of contents,
+  author box, comments), search, 404.
+
+## Settings
+
+`color_mode`, `density`, `hero_grid_lines` (on), `photo_tone` (mono or natural, mono),
+`header_cta_label`, `header_cta_url`, `footer_headline` ("Let's talk."), `footer_lead`,
+`footer_email`.
+
+## Demo content
+
+Northline Advisory, an invented consultancy: `example.com` addresses, reserved phone numbers, five
+one-colour demo logos and Pexels photos kept in `dev/media`.
+
+## Out of scope
+
+Sliders, scroll animations, own section types, any client content.

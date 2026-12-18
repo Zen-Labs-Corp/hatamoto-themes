@@ -1,0 +1,29 @@
+{
+  "x-hm-section": {
+    "title": "FAQ",
+    "description": "Accordion of questions and answers",
+    "example": {
+      "heading": "Frequently asked questions",
+      "subheading": "Answer the questions visitors ask most.",
+      "faqs": [
+        {"question": "What is the first question?", "answer": "Write a short, helpful answer here."},
+        {"question": "What is the second question?", "answer": "Write another short answer here."},
+        {"question": "What is the third question?", "answer": "Keep answers brief and clear."}
+      ]
+    }
+  },
+  "type": "object",
+  "properties": {
+    "heading": {"type": "string", "title": "Heading", "default": "Frequently Asked Questions", "x-hm-alias": ["headline"], "x-hm-field": "plaintext"},
+    "subheading": {"type": "string", "title": "Subheading", "x-hm-field": "plaintext"},
+    "faqs": {"type": "array", "title": "Questions", "x-hm-alias": ["items"], "items": {"type": "object", "properties": {
+      "question": {"type": "string", "title": "Question", "x-hm-field": "plaintext"},
+      "answer": {"type": "string", "title": "Answer", "x-hm-field": "richtext"}
+    }}},
+    "variant": {"type": "string", "title": "Variant", "enum": ["accordion", "cards"], "default": "accordion"},
+    "asideTitle": {"type": "string", "title": "Side card title", "x-hm-field": "plaintext"},
+    "asideText": {"type": "string", "title": "Side card text", "x-hm-field": "plaintext"},
+    "asideLinkText": {"type": "string", "title": "Side card link text", "x-hm-field": "plaintext"},
+    "asideLinkUrl": {"type": "string", "title": "Side card link URL", "x-hm-field": "url"}
+  }
+}

@@ -1,0 +1,28 @@
+{{define "ht-feature-meta"}}{{$f := .f}}{{$i := .i}}{{with $f.category}}<span class="hm-features__category ht-meta" {{hmf "features" $i "category"}}>{{.}}</span>{{end}}{{with $f.badge}}<span class="hm-features__badge ht-meta" {{hmf "features" $i "badge"}}>{{.}}</span>{{end}}{{if $f.icon}}<span class="hm-features__icon" aria-hidden="true" {{hmf "features" $i "icon"}}>{{$f.icon}}</span>{{end}}{{end}}
+{{define "section-features"}}{{$c := .Content}}{{$v := default "cards" $c.variant}}
+<div class="hm-features hm-features--{{$v}} hm-features--cols-{{default 3 $c.columns}} ht-wrap">
+  {{if or $c.eyebrow $c.heading $c.subheading}}<header class="hm-features__header ht-head-row{{if or (eq $v "minimal") (eq $v "centered")}} ht-head-row--center{{end}}"><div>
+    {{with $c.eyebrow}}<p class="ht-eyebrow" {{hmf "eyebrow"}}>{{.}}</p>{{end}}
+    {{with $c.heading}}<h2 class="hm-features__heading ht-h5" {{hmf "heading"}}>{{.}}</h2>{{end}}
+    {{with $c.subheading}}<p class="hm-features__subheading ht-muted" {{hmf "subheading"}}>{{.}}</p>{{end}}
+  </div></header>{{end}}
+  {{if $c.features}}{{if eq $v "minimal"}}<ol class="hm-features__list ht-signals">
+    {{range $i, $f := $c.features}}<li class="hm-features__item">
+      <span class="hm-features__number ht-signal__num" {{hmf "features" $i "number"}}>{{default (printf "%02d" (add $i 1)) $f.number}}</span>{{template "ht-feature-meta" (dict "f" $f "i" $i)}}
+      <h3 class="hm-features__title" {{hmf "features" $i "title"}}>{{$f.title}}</h3>
+      {{with $f.description}}<p class="hm-features__description ht-muted" {{hmf "features" $i "description"}}>{{.}}</p>{{end}}
+      {{with $f.link}}<a class="hm-features__link" href="{{cta .}}" {{hmf "features" $i "linkText"}}>{{default "Learn more" $f.linkText}}</a>{{end}}
+    </li>{{end}}
+  </ol>{{else}}<ul class="hm-features__list ht-cards ht-cards--{{default 3 $c.columns}}">
+    {{range $i, $f := $c.features}}<li class="hm-features__item ht-card ht-reveal{{if $f.image}} ht-card--photo{{end}}">
+      {{with $f.image}}{{with imgsrc .}}<div class="ht-ratio"><img class="ht-ph" src="{{.}}" alt="{{$f.imageAlt}}" loading="eager" {{hmf "features" $i "image"}}></div>{{end}}{{end}}
+      <div class="ht-card__body">
+        {{with $f.number}}<span class="hm-features__number ht-meta" {{hmf "features" $i "number"}}>{{.}}</span>{{end}}{{template "ht-feature-meta" (dict "f" $f "i" $i)}}
+        <h3 class="hm-features__title ht-h4" {{hmf "features" $i "title"}}>{{if $f.link}}<a class="ht-card__link" href="{{cta $f.link}}">{{$f.title}}</a>{{else}}{{$f.title}}{{end}}</h3>
+        {{with $f.description}}<p class="hm-features__description ht-muted" {{hmf "features" $i "description"}}>{{.}}</p>{{end}}
+        {{with $f.link}}<span class="hm-features__link ht-link-arrow" aria-hidden="true"><span {{hmf "features" $i "linkText"}}>{{default "Learn more" $f.linkText}}</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" focusable="false"><path d="M2 8h12M9 3l5 5-5 5"/></svg></span>{{end}}
+        {{with $f.tags}}<div class="hm-features__tags ht-meta" {{hmf "features" $i "tags"}}>{{.}}</div>{{end}}
+      </div>
+    </li>{{end}}
+  </ul>{{end}}{{end}}
+</div>{{end}}

@@ -1,0 +1,23 @@
+{{define "section-card_columns"}}{{$c := .Content}}
+<div class="hm-card-columns hm-card-columns--cols-{{default 3 $c.columnCount}} ht-wrap ht-grid ht-cc">
+  {{if or $c.eyebrow $c.heading $c.subheading}}<header class="ht-c-lead ht-cc__head">
+    {{with $c.eyebrow}}<p class="ht-eyebrow" {{hmf "eyebrow"}}>{{.}}</p>{{end}}
+    {{with $c.heading}}<h2 class="hm-card-columns__heading ht-h5" {{hmf "heading"}}>{{.}}</h2>{{end}}
+    {{with $c.subheading}}<p class="ht-muted" {{hmf "subheading"}}>{{.}}</p>{{end}}
+  </header>{{end}}
+  <div class="ht-c-main ht-cc__main">
+  {{if $c.columns}}<div class="hm-card-columns__grid ht-cc__grid">
+    {{range $i, $col := $c.columns}}<article class="hm-card-columns__col ht-cc__tile">
+      {{with $col.label}}<p class="hm-card-columns__label ht-tag" {{hmf "columns" $i "label"}}>{{.}}</p>{{end}}
+      {{with $col.title}}<h3 class="hm-card-columns__title" {{hmf "columns" $i "title"}}>{{if $col.url}}<a class="ht-card__link" href="{{cta $col.url}}">{{.}}</a>{{else}}{{.}}{{end}}</h3>{{end}}
+      {{with $col.description}}<p class="hm-card-columns__description ht-muted" {{hmf "columns" $i "description"}}>{{.}}</p>{{end}}
+      {{if $col.items}}<ul class="hm-card-columns__items ht-checks">{{range $j, $it := $col.items}}<li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true" focusable="false"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg><span {{hmf "columns" $i "items" $j}}>{{$it}}</span></li>{{end}}</ul>{{end}}
+      {{if $col.url}}<span class="ht-link-arrow ht-cc__go" aria-hidden="true"><span {{hmf "columns" $i "linkText"}}>{{default "See this service" $col.linkText}}</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" focusable="false"><path d="M2 8h12M9 3l5 5-5 5"/></svg></span>{{end}}
+    </article>{{end}}
+  </div>{{end}}
+  {{if $c.notes}}<div class="hm-card-columns__notes ht-cc__notes">{{range $i, $n := $c.notes}}<div class="hm-card-columns__note">
+    {{with $n.title}}<h4 class="hm-card-columns__note-title" {{hmf "notes" $i "title"}}>{{.}}</h4>{{end}}
+    {{with $n.text}}<p class="hm-card-columns__note-text ht-muted" {{hmf "notes" $i "text"}}>{{.}}</p>{{end}}
+  </div>{{end}}</div>{{end}}
+  </div>
+</div>{{end}}

@@ -1,0 +1,10 @@
+{{define "content"}}<section class="ht-nf"><div class="ht-wrap ht-grid">
+<p class="ht-nf__code" aria-hidden="true">4<span class="ht-accent">0</span>4</p>
+<div class="ht-nf__main">
+<h1 class="ht-h5">{{t . "not_found_title"}}</h1>
+<p class="ht-muted ht-nf__msg">{{t . "not_found_message"}}</p>
+{{template "ht-searchbar" dict "Label" (t . "search_site_label") "Query" "" "Placeholder" (t . "search") "Type" "" "Submit" (t . "search")}}
+<a class="ht-btn ht-btn--tertiary ht-nf__home" href="/"><span>{{t . "back_to_home"}}</span>{{template "ht-arrow-ico"}}</a>
+</div>
+{{with .Site.Nav}}<nav class="ht-nf__pop" aria-label="Popular pages"><p class="ht-eyebrow">Popular pages</p><ul class="ht-results">{{range .}}{{if not .NoLink}}<li class="ht-result"><a href="{{cta .Href}}"><span class="ht-result__title">{{.Label}}</span><span class="ht-result__path">{{.Href}}</span></a></li>{{end}}{{end}}</ul></nav>{{end}}
+</div></section>{{end}}

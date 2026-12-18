@@ -1,0 +1,16 @@
+{{define "content"}}<div class="ht-hero ht-hero--header ht-pagehead"><div class="ht-wrap ht-grid"><div class="ht-hero__text">
+<h1 class="ht-display ht-search__title">{{t . "search"}}</h1>
+{{template "ht-searchbar" dict "Label" (t . "search_site_label") "Query" .Query "Placeholder" (t . "search") "Type" .SearchType "Submit" (t . "search")}}
+{{if .Query}}{{with .Pagination}}{{if gt .Total 0}}<p class="ht-search__count" role="status">{{if eq .Total 1}}{{t $ "search_results_one" .Total}}{{else}}{{t $ "search_results_other" .Total}}{{end}} &ldquo;{{$.Query}}&rdquo;</p>{{end}}{{end}}{{end}}
+</div></div></div>
+<div class="ht-wrap ht-listing ht-search">
+{{if .Query}}{{if .Items}}<ul class="ht-results">{{range .Items}}<li class="ht-result"><a href="{{.URL}}"><h2 class="ht-result__title">{{.Title}}</h2>{{with .Excerpt}}<p class="ht-result__excerpt">{{.}}</p>{{end}}<p class="ht-result__meta">{{with .Category}}<span>{{.}}</span>{{end}}{{if not .PublishedAt.IsZero}}<time datetime="{{formatDate .PublishedAt "2006-01-02"}}">{{formatDate .PublishedAt "2 January 2006"}}</time>{{end}}<span class="ht-result__path">{{.URL}}</span></p></a></li>{{end}}</ul>
+{{template "ht-pager" .}}
+{{else}}<div class="ht-empty">
+<svg class="ht-empty__pict" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><circle cx="34" cy="34" r="22"/><path d="M50 50l20 20M26 26l16 16M42 26L26 42"/></svg>
+<h2 class="ht-empty__title">{{t . "no_results_for"}} &ldquo;{{.Query}}&rdquo;</h2>
+<p class="ht-muted">Check the spelling, try a shorter word, or start from one of these pages.</p>
+<div class="ht-hero__actions">{{$n := 0}}{{range .Site.Nav}}{{if and (lt $n 2) (not .NoLink)}}{{$n = add $n 1}}<a class="ht-btn{{if eq $n 2}} ht-btn--tertiary{{end}}" href="{{cta .Href}}"><span>{{.Label}}</span>{{template "ht-arrow-ico"}}</a>{{end}}{{end}}{{if eq $n 0}}<a class="ht-btn" href="/"><span>{{t . "back_to_home"}}</span>{{template "ht-arrow-ico"}}</a>{{end}}</div>
+</div>{{end}}
+{{else}}<p class="ht-muted ht-search__prompt">{{t . "search_prompt"}}</p>{{end}}
+</div>{{end}}

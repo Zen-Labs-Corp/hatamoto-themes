@@ -1,0 +1,29 @@
+{{define "ht-arrow-ico"}}<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true" focusable="false"><path d="M2 8h12M9 3l5 5-5 5"/></svg>{{end}}
+{{define "ht-crumbs"}}{{$v := .V}}<nav class="ht-crumbs" aria-label="Breadcrumb"><ol>{{with $v.VisibleCrumbs}}{{range .}}<li{{if .Current}} aria-current="page"{{end}}>{{if .Href}}<a href="{{.Href}}">{{.Name}}</a>{{else}}{{.Name}}{{end}}</li>{{end}}{{else}}<li><a href="/">Home</a></li><li aria-current="page">{{.Current}}</li>{{end}}</ol></nav>{{end}}
+{{define "ht-switcher"}}{{$terms := terms "category" 12}}{{if $terms}}<nav class="ht-switcher" aria-label="{{.Label}}">
+{{with .All}}<a href="{{.}}"{{if $.AllOn}} aria-current="page"{{end}}>{{$.AllLabel}}</a>{{end}}{{range $terms}}<a href="{{.URL}}"{{if eq .Slug $.Active}} aria-current="page"{{end}}>{{.Name}}</a>{{end}}
+</nav>{{end}}{{end}}
+{{define "ht-post-meta"}}<p class="ht-post__meta">{{with .Category}}<span>{{.}}</span>{{end}}{{if not .PublishedAt.IsZero}}<time datetime="{{formatDate .PublishedAt "2006-01-02"}}">{{formatDate .PublishedAt "2 January 2006"}}</time>{{end}}</p>{{end}}
+{{define "ht-post-image"}}{{with .Image}}{{$ps := picturesources . $.Sizes}}<div class="ht-ratio ht-ratio--16x10">{{if $ps}}<picture>{{$ps}}{{end}}<img class="ht-ph" src="{{imgsrc .}}"{{with srcset .}} srcset="{{.}}" sizes="{{$.Sizes}}"{{end}} alt="" loading="{{$.Loading}}">{{if $ps}}</picture>{{end}}</div>{{end}}{{end}}
+{{define "ht-post-tile"}}<article class="ht-post ht-reveal">
+{{template "ht-post-image" dict "Image" .Image "Sizes" "(min-width: 66rem) 30rem, (min-width: 42rem) 50vw, 100vw" "Loading" "eager"}}
+<div class="ht-post__body">{{template "ht-post-meta" .}}<h2 class="ht-post__title"><a href="{{.URL}}">{{.Title}}</a></h2>{{with .Excerpt}}<p class="ht-post__excerpt">{{.}}</p>{{end}}</div>
+<span class="ht-post__go">{{template "ht-arrow-ico"}}</span>
+</article>{{end}}
+{{define "ht-post-feature"}}<article class="ht-post ht-post--feature ht-reveal">
+{{template "ht-post-image" dict "Image" .Image "Sizes" "(min-width: 66rem) 60rem, 100vw" "Loading" "eager"}}
+<div class="ht-post__body">{{template "ht-post-meta" .}}<h2 class="ht-post__title"><a href="{{.URL}}">{{.Title}}</a></h2>{{with .Excerpt}}<p class="ht-post__excerpt">{{.}}</p>{{end}}</div>
+<span class="ht-post__go">{{template "ht-arrow-ico"}}</span>
+</article>{{end}}
+{{define "ht-pager"}}{{with .Pagination}}{{if gt .Total 0}}{{$from := add (mul (sub .Page 1) .PerPage) 1}}{{$to := mul .Page .PerPage}}{{if gt $to .Total}}{{$to = .Total}}{{end}}<nav class="ht-pager" aria-label="{{t $ "pager_label"}}">
+<p class="ht-pager__info">{{$from}} to {{$to}} of {{.Total}}</p>
+<div class="ht-pager__nav">{{if .HasPrev}}<a rel="prev" href="{{.PrevURL}}" aria-label="{{t $ "pager_previous"}}"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true" focusable="false"><path d="M10 3L5 8l5 5"/></svg></a>{{else}}<span aria-disabled="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true" focusable="false"><path d="M10 3L5 8l5 5"/></svg></span>{{end}}
+<span class="ht-pager__page">{{.Page}} / {{.TotalPages}}</span>
+{{if .HasNext}}<a rel="next" href="{{.NextURL}}" aria-label="{{t $ "pager_next"}}"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true" focusable="false"><path d="M6 3l5 5-5 5"/></svg></a>{{else}}<span aria-disabled="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true" focusable="false"><path d="M6 3l5 5-5 5"/></svg></span>{{end}}</div>
+</nav>{{end}}{{end}}{{end}}
+{{define "ht-searchbar"}}<form class="ht-sbar" role="search" action="/search" method="get">
+<div class="ht-sbar__field"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="9" cy="9" r="6"/><path d="M13.5 13.5L18 18"/></svg>
+<label class="ht-sr" for="hm-search-q">{{.Label}}</label>
+<input id="hm-search-q" class="ht-sbar__input" type="search" name="q" value="{{.Query}}" placeholder="{{.Placeholder}}" autocomplete="off"></div>
+{{with .Type}}<input type="hidden" name="type" value="{{.}}">{{end}}<button class="ht-btn ht-sbar__btn" type="submit"><span>{{.Submit}}</span>{{template "ht-arrow-ico"}}</button>
+</form>{{end}}
