@@ -1,0 +1,28 @@
+{
+  "x-hm-section": {"title": "Stats", "description": "Row of headline numbers",
+    "example": {
+      "heading": "Numbers at a glance",
+      "subheading": "A few figures worth highlighting.",
+      "stats": [{"value": 100, "suffix": "+", "label": "First metric"}, {"value": 24, "label": "Second metric"}, {"value": 99, "suffix": "%", "label": "Third metric"}]
+    }
+  },
+  "type": "object",
+  "properties": {
+    "heading": {"type": "string", "title": "Heading", "x-hm-alias": ["headline"], "x-hm-field": "plaintext"},
+    "subheading": {"type": "string", "title": "Subheading", "x-hm-field": "plaintext"},
+    "variant": {"type": "string", "title": "Variant", "enum": ["simple", "cards", "bordered", "photo"], "default": "simple"},
+    "backgroundImage": {"type": "string", "title": "Background photo (photo variant)", "x-hm-field": "image"},
+    "imageAlt": {"type": "string", "title": "Photo description", "x-hm-field": "plaintext"},
+    "columns": {"type": "integer", "title": "Columns", "enum": [2, 3, 4], "default": 4},
+    "stats": {
+      "type": "array", "title": "Stats", "x-hm-alias": ["items"],
+      "items": {"type": "object", "properties": {
+        "value": {"type": "number", "title": "Value", "x-hm-field": "plaintext"},
+        "prefix": {"type": "string", "title": "Prefix", "x-hm-field": "plaintext"},
+        "suffix": {"type": "string", "title": "Suffix", "x-hm-field": "plaintext"},
+        "label": {"type": "string", "title": "Label", "x-hm-field": "plaintext"},
+        "description": {"type": "string", "title": "Description", "x-hm-field": "plaintext"}
+      }}
+    }
+  }
+}
