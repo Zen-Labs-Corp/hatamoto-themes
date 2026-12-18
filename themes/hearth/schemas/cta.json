@@ -1,5 +1,14 @@
 {
-  "x-hm-section": {"title": "Call to action", "description": "Closing band with a headline and one button, optionally with a photo on the right"},
+  "x-hm-section": {
+    "title": "Call to action",
+    "description": "Closing banner with a headline and one button",
+    "example": {
+      "headline": "Ready to get started?",
+      "subheadline": "Add one sentence that tells visitors what happens next.",
+      "buttonText": "Get started",
+      "buttonUrl": "#"
+    }
+  },
   "type": "object",
   "properties": {
     "eyebrow": {"type": "string", "title": "Kicker", "x-hm-field": "plaintext"},
@@ -8,6 +17,7 @@
     "buttonText": {"type": "string", "title": "Button text", "x-hm-field": "plaintext"},
     "buttonUrl": {"type": "string", "title": "Button URL", "x-hm-field": "url"},
     "backgroundImage": {"type": "string", "title": "Background photo", "x-hm-field": "image"},
-    "backgroundStyle": {"type": "string", "title": "Background", "enum": ["plain", "tinted", "dark", "photo"], "default": "plain"}
+    "backgroundStyle": {"type": "string", "title": "Background", "enum": ["plain", "tinted", "dark", "kasumi", "photo"], "default": "plain"},
+    "layout": {"type": "string", "title": "Layout", "enum": ["centered", "split"], "default": "centered"}
   }
 }
