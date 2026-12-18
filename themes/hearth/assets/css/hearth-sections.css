@@ -99,3 +99,49 @@
   .ht-body .ht-statement__body li { border-bottom: 0; border-right: 1px solid var(--ht-line); }
   .ht-body .ht-statement__body li:last-child { border-right: 0; }
 }
+
+/* ---- features: photo cards, tiles (no photo), numbered signals ---- */
+.ht-body .ht-h5 { margin: 0; font-size: var(--ht-h5); font-weight: 300; line-height: 1.25; }
+.ht-body .ht-h4 { margin: 0; font-size: var(--ht-h4); font-weight: 400; line-height: 1.29; }
+.ht-body .ht-muted { margin: 0; color: var(--ht-ink-2); font-size: var(--ht-body-1); line-height: 1.43; }
+.ht-body .ht-meta { font: 400 var(--ht-label)/1rem var(--ht-mono); letter-spacing: .32px; color: var(--ht-ink-2); }
+.ht-body .ht-head-row { display: flex; max-width: none; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--s5); margin-bottom: var(--s8); padding: 0; }
+.ht-body .ht-head-row .ht-eyebrow { margin: 0 0 var(--s4); }
+.ht-body .ht-head-row--center { justify-content: center; text-align: center; }
+.ht-body .ht-head-row--center > div { max-width: 40rem; }
+.ht-body .hm-features { padding-block: var(--ht-section); }
+
+.ht-body .ht-cards { display: grid; grid-template-columns: 1fr; gap: var(--ht-gutter); margin: 0; padding: 0; list-style: none; border: 0; background: none; }
+.ht-body .ht-card { position: relative; display: flex; flex-direction: column; margin: 0; padding: 0; border: 0; border-bottom: 1px solid var(--ht-line); border-radius: 0; background: none; color: var(--ht-ink); }
+.ht-body .ht-card--photo:hover { background: none; }
+.ht-body .ht-card .ht-ratio { aspect-ratio: 4 / 3; }
+.ht-body .ht-card .ht-ph { transition: transform var(--ht-mod) var(--ht-ease), filter var(--ht-mod) var(--ht-ease); }
+.ht-body .ht-card:hover .ht-ph { transform: scale(1.03); }
+.ht-body .ht-card__body { display: flex; flex-direction: column; gap: var(--s4); padding: var(--s6) 0 var(--s7); }
+.ht-body .ht-card__body .ht-link-arrow { margin-top: var(--s3); }
+.ht-body a.ht-card__link { color: var(--ht-ink); text-decoration: none; }
+.ht-body a.ht-card__link::after { content: ""; position: absolute; inset: 0; }
+.ht-body a.ht-card__link:focus-visible { outline: 0; }
+.ht-body .ht-card:has(.ht-card__link:focus-visible) { outline: 2px solid var(--ht-focus); outline-offset: 2px; }
+/* no photo: Carbon tile on a 1px grid */
+.ht-body .ht-cards:not(:has(.ht-card--photo)) { gap: 1px; background: var(--ht-line); }
+.ht-body .ht-card:not(.ht-card--photo) { min-height: 14rem; padding: var(--s5) var(--s5) var(--s9); border: 0; background: var(--ht-layer); transition: background var(--ht-fast) var(--ht-ease); }
+.ht-body .ht-card:not(.ht-card--photo):hover { background: var(--ht-layer-hover); }
+.ht-body .ht-card:not(.ht-card--photo) .ht-card__body { padding: 0; }
+.ht-body .ht-card:not(.ht-card--photo) .ht-link-arrow { position: absolute; right: var(--s5); bottom: var(--s5); margin: 0; }
+.ht-body .ht-card:not(.ht-card--photo) .ht-link-arrow > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (min-width: 672px) {
+  .ht-body .ht-cards--3, .ht-body .ht-cards--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ht-body .ht-cards--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1056px) {
+  .ht-body .ht-cards--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ht-body .ht-cards--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+.ht-body .ht-signals { display: grid; grid-template-columns: 1fr; gap: 1px; margin: 0; padding: 0; list-style: none; border: 1px solid var(--ht-line); background: var(--ht-line); }
+.ht-body .ht-signals > li { display: flex; flex-direction: column; gap: var(--s4); margin: 0; padding: var(--s6) var(--s5) var(--s8); border: 0; border-radius: 0; background: var(--ht-bg); }
+.ht-body .ht-signals h3 { margin: 0; font-size: var(--ht-h3); }
+.ht-body .ht-signal__num { font: 400 var(--ht-h4)/1.29 var(--ht-mono); color: var(--ht-accent); }
+@media (min-width: 672px) { .ht-body .ht-signals { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1056px) { .ht-body .ht-signals { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
