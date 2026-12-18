@@ -1,5 +1,5 @@
 {{define "ht-tq-author"}}{{$t := .t}}{{$i := .i}}<figcaption class="hm-testimonials__author">
-  {{if $t.avatar}}{{with imgsrc $t.avatar}}<img class="hm-testimonials__avatar ht-ph" src="{{.}}" alt="" width="48" height="48" loading="eager" decoding="async">{{end}}{{end}}
+  {{if $t.avatar}}{{with imgsrc $t.avatar}}<img class="hm-testimonials__avatar ht-ph" src="{{.}}" alt="" width="48" height="48" loading="eager">{{end}}{{end}}
   <span class="hm-testimonials__person">
     <strong class="hm-testimonials__name" {{hmf "testimonials" $i "name"}}>{{$t.name}}</strong>
     {{if or $t.title $t.company}}<span class="hm-testimonials__role">{{if $t.title}}<span {{hmf "testimonials" $i "title"}}>{{$t.title}}</span>{{end}}{{if and $t.title $t.company}}, {{end}}{{if $t.company}}<span {{hmf "testimonials" $i "company"}}>{{$t.company}}</span>{{end}}</span>{{end}}
@@ -8,7 +8,7 @@
 {{define "section-testimonials"}}{{$c := .Content}}{{$v := default "grid" $c.variant}}
 {{if and (eq (printf "%v" $v) "strip") $c.testimonials}}{{$t := index $c.testimonials 0}}<div class="hm-testimonials hm-testimonials--strip ht-strip">
   <div class="ht-wrap ht-grid ht-strip__in">
-    <div class="ht-strip__logo">{{with $t.logo}}{{with imgsrc .}}<img src="{{.}}" alt="{{$t.company}}" height="32" loading="eager" decoding="async" {{hmf "testimonials" 0 "logo"}}>{{end}}{{else}}{{with $t.company}}<span class="ht-strip__co" {{hmf "testimonials" 0 "company"}}>{{.}}</span>{{end}}{{end}}</div>
+    <div class="ht-strip__logo">{{with $t.logo}}{{with imgsrc .}}<img src="{{.}}" alt="{{$t.company}}" height="32" loading="eager" {{hmf "testimonials" 0 "logo"}}>{{end}}{{else}}{{with $t.company}}<span class="ht-strip__co" {{hmf "testimonials" 0 "company"}}>{{.}}</span>{{end}}{{end}}</div>
     <figure class="ht-strip__quote">
       <blockquote class="hm-testimonials__quote" {{hmf "testimonials" 0 "quote"}}>{{$t.quote}}</blockquote>
       <figcaption class="ht-strip__cite"><span {{hmf "testimonials" 0 "name"}}>{{$t.name}}</span>{{if or $t.title $t.company}}, {{end}}{{with $t.title}}<span {{hmf "testimonials" 0 "title"}}>{{.}}</span>{{end}}{{if and $t.title $t.company}}, {{end}}{{with $t.company}}<span {{hmf "testimonials" 0 "company"}}>{{.}}</span>{{end}}</figcaption>
@@ -22,7 +22,7 @@
   </div></header>{{end}}
   {{if $c.testimonials}}{{if eq (printf "%v" $v) "featured"}}
   <div class="ht-qtabs" role="tablist" aria-label="{{default "Clients" $c.heading}}" hidden data-ht-js>
-    {{range $i, $t := $c.testimonials}}<button type="button" class="ht-qtab" role="tab" id="hm-qt-{{$.ID}}-{{$i}}" aria-controls="hm-qp-{{$.ID}}-{{$i}}" aria-selected="{{if eq $i 0}}true{{else}}false{{end}}" tabindex="{{if eq $i 0}}0{{else}}-1{{end}}">{{with $t.logo}}{{with imgsrc .}}<img src="{{.}}" alt="" height="28" loading="eager" decoding="async">{{end}}<span class="ht-sr">{{$t.company}}</span>{{else}}<span>{{if $t.company}}{{$t.company}}{{else}}{{$t.name}}{{end}}</span>{{end}}</button>{{end}}
+    {{range $i, $t := $c.testimonials}}<button type="button" class="ht-qtab" role="tab" id="hm-qt-{{$.ID}}-{{$i}}" aria-controls="hm-qp-{{$.ID}}-{{$i}}" aria-selected="{{if eq $i 0}}true{{else}}false{{end}}" tabindex="{{if eq $i 0}}0{{else}}-1{{end}}">{{with $t.logo}}{{with imgsrc .}}<img src="{{.}}" alt="" height="28" loading="eager">{{end}}<span class="ht-sr">{{$t.company}}</span>{{else}}<span>{{if $t.company}}{{$t.company}}{{else}}{{$t.name}}{{end}}</span>{{end}}</button>{{end}}
   </div>
   <div class="hm-testimonials__list ht-qpanels">
     {{range $i, $t := $c.testimonials}}<figure class="hm-testimonials__figure ht-qpanel" id="hm-qp-{{$.ID}}-{{$i}}" role="tabpanel" aria-labelledby="hm-qt-{{$.ID}}-{{$i}}">

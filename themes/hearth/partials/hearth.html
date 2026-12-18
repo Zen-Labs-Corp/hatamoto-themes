@@ -4,7 +4,7 @@
 {{with .All}}<a href="{{.}}"{{if $.AllOn}} aria-current="page"{{end}}>{{$.AllLabel}}</a>{{end}}{{range $terms}}<a href="{{.URL}}"{{if eq .Slug $.Active}} aria-current="page"{{end}}>{{.Name}}</a>{{end}}
 </nav>{{end}}{{end}}
 {{define "ht-post-meta"}}<p class="ht-post__meta">{{with .Category}}<span>{{.}}</span>{{end}}{{if not .PublishedAt.IsZero}}<time datetime="{{formatDate .PublishedAt "2006-01-02"}}">{{formatDate .PublishedAt "2 January 2006"}}</time>{{end}}</p>{{end}}
-{{define "ht-post-image"}}{{with .Image}}{{$ps := picturesources . $.Sizes}}<div class="ht-ratio ht-ratio--16x10">{{if $ps}}<picture>{{$ps}}{{end}}<img class="ht-ph" src="{{imgsrc .}}"{{with srcset .}} srcset="{{.}}" sizes="{{$.Sizes}}"{{end}} alt="" loading="{{$.Loading}}" decoding="async">{{if $ps}}</picture>{{end}}</div>{{end}}{{end}}
+{{define "ht-post-image"}}{{with .Image}}{{$ps := picturesources . $.Sizes}}<div class="ht-ratio ht-ratio--16x10">{{if $ps}}<picture>{{$ps}}{{end}}<img class="ht-ph" src="{{imgsrc .}}"{{with srcset .}} srcset="{{.}}" sizes="{{$.Sizes}}"{{end}} alt="" loading="{{$.Loading}}">{{if $ps}}</picture>{{end}}</div>{{end}}{{end}}
 {{define "ht-post-tile"}}<article class="ht-post ht-reveal">
 {{template "ht-post-image" dict "Image" .Image "Sizes" "(min-width: 66rem) 30rem, (min-width: 42rem) 50vw, 100vw" "Loading" "eager"}}
 <div class="ht-post__body">{{template "ht-post-meta" .}}<h2 class="ht-post__title"><a href="{{.URL}}">{{.Title}}</a></h2>{{with .Excerpt}}<p class="ht-post__excerpt">{{.}}</p>{{end}}</div>
