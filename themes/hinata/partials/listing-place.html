@@ -7,7 +7,7 @@
 <p class="hin-place__sub">{{range $i, $c := $cats}}{{if $i}}, {{end}}<a href="{{$c.URL}}">{{$c.Title}}</a>{{end}}{{with $area}} · <a href="{{.URL}}">{{.Title}}</a>{{end}}{{with $a.price_range}} · <span aria-label="Price range {{.}}">{{.}}</span>{{end}}</p>
 {{$ts := printf "%v" $a.trading_status}}{{if eq $ts "temporarily_closed"}}<p class="hin-place__status" role="status">Temporarily closed</p>{{else if eq $ts "closed"}}<p class="hin-place__status" role="status">Closed permanently</p>{{end}}
 <p class="hin-acts">{{with $ph}}<a class="hin-btn hin-btn--primary" href="{{telHref .}}">Call</a>{{end}}{{with $web}}<a class="hin-btn" href="{{safeHref .}}" rel="noopener">Website</a>{{end}}{{with $dirs}}<a class="hin-btn" href="{{.}}" rel="noopener">Directions</a>{{end}}</p></header>
-{{if gt $total 0}}<div class="hin-gal"><ul class="hin-gal__all">
+{{if gt $total 0}}<div class="hin-gal"><ul class="hin-gal__all" tabindex="0" aria-label="Photos">
 {{$i := 0}}{{with $fs}}{{$i = 1}}<li><img src="{{.}}" alt="{{$title}}" width="1200" height="800"></li>
 {{end}}{{range $a.gallery}}{{with imgsrc .}}{{if ne . $fs}}{{$i = add $i 1}}<li><img src="{{.}}" alt="Photo {{$i}} of {{$total}}" loading="lazy" width="600" height="400"></li>
 {{end}}{{end}}{{end}}</ul></div>
@@ -18,7 +18,7 @@
 <div class="hin-slot hin-slot--reviews">{{with $e}}{{template "section-dispatch" dict "Type" "listing_reviews" "Content" (dict "entry" .ID)}}{{end}}</div>
 </div><aside class="hin-place__rail" aria-label="Contact and opening hours">
 {{template "hin-hours" (dict "Hours" $a.hours "Note" $a.hours_note)}}
-{{if or $a.address_line $a.town $a.postcode}}<p class="hin-addr">{{with $a.address_line}}{{.}}{{end}}{{if and $a.address_line $a.town}}, {{end}}{{with $a.town}}{{.}}{{end}} {{with $a.postcode}}{{.}}{{end}}</p>{{end}}
+{{if eq (printf "%v" $a.location_precision) "area"}}{{with $a.town}}<p class="hin-addr">{{.}}</p>{{end}}{{else if or $a.address_line $a.town $a.postcode}}<p class="hin-addr">{{with $a.address_line}}{{.}}{{end}}{{if and $a.address_line $a.town}}, {{end}}{{with $a.town}}{{.}}{{end}} {{with $a.postcode}}{{.}}{{end}}</p>{{end}}
 {{with $ph}}<p><a href="{{telHref .}}">{{.}}</a></p>{{end}}{{with $a.public_email}}<p><a href="{{safeHref (printf "mailto:%s" .)}}">{{.}}</a></p>{{end}}{{with $web}}<p><a href="{{safeHref .}}" rel="noopener">{{.}}</a></p>{{end}}
 <p class="hin-share"><a href="{{safeHref (printf "mailto:?subject=%s" $title)}}">Share by email</a></p>
 {{if $hasForm}}<section class="hin-place__msg" aria-labelledby="hin-msg-h"><h2 id="hin-msg-h" class="hin-enquiry__h">Message this business</h2>

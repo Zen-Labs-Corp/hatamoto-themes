@@ -4,6 +4,7 @@
 <div class="hin-card__body">
 {{template "hin-listing-price" dict "A" $a "Cur" .Cur}}
 <h3 class="hin-card__title"><a href="{{$it.URL}}">{{$it.Title}}</a></h3>
-{{if or $a.address_line $a.town}}<p class="hin-card__addr">{{with $a.address_line}}{{.}}{{end}}{{if and $a.address_line $a.town}}, {{end}}{{with $a.town}}{{.}}{{end}}</p>
+{{if eq (printf "%v" $a.location_precision) "area"}}{{with $a.town}}<p class="hin-card__addr">{{.}}</p>
+{{end}}{{else if or $a.address_line $a.town}}<p class="hin-card__addr">{{with $a.address_line}}{{.}}{{end}}{{if and $a.address_line $a.town}}, {{end}}{{with $a.town}}{{.}}{{end}}</p>
 {{end}}{{template "hin-listing-facts" dict "A" $a "Mode" "line" "Variant" (default "auto" .Variant) "Cur" .Cur}}</div>
 </article>{{end}}{{end}}

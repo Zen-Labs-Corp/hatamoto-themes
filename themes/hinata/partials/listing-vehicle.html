@@ -2,7 +2,7 @@
 {{define "hin-listing-vehicle"}}{{$e := .Entity}}{{$a := .Attrs}}{{$cur := default "£" .Settings.currency_symbol}}{{$title := .Page.Name}}{{with $e}}{{$title = .Title}}{{end}}{{$feat := ""}}{{with $e}}{{with .Image}}{{$feat = .}}{{end}}{{end}}{{$fs := ""}}{{with $feat}}{{$fs = imgsrc .}}{{end}}{{$total := 0}}{{with $fs}}{{$total = 1}}{{end}}{{range $a.gallery}}{{with imgsrc .}}{{if ne . $fs}}{{$total = add $total 1}}{{end}}{{end}}{{end}}{{$has := (index .Forms (default "listing-enquiry" .Settings.enquiry_form)).Slug}}{{$arch := default "/properties" .Settings.listing_archive_url}}{{if eq $arch "/properties"}}{{$arch = "/used-cars"}}{{end}}{{$st := printf "%v" $a.status}}{{$sold := eq $st "sold"}}
 <article class="hin-wrap hin-detail hin-vdetail">
 <nav class="hin-crumbs" aria-label="Breadcrumb"><a href="{{$arch}}">Used cars</a>{{with $a.make}} / <a href="{{$arch}}?f1={{.}}">{{.}}</a>{{end}}{{with $a.model}} / <span>{{.}}</span>{{end}}</nav>
-{{if gt $total 0}}<div class="hin-gal"><ul class="hin-gal__all">
+{{if gt $total 0}}<div class="hin-gal"><ul class="hin-gal__all" tabindex="0" aria-label="Photos">
 {{$i := 0}}{{with $fs}}{{$i = 1}}<li><img src="{{.}}" alt="{{$title}}" width="1200" height="800"></li>
 {{end}}{{range $a.gallery}}{{with imgsrc .}}{{if ne . $fs}}{{$i = add $i 1}}<li><img src="{{.}}" alt="Photo {{$i}} of {{$total}}" loading="lazy" width="600" height="400"></li>
 {{end}}{{end}}{{end}}</ul></div>

@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.6.3
+
+- A home with area precision shows only its town on the property page and in the cards, no street or postcode. Exact homes are unchanged.
+- Tap targets are at least 44px: the header links, brand, menu and colour-mode buttons, footer links, buttons and result links.
+- The monthly payment estimate and number fields (such as Bedrooms on the valuation form) are styled like the other controls.
+- The photo strip on a property page can be scrolled from the keyboard and has a label.
+- Entry lists without their own heading (the areas and team pages) use h2 titles under the page h1.
+
 ## 0.6.2
 
 - Job boards: when the menu has them, Job alerts, Pricing and Employers sit in a small strip above the header, and Post a job is the header button (it stays in the menu when the site sets its own header button). The footer has four columns.
