@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.1
+
+The search on a homes site (realty) is styled. The filter bar, the Grid and List switch, the "Email me new matches" box and the result cards showed as bare browser controls and full-width images; they now look like the places search. Cars, places and jobs sites are unchanged.
+
 ## 0.5.0
 
 Job boards: job rows, a job page with an Apply bar, company pages and the employer blocks. Realty, directory and dealer sites look the same as before.
