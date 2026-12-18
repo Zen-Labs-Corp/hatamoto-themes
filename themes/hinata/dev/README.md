@@ -101,3 +101,28 @@ DEV_SITE_SEED=build/dev/hinata-jobs-seed.json scripts/dev-site.sh jobs themes/hi
 node themes/hinata/dev/shoot-jobs.mjs http://127.0.0.1:<port> build/shots/hinata-jobs
 ```
 
+## Homes search
+
+The homes search (a realty site, no places, cars or jobs flag on `<html>`) and the property page
+enquiry form are checked on the plain realty dev site. The dev site installs no plugin, so the
+listings search markup lives in `homes-fixture.html`; `shoot-homes.mjs` puts it into `/fees` (the page
+head with the h1, retitled) and into the home.
+
+- `homes-fixture.html`: the listings plugin's `listing_search` section printed by hand with homes
+  content (invented): `sale-grid` (featured home, Grid and List switch, pager), `sale-list`,
+  `rent-grid`, `none` (no results and hints) and `home-featured`. Re-copy it whenever the plugin
+  markup changes.
+- `shoot-homes.mjs`: light and dark shots at 1440 and 390 of every fixture (the alert box open in
+  one), plus scripts off at 390; fails on console errors, overflow, a missing or repeated h1, a
+  filter or search control under 44 px high, and a page with `data-hin-places`, `data-hin-cars` or
+  `data-hin-jobs` on `<html>`.
+- `shoot-homes.mjs --enquiry`: inserts the kit's `listing-enquiry` form into the dev database when it
+  is missing, loads `/property/harbour-view-terrace?v=1` (a new query string skips the page cache) and
+  checks the "Request a viewing" link and the form in `#hin-enquiry-form`. The form shows on core
+  v1.5.9 or later only; older cores leave `.Forms` empty on entity pages.
+
+```sh
+scripts/dev-site.sh realty themes/hinata --serve
+node themes/hinata/dev/shoot-homes.mjs http://127.0.0.1:<port> build/shots/hinata-homes
+node themes/hinata/dev/shoot-homes.mjs http://127.0.0.1:<port> build/shots/hinata-homes --enquiry
+```
