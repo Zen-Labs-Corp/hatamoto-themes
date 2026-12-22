@@ -59,3 +59,25 @@
   .yg-tour-bar__from strong { color: var(--hm-text); font-size: 1.25rem; }
   .yg-body:has(.yg-tour-bar) { padding-bottom: 5rem; }
 }
+
+/* ---- tour single: route, lists, meeting point, guides ---- */
+.yg-tour-stops { counter-reset: yg-stop; list-style: none; margin: 0; padding: 0; }
+.yg-tour-stops li { counter-increment: yg-stop; position: relative; padding: 0 0 1.25rem 3rem; }
+.yg-tour-stops li::before { content: counter(yg-stop); position: absolute; inset-inline-start: 0; inset-block-start: .1rem; display: grid; place-items: center; inline-size: 2rem; block-size: 2rem; border-radius: 50%; background: var(--hm-primary); color: var(--hm-bg); font: 600 .9rem/1 var(--hm-font); }
+.yg-tour-stops li:not(:last-child)::after { content: ""; position: absolute; inset-inline-start: calc(1rem - 1px); inset-block: 2.4rem .2rem; inline-size: 2px; background: var(--yg-line); }
+.yg-tour-stops__name { margin: 0 0 .2em; font-size: 1.1rem; }
+.yg-tour-stops p { margin: 0; color: var(--yg-muted); }
+.yg-tour-lists { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 2rem; }
+.yg-tour-lists ul { margin: 0; padding-inline-start: 1.1rem; }
+.yg-tour-lists li { padding: .2rem 0; }
+.yg-tour-meet p { margin: 0 0 .4rem; }
+.yg-tour-meet__name { font-weight: 600; }
+.yg-guide-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: var(--yg-gap); }
+.yg-guide-card { min-width: 0; }
+.yg-guide-card__link { display: block; color: inherit; text-decoration: none; }
+.yg-guide-card__img { display: block; inline-size: 6rem; aspect-ratio: 1; object-fit: cover; border-radius: 50%; margin-bottom: .75rem; background: var(--yg-surface); }
+.yg-guide-card__name { margin: 0 0 .15em; font-size: 1.15rem; }
+.yg-guide-card__link:hover .yg-guide-card__name { text-decoration: underline; text-decoration-color: var(--hm-primary); text-underline-offset: .2em; }
+.yg-guide-card__role { margin: 0 0 .4rem; font-size: .9rem; color: var(--yg-muted); }
+.yg-guide-card__bio { margin: 0; font-size: .95rem; }
+@media (max-width: 900px) { .yg-tour-lists { grid-template-columns: 1fr; } }

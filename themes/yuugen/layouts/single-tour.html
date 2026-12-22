@@ -18,7 +18,14 @@
 </dl>{{end}}
 <div class="yg-tour__story">{{with $a.body}}<div class="hm-prose">{{sanitisedHTML .}}</div>{{else}}{{if not .Blocks}}{{template "page-body" .}}{{end}}{{end}}</div>
 {{with $a.highlights}}<h2 class="yg-tour__h">Highlights</h2><ul class="yg-tour__highlights">{{range .}}<li>{{.}}</li>{{end}}</ul>{{end}}
-{{/* Task 6 inserts route, lists, meeting point, guides, reviews here */}}
+{{with $a.itinerary}}{{if eq (printf "%T" .) "map[string]interface {}"}}{{with .stops}}<h2 class="yg-tour__h">Route</h2><ol class="yg-tour-stops">{{range .}}{{if eq (printf "%T" .) "map[string]interface {}"}}<li>{{with .name}}<h3 class="yg-tour-stops__name">{{.}}</h3>{{end}}{{with .description}}<p>{{.}}</p>{{end}}</li>{{end}}{{end}}</ol>{{end}}{{end}}{{end}}
+{{if or $a.included $a.not_included $a.what_to_bring}}<div class="yg-tour-lists">
+{{with $a.included}}<div><h2 class="yg-tour__h">Included</h2><ul>{{range .}}<li>{{.}}</li>{{end}}</ul></div>{{end}}{{with $a.not_included}}<div><h2 class="yg-tour__h">Not included</h2><ul>{{range .}}<li>{{.}}</li>{{end}}</ul></div>{{end}}{{with $a.what_to_bring}}<div><h2 class="yg-tour__h">What to bring</h2><ul>{{range .}}<li>{{.}}</li>{{end}}</ul></div>{{end}}
+</div>{{end}}
+{{with $a.accessibility}}<h2 class="yg-tour__h">Accessibility</h2><p>{{.}}</p>{{end}}
+{{with $a.meeting_point}}{{if eq (printf "%T" .) "map[string]interface {}"}}<section class="yg-tour-meet" aria-labelledby="hm-yg-tour-meet-h"><h2 class="yg-tour__h" id="hm-yg-tour-meet-h">Meeting point</h2>{{with .name}}<p class="yg-tour-meet__name">{{.}}</p>{{end}}{{with .address}}<p class="yg-tour-meet__addr">{{.}}</p>{{end}}{{with .directions}}<p>{{.}}</p>{{end}}</section>{{end}}{{end}}
+{{with $a.guides}}{{$refs := .}}{{$gs := query (dict "schema" "guide" "limit" 100)}}{{$any := false}}{{range $gs.Items}}{{$id := lower (printf "%v" .ID)}}{{range $refs}}{{if eq (lower (printf "%v" .)) $id}}{{$any = true}}{{end}}{{end}}{{end}}{{if $any}}<h2 class="yg-tour__h">Your guides</h2><div class="yg-guide-row">{{range $gs.Items}}{{$it := .}}{{$id := lower (printf "%v" .ID)}}{{range $refs}}{{if eq (lower (printf "%v" .)) $id}}{{template "yg-guide-card-h" (dict "Item" $it "H" 3)}}{{end}}{{end}}{{end}}</div>{{end}}{{end}}
+{{template "section-dispatch" dict "Type" "reviews" "Content" (dict) "Page" $}}
 </div>
 <aside class="yg-tour__side"><section class="yg-tour-panel" id="hm-yg-tour-book" aria-labelledby="hm-yg-tour-book-h" tabindex="-1">
 <h2 class="yg-tour-panel__h" id="hm-yg-tour-book-h">Book a time</h2>
