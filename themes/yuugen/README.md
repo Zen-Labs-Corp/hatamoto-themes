@@ -33,6 +33,27 @@ page keeps rendering.
   restyled to match: good-to-know facts, reviews, FAQ, contact, call to action.
 - A no-JS mobile menu, a light and dark mode toggle, a white footer with a visit block, a 404 page.
 
+## Tours
+
+Yuugen also lays out a tours site (the `tour` and `guide` types of the tours kit), next to the hotel pages.
+
+- **Tour page** (`/tours/<slug>`): gallery, title, hook (`summary`), a fact strip, story (`body`), `highlights`,
+  numbered route stops (`itinerary`), `included`, `not_included`, `what_to_bring`, `accessibility`, the
+  `meeting_point` (name, address, directions as text, no map link) and the tour's `guides`. The fact strip
+  shows `languages`, `tourist_type` ("Good for"), the meeting point name, and `duration`, `distance`,
+  `group_max`, `ages`, `refund_rule` when a tour has them; a fact that is not set is not printed.
+- **Booking panel**: beside the story (sticky on wide screens) with the "From" price from `price_from`. It shows the
+  page body of the tour, so drop the event-tickets **Book a time** widget (or **Weekly times**) on the tour's
+  page in the builder and it lands in the panel. Without a page body the panel shows your phone and email. On
+  phones a bottom bar with the price links to the panel.
+- **Next times and weekly times** come from the widgets (builder content), not from the theme layouts: a theme
+  cannot read the plugin's data.
+- **Lists**: `/tours` shows tour cards (photo, short line, "From" price), `/guides` guide cards; a guide page shows
+  photo, role, bio, languages, specialties and the guide's tours.
+- **Home sections** `tour_cards` and `guide_cards`, like `room_cards`; they render nothing when the site has no tours or guides.
+- **Home bar**: a home page that has tours and no `booking_search` block shows no hotel booking bar.
+- **Setting** `licence_line`: one line under the copyright in the footer, for example a tour operator licence number; empty shows nothing.
+
 ## Sections
 
 Two sections the Page Builder does not have, for the home page bands:
@@ -56,6 +77,7 @@ when the site has no rooms or offers, so it is safe to leave on any page.
 | `hero_scrim` | 0 to 60 | `35` | how much the hero photo is darkened behind the headline, in percent |
 | `show_booking_bar` | `true`, `false` | `true` | the booking bar on the home, room and offer pages |
 | `show_credit` | `true`, `false` | `true` | the “Powered by Hatamoto CMS” link to hatamoto.dev after the copyright in the footer |
+| `licence_line` | text | empty | one line under the copyright in the footer, for example a licence number |
 
 Colours, fonts and corners follow **Theme > Colours and fonts**.
 

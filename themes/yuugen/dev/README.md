@@ -32,3 +32,44 @@ Field types the templates rely on (from the hotel seed schemas):
 | offer | image, summary | string (image URL) |
 | offer | valid_from, valid_to | string, `YYYY-MM-DD` |
 | offer | rate_code | string, links "Book this offer" to `/book?rate=<code>` when set |
+
+## Tours
+
+The tour and guide layouts are shot on the tours sample site, not on `dev/seed.json`:
+
+```sh
+DEV_SITE_SEED=site-types/tours/seed.json scripts/dev-site.sh tours themes/yuugen --shots build/shots/yuugen-tours
+```
+
+To see `tour_cards` and `guide_cards` on the tours home, add them to a copy of the seed (not committed):
+
+```sh
+jq '(.pages[] | select(.home == true) | .sections) += [{"id":"yg-tc","type":"tour_cards","content":{"heading":"Our tours","linkLabel":"See all tours","linkUrl":"/tours"}},{"id":"yg-gc","type":"guide_cards","content":{"heading":"Meet the guides"}}]' \
+  site-types/tours/seed.json > /tmp/yg-tours-home.json
+DEV_SITE_SEED=/tmp/yg-tours-home.json scripts/dev-site.sh tours themes/yuugen --serve
+```
+
+`shoot-tickets.mjs` swaps the event-tickets widget markup (`tickets-fixture.html`, copied from the plugin, content
+invented) into the tour panel, checks the sticky panel, the bottom bar and the JS-off pages (site running as above):
+
+```sh
+node themes/yuugen/dev/shoot-tickets.mjs http://127.0.0.1:<port> /tmp/yg-tickets
+```
+
+`shot-diff.mjs` proves the hotel pages did not change: shoot the hotel site before and after an edit
+(`scripts/dev-site.sh hotel themes/yuugen --shots DIR`), then
+`node themes/yuugen/dev/shot-diff.mjs <before-dir> <after-dir>` (sha256, then a pixel count).
+
+Fields the tour and guide templates read (from the tours seed):
+
+| entity | field | type |
+|---|---|---|
+| tour | summary, body, accessibility | string (body is HTML) |
+| tour | gallery, highlights, included, not_included, what_to_bring, languages, tourist_type | array of strings (gallery: image URLs) |
+| tour | itinerary | object with `stops`, an ordered array of objects with `name` and `description` |
+| tour | meeting_point | object: name, address, directions |
+| tour | price_from | object: `price` (number), `price_currency` (`EUR`, `GBP`, `USD`, else printed after the number) |
+| tour | guides | array of guide ids (matched against the `query` item id) |
+| guide | photo, role, short_bio, body | string |
+| guide | languages, specialties | array of strings |
+

@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+- Tour pages (`tour` type): gallery, hook, a fact strip that shows only the facts the tour has, story, highlights, numbered route stops, included / not included / what to bring, accessibility, meeting point and guide cards.
+- A booking panel on the tour page with the "From" price; drop the event-tickets **Book a time** widget on the tour's page body and it shows in the panel. Without it the panel shows your phone and email. On phones a bottom bar links to the panel.
+- Tour list and guide list and guide pages; `tour_cards` and `guide_cards` sections for the homepage.
+- A tours homepage hides the hotel booking bar.
+- New optional setting `licence_line`: one line under the copyright in the footer.
+- Hotel pages are unchanged.
+
 ## 0.2.0
 
 - The footer shows a “Powered by Hatamoto CMS” link to hatamoto.dev after the copyright.
