@@ -93,5 +93,7 @@
 .yg-guide__role { margin: 0 0 .75rem; color: var(--yg-muted); font-size: 1.05rem; }
 .yg-guide__langs { margin: .75rem 0 0; color: var(--yg-muted); }
 .yg-guide__body { max-width: 44rem; margin-bottom: 2rem; }
+/* no photo: the text takes the full width */
+.yg-guide__head:not(:has(.yg-guide__photo)) { grid-template-columns: 1fr; }
 @media (max-width: 720px) { .yg-guide__head { grid-template-columns: 1fr; gap: 1rem; } .yg-guide__photo { inline-size: 8rem; } }
 .yg-footer__licence { margin: .25rem 0 0; font-size: .875em; }
