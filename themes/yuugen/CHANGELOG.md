@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.3.0
 
 - Tour pages (`tour` type): gallery, hook, a fact strip that shows only the facts the tour has, story, highlights, numbered route stops, included / not included / what to bring, accessibility, meeting point and guide cards.
 - A booking panel on the tour page with the "From" price; drop the event-tickets **Book a time** widget on the tour's page body and it shows in the panel. Without it the panel shows your phone and email. On phones a bottom bar links to the panel.
