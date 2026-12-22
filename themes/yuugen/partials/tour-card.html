@@ -1,4 +1,4 @@
-{{define "yg-tour-price"}}{{if eq (printf "%T" .) "map[string]interface {}"}}{{with .price}}{{$p := printf "%v" .}}{{$c := ""}}{{with $.price_currency}}{{$c = printf "%v" .}}{{end}}{{if eq $c "EUR"}}€{{$p}}{{else if eq $c "GBP"}}£{{$p}}{{else if eq $c "USD"}}${{$p}}{{else}}{{$p}}{{with $c}} {{.}}{{end}}{{end}}{{end}}{{end}}{{end}}
+{{define "yg-tour-price"}}{{if eq (printf "%T" .) "map[string]interface {}"}}{{with .price}}{{$p := ""}}{{if eq (printf "%T" .) "float64"}}{{$p = trimSuffix (printf "%.2f" .) ".00"}}{{else}}{{$p = printf "%v" .}}{{end}}{{$c := ""}}{{with $.price_currency}}{{$c = printf "%v" .}}{{end}}{{if eq $c "EUR"}}€{{$p}}{{else if eq $c "GBP"}}£{{$p}}{{else if eq $c "USD"}}${{$p}}{{else}}{{$p}}{{with $c}} {{.}}{{end}}{{end}}{{end}}{{end}}{{end}}
 {{define "yg-tour-card"}}{{template "yg-tour-card-h" (dict "Item" . "H" 2)}}{{end}}
 {{define "yg-tour-card-h"}}{{$h := .H}}{{with .Item}}{{$a := .Attrs}}<article class="yg-card yg-tour-card">
 <a class="yg-card__link" href="{{.URL}}">{{with .Image}}{{with imgsrc .}}<img class="yg-card__img" src="{{.}}" alt="" loading="lazy" width="800" height="600">
