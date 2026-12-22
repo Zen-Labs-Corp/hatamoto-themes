@@ -1,0 +1,23 @@
+{{define "content"}}{{$e := .Entity}}{{$a := .Attrs}}{{$feat := ""}}{{with $e}}{{with .Image}}{{$feat = .}}{{end}}{{end}}
+<article class="yg-wrap yg-tour">
+<p class="yg-eyebrow">Tours</p>
+{{if or $feat $a.gallery}}<div class="yg-tour__gallery">
+{{with $feat}}{{with imgsrc .}}<img class="yg-tour__photo" src="{{.}}" alt="{{with $e}}{{.Title}}{{end}}" loading="eager">{{end}}{{end}}
+{{with $a.gallery}}<div class="yg-tour__thumbs">{{range .}}{{if ne . $feat}}{{with imgsrc .}}<img src="{{.}}" alt="" loading="lazy">{{end}}{{end}}{{end}}</div>
+{{end}}</div>
+{{end}}<div class="yg-tour__grid"><div class="yg-tour__main">
+<h1>{{if $e}}{{$e.Title}}{{else}}{{.Page.Name}}{{end}}</h1>
+{{with $a.summary}}<p class="yg-tour__hook">{{.}}</p>
+{{end}}{{$mp := ""}}{{with $a.meeting_point}}{{if eq (printf "%T" .) "map[string]interface {}"}}{{with .name}}{{$mp = .}}{{end}}{{end}}{{end}}{{if or $a.duration $a.distance $a.group_max $a.ages $a.languages $a.tourist_type $mp $a.refund_rule}}<dl class="yg-tour-facts">
+{{with $a.duration}}<div><dt>Takes</dt><dd>{{.}}</dd></div>{{end}}{{with $a.distance}}<div><dt>Distance</dt><dd>{{.}}</dd></div>{{end}}
+{{with $a.group_max}}<div><dt>Group</dt><dd>Up to {{.}}</dd></div>{{end}}{{with $a.ages}}<div><dt>Ages</dt><dd>{{.}}</dd></div>{{end}}
+{{with $a.languages}}<div><dt>Languages</dt><dd>{{if eq (printf "%T" .) "[]interface {}"}}{{range $i, $l := .}}{{if $i}}, {{end}}{{$l}}{{end}}{{else}}{{.}}{{end}}</dd></div>{{end}}
+{{with $a.tourist_type}}<div><dt>Good for</dt><dd>{{if eq (printf "%T" .) "[]interface {}"}}{{range $i, $l := .}}{{if $i}}, {{end}}{{$l}}{{end}}{{else}}{{.}}{{end}}</dd></div>{{end}}
+{{with $mp}}<div><dt>Meet</dt><dd>{{.}}</dd></div>{{end}}{{with $a.refund_rule}}<div><dt>Cancellation</dt><dd>{{.}}</dd></div>{{end}}
+</dl>{{end}}
+<div class="yg-tour__story">{{with $a.body}}<div class="hm-prose">{{sanitisedHTML .}}</div>{{else}}{{if not .Blocks}}{{template "page-body" .}}{{end}}{{end}}</div>
+{{with $a.highlights}}<h2 class="yg-tour__h">Highlights</h2><ul class="yg-tour__highlights">{{range .}}<li>{{.}}</li>{{end}}</ul>{{end}}
+{{/* Task 6 inserts route, lists, meeting point, guides, reviews here */}}
+</div>
+{{/* Task 5 inserts the aside panel here */}}
+</div></article>{{end}}
