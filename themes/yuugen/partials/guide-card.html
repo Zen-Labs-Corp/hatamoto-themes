@@ -1,0 +1,6 @@
+{{define "yg-guide-card"}}{{template "yg-guide-card-h" (dict "Item" . "H" 2)}}{{end}}
+{{define "yg-guide-card-h"}}{{$h := .H}}{{with .Item}}{{$a := .Attrs}}{{$img := .Image}}{{with $a.photo}}{{$img = .}}{{end}}<article class="yg-guide-card">
+<a class="yg-guide-card__link" href="{{.URL}}">{{with $img}}{{with imgsrc .}}<img class="yg-guide-card__img" src="{{.}}" alt="" loading="lazy" width="400" height="400">
+{{end}}{{end}}{{if eq $h 3}}<h3 class="yg-guide-card__name">{{.Title}}</h3>{{else}}<h2 class="yg-guide-card__name">{{.Title}}</h2>{{end}}</a>
+{{with $a.role}}<p class="yg-guide-card__role">{{.}}</p>{{end}}{{with $a.short_bio}}<p class="yg-guide-card__bio">{{.}}</p>{{else}}{{with .Excerpt}}<p class="yg-guide-card__bio">{{.}}</p>{{end}}{{end}}
+</article>{{end}}{{end}}
