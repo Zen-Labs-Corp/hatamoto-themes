@@ -1,0 +1,10 @@
+{{define "content"}}{{$e := .Entity}}{{$a := .Attrs}}{{$img := ""}}{{with $e}}{{with .Image}}{{$img = .}}{{end}}{{end}}{{with $a.photo}}{{$img = .}}{{end}}
+<article class="yg-wrap yg-guide"><p class="yg-eyebrow">Guides</p>
+<div class="yg-guide__head">{{with $img}}{{with imgsrc .}}<img class="yg-guide__photo" src="{{.}}" alt="" width="480" height="480">{{end}}{{end}}
+<div><h1>{{if $e}}{{$e.Title}}{{else}}{{.Page.Name}}{{end}}</h1>{{with $a.role}}<p class="yg-guide__role">{{.}}</p>{{end}}{{with $a.short_bio}}<p class="yg-tour__hook">{{.}}</p>{{end}}
+{{with $a.languages}}<p class="yg-guide__langs">Speaks {{range $i, $l := .}}{{if $i}}, {{end}}{{$l}}{{end}}</p>{{end}}</div></div>
+<div class="yg-guide__body">{{with $a.body}}<div class="hm-prose">{{sanitisedHTML .}}</div>{{if $.Blocks}}{{template "page-body" $}}{{end}}{{else}}{{template "page-body" .}}{{end}}</div>
+{{with $a.specialties}}<h2 class="yg-tour__h">Specialties</h2><ul class="yg-chips">{{range .}}<li>{{.}}</li>{{end}}</ul>{{end}}
+{{with $e}}{{$t := query (dict "schema" "tour" "ref" "guides" "ref_to" .ID "limit" 12)}}{{if $t.Items}}<h2 class="yg-tour__h">Tours with {{.Title}}</h2><div class="yg-grid yg-grid--3">{{range $t.Items}}{{template "yg-tour-card-h" (dict "Item" . "H" 3)}}
+{{end}}</div>{{end}}{{end}}
+</article>{{end}}
