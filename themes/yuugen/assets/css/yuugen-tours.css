@@ -39,3 +39,23 @@
   .yg-tour__thumbs img:nth-child(n+5) { display: none; }
   .yg-tour-facts { gap: 0 1.5rem; }
 }
+
+/* ---- tour single: booking panel and the phone bar ---- */
+.yg-tour-panel { scroll-margin-top: 6rem; background: var(--yg-card); border: 1px solid var(--yg-line); border-radius: var(--hm-radius-md); padding: 1.4rem; }
+.yg-tour-panel__h { margin: 0 0 .5rem; font-size: var(--yg-s3); }
+.yg-tour-panel__from { margin: 0 0 1rem; color: var(--yg-muted); }
+.yg-tour-panel__from strong { color: var(--hm-text); font: 500 2rem/1.1 var(--hm-font-heading); }
+.yg-tour-panel__ask { margin: 0; }
+.yg-tour-panel__body .hm-event-tickets_book-time { margin-block: .75rem; }
+.yg-tour-panel__body .hm-container { max-width: none; padding-inline: 0; }
+.yg-tour-bar { display: none; }
+@media (min-width: 901px) {
+  .yg-tour__side { position: sticky; top: var(--yg-sticky-top, 6rem); max-height: calc(100vh - 7.5rem); overflow-y: auto; }
+}
+@media (max-width: 900px) { .yg-tour__side { margin-top: 2rem; } }
+@media (max-width: 720px) {
+  .yg-tour-bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; position: fixed; inset-inline: 0; bottom: 0; z-index: 10; padding: .75rem 1rem calc(.75rem + env(safe-area-inset-bottom)); background: var(--hm-bg); border-top: 1px solid var(--yg-line); }
+  .yg-tour-bar__from { margin: 0; color: var(--yg-muted); }
+  .yg-tour-bar__from strong { color: var(--hm-text); font-size: 1.25rem; }
+  .yg-body:has(.yg-tour-bar) { padding-bottom: 5rem; }
+}

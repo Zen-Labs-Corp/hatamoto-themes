@@ -1,4 +1,5 @@
 {{define "content"}}{{$e := .Entity}}{{$a := .Attrs}}{{$feat := ""}}{{with $e}}{{with .Image}}{{$feat = .}}{{end}}{{end}}
+{{$price := ""}}{{with $a.price_from}}{{if eq (printf "%T" .) "map[string]interface {}"}}{{if .price}}{{$price = .}}{{end}}{{end}}{{end}}
 <article class="yg-wrap yg-tour">
 <p class="yg-eyebrow">Tours</p>
 {{if or $feat $a.gallery}}<div class="yg-tour__gallery">
@@ -19,5 +20,13 @@
 {{with $a.highlights}}<h2 class="yg-tour__h">Highlights</h2><ul class="yg-tour__highlights">{{range .}}<li>{{.}}</li>{{end}}</ul>{{end}}
 {{/* Task 6 inserts route, lists, meeting point, guides, reviews here */}}
 </div>
-{{/* Task 5 inserts the aside panel here */}}
-</div></article>{{end}}
+<aside class="yg-tour__side"><section class="yg-tour-panel" id="hm-yg-tour-book" aria-labelledby="hm-yg-tour-book-h" tabindex="-1">
+<h2 class="yg-tour-panel__h" id="hm-yg-tour-book-h">Book a time</h2>
+{{with $price}}<p class="yg-tour-panel__from">From <strong>{{template "yg-tour-price" .}}</strong> per person</p>
+{{end}}{{if .Blocks}}<div class="yg-tour-panel__body">{{template "page-body" .}}</div>
+{{else}}<div class="yg-tour-panel__body yg-tour-panel__body--static">{{$ph := .Site.Phone}}{{$em := ""}}{{with .Business}}{{with .Phone}}{{$ph = .}}{{end}}{{with .Email}}{{$em = .}}{{end}}{{end}}
+<p class="yg-tour-panel__ask">Ask us for times and tickets: {{if $ph}}call <a href="{{cta (printf "%s" (telHref $ph))}}">{{$ph}}</a>{{end}}{{if and $ph $em}} or {{end}}{{if $em}}write to <a href="{{cta (printf "mailto:%s" $em)}}">{{$em}}</a>{{end}}{{if not (or $ph $em)}}<a href="/contact">contact us</a>{{end}}.</p></div>{{end}}
+</section></aside>
+</div>
+<div class="yg-tour-bar">{{with $price}}<p class="yg-tour-bar__from">From <strong>{{template "yg-tour-price" .}}</strong></p>{{end}}<a class="hm-btn hm-btn--primary yg-tour-bar__go" href="#hm-yg-tour-book">Check times</a></div>
+</article>{{end}}
