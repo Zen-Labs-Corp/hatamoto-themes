@@ -4,13 +4,11 @@
 {{if eq $first "hero"}}<div class="yg-hero{{if not (index .Blocks 0).Content.heroImage}} yg-hero--noimg{{end}}" style="--yg-scrim-level: {{$n}}">
 {{template "section" (index .Blocks 0)}}
 {{if $bar}}<div class="yg-wrap yg-hero__bar">{{template "yg-booking-bar-with" (dict "Root" $ "Block" $sb "Rate" "")}}</div>
-{{end}}
-</div>
+{{end}}</div>
 {{range $i, $b := .Blocks}}{{if and (gt $i 0) (ne $i $sbi)}}{{template "section" $b}}
 {{end}}{{end}}{{else}}<div class="yg-hero yg-hero--plain" style="--yg-scrim-level: {{$n}}">
 <div class="yg-wrap yg-hero__intro"><h1 class="yg-hero__title">{{.Site.Name}}</h1>{{with .Site.Tagline}}<p class="yg-hero__lede">{{.}}</p>{{end}}</div>
 {{if $bar}}<div class="yg-wrap yg-hero__bar">{{template "yg-booking-bar-with" (dict "Root" $ "Block" $sb "Rate" "")}}</div>
-{{end}}
-</div>
+{{end}}</div>
 {{if ge $sbi 0}}{{range $i, $b := .Blocks}}{{if ne $i $sbi}}{{template "section" $b}}
 {{end}}{{end}}{{else}}{{template "page-body" .}}{{end}}{{end}}{{end}}
