@@ -8,9 +8,9 @@ Trades features. Sites without a phone number look exactly as in 2.0.0.
 - Call bar on phones: a Call button (the site phone number) and a quote button, fixed to the bottom of the screen. Shown only when the site has a phone number. Its quote button leads to /get-a-quote by default: change or empty Call bar: quote address if your site has no such page.
 - Phone number in the header on tablets and desktops.
 - Licence line in the footer, for example a registration number.
-- Price line on service lists (entry list and service cards) from the entry's price attributes.
+- Price line on service lists (entry list and service cards) from the entry's price attributes. Off until you set Price prefix, so it never prints a currency you did not choose.
 - Styles for the Quotes and Service booking plugin pages (coverage check, quote, booking steps, notices).
-- New settings, all optional, with their defaults: Call bar on phones (`call_bar`, on), Call bar: call button (`call_bar_call_label`, "Call now"), Call bar: quote button (`call_bar_quote_label`, "Get a quote"), Call bar: quote address (`call_bar_quote_url`, "/get-a-quote"), Phone number in the header (`header_phone`, on), Licence line (`licence_line`, empty), Price prefix (`price_prefix`, "From £").
+- New settings, all optional, with their defaults: Call bar on phones (`call_bar`, on), Call bar: call button (`call_bar_call_label`, "Call now"), Call bar: quote button (`call_bar_quote_label`, "Get a quote"), Call bar: quote address (`call_bar_quote_url`, "/get-a-quote"), Phone number in the header (`header_phone`, on), Licence line (`licence_line`, empty), Price prefix (`price_prefix`, empty: no price line; for example "From £").
 
 ## 2.0.0
 
