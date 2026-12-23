@@ -1,0 +1,18 @@
+{
+  "x-hm-section": {
+    "title": "Service cards",
+    "description": "Your services with their from-price, read from the Services content type",
+    "example": {"heading": "What we do", "subheading": "Services", "limit": 6, "linkText": "Details", "moreUrl": "/services", "moreLabel": "All services"}
+  },
+  "type": "object",
+  "properties": {
+    "subheading": {"type": "string", "title": "Kicker", "x-hm-field": "plaintext"},
+    "heading": {"type": "string", "title": "Heading", "x-hm-field": "plaintext"},
+    "category": {"type": "string", "title": "Category", "description": "Only services of this category (exact text). Empty shows all."},
+    "limit": {"type": "integer", "title": "How many", "minimum": 1, "maximum": 24, "default": 6},
+    "linkText": {"type": "string", "title": "Card link text", "x-hm-field": "plaintext"},
+    "moreLabel": {"type": "string", "title": "More button text", "x-hm-field": "plaintext"},
+    "moreUrl": {"type": "string", "title": "More button URL", "x-hm-field": "url"},
+    "emptyText": {"type": "string", "title": "Text when there are no services", "x-hm-field": "plaintext"}
+  }
+}

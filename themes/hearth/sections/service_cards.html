@@ -1,0 +1,13 @@
+{{define "section-service_cards"}}{{$c := .Content}}{{$s := .Settings}}{{$n := atoi $c.limit}}{{if lt $n 1}}{{$n = 6}}{{end}}{{if gt $n 24}}{{$n = 24}}{{end}}
+{{$cat := trim (printf "%v" (default "" $c.category))}}{{$r := 0}}{{if $cat}}{{$r = query (dict "schema" "service" "order" "attr:order" "limit" $n "attr" "category" "eq" $cat)}}{{else}}{{$r = query (dict "schema" "service" "order" "attr:order" "limit" $n)}}{{end}}
+<div class="ht-wrap ht-svcs">
+  {{if or $c.heading $c.subheading}}<header class="ht-svcs__header">{{with $c.subheading}}<p class="ht-eyebrow" {{hmf "subheading"}}>{{.}}</p>{{end}}{{with $c.heading}}<h2 class="ht-svcs__heading" {{hmf "heading"}}>{{.}}</h2>{{end}}</header>{{end}}
+  {{if $r.Items}}<ul class="ht-svcs__list">{{range $i, $it := $r.Items}}<li class="ht-svc">
+    {{$img := .Image}}{{with .Attrs}}{{with .image}}{{$img = .}}{{end}}{{end}}{{if $img}}<img class="ht-svc__img" src="{{imgsrc $img}}"{{with srcset $img}} srcset="{{.}}" sizes="(min-width: 66rem) 22rem, (min-width: 42rem) 50vw, 100vw"{{end}} alt="" loading="{{if lt $i 3}}eager{{else}}lazy{{end}}">{{end}}
+    <h3 class="ht-svc__title"><a href="{{.URL}}">{{.Title}}</a></h3>
+    {{$sum := .Excerpt}}{{with .Attrs}}{{with .summary}}{{$sum = .}}{{end}}{{end}}{{with $sum}}<p class="ht-svc__summary">{{.}}</p>{{end}}
+    {{template "ht-price" (dict "A" .Attrs "Prefix" $s.price_prefix)}}
+    <span class="ht-svc__more" aria-hidden="true">{{default "Details" $c.linkText}}{{template "ht-arrow-ico"}}</span>
+  </li>{{end}}</ul>{{else}}{{with $c.emptyText}}<p class="ht-svcs__empty" {{hmf "emptyText"}}>{{.}}</p>{{end}}{{end}}
+  {{if and $c.moreUrl $c.moreLabel}}<p class="ht-svcs__more"><a class="ht-btn ht-btn--tertiary" href="{{cta $c.moreUrl}}"><span {{hmf "moreLabel"}}>{{$c.moreLabel}}</span>{{template "ht-arrow-ico"}}</a></p>{{end}}
+</div>{{end}}
