@@ -5,6 +5,7 @@
 .ht-body .ht-callbar { position: fixed; inset: auto 0 0 0; z-index: 60; display: flex; gap: var(--s3); padding: var(--s3) var(--ht-margin) calc(var(--s3) + env(safe-area-inset-bottom)); background: var(--ht-inverse); border-top: 1px solid var(--ht-inverse-line); }
 .ht-body .ht-callbar a { flex: 1; display: flex; align-items: center; justify-content: center; gap: var(--s3); min-height: 48px; text-decoration: none; font-size: var(--ht-body-1); }
 .ht-body .ht-callbar__call { background: var(--ht-accent); color: var(--ht-on-accent); }
+[data-theme="dark"] .ht-body .ht-callbar__call { background: color-mix(in srgb, var(--ht-accent) 75%, #fff); }
 .ht-body .ht-callbar__quote { border: 1px solid var(--ht-inverse-ink); color: var(--ht-inverse-ink); }
 .ht-body .ht-callbar :focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 .ht-body .ht-callbar svg { inline-size: 16px; block-size: 16px; flex: none; }
