@@ -1,0 +1,15 @@
+{
+  "x-hm-section": {
+    "title": "Emergency strip",
+    "description": "A strip with emergency hours, the call-out fee and a call button",
+    "example": {"text": "Emergency call-outs 24/7", "fee": "£85 call-out", "hours": "Day and night, every day", "phone": "01632 960000", "buttonText": "Call now"}
+  },
+  "type": "object",
+  "properties": {
+    "text": {"type": "string", "title": "Text", "x-hm-field": "plaintext"},
+    "fee": {"type": "string", "title": "Call-out fee", "x-hm-field": "plaintext"},
+    "hours": {"type": "string", "title": "Hours", "x-hm-field": "plaintext"},
+    "buttonText": {"type": "string", "title": "Button text", "x-hm-field": "plaintext"},
+    "phone": {"type": "string", "title": "Phone number", "description": "The number the button calls. Sections cannot read the site phone, so enter it here; empty hides the button.", "x-hm-field": "plaintext"}
+  }
+}

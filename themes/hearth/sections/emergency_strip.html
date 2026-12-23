@@ -1,0 +1,5 @@
+{{define "section-emergency_strip"}}{{$c := .Content}}{{if or $c.text $c.phone}}
+<div class="ht-estrip"><div class="ht-wrap ht-estrip__in">
+  <p class="ht-estrip__text">{{with $c.text}}<strong {{hmf "text"}}>{{.}}</strong>{{end}}{{with $c.fee}} <span class="ht-estrip__fee" {{hmf "fee"}}>{{.}}</span>{{end}}{{with $c.hours}} <span class="ht-estrip__hours" {{hmf "hours"}}>{{.}}</span>{{end}}</p>
+  {{with $c.phone}}<a class="ht-estrip__call" href="{{telHref .}}">{{template "ht-phone-ico"}}<span {{hmf "buttonText"}}>{{default "Call now" $c.buttonText}}</span> <span class="ht-estrip__num">{{.}}</span></a>{{end}}
+</div></div>{{end}}{{end}}

@@ -1,0 +1,18 @@
+{
+  "x-hm-section": {
+    "title": "Accreditations",
+    "description": "Trade bodies, registration numbers and insurance, with optional logos",
+    "example": {"heading": "Registered and insured", "items": [{"name": "Gas Safe", "number": "123456"}, {"name": "NICEIC"}, {"name": "Fully insured", "number": "£5m"}]}
+  },
+  "type": "object",
+  "properties": {
+    "heading": {"type": "string", "title": "Heading", "x-hm-field": "plaintext"},
+    "showLicence": {"type": "boolean", "title": "Show the licence line", "default": true},
+    "items": {"type": "array", "title": "Accreditations", "items": {"type": "object", "properties": {
+      "name": {"type": "string", "title": "Name", "x-hm-field": "plaintext"},
+      "number": {"type": "string", "title": "Number", "x-hm-field": "plaintext"},
+      "logo": {"type": "string", "title": "Logo", "x-hm-field": "image"},
+      "url": {"type": "string", "title": "Link", "x-hm-field": "url"}
+    }}}
+  }
+}

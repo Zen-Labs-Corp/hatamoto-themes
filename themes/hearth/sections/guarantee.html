@@ -1,0 +1,7 @@
+{{define "section-guarantee"}}{{$c := .Content}}{{if or $c.heading $c.text}}
+<div class="ht-guarantee"><div class="ht-wrap ht-grid ht-guarantee__in">
+  <svg class="ht-guarantee__mark" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 3l11 4v8c0 7-5 12-11 14C10 27 5 22 5 15V7z"/><path d="M11 16l4 4 7-8"/></svg>
+  <div class="ht-guarantee__text">{{with $c.eyebrow}}<p class="ht-eyebrow" {{hmf "eyebrow"}}>{{.}}</p>{{end}}
+  {{with $c.heading}}<h2 class="ht-guarantee__heading" {{hmf "heading"}}>{{.}}</h2>{{end}}
+  {{with $c.text}}<div class="ht-guarantee__body" {{hmf "text"}} data-hm-kind="richtext">{{.}}</div>{{end}}</div>
+</div></div>{{end}}{{end}}

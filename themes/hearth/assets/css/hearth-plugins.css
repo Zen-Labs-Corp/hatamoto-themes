@@ -1,0 +1,96 @@
+/* plugin hooks (2.1.0): quotes and service-booking class hooks only, nothing else */
+
+/* ---- quotes: coverage form and result ---- */
+.ht-body .hm-quotes-coverage { max-width: 36rem; }
+.ht-body .hm-quotes-coverage :is(h2, h3) { margin: 0 0 var(--s5); font-size: var(--ht-h3); font-weight: 400; line-height: 1.4; }
+.ht-body .hm-quotes-coverage :is(label, legend) { display: block; margin-bottom: var(--s3); font-size: var(--ht-label); line-height: 1rem; letter-spacing: .32px; color: var(--ht-ink-2); }
+.ht-body .hm-quotes-coverage form { display: grid; gap: var(--s5); }
+.ht-body .hm-quotes-result--yes, .ht-body .hm-quotes-result--no, .ht-body .hm-quotes-notice, .ht-body .sbk-notice { margin: var(--s5) 0; padding: var(--s4) var(--s5); border-left: 3px solid var(--ht-success); background: var(--ht-layer); color: var(--ht-ink); font-size: var(--ht-body-1); }
+.ht-body .hm-quotes-result--no { border-left-color: var(--ht-error); }
+.ht-body .hm-quotes-notice, .ht-body .sbk-notice { border-left-color: var(--ht-info); }
+.ht-body :is(.hm-quotes-result--yes, .hm-quotes-result--no, .hm-quotes-notice, .sbk-notice) > :first-child { margin-top: 0; }
+.ht-body :is(.hm-quotes-result--yes, .hm-quotes-result--no, .hm-quotes-notice, .sbk-notice) > :last-child { margin-bottom: 0; }
+.ht-body :is(.hm-quotes-result--yes, .hm-quotes-result--no, .hm-quotes-notice, .sbk-notice) a { display: inline-block; padding-block: 10px; color: var(--ht-link); }
+
+/* ---- quotes: the quote page ---- */
+.ht-body .hm-quotes-quote { max-width: 56rem; }
+.ht-body .hm-quotes-head { margin: 0 0 var(--s6); }
+.ht-body .hm-quotes-status { margin: 0 0 var(--s6); padding: var(--s4) var(--s5); background: var(--ht-layer); color: var(--ht-ink); font: 400 var(--ht-label)/1rem var(--ht-mono); letter-spacing: .32px; }
+.ht-body .hm-quotes-lines { display: table; width: 100%; table-layout: fixed; margin: var(--s6) 0; border-collapse: collapse; font-size: var(--ht-body-1); }
+.ht-body .hm-quotes-lines :is(th, td) { min-height: 48px; padding: var(--s3) var(--s5); border: 0; border-bottom: 1px solid var(--ht-line); text-align: left; vertical-align: middle; color: var(--ht-ink); }
+.ht-body .hm-quotes-lines thead th { background: var(--ht-layer); font-weight: 600; }
+.ht-body .hm-quotes-lines tbody tr:hover td { background: var(--ht-layer-hover); }
+.ht-body .hm-quotes-amount { inline-size: 8rem; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ht-body .hm-quotes-lines th.hm-quotes-amount { text-align: right; }
+.ht-body .hm-quotes-total :is(th, td), .ht-body .hm-quotes-total { border-top: 2px solid var(--ht-ink); font-weight: 600; }
+.ht-body .hm-quotes-optional { display: flex; align-items: center; gap: var(--s4); min-height: 44px; cursor: pointer; }
+.ht-body :is(.hm-quotes-optional, .hm-quotes-accept label:has(> input[type=checkbox])) { display: flex; align-items: center; gap: var(--s4); }
+.ht-body :is(.hm-quotes-optional, .hm-quotes-accept) input[type=checkbox] { inline-size: 24px; block-size: 24px; min-height: 0; flex: none; accent-color: var(--ht-ink); }
+.ht-body .hm-quotes-optional :is(input, label):focus-visible { outline: 2px solid var(--ht-focus); outline-offset: 2px; }
+.ht-body .hm-quotes-accept { margin: var(--s6) 0; padding: var(--s5); background: var(--ht-layer); }
+.ht-body .hm-quotes-accept :is(label, legend) { display: block; margin-bottom: var(--s3); font-size: var(--ht-label); line-height: 1rem; letter-spacing: .32px; color: var(--ht-ink-2); }
+.ht-body .hm-quotes-accept form { display: grid; gap: var(--s5); }
+
+/* ---- shared buttons: quotes and service-booking ---- */
+.ht-body :is(.hm-quotes-button, .hm-quotes-primary, .sbk-book-btn, .sbk button[type=submit], .sbk-voucher button, .hm-quotes-quote button) {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--s5); min-height: var(--ht-control); min-width: 44px; padding: 0 var(--s5);
+  border: 1px solid transparent; border-radius: 0; background: var(--ht-accent); color: var(--ht-on-accent);
+  font: 400 var(--ht-body-1)/1.29 var(--ht-font); letter-spacing: .16px; text-decoration: none; cursor: pointer;
+  transition: background var(--ht-fast) var(--ht-ease), color var(--ht-fast), border-color var(--ht-fast);
+}
+.ht-body :is(.hm-quotes-button, .hm-quotes-primary, .sbk-book-btn, .sbk button[type=submit], .sbk-voucher button, .hm-quotes-quote button):hover { background: var(--ht-accent-hover); color: var(--ht-on-accent); text-decoration: none; }
+.ht-body :is(.hm-quotes-button, .hm-quotes-primary, .sbk-book-btn, .sbk button[type=submit], .sbk-voucher button, .hm-quotes-quote button):focus-visible { outline: 2px solid var(--ht-focus); outline-offset: 2px; }
+.ht-body :is(.hm-quotes-button, .hm-quotes-quote button):not(.hm-quotes-primary) { border-color: var(--ht-ink); background: transparent; color: var(--ht-ink); }
+.ht-body :is(.hm-quotes-button, .hm-quotes-quote button):not(.hm-quotes-primary):hover { background: var(--ht-ink); color: var(--ht-bg); }
+.ht-body :is(.hm-quotes-button, .hm-quotes-primary, .sbk-book-btn, .sbk button[type=submit]):is(:disabled, [aria-disabled="true"]) { background: var(--ht-layer-hover); color: var(--ht-ink-disabled); border-color: transparent; cursor: not-allowed; }
+
+/* ---- quotes: receipt ---- */
+.ht-body .hm-quotes-receipt { max-width: 40rem; margin: var(--s6) 0; padding: var(--s5); border: 1px solid var(--ht-line); background: var(--ht-layer); }
+.ht-body .hm-quotes-receipt a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ht-link); }
+@media print {
+  body:has(.hm-quotes-receipt) :is(.ht-header, .ht-footer, .ht-callbar) { display: none; }
+  .ht-body .hm-quotes-receipt { border: 0; background: none; color: #000; }
+  .ht-body .hm-quotes-receipt :is(a, button) { display: none; }
+}
+
+/* ---- service-booking: menu ---- */
+.ht-body .sbk-menu { display: grid; gap: var(--s6); }
+.ht-body .sbk-menu__cat { margin: var(--s6) 0 0; font-size: var(--ht-h3); font-weight: 400; line-height: 1.4; }
+.ht-body .sbk-menu__item { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3) var(--s5); padding: var(--s4) var(--s5); border-bottom: 1px solid var(--ht-line); background: var(--ht-layer); }
+.ht-body .sbk-menu__time { color: var(--ht-ink-2); font: 400 var(--ht-label)/1rem var(--ht-mono); letter-spacing: .32px; }
+.ht-body .sbk-menu__price { margin-left: auto; font-weight: 600; font-variant-numeric: tabular-nums; }
+.ht-body .sbk-team { display: grid; grid-template-columns: 1fr; gap: 1px; background: var(--ht-line); }
+.ht-body .sbk-team__card { padding: var(--s5); background: var(--ht-layer); }
+@media (min-width: 672px) { .ht-body .sbk-team { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1056px) { .ht-body .sbk-team { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* ---- service-booking: booking steps ---- */
+.ht-body .sbk { max-width: 48rem; }
+.ht-body .hm-section > :is(.sbk, .hm-quotes-coverage, .hm-quotes-quote) { margin-inline: auto; padding-inline: var(--ht-margin); box-sizing: content-box; }
+.ht-body .hm-section > :is(.hm-quotes-result--yes, .hm-quotes-result--no, .hm-quotes-notice, .sbk-notice) { width: min(100% - 2 * var(--ht-margin), 45rem); max-width: none; margin-inline: auto; box-sizing: border-box; }
+.ht-body .hm-section > .hm-quotes-receipt { width: min(100% - 2 * var(--ht-margin), 40rem); margin-inline: auto; box-sizing: border-box; }
+.ht-body .sbk form { display: grid; gap: var(--s5); }
+.ht-body .sbk :is(label, legend) { display: block; margin-bottom: var(--s3); font-size: var(--ht-label); line-height: 1rem; letter-spacing: .32px; color: var(--ht-ink-2); }
+.ht-body .sbk-steps { display: flex; flex-wrap: wrap; gap: var(--s3); margin: 0 0 var(--s6); padding: 0; list-style: none; }
+.ht-body .sbk-step { display: inline-flex; align-items: center; gap: var(--s3); min-height: 44px; padding: 0 var(--s5); background: var(--ht-layer); color: var(--ht-ink-2); font: 400 var(--ht-label)/1rem var(--ht-mono); letter-spacing: .32px; }
+.ht-body .sbk-step[aria-current] { background: var(--ht-inverse); color: var(--ht-inverse-ink); }
+.ht-body .sbk-step a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; text-decoration: none; }
+.ht-body .sbk-slots { display: grid; gap: var(--s4); margin: 0 0 var(--s6); padding: 0; border: 0; }
+.ht-body .sbk-slots nav { display: flex; flex-wrap: wrap; gap: var(--s3); }
+.ht-body .sbk-slots nav a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; padding: 0 var(--s5); border: 1px solid var(--ht-line-strong); color: var(--ht-ink); text-decoration: none; }
+.ht-body .sbk-slots nav a:hover { background: var(--ht-layer-hover); }
+.ht-body .sbk-slots nav a[aria-current="date"], .ht-body .sbk-slots nav a[aria-current="true"] { border-color: var(--ht-ink); background: var(--ht-ink); color: var(--ht-bg); }
+.ht-body .sbk-slots nav a[aria-disabled="true"] { border-color: var(--ht-line); color: var(--ht-ink-disabled); pointer-events: none; }
+.ht-body .sbk-slot { display: flex; align-items: center; gap: var(--s4); min-height: 48px; margin: 0; padding: 0 var(--s5); border: 1px solid var(--ht-line-strong); background: var(--ht-layer); color: var(--ht-ink); font: 400 var(--ht-body-1)/1.29 var(--ht-font); cursor: pointer; }
+.ht-body .sbk-slot:hover { background: var(--ht-layer-hover); }
+.ht-body .sbk-slot label { display: flex; align-items: center; gap: var(--s4); flex: 1; min-height: 48px; margin: 0; font-size: var(--ht-body-1); line-height: 1.29; letter-spacing: .16px; color: inherit; cursor: pointer; }
+.ht-body .sbk-slot input { inline-size: 24px; block-size: 24px; min-height: 0; flex: none; accent-color: var(--ht-ink); }
+.ht-body .sbk-slot:has(input:checked), .ht-body .sbk-slot[aria-pressed="true"], .ht-body .sbk-slot[aria-current] { border-color: var(--ht-ink); box-shadow: inset 0 0 0 1px var(--ht-ink); }
+.ht-body .sbk-slot:has(input:focus-visible), .ht-body .sbk-slot:focus-visible { outline: 2px solid var(--ht-focus); outline-offset: 2px; }
+.ht-body .sbk-slot:is(:disabled, [aria-disabled="true"]), .ht-body .sbk-slot:has(input:disabled) { background: var(--ht-layer); color: var(--ht-ink-disabled); border-color: var(--ht-line); cursor: not-allowed; }
+.ht-body .sbk-summary { margin: var(--s6) 0; padding: var(--s5); background: var(--ht-layer); color: var(--ht-ink); }
+.ht-body .sbk-policy { display: flex; align-items: flex-start; gap: var(--s4); min-height: 44px; color: var(--ht-ink-2); font-size: var(--ht-body-1); }
+.ht-body .sbk-policy input { inline-size: 24px; block-size: 24px; min-height: 0; flex: none; accent-color: var(--ht-ink); }
+.ht-body .sbk-voucher { margin: var(--s6) 0; padding: var(--s5); border: 1px solid var(--ht-line); background: var(--ht-layer); }
+.ht-body .sbk-voucher__code { font: 400 var(--ht-h3)/1.4 var(--ht-mono); letter-spacing: .08em; color: var(--ht-ink); }
+.ht-body .sbk a:focus-visible, .ht-body .sbk button:focus-visible { outline: 2px solid var(--ht-focus); outline-offset: 2px; }

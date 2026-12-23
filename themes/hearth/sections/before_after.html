@@ -1,0 +1,7 @@
+{{define "section-before_after"}}{{$c := .Content}}{{$pairs := $c.pairs}}{{$own := true}}
+{{if not $pairs}}{{$own = false}}{{$slug := trim (printf "%v" (default "" $c.project))}}{{if not $slug}}{{$parts := split (trimSuffix .Page.Path "/") "/"}}{{if $parts}}{{$slug = index $parts (sub (len $parts) 1)}}{{end}}{{end}}{{if $slug}}{{with ref $slug}}{{with .Attrs}}{{$pairs = .pairs}}{{end}}{{end}}{{end}}{{end}}
+{{if $pairs}}<div class="ht-wrap ht-ba">{{with $c.heading}}<h2 class="ht-ba__heading" {{hmf "heading"}}>{{.}}</h2>{{end}}
+<ul class="ht-ba__list">{{range $i, $p := $pairs}}{{if and $p.before $p.after}}<li class="ht-ba__pair"><div class="ht-ba__imgs">
+  <figure class="ht-ba__fig"><img src="{{imgsrc $p.before}}" alt="{{default "Before" $c.beforeLabel}}{{with $p.caption}}: {{.}}{{end}}" loading="lazy"><figcaption class="ht-ba__tag">{{default "Before" $c.beforeLabel}}</figcaption></figure>
+  <figure class="ht-ba__fig"><img src="{{imgsrc $p.after}}" alt="{{default "After" $c.afterLabel}}{{with $p.caption}}: {{.}}{{end}}" loading="lazy"><figcaption class="ht-ba__tag">{{default "After" $c.afterLabel}}</figcaption></figure>
+  </div>{{with $p.caption}}<p class="ht-ba__caption"{{if $own}} {{hmf "pairs" $i "caption"}}{{end}}>{{.}}</p>{{end}}</li>{{end}}{{end}}</ul></div>{{end}}{{end}}
