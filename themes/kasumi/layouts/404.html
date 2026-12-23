@@ -1,7 +1,8 @@
-{{define "content"}}<section class="km-wrap km-error">
-<p class="km-error__code" aria-hidden="true">404</p>
-{{$c := (query (dict "schema" "class" "limit" 3)).Items}}<h1>Page not found</h1>
-<p class="km-error__lede">The page may have moved.{{if $c}} Looking for a class? Try the classes below or the schedule.{{end}}</p>
-<p class="km-error__actions"><a class="hm-btn" href="/">Back to the homepage</a>{{if $c}} <a class="hm-btn hm-btn--secondary" href="/schedule">See the schedule</a>{{end}}</p>
-{{if $c}}<div class="km-grid km-grid--cards">{{range $c}}{{template "km-class-card" dict "Item" . "H" 2}}{{end}}</div>{{end}}
+{{define "content"}}{{$c := (query (dict "schema" "class" "limit" 3)).Items}}<section class="km-error">
+<header class="km-phead"><div class="km-wrap km-phead__grid">
+<div><p class="km-error__code km-cap" aria-hidden="true">404</p><h1 class="km-phead__title">Page not found</h1></div>
+<div><p class="km-phead__lede">The page may have moved.{{if $c}} Looking for a class? Try the classes below or the schedule.{{end}}</p>
+<p class="km-error__actions"><a class="hm-btn" href="/">Back to the homepage</a>{{if $c}} <a class="hm-btn hm-btn--secondary" href="/schedule">See the schedule</a>{{end}}</p></div>
+</div></header>
+{{if $c}}<div class="km-wrap"><div class="km-rows">{{range $i, $x := $c}}{{template "km-class-row" dict "Item" $x "N" (add $i 1) "H" 2}}{{end}}</div></div>{{end}}
 </section>{{end}}

@@ -1,10 +1,14 @@
 {{define "section-intro_offer"}}{{$c := .Content}}<div class="km-offer{{if not $c.image}} km-offer--plain{{end}}">
-{{with $c.image}}{{with imgsrc .}}<img class="km-offer__img" src="{{.}}" alt="{{$c.imageAlt}}" fetchpriority="high">
-{{end}}{{end}}<div class="km-wrap km-offer__body">
-{{with $c.eyebrow}}<p class="km-offer__eyebrow" {{hmf "eyebrow"}}>{{.}}</p>
-{{end}}{{with $c.heading}}<h1 class="km-offer__title" {{hmf "heading"}}>{{.}}</h1>
-{{end}}{{with $c.price}}<p class="km-offer__price" {{hmf "price"}}>{{.}}</p>
+<div class="km-offer__lead">
+{{with $c.eyebrow}}<p class="km-offer__eyebrow km-cap" {{hmf "eyebrow"}}>{{.}}</p>
+{{end}}{{if or $c.heading $c.accent}}<h1 class="km-offer__title">{{with $c.heading}}<span {{hmf "heading"}}>{{.}}</span>{{end}}{{with $c.accent}} <em class="km-offer__accent" {{hmf "accent"}}>{{.}}</em>{{end}}</h1>
 {{end}}{{with $c.text}}<p class="km-offer__text" {{hmf "text"}}>{{.}}</p>
-{{end}}<p class="km-offer__actions">{{with $c.ctaUrl}}{{$u := .}}{{with $c.ctaLabel}}<a class="hm-btn" href="{{cta $u}}" {{hmf "ctaLabel"}}>{{.}}</a>{{end}}{{end}}{{with $c.secondaryUrl}}{{$u := .}}{{with $c.secondaryLabel}} <a class="hm-btn hm-btn--secondary" href="{{cta $u}}" {{hmf "secondaryLabel"}}>{{.}}</a>{{end}}{{end}}</p>
+{{end}}{{with $c.facts}}<dl class="km-facts">{{range $i, $f := .}}{{if $f.value}}<div><dt class="km-mono" {{hmf "facts" $i "label"}}>{{$f.label}}</dt><dd {{hmf "facts" $i "value"}}>{{$f.value}}</dd></div>{{end}}{{end}}</dl>
+{{end}}{{with $c.image}}{{with imgsrc .}}<div class="km-offer__media"><img class="km-offer__img" src="{{.}}" alt="{{$c.imageAlt}}" loading="lazy"></div>
+{{end}}{{end}}</div>
+{{if or $c.price $c.offerHeading $c.offerText $c.ctaLabel $c.secondaryLabel}}<div class="km-offer__band">
+{{with $c.price}}<p class="km-offer__price km-cond" {{hmf "price"}}>{{.}}</p>
+{{end}}{{if or $c.offerHeading $c.offerText}}<div class="km-offer__copy">{{with $c.offerHeading}}<h2 class="km-offer__head" {{hmf "offerHeading"}}>{{.}}</h2>{{end}}{{with $c.offerText}}<p {{hmf "offerText"}}>{{.}}</p>{{end}}</div>
+{{end}}<p class="km-offer__actions">{{with $c.ctaUrl}}{{$u := .}}{{with $c.ctaLabel}}<a class="hm-btn km-arrow" href="{{cta $u}}" {{hmf "ctaLabel"}}>{{.}}</a>{{end}}{{end}}{{with $c.secondaryUrl}}{{$u := .}}{{with $c.secondaryLabel}} <a class="hm-btn hm-btn--secondary" href="{{cta $u}}" {{hmf "secondaryLabel"}}>{{.}}</a>{{end}}{{end}}</p>
 </div>
-</div>{{end}}
+{{end}}</div>{{end}}

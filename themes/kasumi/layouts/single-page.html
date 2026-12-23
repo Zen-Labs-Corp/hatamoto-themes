@@ -1,0 +1,9 @@
+{{/* a page: breadcrumbs and a page head (the h1), unless the first block already prints the h1. A first content block that repeats the page name keeps the page head; its own headline (an h2) is hidden on the site, see kasumi-pages.css. */}}
+{{define "content"}}{{$t := .Page.Name}}{{with .Entity}}{{$t = .Title}}{{end}}{{$first := ""}}{{$hl := ""}}{{with .Blocks}}{{$b := index . 0}}{{$first = $b.Type}}{{with $b.Content}}{{with .headline}}{{$hl = printf "%v" .}}{{end}}{{end}}{{if and (eq $first "intro_offer") (not $b.Content.heading) (not $b.Content.accent)}}{{$first = ""}}{{end}}{{end}}
+{{if and .Entity (not (and .Blocks (or (not .Body) (eq .SchemaSlug "page"))))}}{{template "article" .}}{{else}}<div class="km-page{{if and (eq $first "content") (eq (lower $hl) (lower $t))}} km-page--content-head{{end}}">
+<div class="km-wrap">{{template "km-crumbs" dict "Root" . "Title" $t}}</div>
+{{if not (or (eq $first "hero") (eq $first "intro_offer"))}}<header class="km-phead"><div class="km-wrap km-phead__grid"><h1 class="km-phead__title">{{$t}}</h1>
+{{with .Page.Description}}<p class="km-phead__lede">{{.}}</p>
+{{end}}</div></header>
+{{end}}{{template "page-body" .}}
+</div>{{end}}{{end}}

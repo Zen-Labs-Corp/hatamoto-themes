@@ -1,19 +1,33 @@
 {{define "content"}}{{$e := .Entity}}{{$a := .Attrs}}{{$title := .Page.Name}}{{$feat := ""}}{{with $e}}{{$title = .Title}}{{with .Image}}{{$feat = .}}{{end}}{{end}}
 {{$html := printf "%v" .Body}}{{$body := plainText .Body}}{{$lede := $a.summary}}{{if and $lede (contains $body $lede)}}{{$lede = ""}}{{end}}
-{{$mins := ""}}{{with $a.duration_minutes}}{{$mins = printf "%v min" .}}{{end}}{{$int := ""}}{{with $a.intensity}}{{$int = printf "Intensity %v of 3" .}}{{end}}
-<article class="km-entity km-entity--class">
-{{template "km-entity-hero" dict "Kicker" $a.category "Image" $feat "Title" $title "Lede" $lede "Shape" "wide"}}
-<div class="km-wrap km-entity__grid">
+{{$mins := ""}}{{with $a.duration_minutes}}{{$mins = printf "%v min" .}}{{end}}{{$cat := ""}}{{with $a.category}}{{$cat = printf "%v" .}}{{end}}
+{{$featShow := ""}}{{with $feat}}{{if not (contains $html .)}}{{$featShow = .}}{{end}}{{end}}<article class="km-entity km-entity--class">
+<header class="km-chero"{{with $a.category}} data-km-tint="{{template "km-tint" .}}"{{end}}><div class="km-wrap">
+{{template "km-crumbs" dict "Root" . "Title" $title}}
+<div class="km-chero__grid"><div class="km-chero__text">{{with $a.category}}<p class="km-swatch km-cap" data-km-swatch="{{template "km-tint" .}}">{{.}}</p>
+{{end}}<h1 class="km-chero__title">{{$title}}</h1>
+{{with $lede}}<p class="km-lede">{{.}}</p>
+{{end}}<p class="km-actions"><a class="hm-btn km-arrow" href="/schedule{{with $e}}?class={{.ID}}{{end}}">Book a class</a> <a class="hm-btn hm-btn--secondary" href="/schedule">See the schedule</a></p></div>
+{{template "km-frame" dict "Image" $featShow "Ratio" "32" "CapL" $cat "CapR" $mins "Eager" true}}</div></div></header>
+{{$bring := ""}}{{with $a.what_to_bring}}{{if not (contains $body "What to bring")}}{{$bring = join . ", "}}{{end}}{{end}}
+{{if or $mins $a.level $a.intensity $bring}}<dl class="km-spec km-wrap">{{with $mins}}<div><dt class="km-cap">Length</dt><dd>{{.}}</dd></div>{{end}}{{with $a.level}}<div><dt class="km-cap">Level</dt><dd>{{.}}</dd></div>{{end}}{{with $bring}}<div><dt class="km-cap">Bring</dt><dd>{{.}}</dd></div>{{end}}{{with $a.intensity}}<div><dt class="km-cap">Intensity</dt><dd>{{template "km-meter" .}}</dd></div>{{end}}</dl>
+{{end}}<div class="km-wrap km-cbody">
 <div class="km-entity__main">
-{{template "km-facts" (list $mins $a.level $int)}}
-<p class="km-entity__quick"><a class="hm-btn" href="/schedule?class={{with $e}}{{.ID}}{{end}}">Book a class</a></p>
-{{with $e}}{{template "section-dispatch" dict "Type" "class_upcoming" "Content" (dict "class" .ID)}}{{end}}
 {{template "page-body" .}}
 {{with $a.gallery}}<div class="km-gallery">{{range .}}{{if and (ne . $feat) (not (contains $html .))}}{{with imgsrc .}}<img src="{{.}}" alt="" loading="lazy">{{end}}{{end}}{{end}}</div>
 {{end}}</div>
-<aside class="km-entity__side">
-<p class="km-entity__cta"><a class="hm-btn" href="/book">Book a class</a> <a class="hm-btn hm-btn--secondary" href="/schedule">See the schedule</a></p>
-{{with $a.what_to_bring}}{{if not (contains $body "What to bring")}}<div class="km-bring"><h2>Bring</h2><ul class="km-checklist">{{range .}}<li>{{.}}</li>{{end}}</ul></div>{{end}}
-{{end}}</aside>
+<aside class="km-next">{{with $e}}<h2 class="km-cap km-next__h">Next sessions</h2>{{template "section-dispatch" dict "Type" "class_upcoming" "Content" (dict "class" .ID)}}{{end}}</aside>
 </div>
+{{/* taught by: instructors whose specialties name this class or its category */}}
+{{$people := query (dict "schema" "instructor" "limit" 12)}}{{$any := false}}{{range $people.Items}}{{range .Attrs.specialties}}{{if or (eq (lower .) (lower $title)) (and $cat (eq (lower .) (lower $cat)))}}{{$any = true}}{{end}}{{end}}{{end}}
+{{if $any}}<section class="km-band-sec"><div class="km-wrap"><h2 class="km-sh km-cond">Taught by</h2>
+<div class="km-pair">{{range $people.Items}}{{$hit := false}}{{range .Attrs.specialties}}{{if or (eq (lower .) (lower $title)) (and $cat (eq (lower .) (lower $cat)))}}{{$hit = true}}{{end}}{{end}}{{if $hit}}{{template "km-person-pc" dict "Item" .}}
+{{end}}{{end}}</div></div></section>
+{{end}}
+{{/* try next: up to two other classes of the same category */}}
+{{with $a.category}}{{$rel := (query (dict "schema" "class" "attr" "category" "eq" . "limit" 4)).Items}}{{$n := 0}}{{range $rel}}{{if ne .Title $title}}{{$n = add $n 1}}{{end}}{{end}}
+{{if $n}}<section class="km-band-sec"><div class="km-wrap"><h2 class="km-sh km-cond">Try next</h2>
+<div class="km-rows">{{$k := 0}}{{range $rel}}{{if and (ne .Title $title) (lt $k 2)}}{{$k = add $k 1}}{{template "km-class-row" dict "Item" . "N" $k "H" 3}}
+{{end}}{{end}}</div></div></section>
+{{end}}{{end}}
 </article>{{end}}

@@ -12,12 +12,22 @@ Development files, never packaged.
 `seed.json` is the studio seed (`site-types/studio/seed.json`) with these changes,
 so the theme's own sections and the plugin page layout are exercised:
 
-- `site.colour` is the kasumi default green, so the shots show the theme's own palette.
-- Home sections: `intro_offer`, `class_today`, `class_cards`, `team_cards`, then the
-  studio seed's `testimonials`, `faq`, `contact_info` and `cta` blocks.
+- `site.colour` is the kasumi default ink, so the shots show the theme's own palette.
+- Home sections: `intro_offer`, `class_today`, `class_cards`, `process_steps`,
+  `team_cards`, then the studio seed's `contact_info` block. The `class_cards`
+  block shows one tile per category (`"display": "kinds"`).
+- The `classes` page keeps its hero and then a `class_cards` list (ruled rows grouped by
+  category) in place of the studio seed's `features` block.
+- The `team` page keeps its hero and then a `team_cards` block (portrait tiles) in place
+  of the studio seed's `team` and `features` blocks.
 - The pages `schedule`, `book`, `signin` and `account` are `class-booking-page`
   entries (same slug and content), so `single-class-booking-page` renders in
   `scripts/check.sh`. They still answer at `/schedule`, `/book`, `/signin`, `/account`.
+- The pages `house-rules` (a page) and `booking-terms` (a `class-booking-page` entry) open with
+  one `content` block whose headline repeats the page name, the shape of the studio kit's
+  policy pages: they must still have exactly one `<h1>` (the page head), which `check-h1.mjs`
+  checks. The class bodies no longer repeat the summary as their first paragraph, so the
+  class page header prints it as the lede.
 - The header menu is reordered so "Classes" comes first and gets one dropdown child,
   "Timetable", which points at `schedule`, ahead of the top-level "Schedule". Two header
   items share a path, the first one is a nested one, so `check-nav.mjs` can check that
@@ -28,19 +38,41 @@ Regenerate it from the repository root:
 
 ```sh
 jq '
-  .site.colour = "#1f3a2e"
+  .site.colour = "#151515"
   | (.pages[] | select(.home == true) | .sections) |= (
-    [ {"id":"offer","type":"intro_offer","content":{"eyebrow":"New here?","heading":"Your first three classes, EUR 39","text":"Small classes, clear teaching, two calm rooms. Beginners welcome.","price":"EUR 39","image":"{{media:hero.png}}","imageAlt":"","ctaLabel":"Start here","ctaUrl":"/new-here","secondaryLabel":"See the schedule","secondaryUrl":"/schedule"}},
+    [ {"id":"offer","type":"intro_offer","content":{"eyebrow":"Reformer pilates and yoga · first floor","heading":"Two rooms. Six reformers.","accent":"No mirrors.","text":"Small classes and clear teaching, in a studio quiet enough to hear yourself breathe.","facts":[{"value":"6 · 12","label":"max per class"},{"value":"21","label":"classes a week"},{"value":"07:00","label":"first class"}],"price":"3 for 39","offerHeading":"New here? Your first three classes are EUR 39.","offerText":"Any class, either room, valid for 30 days. One intro offer per person.","image":"{{media:hero.png}}","imageAlt":"","ctaLabel":"Start here","ctaUrl":"/new-here","secondaryLabel":"All prices","secondaryUrl":"/pricing"}},
       {"id":"today","type":"class_today","content":{"title":"Today"}},
-      {"id":"classes","type":"class_cards","content":{"eyebrow":"Classes","heading":"Find your class","linkLabel":"All classes","linkUrl":"/classes","limit":6}},
-      {"id":"team","type":"team_cards","content":{"eyebrow":"Team","heading":"Who teaches","linkLabel":"Meet the team","linkUrl":"/team","limit":4}} ]
-    + [ .[] | select(.type == "testimonials" or .type == "faq" or .type == "contact_info" or .type == "cta") ] )
+      {"id":"classes","type":"class_cards","content":{"heading":"What we teach","linkLabel":"All classes","linkUrl":"/classes","display":"kinds","limit":12}},
+      {"id":"first-class","type":"process_steps","content":{"heading":"Your first class","steps":[{"number":"1","title":"Book online","description":"<p>Pick any class on the schedule. Your first three are one offer, no account needed to look around.</p>"},{"number":"2","title":"Arrive ten minutes early","description":"<p>We show you the room, set up your equipment and answer questions before anyone else arrives.</p>"},{"number":"3","title":"Stay after","description":"<p>Ask the teacher anything. Most people stay for a tea and leave with a plan for the week.</p>"}]}},
+      {"id":"team","type":"team_cards","content":{"heading":"The teachers","linkLabel":"All teachers","linkUrl":"/team","limit":4}} ]
+    + [ .[] | select(.type == "contact_info") | .content.heading = "Visit" ] )
+  | (.pages[] | select(.slug == "classes") | .sections) |= ([ .[] | select(.id == "hero") ] + [ {"id":"list","type":"class_cards","content":{"limit":12}} ])
+  | (.pages[] | select(.slug == "team") | .sections) |= ([ .[] | select(.id == "hero") ] + [ {"id":"people","type":"team_cards","content":{"limit":12}} ])
+  | (.entries.instructor[] | select(.slug == "maya-brandt") | .content) += "<blockquote><p>Nobody gets lost at the back of the room. With six machines I can see every foot on every footbar.</p></blockquote>"
+  | (.pages[] | select(.slug == "pricing") | .sections) |= (map(if .id == "prices" then .content.tiers |= map(.features |= map({text: .})) else . end) | .[0:2] + [ {"id":"compare","type":"content","content":{"layout":"stack","headline":"Compare","body":"<table><thead><tr><th></th><th>Intro</th><th>Drop-in</th><th>10-class pack</th><th>Unlimited</th></tr></thead><tbody><tr><th>Price</th><td>EUR 39</td><td>EUR 18</td><td>EUR 150</td><td>EUR 129 a month</td></tr><tr><th>Classes</th><td>3</td><td>1</td><td>10</td><td>Unlimited</td></tr><tr><th>Valid</th><td>30 days</td><td>On the day</td><td>6 months</td><td>Rolling monthly</td></tr><tr><th>Book ahead</th><td>14 days</td><td>14 days</td><td>14 days</td><td>14 days</td></tr><tr><th>Share with a friend</th><td>No</td><td>No</td><td>Yes</td><td>No</td></tr></tbody></table>"}} ] + .[2:])
+  | (.pages[] | select(.slug == "location") | .sections) |= ([ .[] | select(.id == "hero") ] + [ .[] | select(.type == "contact_info") ] + [ .[] | select(.type == "overview") ] + [ .[] | select(.type == "content") ])
+  | (.pages[] | select(.slug == "new-here") | .sections[] | select(.id == "steps") | .content.steps) |= [
+      {"number":"01","title":"Pick a class","description":"Reformer Foundations and Slow Flow Yoga are made for first classes. Choose a time on the schedule and book a few days ahead."},
+      {"number":"02","title":"Arrive ten minutes early","description":"We show you the room and set up the equipment for your height."},
+      {"number":"03","title":"Move","description":"Tell the teacher about injuries or worries. They will give you options."} ]
+  | (.pages[] | select(.slug == "new-here") | .sections[] | select(.id == "cta") | .content.headline) = "Your first three classes"
+  | .shots |= (map(.path) as $have | .[0:($have | index("/no-such-page"))] + ([ "reformer-strength", "mat-pilates", "barre", "vinyasa", "yin" ] | map({"name": ("classes-" + .), "path": ("/classes/" + .)})) + ([ "ines-okafor", "tom-ruiz", "kai-lindqvist" ] | map({"name": ("team-" + .), "path": ("/team/" + .)})) + .[($have | index("/no-such-page")):])
+  | (.entries.class[] | select(.attributes.summary != null)) |= (("<p>" + .attributes.summary + "</p>") as $lead | .content |= ltrimstr($lead))
+  | .pages += [ {"slug":"house-rules","name":"House rules","description":"How the studio runs.","sections":[{"id":"rules","type":"content","content":{"layout":"stack","headline":"House rules","body":"<p>Arrive ten minutes early, bring grip socks and switch your phone to silent.</p><h2>Late arrivals</h2><p>The door closes when class starts, so the room stays calm for everyone.</p>"}}]} ]
+  | (.shots | map(.name) | index("privacy")) as $i | .shots |= (.[0:$i+1] + [{"name":"house-rules","path":"/house-rules"},{"name":"booking-terms","path":"/booking-terms"}] + .[$i+1:])
   | .menus.header |= ([ .[1] + {"children":[{"label":"Timetable","page":"schedule"}]}, .[0] ] + .[2:])
   | . as $s
   | .entries["class-booking-page"] = [ $s.pages[] | select(.slug == "schedule" or .slug == "book" or .slug == "signin" or .slug == "account") ]
   | .pages |= map(select(.slug != "schedule" and .slug != "book" and .slug != "signin" and .slug != "account"))
+  | .entries["class-booking-page"] += [ {"slug":"booking-terms","name":"Booking terms","description":"What to know before you book.","sections":[{"id":"rules","type":"content","content":{"layout":"stack","headline":"Booking terms","body":"<p>Cancel up to twelve hours before a class and the class goes back to your pack.</p>"}}]} ]
 ' site-types/studio/seed.json > themes/kasumi/dev/seed.json
 ```
+
+- The pricing page's `pricing` block gets feature objects, followed by a `content` block holding a compare `<table>`;
+  `new-here` has three steps and a `cta` headline for the offer band.
+- The `location` page orders its blocks hero, `contact_info`, `overview`, `content`, so the details sit beside the photo from 900px.
+- `maya-brandt` has a quote in the body (styled as the pull quote on teacher pages);
+  `shots` gain the six class pages and the four teacher pages.
 
 Media come from `site-types/studio` (`SEED_MEDIA_DIR`), as for the studio seed.
 
@@ -77,11 +109,13 @@ template change.
 The dev server reads the theme at start: after a CSS or template change, stop it
 and start it again before shooting.
 
-## Colour settings (primary, secondary, crest)
+## Colour settings (primary, secondary, crest, paper, ink)
 
 `shoot-settings.mjs` logs in as the owner, saves each case through the theme settings form
 (primary `#7a1f5c` + secondary `#2b4c7e` + a crest image; a very light primary `#e8d9c4`; a
-mid-grey primary `#7a7a7a`; a gold primary with a pale secondary), then for the home page and a
+mid-grey primary `#7a7a7a`; a gold primary with a pale secondary; `light-accent`: secondary `#ffd23f`,
+where display accent words (`.km-offer__accent`, large text, 3:1) and every small text (4.5:1) must hold;
+`paper-ink`: paper `#fbfaf6` + ink `#1a1a18` must repaint the body), then for the home page and a
 class page, light and dark, 1440 and 390 wide:
 
 - shoots a PNG per case, page, mode and width;
@@ -90,7 +124,7 @@ class page, light and dark, 1440 and 390 wide:
   chips, the footer and a band, and the focus ring against its surroundings (text needs 4.5:1,
   rings 3:1);
 - exits 1 when a pair fails, a value does not repaint, or the crest is missing;
-- clears the three settings and checks the studio defaults (`#1f3a2e`, `#e8d9c4`, no crest)
+- clears the settings and checks the studio defaults (`#151515`, `#e4512b`, paper `#f3f2ee`, no crest)
   are back.
 
 It writes `RESULTS.md` next to the shots. Text on the two colours is computed in

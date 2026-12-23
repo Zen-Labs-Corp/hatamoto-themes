@@ -1,14 +1,14 @@
-// Dev only. Checks the home page's bands against an empty block wrapper.
+// Dev only. Checks that the home page draws no alternating bands and that an
+// empty block wrapper draws no band.
 // Usage: node themes/kasumi/dev/check-bands.mjs <base> <outdir>
 // Run the site first: scripts/dev-site.sh studio themes/kasumi --serve
 // Light and dark, 1440 and 390 wide. Injects an empty
 // <section class="hm-section ..."></section> (what a block that prints nothing
 // leaves behind) after the first home section and fails when it is displayed,
 // when it is hidden with the preview marker on <html>, or when the background
-// of any other home section changes (the bands keep alternating). It also
-// compares the un-injected home with the 0.1.0 look: every even-position
-// section (the call to action included) sits on the band colour, every odd one
-// does not.
+// of any other home section changes. It also fails when a visible home
+// section sits on the band colour (no alternating grey bands: the band colour
+// is a hover and today tint only).
 import { createRequire } from 'node:module';
 import { mkdirSync } from 'node:fs';
 
@@ -39,8 +39,7 @@ for (const mode of ['light', 'dark']) {
       return c;
     });
     before.forEach((bg, i) => {
-      const want = i % 2 === 1;
-      if ((bg === band) !== want) problems.push(`${where}: section ${i + 1} is ${bg}, ${want ? 'must be' : 'must not be'} the band ${band}`);
+      if (bg === band) problems.push(`${where}: section ${i + 1} is on the band colour ${band}`);
     });
     const res = await page.evaluate(() => {
       const main = document.querySelector('main');

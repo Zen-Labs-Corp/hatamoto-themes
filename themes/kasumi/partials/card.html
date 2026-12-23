@@ -7,8 +7,33 @@
 {{end}}{{end}}{{with .Kicker}}<p class="km-card__kicker">{{.}}</p>
 {{end}}{{if eq (printf "%v" .H) "3"}}<h3 class="km-card__title">{{.Title}}</h3>{{else}}<h2 class="km-card__title">{{.Title}}</h2>{{end}}</a>
 {{with .Meta}}<ul class="km-card__meta">{{range .}}{{if .}}<li>{{.}}</li>{{end}}{{end}}</ul>
-{{end}}{{with .Intensity}}<p class="km-meter" data-km-level="{{.}}"><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span><span class="km-meter__text">Intensity {{.}} of 3</span></p>
+{{end}}{{with .Intensity}}<p class="km-card__meter">{{template "km-meter" .}}</p>
 {{end}}{{with .Text}}<p class="km-card__text">{{.}}</p>
 {{end}}</article>{{end}}
 {{define "km-class-card"}}{{$a := .Item.Attrs}}{{$mins := ""}}{{with $a.duration_minutes}}{{$mins = printf "%v min" .}}{{end}}{{template "km-card" dict "URL" .Item.URL "Title" .Item.Title "Image" .Item.Image "Kicker" $a.category "Meta" (list $mins $a.level) "Text" (default .Item.Excerpt $a.summary) "H" .H "Shape" "wide" "Intensity" $a.intensity}}{{end}}
 {{define "km-person-card"}}{{$a := .Item.Attrs}}{{template "km-card" dict "URL" .Item.URL "Title" .Item.Title "Image" (default .Item.Image $a.photo) "Meta" (list $a.role) "H" .H "Shape" "portrait"}}{{end}}
+{{/* prints 0, 1 or 2 for a category, from the name alone (no query, the same colour on every page); prints nothing without one. The factor 2 gives the studio kit's three categories (Mat, Reformer, Yoga) lilac, sand and moss. */}}
+{{define "km-tint"}}{{$cat := printf "%v" .}}{{with $cat}}{{mod (mul 2 (len .)) 3}}{{end}}{{end}}
+{{/* A ruled index row for a class: number, thumbnail, tagged title, length, labelled meter and level, summary. Args: Item, N (row number), H (heading level, 2, 3 or 4). */}}
+{{define "km-class-row"}}{{$a := .Item.Attrs}}<a class="km-row" href="{{.Item.URL}}">
+<span class="km-row__no km-mono">{{printf "%02d" .N}}</span>
+<div class="km-row__th">{{template "km-frame" dict "Image" .Item.Image "Ratio" "32"}}</div>
+<span class="km-row__name">{{with $a.category}}<span class="km-swatch km-cap" data-km-swatch="{{template "km-tint" .}}">{{.}}</span>{{end}}{{if eq (printf "%v" .H) "3"}}<h3 class="km-row__title">{{.Item.Title}}</h3>{{else if eq (printf "%v" .H) "2"}}<h2 class="km-row__title">{{.Item.Title}}</h2>{{else}}<h4 class="km-row__title">{{.Item.Title}}</h4>{{end}}</span>
+<span class="km-row__len km-mono">{{with $a.duration_minutes}}{{.}} min{{end}}</span>
+<span class="km-row__lvl">{{with $a.intensity}}{{template "km-meter" .}}{{end}}{{with $a.level}}<span class="km-mono">{{.}}</span>{{end}}</span>
+<span class="km-row__text">{{default .Item.Excerpt $a.summary}}</span><span class="km-row__go km-mono" aria-hidden="true">&rarr;</span></a>{{end}}
+{{/* Labelled intensity meter: word, three bars filled up to the level, "N of 3" for screen readers. Arg: level 1-3. */}}
+{{define "km-meter"}}<span class="km-meter" data-km-level="{{.}}"><span class="km-meter__label km-mono">Intensity</span><span class="km-meter__bar" aria-hidden="true"><i></i><i></i><i></i></span><span class="km-sr">{{.}} of 3</span></span>{{end}}
+{{/* Person tiles: a framed 4:5 portrait (photo, or the initials on a tinted square when there is none) with the first name in the caption strip, then name, role and up to three tags. Args: Item, H (3 in sections, 2 in archives). */}}
+{{define "km-initials"}}{{range $i, $w := split (printf "%v" .) " "}}{{if lt $i 3}}{{initial $w}}{{end}}{{end}}{{end}}
+{{/* Args: Image, Title, CapR (optional), Big (eager photo). */}}
+{{define "km-portrait"}}{{$first := index (split (printf "%v" .Title) " ") 0}}{{if .Image}}{{template "km-frame" dict "Image" .Image "Ratio" "45" "CapL" $first "CapR" .CapR "Eager" .Big}}{{else}}<figure class="km-frame km-frame--45 km-portrait" data-km-tint="{{mod (len (printf "%v" .Title)) 3}}"><div class="km-frame__im"><span class="km-portrait__ini km-cond" aria-hidden="true">{{template "km-initials" .Title}}</span></div><figcaption class="km-frame__cap km-cap"><span>{{$first}}</span><span>{{.CapR}}</span></figcaption></figure>{{end}}{{end}}
+{{define "km-person-tile"}}{{$a := .Item.Attrs}}<a class="km-tile" href="{{.Item.URL}}">{{template "km-portrait" dict "Image" (default .Item.Image $a.photo) "Title" .Item.Title}}
+{{if eq (printf "%v" .H) "3"}}<h3 class="km-tile__name km-cond">{{.Item.Title}}</h3>{{else}}<h2 class="km-tile__name km-cond">{{.Item.Title}}</h2>{{end}}{{with $a.role}}<p class="km-tile__role">{{.}}</p>{{end}}
+{{with $a.specialties}}<ul class="km-tags km-mono">{{range $i, $s := .}}{{if lt $i 3}}<li>{{$s}}</li>{{end}}{{end}}</ul>{{end}}</a>{{end}}
+{{/* A photo in a 1.5px ink frame, square, never text on it. Args: Image, Alt, Ratio ("32" | "45" | "169"), CapL, CapR (optional mono caption strip), Eager (bool). Prints nothing without an image. */}}
+{{define "km-frame"}}{{with .Image}}{{with imgsrc .}}<figure class="km-frame km-frame--{{default "32" $.Ratio}}"><div class="km-frame__im"><img src="{{.}}" alt="{{$.Alt}}"{{if not $.Eager}} loading="lazy"{{end}} width="800" height="{{if eq (printf "%v" $.Ratio) "45"}}1000{{else if eq (printf "%v" $.Ratio) "169"}}450{{else}}533{{end}}"></div>{{if or $.CapL $.CapR}}<figcaption class="km-frame__cap km-cap"><span>{{$.CapL}}</span><span>{{$.CapR}}</span></figcaption>{{end}}</figure>{{end}}{{end}}{{end}}
+{{/* A person profile card for "Taught by": 160px framed portrait, name, role, up to three tags, link. Args: Item. */}}
+{{define "km-person-pc"}}{{$a := .Item.Attrs}}<a class="km-pc" href="{{.Item.URL}}">{{template "km-portrait" dict "Image" (default .Item.Image $a.photo) "Title" .Item.Title}}
+<div class="km-pc__text"><h3 class="km-pc__name km-cond">{{.Item.Title}}</h3>{{with $a.role}}<span class="km-pc__role">{{.}}</span>{{end}}
+{{with $a.specialties}}<ul class="km-tags km-mono">{{range $i, $s := .}}{{if lt $i 3}}<li>{{$s}}</li>{{end}}{{end}}</ul>{{end}}<span class="km-pc__go km-mono">Profile &rarr;</span></div></a>{{end}}

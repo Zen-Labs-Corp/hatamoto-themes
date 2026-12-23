@@ -1,3 +1,6 @@
-{{define "content"}}{{$first := ""}}{{with .Blocks}}{{$b := index . 0}}{{$first = $b.Type}}{{if and (eq $first "intro_offer") (not $b.Content.heading)}}{{$first = ""}}{{end}}{{end}}{{if and (ne $first "hero") (ne $first "intro_offer")}}<h1 class="km-sr">{{.Site.Name}}</h1>
-{{end}}{{if .Blocks}}{{range .Blocks}}{{if eq .Type "class_today"}}{{template "km-today" .}}{{else}}{{template "section" .}}{{end}}
+{{define "content"}}{{$first := ""}}{{with .Blocks}}{{$b := index . 0}}{{$first = $b.Type}}{{if and (eq $first "intro_offer") (not $b.Content.heading) (not $b.Content.accent)}}{{$first = ""}}{{end}}{{end}}{{if and (ne $first "hero") (ne $first "intro_offer")}}<h1 class="km-sr">{{.Site.Name}}</h1>
+{{end}}{{$split := false}}{{if ge (len .Blocks) 2}}{{$b0 := index .Blocks 0}}{{$b1 := index .Blocks 1}}{{if and (or (eq $b0.Type "intro_offer") (eq $b0.Type "hero")) (eq $b1.Type "class_today")}}{{$split = true}}{{end}}{{end}}
+{{if .Blocks}}{{range $i, $b := .Blocks}}{{if and $split (eq $i 0)}}<div class="km-hero">{{template "section" $b}}
+{{else if and $split (eq $i 1)}}{{template "km-today" $b}}</div>
+{{else if eq $b.Type "class_today"}}{{template "km-today" $b}}{{else}}{{template "section" $b}}{{end}}
 {{end}}{{else}}{{template "page-body" .}}{{end}}{{end}}

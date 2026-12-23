@@ -1,0 +1,3 @@
+{{/* Home / parent (when the parent path is in the header menu) / title. Args: Root, Title */}}
+{{define "km-crumbs"}}{{$parent := ""}}{{$pl := ""}}{{$segs := split (trimPrefix .Root.Path "/") "/"}}{{if gt (len $segs) 1}}{{$parent = printf "/%s" (index $segs 0)}}{{range .Root.Site.Nav}}{{if and (not $pl) (not .NoLink) (eq .Href $parent)}}{{$pl = .Label}}{{end}}{{range .Children}}{{if and (not $pl) (not .NoLink) (eq .Href $parent)}}{{$pl = .Label}}{{end}}{{end}}{{end}}{{end}}
+<nav class="km-crumbs km-mono" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li>{{if $pl}}<li><a href="{{$parent}}">{{$pl}}</a></li>{{end}}<li aria-current="page">{{.Title}}</li></ol></nav>{{end}}

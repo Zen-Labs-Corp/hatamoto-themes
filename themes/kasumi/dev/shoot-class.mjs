@@ -5,7 +5,7 @@
 // overflow at 390, a plugin section that does not start at the header's left
 // edge at 390, a focus ring that is not drawn, and a booking-sheet radio or
 // checkbox that is not on its label's first text line, left of the text, in
-// normal case (text-field labels must still stack), and an unchecked one whose
+// normal case (text-field labels must still stack and the field is 44px high), and an unchecked one whose
 // drawn border has less than 3:1 against the sheet (read from a screenshot).
 import { createRequire } from 'node:module';
 import { readFileSync, mkdirSync } from 'node:fs';
@@ -15,20 +15,25 @@ const BASE = (process.argv[2] || 'http://127.0.0.1:8080').replace(/\/$/, '');
 const OUT = process.argv[3] || 'build/shots/kasumi-class';
 mkdirSync(OUT, { recursive: true });
 const fixture = readFileSync(new URL('./class-fixture.html', import.meta.url), 'utf8');
-// [path, host selector, insert mode (replace when empty), template id]
+// BOOKING is the placeholder body of a booking page (the schedule page keeps a hero and a content block): the fixture replaces it, so the crumbs and the page head stay.
+const BOOKING = '.km-plugin-page :is(.hm-page-body, .hm-section--content)';
+// [path, host selector, insert mode ('append' adds inside the host, 'outer' replaces the host, empty replaces its content)]
 const hosts = {
   today: ['/', '.km-today .hm-container'],
   'today-empty': ['/', '.km-today .hm-container'],
-  schedule: ['/schedule', 'main'],
-  'schedule-empty': ['/schedule', 'main'],
-  upcoming: ['/classes/reformer-foundations', '.km-entity__main', 'append'],
-  teaches: ['/team/maya-brandt', '.km-entity__main', 'append'],
-  'sheet-book': ['/book', 'main'],
-  'sheet-waitlist': ['/book', 'main'],
-  'sheet-cancel': ['/book', 'main'],
-  'sheet-pay': ['/book', 'main'],
-  'sheet-terms': ['/book', 'main'],
-  account: ['/account', 'main'],
+  schedule: ['/schedule', BOOKING, 'outer'],
+  'schedule-empty': ['/schedule', BOOKING, 'outer'],
+  upcoming: ['/classes/reformer-foundations', '.km-next', 'append'],
+  teaches: ['/team/maya-brandt', '.km-week .km-wrap', 'append'],
+  signin: ['/signin', BOOKING, 'outer'],
+  'sheet-book': ['/book', BOOKING, 'outer'],
+  'sheet-signin': ['/book', BOOKING, 'outer'],
+  'sheet-waitlist': ['/book', BOOKING, 'outer'],
+  'sheet-cancel': ['/book', BOOKING, 'outer'],
+  'sheet-pay': ['/book', BOOKING, 'outer'],
+  'sheet-terms': ['/book', BOOKING, 'outer'],
+  'sheet-booked': ['/book', BOOKING, 'outer'],
+  account: ['/account', BOOKING, 'outer'],
   pricing: ['/pricing', 'main'],
 };
 const ids = Object.keys(hosts);
@@ -49,7 +54,8 @@ for (const mode of ['light', 'dark']) {
       await page.evaluate(([html, id, host, insert]) => {
         const t = new DOMParser().parseFromString(html, 'text/html').getElementById(id);
         const el = document.querySelector(host);
-        if (insert) el.insertAdjacentHTML('beforeend', t.innerHTML);
+        if (insert === 'append') el.insertAdjacentHTML('beforeend', t.innerHTML);
+        else if (insert === 'outer') el.outerHTML = t.innerHTML;
         else el.innerHTML = t.innerHTML;
         document.querySelectorAll('img[loading="lazy"]').forEach((i) => { i.loading = 'eager'; });
       }, [fixture, id, sel, insert]);
@@ -71,7 +77,7 @@ for (const mode of ['light', 'dark']) {
           const text = [...label.childNodes].find((n) => n.nodeType === 3 && n.textContent.trim());
           if (!text) continue;
           const r = document.createRange(); r.selectNodeContents(text);
-          const line = r.getClientRects()[0]; const box = input.getBoundingClientRect();
+          const line = r.getClientRects()[0]; if (!line) continue; /* hidden (honeypot) */ const box = input.getBoundingClientRect();
           out.push({ name: label.textContent.trim().slice(0, 30), dy: Math.abs((box.top + box.bottom) / 2 - (line.top + line.bottom) / 2),
             left: box.right <= line.left + 0.5, tt: getComputedStyle(label).textTransform });
         }
@@ -79,17 +85,21 @@ for (const mode of ['light', 'dark']) {
           const text = [...input.parentElement.childNodes].find((n) => n.nodeType === 3 && n.textContent.trim());
           if (!text) continue;
           const r = document.createRange(); r.selectNodeContents(text);
-          out.push({ name: 'field ' + text.textContent.trim().slice(0, 20), stacked: input.getBoundingClientRect().top >= r.getClientRects()[0].bottom - 1 });
+          if (!r.getClientRects()[0]) continue;
+          out.push({ name: 'field ' + text.textContent.trim().slice(0, 20), stacked: input.getBoundingClientRect().top >= r.getClientRects()[0].bottom - 1, h: input.getBoundingClientRect().height });
         }
         return out;
       });
       for (const o of rows) {
-        if ('stacked' in o) { if (!o.stacked) problems.push(`${where}: ${o.name}: input not under its label`); continue; }
+        if ('stacked' in o) { if (!o.stacked) problems.push(`${where}: ${o.name}: input not under its label`);
+          if (o.h < 44) problems.push(`${where}: ${o.name}: input ${Math.round(o.h)}px high, needs 44px`);
+          continue; }
         if (o.dy > 4) problems.push(`${where}: ${o.name}: control ${Math.round(o.dy)}px off its text line`);
         if (!o.left) problems.push(`${where}: ${o.name}: control not left of its text`);
         if (o.tt !== 'none') problems.push(`${where}: ${o.name}: text-transform ${o.tt}`);
       }
       for (const input of await page.$$('.cb-sheet label > input:is([type=radio],[type=checkbox]):not(:checked)')) {
+        await input.scrollIntoViewIfNeeded();
         const b = await input.boundingBox();
         if (!b) continue;
         const png = (await page.screenshot({ clip: { x: b.x - 4, y: b.y - 4, width: b.width + 8, height: b.height + 8 } })).toString('base64');
@@ -108,7 +118,7 @@ for (const mode of ['light', 'dark']) {
         else console.log(`${where}: unchecked control border ${ratio.toFixed(2)}:1`);
       }
       if ((id === 'sheet-pay' || id === 'sheet-terms') && !rows.some((o) => 'dy' in o)) problems.push(`${where}: no radio/checkbox label found`);
-      if (w === 390 && sel === 'main') {
+      if (w === 390 && (sel === 'main' || insert === 'outer')) {
         const edges = await page.evaluate(() => {
           const cb = document.querySelector('main .cb');
           const hd = document.querySelector('.km-header__inner');

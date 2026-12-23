@@ -1,1 +1,10 @@
-{{define "content"}}{{template "km-listing" dict "Root" . "Card" "person"}}{{end}}
+{{define "content"}}<div class="km-page">
+<div class="km-wrap">{{template "km-crumbs" dict "Root" . "Title" .Page.Name}}</div>
+<header class="km-phead"><div class="km-wrap km-phead__grid"><h1 class="km-phead__title">{{.Page.Name}}</h1>
+{{with .Page.Description}}<p class="km-phead__lede">{{.}}</p>
+{{end}}</div></header>
+<section class="km-wrap km-listing">{{if .Items}}<div class="km-team">{{range .Items}}{{template "km-person-tile" dict "Item" . "H" 2}}
+{{end}}</div>
+{{else}}<p class="hm-empty">{{t . "nothing_here_yet"}}</p>
+{{end}}{{template "pagination" .}}
+</section></div>{{end}}

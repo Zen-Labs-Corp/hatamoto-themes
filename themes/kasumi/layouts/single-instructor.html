@@ -1,16 +1,24 @@
-{{define "content"}}{{$e := .Entity}}{{$a := .Attrs}}{{$title := .Page.Name}}{{$img := ""}}{{with $e}}{{$title = .Title}}{{$img = .Image}}{{end}}{{with $a.photo}}{{$img = .}}{{end}}
+{{define "content"}}{{$e := .Entity}}{{$a := .Attrs}}{{$title := .Page.Name}}{{$img := ""}}{{with $e}}{{$title = .Title}}{{$img = .Image}}{{end}}{{with $a.photo}}{{$img = .}}{{end}}{{$first := index (split (printf "%v" $title) " ") 0}}
 {{$lede := $a.short_bio}}{{if and $lede (contains (plainText .Body) $lede)}}{{$lede = ""}}{{end}}
-<article class="km-entity km-entity--instructor">
-{{template "km-entity-hero" dict "Kicker" $a.role "Image" $img "Title" $title "Lede" $lede "Shape" "portrait"}}
-<div class="km-wrap km-entity__grid">
+<article class="km-entity km-entity--instructor"><div class="km-wrap">
+{{template "km-crumbs" dict "Root" . "Title" $title}}
+<div class="km-tp"><div class="km-tp__img">{{template "km-portrait" dict "Image" $img "Title" $title "CapR" $a.role "Big" true}}</div>
+<div class="km-tp__txt">{{with $a.role}}<p class="km-cap">{{.}}</p>
+{{end}}<h1 class="km-tp__title">{{$title}}</h1>
 <div class="km-entity__main">
-{{with $e}}{{template "section-dispatch" dict "Type" "class_teaches" "Content" (dict "instructor" .ID)}}{{end}}
-{{template "page-body" .}}
+{{with $lede}}<p class="km-lede">{{.}}</p>
+{{end}}{{template "page-body" .}}
 </div>
-<aside class="km-entity__side">
-{{with $a.specialties}}<div class="km-bring"><h2>Teaches</h2><ul class="km-chips">{{range .}}<li>{{.}}</li>{{end}}</ul></div>
-{{end}}{{with $a.instagram}}<p class="km-entity__social"><a href="{{cta .}}" rel="noopener">Instagram</a></p>
-{{end}}<p class="km-entity__cta"><a class="hm-btn" href="/schedule">See the schedule</a></p>
-</aside>
-</div>
+{{with $a.specialties}}<ul class="km-tags km-mono">{{range .}}<li>{{.}}</li>{{end}}</ul>
+{{end}}{{with $a.instagram}}<p class="km-mono km-tp__social"><a href="{{cta .}}" rel="noopener">Instagram</a></p>
+{{end}}</div></div></div>
+{{with $e}}<section class="km-band-sec km-week"><div class="km-wrap"><h2 class="km-sh km-cond">This week with {{$first}}</h2>{{template "section-dispatch" dict "Type" "class_teaches" "Content" (dict "instructor" .ID)}}</div></section>
+{{end}}
+{{/* teaches: classes whose title or category equals one of this person's specialties */}}
+{{$spec := $a.specialties}}{{if $spec}}{{$all := (query (dict "schema" "class" "limit" 12)).Items}}{{$n := 0}}
+{{range $all}}{{$c := .}}{{$hit := false}}{{range $spec}}{{if or (eq (lower .) (lower $c.Title)) (eq (lower .) (lower (printf "%v" $c.Attrs.category)))}}{{$hit = true}}{{end}}{{end}}{{if $hit}}{{$n = add $n 1}}{{end}}{{end}}
+{{if $n}}<section class="km-band-sec"><div class="km-wrap"><h2 class="km-sh km-cond">Teaches</h2>
+<div class="km-rows">{{$k := 0}}{{range $all}}{{$c := .}}{{$hit := false}}{{range $spec}}{{if or (eq (lower .) (lower $c.Title)) (eq (lower .) (lower (printf "%v" $c.Attrs.category)))}}{{$hit = true}}{{end}}{{end}}{{if $hit}}{{$k = add $k 1}}{{template "km-class-row" dict "Item" . "N" $k "H" 3}}
+{{end}}{{end}}</div></div></section>
+{{end}}{{end}}
 </article>{{end}}

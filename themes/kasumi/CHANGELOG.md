@@ -2,9 +2,20 @@
 
 ## 0.2.0
 
+- Redesign to the approved kasumi design pass: condensed display type, ruled 12-column grid, square frames, accent offer band, no alternating bands.
+- Home: split hero with facts and highlighted words, three-column offer band, kinds with photos, first-class steps, framed teacher tiles, visit band.
+- Inner pages: breadcrumbs and a page head; class page with spec row, next sessions, taught-by pair and try-next rows; teacher page with framed portrait, this week and teaches; pricing columns and compare table; visit page.
+- Booking: live board and rows, week grid from 900px, agenda on phones, summary-and-form sheets, pay option rows, booked screen, late-cancel panel, account rows.
+- Phone: full-screen menu sheet and a bottom action bar.
+- New settings (optional, defaults keep the studio look): preset, paper, ink, status, status_url. Released settings unchanged.
+- Fonts: IBM Plex Mono 400/500 updated, 600 added (OFL, self-hosted).
+- intro_offer: new optional props accent, facts, offerHeading, offerText.
 - The footer shows a “Powered by Hatamoto CMS” link to hatamoto.dev after the copyright.
   Turn it off in the theme settings (`show_credit`, on by default).
   A builder footer part replaces the theme footer, so the link is absent on a site that uses one.
+- Accessibility: every page keeps one h1 (also pages whose first content block repeats the page name); focus rings are square and visible on the Today link, day tabs, bottom bar and menu sheet; no horizontal scroll at 390 px with long button labels or prices.
+- Class tint comes from the category name (no query per row); the footer shows the phone number again.
+- Removed the unused km-listing partial.
 
 ## 0.1.1
 
@@ -14,7 +25,7 @@
 
 ## 0.1.0
 
-- First version: a photo-led studio theme for yoga, pilates and boutique fitness.
+- First version: a photo-led theme for classes and boutique fitness.
 - Home with a photo hero (`intro_offer`), a "today" strip, class and team cards, bands and a call to action.
 - Class and instructor pages and archives, built on shared card partials.
 - Styling for the class-booking plugin: schedule, book, sign-in and account pages, pricing.
