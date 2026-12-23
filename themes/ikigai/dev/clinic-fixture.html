@@ -1,0 +1,301 @@
+<!-- Dev only. Hand-written markup of the service-booking and patient-intake plugins (invented text) used by
+     shoot-clinic.mjs. Each fragment is spliced into the clinic dev site's page at its path; "page:" lines
+     start a fragment. Fragments use h2/h3 only: the shooter adds the page's hidden h1. The case named
+     condition-book is spliced into the Book slot of the condition page instead of <main>. -->
+<!-- page: book-service path=/appointments -->
+<section class="sbk sbk-slots">
+<ol class="sbk-steps"><li class="sbk-step" aria-current="step">Service <small>1 of 4</small></li><li class="sbk-step">Time <small>2 of 4</small></li><li class="sbk-step">Details <small>3 of 4</small></li><li class="sbk-step">Done <small>4 of 4</small></li></ol>
+<h2>What do you need?</h2>
+<form method="get" action="/appointments">
+<fieldset>
+<legend>Service</legend>
+<div class="sbk-service"><label><input type="radio" name="service" value="1" required> <strong>Initial assessment and treatment plan for a long-standing lower back problem</strong>
+<span class="sbk-desc">A full first visit: history, examination and a plan we agree together.</span>
+<small class="sbk-meta">60 min · £75.00</small></label></div>
+<div class="sbk-service"><label><input type="radio" name="service" value="2" required> <strong>Follow-up</strong>
+<span class="sbk-desc">For people we have already seen.</span>
+<small class="sbk-meta">30 min · £45.00</small></label></div>
+<div class="sbk-service"><label><input type="radio" name="service" value="3" required> <strong>Video appointment</strong>
+<small class="sbk-meta">30 min · £40.00</small></label></div>
+<div class="sbk-service"><label><input type="radio" name="service" value="4" required> <strong>Pre-visit-consultation-with-an-unusually-long-service-name-that-must-wrap-on-small-screens</strong>
+<small class="sbk-meta">15 min · Free</small></label></div>
+</fieldset>
+<p><label>Your postcode <input type="text" name="postcode" maxlength="20" autocomplete="postal-code"></label></p>
+<button type="submit">Next</button>
+</form>
+</section>
+<!-- page: book-time path=/appointments -->
+<section class="sbk sbk-slots">
+<ol class="sbk-steps"><li class="sbk-step">Service <small>1 of 4</small></li><li class="sbk-step" aria-current="step">Time <small>2 of 4</small></li><li class="sbk-step">Details <small>3 of 4</small></li><li class="sbk-step">Done <small>4 of 4</small></li></ol>
+<p role="alert">That time was just taken. Please choose another.</p>
+<p class="sbk-coverage">We cover postcodes within 10 miles of the practice.</p>
+<nav aria-label="How">
+<p>How
+<strong><a href="/appointments?service=1&amp;mode=in_person" aria-current="true">In person</a></strong>
+<a href="/appointments?service=1&amp;mode=video">Video</a>
+</p>
+</nav>
+<nav aria-label="With">
+<p>With
+<strong><a href="/appointments?service=1" aria-current="true">Anyone</a></strong>
+<a href="/appointments?service=1&amp;staff=1">Priya Example</a>
+<a href="/appointments?service=1&amp;staff=2">Sam Example</a>
+</p>
+</nav>
+<nav aria-label="Day">
+<p><a href="/appointments?date=2031-04-07">Earlier</a>
+<strong><a href="/appointments?date=2031-04-08" aria-current="date">Tue 8 Apr</a></strong>
+<a href="/appointments?date=2031-04-09">Wed 9 Apr</a>
+<span aria-disabled="true">Thu 10 Apr</span>
+<a href="/appointments?date=2031-04-11">Fri 11 Apr</a>
+<a href="/appointments?date=2031-04-14">Later</a></p>
+</nav>
+<p>Video visits need a quiet room and a device with a camera.</p>
+<form method="post" action="/appointments">
+<fieldset>
+<legend>Times on Tue 8 Apr</legend>
+<p class="sbk-total">1 hour in total</p>
+<div class="sbk-slot"><label><input type="radio" name="start" value="a" required> 09:00 to 10:00</label></div>
+<div class="sbk-slot"><label><input type="radio" name="start" value="b" required> 10:30 to 11:30</label></div>
+<div class="sbk-slot"><label><input type="radio" name="start" value="c" required> 14:00 to 15:00</label></div>
+</fieldset>
+<button type="submit">Continue</button>
+</form>
+<form method="post" action="/appointments">
+<fieldset>
+<legend>Arrival on Wednesday 9 April</legend>
+<div class="sbk-slot"><label><input type="radio" name="window" value="am" required> 08:00 to 10:00</label></div>
+<div class="sbk-slot"><label><input type="radio" name="window" value="mid" required disabled> 10:00 to 12:00 (full)</label></div>
+<div class="sbk-slot"><label><input type="radio" name="window" value="pm" required> 13:00 to 15:00</label></div>
+</fieldset>
+<p><label>Address <input type="text" name="address" minlength="5" maxlength="300" autocomplete="street-address" required></label></p>
+<p><label>Access notes (optional) <input type="text" name="access_notes" maxlength="500"></label></p>
+<button type="submit">Continue</button>
+</form>
+</section>
+<!-- page: book-details path=/appointments/details -->
+<section class="sbk sbk-details">
+<ol class="sbk-steps"><li class="sbk-step">Service <small>1 of 4</small></li><li class="sbk-step">Time <small>2 of 4</small></li><li class="sbk-step" aria-current="step">Details <small>3 of 4</small></li><li class="sbk-step">Done <small>4 of 4</small></li></ol>
+<h2>Your details</h2>
+<p class="sbk-summary">Follow-up, Tue 8 Apr at 10:30, with Priya Example</p>
+<p>Held for you until 10:45.</p>
+<form method="post" action="/appointments/details">
+<p><label>Name <input type="text" name="name" maxlength="100" autocomplete="name" required></label></p>
+<p><label>Email <input type="email" name="email" maxlength="254" autocomplete="email" required></label></p>
+<p><label>Mobile (optional) <input type="tel" name="phone" maxlength="40" autocomplete="tel"></label></p>
+<p><label for="sbk-birth">Date of birth (optional)</label><input id="sbk-birth" type="date" name="birth_date"></p>
+<p>We use your date of birth to find your records.</p>
+<p class="sbk-policy"><label><input type="checkbox" name="policy" value="1" required> I have read the cancellation policy: free to change up to 24 hours before.</label></p>
+<p><label><input type="checkbox" name="optin" value="1"> Send me news and offers (optional)</label></p>
+<input type="hidden" name="t" value="sample">
+<button type="submit">Confirm booking</button>
+</form>
+</section>
+<!-- page: book-notice path=/appointments -->
+<section class="sbk sbk-notice">
+<h2>We cannot book this online</h2>
+<p>This visit needs a short call first. Our team will find a time with you.</p>
+<p><a href="tel:+441632960000">01632 960000</a></p>
+<p><a class="sbk-button" href="tel:+441632960000">Ask us to call you back</a></p>
+<p><a href="/appointments">Back to booking</a></p>
+</section>
+<!-- page: book-confirmed path=/appointments/confirmed -->
+<section class="sbk sbk-confirmed">
+<ol class="sbk-steps"><li class="sbk-step">Service <small>1 of 4</small></li><li class="sbk-step">Time <small>2 of 4</small></li><li class="sbk-step">Details <small>3 of 4</small></li><li class="sbk-step" aria-current="step">Done <small>4 of 4</small></li></ol>
+<h2>You're booked</h2>
+<p>Thank you, Sam. A confirmation is on its way to your inbox.</p>
+<div class="sbk-summary">
+<p>Video appointment</p>
+<p>Tue 8 Apr at 10:30. With Priya Example</p>
+<p class="sbk-video">Join by video: <a href="https://example.com/visit/0123456789abcdef0123456789abcdef0123456789" rel="noopener">https://example.com/visit/0123456789abcdef0123456789abcdef0123456789</a></p>
+<p class="sbk-form">One more step: your form. About a few minutes. Your answers are encrypted and only our team reads them. <a href="https://example.com/p/patient-intake/start?f=1" rel="noopener">Fill in my form</a></p>
+<p>Price £40.00</p>
+</div>
+<p><a href="/appointments/calendar.ics">Add to calendar</a></p>
+<p><a href="/my-appointment?t=sample">Change or cancel</a> Free until 24 hours before.</p>
+<p>We will remind you the day before.</p>
+</section>
+<!-- page: manage path=/my-appointment -->
+<section class="sbk sbk-manage">
+<h2>Your appointment</h2>
+<p role="status">Your booking is confirmed.</p>
+<div class="sbk-summary">
+<p>Video appointment</p>
+<p>Tue 8 Apr at 10:30. With Priya Example</p>
+<p class="sbk-video">Join by video: <a href="https://example.com/visit/0123456789abcdef0123456789abcdef0123456789" rel="noopener">https://example.com/visit/0123456789abcdef0123456789abcdef0123456789</a></p>
+<p class="sbk-form">One more step: your form. About a few minutes. Your answers are encrypted and only our team reads them. Skip this if you have done it. <a href="https://example.com/p/patient-intake/start?f=1" rel="noopener">Fill in my form</a></p>
+</div>
+<p>Free to change until Mon 7 Apr at 10:30.</p>
+<p><a href="/my-appointment?move=1">Move to another time</a> <a href="/my-appointment?cancel=1">Cancel</a></p>
+</section>
+<!-- page: intake-cta path=/new-patients -->
+<div class="pti pti-cta">
+<p>Fill in your form online before your visit.</p>
+<p><a href="/p/patient-intake/start?f=1">Start my form</a></p>
+<p>It takes a few minutes and you can finish it later.</p>
+</div>
+<!-- page: intake-step path=/intake -->
+<section class="pti pti-step">
+<h2>About your back</h2>
+<p class="pti-progress">Step 2 of 4</p>
+<ol class="pti-steps"><li aria-current="false">About you</li><li aria-current="true">About your back</li><li aria-current="false">Your health</li><li aria-current="false">Consent</li></ol>
+<p>This form is for Sam Example.</p>
+<form method="post" action="/p/patient-intake/step">
+<input type="hidden" name="step" value="2">
+<div class="pti-field">
+<label for="f-1">What brings you in? (required)</label>
+<p id="f-1-h">A few words are enough.</p>
+<input type="text" id="f-1" name="q1" maxlength="200" value="" aria-describedby="f-1-h">
+</div>
+<div class="pti-field">
+<label for="f-2">Date of the first symptoms</label>
+<input type="date" id="f-2" name="q2" value="">
+</div>
+<div class="pti-field">
+<label for="f-3">Email for the summary</label>
+<input type="email" id="f-3" name="q3" maxlength="254" value="">
+</div>
+<fieldset class="pti-field pti-scale" id="f-4" tabindex="-1">
+<legend>How strong is the pain today? 0 is none, 10 is the worst (required)</legend>
+<div><input type="radio" id="f-4-0" name="q4" value="0"> <label for="f-4-0">0</label></div>
+<div><input type="radio" id="f-4-1" name="q4" value="1"> <label for="f-4-1">1</label></div>
+<div><input type="radio" id="f-4-2" name="q4" value="2"> <label for="f-4-2">2</label></div>
+<div><input type="radio" id="f-4-3" name="q4" value="3"> <label for="f-4-3">3</label></div>
+<div><input type="radio" id="f-4-4" name="q4" value="4" checked> <label for="f-4-4">4</label></div>
+<div><input type="radio" id="f-4-5" name="q4" value="5"> <label for="f-4-5">5</label></div>
+<div><input type="radio" id="f-4-6" name="q4" value="6"> <label for="f-4-6">6</label></div>
+<div><input type="radio" id="f-4-7" name="q4" value="7"> <label for="f-4-7">7</label></div>
+<div><input type="radio" id="f-4-8" name="q4" value="8"> <label for="f-4-8">8</label></div>
+<div><input type="radio" id="f-4-9" name="q4" value="9"> <label for="f-4-9">9</label></div>
+<div><input type="radio" id="f-4-10" name="q4" value="10"> <label for="f-4-10">10</label></div>
+</fieldset>
+<fieldset class="pti-field pti-yesno" id="f-5" tabindex="-1">
+<legend>Have you had treatment for this before? (required)</legend>
+<div><input type="radio" id="f-5-yes" name="q5" value="yes" checked> <label for="f-5-yes">Yes</label></div>
+<div><input type="radio" id="f-5-no" name="q5" value="no"> <label for="f-5-no">No</label></div>
+<div class="pti-more"><label for="f-5-more">What did you have?</label><input type="text" id="f-5-more" name="q5_more" maxlength="1000" value=""></div>
+</fieldset>
+<fieldset class="pti-field" id="f-6" tabindex="-1">
+<legend>What makes it worse?</legend>
+<div><input type="checkbox" id="f-6-a" name="q6" value="sitting" checked> <label for="f-6-a">Sitting for a long time</label></div>
+<div><input type="checkbox" id="f-6-b" name="q6" value="lifting"> <label for="f-6-b">Lifting</label></div>
+<div><input type="checkbox" id="f-6-c" name="q6" value="other"> <label for="f-6-c">Something else</label></div>
+</fieldset>
+<fieldset class="pti-field" id="f-7" tabindex="-1">
+<legend>Where does it hurt?</legend>
+<div><input type="radio" id="f-7-a" name="q7" value="low"> <label for="f-7-a">Lower back</label></div>
+<div><input type="radio" id="f-7-b" name="q7" value="up"> <label for="f-7-b">Upper back</label></div>
+</fieldset>
+<p>
+<button type="submit" name="go" value="next">Next</button>
+<button type="submit" name="go" value="save">Save and finish later</button>
+<button type="submit" name="go" value="back">Back</button>
+</p>
+</form>
+</section>
+<!-- page: intake-errors path=/intake -->
+<section class="pti pti-step">
+<p class="pti-notice">Demo site: do not enter real health details</p>
+<h2>About you</h2>
+<p class="pti-progress">Step 1 of 4</p>
+<ol class="pti-steps"><li aria-current="true">About you</li><li aria-current="false">About your back</li><li aria-current="false">Your health</li><li aria-current="false">Consent</li></ol>
+<div class="pti-notice" role="alert" tabindex="-1">
+<p>Please check these answers:</p>
+<ul><li><a href="#pti-name">Please enter your full name.</a></li><li><a href="#f-1">Please answer this question.</a></li></ul>
+</div>
+<p class="pti-saved" role="status">Your answers are saved. You can come back to this form any time.</p>
+<form method="post" action="/p/patient-intake/step">
+<div class="pti-field">
+<label for="pti-name">Your full name (required)</label>
+<input type="text" id="pti-name" name="_name" maxlength="200" autocomplete="name" value="" aria-invalid="true" aria-describedby="pti-name-err">
+<p id="pti-name-err" class="pti-notice">Please enter your full name.</p>
+</div>
+<div class="pti-field">
+<label for="f-1">Registration number from your letter (required)</label>
+<input type="text" id="f-1" name="q1" maxlength="200" value="REG-0123456789-0123456789-0123456789-0123456789" aria-invalid="true" aria-describedby="f-1-err">
+<p id="f-1-err" class="pti-notice">Please answer this question.</p>
+</div>
+<p>
+<button type="submit" name="go" value="next">Next</button>
+<button type="submit" name="go" value="save">Save and finish later</button>
+</p>
+</form>
+</section>
+<!-- page: intake-consent path=/intake -->
+<section class="pti pti-step">
+<h2>Consent</h2>
+<p class="pti-progress">Step 4 of 4</p>
+<ol class="pti-steps"><li aria-current="false">About you</li><li aria-current="false">About your back</li><li aria-current="false">Your health</li><li aria-current="true">Consent</li></ol>
+<form method="post" action="/p/patient-intake/step">
+<div class="pti-guardian"><p>You are filling this in for a child. Please answer as their parent or guardian.</p></div>
+<div class="pti-field pti-consent">
+<details><summary>Read the consent (v2)</summary><p>We keep your answers encrypted. Only the people who treat you can read them. You can ask us to delete them at any time.</p></details>
+<div><input type="checkbox" id="c-1" name="c1" value="yes"> <label for="c-1">I agree to my answers being stored (required)</label></div>
+</div>
+<div class="pti-sign">
+<label for="pti-sign">Type your full name to sign</label>
+<input type="text" id="pti-sign" name="_sign" maxlength="200" autocomplete="name" value="">
+</div>
+<p>
+<button type="submit" name="go" value="next">Send my form</button>
+<button type="submit" name="go" value="save">Save and finish later</button>
+<button type="submit" name="go" value="back">Back</button>
+</p>
+</form>
+</section>
+<!-- page: intake-unchanged path=/intake -->
+<section class="pti pti-unchanged">
+<h2>Welcome back</h2>
+<p>Good to see you again, Sam.</p>
+<p>We have your form from 3 March. Please tell us if anything has changed.</p>
+<form method="post" action="/p/patient-intake/unchanged">
+<input type="hidden" name="t" value="sample">
+<fieldset class="pti-field">
+<legend>Has anything changed?</legend>
+<div><input type="radio" id="u-1" name="go" value="same" required> <label for="u-1">Nothing has changed</label></div>
+<div><input type="radio" id="u-2" name="go" value="update" required> <label for="u-2">I want to update my answers</label></div>
+</fieldset>
+<ul class="pti-consents"><li>Storing my answers</li><li>Sharing a summary with my GP</li></ul>
+<p><button type="submit">Continue</button></p>
+</form>
+<p>Your answers stay encrypted.</p>
+<p>Questions? Call 01632 960000.</p>
+</section>
+<!-- page: intake-closed path=/intake -->
+<section class="pti pti-notice">
+<h2>This form is closed</h2>
+<p>The link has expired. Ask the practice for a new one.</p>
+<p><a href="/contact">Contact us</a></p>
+<p>Call 01632 960000.</p>
+</section>
+<!-- page: intake-done path=/intake/done -->
+<section class="pti pti-done">
+<h2>Thank you, your form is sent</h2>
+<p>Only the people who treat you read your answers.</p>
+<p>Your answers are encrypted.</p>
+<p>Your receipt number is 0123 4567.</p>
+<p>Questions? Call 01632 960000.</p>
+</section>
+<!-- page: fees-menu path=/fees -->
+<section class="sbk sbk-menu"><h2>Treatments and prices</h2>
+<h3 class="sbk-menu__cat">Assessments</h3><ul>
+<li class="sbk-menu__item"><a href="/treatments/initial-assessment">Initial assessment and treatment plan</a> <span class="sbk-menu__price">£75.00</span>
+<p><span class="sbk-menu__time">60 min</span></p>
+<a class="sbk-book-btn" href="/appointments?service=1">Book</a></li>
+<li class="sbk-menu__item"><a href="/treatments/follow-up">Follow-up</a> <span class="sbk-menu__price">£45.00</span>
+<p><span class="sbk-menu__time">30 min</span> · <span>For people we have seen</span></p>
+<a class="sbk-book-btn" href="/appointments?service=2">Book</a></li>
+<li class="sbk-menu__item"><a href="/treatments/video">Video appointment</a> <span class="sbk-menu__price">£40.00</span>
+<p><span class="sbk-menu__time">30 min</span></p>
+<a class="sbk-book-btn" href="/appointments?service=3">Book</a></li></ul>
+<h3 class="sbk-menu__cat">Treatments</h3><ul>
+<li class="sbk-menu__item"><a href="/treatments/massage">Sports massage</a> <span class="sbk-menu__price">£55.00</span>
+<p><span class="sbk-menu__time">45 min</span></p>
+<a class="sbk-book-btn" href="/appointments?service=4">Book</a></li>
+<li class="sbk-menu__item"><a href="/treatments/acupuncture">Acupuncture</a> <span class="sbk-menu__price">£50.00</span>
+<p><span class="sbk-menu__time">40 min</span></p>
+<a class="sbk-book-btn" href="/appointments?service=5">Book</a></li>
+<li class="sbk-menu__item"><a href="/treatments/long">A treatment with an unusually long name that has to wrap at small widths</a> <span class="sbk-menu__price">£120.00</span>
+<p><span class="sbk-menu__time">90 min</span></p></li></ul></section>
+<!-- page: condition-book path=/conditions/lower-back-pain -->
+<div class="sbk"><p class="sbk-menu__price">£75.00</p><a class="sbk-book-btn" href="/appointments?service=1">Book</a></div>
