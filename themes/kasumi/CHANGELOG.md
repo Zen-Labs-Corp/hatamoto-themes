@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1
+
+- Release only: the 0.2.0 tag pointed at a commit before the redesign. 0.2.1 is the same theme as the 0.2.0 entry below, tagged on the commit that contains it. No setting or layout changes.
+
 ## 0.2.0
 
 - Redesign to the approved kasumi design pass: condensed display type, ruled 12-column grid, square frames, accent offer band, no alternating bands.
