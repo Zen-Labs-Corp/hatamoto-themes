@@ -1,0 +1,4 @@
+{{define "section-accreditations"}}{{$c := .Content}}{{$lic := ""}}{{if ne (printf "%v" $c.showLicence) "false"}}{{$lic = .Settings.licence_line}}{{end}}{{if or $c.items $lic $c.heading}}
+<div class="ht-wrap ht-accr">{{with $c.heading}}<h2 class="ht-accr__heading" {{hmf "heading"}}>{{.}}</h2>{{end}}
+{{if $c.items}}<ul class="ht-accr__list">{{range $i, $it := $c.items}}<li class="ht-accr__item">{{if $it.url}}<a href="{{cta $it.url}}">{{end}}{{with $it.logo}}<img class="ht-accr__logo" src="{{imgsrc .}}" alt="" height="40" loading="lazy">{{end}}<span class="ht-accr__name" {{hmf "items" $i "name"}}>{{$it.name}}</span>{{with $it.number}} <span class="ht-accr__num" {{hmf "items" $i "number"}}>{{.}}</span>{{end}}{{if $it.url}}</a>{{end}}</li>{{end}}</ul>{{end}}
+{{with $lic}}<p class="ht-accr__licence">{{.}}</p>{{end}}</div>{{end}}{{end}}

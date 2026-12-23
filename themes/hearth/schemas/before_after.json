@@ -1,0 +1,19 @@
+{
+  "x-hm-section": {
+    "title": "Before and after",
+    "description": "Photo pairs of a finished job. Add pairs here, or name a project, or place it on a project page to show that project's pairs",
+    "example": {"heading": "Ashby bathroom", "pairs": [{"before": "", "after": "", "caption": "Bath and shower wall"}]}
+  },
+  "type": "object",
+  "properties": {
+    "heading": {"type": "string", "title": "Heading", "x-hm-field": "plaintext"},
+    "beforeLabel": {"type": "string", "title": "Before label", "x-hm-field": "plaintext", "default": "Before"},
+    "afterLabel": {"type": "string", "title": "After label", "x-hm-field": "plaintext", "default": "After"},
+    "project": {"type": "string", "title": "Project", "description": "The project's address name (slug), for example ashby-bathroom-refit. Only a project's own pairs show; empty uses the current page's address name."},
+    "pairs": {"type": "array", "title": "Pairs", "items": {"type": "object", "properties": {
+      "before": {"type": "string", "title": "Before photo", "x-hm-field": "image"},
+      "after": {"type": "string", "title": "After photo", "x-hm-field": "image"},
+      "caption": {"type": "string", "title": "Caption", "x-hm-field": "plaintext"}
+    }}}
+  }
+}
