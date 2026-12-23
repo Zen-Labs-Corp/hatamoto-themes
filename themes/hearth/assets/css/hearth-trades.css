@@ -10,6 +10,7 @@
 .ht-body .ht-callbar :focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 .ht-body .ht-callbar svg { inline-size: 16px; block-size: 16px; flex: none; }
 @media (max-width: 767px) {
+  .ht-body.ht-has-callbar:has(.ht-menu[open]) .ht-callbar { display: none; }
   .ht-body.ht-has-callbar { padding-bottom: calc(var(--ht-callbar-h) + env(safe-area-inset-bottom)); }
   :root:has(body.ht-has-callbar) { scroll-padding-bottom: calc(var(--ht-callbar-h) + env(safe-area-inset-bottom) + var(--s5)); }
 }
