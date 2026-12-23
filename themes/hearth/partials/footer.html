@@ -21,7 +21,7 @@
 {{end}}</nav>
 {{end}}</div>
 {{end}}<div class="ht-wrap"><div class="ht-footer__bottom">
-<p class="ht-footer__legal">&copy; {{year}} {{.Site.Name}}{{if ne (printf "%v" $.Settings.show_credit) "false"}} &middot; <a class="ht-credit" href="https://hatamoto.dev">Powered by Hatamoto CMS</a>{{end}}</p>
+<p class="ht-footer__legal">&copy; {{year}} {{.Site.Name}}{{if ne (printf "%v" $.Settings.show_credit) "false"}} &middot; <a class="ht-credit" href="https://hatamoto.dev">Powered by Hatamoto CMS</a>{{end}}{{with .Settings.licence_line}}<span class="ht-footer__licence">{{.}}</span>{{end}}</p>
 <a class="ht-top" href="#main-content">Back to top <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true" focusable="false"><path d="M8 14V2M3 7l5-5 5 5"/></svg></a>
 </div></div>
 </footer>{{end}}
