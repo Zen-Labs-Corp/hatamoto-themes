@@ -225,6 +225,20 @@
         "title": "Show “Powered by Hatamoto CMS”",
         "description": "The link to hatamoto.dev after the copyright in the footer. Turn it off to hide it.",
         "default": true
+      },
+      "text_size": {
+        "type": "string",
+        "title": "Text size",
+        "description": "Normal, or larger body and small text for easier reading.",
+        "enum": ["normal", "large"],
+        "default": "normal"
+      },
+      "notice_text": {
+        "type": "string",
+        "title": "Important notice",
+        "description": "A short line shown on the contact, booking and form pages, for example where to get urgent help. Leave empty to show nothing.",
+        "maxLength": 300,
+        "default": ""
       }
     }
   }
