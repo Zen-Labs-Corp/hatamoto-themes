@@ -21,3 +21,17 @@ clinic and its people are invented.
 | street.jpg | JuuHwx1kUpQ | Andrey Volk | https://unsplash.com/photos/JuuHwx1kUpQ |
 | video-desk.jpg | ipoWwQxWO0I | Joyful | https://unsplash.com/photos/ipoWwQxWO0I |
 | waiting-room.jpg | VBzRklOb7JA | Amelia Lowell | https://unsplash.com/photos/VBzRklOb7JA |
+
+## Portraits
+
+The portrait-*.webp files are neutral silhouettes generated programmatically for this repository
+(2026). They show no real person and no face; the practitioners are invented. They are covered by
+the repository's Apache-2.0 licence.
+
+| File | Shows |
+|---|---|
+| portrait-hannah-okafor.webp | a blue head-and-shoulders silhouette |
+| portrait-joe-mercer.webp | a brown head-and-shoulders silhouette |
+| portrait-leila-haddad.webp | a plum head-and-shoulders silhouette |
+| portrait-priya-raman.webp | a teal head-and-shoulders silhouette |
+| portrait-tom-ashworth.webp | a dark brown head-and-shoulders silhouette |
