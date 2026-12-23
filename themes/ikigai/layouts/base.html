@@ -16,6 +16,7 @@
 <main id="main-content" tabindex="-1"{{with .EntityID}} {{hment .}}{{end}}>
 {{template "content" .}}
 </main>
+{{template "ik-notice" .}}
 {{if .Settings.sticky_book}}{{template "ik-sticky-book" .}}
 {{end}}{{template "footer" .}}
 {{template "contact-float" .}}
