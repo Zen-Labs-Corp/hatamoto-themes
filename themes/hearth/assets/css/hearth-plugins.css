@@ -17,31 +17,32 @@
 .ht-body .hm-quotes-head { margin: 0 0 var(--s6); }
 .ht-body .hm-quotes-status { margin: 0 0 var(--s6); padding: var(--s4) var(--s5); background: var(--ht-layer); color: var(--ht-ink); font: 400 var(--ht-label)/1rem var(--ht-mono); letter-spacing: .32px; }
 .ht-body .hm-quotes-lines { display: block; width: 100%; max-width: 100%; margin: var(--s6) 0; overflow-x: auto; border-collapse: collapse; font-size: var(--ht-body-1); }
-.ht-body .hm-quotes-lines :is(thead, tbody, tfoot) { display: table; width: 100%; min-width: 30rem; }
+.ht-body .hm-quotes-lines :is(thead, tbody, tfoot) { display: table; width: 100%; table-layout: fixed; }
 .ht-body .hm-quotes-lines :is(th, td) { min-height: 48px; padding: var(--s3) var(--s5); border: 0; border-bottom: 1px solid var(--ht-line); text-align: left; vertical-align: middle; color: var(--ht-ink); }
 .ht-body .hm-quotes-lines thead th { background: var(--ht-layer); font-weight: 600; }
 .ht-body .hm-quotes-lines tbody tr:hover td { background: var(--ht-layer-hover); }
-.ht-body .hm-quotes-amount { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ht-body .hm-quotes-amount { inline-size: 8rem; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .ht-body .hm-quotes-lines th.hm-quotes-amount { text-align: right; }
 .ht-body .hm-quotes-total :is(th, td), .ht-body .hm-quotes-total { border-top: 2px solid var(--ht-ink); font-weight: 600; }
 .ht-body .hm-quotes-optional { display: flex; align-items: center; gap: var(--s4); min-height: 44px; cursor: pointer; }
-.ht-body .hm-quotes-optional input { inline-size: 24px; block-size: 24px; min-height: 0; flex: none; accent-color: var(--ht-ink); }
+.ht-body :is(.hm-quotes-optional, .hm-quotes-accept label:has(> input[type=checkbox])) { display: flex; align-items: center; gap: var(--s4); }
+.ht-body :is(.hm-quotes-optional, .hm-quotes-accept) input[type=checkbox] { inline-size: 24px; block-size: 24px; min-height: 0; flex: none; accent-color: var(--ht-ink); }
 .ht-body .hm-quotes-optional :is(input, label):focus-visible { outline: 2px solid var(--ht-focus); outline-offset: 2px; }
 .ht-body .hm-quotes-accept { margin: var(--s6) 0; padding: var(--s5); background: var(--ht-layer); }
 .ht-body .hm-quotes-accept :is(label, legend) { display: block; margin-bottom: var(--s3); font-size: var(--ht-label); line-height: 1rem; letter-spacing: .32px; color: var(--ht-ink-2); }
 .ht-body .hm-quotes-accept form { display: grid; gap: var(--s5); }
 
 /* ---- shared buttons: quotes and service-booking ---- */
-.ht-body :is(.hm-quotes-button, .hm-quotes-primary, .sbk-book-btn, .sbk button[type=submit], .sbk-voucher button) {
+.ht-body :is(.hm-quotes-button, .hm-quotes-primary, .sbk-book-btn, .sbk button[type=submit], .sbk-voucher button, .hm-quotes-quote button) {
   display: inline-flex; align-items: center; justify-content: center; gap: var(--s5); min-height: var(--ht-control); min-width: 44px; padding: 0 var(--s5);
   border: 1px solid transparent; border-radius: 0; background: var(--ht-accent); color: var(--ht-on-accent);
   font: 400 var(--ht-body-1)/1.29 var(--ht-font); letter-spacing: .16px; text-decoration: none; cursor: pointer;
   transition: background var(--ht-fast) var(--ht-ease), color var(--ht-fast), border-color var(--ht-fast);
 }
-.ht-body :is(.hm-quotes-button, .hm-quotes-primary, .sbk-book-btn, .sbk button[type=submit], .sbk-voucher button):hover { background: var(--ht-accent-hover); color: var(--ht-on-accent); text-decoration: none; }
-.ht-body :is(.hm-quotes-button, .hm-quotes-primary, .sbk-book-btn, .sbk button[type=submit], .sbk-voucher button):focus-visible { outline: 2px solid var(--ht-focus); outline-offset: 2px; }
-.ht-body .hm-quotes-button:not(.hm-quotes-primary) { border-color: var(--ht-ink); background: transparent; color: var(--ht-ink); }
-.ht-body .hm-quotes-button:not(.hm-quotes-primary):hover { background: var(--ht-ink); color: var(--ht-bg); }
+.ht-body :is(.hm-quotes-button, .hm-quotes-primary, .sbk-book-btn, .sbk button[type=submit], .sbk-voucher button, .hm-quotes-quote button):hover { background: var(--ht-accent-hover); color: var(--ht-on-accent); text-decoration: none; }
+.ht-body :is(.hm-quotes-button, .hm-quotes-primary, .sbk-book-btn, .sbk button[type=submit], .sbk-voucher button, .hm-quotes-quote button):focus-visible { outline: 2px solid var(--ht-focus); outline-offset: 2px; }
+.ht-body :is(.hm-quotes-button, .hm-quotes-quote button):not(.hm-quotes-primary) { border-color: var(--ht-ink); background: transparent; color: var(--ht-ink); }
+.ht-body :is(.hm-quotes-button, .hm-quotes-quote button):not(.hm-quotes-primary):hover { background: var(--ht-ink); color: var(--ht-bg); }
 .ht-body :is(.hm-quotes-button, .hm-quotes-primary, .sbk-book-btn, .sbk button[type=submit]):is(:disabled, [aria-disabled="true"]) { background: var(--ht-layer-hover); color: var(--ht-ink-disabled); border-color: transparent; cursor: not-allowed; }
 
 /* ---- quotes: receipt ---- */
@@ -69,7 +70,7 @@
 .ht-body .sbk form { display: grid; gap: var(--s5); }
 .ht-body .sbk :is(label, legend) { display: block; margin-bottom: var(--s3); font-size: var(--ht-label); line-height: 1rem; letter-spacing: .32px; color: var(--ht-ink-2); }
 .ht-body .sbk-steps { display: flex; flex-wrap: wrap; gap: var(--s3); margin: 0 0 var(--s6); padding: 0; list-style: none; }
-.ht-body .sbk-step { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--s5); background: var(--ht-layer); color: var(--ht-ink-2); font: 400 var(--ht-label)/1rem var(--ht-mono); letter-spacing: .32px; }
+.ht-body .sbk-step { display: inline-flex; align-items: center; gap: var(--s3); min-height: 44px; padding: 0 var(--s5); background: var(--ht-layer); color: var(--ht-ink-2); font: 400 var(--ht-label)/1rem var(--ht-mono); letter-spacing: .32px; }
 .ht-body .sbk-step[aria-current] { background: var(--ht-inverse); color: var(--ht-inverse-ink); }
 .ht-body .sbk-step a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; text-decoration: none; }
 .ht-body .sbk-slots { display: grid; gap: var(--s4); margin: 0 0 var(--s6); padding: 0; border: 0; }
