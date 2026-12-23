@@ -1,0 +1,17 @@
+{{define "content"}}{{$e := .Entity}}{{$a := .Attrs}}{{$title := .Page.Name}}{{$img := ""}}{{with $e}}{{$title = .Title}}{{$img = .Image}}{{end}}{{with $a.image}}{{$img = .}}{{end}}{{$cur := ""}}{{with .Business}}{{$cur = .Currency}}{{end}}{{$hero := false}}{{range .Blocks}}{{if eq .Type "hero"}}{{$hero = true}}{{end}}{{end}}
+{{if not (or $a.summary $a.how_we_help $a.symptoms $a.urgent_care $a.treatments $a.practitioners)}}{{if and .Entity (not (and .Blocks (or (not .Body) (eq .SchemaSlug "page"))))}}{{template "article" .}}{{else}}{{template "page-body" .}}{{end}}{{else if $hero}}{{template "page-body" .}}{{else}}
+{{$tx := refs $a.treatments}}{{$pp := refs $a.practitioners}}{{$segs := split (trimSuffix .Path "/") "/"}}{{$parent := ""}}{{if gt (len $segs) 1}}{{$parent = join (slice $segs 0 (sub (len $segs) 1)) "/"}}{{end}}
+<article class="ik-wrap ik-entity ik-entity--topic">
+{{with $img}}{{with imgsrc .}}<div class="ik-entity__media"><img src="{{.}}" alt="" loading="eager" decoding="async"></div>{{end}}{{end}}
+<div class="ik-entity__main">
+{{with $parent}}{{with (navPos (menu "header") .).Current}}<nav class="ik-crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="{{.Href}}">{{.Label}}</a> <span aria-hidden="true">/</span> <span aria-current="page">{{$title}}</span></nav>{{end}}{{end}}
+<h1 class="ik-entity__title">{{$title}}</h1>
+{{with $a.summary}}{{if not (contains (plainText $.Body) .)}}<p class="ik-entity__lede">{{.}}</p>{{end}}{{end}}
+{{with $tx}}<section class="ik-topic__block" aria-labelledby="ik-topic-tx"><h2 id="ik-topic-tx">Treatments</h2><ul class="ik-topic__tx">{{range .}}{{template "ik-pricelist-row" dict "Item" . "Cur" $cur}}{{end}}</ul></section>{{end}}
+{{with $pp}}<section class="ik-topic__block" aria-labelledby="ik-topic-pp"><h2 id="ik-topic-pp">Who you will see</h2><ul class="ik-people ik-people--row">{{range .}}{{template "ik-person-card-h" dict "Item" . "H" 3}}{{end}}</ul></section>{{end}}
+<div class="ik-entity__book">{{with $tx}}{{with index . 0}}{{template "section-dispatch" dict "Type" "book_button" "Content" (dict "service" .ID)}}{{end}}{{end}}{{template "ik-book-link" dict "Root" $ "Label" "Book an appointment" "Class" "ik-book-fallback"}}</div>
+{{with $a.urgent_care}}<aside class="ik-urgent" aria-labelledby="ik-urgent-h"><h2 id="ik-urgent-h">When to get urgent care</h2><div class="hm-prose">{{sanitisedHTML .}}</div></aside>{{end}}
+{{with $a.symptoms}}<h2>Common signs</h2><ul class="ik-entity__list">{{range .}}<li>{{.}}</li>{{end}}</ul>{{end}}
+{{with $a.how_we_help}}<h2>How we help</h2><div class="hm-prose">{{sanitisedHTML .}}</div>{{end}}
+{{if .Blocks}}{{template "page-body" .}}{{else}}{{with .Body}}<div class="hm-prose hm-entry ik-entity__body">{{.}}</div>{{end}}{{end}}
+</div></article>{{end}}{{end}}
