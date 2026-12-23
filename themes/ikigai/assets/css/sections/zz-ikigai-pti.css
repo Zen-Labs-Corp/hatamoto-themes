@@ -1,6 +1,9 @@
 /* patient-intake plugin sections (hooks .pti-*). States come from attributes, never classes: aria-current is the string
    "true"/"false" on the step list, so only [aria-current="true"] counts. Print views (.pti-printview/.pti-printbody) are admin only. */
 .pti { --pti-alert: color-mix(in srgb, #b91c1c 80%, var(--hm-text)); }
+/* dark surface: a lighter red, 4.5:1 on the page and on the 6% red alert background (same three switches as ikigai.css) */
+:root[data-theme="dark"] .pti, :root[data-ik-mode="dark"]:not([data-ik-js]) .pti { --pti-alert: #ff8a8a; }
+@media (prefers-color-scheme: dark) { :root[data-ik-mode="auto"]:not([data-ik-js]) .pti { --pti-alert: #ff8a8a; } }
 .hm-section > .pti { width: min(100% - 2 * var(--ik-s3), var(--ik-container)); margin-inline: auto; padding-block: var(--ik-s4); }
 .hm-section > :is(.pti-step, .pti-unchanged, .pti-done, section.pti-notice) { max-width: 46rem; }
 .pti h2 { font-size: var(--ik-fs-xl); }

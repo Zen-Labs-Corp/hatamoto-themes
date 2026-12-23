@@ -85,15 +85,16 @@ async function waitFor(what, test, ms = 30000) {
 const problems = [];
 const fail = (where, msg) => problems.push(`${where}: ${msg}`);
 
-// Text samples for AA (4.5:1): the first visible element that matches each selector.
+// Text samples for AA (4.5:1): the first visible element that matches each selector (every match for the EVERY selectors).
+const EVERY = new Set(['p.pti-notice', 'div.pti-notice[role="alert"] a']); // all matches, not just the first
 const SAMPLES = [
   ['body', 'body'], ['.ik-notice__text', 4.5], ['.ik-cred', 4.5], ['.ik-cred__link', 4.5], ['.ik-urgent', 4.5],
   ['.ik-topic__text', 4.5], ['.hm-entry-list__excerpt', 4.5], ['.pti-progress', 4.5], ['.pti-steps li', 4.5],
-  ['p.pti-notice', 4.5], ['.sbk-meta', 4.5], ['.sbk-video', 4.5], ['.hm-content td', 4.5],
+  ['p.pti-notice', 4.5], ['div.pti-notice[role="alert"] a', 4.5], ['.sbk-meta', 4.5], ['.sbk-video', 4.5], ['.hm-content td', 4.5],
 ];
 
 async function contrast(page) {
-  return page.evaluate(({ samples }) => {
+  return page.evaluate(({ samples, every }) => {
     const canvas = document.createElement('canvas');
     canvas.width = canvas.height = 1;
     const ctx = canvas.getContext('2d', { willReadFrequently: true });
@@ -121,15 +122,16 @@ async function contrast(page) {
         if (!el.offsetParent || !el.textContent.trim() || el.closest('[aria-hidden="true"]')) continue;
         const s = getComputedStyle(el);
         out.push({ sel, min: min === 'body' ? 4.5 : min, ratio: ratio(over(rgba(s.color), bgOf(el)), bgOf(el)) });
-        break;
+        if (!every.includes(sel)) break;
       }
     }
     return out;
-  }, { samples: SAMPLES });
+  }, { samples: SAMPLES, every: [...EVERY] });
 }
 
 const inspect = (page) => page.evaluate(() => ({
   scrollWidth: document.documentElement.scrollWidth,
+  tableRight: Math.max(0, ...[...document.querySelectorAll('main table')].map((t) => t.getBoundingClientRect().right)), // a clipped table does not widen the page
   h1: document.querySelectorAll('h1').length,
   notices: document.querySelectorAll('.ik-notice').length,
   noticeAfterMain: (() => { const n = document.querySelector('.ik-notice'); const m = document.querySelector('main'); return !n || !!(m && m.compareDocumentPosition(n) & Node.DOCUMENT_POSITION_FOLLOWING); })(),
@@ -191,6 +193,7 @@ try {
 
         const d = await inspect(page);
         if (w === 390 && d.scrollWidth > 391) fail(where, `horizontal overflow (scrollWidth ${d.scrollWidth})`);
+        if (w === 390 && d.tableRight > 391) fail(where, `table runs past the viewport (right edge ${Math.round(d.tableRight)})`);
         if (d.h1 !== 1) fail(where, `${d.h1} h1, want 1`);
         if (/template:|executing/.test(d.body)) fail(where, 'template error text in the page');
         const want = wantNotice && wantsNotice(c.path) ? 1 : 0;
