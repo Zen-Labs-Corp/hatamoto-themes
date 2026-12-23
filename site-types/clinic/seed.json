@@ -1,0 +1,1677 @@
+{
+  "owner": {
+    "email": "owner@example.com",
+    "name": "Claire Whitfield",
+    "password": "theme-dev-password"
+  },
+  "site": {
+    "name": "Alder Street Clinic",
+    "tagline": "Physiotherapy, dental hygiene and counselling in Manchester",
+    "colour": "#2f6f73"
+  },
+  "business": {
+    "name": "Alder Street Clinic",
+    "type": "MedicalClinic",
+    "phone": "0161 496 0732",
+    "email": "hello@example.com",
+    "currency": "GBP",
+    "hours": "Mon-Thu 8:00-20:00, Fri 8:00-17:00, Sat 9:00-13:00",
+    "address": {
+      "street": "Alder Street",
+      "city": "Manchester",
+      "postal_code": "M1 0AA",
+      "country": "United Kingdom"
+    },
+    "opening_hours": [
+      {
+        "days": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday"
+        ],
+        "opens": "08:00",
+        "closes": "20:00"
+      },
+      {
+        "days": [
+          "Friday"
+        ],
+        "opens": "08:00",
+        "closes": "17:00"
+      },
+      {
+        "days": [
+          "Saturday"
+        ],
+        "opens": "09:00",
+        "closes": "13:00"
+      }
+    ]
+  },
+  "media": [
+    {
+      "name": "condition-anxiety.jpg",
+      "file": "media/condition-anxiety.jpg"
+    },
+    {
+      "name": "condition-gum-disease.jpg",
+      "file": "media/condition-gum-disease.jpg"
+    },
+    {
+      "name": "condition-low-mood.jpg",
+      "file": "media/condition-low-mood.jpg"
+    },
+    {
+      "name": "condition-lower-back-pain.jpg",
+      "file": "media/condition-lower-back-pain.jpg"
+    },
+    {
+      "name": "condition-neck-pain.jpg",
+      "file": "media/condition-neck-pain.jpg"
+    },
+    {
+      "name": "condition-sports-injury.jpg",
+      "file": "media/condition-sports-injury.jpg"
+    },
+    {
+      "name": "counselling-room.jpg",
+      "file": "media/counselling-room.jpg"
+    },
+    {
+      "name": "exercise-studio.jpg",
+      "file": "media/exercise-studio.jpg"
+    },
+    {
+      "name": "hero-reception.jpg",
+      "file": "media/hero-reception.jpg"
+    },
+    {
+      "name": "hygiene-room.jpg",
+      "file": "media/hygiene-room.jpg"
+    },
+    {
+      "name": "physio-room.jpg",
+      "file": "media/physio-room.jpg"
+    },
+    {
+      "name": "portrait-hannah-okafor.webp",
+      "file": "media/portrait-hannah-okafor.webp"
+    },
+    {
+      "name": "portrait-joe-mercer.webp",
+      "file": "media/portrait-joe-mercer.webp"
+    },
+    {
+      "name": "portrait-leila-haddad.webp",
+      "file": "media/portrait-leila-haddad.webp"
+    },
+    {
+      "name": "portrait-priya-raman.webp",
+      "file": "media/portrait-priya-raman.webp"
+    },
+    {
+      "name": "portrait-tom-ashworth.webp",
+      "file": "media/portrait-tom-ashworth.webp"
+    },
+    {
+      "name": "street.jpg",
+      "file": "media/street.jpg"
+    },
+    {
+      "name": "video-desk.jpg",
+      "file": "media/video-desk.jpg"
+    },
+    {
+      "name": "waiting-room.jpg",
+      "file": "media/waiting-room.jpg"
+    }
+  ],
+  "schemas": [
+    {
+      "slug": "service",
+      "name": "Treatments",
+      "like": "post",
+      "settings": {
+        "url_pattern": "/treatments/{slug}",
+        "archive_path": "/treatments"
+      },
+      "schema": {
+        "type": "object",
+        "title": "Service",
+        "description": "A service clients can book, with its time and price.",
+        "properties": {
+          "image": {
+            "type": "string",
+            "title": "Image",
+            "x-hm-field": "image"
+          },
+          "summary": {
+            "type": "string",
+            "title": "Summary",
+            "x-hm-field": "plaintext"
+          },
+          "category": {
+            "type": "string",
+            "title": "Category",
+            "description": "Groups the menu, for example Basics or Extras."
+          },
+          "duration_minutes": {
+            "type": "integer",
+            "title": "Duration (minutes)",
+            "description": "A multiple of 5.",
+            "minimum": 5,
+            "maximum": 600
+          },
+          "price_from": {
+            "type": "number",
+            "title": "Price from",
+            "minimum": 0
+          },
+          "price_to": {
+            "type": "number",
+            "title": "Price to",
+            "minimum": 0
+          },
+          "price_note": {
+            "type": "string",
+            "title": "Price note",
+            "description": "Shown beside the price, for example: by length.",
+            "x-hm-field": "plaintext"
+          },
+          "aftercare": {
+            "type": "array",
+            "title": "Aftercare",
+            "items": {
+              "type": "string"
+            },
+            "x-hm-field": "lines"
+          },
+          "order": {
+            "type": "integer",
+            "title": "Order",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "duration_minutes"
+        ],
+        "x-hm-order": [
+          "image",
+          "summary",
+          "category",
+          "duration_minutes",
+          "price_from",
+          "price_to",
+          "price_note",
+          "aftercare",
+          "order"
+        ]
+      }
+    },
+    {
+      "slug": "team-member",
+      "name": "Practitioners",
+      "like": "post",
+      "settings": {
+        "url_pattern": "/practitioners/{slug}"
+      },
+      "schema": {
+        "type": "object",
+        "title": "Team member",
+        "description": "A person clients can book.",
+        "properties": {
+          "photo": {
+            "type": "string",
+            "title": "Photo",
+            "x-hm-field": "image"
+          },
+          "role": {
+            "type": "string",
+            "title": "Role"
+          },
+          "specialities": {
+            "type": "array",
+            "title": "Specialities",
+            "items": {
+              "type": "string"
+            },
+            "x-hm-field": "lines"
+          },
+          "days_in": {
+            "type": "string",
+            "title": "Days in",
+            "x-hm-field": "plaintext"
+          },
+          "profession": {
+            "type": "string",
+            "title": "Profession",
+            "x-hm-field": "plaintext"
+          },
+          "regulator": {
+            "type": "string",
+            "title": "Regulator",
+            "x-hm-field": "plaintext"
+          },
+          "registration_number": {
+            "type": "string",
+            "title": "Registration number",
+            "x-hm-field": "plaintext"
+          },
+          "register_url": {
+            "type": "string",
+            "title": "Register link",
+            "format": "uri"
+          },
+          "languages": {
+            "type": "array",
+            "title": "Languages",
+            "items": {
+              "type": "string"
+            },
+            "x-hm-field": "lines"
+          },
+          "offers_video": {
+            "type": "boolean",
+            "title": "Offers video appointments"
+          },
+          "order": {
+            "type": "integer",
+            "title": "Order",
+            "minimum": 0
+          }
+        },
+        "x-hm-order": [
+          "photo",
+          "role",
+          "specialities",
+          "days_in",
+          "profession",
+          "regulator",
+          "registration_number",
+          "register_url",
+          "languages",
+          "offers_video",
+          "order"
+        ]
+      }
+    },
+    {
+      "slug": "condition",
+      "name": "Conditions",
+      "like": "post",
+      "settings": {
+        "url_pattern": "/conditions/{slug}"
+      },
+      "schema": {
+        "type": "object",
+        "title": "Condition",
+        "description": "A problem people come with: what it feels like, how you help and who to see.",
+        "properties": {
+          "summary": {
+            "type": "string",
+            "title": "Summary",
+            "x-hm-field": "plaintext"
+          },
+          "image": {
+            "type": "string",
+            "title": "Image",
+            "x-hm-field": "image"
+          },
+          "symptoms": {
+            "type": "array",
+            "title": "Symptoms",
+            "items": {
+              "type": "string"
+            },
+            "x-hm-field": "lines"
+          },
+          "how_we_help": {
+            "type": "string",
+            "title": "How we help",
+            "x-hm-field": "richtext"
+          },
+          "treatments": {
+            "type": "array",
+            "title": "Treatments",
+            "items": {
+              "type": "string"
+            },
+            "x-entity-schema": "service",
+            "maxItems": 12
+          },
+          "practitioners": {
+            "type": "array",
+            "title": "Practitioners",
+            "items": {
+              "type": "string"
+            },
+            "x-entity-schema": "team-member",
+            "maxItems": 12
+          },
+          "urgent_care": {
+            "type": "string",
+            "title": "When to get urgent care",
+            "description": "When to see a GP or get emergency care.",
+            "x-hm-field": "richtext"
+          },
+          "order": {
+            "type": "integer",
+            "title": "Order",
+            "minimum": 0
+          }
+        },
+        "x-hm-order": [
+          "summary",
+          "image",
+          "symptoms",
+          "how_we_help",
+          "treatments",
+          "practitioners",
+          "urgent_care",
+          "order"
+        ]
+      }
+    }
+  ],
+  "categories": [
+    {
+      "slug": "news",
+      "name": "News"
+    }
+  ],
+  "pages": [
+    {
+      "home": true,
+      "name": "Home",
+      "sections": [
+        {
+          "id": "hero",
+          "type": "hero",
+          "content": {
+            "headline": "Physiotherapy, dental hygiene and counselling on Alder Street",
+            "subheadline": "<p>Three small teams under one roof in Manchester. Book online, or start with a free 15-minute call to find the right person.</p>",
+            "eyebrow": "Alder Street Clinic",
+            "primaryCta": "Book",
+            "ctaUrl": "/appointments",
+            "secondaryCta": "Free 15-minute call",
+            "secondaryCtaUrl": "/treatments/free-call",
+            "layout": "split",
+            "heroImage": "{{media:hero-reception.jpg}}",
+            "imageAlt": "The clinic reception desk with plants and a seating area"
+          }
+        },
+        {
+          "id": "disciplines",
+          "type": "features",
+          "content": {
+            "heading": "Three kinds of care",
+            "variant": "cards",
+            "columns": 3,
+            "features": [
+              {
+                "title": "Physiotherapy",
+                "description": "Back, neck and joint pain, sports injuries and getting moving again."
+              },
+              {
+                "title": "Dental hygiene",
+                "description": "Routine cleans and longer visits for sore or bleeding gums."
+              },
+              {
+                "title": "Counselling",
+                "description": "A private place to talk, in person or by video."
+              }
+            ]
+          }
+        },
+        {
+          "id": "conditions",
+          "type": "entry_list",
+          "content": {
+            "heading": "What we can help with",
+            "schema": "condition",
+            "order": "oldest",
+            "limit": 6,
+            "display": "cards",
+            "showImage": true,
+            "showExcerpt": true,
+            "moreLabel": "All conditions",
+            "moreUrl": "/conditions"
+          }
+        },
+        {
+          "id": "treatments",
+          "type": "entry_list",
+          "content": {
+            "heading": "Treatments",
+            "schema": "service",
+            "order": "oldest",
+            "limit": 4,
+            "display": "cards",
+            "showImage": true,
+            "showExcerpt": true,
+            "moreLabel": "All treatments",
+            "moreUrl": "/treatments"
+          }
+        },
+        {
+          "id": "practitioners",
+          "type": "entry_list",
+          "content": {
+            "heading": "Our practitioners",
+            "schema": "team-member",
+            "order": "oldest",
+            "limit": 5,
+            "display": "cards",
+            "showImage": true,
+            "showExcerpt": true,
+            "moreLabel": "Meet the team",
+            "moreUrl": "/practitioners"
+          }
+        },
+        {
+          "id": "new",
+          "type": "content",
+          "content": {
+            "layout": "stack",
+            "headline": "New here?",
+            "body": "<p>Your first visit is a conversation. We ask about your history, explain what we find and agree a plan with you. Read <a href=\"/new-patients\">what to expect</a>, or see <a href=\"/visit\">how to find us</a>: we are step-free from the street.</p>",
+            "eyebrow": "New patients"
+          }
+        },
+        {
+          "id": "cta",
+          "type": "cta",
+          "content": {
+            "headline": "Not sure who to see?",
+            "subheadline": "<p>Book a free 15-minute call and we will point you to the right person.</p>",
+            "buttonText": "Book a free call",
+            "buttonUrl": "/treatments/free-call",
+            "backgroundStyle": "dark"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "conditions",
+      "name": "Conditions",
+      "description": "Conditions we see at Alder Street Clinic and who can help.",
+      "sections": [
+        {
+          "id": "hero",
+          "type": "hero",
+          "content": {
+            "headline": "Conditions we see",
+            "subheadline": "<p>Choose a condition to see how we help, who treats it and when to seek urgent care.</p>"
+          }
+        },
+        {
+          "id": "conditions",
+          "type": "entry_list",
+          "content": {
+            "heading": "Conditions",
+            "schema": "condition",
+            "order": "oldest",
+            "limit": 12,
+            "display": "cards",
+            "showImage": true,
+            "showExcerpt": true,
+            "moreLabel": "All conditions",
+            "moreUrl": "/conditions"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "practitioners",
+      "name": "Practitioners",
+      "description": "The physiotherapists, dental hygienist and counsellors at Alder Street Clinic.",
+      "sections": [
+        {
+          "id": "hero",
+          "type": "hero",
+          "content": {
+            "headline": "Our practitioners",
+            "subheadline": "<p>Everyone here is registered with their professional body. Each profile shows their registration line.</p>"
+          }
+        },
+        {
+          "id": "team",
+          "type": "entry_list",
+          "content": {
+            "heading": "The team",
+            "schema": "team-member",
+            "order": "oldest",
+            "limit": 12,
+            "display": "cards",
+            "showImage": true,
+            "showExcerpt": true,
+            "moreLabel": "All practitioners",
+            "moreUrl": "/practitioners"
+          }
+        },
+        {
+          "id": "register",
+          "type": "content",
+          "content": {
+            "layout": "stack",
+            "headline": "About registration numbers",
+            "body": "<p>Registration numbers on this sample site are placeholders. In a real clinic each profile links to the regulator's public register so patients can check.</p>"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "new-patients",
+      "name": "New patients",
+      "description": "What to expect at your first visit to Alder Street Clinic.",
+      "sections": [
+        {
+          "id": "hero",
+          "type": "hero",
+          "content": {
+            "headline": "New patients",
+            "subheadline": "<p>A first visit takes about an hour in the building, and you are in charge of what happens.</p>",
+            "layout": "split",
+            "heroImage": "{{media:waiting-room.jpg}}",
+            "imageAlt": "The waiting room with white chairs, plants and a low table"
+          }
+        },
+        {
+          "id": "steps",
+          "type": "process_steps",
+          "content": {
+            "eyebrow": "Before you come",
+            "heading": "Four steps",
+            "layout": "list",
+            "steps": [
+              {
+                "number": "01",
+                "title": "Book",
+                "description": "Choose a treatment online, or ring us if you would rather talk first."
+              },
+              {
+                "number": "02",
+                "title": "Fill in the health form",
+                "description": "We send a short form after you book. It takes about five minutes."
+              },
+              {
+                "number": "03",
+                "title": "Your first visit",
+                "description": "We talk, examine where needed and explain what we find."
+              },
+              {
+                "number": "04",
+                "title": "Your plan",
+                "description": "We agree what happens next, what it costs and when to come back."
+              }
+            ]
+          }
+        },
+        {
+          "id": "bring",
+          "type": "content",
+          "content": {
+            "layout": "stack",
+            "headline": "What to bring",
+            "body": "<ul><li>Any letters or scan results you have</li><li>A list of medicines you take</li><li>Loose clothes for physiotherapy</li><li>Questions you would like answered</li></ul><p>The health form is sent to you after booking.</p>"
+          }
+        },
+        {
+          "id": "cta",
+          "type": "cta",
+          "content": {
+            "headline": "Ready to book?",
+            "subheadline": "<p>Choose a treatment, or start with a free call.</p>",
+            "buttonText": "Book",
+            "buttonUrl": "/appointments",
+            "backgroundStyle": "light"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "fees",
+      "name": "Fees",
+      "description": "Treatment fees at Alder Street Clinic.",
+      "sections": [
+        {
+          "id": "hero",
+          "type": "hero",
+          "content": {
+            "headline": "Fees",
+            "subheadline": "<p>Clear prices, in pounds, with the time each visit takes.</p>"
+          }
+        },
+        {
+          "id": "tiers",
+          "type": "pricing",
+          "content": {
+            "heading": "From",
+            "subheading": "Prices are per visit.",
+            "variant": "cards",
+            "tiers": [
+              {
+                "name": "Physiotherapy",
+                "price": "60",
+                "currency": "£",
+                "billingPeriod": "per visit",
+                "description": "Assessment from £85.",
+                "features": [
+                  "Initial assessment 45 min",
+                  "Follow-ups 30 min",
+                  "Sports massage 45 min"
+                ],
+                "ctaText": "Book",
+                "ctaLink": "/appointments"
+              },
+              {
+                "name": "Dental hygiene",
+                "price": "70",
+                "currency": "£",
+                "billingPeriod": "per visit",
+                "description": "Longer gum health visits from £95.",
+                "features": [
+                  "Hygiene visit 40 min",
+                  "Gum health visit 60 min"
+                ],
+                "ctaText": "Book",
+                "ctaLink": "/appointments"
+              },
+              {
+                "name": "Counselling",
+                "price": "70",
+                "currency": "£",
+                "billingPeriod": "per session",
+                "description": "Fifty minutes, in person or by video.",
+                "features": [
+                  "First session 50 min",
+                  "Weekly sessions 50 min"
+                ],
+                "ctaText": "Book",
+                "ctaLink": "/appointments"
+              }
+            ]
+          }
+        },
+        {
+          "id": "table",
+          "type": "content",
+          "content": {
+            "layout": "stack",
+            "headline": "All fees",
+            "body": "<table><thead><tr><th>Treatment</th><th>Time</th><th>Price</th></tr></thead><tbody><tr><td>Free 15-minute call</td><td>15 min</td><td>Free</td></tr><tr><td>Physio initial assessment</td><td>45 min</td><td>£85</td></tr><tr><td>Physio follow-up</td><td>30 min</td><td>£60</td></tr><tr><td>Sports massage</td><td>45 min</td><td>£65</td></tr><tr><td>Hygiene visit</td><td>40 min</td><td>£70</td></tr><tr><td>Gum health visit</td><td>60 min</td><td>£95</td></tr><tr><td>First counselling session</td><td>50 min</td><td>£70</td></tr><tr><td>Counselling session</td><td>50 min</td><td>£70</td></tr></tbody></table>"
+          }
+        },
+        {
+          "id": "terms",
+          "type": "content",
+          "content": {
+            "layout": "stack",
+            "headline": "Cancellations and insurance",
+            "body": "<p><strong>Cancellations.</strong> [Your clinic] charges [amount] for visits cancelled with less than [number] hours' notice.</p><p><strong>Insurance.</strong> [Your clinic] works with [insurers you accept]. Ask your insurer what they cover before you book.</p>"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "video-appointments",
+      "name": "Video appointments",
+      "description": "Physiotherapy and counselling by video from Alder Street Clinic.",
+      "sections": [
+        {
+          "id": "hero",
+          "type": "hero",
+          "content": {
+            "headline": "Video appointments",
+            "subheadline": "<p>Some of our practitioners see people by video, so you can be seen from home.</p>"
+          }
+        },
+        {
+          "id": "need",
+          "type": "content",
+          "content": {
+            "layout": "stack",
+            "headline": "What you need",
+            "body": "<ul><li>A phone, tablet or computer with a camera and microphone</li><li>A private, well-lit space</li><li>A stable internet connection</li></ul><p>We send you a link by email before your appointment. You do not need to install anything.</p>"
+          }
+        },
+        {
+          "id": "which",
+          "type": "content",
+          "content": {
+            "layout": "stack",
+            "headline": "Which treatments",
+            "body": "<p>Counselling sessions and physiotherapy follow-ups can be by video with practitioners who offer it, shown on their profiles. Hygiene visits and hands-on treatment are in person.</p><h2>Your privacy</h2><p>We do not record video appointments. Please find a place where you cannot be overheard.</p>"
+          }
+        },
+        {
+          "id": "cta",
+          "type": "cta",
+          "content": {
+            "headline": "Book a video appointment",
+            "subheadline": "<p>Choose a practitioner who offers video, or ask us on the free call.</p>",
+            "buttonText": "Book",
+            "buttonUrl": "/appointments",
+            "backgroundStyle": "light"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "visit",
+      "name": "Visit us",
+      "description": "Where to find Alder Street Clinic in Manchester and how to get here.",
+      "sections": [
+        {
+          "id": "hero",
+          "type": "hero",
+          "content": {
+            "headline": "Visit us",
+            "subheadline": "<p>We are on Alder Street in Manchester, a short walk from the city centre.</p>",
+            "layout": "split",
+            "heroImage": "{{media:street.jpg}}",
+            "imageAlt": "A street scene with brick buildings (illustrative photo)"
+          }
+        },
+        {
+          "id": "info",
+          "type": "contact_info",
+          "content": {
+            "heading": "Find us",
+            "variant": "card",
+            "address": {
+              "street": "Alder Street",
+              "city": "Manchester",
+              "postal_code": "M1 0AA",
+              "country": "United Kingdom"
+            },
+            "phone": "0161 496 0732",
+            "email": "hello@example.com",
+            "hours": [
+              {
+                "day": "Monday to Thursday",
+                "open": "08:00",
+                "close": "20:00"
+              },
+              {
+                "day": "Friday",
+                "open": "08:00",
+                "close": "17:00"
+              },
+              {
+                "day": "Saturday",
+                "open": "09:00",
+                "close": "13:00"
+              }
+            ]
+          }
+        },
+        {
+          "id": "getting",
+          "type": "content",
+          "content": {
+            "layout": "stack",
+            "headline": "Getting here",
+            "body": "<p>Alder Street is a five-minute walk from the nearest tram stop and bus routes. There is no patient parking on site; pay-and-display bays are on nearby streets.</p><h2>Access</h2><p>The entrance is step-free and all treatment rooms are on the ground floor. Tell us about anything that would make your visit easier.</p>"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "about",
+      "name": "About",
+      "description": "About Alder Street Clinic, a small three-discipline clinic in Manchester.",
+      "sections": [
+        {
+          "id": "hero",
+          "type": "hero",
+          "content": {
+            "headline": "About Alder Street Clinic",
+            "subheadline": "<p>A small clinic where physiotherapists, a dental hygienist and counsellors share one front door.</p>"
+          }
+        },
+        {
+          "id": "story",
+          "type": "content",
+          "content": {
+            "layout": "essay",
+            "headline": "Why one clinic",
+            "body": "<p>Back pain, sore gums and a low mood often turn up together. We opened Alder Street so people could be seen in one place by practitioners who talk to each other, with your permission.</p>",
+            "eyebrow": "Our story"
+          }
+        },
+        {
+          "id": "how",
+          "type": "content",
+          "content": {
+            "layout": "essay",
+            "headline": "How we work",
+            "body": "<p>We explain what we find in plain words, agree a plan with you and tell you what it costs before we start. You can stop or change the plan at any time.</p><p>Everyone here is registered with their professional body, and this site shows their registration lines.</p>",
+            "eyebrow": "Our approach"
+          }
+        },
+        {
+          "id": "numbers",
+          "type": "stats",
+          "content": {
+            "heading": "At a glance",
+            "variant": "bordered",
+            "columns": 3,
+            "stats": [
+              {
+                "value": "3",
+                "label": "disciplines under one roof"
+              },
+              {
+                "value": "5",
+                "label": "practitioners"
+              },
+              {
+                "value": "6",
+                "label": "days a week"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "faq",
+      "name": "FAQ",
+      "description": "Answers to common questions about visiting Alder Street Clinic.",
+      "sections": [
+        {
+          "id": "hero",
+          "type": "hero",
+          "content": {
+            "headline": "Questions",
+            "subheadline": "<p>The things people ask before their first visit.</p>"
+          }
+        },
+        {
+          "id": "faq",
+          "type": "faq",
+          "content": {
+            "heading": "Common questions",
+            "variant": "accordion",
+            "faqs": [
+              {
+                "question": "Do I need a referral?",
+                "answer": "<p>No. You can book directly with any of our practitioners. If we think you need to see a doctor first, we tell you.</p>"
+              },
+              {
+                "question": "Do you work with insurers?",
+                "answer": "<p>Some insurers cover physiotherapy and counselling. [Your clinic] lists the insurers it accepts on the fees page; check with your insurer before booking.</p>"
+              },
+              {
+                "question": "What should I wear?",
+                "answer": "<p>For physiotherapy, loose clothes you can move in. For other visits, whatever is comfortable.</p>"
+              },
+              {
+                "question": "What if I need to cancel?",
+                "answer": "<p>Tell us as early as you can, by phone or through the link in your confirmation. Our cancellation terms are on the fees page.</p>"
+              },
+              {
+                "question": "Can I be seen by video?",
+                "answer": "<p>Some practitioners offer video for counselling and follow-ups. Their profiles say so.</p>"
+              },
+              {
+                "question": "When do I fill in the forms?",
+                "answer": "<p>We send a short health form after you book, so you can fill it in at home before your first visit.</p>"
+              },
+              {
+                "question": "Do you see children?",
+                "answer": "<p>Please ask us on the free call. It depends on the practitioner and the reason for the visit.</p>"
+              },
+              {
+                "question": "Can I bring an interpreter?",
+                "answer": "<p>Yes. Tell us when you book and we will plan the extra time. Some practitioners speak more than one language, shown on their profiles.</p>"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "policies",
+      "name": "Policies",
+      "description": "Cancellation, lateness, chaperone and complaints policies. Replace the blanks with your own.",
+      "sections": [
+        {
+          "id": "hero",
+          "type": "hero",
+          "content": {
+            "headline": "Policies",
+            "subheadline": "<p>Sample headings with blanks. Replace each [placeholder] with your clinic's own wording.</p>"
+          }
+        },
+        {
+          "id": "body",
+          "type": "content",
+          "content": {
+            "layout": "stack",
+            "headline": "Our policies",
+            "body": "<h2>Cancellation</h2><p>[Your clinic] asks for [number] hours' notice. Later cancellations may be charged at [amount].</p><h2>Late arrival</h2><p>If you arrive late, [Your clinic] will [what you do] so that other patients are not kept waiting.</p><h2>Chaperones</h2><p>You can ask for a chaperone at any time. [Your clinic] will [how you arrange this].</p><h2>Complaints</h2><p>Tell us at [contact]. [Your clinic] will reply within [number] working days.</p>"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "privacy",
+      "name": "Privacy",
+      "description": "How Alder Street Clinic handles your personal information. Replace the blanks with your own.",
+      "sections": [
+        {
+          "id": "hero",
+          "type": "hero",
+          "content": {
+            "headline": "Privacy",
+            "subheadline": "<p>A sample outline with blanks. It is not legal advice.</p>"
+          }
+        },
+        {
+          "id": "body",
+          "type": "content",
+          "content": {
+            "layout": "stack",
+            "headline": "How we use your information",
+            "body": "<p>[Your clinic] is the data controller. You can reach us at [contact].</p><h2>What we hold</h2><p>[List the information you hold, for example contact details and health forms.]</p><h2>Why we hold it</h2><p>[Explain the reasons and your legal basis.]</p><h2>How long we keep it</h2><p>[State retention periods.]</p><h2>Your rights</h2><p>[Explain how patients can ask for their information.]</p><p><em>Have this text checked for your country and profession before you publish it.</em></p>"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "contact",
+      "name": "Contact",
+      "description": "Contact Alder Street Clinic by phone, email or in person.",
+      "sections": [
+        {
+          "id": "hero",
+          "type": "hero",
+          "content": {
+            "headline": "Contact us",
+            "subheadline": "<p>Ring, email or call in. We reply to messages within one working day.</p>"
+          }
+        },
+        {
+          "id": "info",
+          "type": "contact_info",
+          "content": {
+            "heading": "Find us",
+            "variant": "card",
+            "address": {
+              "street": "Alder Street",
+              "city": "Manchester",
+              "postal_code": "M1 0AA",
+              "country": "United Kingdom"
+            },
+            "phone": "0161 496 0732",
+            "email": "hello@example.com",
+            "hours": [
+              {
+                "day": "Monday to Thursday",
+                "open": "08:00",
+                "close": "20:00"
+              },
+              {
+                "day": "Friday",
+                "open": "08:00",
+                "close": "17:00"
+              },
+              {
+                "day": "Saturday",
+                "open": "09:00",
+                "close": "13:00"
+              }
+            ]
+          }
+        },
+        {
+          "id": "note",
+          "type": "content",
+          "content": {
+            "layout": "stack",
+            "headline": "A note on privacy",
+            "body": "<p>Please do not send health details by email or through the contact form. Share them on the health form we send after you book.</p>"
+          }
+        }
+      ]
+    }
+  ],
+  "posts": [
+    {
+      "name": "Desk set-up for a sore neck",
+      "days_ago": 6,
+      "category": "News",
+      "category_slug": "news",
+      "excerpt": "Five small changes to your chair and screen that many people find easier on the neck.",
+      "featured_image": "{{media:condition-neck-pain.jpg}}",
+      "content": "<p>A sore neck is often a set-up problem as much as a body problem. These changes are cheap and quick.</p><ul><li>Raise your screen so the top is level with your eyes</li><li>Keep your elbows by your sides, with your forearms level</li><li>Put your feet flat on the floor</li><li>Stand up and move every 30 minutes</li><li>Vary your position through the day</li></ul><p>If the pain does not ease after a couple of weeks, <a href=\"/appointments\">book an assessment</a>.</p>"
+    },
+    {
+      "name": "What happens at a hygiene visit",
+      "days_ago": 20,
+      "category": "News",
+      "category_slug": "news",
+      "excerpt": "A walk through a hygiene visit, from the first look to the advice at the end.",
+      "featured_image": "{{media:hygiene-room.jpg}}",
+      "content": "<p>A hygiene visit takes about forty minutes. First the hygienist looks at your teeth and gums and asks about anything that bothers you. Then they remove plaque and tartar and polish your teeth.</p><p>At the end they show you how to brush and clean between your teeth in a way that suits your mouth. If anything needs a dentist's attention, we tell you and your dentist.</p>"
+    },
+    {
+      "name": "Starting counselling: the first session",
+      "days_ago": 45,
+      "category": "News",
+      "category_slug": "news",
+      "excerpt": "What to expect from a first counselling session, and what you do not have to do.",
+      "featured_image": "{{media:counselling-room.jpg}}",
+      "content": "<p>The first session is a conversation. Your counsellor explains how counselling works and what stays private. You talk about what has brought you here, as much or as little as you like.</p><p>You do not have to decide anything on the day. Afterwards you can book another session, or not.</p>"
+    }
+  ],
+  "entries": {
+    "service": [
+      {
+        "name": "Free 15-minute call",
+        "slug": "free-call",
+        "days_ago": 80,
+        "excerpt": "15 min · free · getting started",
+        "featured_image": "{{media:video-desk.jpg}}",
+        "content": "<p>A short call with one of our team to talk through what is going on and which of our services might suit you.</p><h2>What happens</h2><ul><li>We ask what brings you to us</li><li>We explain who you could see and what it costs</li><li>You decide whether to book, with no pressure</li></ul><h2>Afterwards</h2><ul><li>You get a short written summary by email if you ask for one</li></ul><p><a href=\"/appointments\">Book a call</a></p>",
+        "attributes": {
+          "image": "{{media:video-desk.jpg}}",
+          "summary": "A short call with one of our team to talk through what is going on and which of our services might suit you.",
+          "category": "Getting started",
+          "duration_minutes": 15,
+          "price_from": 0,
+          "aftercare": [
+            "You get a short written summary by email if you ask for one"
+          ],
+          "order": 1,
+          "price_note": "By phone or video. This is a conversation, not an assessment."
+        }
+      },
+      {
+        "name": "Physio initial assessment",
+        "slug": "initial-assessment",
+        "days_ago": 75,
+        "excerpt": "45 min · £85 · physiotherapy",
+        "featured_image": "{{media:physio-room.jpg}}",
+        "content": "<p>A full first appointment with a physiotherapist: your history, a physical examination and a plan you agree together.</p><h2>What happens</h2><ul><li>We talk through your symptoms, work and activity</li><li>We examine movement, strength and the painful area</li><li>We agree a plan and start treatment where it is suitable</li></ul><h2>Afterwards</h2><ul><li>A written exercise plan</li><li>Advice on activity and rest until your next visit</li></ul><p><a href=\"/appointments\">Book an assessment</a></p>",
+        "attributes": {
+          "image": "{{media:physio-room.jpg}}",
+          "summary": "A full first appointment with a physiotherapist: your history, a physical examination and a plan you agree together.",
+          "category": "Physiotherapy",
+          "duration_minutes": 45,
+          "price_from": 85,
+          "aftercare": [
+            "A written exercise plan",
+            "Advice on activity and rest until your next visit"
+          ],
+          "order": 2,
+          "price_note": "Includes a written exercise plan."
+        }
+      },
+      {
+        "name": "Physio follow-up",
+        "slug": "physio-follow-up",
+        "days_ago": 70,
+        "excerpt": "30 min · £60 · physiotherapy",
+        "featured_image": "{{media:physio-room.jpg}}",
+        "content": "<p>A shorter appointment to check progress, adjust your exercises and continue treatment.</p><h2>What happens</h2><ul><li>We check how you have got on since last time</li><li>We adjust treatment and exercises</li><li>We agree what to do before the next visit</li></ul><h2>Afterwards</h2><ul><li>Updated exercises sent by email</li></ul><p><a href=\"/appointments\">Book a follow-up</a></p>",
+        "attributes": {
+          "image": "{{media:physio-room.jpg}}",
+          "summary": "A shorter appointment to check progress, adjust your exercises and continue treatment.",
+          "category": "Physiotherapy",
+          "duration_minutes": 30,
+          "price_from": 60,
+          "aftercare": [
+            "Updated exercises sent by email"
+          ],
+          "order": 3
+        }
+      },
+      {
+        "name": "Sports massage",
+        "slug": "sports-massage",
+        "days_ago": 65,
+        "excerpt": "45 min · £65 · physiotherapy",
+        "featured_image": "{{media:exercise-studio.jpg}}",
+        "content": "<p>Hands-on soft tissue work for tight or tired muscles, from regular training or a busy week.</p><h2>What happens</h2><ul><li>We ask about your training and any sore areas</li><li>Treatment is at a pressure you are comfortable with</li><li>You can ask us to stop or change at any time</li></ul><h2>Afterwards</h2><ul><li>Drink water and keep gently active</li><li>Mild soreness for a day is common</li></ul><p><a href=\"/appointments\">Book a massage</a></p>",
+        "attributes": {
+          "image": "{{media:exercise-studio.jpg}}",
+          "summary": "Hands-on soft tissue work for tight or tired muscles, from regular training or a busy week.",
+          "category": "Physiotherapy",
+          "duration_minutes": 45,
+          "price_from": 65,
+          "aftercare": [
+            "Drink water and keep gently active",
+            "Mild soreness for a day is common"
+          ],
+          "order": 4
+        }
+      },
+      {
+        "name": "Hygiene visit",
+        "slug": "hygiene-visit",
+        "days_ago": 60,
+        "excerpt": "40 min · £70 · dental hygiene",
+        "featured_image": "{{media:hygiene-room.jpg}}",
+        "content": "<p>A routine clean with a dental hygienist, with advice on brushing and cleaning between your teeth.</p><h2>What happens</h2><ul><li>We look at your teeth and gums</li><li>We remove plaque and tartar with a scale and polish</li><li>We show you what works best for your mouth</li></ul><h2>Afterwards</h2><ul><li>Avoid very hot or coloured drinks for an hour</li><li>Clean between your teeth daily</li></ul><p><a href=\"/appointments\">Book a hygiene visit</a></p>",
+        "attributes": {
+          "image": "{{media:hygiene-room.jpg}}",
+          "summary": "A routine clean with a dental hygienist, with advice on brushing and cleaning between your teeth.",
+          "category": "Dental hygiene",
+          "duration_minutes": 40,
+          "price_from": 70,
+          "aftercare": [
+            "Avoid very hot or coloured drinks for an hour",
+            "Clean between your teeth daily"
+          ],
+          "order": 5
+        }
+      },
+      {
+        "name": "Gum health visit",
+        "slug": "gum-health-visit",
+        "days_ago": 55,
+        "excerpt": "60 min · £95 · dental hygiene",
+        "featured_image": "{{media:hygiene-room.jpg}}",
+        "content": "<p>A longer visit for people whose gums bleed or feel sore, with a careful clean and a home-care plan.</p><h2>What happens</h2><ul><li>We measure around each tooth and record the results</li><li>We clean below the gum line in comfortable stages</li><li>We agree a home-care routine and a date to look again</li></ul><h2>Afterwards</h2><ul><li>Gums can be tender for a day or two</li><li>A written home-care plan</li></ul><p><a href=\"/appointments\">Book a gum health visit</a></p>",
+        "attributes": {
+          "image": "{{media:hygiene-room.jpg}}",
+          "summary": "A longer visit for people whose gums bleed or feel sore, with a careful clean and a home-care plan.",
+          "category": "Dental hygiene",
+          "duration_minutes": 60,
+          "price_from": 95,
+          "aftercare": [
+            "Gums can be tender for a day or two",
+            "A written home-care plan"
+          ],
+          "order": 6,
+          "price_note": "Local anaesthetic is not included."
+        }
+      },
+      {
+        "name": "First counselling session",
+        "slug": "counselling-assessment",
+        "days_ago": 50,
+        "excerpt": "50 min · £70 · counselling",
+        "featured_image": "{{media:counselling-room.jpg}}",
+        "content": "<p>A first conversation with a counsellor to talk about what has brought you here and what you would like from counselling.</p><h2>What happens</h2><ul><li>We explain how counselling works and what stays private</li><li>You talk about what you would like help with</li><li>We agree whether to meet again and how often</li></ul><h2>Afterwards</h2><ul><li>There is no obligation to continue</li><li>You can switch counsellor if the fit is not right</li></ul><p><a href=\"/appointments\">Book a first session</a></p>",
+        "attributes": {
+          "image": "{{media:counselling-room.jpg}}",
+          "summary": "A first conversation with a counsellor to talk about what has brought you here and what you would like from counselling.",
+          "category": "Counselling",
+          "duration_minutes": 50,
+          "price_from": 70,
+          "aftercare": [
+            "There is no obligation to continue",
+            "You can switch counsellor if the fit is not right"
+          ],
+          "order": 7,
+          "price_note": "In person or by video."
+        }
+      },
+      {
+        "name": "Counselling session",
+        "slug": "counselling-session",
+        "days_ago": 45,
+        "excerpt": "50 min · £70 · counselling",
+        "featured_image": "{{media:counselling-room.jpg}}",
+        "content": "<p>A regular fifty-minute session with the same counsellor, at the same time each week where we can.</p><h2>What happens</h2><ul><li>Sessions are confidential, within the limits we explain at the start</li><li>You set the pace and the topics</li><li>We check together how things are going</li></ul><h2>Afterwards</h2><ul><li>Time to rest after a session if you need it</li></ul><p><a href=\"/appointments\">Book a session</a></p>",
+        "attributes": {
+          "image": "{{media:counselling-room.jpg}}",
+          "summary": "A regular fifty-minute session with the same counsellor, at the same time each week where we can.",
+          "category": "Counselling",
+          "duration_minutes": 50,
+          "price_from": 70,
+          "aftercare": [
+            "Time to rest after a session if you need it"
+          ],
+          "order": 8,
+          "price_note": "In person or by video."
+        }
+      }
+    ],
+    "team-member": [
+      {
+        "name": "Priya Raman",
+        "slug": "priya-raman",
+        "days_ago": 90,
+        "excerpt": "Physiotherapist · back and neck pain, running injuries",
+        "featured_image": "{{media:portrait-priya-raman.webp}}",
+        "content": "<p>Priya works with people who want to keep doing what they enjoy, from desk work to half marathons. She explains each step and writes your plan down.</p><p>Registration details on this sample site are placeholders.</p>",
+        "attributes": {
+          "photo": "{{media:portrait-priya-raman.webp}}",
+          "role": "Physiotherapist",
+          "specialities": [
+            "Back and neck pain",
+            "Running injuries"
+          ],
+          "days_in": "Mon, Tue, Thu",
+          "profession": "Physiotherapist",
+          "regulator": "HCPC",
+          "registration_number": "PH000000 (sample)",
+          "register_url": "https://www.hcpc-uk.org/",
+          "languages": [
+            "English",
+            "Tamil"
+          ],
+          "offers_video": true,
+          "order": 1
+        }
+      },
+      {
+        "name": "Tom Ashworth",
+        "slug": "tom-ashworth",
+        "days_ago": 85,
+        "excerpt": "Physiotherapist · sports injuries, shoulder and knee pain",
+        "featured_image": "{{media:portrait-tom-ashworth.webp}}",
+        "content": "<p>Tom treats sports injuries and joint pain, and likes to get people moving again early. He also runs our Saturday morning sessions.</p><p>Registration details on this sample site are placeholders.</p>",
+        "attributes": {
+          "photo": "{{media:portrait-tom-ashworth.webp}}",
+          "role": "Physiotherapist",
+          "specialities": [
+            "Sports injuries",
+            "Shoulder and knee pain"
+          ],
+          "days_in": "Wed, Fri, Sat",
+          "profession": "Physiotherapist",
+          "regulator": "HCPC",
+          "registration_number": "PH000000 (sample)",
+          "register_url": "https://www.hcpc-uk.org/",
+          "languages": [
+            "English"
+          ],
+          "offers_video": false,
+          "order": 2
+        }
+      },
+      {
+        "name": "Hannah Okafor",
+        "slug": "hannah-okafor",
+        "days_ago": 70,
+        "excerpt": "Dental hygienist · gum health, nervous patients",
+        "featured_image": "{{media:portrait-hannah-okafor.webp}}",
+        "content": "<p>Hannah looks after our hygiene visits. She goes at your pace, tells you what she is doing and shows you how to look after your gums at home.</p><p>Registration details on this sample site are placeholders.</p>",
+        "attributes": {
+          "photo": "{{media:portrait-hannah-okafor.webp}}",
+          "role": "Dental hygienist",
+          "specialities": [
+            "Gum health",
+            "Nervous patients"
+          ],
+          "days_in": "Tue, Wed, Thu",
+          "profession": "Dental hygienist",
+          "regulator": "GDC",
+          "registration_number": "000000 (sample)",
+          "register_url": "https://www.gdc-uk.org/",
+          "languages": [
+            "English",
+            "Igbo"
+          ],
+          "offers_video": false,
+          "order": 3
+        }
+      },
+      {
+        "name": "Joe Mercer",
+        "slug": "joe-mercer",
+        "days_ago": 65,
+        "excerpt": "Counsellor · anxiety, work stress",
+        "featured_image": "{{media:portrait-joe-mercer.webp}}",
+        "content": "<p>Joe offers an unhurried space to talk about worry, pressure and change. Sessions are in person or by video.</p><p>Registration details on this sample site are placeholders.</p>",
+        "attributes": {
+          "photo": "{{media:portrait-joe-mercer.webp}}",
+          "role": "Counsellor",
+          "specialities": [
+            "Anxiety",
+            "Work stress"
+          ],
+          "days_in": "Mon, Wed, Thu",
+          "profession": "Counsellor",
+          "regulator": "BACP",
+          "registration_number": "000000 (sample)",
+          "register_url": "https://www.bacp.co.uk/",
+          "languages": [
+            "English"
+          ],
+          "offers_video": true,
+          "order": 4
+        }
+      },
+      {
+        "name": "Leila Haddad",
+        "slug": "leila-haddad",
+        "days_ago": 60,
+        "excerpt": "Counsellor · low mood, life changes",
+        "featured_image": "{{media:portrait-leila-haddad.webp}}",
+        "content": "<p>Leila works with people going through low mood or a big change. She offers sessions in English and Arabic, in person or by video.</p><p>Registration details on this sample site are placeholders.</p>",
+        "attributes": {
+          "photo": "{{media:portrait-leila-haddad.webp}}",
+          "role": "Counsellor",
+          "specialities": [
+            "Low mood",
+            "Life changes"
+          ],
+          "days_in": "Tue, Thu, Sat",
+          "profession": "Counsellor",
+          "regulator": "BACP",
+          "registration_number": "000000 (sample)",
+          "register_url": "https://www.bacp.co.uk/",
+          "languages": [
+            "English",
+            "Arabic"
+          ],
+          "offers_video": true,
+          "order": 5
+        }
+      }
+    ],
+    "condition": [
+      {
+        "name": "Lower back pain",
+        "slug": "lower-back-pain",
+        "days_ago": 30,
+        "excerpt": "Stiffness or ache low in the back, often after lifting, long sitting or a change in activity.",
+        "featured_image": "{{media:condition-lower-back-pain.jpg}}",
+        "content": "<p>Stiffness or ache low in the back, often after lifting, long sitting or a change in activity.</p>",
+        "attributes": {
+          "summary": "Stiffness or ache low in the back, often after lifting, long sitting or a change in activity.",
+          "image": "{{media:condition-lower-back-pain.jpg}}",
+          "symptoms": [
+            "Ache or stiffness low in the back",
+            "Discomfort when bending, sitting or getting up",
+            "Pain that eases as you move around"
+          ],
+          "how_we_help": "<p>We start by listening to how it began and what makes it better or worse, then examine how you move. You leave with a plan: hands-on treatment where it is suitable, exercises to do at home and advice on getting back to your usual activity.</p>",
+          "treatments": [
+            "{{entity:initial-assessment}}",
+            "{{entity:physio-follow-up}}"
+          ],
+          "practitioners": [
+            "{{entity:priya-raman}}",
+            "{{entity:tom-ashworth}}"
+          ],
+          "urgent_care": "<p>Call 999 or go to A&amp;E if the pain follows a fall or injury, you lose control of your bladder or bowel, or you have numbness between your legs. Call NHS 111 or your GP if the pain is severe, keeps you awake at night or does not ease after a few weeks.</p>",
+          "order": 1
+        }
+      },
+      {
+        "name": "Neck pain",
+        "slug": "neck-pain",
+        "days_ago": 28,
+        "excerpt": "A stiff or sore neck, sometimes with tension in the shoulders or headaches, often linked to desk work.",
+        "featured_image": "{{media:condition-neck-pain.jpg}}",
+        "content": "<p>A stiff or sore neck, sometimes with tension in the shoulders or headaches, often linked to desk work.</p>",
+        "attributes": {
+          "summary": "A stiff or sore neck, sometimes with tension in the shoulders or headaches, often linked to desk work.",
+          "image": "{{media:condition-neck-pain.jpg}}",
+          "symptoms": [
+            "Stiffness turning the head",
+            "Ache across the neck and shoulders",
+            "Tension headaches at the end of the day"
+          ],
+          "how_we_help": "<p>We look at how your neck and shoulders move, how you sit and work, and what has changed lately. Treatment can include manual therapy and exercises, and we suggest small changes to your desk set-up.</p>",
+          "treatments": [
+            "{{entity:initial-assessment}}",
+            "{{entity:physio-follow-up}}"
+          ],
+          "practitioners": [
+            "{{entity:tom-ashworth}}"
+          ],
+          "urgent_care": "<p>Call 999 or go to A&amp;E if you have sudden severe pain after an injury, weakness in an arm or leg, or trouble speaking or seeing. Call NHS 111 or your GP if the pain spreads down your arm, or does not ease after a couple of weeks.</p>",
+          "order": 2
+        }
+      },
+      {
+        "name": "Sports injury",
+        "slug": "sports-injury",
+        "days_ago": 26,
+        "excerpt": "Sprains, strains and overuse injuries from running, ball sports, the gym or a weekend walk.",
+        "featured_image": "{{media:condition-sports-injury.jpg}}",
+        "content": "<p>Sprains, strains and overuse injuries from running, ball sports, the gym or a weekend walk.</p>",
+        "attributes": {
+          "summary": "Sprains, strains and overuse injuries from running, ball sports, the gym or a weekend walk.",
+          "image": "{{media:condition-sports-injury.jpg}}",
+          "symptoms": [
+            "Pain or swelling after training or a fall",
+            "A joint that feels weak or unstable",
+            "Soreness that returns each time you run or lift"
+          ],
+          "how_we_help": "<p>We assess the injury, explain what is going on and agree a gradual return to your sport. Treatment can include exercises, hands-on work and sports massage, with advice on training load.</p>",
+          "treatments": [
+            "{{entity:initial-assessment}}",
+            "{{entity:sports-massage}}"
+          ],
+          "practitioners": [
+            "{{entity:priya-raman}}",
+            "{{entity:tom-ashworth}}"
+          ],
+          "urgent_care": "<p>Call 999 or go to A&amp;E if you cannot put weight on the limb, the shape of a bone or joint looks wrong, or you have severe swelling. Call NHS 111 or your GP if the pain is getting worse or has not improved after a week or two.</p>",
+          "order": 3
+        }
+      },
+      {
+        "name": "Gum disease",
+        "slug": "gum-disease",
+        "days_ago": 24,
+        "excerpt": "Gums that bleed when you brush, look red or swollen, or feel sore, sometimes with bad breath.",
+        "featured_image": "{{media:condition-gum-disease.jpg}}",
+        "content": "<p>Gums that bleed when you brush, look red or swollen, or feel sore, sometimes with bad breath.</p>",
+        "attributes": {
+          "summary": "Gums that bleed when you brush, look red or swollen, or feel sore, sometimes with bad breath.",
+          "image": "{{media:condition-gum-disease.jpg}}",
+          "symptoms": [
+            "Bleeding when brushing or cleaning between teeth",
+            "Red, swollen or tender gums",
+            "Persistent bad breath or a bad taste"
+          ],
+          "how_we_help": "<p>A hygienist measures around each tooth, cleans away plaque and tartar and shows you how to keep your gums healthy at home. We tell your dentist what we found and agree when to look again.</p>",
+          "treatments": [
+            "{{entity:hygiene-visit}}",
+            "{{entity:gum-health-visit}}"
+          ],
+          "practitioners": [
+            "{{entity:hannah-okafor}}"
+          ],
+          "urgent_care": "<p>Call 999 or go to A&amp;E if you have swelling of the face or mouth that is spreading, or trouble swallowing or breathing. Contact your dentist, or call NHS 111 if you cannot reach one, if you have a loose tooth, pus around a tooth or severe tooth pain.</p>",
+          "order": 4
+        }
+      },
+      {
+        "name": "Anxiety",
+        "slug": "anxiety",
+        "days_ago": 22,
+        "excerpt": "Worry that is hard to switch off, a racing mind, or feeling on edge much of the time.",
+        "featured_image": "{{media:condition-anxiety.jpg}}",
+        "content": "<p>Worry that is hard to switch off, a racing mind, or feeling on edge much of the time.</p>",
+        "attributes": {
+          "summary": "Worry that is hard to switch off, a racing mind, or feeling on edge much of the time.",
+          "image": "{{media:condition-anxiety.jpg}}",
+          "symptoms": [
+            "Worry that takes over your thoughts",
+            "Trouble sleeping or relaxing",
+            "Avoiding things because of how you expect to feel"
+          ],
+          "how_we_help": "<p>Counselling gives you time to talk about what is worrying you with someone who listens. We explore what keeps the worry going and what helps, at a pace that suits you. Sessions are confidential, within the limits we explain at the start.</p>",
+          "treatments": [
+            "{{entity:counselling-assessment}}",
+            "{{entity:counselling-session}}"
+          ],
+          "practitioners": [
+            "{{entity:joe-mercer}}",
+            "{{entity:leila-haddad}}"
+          ],
+          "urgent_care": "<p>Call 999 or go to A&amp;E if you or someone else is in immediate danger, or you feel you may harm yourself. Call NHS 111 or your GP if you are struggling to cope. The Samaritans are free on 116 123, day or night.</p>",
+          "order": 5
+        }
+      },
+      {
+        "name": "Low mood",
+        "slug": "low-mood",
+        "days_ago": 20,
+        "excerpt": "Feeling flat, tired or hopeless for more than a few days, or losing interest in things you usually enjoy.",
+        "featured_image": "{{media:condition-low-mood.jpg}}",
+        "content": "<p>Feeling flat, tired or hopeless for more than a few days, or losing interest in things you usually enjoy.</p>",
+        "attributes": {
+          "summary": "Feeling flat, tired or hopeless for more than a few days, or losing interest in things you usually enjoy.",
+          "image": "{{media:condition-low-mood.jpg}}",
+          "symptoms": [
+            "Feeling low or empty for days at a time",
+            "Little energy or interest in usual activities",
+            "Finding it hard to concentrate or sleep"
+          ],
+          "how_we_help": "<p>Counselling offers a steady, private place to talk about how things are and what might help. We go at your pace and agree together how often to meet.</p>",
+          "treatments": [
+            "{{entity:counselling-assessment}}",
+            "{{entity:counselling-session}}"
+          ],
+          "practitioners": [
+            "{{entity:leila-haddad}}"
+          ],
+          "urgent_care": "<p>Call 999 or go to A&amp;E if you or someone else is in immediate danger, or you have thoughts of ending your life. Call NHS 111 or your GP if your mood has stayed low for more than two weeks. The Samaritans are free on 116 123, day or night.</p>",
+          "order": 6
+        }
+      }
+    ]
+  },
+  "menus": {
+    "header": [
+      {
+        "label": "Treatments",
+        "archive": "service"
+      },
+      {
+        "label": "Conditions",
+        "page": "conditions"
+      },
+      {
+        "label": "Practitioners",
+        "page": "practitioners"
+      },
+      {
+        "label": "New patients",
+        "page": "new-patients"
+      },
+      {
+        "label": "Fees",
+        "page": "fees"
+      },
+      {
+        "label": "Book",
+        "url": "/appointments"
+      }
+    ],
+    "footer": [
+      {
+        "label": "Visit us",
+        "page": "visit"
+      },
+      {
+        "label": "Video appointments",
+        "page": "video-appointments"
+      },
+      {
+        "label": "Policies",
+        "page": "policies"
+      },
+      {
+        "label": "FAQ",
+        "page": "faq"
+      },
+      {
+        "label": "Privacy",
+        "page": "privacy"
+      },
+      {
+        "label": "Contact",
+        "page": "contact"
+      },
+      {
+        "label": "Manage my booking",
+        "url": "/my-appointment"
+      },
+      {
+        "label": "About",
+        "page": "about"
+      }
+    ]
+  },
+  "screenshot": "/",
+  "shots": [
+    {
+      "name": "home",
+      "path": "/"
+    },
+    {
+      "name": "treatments",
+      "path": "/treatments"
+    },
+    {
+      "name": "treatment",
+      "path": "/treatments/initial-assessment"
+    },
+    {
+      "name": "conditions",
+      "path": "/conditions"
+    },
+    {
+      "name": "condition",
+      "path": "/conditions/lower-back-pain"
+    },
+    {
+      "name": "practitioners",
+      "path": "/practitioners"
+    },
+    {
+      "name": "practitioner",
+      "path": "/practitioners/priya-raman"
+    },
+    {
+      "name": "new-patients",
+      "path": "/new-patients"
+    },
+    {
+      "name": "fees",
+      "path": "/fees"
+    },
+    {
+      "name": "video-appointments",
+      "path": "/video-appointments"
+    },
+    {
+      "name": "visit",
+      "path": "/visit"
+    },
+    {
+      "name": "about",
+      "path": "/about"
+    },
+    {
+      "name": "faq",
+      "path": "/faq"
+    },
+    {
+      "name": "policies",
+      "path": "/policies"
+    },
+    {
+      "name": "privacy",
+      "path": "/privacy"
+    },
+    {
+      "name": "contact",
+      "path": "/contact"
+    },
+    {
+      "name": "post",
+      "path": "/blog/desk-set-up-for-a-sore-neck"
+    },
+    {
+      "name": "not-found",
+      "path": "/no-such-page",
+      "status": 404
+    }
+  ]
+}
