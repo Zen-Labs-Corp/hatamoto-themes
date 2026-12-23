@@ -27,3 +27,6 @@
 <input id="hm-search-q" class="ht-sbar__input" type="search" name="q" value="{{.Query}}" placeholder="{{.Placeholder}}" autocomplete="off"></div>
 {{with .Type}}<input type="hidden" name="type" value="{{.}}">{{end}}<button class="ht-btn ht-sbar__btn" type="submit"><span>{{.Submit}}</span>{{template "ht-arrow-ico"}}</button>
 </form>{{end}}
+{{define "ht-phone-ico"}}<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 1.5h2.5l1 3.5-1.75 1.25a8 8 0 0 0 4 4L11 8.5l3.5 1V12a2 2 0 0 1-2 2A11 11 0 0 1 2 3.5a2 2 0 0 1 2-2z"/></svg>{{end}}
+{{define "ht-money"}}{{$n := atoi .}}{{if ge $n 1000}}{{div $n 1000}},{{printf "%03d" (mod $n 1000)}}{{else}}{{$n}}{{end}}{{end}}
+{{define "ht-price"}}{{with .A}}{{$f := .price_from}}{{$no := .price_note}}{{if or $f $no}}<p class="ht-price">{{with $f}}<b class="ht-price__from">{{$.Prefix}}{{template "ht-money" .}}</b>{{end}}{{with $no}}<span class="ht-price__note">{{.}}</span>{{end}}</p>{{end}}{{end}}{{end}}

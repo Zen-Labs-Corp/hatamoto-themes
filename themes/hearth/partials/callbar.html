@@ -1,0 +1,4 @@
+{{define "ht-callbar"}}<nav class="ht-callbar" aria-label="Call or ask for a quote">
+<a class="ht-callbar__call" href="{{telHref .Site.Phone}}">{{template "ht-phone-ico"}}<span>{{default "Call now" .Settings.call_bar_call_label}}</span><span class="ht-sr"> {{.Site.Phone}}</span></a>
+{{if and .Settings.call_bar_quote_label .Settings.call_bar_quote_url}}<a class="ht-callbar__quote" href="{{cta .Settings.call_bar_quote_url}}"><span>{{.Settings.call_bar_quote_label}}</span>{{template "ht-arrow-ico"}}</a>{{end}}
+</nav>{{end}}
