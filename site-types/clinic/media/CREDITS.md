@@ -18,7 +18,7 @@ clinic and its people are invented.
 | hero-reception.jpg | pt0nGH-NvoA | Aalo Lens | https://unsplash.com/photos/pt0nGH-NvoA |
 | hygiene-room.jpg | e7MJLM5VGjY | Benyamin Bohlouli | https://unsplash.com/photos/e7MJLM5VGjY |
 | physio-room.jpg | 19ZWwQZDgMs | Andreas Conrad (FontRowSociety_net) | https://unsplash.com/photos/19ZWwQZDgMs |
-| street.jpg | JuuHwx1kUpQ | Andrey Volk | https://unsplash.com/photos/JuuHwx1kUpQ |
+| street.jpg | JuuHwx1kUpQ | Andrey Volk | https://unsplash.com/photos/JuuHwx1kUpQ (generic street scene, not the clinic location) |
 | video-desk.jpg | ipoWwQxWO0I | Joyful | https://unsplash.com/photos/ipoWwQxWO0I (laptop bezel text retouched out) |
 | waiting-room.jpg | VBzRklOb7JA | Amelia Lowell | https://unsplash.com/photos/VBzRklOb7JA |
 
