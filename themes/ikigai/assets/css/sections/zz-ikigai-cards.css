@@ -1,0 +1,11 @@
+/* Core entry-list cards (.hm-entry-list--cards): sections CSS loads after the default theme's entry_list.css, so these win.
+   Sites without that modifier are not touched. Same look as the archive's .ik-topic cards (ikigai-topics.css). */
+.hm-entry-list--cards .hm-entry-list__list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--ik-gap); grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); }
+.hm-entry-list--cards .hm-entry-list__item { border: 1px solid var(--ik-line); border-radius: var(--hm-radius-md); background: var(--hm-bg); overflow: hidden; padding-block-end: var(--ik-s3); }
+.hm-entry-list--cards .hm-entry-list__item:focus-within { outline: 2px solid var(--ik-primary-ink); outline-offset: 2px; }
+.hm-entry-list--cards .hm-entry-list__image { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.hm-entry-list--cards .hm-entry-list__title { font-size: var(--ik-fs-lg); margin: var(--ik-s2) 0 .25rem; padding-inline: var(--ik-s3); overflow-wrap: anywhere; }
+.hm-entry-list--cards .hm-entry-list__title a { color: inherit; text-decoration: none; }
+.hm-entry-list--cards .hm-entry-list__title a:hover { text-decoration: underline; }
+.hm-entry-list--cards .hm-entry-list__excerpt { margin: 0; padding-inline: var(--ik-s3); color: var(--ik-muted); font-size: var(--ik-fs-sm); }
+.hm-entry-list--cards .hm-entry-list__more a { color: var(--ik-primary-ink); font-weight: 600; }
