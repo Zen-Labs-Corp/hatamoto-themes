@@ -1,0 +1,524 @@
+{
+  "owner": {
+    "email": "owner@example.com",
+    "name": "Claire Whitfield",
+    "password": "theme-dev-password"
+  },
+  "site": {
+    "name": "Alder Street Clinic",
+    "tagline": "Physiotherapy, dental hygiene and counselling in Manchester",
+    "colour": "#2f6f73"
+  },
+  "business": {
+    "name": "Alder Street Clinic",
+    "type": "MedicalClinic",
+    "phone": "0161 496 0732",
+    "email": "hello@example.com",
+    "currency": "GBP",
+    "hours": "Mon-Thu 8:00-20:00, Fri 8:00-17:00, Sat 9:00-13:00",
+    "address": {
+      "street": "Alder Street",
+      "city": "Manchester",
+      "postal_code": "M1 0AA",
+      "country": "United Kingdom"
+    },
+    "opening_hours": [
+      {
+        "days": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday"
+        ],
+        "opens": "08:00",
+        "closes": "20:00"
+      },
+      {
+        "days": [
+          "Friday"
+        ],
+        "opens": "08:00",
+        "closes": "17:00"
+      },
+      {
+        "days": [
+          "Saturday"
+        ],
+        "opens": "09:00",
+        "closes": "13:00"
+      }
+    ]
+  },
+  "media": [
+    {
+      "name": "condition-anxiety.jpg",
+      "file": "media/condition-anxiety.jpg"
+    },
+    {
+      "name": "condition-gum-disease.jpg",
+      "file": "media/condition-gum-disease.jpg"
+    },
+    {
+      "name": "condition-low-mood.jpg",
+      "file": "media/condition-low-mood.jpg"
+    },
+    {
+      "name": "condition-lower-back-pain.jpg",
+      "file": "media/condition-lower-back-pain.jpg"
+    },
+    {
+      "name": "condition-neck-pain.jpg",
+      "file": "media/condition-neck-pain.jpg"
+    },
+    {
+      "name": "condition-sports-injury.jpg",
+      "file": "media/condition-sports-injury.jpg"
+    },
+    {
+      "name": "counselling-room.jpg",
+      "file": "media/counselling-room.jpg"
+    },
+    {
+      "name": "exercise-studio.jpg",
+      "file": "media/exercise-studio.jpg"
+    },
+    {
+      "name": "hero-reception.jpg",
+      "file": "media/hero-reception.jpg"
+    },
+    {
+      "name": "hygiene-room.jpg",
+      "file": "media/hygiene-room.jpg"
+    },
+    {
+      "name": "physio-room.jpg",
+      "file": "media/physio-room.jpg"
+    },
+    {
+      "name": "portrait-hannah-okafor.webp",
+      "file": "media/portrait-hannah-okafor.webp"
+    },
+    {
+      "name": "portrait-joe-mercer.webp",
+      "file": "media/portrait-joe-mercer.webp"
+    },
+    {
+      "name": "portrait-leila-haddad.webp",
+      "file": "media/portrait-leila-haddad.webp"
+    },
+    {
+      "name": "portrait-priya-raman.webp",
+      "file": "media/portrait-priya-raman.webp"
+    },
+    {
+      "name": "portrait-tom-ashworth.webp",
+      "file": "media/portrait-tom-ashworth.webp"
+    },
+    {
+      "name": "street.jpg",
+      "file": "media/street.jpg"
+    },
+    {
+      "name": "video-desk.jpg",
+      "file": "media/video-desk.jpg"
+    },
+    {
+      "name": "waiting-room.jpg",
+      "file": "media/waiting-room.jpg"
+    }
+  ],
+  "schemas": [
+    {
+      "slug": "service",
+      "name": "Treatments",
+      "like": "post",
+      "settings": {
+        "url_pattern": "/treatments/{slug}",
+        "archive_path": "/treatments"
+      },
+      "schema": {
+        "type": "object",
+        "title": "Service",
+        "description": "A service clients can book, with its time and price.",
+        "properties": {
+          "image": {
+            "type": "string",
+            "title": "Image",
+            "x-hm-field": "image"
+          },
+          "summary": {
+            "type": "string",
+            "title": "Summary",
+            "x-hm-field": "plaintext"
+          },
+          "category": {
+            "type": "string",
+            "title": "Category",
+            "description": "Groups the menu, for example Basics or Extras."
+          },
+          "duration_minutes": {
+            "type": "integer",
+            "title": "Duration (minutes)",
+            "description": "A multiple of 5.",
+            "minimum": 5,
+            "maximum": 600
+          },
+          "price_from": {
+            "type": "number",
+            "title": "Price from",
+            "minimum": 0
+          },
+          "price_to": {
+            "type": "number",
+            "title": "Price to",
+            "minimum": 0
+          },
+          "price_note": {
+            "type": "string",
+            "title": "Price note",
+            "description": "Shown beside the price, for example: by length.",
+            "x-hm-field": "plaintext"
+          },
+          "aftercare": {
+            "type": "array",
+            "title": "Aftercare",
+            "items": {
+              "type": "string"
+            },
+            "x-hm-field": "lines"
+          },
+          "order": {
+            "type": "integer",
+            "title": "Order",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "duration_minutes"
+        ],
+        "x-hm-order": [
+          "image",
+          "summary",
+          "category",
+          "duration_minutes",
+          "price_from",
+          "price_to",
+          "price_note",
+          "aftercare",
+          "order"
+        ]
+      }
+    },
+    {
+      "slug": "team-member",
+      "name": "Practitioners",
+      "like": "post",
+      "settings": {
+        "url_pattern": "/practitioners/{slug}"
+      },
+      "schema": {
+        "type": "object",
+        "title": "Team member",
+        "description": "A person clients can book.",
+        "properties": {
+          "photo": {
+            "type": "string",
+            "title": "Photo",
+            "x-hm-field": "image"
+          },
+          "role": {
+            "type": "string",
+            "title": "Role"
+          },
+          "specialities": {
+            "type": "array",
+            "title": "Specialities",
+            "items": {
+              "type": "string"
+            },
+            "x-hm-field": "lines"
+          },
+          "days_in": {
+            "type": "string",
+            "title": "Days in",
+            "x-hm-field": "plaintext"
+          },
+          "profession": {
+            "type": "string",
+            "title": "Profession",
+            "x-hm-field": "plaintext"
+          },
+          "regulator": {
+            "type": "string",
+            "title": "Regulator",
+            "x-hm-field": "plaintext"
+          },
+          "registration_number": {
+            "type": "string",
+            "title": "Registration number",
+            "x-hm-field": "plaintext"
+          },
+          "register_url": {
+            "type": "string",
+            "title": "Register link",
+            "format": "uri"
+          },
+          "languages": {
+            "type": "array",
+            "title": "Languages",
+            "items": {
+              "type": "string"
+            },
+            "x-hm-field": "lines"
+          },
+          "offers_video": {
+            "type": "boolean",
+            "title": "Offers video appointments"
+          },
+          "order": {
+            "type": "integer",
+            "title": "Order",
+            "minimum": 0
+          }
+        },
+        "x-hm-order": [
+          "photo",
+          "role",
+          "specialities",
+          "days_in",
+          "profession",
+          "regulator",
+          "registration_number",
+          "register_url",
+          "languages",
+          "offers_video",
+          "order"
+        ]
+      }
+    },
+    {
+      "slug": "condition",
+      "name": "Conditions",
+      "like": "post",
+      "settings": {
+        "url_pattern": "/conditions/{slug}"
+      },
+      "schema": {
+        "type": "object",
+        "title": "Condition",
+        "description": "A problem people come with: what it feels like, how you help and who to see.",
+        "properties": {
+          "summary": {
+            "type": "string",
+            "title": "Summary",
+            "x-hm-field": "plaintext"
+          },
+          "image": {
+            "type": "string",
+            "title": "Image",
+            "x-hm-field": "image"
+          },
+          "symptoms": {
+            "type": "array",
+            "title": "Symptoms",
+            "items": {
+              "type": "string"
+            },
+            "x-hm-field": "lines"
+          },
+          "how_we_help": {
+            "type": "string",
+            "title": "How we help",
+            "x-hm-field": "richtext"
+          },
+          "treatments": {
+            "type": "array",
+            "title": "Treatments",
+            "items": {
+              "type": "string"
+            },
+            "x-entity-schema": "service",
+            "maxItems": 12
+          },
+          "practitioners": {
+            "type": "array",
+            "title": "Practitioners",
+            "items": {
+              "type": "string"
+            },
+            "x-entity-schema": "team-member",
+            "maxItems": 12
+          },
+          "urgent_care": {
+            "type": "string",
+            "title": "When to get urgent care",
+            "description": "When to see a GP or get emergency care.",
+            "x-hm-field": "richtext"
+          },
+          "order": {
+            "type": "integer",
+            "title": "Order",
+            "minimum": 0
+          }
+        },
+        "x-hm-order": [
+          "summary",
+          "image",
+          "symptoms",
+          "how_we_help",
+          "treatments",
+          "practitioners",
+          "urgent_care",
+          "order"
+        ]
+      }
+    }
+  ],
+  "categories": [
+    {
+      "slug": "news",
+      "name": "News"
+    }
+  ],
+  "pages": [],
+  "posts": [],
+  "entries": {},
+  "menus": {
+    "header": [
+      {
+        "label": "Treatments",
+        "archive": "service"
+      },
+      {
+        "label": "Conditions",
+        "page": "conditions"
+      },
+      {
+        "label": "Practitioners",
+        "page": "practitioners"
+      },
+      {
+        "label": "New patients",
+        "page": "new-patients"
+      },
+      {
+        "label": "Fees",
+        "page": "fees"
+      },
+      {
+        "label": "Book",
+        "url": "/appointments"
+      }
+    ],
+    "footer": [
+      {
+        "label": "Visit us",
+        "page": "visit"
+      },
+      {
+        "label": "Video appointments",
+        "page": "video-appointments"
+      },
+      {
+        "label": "Policies",
+        "page": "policies"
+      },
+      {
+        "label": "FAQ",
+        "page": "faq"
+      },
+      {
+        "label": "Privacy",
+        "page": "privacy"
+      },
+      {
+        "label": "Contact",
+        "page": "contact"
+      },
+      {
+        "label": "Manage my booking",
+        "url": "/my-appointment"
+      },
+      {
+        "label": "About",
+        "page": "about"
+      }
+    ]
+  },
+  "screenshot": "/",
+  "shots": [
+    {
+      "name": "home",
+      "path": "/"
+    },
+    {
+      "name": "treatments",
+      "path": "/treatments"
+    },
+    {
+      "name": "treatment",
+      "path": "/treatments/initial-assessment"
+    },
+    {
+      "name": "conditions",
+      "path": "/conditions"
+    },
+    {
+      "name": "condition",
+      "path": "/conditions/lower-back-pain"
+    },
+    {
+      "name": "practitioners",
+      "path": "/practitioners"
+    },
+    {
+      "name": "practitioner",
+      "path": "/practitioners/priya-raman"
+    },
+    {
+      "name": "new-patients",
+      "path": "/new-patients"
+    },
+    {
+      "name": "fees",
+      "path": "/fees"
+    },
+    {
+      "name": "video-appointments",
+      "path": "/video-appointments"
+    },
+    {
+      "name": "visit",
+      "path": "/visit"
+    },
+    {
+      "name": "about",
+      "path": "/about"
+    },
+    {
+      "name": "faq",
+      "path": "/faq"
+    },
+    {
+      "name": "policies",
+      "path": "/policies"
+    },
+    {
+      "name": "privacy",
+      "path": "/privacy"
+    },
+    {
+      "name": "contact",
+      "path": "/contact"
+    },
+    {
+      "name": "post",
+      "path": "/blog/desk-set-up-for-a-sore-neck"
+    },
+    {
+      "name": "not-found",
+      "path": "/no-such-page",
+      "status": 404
+    }
+  ]
+}
