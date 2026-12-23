@@ -1,6 +1,6 @@
 {
   "name": "hearth",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "Minimal business theme on the IBM Carbon design system: grey and ink with one accent, a 16-column grid, square 48px controls, mono photos and a dark shell header.",
   "screenshot": "assets/screenshot.png",
   "csp": {
@@ -89,6 +89,48 @@
         "title": "Show “Powered by Hatamoto CMS”",
         "description": "The link to hatamoto.dev after the copyright in the footer. Turn it off to hide it.",
         "default": true
+      },
+      "call_bar": {
+        "type": "boolean",
+        "title": "Call bar on phones",
+        "description": "A bar fixed to the bottom of the screen on phones with a Call button (the site phone number) and a quote button. Shown only when the site has a phone number.",
+        "default": true
+      },
+      "call_bar_call_label": {
+        "type": "string",
+        "title": "Call bar: call button",
+        "description": "Label of the call button.",
+        "default": "Call now"
+      },
+      "call_bar_quote_label": {
+        "type": "string",
+        "title": "Call bar: quote button",
+        "description": "Label of the second button. Empty hides it.",
+        "default": "Get a quote"
+      },
+      "call_bar_quote_url": {
+        "type": "string",
+        "title": "Call bar: quote address",
+        "description": "Where the second button leads. Empty hides it.",
+        "default": "/get-a-quote"
+      },
+      "header_phone": {
+        "type": "boolean",
+        "title": "Phone number in the header",
+        "description": "Shows the site phone number in the header on tablets and desktops.",
+        "default": true
+      },
+      "licence_line": {
+        "type": "string",
+        "title": "Licence line",
+        "description": "Registration and insurance facts, for example: Gas Safe 123456 · Fully insured. Shown in the footer on every page. Empty hides it.",
+        "default": ""
+      },
+      "price_prefix": {
+        "type": "string",
+        "title": "Price prefix",
+        "description": "Printed before a service's from-price in lists, for example From £.",
+        "default": "From £"
       }
     }
   }

@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.1.0
+- New settings, all optional: Call bar on phones, Call bar: call button, Call bar: quote button, Call bar: quote address, Phone number in the header, Licence line, Price prefix.
+- Sites with a phone number now show it in the header and, on phones, a call bar. Turn them off with Phone number in the header and Call bar on phones. The call bar's quote button leads to /get-a-quote by default: change or empty Call bar: quote address if your site has no such page.
+- New sections: Emergency strip, Service cards, Before and after, Accreditations, Guarantee.
+- Prices on service lists (entry list and service cards), licence line in the footer, styles for the Quotes and Service booking plugin pages.
+
 ## 2.0.0
 
 A new look built on the IBM Carbon design system. This is a major release: two settings were removed.
