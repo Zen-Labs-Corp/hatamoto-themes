@@ -1,10 +1,10 @@
 /* Fees table: one look for a table in a content section and for a service menu placed as a page section.
    The archive's .ik-catalogue > .sbk-menu stays as zz-ikigai-sbk.css draws it; .hm-entry / .hm-prose tables
-   (wp-ikigai.css) are not touched. */
+   (wp-ikigai.css) are not touched. Cells wrap, so a text-heavy table never widens the page. */
 .hm-section .hm-content table { width: 100%; border-collapse: collapse; margin-block: var(--ik-s3); }
 .hm-section .hm-content :is(th, td) { padding: .65rem .75rem; border-bottom: 1px solid var(--ik-line); text-align: start; overflow-wrap: anywhere; }
 .hm-section .hm-content thead th { background: var(--ik-surface); font-weight: 600; }
-.hm-section .hm-content :is(th, td):last-child { text-align: end; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.hm-section .hm-content :is(th, td):last-child { font-variant-numeric: tabular-nums; }
 @media (max-width: 480px) {
   .hm-section .hm-content :is(th, td) { padding: .5rem .35rem; font-size: var(--ik-fs-sm); }
 }
