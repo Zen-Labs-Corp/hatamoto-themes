@@ -380,8 +380,691 @@
       "name": "News"
     }
   ],
-  "pages": [],
-  "posts": [],
+  "pages": [
+    {
+      "home": true,
+      "name": "Home",
+      "sections": [
+        {
+          "id": "hero",
+          "type": "hero",
+          "content": {
+            "headline": "Physiotherapy, dental hygiene and counselling on Alder Street",
+            "subheadline": "<p>Three small teams under one roof in Manchester. Book online, or start with a free 15-minute call to find the right person.</p>",
+            "eyebrow": "Alder Street Clinic",
+            "primaryCta": "Book",
+            "ctaUrl": "/appointments",
+            "secondaryCta": "Free 15-minute call",
+            "secondaryCtaUrl": "/treatments/free-call",
+            "layout": "split",
+            "heroImage": "{{media:hero-reception.jpg}}",
+            "imageAlt": "The clinic reception desk with plants and a seating area"
+          }
+        },
+        {
+          "id": "disciplines",
+          "type": "features",
+          "content": {
+            "heading": "Three kinds of care",
+            "variant": "cards",
+            "columns": 3,
+            "features": [
+              {
+                "title": "Physiotherapy",
+                "description": "Back, neck and joint pain, sports injuries and getting moving again."
+              },
+              {
+                "title": "Dental hygiene",
+                "description": "Routine cleans and longer visits for sore or bleeding gums."
+              },
+              {
+                "title": "Counselling",
+                "description": "A private place to talk, in person or by video."
+              }
+            ]
+          }
+        },
+        {
+          "id": "conditions",
+          "type": "entry_list",
+          "content": {
+            "heading": "What we can help with",
+            "schema": "condition",
+            "order": "oldest",
+            "limit": 6,
+            "display": "cards",
+            "showImage": true,
+            "showExcerpt": true,
+            "moreLabel": "All conditions",
+            "moreUrl": "/conditions"
+          }
+        },
+        {
+          "id": "treatments",
+          "type": "entry_list",
+          "content": {
+            "heading": "Treatments",
+            "schema": "service",
+            "order": "oldest",
+            "limit": 4,
+            "display": "cards",
+            "showImage": true,
+            "showExcerpt": true,
+            "moreLabel": "All treatments",
+            "moreUrl": "/treatments"
+          }
+        },
+        {
+          "id": "practitioners",
+          "type": "entry_list",
+          "content": {
+            "heading": "Our practitioners",
+            "schema": "team-member",
+            "order": "oldest",
+            "limit": 5,
+            "display": "cards",
+            "showImage": true,
+            "showExcerpt": true,
+            "moreLabel": "Meet the team",
+            "moreUrl": "/practitioners"
+          }
+        },
+        {
+          "id": "new",
+          "type": "content",
+          "content": {
+            "layout": "stack",
+            "headline": "New here?",
+            "body": "<p>Your first visit is a conversation. We ask about your history, explain what we find and agree a plan with you. Read <a href=\"/new-patients\">what to expect</a>, or see <a href=\"/visit\">how to find us</a>: we are step-free from the street.</p>",
+            "eyebrow": "New patients"
+          }
+        },
+        {
+          "id": "cta",
+          "type": "cta",
+          "content": {
+            "headline": "Not sure who to see?",
+            "subheadline": "<p>Book a free 15-minute call and we will point you to the right person.</p>",
+            "buttonText": "Book a free call",
+            "buttonUrl": "/treatments/free-call",
+            "backgroundStyle": "dark"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "conditions",
+      "name": "Conditions",
+      "description": "Conditions we see at Alder Street Clinic and who can help.",
+      "sections": [
+        {
+          "id": "hero",
+          "type": "hero",
+          "content": {
+            "headline": "Conditions we see",
+            "subheadline": "<p>Choose a condition to see how we help, who treats it and when to seek urgent care.</p>"
+          }
+        },
+        {
+          "id": "conditions",
+          "type": "entry_list",
+          "content": {
+            "heading": "Conditions",
+            "schema": "condition",
+            "order": "oldest",
+            "limit": 12,
+            "display": "cards",
+            "showImage": true,
+            "showExcerpt": true,
+            "moreLabel": "All conditions",
+            "moreUrl": "/conditions"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "practitioners",
+      "name": "Practitioners",
+      "description": "The physiotherapists, dental hygienist and counsellors at Alder Street Clinic.",
+      "sections": [
+        {
+          "id": "hero",
+          "type": "hero",
+          "content": {
+            "headline": "Our practitioners",
+            "subheadline": "<p>Everyone here is registered with their professional body. Each profile shows their registration line.</p>"
+          }
+        },
+        {
+          "id": "team",
+          "type": "entry_list",
+          "content": {
+            "heading": "The team",
+            "schema": "team-member",
+            "order": "oldest",
+            "limit": 12,
+            "display": "cards",
+            "showImage": true,
+            "showExcerpt": true,
+            "moreLabel": "All practitioners",
+            "moreUrl": "/practitioners"
+          }
+        },
+        {
+          "id": "register",
+          "type": "content",
+          "content": {
+            "layout": "stack",
+            "headline": "About registration numbers",
+            "body": "<p>Registration numbers on this sample site are placeholders. In a real clinic each profile links to the regulator's public register so patients can check.</p>"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "new-patients",
+      "name": "New patients",
+      "description": "What to expect at your first visit to Alder Street Clinic.",
+      "sections": [
+        {
+          "id": "hero",
+          "type": "hero",
+          "content": {
+            "headline": "New patients",
+            "subheadline": "<p>A first visit takes about an hour in the building, and you are in charge of what happens.</p>"
+          }
+        },
+        {
+          "id": "steps",
+          "type": "process_steps",
+          "content": {
+            "eyebrow": "Before you come",
+            "heading": "Four steps",
+            "layout": "list",
+            "steps": [
+              {
+                "number": "01",
+                "title": "Book",
+                "description": "Choose a treatment online, or ring us if you would rather talk first."
+              },
+              {
+                "number": "02",
+                "title": "Fill in the health form",
+                "description": "We send a short form after you book. It takes about five minutes."
+              },
+              {
+                "number": "03",
+                "title": "Your first visit",
+                "description": "We talk, examine where needed and explain what we find."
+              },
+              {
+                "number": "04",
+                "title": "Your plan",
+                "description": "We agree what happens next, what it costs and when to come back."
+              }
+            ]
+          }
+        },
+        {
+          "id": "bring",
+          "type": "content",
+          "content": {
+            "layout": "stack",
+            "headline": "What to bring",
+            "body": "<ul><li>Any letters or scan results you have</li><li>A list of medicines you take</li><li>Loose clothes for physiotherapy</li><li>Questions you would like answered</li></ul><p>The health form is sent to you after booking.</p>"
+          }
+        },
+        {
+          "id": "cta",
+          "type": "cta",
+          "content": {
+            "headline": "Ready to book?",
+            "subheadline": "<p>Choose a treatment, or start with a free call.</p>",
+            "buttonText": "Book",
+            "buttonUrl": "/appointments",
+            "backgroundStyle": "light"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "fees",
+      "name": "Fees",
+      "description": "Treatment fees at Alder Street Clinic.",
+      "sections": [
+        {
+          "id": "hero",
+          "type": "hero",
+          "content": {
+            "headline": "Fees",
+            "subheadline": "<p>Clear prices, in pounds, with the time each visit takes. No hidden extras.</p>"
+          }
+        },
+        {
+          "id": "tiers",
+          "type": "pricing",
+          "content": {
+            "heading": "From",
+            "subheading": "Prices are per visit.",
+            "variant": "cards",
+            "tiers": [
+              {
+                "name": "Physiotherapy",
+                "price": "60",
+                "currency": "£",
+                "billingPeriod": "per visit",
+                "description": "Assessment from £85.",
+                "features": [
+                  "Initial assessment 45 min",
+                  "Follow-ups 30 min",
+                  "Sports massage 45 min"
+                ],
+                "ctaText": "Book",
+                "ctaLink": "/appointments"
+              },
+              {
+                "name": "Dental hygiene",
+                "price": "70",
+                "currency": "£",
+                "billingPeriod": "per visit",
+                "description": "Longer gum health visits from £95.",
+                "features": [
+                  "Hygiene visit 40 min",
+                  "Gum health visit 60 min"
+                ],
+                "ctaText": "Book",
+                "ctaLink": "/appointments"
+              },
+              {
+                "name": "Counselling",
+                "price": "70",
+                "currency": "£",
+                "billingPeriod": "per session",
+                "description": "Fifty minutes, in person or by video.",
+                "features": [
+                  "First session 50 min",
+                  "Weekly sessions 50 min"
+                ],
+                "ctaText": "Book",
+                "ctaLink": "/appointments"
+              }
+            ]
+          }
+        },
+        {
+          "id": "table",
+          "type": "content",
+          "content": {
+            "layout": "stack",
+            "headline": "All fees",
+            "body": "<table><thead><tr><th>Treatment</th><th>Time</th><th>Price</th></tr></thead><tbody><tr><td>Free 15-minute call</td><td>15 min</td><td>Free</td></tr><tr><td>Physio initial assessment</td><td>45 min</td><td>£85</td></tr><tr><td>Physio follow-up</td><td>30 min</td><td>£60</td></tr><tr><td>Sports massage</td><td>45 min</td><td>£65</td></tr><tr><td>Hygiene visit</td><td>40 min</td><td>£70</td></tr><tr><td>Gum health visit</td><td>60 min</td><td>£95</td></tr><tr><td>First counselling session</td><td>50 min</td><td>£70</td></tr><tr><td>Counselling session</td><td>50 min</td><td>£70</td></tr></tbody></table>"
+          }
+        },
+        {
+          "id": "terms",
+          "type": "content",
+          "content": {
+            "layout": "stack",
+            "headline": "Cancellations and insurance",
+            "body": "<p><strong>Cancellations.</strong> [Your clinic] charges [amount] for visits cancelled with less than [number] hours' notice.</p><p><strong>Insurance.</strong> [Your clinic] works with [insurers you accept]. Ask your insurer what they cover before you book.</p>"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "video-appointments",
+      "name": "Video appointments",
+      "description": "Physiotherapy and counselling by video from Alder Street Clinic.",
+      "sections": [
+        {
+          "id": "hero",
+          "type": "hero",
+          "content": {
+            "headline": "Video appointments",
+            "subheadline": "<p>Some of our practitioners see people by video, so you can be seen from home.</p>"
+          }
+        },
+        {
+          "id": "need",
+          "type": "content",
+          "content": {
+            "layout": "stack",
+            "headline": "What you need",
+            "body": "<ul><li>A phone, tablet or computer with a camera and microphone</li><li>A private, well-lit space</li><li>A stable internet connection</li></ul><p>We send you a link by email before your appointment. You do not need to install anything.</p>"
+          }
+        },
+        {
+          "id": "which",
+          "type": "content",
+          "content": {
+            "layout": "stack",
+            "headline": "Which treatments",
+            "body": "<p>Counselling sessions and physiotherapy follow-ups can be by video with practitioners who offer it, shown on their profiles. Hygiene visits and hands-on treatment are in person.</p><h2>Your privacy</h2><p>We do not record video appointments. Please find a place where you cannot be overheard.</p>"
+          }
+        },
+        {
+          "id": "cta",
+          "type": "cta",
+          "content": {
+            "headline": "Book a video appointment",
+            "subheadline": "<p>Choose a practitioner who offers video, or ask us on the free call.</p>",
+            "buttonText": "Book",
+            "buttonUrl": "/appointments",
+            "backgroundStyle": "light"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "visit",
+      "name": "Visit us",
+      "description": "Where to find Alder Street Clinic in Manchester and how to get here.",
+      "sections": [
+        {
+          "id": "hero",
+          "type": "hero",
+          "content": {
+            "headline": "Visit us",
+            "subheadline": "<p>We are on Alder Street in Manchester, a short walk from the city centre.</p>",
+            "layout": "split",
+            "heroImage": "{{media:street.jpg}}",
+            "imageAlt": "A cobbled street lined with brick buildings"
+          }
+        },
+        {
+          "id": "info",
+          "type": "contact_info",
+          "content": {
+            "heading": "Find us",
+            "variant": "card",
+            "address": {
+              "street": "Alder Street",
+              "city": "Manchester",
+              "postcode": "M1 0AA",
+              "country": "United Kingdom"
+            },
+            "phone": "0161 496 0732",
+            "email": "hello@example.com",
+            "hours": [
+              {
+                "day": "Monday to Thursday",
+                "open": "08:00",
+                "close": "20:00"
+              },
+              {
+                "day": "Friday",
+                "open": "08:00",
+                "close": "17:00"
+              },
+              {
+                "day": "Saturday",
+                "open": "09:00",
+                "close": "13:00"
+              }
+            ]
+          }
+        },
+        {
+          "id": "getting",
+          "type": "content",
+          "content": {
+            "layout": "stack",
+            "headline": "Getting here",
+            "body": "<p>Alder Street is a five-minute walk from the nearest tram stop and bus routes. There is no patient parking on site; pay-and-display bays are on nearby streets.</p><h2>Access</h2><p>The entrance is step-free and all treatment rooms are on the ground floor. Tell us about anything that would make your visit easier.</p>"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "about",
+      "name": "About",
+      "description": "About Alder Street Clinic, a small three-discipline clinic in Manchester.",
+      "sections": [
+        {
+          "id": "hero",
+          "type": "hero",
+          "content": {
+            "headline": "About Alder Street Clinic",
+            "subheadline": "<p>A small clinic where physiotherapists, a dental hygienist and counsellors share one front door.</p>"
+          }
+        },
+        {
+          "id": "story",
+          "type": "content",
+          "content": {
+            "layout": "essay",
+            "headline": "Why one clinic",
+            "body": "<p>Back pain, sore gums and a low mood often turn up together. We opened Alder Street so people could be seen in one place by practitioners who talk to each other, with your permission.</p>",
+            "eyebrow": "Our story"
+          }
+        },
+        {
+          "id": "how",
+          "type": "content",
+          "content": {
+            "layout": "essay",
+            "headline": "How we work",
+            "body": "<p>We explain what we find in plain words, agree a plan with you and tell you what it costs before we start. You can stop or change the plan at any time.</p><p>Everyone here is registered with their professional body, and this site shows their registration lines.</p>",
+            "eyebrow": "Our approach"
+          }
+        },
+        {
+          "id": "numbers",
+          "type": "stats",
+          "content": {
+            "heading": "At a glance",
+            "variant": "bordered",
+            "columns": 3,
+            "stats": [
+              {
+                "value": "3",
+                "label": "disciplines under one roof"
+              },
+              {
+                "value": "5",
+                "label": "practitioners"
+              },
+              {
+                "value": "6",
+                "label": "days a week"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "faq",
+      "name": "FAQ",
+      "description": "Answers to common questions about visiting Alder Street Clinic.",
+      "sections": [
+        {
+          "id": "hero",
+          "type": "hero",
+          "content": {
+            "headline": "Questions",
+            "subheadline": "<p>The things people ask before their first visit.</p>"
+          }
+        },
+        {
+          "id": "faq",
+          "type": "faq",
+          "content": {
+            "heading": "Common questions",
+            "variant": "accordion",
+            "faqs": [
+              {
+                "question": "Do I need a referral?",
+                "answer": "<p>No. You can book directly with any of our practitioners. If we think you need to see a doctor first, we tell you.</p>"
+              },
+              {
+                "question": "Do you work with insurers?",
+                "answer": "<p>Some insurers cover physiotherapy and counselling. [Your clinic] lists the insurers it accepts on the fees page; check with your insurer before booking.</p>"
+              },
+              {
+                "question": "What should I wear?",
+                "answer": "<p>For physiotherapy, loose clothes you can move in. For other visits, whatever is comfortable.</p>"
+              },
+              {
+                "question": "What if I need to cancel?",
+                "answer": "<p>Tell us as early as you can, by phone or through the link in your confirmation. Our cancellation terms are on the fees page.</p>"
+              },
+              {
+                "question": "Can I be seen by video?",
+                "answer": "<p>Some practitioners offer video for counselling and follow-ups. Their profiles say so.</p>"
+              },
+              {
+                "question": "When do I fill in the forms?",
+                "answer": "<p>We send a short health form after you book, so you can fill it in at home before your first visit.</p>"
+              },
+              {
+                "question": "Do you see children?",
+                "answer": "<p>Please ask us on the free call. It depends on the practitioner and the reason for the visit.</p>"
+              },
+              {
+                "question": "Can I bring an interpreter?",
+                "answer": "<p>Yes. Tell us when you book and we will plan the extra time. Some practitioners speak more than one language, shown on their profiles.</p>"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "policies",
+      "name": "Policies",
+      "description": "Cancellation, lateness, chaperone and complaints policies. Replace the blanks with your own.",
+      "sections": [
+        {
+          "id": "hero",
+          "type": "hero",
+          "content": {
+            "headline": "Policies",
+            "subheadline": "<p>Sample headings with blanks. Replace each [placeholder] with your clinic's own wording.</p>"
+          }
+        },
+        {
+          "id": "body",
+          "type": "content",
+          "content": {
+            "layout": "stack",
+            "headline": "Our policies",
+            "body": "<h2>Cancellation</h2><p>[Your clinic] asks for [number] hours' notice. Later cancellations may be charged at [amount].</p><h2>Late arrival</h2><p>If you arrive late, [Your clinic] will [what you do] so that other patients are not kept waiting.</p><h2>Chaperones</h2><p>You can ask for a chaperone at any time. [Your clinic] will [how you arrange this].</p><h2>Complaints</h2><p>Tell us at [contact]. [Your clinic] will reply within [number] working days.</p>"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "privacy",
+      "name": "Privacy",
+      "description": "How Alder Street Clinic handles your personal information. Replace the blanks with your own.",
+      "sections": [
+        {
+          "id": "hero",
+          "type": "hero",
+          "content": {
+            "headline": "Privacy",
+            "subheadline": "<p>A sample outline with blanks. It is not legal advice.</p>"
+          }
+        },
+        {
+          "id": "body",
+          "type": "content",
+          "content": {
+            "layout": "stack",
+            "headline": "How we use your information",
+            "body": "<p>[Your clinic] is the data controller. You can reach us at [contact].</p><h2>What we hold</h2><p>[List the information you hold, for example contact details and health forms.]</p><h2>Why we hold it</h2><p>[Explain the reasons and your legal basis.]</p><h2>How long we keep it</h2><p>[State retention periods.]</p><h2>Your rights</h2><p>[Explain how patients can ask for their information.]</p><p><em>Have this text checked for your country and profession before you publish it.</em></p>"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "contact",
+      "name": "Contact",
+      "description": "Contact Alder Street Clinic by phone, email or in person.",
+      "sections": [
+        {
+          "id": "hero",
+          "type": "hero",
+          "content": {
+            "headline": "Contact us",
+            "subheadline": "<p>Ring, email or call in. We reply to messages within one working day.</p>"
+          }
+        },
+        {
+          "id": "info",
+          "type": "contact_info",
+          "content": {
+            "heading": "Find us",
+            "variant": "card",
+            "address": {
+              "street": "Alder Street",
+              "city": "Manchester",
+              "postcode": "M1 0AA",
+              "country": "United Kingdom"
+            },
+            "phone": "0161 496 0732",
+            "email": "hello@example.com",
+            "hours": [
+              {
+                "day": "Monday to Thursday",
+                "open": "08:00",
+                "close": "20:00"
+              },
+              {
+                "day": "Friday",
+                "open": "08:00",
+                "close": "17:00"
+              },
+              {
+                "day": "Saturday",
+                "open": "09:00",
+                "close": "13:00"
+              }
+            ]
+          }
+        },
+        {
+          "id": "note",
+          "type": "content",
+          "content": {
+            "layout": "stack",
+            "headline": "A note on privacy",
+            "body": "<p>Please do not send health details by email or through the contact form. Share them on the health form we send after you book.</p>"
+          }
+        }
+      ]
+    }
+  ],
+  "posts": [
+    {
+      "name": "Desk set-up for a sore neck",
+      "days_ago": 6,
+      "category": "News",
+      "category_slug": "news",
+      "excerpt": "Five small changes to your chair and screen that many people find easier on the neck.",
+      "featured_image": "{{media:condition-neck-pain.jpg}}",
+      "content": "<p>A sore neck is often a set-up problem as much as a body problem. These changes are cheap and quick.</p><ul><li>Raise your screen so the top is level with your eyes</li><li>Keep your elbows by your sides, with your forearms level</li><li>Put your feet flat on the floor</li><li>Stand up and move every 30 minutes</li><li>Vary your position through the day</li></ul><p>If the pain does not ease after a couple of weeks, <a href=\"/appointments\">book an assessment</a>.</p>"
+    },
+    {
+      "name": "What happens at a hygiene visit",
+      "days_ago": 20,
+      "category": "News",
+      "category_slug": "news",
+      "excerpt": "A walk through a hygiene visit, from the first look to the advice at the end.",
+      "featured_image": "{{media:hygiene-room.jpg}}",
+      "content": "<p>A hygiene visit takes about forty minutes. First the hygienist looks at your teeth and gums and asks about anything that bothers you. Then they remove plaque and tartar and polish your teeth.</p><p>At the end they show you how to brush and clean between your teeth in a way that suits your mouth. If anything needs a dentist's attention, we tell you and your dentist.</p>"
+    },
+    {
+      "name": "Starting counselling: the first session",
+      "days_ago": 45,
+      "category": "News",
+      "category_slug": "news",
+      "excerpt": "What to expect from a first counselling session, and what you do not have to do.",
+      "featured_image": "{{media:counselling-room.jpg}}",
+      "content": "<p>The first session is a conversation. Your counsellor explains how counselling works and what stays private. You talk about what has brought you here, as much or as little as you like.</p><p>You do not have to decide anything on the day. Afterwards you can book another session, or not.</p>"
+    }
+  ],
   "entries": {
     "service": [
       {
