@@ -1,10 +1,16 @@
 # Changelog
 
 ## 2.1.0
-- New settings, all optional: Call bar on phones, Call bar: call button, Call bar: quote button, Call bar: quote address, Phone number in the header, Licence line, Price prefix.
-- Sites with a phone number now show it in the header and, on phones, a call bar. Turn them off with Phone number in the header and Call bar on phones. The call bar's quote button leads to /get-a-quote by default: change or empty Call bar: quote address if your site has no such page.
-- New sections: Emergency strip, Service cards, Before and after, Accreditations, Guarantee.
-- Prices on service lists (entry list and service cards), licence line in the footer, styles for the Quotes and Service booking plugin pages.
+
+Trades features. Sites without a phone number look exactly as in 2.0.0.
+
+- New sections: Emergency strip, Service cards (with "from" prices), Before and after (own photos, or the pairs of a project entry), Accreditations, Guarantee.
+- Call bar on phones: a Call button (the site phone number) and a quote button, fixed to the bottom of the screen. Shown only when the site has a phone number. Its quote button leads to /get-a-quote by default: change or empty Call bar: quote address if your site has no such page.
+- Phone number in the header on tablets and desktops.
+- Licence line in the footer, for example a registration number.
+- Price line on service lists (entry list and service cards) from the entry's price attributes.
+- Styles for the Quotes and Service booking plugin pages (coverage check, quote, booking steps, notices).
+- New settings, all optional, with their defaults: Call bar on phones (`call_bar`, on), Call bar: call button (`call_bar_call_label`, "Call now"), Call bar: quote button (`call_bar_quote_label`, "Get a quote"), Call bar: quote address (`call_bar_quote_url`, "/get-a-quote"), Phone number in the header (`header_phone`, on), Licence line (`licence_line`, empty), Price prefix (`price_prefix`, "From £").
 
 ## 2.0.0
 
