@@ -6,7 +6,7 @@ Trades features. Sites without a phone number look exactly as in 2.0.0.
 
 - New sections: Emergency strip, Service cards (with "from" prices), Before and after (own photos, or the pairs of a project entry), Accreditations, Guarantee.
 - Call bar on phones: a Call button (the site phone number) and a quote button, fixed to the bottom of the screen. Shown only when the site has a phone number. Its quote button leads to /get-a-quote by default: change or empty Call bar: quote address if your site has no such page.
-- Phone number in the header on tablets and desktops.
+- Phone number in the header on tablets and desktops (icon only on mid-width desktops where the menu needs the room).
 - Licence line in the footer, for example a registration number.
 - Price line on service lists (entry list and service cards) from the entry's price attributes. Off until you set Price prefix, so it never prints a currency you did not choose.
 - Styles for the Quotes and Service booking plugin pages (coverage check, quote, booking steps, notices).
