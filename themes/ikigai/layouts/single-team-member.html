@@ -6,6 +6,7 @@
 {{with $a.role}}<p class="ik-entity__kicker">{{.}}</p>{{end}}
 <h1 class="ik-entity__title">{{$title}}</h1>
 {{with $a.specialities}}<ul class="ik-facts">{{range .}}<li>{{.}}</li>{{end}}</ul>{{end}}
+{{template "ik-credentials" $a}}
 {{with $a.days_in}}{{template "ik-days" .}}{{end}}
 <div class="ik-entity__book">{{with $e}}{{template "section-dispatch" dict "Type" "book_button" "Content" (dict "staff" .ID)}}{{end}}{{template "ik-book-link" dict "Root" $ "Label" (printf "Book with %s" $title) "Class" "ik-book-fallback"}}</div>
 {{if .Blocks}}{{template "page-body" .}}{{else}}{{with .Body}}<div class="hm-prose hm-entry ik-entity__body">{{.}}</div>{{end}}{{end}}
