@@ -18,3 +18,6 @@
 
 {{/* ik-pricelist-row: dict "Item" RelatedItem "Cur" code */}}
 {{define "ik-pricelist-row"}}{{$i := .Item}}{{$c := .Cur}}<li class="ik-pricelist__row"><a class="ik-pricelist__name" href="{{$i.URL}}">{{$i.Title}}</a><span class="ik-pricelist__leader" aria-hidden="true"></span><span class="ik-pricelist__meta">{{with $i.Attrs.duration_minutes}}<span class="ik-pricelist__time">{{template "ik-duration" .}}</span>{{end}}<span class="ik-pricelist__price">{{template "ik-price" dict "A" $i.Attrs "Cur" $c}}</span></span>{{with $i.Attrs.price_note}}<p class="ik-pricelist__note">{{.}}</p>{{end}}</li>{{end}}
+
+{{/* ik-topic-card: a RelatedItem (query result) as a card: image, h2 title link, summary (else excerpt). */}}
+{{define "ik-topic-card"}}<li class="ik-topic">{{$img := .Image}}{{with .Attrs.image}}{{$img = .}}{{end}}{{with $img}}{{with imgsrc .}}<img class="ik-topic__img" src="{{.}}" alt="" loading="lazy" decoding="async">{{end}}{{end}}<h2 class="ik-topic__title"><a href="{{.URL}}">{{.Title}}</a></h2>{{$s := .Excerpt}}{{with .Attrs.summary}}{{$s = .}}{{end}}{{with $s}}<p class="ik-topic__text">{{.}}</p>{{end}}</li>{{end}}
