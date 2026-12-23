@@ -29,3 +29,77 @@
 /* price line (entry_list, service_cards) */
 .ht-body .ht-price { margin: var(--s3) 0 0; font-size: var(--ht-body-1); color: var(--ht-ink-2); }
 .ht-body .ht-price__from { color: var(--ht-ink); font-weight: 600; margin-right: var(--s3); }
+
+/* ---- trades sections (2.1.0) ---- */
+
+/* band rhythm: the strip and the guarantee sit flush like the other bands */
+.ht-body .hm-section:is(.hm-section--emergency_strip, .hm-section--guarantee) { padding-block: 0; }
+.ht-body .hm-section:has(+ .hm-section:is(.hm-section--emergency_strip, .hm-section--guarantee)) { padding-bottom: var(--ht-section); }
+
+/* emergency_strip: warning yellow with fixed dark ink in both modes */
+.ht-body .ht-estrip { background: var(--ht-warning); color: #161616; }
+.ht-body .ht-estrip__in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s4) var(--s6); padding-block: var(--s4); }
+.ht-body .ht-estrip__text { margin: 0; font-size: var(--ht-body-1); }
+.ht-body .ht-estrip__text strong { font-weight: 600; margin-right: var(--s4); }
+.ht-body .ht-estrip__fee, .ht-body .ht-estrip__hours { margin-right: var(--s4); font-family: var(--ht-mono); font-size: var(--ht-label); letter-spacing: .32px; }
+.ht-body .ht-estrip__call { display: inline-flex; align-items: center; gap: var(--s3); min-height: 48px; padding: 0 var(--s5); background: #161616; color: #fff; font-size: var(--ht-body-1); text-decoration: none; }
+.ht-body .ht-estrip__call:hover { background: #393939; color: #fff; }
+.ht-body .ht-estrip__call:focus-visible { outline: 2px solid #161616; outline-offset: 2px; }
+.ht-body .ht-estrip__call svg { inline-size: 16px; block-size: 16px; flex: none; }
+.ht-body .ht-estrip__num { font-family: var(--ht-mono); }
+@media (max-width: 671px) {
+  .ht-body .ht-estrip__num { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+
+/* service_cards: cards on a 1px grid, whole card clickable */
+.ht-body .ht-svcs__header { display: flex; flex-direction: column; margin: 0 0 var(--s8); }
+.ht-body .ht-svcs__header .ht-eyebrow { margin: 0 0 var(--s4); }
+.ht-body .ht-svcs__heading { margin: 0; font-size: var(--ht-h5); font-weight: 300; line-height: 1.25; }
+.ht-body .ht-svcs__list { display: grid; grid-template-columns: 1fr; gap: 1px; margin: 0; padding: 0; list-style: none; background: var(--ht-line); }
+.ht-body .ht-svc { position: relative; display: flex; flex-direction: column; padding: var(--s5) var(--s5) var(--s9); background: var(--ht-layer); transition: background var(--ht-fast) var(--ht-ease); }
+.ht-body .ht-svc:hover { background: var(--ht-layer-hover); }
+.ht-body .ht-svc:focus-within { outline: 2px solid var(--ht-focus); outline-offset: -2px; }
+.ht-body .ht-svc__img { display: block; inline-size: calc(100% + 2 * var(--s5)); max-inline-size: none; aspect-ratio: 16 / 10; object-fit: cover; margin: calc(var(--s5) * -1) calc(var(--s5) * -1) var(--s5); }
+.ht-body .ht-svc__title { margin: 0; font-size: var(--ht-h3); font-weight: 400; line-height: 1.4; }
+.ht-body .ht-svc__title a { color: var(--ht-ink); text-decoration: none; }
+.ht-body .ht-svc__title a::after { content: ""; position: absolute; inset: 0; }
+.ht-body .ht-svc__title a:focus-visible { outline: 0; }
+.ht-body .ht-svc__summary { margin: var(--s3) 0 0; color: var(--ht-ink-2); font-size: var(--ht-body-1); }
+.ht-body .ht-svc__more { position: absolute; left: var(--s5); bottom: var(--s5); display: inline-flex; align-items: center; gap: var(--s3); color: var(--ht-link); font: 400 var(--ht-label)/1rem var(--ht-mono); letter-spacing: .32px; }
+.ht-body .ht-svc__more svg { inline-size: 16px; block-size: 16px; }
+.ht-body .ht-svcs__more { margin: var(--s6) 0 0; }
+.ht-body .ht-svcs__empty { color: var(--ht-ink-2); }
+@media (min-width: 672px) { .ht-body .ht-svcs__list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1056px) { .ht-body .ht-svcs__list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* before_after: two photos side by side at every width */
+.ht-body .ht-ba__heading { margin: 0 0 var(--s7); font-size: var(--ht-h5); font-weight: 300; line-height: 1.25; }
+.ht-body .ht-ba__list { display: grid; gap: var(--s7); margin: 0; padding: 0; list-style: none; }
+.ht-body .ht-ba__imgs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s3); }
+.ht-body .ht-ba__fig { position: relative; margin: 0; }
+.ht-body .ht-ba__fig img { display: block; inline-size: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.ht-body .ht-ba__tag { position: absolute; top: 0; left: 0; padding: var(--s2) var(--s4); background: var(--ht-inverse); color: var(--ht-inverse-ink); font: 400 var(--ht-label)/1rem var(--ht-mono); letter-spacing: .32px; }
+.ht-body .ht-ba__caption { margin: var(--s4) 0 0; color: var(--ht-ink-2); font-size: var(--ht-body-1); }
+
+/* accreditations: a quiet row of names and numbers */
+.ht-body .ht-accr__heading { margin: 0 0 var(--s5); font: 400 var(--ht-label)/1rem var(--ht-mono); letter-spacing: .32px; color: var(--ht-ink-2); }
+.ht-body .ht-accr__list { display: flex; flex-wrap: wrap; gap: var(--s5) var(--s7); margin: 0; padding: 0; list-style: none; }
+.ht-body .ht-accr__item a, .ht-body .ht-accr__item { display: inline-flex; align-items: center; gap: var(--s3); min-height: 44px; font: 400 var(--ht-body-1)/1.29 var(--ht-mono); color: var(--ht-ink); text-decoration: none; }
+.ht-body .ht-accr__item a:hover { color: var(--ht-link); }
+.ht-body .ht-accr__logo { max-block-size: 40px; inline-size: auto; }
+.ht-body .ht-accr__num { color: var(--ht-ink-2); }
+.ht-body .ht-accr__licence { margin: var(--s5) 0 0; color: var(--ht-ink-2); font: 400 var(--ht-label)/1rem var(--ht-mono); letter-spacing: .32px; }
+
+/* guarantee: a tinted band with a shield mark */
+.ht-body .ht-guarantee { background: var(--ht-layer); padding-block: var(--s9); }
+.ht-body .ht-guarantee__in { align-items: center; row-gap: var(--s5); }
+.ht-body .ht-guarantee__mark { grid-column: 1 / -1; inline-size: 48px; block-size: 48px; color: var(--ht-accent); }
+.ht-body .ht-guarantee__text { grid-column: 1 / -1; }
+.ht-body .ht-guarantee__heading { margin: 0; font-size: var(--ht-h4); font-weight: 300; line-height: 1.3; }
+.ht-body .ht-guarantee__body { margin-top: var(--s4); color: var(--ht-ink-2); }
+.ht-body .ht-guarantee__body > :first-child { margin-top: 0; }
+.ht-body .ht-guarantee__body > :last-child { margin-bottom: 0; }
+@media (min-width: 1056px) {
+  .ht-body .ht-guarantee__mark { grid-column: 1 / 3; }
+  .ht-body .ht-guarantee__text { grid-column: 3 / 13; }
+}
