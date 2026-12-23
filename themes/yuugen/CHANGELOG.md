@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.1
+
+- When two header menu items link to the same page (for example "Tours" and "Book now" both to /tours), only the first is marked as the current page. Before, both were underlined.
+- Menus with distinct links and hotel pages are unchanged.
+
 ## 0.3.0
 
 - Tour pages (`tour` type): gallery, hook, a fact strip that shows only the facts the tour has, story, highlights, numbered route stops, included / not included / what to bring, accessibility, meeting point and guide cards.
