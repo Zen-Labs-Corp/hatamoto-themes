@@ -1,7 +1,7 @@
 {{define "content"}}{{$q := query (dict "schema" "post" "limit" 12 "page" (pageNum .))}}{{$items := $q.Items}}{{$n := len $items}}{{$arch := default "/blog" .Settings.archive_url}}{{$hero := false}}{{range .Blocks}}{{if or (eq .Type "hero") .Native}}{{$hero = true}}{{end}}{{end}}{{$site := .Site.Name}}
 {{/* the masthead (h1) unless a builder hero or native block brings its own h1; the page's own text never goes in it */}}{{if not $hero}}{{if .Settings.show_intro}}<div class="kz-wrap kz-col kz-mast">{{template "kz-home-intro" dict "Root" . "H1" true "Form" true}}</div>
 {{else}}<h1 class="kz-sr">{{.Site.Name}}</h1>
-{{end}}{{end}}{{if not $items}}{{template "page-body" .}}<div class="kz-wrap kz-col"><p class="kz-empty">No posts yet. Check back soon.</p></div>
+{{end}}{{end}}{{if not $items}}{{$crs := query (dict "schema" "course" "limit" 4 "order" "attr:order")}}{{if $crs.Items}}{{template "kz-crs-home" dict "Root" . "Courses" $crs}}{{else}}{{template "page-body" .}}<div class="kz-wrap kz-col"><p class="kz-empty">No posts yet. Check back soon.</p></div>{{end}}
 {{else}}<div class="kz-wrap kz-col kz-home"><h2 class="kz-sr">Latest posts</h2>
 <div class="kz-rows kz-home-list">{{range $items}}{{template "kz-row" dict "Item" . "Level" 3 "Thumb" true "Site" $site}}{{end}}</div>
 {{if gt $q.Total $n}}<a class="kz-more kz-more--all" href="{{cta $arch}}">All {{$q.Total}} posts</a>
