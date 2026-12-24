@@ -375,20 +375,22 @@ def refs(v, where):
     return v
 
 
-def existing(schema, slug):
+def existing(schema, slug, name=""):
+    # By slug; an entry without a slug (core makes one from the name) is matched by name.
     return sql("""select e.id from hatamoto_entities e join hatamoto_entity_schemas s on s.id = e.schema_id
-                  where s.slug = :'v1' and e.slug = :'v2' and e.variant_key is null""", schema, slug)
+                  where s.slug = :'v1' and e.variant_key is null
+                  and (case when :'v2' <> '' then e.slug = :'v2' else e.name = :'v3' end) limit 1""", schema, slug, name)
 
 
 def create(schema, e):
     # A fresh site's home page replaces the wizard's; on a set-up site it is a page like any other.
     home = e.get("home") and not SET_UP
     slug = e.get("slug") or ("home" if e.get("home") else "")
-    if slug and not home:
-        eid = existing(schema, slug)
+    if not home:
+        eid = existing(schema, slug, e["name"])
         if eid:
-            IDS[slug] = eid
-            print(f"{schema} {slug}: kept")
+            IDS[slug or e["name"]] = eid
+            print(f"{schema} {slug or e['name']}: kept")
             return
     attrs = dict(e.get("attributes", {}))
     if "sections" in e:
