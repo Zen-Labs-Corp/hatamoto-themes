@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.4.0
+
+- Case studies: a project with agency details shows its results first, the client quote, a gallery, a live site link, service chips and related work, and a link to the next project. Projects without these details look as before.
+- The work index lists featured projects first and, when the site has services, filters by service with plain links (`/work?service=<slug>`).
+- New service pages and a services index, and role pages with location, remote, salary range, closing date and an Apply button.
+- Roles past their closing date show "Closed" and hide the Apply button when the visitor's browser runs scripts.
+- Entry lists (home work cards, the careers list) in murasaki's style, with a Closed tag for past roles.
+- Forms that start with a heading and have two or more headings become steps with Next and Back; without script they stay one page.
+- The apply page shows "Applying for <role>" when the link names a published role.
+
 ## 0.3.0
 
 - The footer shows a “Powered by Hatamoto CMS” link to hatamoto.dev after the copyright.

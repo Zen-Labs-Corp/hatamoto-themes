@@ -34,6 +34,21 @@ page keeps rendering.
 | Hero accent (`hero_accent`) | on/off | on | the last sentence of the home headline in the accent colour |
 | Show “Powered by Hatamoto CMS” (`show_credit`) | on/off | on | the link to hatamoto.dev after the copyright in the footer |
 
+## Agency sites
+
+murasaki reads three content types when a site has them; each block shows only when its attribute is set, so a site without them looks as before.
+
+- `project` (`/work`): `client`, `industry`, `services` (service slugs), `year`, `results` (value and label pairs), `quote` (text, name, role), `gallery`, `live_url`, `featured`, `anonymised`. An anonymised project shows its industry and never its client. Related work and a link to the next project (the next older one, wrapping to the newest) appear on projects with these details.
+- `service` (`/services`): `summary`, `deliverables`, `timeline`, `from_price`, plus related work.
+- `job` (`/careers/<role>`): `title`, `description`, `valid_through`, `employment_type`, `job_location_type`, `location`, `location_label`, `salary`.
+
+How it behaves:
+
+- **Work index.** When the site has a service type, the index shows a row of service links (`/work?service=<slug>`, the current one marked with `aria-current`) and lists featured projects first. This mode lists up to 100 projects without pagination; without services and featured projects the index is the plain paged list.
+- **Closed roles.** The server has no "today", so the closing date is printed as text and a small script compares it with the visitor's date: it shows "Closed" and removes the Apply button. Without script the Apply button stays, so unpublish a role once it is filled.
+- **Form steps.** A form whose first field is a heading and that has two or more headings becomes one step per heading, with a step counter, Back and Next. Required fields are checked before Next. Without script the form is one page and submits as usual.
+- **Applying for.** On a page with a contact form, `?job=<role slug>` shows "Applying for <role>" when it names a published role; any other value shows nothing.
+
 ## Colours and fonts
 
 **Theme > Colours and fonts** restyles the theme: Primary is the accent (the theme
