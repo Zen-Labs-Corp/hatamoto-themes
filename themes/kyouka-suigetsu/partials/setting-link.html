@@ -1,0 +1,1 @@
+{{define "ks-setting-link"}}{{$u := trim (printf "%v" .URL)}}{{if eq $u "<nil>"}}{{$u = ""}}{{end}}{{$l := trim (printf "%v" .Label)}}{{if or (eq $l "<nil>") (eq $l "")}}{{$l = .Fallback}}{{end}}{{if and $u (or (hasPrefix $u "https://") (hasPrefix $u "http://") (and (hasPrefix $u "/") (not (hasPrefix $u "//"))))}}<a class="{{.Class}}" href="{{cta $u}}">{{$l}}</a>{{end}}{{end}}

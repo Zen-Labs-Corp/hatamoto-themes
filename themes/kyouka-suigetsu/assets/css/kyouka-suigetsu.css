@@ -91,9 +91,20 @@
 .ks-social { display: flex; gap: 1rem; list-style: none; padding: 0; margin: 2rem 0 0; }
 .ks-footer__legal { margin: 2rem 0 0; }
 
-@media (max-width: 720px) {
-  .ks-header__inner { flex-wrap: wrap; padding-block: .75rem; gap: .75rem; }
-  .ks-nav { order: 3; inline-size: 100%; margin: 0; overflow-x: auto; flex-wrap: nowrap; padding-bottom: .25rem; }
+.ks-actions { display: flex; align-items: center; gap: .5rem; }
+.ks-body .ks-actions .hm-btn, .ks-body .ks-menu__actions .hm-btn { min-height: 2.25rem; padding-inline: .95rem; }
+.ks-nav a { padding-block: .25rem; }
+.ks-menu { display: none; position: relative; }
+.ks-menu__toggle { display: inline-flex; align-items: center; min-height: 2.25rem; padding-inline: .9rem; border: 1px solid var(--ks-line); border-radius: 999px; color: var(--hm-text); font-size: .9rem; cursor: pointer; list-style: none; }
+.ks-menu__toggle::-webkit-details-marker { display: none; }
+.ks-menu__panel { position: absolute; inset-inline: auto 0; top: calc(100% + .75rem); inline-size: min(20rem, calc(100vw - 2 * var(--ks-gap))); display: grid; gap: 1rem; padding: 1rem; background: var(--ks-surface); border: 1px solid var(--ks-line); border-radius: var(--hm-radius-lg); box-shadow: 0 12px 32px color-mix(in srgb, var(--hm-text) 14%, transparent); }
+.ks-menu__panel nav { display: grid; gap: .25rem; }
+.ks-menu__panel nav a { padding: .5rem .25rem; color: var(--hm-text); text-decoration: none; }
+.ks-menu__actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+
+@media (max-width: 900px) {
+  .ks-nav, .ks-actions { display: none; }
+  .ks-menu { display: block; }
   .ks-header__end { margin-inline-start: auto; }
 }
 
