@@ -6,7 +6,8 @@
 :where(.yg-body main) :where(fieldset) { border: 1px solid var(--yg-line); border-radius: var(--hm-radius-md); padding: 16px 20px; margin: 0 0 20px; min-inline-size: 0; }
 :where(.yg-body main) :where(legend) { font-family: var(--hm-font-heading); font-size: var(--yg-s4); padding: 0 6px; }
 :where(.yg-body main) :where(label) { display: block; font-weight: 600; font-size: .85rem; margin-bottom: 6px; }
-:where(.yg-body main) :where(input:not([type=checkbox], [type=radio]), select, textarea) { box-sizing: border-box; inline-size: 100%; min-block-size: 44px; padding: 10px 12px; border: 1px solid var(--yg-line); border-radius: var(--hm-radius-sm); background: var(--yg-card); color: var(--hm-text); font: inherit; }
+:where(.yg-body main) :where(input:not([type=checkbox], [type=radio]), select, textarea) { box-sizing: border-box; inline-size: 100%; min-block-size: 44px; padding: 10px 12px; border: 1px solid var(--yg-control); border-radius: var(--hm-radius-sm); background: var(--yg-card); color: var(--hm-text); font: inherit; }
+.yg-body .hm-form :is(input[type=text], input[type=email], input[type=tel], textarea, select) { border-color: var(--yg-control); }
 :where(.yg-body main) :where(input[type=checkbox], input[type=radio]) { inline-size: 1.15rem; block-size: 1.15rem; accent-color: var(--hm-primary); margin-inline-end: .5rem; vertical-align: -.15em; }
 :where(.yg-body main) :where(label:has(input[type=checkbox], input[type=radio])) { font-weight: 400; font-size: .95rem; }
 :where(.yg-body main) :where(button, input[type=submit]) { min-block-size: 44px; padding: 0 22px; background: var(--hm-text); color: var(--hm-bg); border: 0; border-radius: var(--hm-radius-sm); font: 600 .92rem/1 var(--hm-font); cursor: pointer; }
