@@ -8,5 +8,8 @@
 {{with $a.player_url}}{{$pu := .}}{{if embedAllowed .}}<details class="kn-player kn-player--audio"><summary>Play {{$e.Title}}</summary><iframe src="{{.}}" title="{{$e.Title}} player" loading="lazy" allow="encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe></details>{{end}}{{with safeHref .}}<p class="kn-player__link"><a href="{{.}}" rel="noopener">Listen on {{index (split (trimPrefix (trimPrefix $pu "https://") "http://") "/") 0}}</a></p>{{end}}{{end}}
 {{with $a.buy_url}}<p class="kn-rel__buy"><a class="hm-btn" href="{{safeHref .}}" rel="noopener">{{default "Buy" $a.buy_label}}</a></p>{{end}}
 </header></div>
-{{/* kn-rel bottom */}}
+{{with $a.tracks}}<section class="kn-rel__tracks" aria-labelledby="kn-tracks-h"><h2 id="kn-tracks-h">Tracklist</h2><ol class="kn-tracks">{{range $i, $t := .}}<li class="kn-track"><span class="kn-track__n">{{add $i 1}}</span><span class="kn-track__title">{{$t.title}}</span>{{with $t.length}}<span class="kn-track__len">{{.}}</span>{{end}}
+{{if or $t.lyrics $t.credits}}<details class="kn-track__more"><summary>{{if $t.lyrics}}Lyrics{{else}}Credits{{end}}<span class="hm-visually-hidden">: {{$t.title}}</span></summary>{{with $t.lyrics}}<p class="kn-track__lyrics">{{.}}</p>{{end}}{{with $t.credits}}<p class="kn-track__credits">{{.}}</p>{{end}}</details>{{end}}</li>{{end}}</ol></section>{{end}}
+{{if or .Blocks (not (isBlankHTML .Body))}}<div class="kn-rel__body hm-prose">{{template "page-body" .}}</div>{{end}}
+<aside class="kn-rel__join" aria-labelledby="kn-join-h"><h2 id="kn-join-h">Tour dates and new music, first</h2><p>One or two emails a month. Leave any time.</p><p><a class="hm-btn" href="/subscribe">Join</a></p></aside>
 </article>{{end}}

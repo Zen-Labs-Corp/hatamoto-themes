@@ -65,3 +65,19 @@
 @media (min-width: 60rem) {
   .kn-rel .kn-rel__top { grid-template-columns: 1fr 1fr; gap: calc(var(--kn-gap) * 2); }
 }
+
+/* ---- single release, tracklist, sign-up ---- */
+.kn-rel .kn-rel__tracks, .kn-rel .kn-rel__body, .kn-rel .kn-rel__join { margin-block-start: calc(var(--kn-space) * 2); max-inline-size: 48rem; }
+.kn-rel .kn-rel__tracks > h2, .kn-rel .kn-rel__join > h2 { margin: 0 0 1rem; font-family: var(--hm-font-heading); font-size: var(--kn-step-2); font-weight: 500; line-height: 1.2; }
+.kn-rel .kn-tracks { list-style: none; margin: 0; padding: 0; border-block-start: 1px solid var(--kn-line); }
+.kn-rel .kn-tracks .kn-track { display: grid; grid-template-columns: 2rem 1fr auto; align-items: baseline; gap: .25rem .75rem; padding-block: .75rem; border-block-end: 1px solid var(--kn-line); }
+.kn-rel .kn-track .kn-track__n, .kn-rel .kn-track .kn-track__len { color: var(--kn-muted); font-variant-numeric: tabular-nums; }
+.kn-rel .kn-track .kn-track__title { overflow-wrap: anywhere; }
+.kn-rel .kn-track .kn-track__more { grid-column: 2 / -1; }
+.kn-rel .kn-track__more > summary { display: inline-flex; align-items: center; min-block-size: 2.75rem; color: var(--kn-muted); font: 500 .85rem/1 var(--hm-font); font-variant-caps: all-small-caps; letter-spacing: .1em; text-decoration: underline; text-underline-offset: .25em; cursor: pointer; }
+.kn-rel .kn-track__more > summary:focus-visible { outline: 2px solid var(--hm-primary); outline-offset: 3px; }
+.kn-rel .kn-track__more .kn-track__lyrics, .kn-rel .kn-track__more .kn-track__credits { margin: .5rem 0 0; white-space: pre-line; overflow-wrap: anywhere; }
+.kn-rel .kn-track__more .kn-track__credits { color: var(--kn-muted); font-size: .9rem; }
+.kn-rel .kn-rel__join { padding: var(--kn-space); background: var(--kn-surface); border: 1px solid var(--kn-line); border-radius: var(--hm-radius-md); }
+.kn-rel .kn-rel__join > p { margin: 0 0 .75rem; }
+.kn-rel .kn-rel__join > p:last-child { margin-block-end: 0; }
