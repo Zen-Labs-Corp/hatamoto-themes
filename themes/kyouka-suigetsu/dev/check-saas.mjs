@@ -90,6 +90,13 @@ const count = (types, t) => types.filter((x) => x === t).length;
     if (table.badGroup) bad(where, `${table.badGroup} group rows without scope=rowgroup`);
     if (!table.groups) bad(where, 'no th[scope=rowgroup] group row');
   }
+  await page.setViewportSize({ width: 390, height: 900 });
+  const hint = await page.evaluate(() => {
+    const m = document.querySelector('.hm-pricing__matrix');
+    return { scrolls: m.scrollWidth > m.clientWidth, cue: getComputedStyle(m.querySelector('.hm-pricing__matrix-heading'), '::after').content };
+  });
+  if (hint.scrolls && !/swipe/i.test(hint.cue)) bad(where, 'the compare table scrolls at 390px with no visible hint');
+  await page.setViewportSize({ width: 1440, height: 900 });
   console.log('done A4');
 
   where = 'A5 JSON-LD';

@@ -40,7 +40,12 @@
 
 /* ---- compare table ---- */
 .ks-body .hm-pricing__matrix { margin-block-start: 3.5rem; overflow-x: auto; }
+.ks-body .hm-pricing__matrix:focus-visible { outline: 2px solid var(--hm-primary); outline-offset: 2px; }
 .ks-body .hm-pricing__matrix-heading { margin-block-end: 1rem; font-size: 1.4rem; }
+@media (max-width: 40rem) {
+  /* the table scrolls sideways here: say so (the scroller is the engine's markup, which browsers make keyboard focusable) */
+  .ks-body .hm-pricing__matrix-heading::after { content: "Swipe sideways to compare every plan"; display: block; margin-block-start: .25rem; color: var(--ks-muted); font-family: var(--hm-font); font-size: .8rem; font-weight: 400; letter-spacing: 0; }
+}
 .ks-body .hm-pricing__table { min-inline-size: 38rem; background: var(--ks-surface); border: 1px solid var(--ks-line); border-radius: var(--hm-radius-lg); border-collapse: separate; border-spacing: 0; }
 .ks-body .hm-pricing__table th, .ks-body .hm-pricing__table td { padding: .75rem 1rem; border-block-end: 1px solid var(--ks-line); font-variant-numeric: tabular-nums; }
 .ks-body .hm-pricing__table thead th { font-family: var(--hm-font-heading); font-weight: 700; background: var(--ks-surface); }
