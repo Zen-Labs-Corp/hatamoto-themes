@@ -23,6 +23,7 @@ for (const n of ['css-account-plain', 'css-post', 'css-none']) ok(R(n) === '', n
 // layouts cannot run without core: guard their source
 const src = (f) => readFileSync(join(THEME, f), 'utf8');
 ok(/kz-course__main">\n\{\{if \.Body\}\}<div class="kz-prose hm-prose">\{\{\(docBody \.Body\)\.HTML\}\}/.test(src('layouts/single-course.html')), 'single-course: prints .Body in the main column');
+for (const f of ['layouts/single-course.html', 'partials/kazahana-courses.html']) ok(src(f).includes('{{if or (eq .Type "hero") .Native}}{{$hero = true}}'), f + ': a builder (native) first block counts as the hero');
 
 rmSync(out, { recursive: true, force: true });
 if (fails.length) { console.error(fails.join('\n')); process.exit(1); }

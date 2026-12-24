@@ -15,7 +15,7 @@
 {{define "kz-crs-facts"}}{{$a := .A}}{{if or $a.level $a.length_text $a.audience .Author}}<dl class="kz-crs-facts">{{with $a.level}}<div><dt>Level</dt><dd>{{.}}</dd></div>{{end}}{{with $a.length_text}}<div><dt>Length</dt><dd>{{.}}</dd></div>{{end}}{{with $a.audience}}<div><dt>For</dt><dd>{{.}}</dd></div>{{end}}{{with .Author}}<div><dt>Teacher</dt><dd>{{if .URL}}<a href="{{.URL}}">{{.Name}}</a>{{else}}{{.Name}}{{end}}</dd></div>{{end}}</dl>{{end}}{{end}}
 
 {{/* kz-crs-home: a courses site's home (no posts, at least one course): the hero block when it comes first, the featured course band, then the other blocks (as page-body does). dict "Root" . "Courses" (query result) */}}
-{{define "kz-crs-home"}}{{$r := .Root}}{{$items := .Courses.Items}}{{$hero := false}}{{with $r.Blocks}}{{with index . 0}}{{if eq .Type "hero"}}{{$hero = true}}{{end}}{{end}}{{end}}{{$arch := ""}}{{with index $items 0}}{{$parts := split .URL "/"}}{{$last := index $parts (sub (len $parts) 1)}}{{if $last}}{{$arch = trimSuffix .URL (printf "/%s" $last)}}{{end}}{{end}}
+{{define "kz-crs-home"}}{{$r := .Root}}{{$items := .Courses.Items}}{{$hero := false}}{{with $r.Blocks}}{{with index . 0}}{{if or (eq .Type "hero") .Native}}{{$hero = true}}{{end}}{{end}}{{end}}{{$arch := ""}}{{with index $items 0}}{{$parts := split .URL "/"}}{{$last := index $parts (sub (len $parts) 1)}}{{if $last}}{{$arch = trimSuffix .URL (printf "/%s" $last)}}{{end}}{{end}}
 {{if $hero}}{{template "section" (index $r.Blocks 0)}}
 {{end}}<link rel="stylesheet" href="/theme/assets/courses.css">
 <section class="kz-wrap kz-crs-feature" aria-labelledby="hm-kz-crs-feat-h"><h2 id="hm-kz-crs-feat-h" class="kz-label">{{if gt (len $items) 1}}Courses{{else}}Featured course{{end}}</h2>

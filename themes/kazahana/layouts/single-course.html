@@ -1,5 +1,5 @@
 {{/* A course sales page. The course's own blocks in order (the hero first and full width), a side column with the facts card and the members enrol card (price, Enrol now), the outline block where it falls, outcomes, the teacher and comments when on. Without the members plugin the page shows the course's blocks only. */}}
-{{define "content"}}{{if .Entity}}{{$e := .Entity}}{{$a := .Attrs}}{{$hero := false}}{{with .Blocks}}{{with index . 0}}{{if eq .Type "hero"}}{{$hero = true}}{{end}}{{end}}{{end}}
+{{define "content"}}{{if .Entity}}{{$e := .Entity}}{{$a := .Attrs}}{{$hero := false}}{{with .Blocks}}{{with index . 0}}{{if or (eq .Type "hero") .Native}}{{$hero = true}}{{end}}{{end}}{{end}}
 <article class="kz-article kz-course">
 {{if $hero}}{{template "section" (index .Blocks 0)}}
 {{else}}<div class="kz-wrap"><header class="kz-post-hd kz-col"><p class="kz-eyebrow"><b>Course</b>{{with $a.level}}<span class="kz-sep"></span>{{.}}{{end}}{{with $a.length_text}}<span class="kz-sep"></span>{{.}}{{end}}</p>
