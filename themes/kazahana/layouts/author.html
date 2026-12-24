@@ -4,8 +4,9 @@
 {{with .Bio}}<p class="kz-au__bio">{{.}}</p>{{end}}
 {{with .Links}}<ul class="kz-chips" aria-label="Find {{$.Author.Name}} elsewhere">{{range .}}<li><a class="kz-chip" href="{{.URL}}" rel="me noopener">{{.Label}}</a></li>{{end}}</ul>{{end}}</div>
 {{$first := index (split .Name " ") 0}}{{if or (not $first) (eq $first "The") (eq $first "A") (eq $first "An")}}{{$first = .Name}}{{end}}{{template "kz-sub" dict "Root" $ "Class" "kz-btn kz-au__sub" "Mail" (printf "Get %s's posts by email" $first)}}</header>
-<h2 class="kz-au__tab"><span>Posts{{with $.Pagination}}{{if .Total}} ({{.Total}}){{end}}{{end}}</span></h2>
-{{if $.Items}}{{template "kz-list" dict "Root" $ "Empty" ""}}{{else}}<p class="kz-empty">No posts yet.</p>{{end}}
+{{$ci := list}}{{if and (not $.Items) $slug}}{{$ci = (query (dict "schema" "course" "author" $slug "order" "attr:order" "limit" 24)).Items}}{{end}}{{if $ci}}<h2 class="kz-au__tab"><span>Courses ({{len $ci}})</span></h2>
+<div class="kz-rows">{{range $ci}}{{template "kz-row" dict "Item" . "Level" 3 "Thumb" true}}{{end}}</div>{{else}}<h2 class="kz-au__tab"><span>Posts{{with $.Pagination}}{{if .Total}} ({{.Total}}){{end}}{{end}}</span></h2>
+{{if $.Items}}{{template "kz-list" dict "Root" $ "Empty" ""}}{{else}}<p class="kz-empty">No posts yet.</p>{{end}}{{end}}
 {{if $slug}}{{$eps := query (dict "schema" "episode" "author" $slug "limit" 6)}}{{with $eps.Items}}<section class="kz-au__pod" aria-labelledby="hm-kz-au-pod"><h2 class="kz-label" id="hm-kz-au-pod">On the podcast</h2>
 <ol class="kz-eps">{{range .}}{{template "kz-eprow" dict "Item" . "Level" 3}}{{end}}</ol></section>{{end}}{{end}}{{end}}
 </div>{{end}}
