@@ -1,0 +1,2 @@
+{{define "content"}}<div class="kn-wrap kn-listing"><header class="kn-pagehead"><h1 class="kn-pagehead__title">{{.Page.Name}}</h1>{{with .Page.Description}}<p class="kn-pagehead__line">{{.}}</p>{{end}}</header>
+{{if .Items}}{{template "grid-justified" (dict "Items" .Items "Label" .Page.Name)}}{{template "pagination" .}}{{else}}<p class="hm-empty">{{t . "nothing_here_yet"}}</p>{{end}}</div>{{end}}
