@@ -1,0 +1,14 @@
+{{define "content"}}{{$e := .Entity}}{{$a := .Attrs}}{{$title := .Page.Name}}{{with $e}}{{$title = .Title}}{{end}}{{$img := imgsrc (printf "%v" $a.image)}}
+<article class="hm-container ks-update">
+<header class="ks-update__head">
+<p class="ks-update__meta">{{with $e}}{{if not .PublishedAt.IsZero}}<time class="ks-num" datetime="{{.PublishedAt.Format "2006-01-02"}}">{{formatDate .PublishedAt "2 January 2006"}}</time>{{end}}{{end}}{{with $a.version}}<span class="ks-version">{{.}}</span>{{end}}</p>
+<h1>{{$title}}</h1>
+{{template "ks-update-kinds" $a.kinds}}
+</header>
+{{if $img}}<div class="ks-shot"><img src="{{$img}}" alt="" loading="eager"></div>
+{{end}}<div class="ks-update__body">{{template "page-body" .}}</div>
+{{with $a.feature}}{{$slug := printf "%v" .}}{{$fs := query (dict "schema" "feature" "limit" 100)}}{{range $fs.Items}}{{if hasSuffix .URL (printf "/%s" $slug)}}<p class="ks-related">Related feature: <a href="{{.URL}}">{{.Title}}</a></p>
+{{end}}{{end}}{{end}}{{with $e}}{{$all := query (dict "schema" "update" "limit" 100)}}{{$idx := -1}}{{range $i, $x := $all.Items}}{{if eq $x.URL $e.URL}}{{$idx = $i}}{{end}}{{end}}{{if ge $idx 0}}{{$older := ""}}{{if lt (add $idx 1) (len $all.Items)}}{{$older = index $all.Items (add $idx 1)}}{{end}}{{$newer := ""}}{{if gt $idx 0}}{{$newer = index $all.Items (sub $idx 1)}}{{end}}{{if or $older $newer}}<nav class="ks-prevnext" aria-label="Changelog">
+{{with $older}}<a class="ks-prevnext__link" rel="prev" href="{{.URL}}"><span>Previous</span>{{.Title}}</a>{{end}}{{with $newer}}<a class="ks-prevnext__link ks-prevnext__link--next" rel="next" href="{{.URL}}"><span>Next</span>{{.Title}}</a>{{end}}
+</nav>
+{{end}}{{end}}{{end}}</article>{{end}}
