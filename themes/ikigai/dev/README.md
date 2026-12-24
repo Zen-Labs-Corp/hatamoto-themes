@@ -109,3 +109,26 @@ DEV_SITE_SEED=themes/ikigai/dev/salon-seed.json scripts/dev-site.sh salon themes
 ```
 
 `salon-variants.json` holds the settings sets for `shoot-salon.mjs`.
+
+## Clinic shoot variant
+
+ikigai's own `dev/site-type` stays `business`. The clinic pieces (topic pages, credentials,
+fees table, Important notice, service-booking and patient-intake styles) are shot on the
+clinic site type:
+
+```sh
+DEV_SITE_SEED=site-types/clinic/seed.json scripts/dev-site.sh clinic themes/ikigai --serve
+node themes/ikigai/dev/shoot-clinic.mjs http://127.0.0.1:<port> build/shots/ikigai-clinic-v
+```
+
+`clinic-fixture.html` holds hand-written plugin markup (service-booking choice of service, How
+mode, video link, form link, call back, date of birth, arrival windows, a service menu placed
+as a page section; patient-intake link, steps, errors, consent, signature, unchanged, closed
+and done pages; a Book button for the condition page). The plugins are not installed in the
+dev site, so `shoot-clinic.mjs` splices each case into the page at its path. It shoots every
+clinic seed page and every case under each set of `clinic-variants.json` (light with large
+text and a notice, dark without JS, plain defaults) at 1440 and 390, and checks overflow,
+console, remote requests, one h1, template errors, AA contrast and where the notice shows.
+
+The clinic seed has no header button, so Book buttons appear only from the fixture's
+`book_button` markup.

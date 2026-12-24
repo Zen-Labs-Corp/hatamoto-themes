@@ -94,6 +94,10 @@ Playfair Display, Lora, Libre Baskerville, Bodoni Moda and Instrument Sans. Only
 - `sticky_book` keeps a Book button in a bar at the bottom of phone screens. It
   appears only when a booking link exists.
 - `footer_hours` shows the opening hours and address in the footer.
+- `text_size` is `normal` or `large`: large raises the body and small text for easier
+  reading.
+- `notice_text` is a short line (up to 300 characters) shown on the contact, booking and
+  form pages, for example where to get urgent help. Empty shows nothing.
 
 ## Booking businesses
 
@@ -109,6 +113,18 @@ JavaScript.
 - The Book link comes from the site header button, else the booking
   address in **Settings > Business**.
 - The footer hours come from **Settings > Business > Opening hours**.
+
+Topics: the layouts `single-condition` and `archive-condition` apply to a content type
+with the slug `condition`. Its attributes are `summary`, `image`, `symptoms`,
+`how_we_help`, `treatments` and `practitioners` (entries of `service` and `team-member`,
+by id or slug) and `urgent_care`. The page lists the treatments with time and price,
+the people who see you, a Book button and a "when to get urgent care" box. Lists of
+entries shown as cards and tables in content sections get the same look. A
+`team-member` with `regulator`, `registration_number` and `register_url` shows a
+registration line on its card and page.
+
+Requires Hatamoto 1.5.5 or later (the `refs` template function); sites on an older
+version keep ikigai 0.3.0.
 
 ## Develop
 
@@ -130,6 +146,9 @@ fonts, dark and auto mode, narrow and wide) to the running dev site, shoots it a
 ```sh
 node themes/ikigai/dev/shoot-variants.mjs http://127.0.0.1:<port> build/shots/ikigai-variants
 ```
+
+The topic, fees, notice and plugin-form styles are shot on the clinic site type; see
+`dev/README.md`, "Clinic shoot variant".
 
 ## License
 

@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.4.0
+
+- Topic pages (content type `condition`): summary, linked treatments with time and price, the people who see you, a Book button, a "when to get urgent care" box, signs and how you help; and a topic card grid. Needs Hatamoto 1.5.5 or later; sites on an older version keep 0.3.0.
+- Person cards and person pages show a registration line (regulator and number) with a link to the public register when set.
+- Tables in content sections and a service menu placed on a page read as a fees table: treatment, time, price.
+- Important notice setting: a short line shown on the contact, booking and form pages (empty by default).
+- Text size setting: normal or large (normal by default).
+- Styles for the service-booking choice of service, in person or video, video link, form link, call-back button and date of birth; and for every patient-intake page: form link, steps, questions, errors, consent, signature and the done page. All work without JavaScript.
+
 ## 0.3.0
 
 - The footer shows a “Powered by Hatamoto CMS” link to hatamoto.dev after the copyright.

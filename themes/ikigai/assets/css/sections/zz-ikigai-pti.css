@@ -1,0 +1,77 @@
+/* patient-intake plugin sections (hooks .pti-*). States come from attributes, never classes: aria-current is the string
+   "true"/"false" on the step list, so only [aria-current="true"] counts. Print views (.pti-printview/.pti-printbody) are admin only. */
+.pti { --pti-alert: color-mix(in srgb, #b91c1c 80%, var(--hm-text)); }
+/* dark surface: a lighter red, 4.5:1 on the page and on the 6% red alert background (same three switches as ikigai.css) */
+:root[data-theme="dark"] .pti, :root[data-ik-mode="dark"]:not([data-ik-js]) .pti { --pti-alert: #ff8a8a; }
+@media (prefers-color-scheme: dark) { :root[data-ik-mode="auto"]:not([data-ik-js]) .pti { --pti-alert: #ff8a8a; } }
+.hm-section > .pti { width: min(100% - 2 * var(--ik-s3), var(--ik-container)); margin-inline: auto; padding-block: var(--ik-s4); }
+.hm-section > :is(.pti-step, .pti-unchanged, .pti-done, section.pti-notice) { max-width: 46rem; }
+.pti h2 { font-size: var(--ik-fs-xl); }
+
+/* intake_cta: a boxed invitation with a primary button */
+.pti-cta { border: 1px solid var(--ik-line); background: var(--ik-surface); padding: var(--ik-s3); border-radius: var(--hm-radius-md); }
+.pti-cta p { margin: 0 0 var(--ik-s2); }
+.pti-cta p:last-child { margin-bottom: 0; color: var(--ik-muted); font-size: var(--ik-fs-sm); }
+.pti-cta a { display: inline-block; padding: .7em 1.3em; font-weight: 600; text-decoration: none; background: var(--hm-primary); color: var(--ik-on-primary); border: 2px solid var(--hm-primary); border-radius: var(--ik-radius-btn); }
+.pti-cta a:hover { filter: brightness(.94); }
+.pti-cta a:focus-visible { outline: 2px solid var(--ik-primary-ink); outline-offset: 2px; }
+
+/* progress and step list */
+.pti-progress { color: var(--ik-muted); font-size: var(--ik-fs-sm); margin-block: 0 var(--ik-s1); }
+.pti-steps { list-style: none; display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; padding: 0; margin: 0 0 var(--ik-s3); border-bottom: 1px solid var(--ik-line); }
+.pti-steps li { color: var(--ik-muted); padding-block: .5rem; }
+.pti-steps li[aria-current="true"] { color: var(--hm-text); font-weight: 600; box-shadow: inset 0 -2px 0 var(--hm-text); }
+
+/* questions */
+.pti-field { margin: 0 0 var(--ik-s3); }
+.pti-field > label, .pti-field > legend, .pti-sign > label { display: block; font-weight: 600; margin-bottom: .3rem; }
+.pti-field > p { margin: 0 0 .4rem; color: var(--ik-muted); font-size: var(--ik-fs-sm); }
+.pti :is(input[type="text"], input[type="email"], input[type="tel"], input[type="date"], input[type="number"]) { width: 100%; max-width: 100%; padding: .7em .8em; font: inherit; color: var(--hm-text); background: var(--hm-bg); border: 1px solid var(--ik-line); border-radius: 8px; }
+.pti :is(input, summary):focus-visible { outline: 2px solid var(--ik-primary-ink); outline-offset: 2px; }
+.pti input[type="text"]:focus-visible, .pti input[type="email"]:focus-visible, .pti input[type="date"]:focus-visible { outline-offset: 1px; border-color: var(--hm-primary); }
+.pti [type="radio"], .pti [type="checkbox"] { accent-color: var(--hm-primary); }
+fieldset.pti-field { border: 0; padding: 0; min-width: 0; }
+fieldset.pti-field > div { display: flex; gap: .5rem; align-items: baseline; padding-block: .2rem; }
+fieldset.pti-field > div > label { font-weight: 400; overflow-wrap: anywhere; }
+fieldset.pti-field:focus { outline: none; }
+.pti-scale { display: flex; flex-wrap: wrap; gap: .4rem; }
+.pti-scale > legend { flex: 1 0 100%; }
+.pti-scale > div { padding: 0; }
+.pti-scale > div > label { display: block; min-width: 2.75rem; padding: .5rem .7rem; text-align: center; border: 1px solid var(--ik-line); border-radius: var(--hm-radius-sm); cursor: pointer; }
+.pti-scale > div:has(input:checked) > label { border-color: var(--hm-text); box-shadow: inset 0 0 0 1px var(--hm-text); }
+.pti-scale > div:has(:focus-visible) > label { outline: 2px solid var(--ik-primary-ink); outline-offset: 2px; }
+.pti-scale input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.pti-scale > div { position: relative; }
+.pti-yesno { display: flex; flex-wrap: wrap; column-gap: var(--ik-s3); }
+.pti-yesno > :is(legend, p, .pti-more, .pti-notice) { flex: 1 0 100%; }
+.pti-yesno > .pti-more { display: grid; gap: .3rem; padding-inline-start: var(--ik-s3); }
+.pti-more label { font-weight: 400; }
+
+/* consent, signature, guardian, saved */
+.pti-consent details { margin-bottom: var(--ik-s1); }
+.pti-consent summary { cursor: pointer; color: var(--ik-primary-ink); }
+.pti-consent details p { margin: var(--ik-s1) 0 0; }
+.pti-consent > div { display: flex; gap: .5rem; align-items: baseline; }
+.pti-sign { margin-block: 0 var(--ik-s3); }
+.pti-sign input { font-family: var(--hm-font-heading); }
+.pti-guardian, .pti-saved { background: var(--ik-surface); border-inline-start: 3px solid var(--hm-accent); padding: var(--ik-s1) var(--ik-s2); margin-block: 0 var(--ik-s3); }
+.pti-guardian p { margin: 0; }
+
+/* errors: the summary and the inline messages are red; a page-level notice (closed or expired form) is plain */
+div.pti-notice[role="alert"] { border-inline-start: 3px solid var(--pti-alert); padding: var(--ik-s2) var(--ik-s3); background: color-mix(in srgb, #b91c1c 6%, var(--hm-bg)); margin-block: 0 var(--ik-s3); }
+div.pti-notice[role="alert"]:focus { outline: none; }
+div.pti-notice[role="alert"] :is(p, ul) { margin: 0 0 .25rem; }
+div.pti-notice[role="alert"] a { color: var(--pti-alert); font-weight: 600; }
+p.pti-notice { color: var(--pti-alert); margin: .25rem 0 0; font-size: var(--ik-fs-sm); font-weight: 600; }
+.pti [aria-invalid="true"] { border-color: var(--pti-alert); }
+.pti-step > p.pti-notice:first-child { color: var(--hm-text); font-weight: 400; background: var(--ik-surface); border: 1px dashed var(--ik-line); padding: var(--ik-s1) var(--ik-s2); margin-block: 0 var(--ik-s2); }
+
+/* buttons: Next/Send primary, Save and Back secondary */
+.pti button[type="submit"] { display: inline-block; padding: .7em 1.3em; font: inherit; font-weight: 600; cursor: pointer; background: var(--hm-primary); color: var(--ik-on-primary); border: 2px solid var(--hm-primary); border-radius: var(--ik-radius-btn); }
+.pti button[type="submit"]:hover { filter: brightness(.94); }
+.pti button[type="submit"]:focus-visible { outline: 2px solid var(--ik-primary-ink); outline-offset: 2px; }
+.pti :is(button[value="save"], button[value="back"]) { background: transparent; color: var(--ik-primary-ink); }
+.pti form > p:has(> button) { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; }
+
+.pti-consents { padding-inline-start: 1.25rem; margin-block: 0 var(--ik-s3); }
+.pti-done p, .pti-unchanged p { margin-block: 0 var(--ik-s2); }

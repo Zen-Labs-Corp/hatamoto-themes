@@ -1,0 +1,24 @@
+/* Fees table: one look for a table in a content section and for a service menu placed as a page section.
+   The archive's .ik-catalogue > .sbk-menu stays as zz-ikigai-sbk.css draws it; .hm-entry / .hm-prose tables
+   (wp-ikigai.css) are not touched. Cells wrap, so a text-heavy table never widens the page. */
+.hm-section .hm-content table { width: 100%; border-collapse: collapse; margin-block: var(--ik-s3); }
+.hm-section .hm-content :is(th, td) { padding: .65rem .75rem; border-bottom: 1px solid var(--ik-line); text-align: start; overflow-wrap: anywhere; }
+.hm-section .hm-content thead th { background: var(--ik-surface); font-weight: 600; }
+.hm-section .hm-content :is(th, td):last-child { font-variant-numeric: tabular-nums; }
+@media (max-width: 480px) {
+  .hm-section .hm-content :is(th, td) { padding: .5rem .35rem; font-size: var(--ik-fs-sm); }
+}
+
+/* service_menu as a page section: name, time, price and Book on one row (two rows on phones) */
+.hm-section > .sbk-menu .sbk-menu__item { grid-template-columns: minmax(0, 1fr) auto auto auto; align-items: baseline; column-gap: var(--ik-s3); }
+.hm-section > .sbk-menu .sbk-menu__item > a:first-child { grid-column: 1; grid-row: 1; overflow-wrap: anywhere; }
+.hm-section > .sbk-menu .sbk-menu__item p { grid-column: 2; grid-row: 1; white-space: nowrap; }
+.hm-section > .sbk-menu .sbk-menu__item span.sbk-menu__price { grid-column: 3; grid-row: 1; text-align: end; font-weight: 600; font-variant-numeric: tabular-nums; }
+.hm-section > .sbk-menu .sbk-menu__item .sbk-book-btn { grid-column: 4; grid-row: 1; justify-self: end; }
+.hm-section > .sbk-menu .sbk-menu__cat { padding-bottom: var(--ik-s1); border-bottom: 2px solid var(--hm-text); margin-bottom: 0; }
+@media (max-width: 640px) {
+  .hm-section > .sbk-menu .sbk-menu__item { grid-template-columns: minmax(0, 1fr) auto; }
+  .hm-section > .sbk-menu .sbk-menu__item span.sbk-menu__price { grid-column: 2; }
+  .hm-section > .sbk-menu .sbk-menu__item p { grid-column: 1; grid-row: 2; white-space: normal; }
+  .hm-section > .sbk-menu .sbk-menu__item .sbk-book-btn { grid-column: 2; grid-row: 2; }
+}
