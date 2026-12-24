@@ -1,0 +1,2 @@
+{{define "content"}}{{$h1 := false}}{{range .Blocks}}{{if or (eq .Type "hero") (and (eq .Type "contact_form") (eq (print .Content.heading_level) "1"))}}{{$h1 = true}}{{end}}{{end}}{{if not $h1}}<div class="hm-container ks-page-title"><h1>{{.Page.Name}}</h1></div>
+{{end}}{{template "page-body" .}}{{end}}

@@ -1,0 +1,18 @@
+{{define "content"}}<section class="hm-container ks-listing">
+<header class="ks-listing__head">
+<h1>{{.Page.Name}}</h1>
+{{with .Page.Description}}<p class="ks-listing__lede">{{.}}</p>
+{{end}}{{$p := .Path}}{{$feeds := ""}}{{range .Site.Feeds}}{{if contains .Href (printf "%s/" $p)}}{{$feeds = "yes"}}{{end}}{{end}}{{if $feeds}}<p class="ks-feeds">Follow:{{range .Site.Feeds}}{{if contains .Href (printf "%s/" $p)}}{{if eq .Type "application/rss+xml"}} <a href="{{.Href}}">RSS</a>{{else if eq .Type "application/atom+xml"}} <a href="{{.Href}}">Atom</a>{{end}}{{end}}{{end}}</p>
+{{end}}</header>
+{{if .Items}}<ol class="ks-changelog">{{range .Items}}
+<li class="ks-changelog__item">
+{{if not .PublishedAt.IsZero}}<time class="ks-changelog__date ks-num" datetime="{{.PublishedAt.Format "2006-01-02"}}">{{formatDate .PublishedAt "2 Jan 2006"}}</time>
+{{end}}<div class="ks-changelog__main">
+<div class="ks-changelog__meta">{{with .Attrs.version}}<span class="ks-version">{{.}}</span>{{end}}{{template "ks-update-kinds" .Attrs.kinds}}</div>
+<h2 class="ks-changelog__title"><a href="{{.URL}}">{{.Title}}</a></h2>
+{{$sum := printf "%v" .Attrs.summary}}{{if or (eq $sum "") (eq $sum "<nil>")}}{{$sum = .Excerpt}}{{end}}{{with $sum}}<p class="ks-changelog__text">{{.}}</p>
+{{end}}</div>
+</li>{{end}}
+</ol>
+{{else}}<p class="hm-empty">{{t . "nothing_here_yet"}}</p>{{end}}{{template "pagination" .}}
+</section>{{end}}

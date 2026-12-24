@@ -1,0 +1,24 @@
+{{define "content"}}{{$e := .Entity}}{{$a := .Attrs}}{{$shot := imgsrc $a.screenshot}}{{if not $shot}}{{with $e}}{{$shot = imgsrc .Image}}{{end}}{{end}}{{$title := .Page.Name}}{{with $e}}{{$title = .Title}}{{end}}
+<article class="hm-container ks-feature">
+<header class="ks-feature__head">
+<div class="ks-feature__intro">
+<p class="ks-eyebrow">Product</p>
+<h1>{{$title}}</h1>
+{{with $a.summary}}<p class="ks-feature__lede">{{.}}</p>
+{{end}}</div>
+{{if $shot}}<div class="ks-shot"><img src="{{$shot}}" alt="{{$title}}" loading="eager"></div>
+{{end}}</header>
+{{with $a.problem}}{{$p := printf "%v" .}}{{if and $p (ne $p "<nil>")}}<section class="ks-feature__problem" aria-labelledby="ks-problem">
+<h2 id="ks-problem">The problem</h2>
+<p>{{$p}}</p>
+</section>
+{{end}}{{end}}{{$steps := ""}}{{with $a.how_it_works}}{{if eq (printf "%T" .) "[]interface {}"}}{{$steps = .}}{{else if eq (printf "%T" .) "string"}}{{$steps = split . "\n"}}{{end}}{{end}}{{if $steps}}<section class="ks-feature__steps" aria-labelledby="ks-steps">
+<h2 id="ks-steps">How it works</h2>
+<ol class="ks-steps">{{range $i, $s := $steps}}{{if and (lt $i 6) (trim $s)}}<li>{{trim $s}}</li>{{end}}{{end}}</ol>
+</section>
+{{end}}<div class="ks-feature__body">{{template "page-body" .}}</div>
+<aside class="ks-cta-band" aria-label="Next step">
+{{template "ks-setting-link" (dict "URL" .Settings.app_signup_url "Label" .Settings.app_signup_label "Fallback" "Start free" "Class" "hm-btn")}}
+<a class="hm-btn hm-btn--secondary" href="/pricing">See pricing</a>
+</aside>
+</article>{{end}}
