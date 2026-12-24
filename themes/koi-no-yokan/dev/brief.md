@@ -15,5 +15,5 @@
   - Per-type layouts `archive-<type>` / `single-<type>`, each type's CSS in its own file (`photo.css`).
   - A footer social row from the site's social links (`.Site.SocialLinks`, else `.Business.SameAs`), hidden when empty.
 - Gallery mode: `cg-*` classes in `assets/css/koi-no-yokan-gallery.css` keyed on `data-cg-mode` / `.cg-*`, always dark; the theme does not define `section-client_gallery_*`.
-- Settings: `color_mode`, `density`, `show_credit`, plus `hero_overlay` (`soft` / `none`, default soft) and `grid_row_height` (`compact` / `comfortable`, default comfortable).
+- Settings: `color_mode`, `density`, `show_credit`, plus `hero_scrim` (`soft` / `none`, default soft) and `grid_row_height` (`compact` / `comfortable`, default comfortable).
 - Out of scope: band layouts, shop and lists styling, plugin or kit code, theme JS beyond the colour toggle.

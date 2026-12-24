@@ -6,8 +6,8 @@
 .kn-hero--tall { min-block-size: 70svh; }
 .kn-hero__img { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: cover; }
 .kn-hero__body { position: relative; z-index: 1; padding-block: clamp(2.5rem, 8vw, 6rem); }
-:root[data-kn-overlay="soft"] .kn-hero:not(.kn-hero--noimg)::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0, 0, 0, .78) 0%, rgba(0, 0, 0, .55) 38%, rgba(0, 0, 0, .12) 75%, rgba(0, 0, 0, 0) 100%); }
-:root[data-kn-overlay="none"] .kn-hero__body { text-shadow: 0 1px 3px rgba(0, 0, 0, .6), 0 0 24px rgba(0, 0, 0, .35); }
+:root[data-kn-scrim="soft"] .kn-hero:not(.kn-hero--noimg)::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0, 0, 0, .78) 0%, rgba(0, 0, 0, .55) 38%, rgba(0, 0, 0, .12) 75%, rgba(0, 0, 0, 0) 100%); }
+:root[data-kn-scrim="none"] .kn-hero__body { text-shadow: 0 1px 3px rgba(0, 0, 0, .6), 0 0 24px rgba(0, 0, 0, .35); }
 .kn-hero__eyebrow, .kn-pagehead__eyebrow { margin: 0 0 .75rem; font: 500 .85rem/1.2 var(--hm-font); font-variant-caps: all-small-caps; letter-spacing: .12em; }
 .kn-hero__title { margin: 0; max-inline-size: 18ch; font-family: var(--hm-font-heading); font-weight: 300; font-size: var(--kn-step-5); line-height: 1.04; letter-spacing: -.02em; color: inherit; }
 .kn-hero__line { max-inline-size: 36rem; margin-block-start: 1rem; font-size: var(--kn-step-1); line-height: 1.5; }
