@@ -1,0 +1,42 @@
+/* Koi no yokan: band pages (releases, shows, videos, press, links).
+   Why a separate file: every .css under assets/css/ is bundled into one fingerprinted
+   stylesheet that every page loads, and photo pages must stay byte-identical. This file
+   is served at /theme/assets/band.css and linked only by band layouts and sections
+   (partial kn-band-css). It loads after the bundle.
+   Selector rule: every selector starts with a band class (.kn-band, .kn-rel, .kn-shows,
+   .kn-covers, .kn-press, .kn-links, ...) or a plugin section class, with 2-3 classes so it
+   wins over plugin inline styles. No !important.
+   Token rule: colour, type and radius only through --hm-* and --kn-* (kn-tokens.css),
+   so light, dark and the owner's colours all apply. */
+
+/* ---- block ---- */
+.kn-band { padding-block: var(--kn-space); }
+.kn-band .kn-band__h { margin: 0 0 var(--kn-space); font-family: var(--hm-font-heading); font-size: var(--kn-step-3); line-height: 1.2; font-weight: 500; color: var(--hm-text); }
+.kn-band .kn-band__more { margin: var(--kn-space) 0 0; font: 500 .9rem/1.6 var(--hm-font); font-variant-caps: all-small-caps; letter-spacing: .1em; }
+.kn-band .kn-band__more a { display: inline-flex; align-items: center; min-block-size: 2.75rem; color: var(--hm-text); }
+
+/* ---- buttons ---- */
+.kn-band .kn-btnrow { display: flex; flex-wrap: wrap; gap: .5rem; margin: var(--kn-space) 0; }
+.kn-band .kn-btnrow .kn-btn { display: inline-flex; align-items: center; justify-content: center; min-block-size: 2.75rem; }
+@media (max-width: 39.99rem) {
+  .kn-band .kn-btnrow { flex-direction: column; }
+  .kn-band .kn-btnrow .kn-btn { inline-size: 100%; }
+}
+
+/* ---- chip: text always, colour never the only signal ---- */
+.kn-band .kn-chip { display: inline-block; padding: .1rem .55rem; border: 1px solid currentColor; border-radius: var(--hm-radius-sm); color: var(--kn-muted); font: 500 .8rem/1.6 var(--hm-font); font-variant-caps: all-small-caps; letter-spacing: .1em; white-space: nowrap; }
+
+/* ---- player: closed details, the frame loads on click ---- */
+.kn-band .kn-player { margin: var(--kn-space) 0; }
+.kn-band .kn-player > summary { display: inline-flex; align-items: center; min-block-size: 2.75rem; padding-inline: 1.25rem; border: 1px solid var(--kn-line); border-radius: var(--hm-radius-sm); color: var(--hm-text); font: 500 .9rem/1 var(--hm-font); font-variant-caps: all-small-caps; letter-spacing: .1em; cursor: pointer; list-style: none; }
+.kn-band .kn-player > summary::-webkit-details-marker { display: none; }
+.kn-band .kn-player > summary:hover { border-color: var(--hm-text); }
+.kn-band .kn-player[open] > summary { margin-block-end: .75rem; }
+.kn-band .kn-player iframe { display: block; inline-size: 100%; aspect-ratio: 16 / 9; border: 0; background: var(--kn-surface); }
+.kn-band .kn-player--audio iframe { aspect-ratio: auto; block-size: 152px; }
+
+/* ---- focus and motion ---- */
+.kn-band a:focus-visible, .kn-band summary:focus-visible, .kn-band .kn-btn:focus-visible { outline: 2px solid var(--hm-primary); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  .kn-band *, .kn-band *::before, .kn-band *::after { transition: none; animation: none; scroll-behavior: auto; }
+}
