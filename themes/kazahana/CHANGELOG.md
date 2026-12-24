@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.6.0
 
 - Course pages for the members plugin's courses: a course list, a course page with the facts and the price card beside the course's own blocks, and a lesson page with the course outline as a side rail (in place on phones, height-limited), Mark complete and previous / next.
 - Locked lessons show "This lesson is part of <course>" with Enrol now and Sign in; paid and members posts keep their gate.
