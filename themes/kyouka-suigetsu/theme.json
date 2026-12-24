@@ -1,0 +1,37 @@
+{
+  "name": "kyouka-suigetsu",
+  "version": "0.1.0",
+  "description": "A product-marketing theme for software sites: app buttons in the header, pricing cards with a no-JS period switch and compare table, a date-first changelog, feature and customer pages.",
+  "screenshot": "assets/screenshot.png",
+  "csp": {
+    "strictScripts": true
+  },
+  "builder": {
+    "tokens": true,
+    "parts": ["header", "footer", "single", "archive"]
+  },
+  "settings_schema": {
+    "type": "object",
+    "properties": {
+      "color_mode": {
+        "type": "string",
+        "title": "Colour mode",
+        "description": "What a first-time visitor sees. Visitors can still switch with the header toggle.",
+        "enum": ["light", "dark", "auto"],
+        "default": "light"
+      },
+      "density": {
+        "type": "string",
+        "title": "Spacing",
+        "enum": ["comfortable", "compact"],
+        "default": "comfortable"
+      },
+      "show_credit": {
+        "type": "boolean",
+        "title": "Show “Powered by Hatamoto CMS”",
+        "description": "The link to hatamoto.dev after the copyright in the footer. Turn it off to hide it.",
+        "default": true
+      }
+    }
+  }
+}

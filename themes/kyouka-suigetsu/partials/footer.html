@@ -1,0 +1,17 @@
+{{define "footer"}}<footer class="ks-footer">
+<div class="ks-wrap">
+<div class="ks-footer__top">
+<p class="ks-footer__brand">{{.Site.Name}}{{with .Site.Tagline}}<span>{{.}}</span>{{end}}</p>
+{{if .Site.FooterNav}}<nav class="ks-footer__nav" aria-label="Footer">
+{{range .Site.FooterNav}}<div class="ks-footer__col">
+{{if .Children}}<p class="ks-footer__title">{{.Label}}</p>
+<ul>{{range .Children}}<li>{{template "nav-link" dict "Item" . "Path" $.Path}}</li>{{end}}</ul>{{else}}<ul><li>{{template "nav-link" dict "Item" . "Path" $.Path}}</li></ul>{{end}}
+</div>
+{{end}}</nav>
+{{end}}</div>
+{{if .Site.SocialLinks}}<ul class="ks-social">
+{{range .Site.SocialLinks}}<li><a href="{{cta .URL}}" target="_blank" rel="noopener noreferrer">{{.Label}}</a></li>
+{{end}}</ul>
+{{end}}<p class="ks-footer__legal">&copy; {{year}} {{.Site.Name}}{{if ne (printf "%v" $.Settings.show_credit) "false"}} &middot; <a class="ks-credit" href="https://hatamoto.dev">Powered by Hatamoto CMS</a>{{end}}</p>
+</div>
+</footer>{{end}}
