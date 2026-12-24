@@ -13,7 +13,8 @@
 
 :root {
   /* ---- palette (light) ---- */
-  --hm-primary: #3b5bdb;          /* the owner's primary colour replaces this */
+  --ks-owner-primary: #3b5bdb;    /* the owner's primary colour replaces this (base.html) */
+  --hm-primary: var(--ks-owner-primary);
   --hm-bg: #f7f8fa;
   --hm-text: #0e1726;
   --ks-surface: #ffffff;
@@ -21,7 +22,7 @@
   --ks-line: #dde2ea;
   --ks-moon: #b08a2e;             /* decoration only: 3.2:1 on white */
   --ks-moon-ink: #7f6218;         /* moon accent for text, 5.7:1 on white */
-  --ks-on-primary: #ffffff;       /* 5.7:1 on the primary */
+  --ks-on-primary: #ffffff;       /* 5.7:1 on the default primary */
   /* builder.tokens defaults the owner may override */
   --hm-surface: var(--ks-surface);
   --hm-muted: var(--ks-muted);
@@ -51,7 +52,7 @@
 :root[data-theme="dark"] {
   --hm-bg: #0b111c;
   --hm-text: #e6eaf2;
-  --hm-primary: #8da2fb;
+  --hm-primary: color-mix(in srgb, var(--ks-owner-primary) 55%, #fff);   /* the owner's colour, lightened for the dark surface */
   --ks-surface: #121a28;
   --ks-muted: #9aa5b8;
   --ks-line: #243045;
@@ -59,6 +60,11 @@
   --ks-moon-ink: #d9b65a;
   --ks-on-primary: #0b111c;       /* 7.8:1 on the dark primary */
   color-scheme: dark;
+}
+
+/* the ink on a primary fill: white or black, whichever reads better (relative luminance .179 is where both give the same contrast); white where relative colours are not supported */
+@supports (color: color(from red xyz x y z)) {
+  :root { --ks-on-primary: color(from var(--hm-primary) xyz-d65 calc(clamp(0, (.179 - y) * 1000, 1) * .95047) clamp(0, (.179 - y) * 1000, 1) calc(clamp(0, (.179 - y) * 1000, 1) * 1.08883)); }
 }
 
 [data-ks-density="compact"] { --ks-section: clamp(2.5rem, 6vw, 4.5rem); }

@@ -158,6 +158,17 @@ const count = (types, t) => types.filter((x) => x === t).length;
     if (w === 390 && box.scroll > 391) bad(where, 'wide logo overflows horizontally at 390');
   }
   await page.setViewportSize({ width: 1440, height: 900 });
+
+  // Button ink follows the fill: a light owner primary gets dark text.
+  where = 'button ink';
+  const ink = await page.evaluate(() => {
+    document.documentElement.style.setProperty('--hm-primary', '#f59e0b');
+    const c = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+    c.fillStyle = getComputedStyle(document.querySelector('.ks-signup')).color;
+    c.fillRect(0, 0, 1, 1);
+    return [...c.getImageData(0, 0, 1, 1).data].slice(0, 3);
+  });
+  if (Math.max(...ink) > 60) bad(where, `text on an amber primary is rgb(${ink}), want dark`);
   await ctx.close();
 }
 
@@ -176,6 +187,15 @@ for (const shot of shots) {
     if (!(await page.evaluate(() => document.body.classList.contains('ks-body')))) bad(where, 'body has no ks-body (theme not active)');
     const noSrc = await page.$$eval('img', (els) => els.map((e) => e.getAttribute('src')).filter((v) => !v || /nil/i.test(v)));
     if (noSrc.length) bad(where, `img with an empty or <nil> src: ${JSON.stringify(noSrc)}`);
+    const owner = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--ks-owner-primary').trim());
+    const fill = await page.evaluate(() => { const b = document.querySelector('.ks-signup'); return b && getComputedStyle(b).backgroundColor; });
+    const m = /^#([0-9a-f]{6})$/i.exec(owner);
+    const got = fill && fill.match(/[\d.]+/g).map((v) => (fill.startsWith('color(') ? v * 255 : Number(v)));
+    if (!m || !got) bad(where, `dark primary not checked (owner ${owner}, fill ${fill})`);
+    else {
+      const want = [0, 2, 4].map((i) => Math.round(0.55 * parseInt(m[1].slice(i, i + 2), 16) + 0.45 * 255));
+      if (want.some((v, i) => Math.abs(v - Number(got[i])) > 2)) bad(where, `dark primary button ${fill}, want the owner's ${owner} lightened (${want})`);
+    }
     const h1 = await page.locator('h1').count();
     if (h1 !== 1) bad(where, `${h1} h1, want 1`);
     if ((await page.evaluate(() => document.documentElement.dataset.theme)) !== 'dark') bad(where, 'not dark');
