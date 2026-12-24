@@ -25,3 +25,33 @@
 @media (max-width: 56rem) {
   .mu-body .mu-service__related .mu-work__row { grid-template-columns: minmax(0, 1fr) 44px; }
 }
+
+/* Firm service blocks: who it is for, numbered process, what to bring, questions, lead person, booking link, related insights. */
+.mu-body :is(.mu-service__situations, .mu-service__process, .mu-service__bring, .mu-service__faq, .mu-service__lead, .mu-service__insights) h2 { margin: 0 0 var(--mu-space-2); font-size: var(--mu-step-1); letter-spacing: -.02em; }
+.mu-body :is(.mu-service__situations, .mu-service__bring, .mu-service__insights) ul { margin: 0 0 var(--mu-space-4); padding: 0; list-style: none; border-block-start: 1px solid var(--mu-ink); }
+.mu-body :is(.mu-service__situations, .mu-service__bring, .mu-service__insights) li { padding: var(--mu-space-1) 0; border-block-end: 1px solid var(--mu-line); overflow-wrap: anywhere; }
+.mu-body .mu-service__insights a { color: var(--mu-ink); }
+.mu-body .mu-service__insights a:focus-visible { outline: 2px solid var(--mu-primary); outline-offset: 2px; }
+.mu-body .mu-service__insights { margin-block: var(--mu-space-5) var(--mu-space-4); }
+
+.mu-body .mu-service__process ol { counter-reset: mu-step; list-style: none; margin: 0 0 var(--mu-space-4); padding: 0; border-block-start: 1px solid var(--mu-ink); }
+.mu-body .mu-service__process li { counter-increment: mu-step; display: grid; grid-template-columns: 3rem minmax(0, 1fr); padding: var(--mu-space-2) 0; border-block-end: 1px solid var(--mu-line); overflow-wrap: anywhere; }
+.mu-body .mu-service__process li::before { content: counter(mu-step, decimal-leading-zero); font-family: var(--mu-font-mono); color: var(--mu-muted); }
+.mu-body .mu-service__process li > * { grid-column: 2; }
+.mu-body .mu-service__process strong { display: block; font-family: var(--mu-font-display); font-size: var(--mu-step-1); letter-spacing: -.02em; }
+.mu-body .mu-service__process li > span { color: var(--mu-muted); }
+
+.mu-body .mu-service__faq { margin-block-end: var(--mu-space-4); border-block-start: 1px solid var(--mu-ink); padding-block-start: var(--mu-space-2); }
+.mu-body .mu-service__faq details { border-block-end: 1px solid var(--mu-line); padding-block: var(--mu-space-1); }
+.mu-body .mu-service__faq summary { cursor: pointer; font-weight: 600; overflow-wrap: anywhere; }
+.mu-body .mu-service__faq summary:focus-visible { outline: 2px solid var(--mu-primary); outline-offset: 2px; }
+.mu-body .mu-service__faq details p { margin: var(--mu-space-1) 0 0; color: var(--mu-muted); overflow-wrap: anywhere; }
+
+.mu-body .mu-service__lead { margin-block: var(--mu-space-4); }
+.mu-body .mu-service__lead-card { display: flex; align-items: center; gap: var(--mu-space-2); padding: var(--mu-space-2); border: 1px solid var(--mu-line); border-radius: var(--mu-radius-lg); color: var(--mu-ink); text-decoration: none; overflow-wrap: anywhere; }
+.mu-body .mu-service__lead-card:hover { border-color: var(--mu-ink); }
+.mu-body .mu-service__lead-card:focus-visible { outline: 2px solid var(--mu-primary); outline-offset: 2px; }
+.mu-body .mu-service__lead-card img { flex: none; border-radius: var(--mu-radius); object-fit: cover; }
+.mu-body .mu-service__lead-card > span:nth-of-type(1) { flex: 1; min-width: 0; display: grid; }
+.mu-body .mu-service__lead-card > span > span { color: var(--mu-muted); font-size: var(--mu-step--1); }
+.mu-body .mu-service__book { margin-block: var(--mu-space-4); }
