@@ -5,11 +5,12 @@
 .mu-body :is(.hm-content__body, .hm-prose, .hm-entry, .mu-fees) th { font-family: var(--mu-font-mono); font-size: var(--mu-step--1); font-weight: 400; text-transform: uppercase; letter-spacing: .02em; color: var(--mu-muted); text-align: start; border-block-end: 1px solid var(--mu-ink); padding: var(--mu-space-1); }
 .mu-body :is(.hm-content__body, .hm-prose, .hm-entry, .mu-fees) td { padding: var(--mu-space-1); border-block-end: 1px solid var(--mu-line); vertical-align: top; overflow-wrap: anywhere; }
 .mu-body :is(.hm-content__body, .hm-prose, .hm-entry, .mu-fees) tbody tr:nth-child(even) { background: var(--mu-snow); }
-.mu-body :is(.hm-content__body, .hm-prose, .hm-entry, .mu-fees) :is(td, th):nth-child(2) { text-align: end; white-space: nowrap; }
+.mu-body .mu-fees :is(td, th):nth-child(2) { text-align: end; white-space: nowrap; }
 @media (max-width: 40rem) {
   .mu-body :is(.hm-content__body, .hm-prose, .hm-entry, .mu-fees) table { display: block; }
   .mu-body :is(.hm-content__body, .hm-prose, .hm-entry, .mu-fees) :is(tbody, tfoot) { display: block; }
-  .mu-body :is(.hm-content__body, .hm-prose, .hm-entry, .mu-fees) thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .mu-body :is(.hm-content__body, .hm-prose, .hm-entry, .mu-fees) thead { display: block; }
+  .mu-body :is(.hm-content__body, .hm-prose, .hm-entry, .mu-fees) thead tr { display: flex; flex-wrap: wrap; column-gap: var(--mu-space-2); }
   .mu-body :is(.hm-content__body, .hm-prose, .hm-entry, .mu-fees) tr { display: block; padding-block: var(--mu-space-1); border-block-end: 1px solid var(--mu-line); }
   .mu-body :is(.hm-content__body, .hm-prose, .hm-entry, .mu-fees) :is(td, th), .mu-body :is(.hm-content__body, .hm-prose, .hm-entry, .mu-fees) :is(td, th):nth-child(2) { display: block; border: 0; padding-block: .15rem; text-align: start; white-space: normal; }
   .mu-body :is(.hm-content__body, .hm-prose, .hm-entry, .mu-fees) td:first-child { font-weight: 600; }
