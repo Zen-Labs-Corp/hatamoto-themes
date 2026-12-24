@@ -7,7 +7,7 @@
 {{if and $person (not $c.moreUrl) $r.Items}}{{$svcs = query (dict "schema" "service" "order" "manual" "limit" 50)}}{{$q := lower (trim (queryParam . "area"))}}
   {{range $svcs.Items}}{{$sp := split (trimSuffix .URL "/") "/"}}{{$slug := index $sp (sub (len $sp) 1)}}{{$t := lower (trim .Title)}}{{$held := false}}
     {{range $r.Items}}{{with .Attrs.practice_areas}}{{if eq (printf "%T" .) "[]interface {}"}}{{range .}}{{if eq (lower (trim (printf "%v" .))) $t}}{{$held = true}}{{end}}{{end}}{{end}}{{end}}{{end}}
-    {{if $held}}{{$have = printf "%s%s " $have $slug}}{{if eq $slug $q}}{{$area = $slug}}{{$areaName = $t}}{{end}}{{end}}
+    {{if and $held $slug}}{{$have = printf "%s%s " $have $slug}}{{if eq $slug $q}}{{$area = $slug}}{{$areaName = $t}}{{end}}{{end}}
   {{end}}{{$chips = ne $have " "}}{{end}}
 <div class="hm-container hm-entry-list hm-entry-list--{{if eq (printf "%v" $c.display) "rows"}}rows{{else}}cards{{end}}">
   {{if or $c.heading $c.subheading}}<header class="hm-entry-list__header">
