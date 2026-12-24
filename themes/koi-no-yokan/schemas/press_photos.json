@@ -1,0 +1,16 @@
+{
+  "x-hm-section": {
+    "title": "Press photos",
+    "description": "Press photos with credit and a download link",
+    "example": {"heading": "Photos", "photos": [{"image": "", "credit": "Alex Example", "download": "https://example.com/press/band-01.jpg"}]}
+  },
+  "type": "object",
+  "properties": {
+    "heading": {"type": "string", "title": "Heading", "x-hm-field": "plaintext"},
+    "photos": {"type": "array", "title": "Photos", "x-hm-item-label": "credit", "items": {"type": "object", "properties": {
+      "image": {"type": "string", "title": "Image", "x-hm-field": "image"},
+      "credit": {"type": "string", "title": "Photo credit", "x-hm-field": "plaintext"},
+      "download": {"type": "string", "title": "High-resolution download", "x-hm-field": "url"}
+    }}}
+  }
+}

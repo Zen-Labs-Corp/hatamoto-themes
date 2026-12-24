@@ -142,3 +142,23 @@
 .kn-band .kn-chip--cancelled, .kn-band .hm-ec-chip--cancelled { color: var(--hm-text); background: transparent; border-color: var(--hm-text); text-decoration: line-through; }
 .kn-band .hm-ec-chip--rescheduled, .kn-band .hm-ec-status { color: var(--hm-text); background: var(--kn-surface); border-color: var(--hm-text); border-style: double; }
 .kn-band .hm-ec-chip { display: inline-block; padding: .1rem .55rem; border: 1px solid currentColor; border-radius: var(--hm-radius-sm); font: 500 .8rem/1.6 var(--hm-font); font-variant-caps: all-small-caps; letter-spacing: .1em; }
+
+/* ---- press kit ---- */
+.kn-band .kn-press__short { margin: 0; max-inline-size: 40rem; font-family: var(--hm-font-heading); font-size: var(--kn-step-2); line-height: 1.4; }
+.kn-press .kn-press__long { margin-block-start: var(--kn-space); max-inline-size: 48rem; }
+.kn-press .kn-press__long > summary { display: inline-flex; align-items: center; min-block-size: 2.75rem; color: var(--hm-text); font: 500 .9rem/1 var(--hm-font); font-variant-caps: all-small-caps; letter-spacing: .1em; text-decoration: underline; text-underline-offset: .25em; cursor: pointer; }
+.kn-press .kn-press__long > summary:focus-visible { outline: 2px solid var(--hm-primary); outline-offset: 3px; }
+.kn-press .kn-press__long[open] > summary { margin-block-end: .75rem; }
+.kn-press .kn-press__photos { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--kn-gap); grid-template-columns: 1fr; }
+.kn-press .kn-press__photo { margin: 0; }
+.kn-press .kn-press__photo img { display: block; inline-size: 100%; block-size: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--hm-radius-md); background: var(--kn-surface); }
+.kn-press .kn-press__photo figcaption { margin: .5rem 0; color: var(--kn-muted); font-size: .9rem; }
+.kn-press .kn-press__photo .hm-btn { display: inline-flex; align-items: center; min-block-size: 2.75rem; }
+.kn-press .kn-press__contacts { margin: 0; display: grid; gap: var(--kn-space); }
+.kn-press .kn-press__contact { padding-block-start: .75rem; border-block-start: 1px solid var(--kn-line); }
+.kn-press .kn-press__contact dt { color: var(--kn-muted); font: 500 .85rem/1.4 var(--hm-font); font-variant-caps: all-small-caps; letter-spacing: .1em; }
+.kn-press .kn-press__contact dd { margin: .25rem 0 0; display: flex; flex-direction: column; overflow-wrap: anywhere; }
+.kn-press .kn-press__contact a { display: inline-flex; align-items: center; min-block-size: 2.75rem; color: var(--hm-text); }
+@media (min-width: 40rem) { .kn-press .kn-press__photos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 60rem) { .kn-press .kn-press__photos { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 48rem) { .kn-press .kn-press__contacts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

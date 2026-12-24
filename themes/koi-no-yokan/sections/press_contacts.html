@@ -1,0 +1,3 @@
+{{define "section-press_contacts"}}{{template "kn-band-css"}}{{$c := .Content}}
+<section class="kn-band kn-press kn-press--contacts kn-wrap">{{with $c.heading}}<h2 class="kn-band__h" {{hmf "heading"}}>{{.}}</h2>{{end}}
+<dl class="kn-press__contacts">{{range $i, $k := $c.contacts}}<div class="kn-press__contact"><dt {{hmf "contacts" $i "role"}}>{{$k.role}}</dt><dd>{{with $k.name}}<span {{hmf "contacts" $i "name"}}>{{.}}</span>{{end}}{{with $k.email}}<a href="mailto:{{.}}">{{.}}</a>{{end}}</dd></div>{{end}}</dl></section>{{end}}
