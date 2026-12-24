@@ -12,9 +12,9 @@
 {{with $a.education}}<div><dt>Education</dt><dd>{{.}}</dd></div>{{end}}
 {{with $a.languages}}<div><dt>Languages</dt><dd>{{.}}</dd></div>{{end}}
 </dl>{{end}}
-{{$first := index (split (trim $au.Name) " ") 0}}<div class="mu-person__book">{{template "section-dispatch" (dict "Type" "appointments_button" "Content" (dict "link" (trim (printf "%v" (default "" $a.booking_link))) "label" (printf "Book with %s" $first)))}}</div>
+{{if or $a.booking_link $a.practice_areas $a.office}}{{$first := index (split (trim $au.Name) " ") 0}}<div class="mu-person__book">{{template "section-dispatch" (dict "Type" "appointments_button" "Content" (dict "link" (trim (printf "%v" (default "" $a.booking_link))) "label" (printf "Book with %s" $first)))}}</div>{{end}}
 </div></header>
-{{with $a.bio}}<div class="hm-prose hm-entry mu-entry mu-person__bio">{{sanitisedHTML .}}</div>{{else}}{{with $au.Bio}}<p class="mu-article__lede mu-person__bio">{{.}}</p>{{end}}{{end}}
-{{with $au.Links}}<ul class="mu-person__links">{{range .}}<li><a href="{{cta .URL}}" rel="noopener noreferrer">{{.Label}}</a></li>{{end}}</ul>{{end}}
-{{if .Items}}<section class="mu-person__posts" aria-labelledby="mu-person-posts"><h2 id="mu-person-posts">Their insights</h2>{{template "post-list" .}}</section>{{end}}
+{{if plainText $a.bio}}<div class="hm-prose hm-entry mu-entry mu-person__bio">{{sanitisedHTML $a.bio}}</div>{{else}}{{with $au.Bio}}<p class="mu-article__lede mu-person__bio">{{.}}</p>{{end}}{{end}}
+{{with $au.Links}}<ul class="mu-person__links">{{range .}}<li><a href="{{cta .URL}}" rel="me noopener">{{.Label}}</a></li>{{end}}</ul>{{end}}
+{{if .Items}}<section class="mu-person__posts" aria-labelledby="mu-person-posts"><h2 id="mu-person-posts">Their insights</h2><div class="hm-cards">{{range .Items}}{{template "post-card-h3" .}}{{end}}</div>{{template "pagination" .}}</section>{{end}}
 </article>{{end}}
