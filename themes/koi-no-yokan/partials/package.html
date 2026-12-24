@@ -1,0 +1,2 @@
+{{/* kn-price: "From £2,400" from a package's attributes. dot: the attributes map. Prints nothing without a price. */}}
+{{define "kn-price"}}{{with .from_price}}{{$c := default "GBP" $.currency}}From {{if eq $c "GBP"}}£{{else if eq $c "EUR"}}€{{else if eq $c "USD"}}${{else}}{{$c}} {{end}}{{$n := printf "%v" .}}{{if gt (len $n) 3}}{{slice $n 0 (add (len $n) -3)}},{{slice $n (add (len $n) -3)}}{{else}}{{$n}}{{end}}{{end}}{{end}}
