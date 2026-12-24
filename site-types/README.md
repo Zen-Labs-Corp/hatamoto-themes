@@ -32,6 +32,7 @@ media resolve next to it and in `site-types/<type>`.
 | `courses` | a small online watercolour school | `course` and `lesson` types at `/courses/{slug}` and `/courses/{course}/{lesson}` with the archive at `/courses` (the members courses contract's schemas merged over `like: page` and `like: post`), 2 courses (a paid one with 14 lessons in 4 modules and 2 free previews, a free one with 6 lessons), all lessons except the two free previews locked to enrolled students (`access` tiers `enrolled`, one cut each), lesson slugs prefixed with their course slug, 2 instructors as people with monograms, about, FAQ, terms of sale, privacy and sign in, account, enrol and certificate placeholders (the members plugin replaces them; prices and offers are plugin data); photos from Pexels, free to use (see `courses/media/CREDITS.md`) |
 | `agency` | an invented 24-person brand and web studio in Leeds | `project`, `service` and `job` types at `/work/{slug}`, `/services/{slug}` and `/careers/{slug}` (the agency contract's schemas merged over `like: post`, archives at `/work` and `/services`; `/careers` is a page), 6 case studies with results and quotes (one client anonymised, two featured), 5 services, 3 roles (one closed), the brief, application, contact and newsletter forms, the kit's 13 pages (the call scheduler comes with its plugin), 4 posts by team members; generated images and client logos (no files) |
 | `saas` | Ledgerly, an invented invoicing product (the `landing` company) as a multi-page product site | `feature`, `customer` and `update` types at `/features/{slug}`, `/customers/{slug}` and `/changelog/{slug}` (the saas contract's schemas merged over `like: page` and `like: post`; the changelog has an RSS and Atom feed), 6 features, 4 customer stories with quotes and results, 8 updates over four months (new, improved and fixed, three with versions), pricing with a monthly and yearly switch, 4 plans and a comparison table, the waitlist, demo and contact forms, the kit's 11 pages (the call scheduler comes with its plugin), 3 posts by team members; generated images and logos (no files) |
+| `firm` | Calder & Wren, an invented two-office law and tax practice (Leeds and Harrogate) | a `service` type at `/services/{slug}` with its archive (the firm contract's schema merged over `like: post`), the person type at `/people/{slug}` with six added fields (qualifications, education, languages, office, practice areas, booking link) through `person_schema`, 6 services with every field and a lead, 5 people (one without a booking link), 8 insights with bylines in 4 categories, the consultation and newsletter forms, the kit's 15 pages (the home and book pages carry the `reviews` and `appointments` sections, which render empty without those plugins), header and footer menus, a regulator line theme setting; generated portraits and images (no files) |
 
 ## Format
 
@@ -69,9 +70,16 @@ media resolve next to it and in `site-types/<type>`.
              "description": "...",                              // active; "fields" and "settings" as the form
              "fields": [{"type": "text", "name": "name"}],      // designer saves them; a field without an
              "settings": {}}],                                  // "id" gets its name as id; an existing form is kept
+  "person_schema": {"settings": {"url_pattern": "/people/{slug}"}, // optional: fields and URL of the built-in
+                    "schema": {"properties": {"office": {"type": "string", "title": "Office"}}, // person type, saved
+                               "x-hm-order": ["office"]}},       // through Settings > Content types (existing
+                                                                 // fields kept; a set-up site gets only the
+                                                                 // missing fields and keeps its settings)
   "people": [{"name": "...", "slug": "...", "job_title": "...",  // optional: author profiles that are not
-              "short_bio": "...", "photo": "{{media:x.png}}",    // users (/author/<slug>); entries take "byline": "<slug>";
-              "on_team": true}],                                 // on_team (true or false) feeds a theme's team rail
+              "short_bio": "...", "photo": "{{media:x.png}}",    // users (/author/<slug>, or the person_schema
+              "on_team": true,                                   // url_pattern); entries take "byline": "<slug>";
+              "office": "Leeds"}],                               // on_team (true or false) feeds a theme's team rail;
+                                                                 // any other key is an attribute (a person_schema field)
   "pages": [
     {"home": true, "name": "Home", "sections": [               // the homepage
       {"id": "hero", "type": "hero", "content": {...}}         // any section of the built-in library;
@@ -107,7 +115,7 @@ A site that finished its setup wizard (a kit-applied site) only gets what is
 missing: types, forms, pages and entries that already exist (by slug; an entry
 without a slug, by name) and menus that already have items are kept as they are,
 and the setup wizard, name, tagline, header button, business and theme settings
-are left alone. A fresh site replaces its default menus and home page as before.
+are left alone, as are the person type's settings and the person fields that exist. A fresh site replaces its default menus and home page as before.
 
 Checking a seed against a plugin contract: the seeded kit types copy the
 plugin's `contract/<slug>.json` fields (properties, required, `x-hm-order`,
@@ -123,7 +131,7 @@ are generated, or committed: photos for `hotel` (credits in
 `hotel/media/CREDITS.md`), photos for `blog` (`blog/media/CREDITS.md`), synthetic illustrations for `realty`
 (`realty/media/CREDITS.md`), `dealer` (`dealer/media/CREDITS.md`) and `directory`
 (`directory/media/CREDITS.md`), generated images for `studio`
-(`studio/media/CREDITS.md`), `restaurant`, `jobs`, `agency` and `saas` (no files), photos for `salon`
+(`studio/media/CREDITS.md`), `restaurant`, `jobs`, `agency`, `saas` and `firm` (no files), photos for `salon`
 (`salon/media/CREDITS.md`), photos for `charity`
 (`charity/media/CREDITS.md`) and photos for `publisher`
 (`publisher/media/CREDITS.md`) and photos for `tours`

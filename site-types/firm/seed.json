@@ -1,0 +1,1711 @@
+{
+  "owner": {
+    "email": "owner@example.com",
+    "name": "Helen Marsh",
+    "password": "theme-dev-password",
+    "job_title": "Practice manager",
+    "short_bio": "Runs the two offices and the diary.",
+    "photo": ""
+  },
+  "site": {
+    "name": "Calder & Wren",
+    "tagline": "Solicitors and tax advisers in Leeds and Harrogate",
+    "colour": "#4b3a6b"
+  },
+  "business": {
+    "name": "Calder & Wren LLP",
+    "type": "LegalService",
+    "phone": "0113 496 0750",
+    "email": "hello@calderwren.example",
+    "currency": "GBP",
+    "address": {
+      "street": "7 Wren Court",
+      "city": "Leeds",
+      "postal_code": "LS1 0CW",
+      "country": "GB"
+    }
+  },
+  "media": [
+    {
+      "name": "portrait-anna-calder.png",
+      "w": 800,
+      "h": 1000,
+      "colours": [
+        "#4b3a6b",
+        "#d9cfe8",
+        "#ffffff"
+      ],
+      "style": "dots"
+    },
+    {
+      "name": "portrait-joel-mensah.png",
+      "w": 800,
+      "h": 1000,
+      "colours": [
+        "#1d5c63",
+        "#d8ecea",
+        "#ffffff"
+      ],
+      "style": "arcs"
+    },
+    {
+      "name": "portrait-priya-wren.png",
+      "w": 800,
+      "h": 1000,
+      "colours": [
+        "#7a2e3a",
+        "#f3dfe0",
+        "#ffffff"
+      ],
+      "style": "dots"
+    },
+    {
+      "name": "portrait-tom-hale.png",
+      "w": 800,
+      "h": 1000,
+      "colours": [
+        "#2f4b3a",
+        "#dfe9dc",
+        "#ffffff"
+      ],
+      "style": "arcs"
+    },
+    {
+      "name": "portrait-mei-ito.png",
+      "w": 800,
+      "h": 1000,
+      "colours": [
+        "#3b3a8c",
+        "#dddcf3",
+        "#ffffff"
+      ],
+      "style": "dots"
+    },
+    {
+      "name": "insight-family.png",
+      "w": 1600,
+      "h": 1000,
+      "colours": [
+        "#4b3a6b",
+        "#e6dff2",
+        "#ffffff"
+      ],
+      "style": "stripes"
+    },
+    {
+      "name": "insight-wills.png",
+      "w": 1600,
+      "h": 1000,
+      "colours": [
+        "#7a2e3a",
+        "#f3dfe0",
+        "#ffffff"
+      ],
+      "style": "grid"
+    },
+    {
+      "name": "insight-property.png",
+      "w": 1600,
+      "h": 1000,
+      "colours": [
+        "#2f4b3a",
+        "#dfe9dc",
+        "#ffffff"
+      ],
+      "style": "stripes"
+    },
+    {
+      "name": "insight-tax.png",
+      "w": 1600,
+      "h": 1000,
+      "colours": [
+        "#1d5c63",
+        "#d8ecea",
+        "#ffffff"
+      ],
+      "style": "grid"
+    }
+  ],
+  "schemas": [
+    {
+      "slug": "service",
+      "name": "Services",
+      "like": "post",
+      "settings": {
+        "url_pattern": "/services/{slug}",
+        "archive_path": "/services",
+        "archive_title": "Services",
+        "schema_org_type": "Service",
+        "comments": {
+          "mode": "hidden"
+        }
+      },
+      "schema": {
+        "type": "object",
+        "title": "Service",
+        "description": "One thing the firm advises on.",
+        "properties": {
+          "summary": {
+            "type": "string",
+            "title": "Summary",
+            "description": "One or two sentences, shown on cards and in search results.",
+            "maxLength": 300,
+            "x-hm-field": "plaintext"
+          },
+          "deliverables": {
+            "type": "array",
+            "title": "Deliverables",
+            "description": "What the client gets, one per line. At most 12.",
+            "items": {
+              "type": "string",
+              "maxLength": 120
+            },
+            "x-hm-field": "lines",
+            "maxItems": 12
+          },
+          "timeline": {
+            "type": "string",
+            "title": "Typical timeline",
+            "description": "For example 6 to 10 weeks.",
+            "maxLength": 80,
+            "x-hm-field": "plaintext"
+          },
+          "from_price": {
+            "type": "string",
+            "title": "From price",
+            "description": "Free text, for example From 15k. Leave empty to show nothing.",
+            "maxLength": 40,
+            "x-hm-field": "plaintext"
+          },
+          "situations": {
+            "type": "array",
+            "title": "You might be",
+            "description": "Situations this service is for, one per line. At most 8.",
+            "items": {
+              "type": "string",
+              "maxLength": 160
+            },
+            "x-hm-field": "lines",
+            "maxItems": 8
+          },
+          "process": {
+            "type": "array",
+            "title": "How it runs",
+            "description": "The steps, in order. At most 8.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "step": {
+                  "type": "string",
+                  "title": "Step",
+                  "maxLength": 80,
+                  "x-hm-field": "plaintext"
+                },
+                "text": {
+                  "type": "string",
+                  "title": "What happens",
+                  "maxLength": 300,
+                  "x-hm-field": "plaintext"
+                }
+              }
+            },
+            "maxItems": 8
+          },
+          "fee_basis": {
+            "type": "string",
+            "title": "Fee basis",
+            "description": "For example Fixed fee or Hourly.",
+            "maxLength": 80,
+            "x-hm-field": "plaintext"
+          },
+          "what_to_bring": {
+            "type": "array",
+            "title": "What to bring",
+            "description": "Documents or details to have ready, one per line. At most 12.",
+            "items": {
+              "type": "string",
+              "maxLength": 120
+            },
+            "x-hm-field": "lines",
+            "maxItems": 12
+          },
+          "faq": {
+            "type": "array",
+            "title": "Questions",
+            "description": "Common questions and answers. At most 10.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "q": {
+                  "type": "string",
+                  "title": "Question",
+                  "maxLength": 200,
+                  "x-hm-field": "plaintext"
+                },
+                "a": {
+                  "type": "string",
+                  "title": "Answer",
+                  "maxLength": 600,
+                  "x-hm-field": "plaintext"
+                }
+              }
+            },
+            "maxItems": 10
+          },
+          "lead": {
+            "type": "string",
+            "title": "Lead person",
+            "description": "The slug of the person who leads this service, for example anna-lopez.",
+            "maxLength": 80,
+            "x-hm-field": "plaintext"
+          }
+        },
+        "x-hm-order": [
+          "summary",
+          "deliverables",
+          "timeline",
+          "from_price",
+          "situations",
+          "process",
+          "fee_basis",
+          "what_to_bring",
+          "faq",
+          "lead"
+        ]
+      }
+    }
+  ],
+  "categories": [
+    {
+      "slug": "family",
+      "name": "Family"
+    },
+    {
+      "slug": "wills-and-probate",
+      "name": "Wills and probate"
+    },
+    {
+      "slug": "property",
+      "name": "Property"
+    },
+    {
+      "slug": "tax",
+      "name": "Tax"
+    }
+  ],
+  "forms": [
+    {
+      "slug": "consultation",
+      "name": "Consultation",
+      "settings": {
+        "submit_button_text": "Send and choose a time",
+        "success_message": "Thanks. We have your answers. Pick a time next.",
+        "success_redirect_url": "/book",
+        "enable_captcha": false,
+        "confirmation_email": true,
+        "confirmation_subject": "We have your request",
+        "confirmation_message": "Thanks for contacting us. We will reply within [one working day].",
+        "store_submissions": true,
+        "notify_subject": "New consultation request: {{area}} from {{name}}",
+        "notify_reply_to": "email",
+        "rate_limit_per_hour": 5,
+        "retention_days": 90,
+        "no_ip": true
+      },
+      "fields": [
+        {
+          "id": "step_you",
+          "type": "heading",
+          "label": "About you",
+          "text": "About you",
+          "required": false,
+          "position": 0
+        },
+        {
+          "id": "name",
+          "type": "text",
+          "label": "Your name",
+          "name": "name",
+          "required": true,
+          "position": 1
+        },
+        {
+          "id": "email",
+          "type": "email",
+          "label": "Email",
+          "name": "email",
+          "required": true,
+          "position": 2
+        },
+        {
+          "id": "phone",
+          "type": "phone",
+          "label": "Phone",
+          "name": "phone",
+          "required": false,
+          "position": 3
+        },
+        {
+          "id": "channel",
+          "type": "radio",
+          "label": "How should we reach you?",
+          "name": "channel",
+          "required": true,
+          "options": [
+            {
+              "label": "Email",
+              "value": "email"
+            },
+            {
+              "label": "Phone",
+              "value": "phone"
+            },
+            {
+              "label": "Either",
+              "value": "either"
+            }
+          ],
+          "position": 4
+        },
+        {
+          "id": "area",
+          "type": "select",
+          "label": "What do you need help with?",
+          "name": "area",
+          "required": true,
+          "options": [
+            {
+              "label": "Family",
+              "value": "family"
+            },
+            {
+              "label": "Wills and probate",
+              "value": "wills-probate"
+            },
+            {
+              "label": "Property",
+              "value": "property"
+            },
+            {
+              "label": "Personal tax",
+              "value": "personal-tax"
+            },
+            {
+              "label": "Business tax",
+              "value": "business-tax"
+            },
+            {
+              "label": "Something else",
+              "value": "other"
+            }
+          ],
+          "position": 5
+        },
+        {
+          "id": "children",
+          "type": "radio",
+          "label": "Are children involved?",
+          "name": "children",
+          "required": false,
+          "options": [
+            {
+              "label": "Yes",
+              "value": "yes"
+            },
+            {
+              "label": "No",
+              "value": "no"
+            }
+          ],
+          "logic": {
+            "field_id": "area",
+            "op": "is",
+            "value": "family"
+          },
+          "position": 6
+        },
+        {
+          "id": "court",
+          "type": "radio",
+          "label": "Has a court case started?",
+          "name": "court",
+          "required": false,
+          "options": [
+            {
+              "label": "Yes",
+              "value": "yes"
+            },
+            {
+              "label": "No",
+              "value": "no"
+            },
+            {
+              "label": "Not sure",
+              "value": "not-sure"
+            }
+          ],
+          "logic": {
+            "field_id": "area",
+            "op": "is",
+            "value": "family"
+          },
+          "position": 7
+        },
+        {
+          "id": "estate_role",
+          "type": "radio",
+          "label": "Which describes you?",
+          "name": "estate_role",
+          "required": false,
+          "options": [
+            {
+              "label": "Making or updating a will",
+              "value": "will"
+            },
+            {
+              "label": "Dealing with the estate of someone who died",
+              "value": "estate"
+            }
+          ],
+          "logic": {
+            "field_id": "area",
+            "op": "is",
+            "value": "wills-probate"
+          },
+          "position": 8
+        },
+        {
+          "id": "tax_letter",
+          "type": "radio",
+          "label": "Have you had a letter from the tax office?",
+          "name": "tax_letter",
+          "required": false,
+          "options": [
+            {
+              "label": "Yes",
+              "value": "yes"
+            },
+            {
+              "label": "No",
+              "value": "no"
+            }
+          ],
+          "logic": {
+            "field_id": "area",
+            "op": "contains",
+            "value": "tax"
+          },
+          "position": 9
+        },
+        {
+          "id": "area_note",
+          "type": "paragraph",
+          "label": "These questions change with the area you pick.",
+          "text": "These questions change with the area you pick.",
+          "required": false,
+          "position": 10
+        },
+        {
+          "id": "step_matter",
+          "type": "heading",
+          "label": "Other people and your matter",
+          "text": "Other people and your matter",
+          "required": false,
+          "position": 11
+        },
+        {
+          "id": "other_parties",
+          "type": "textarea",
+          "label": "Other people or organisations involved",
+          "name": "other_parties",
+          "required": false,
+          "help_text": "We check these names before we speak, so we never act for both sides.",
+          "position": 12
+        },
+        {
+          "id": "summary",
+          "type": "textarea",
+          "label": "What is this about?",
+          "name": "summary",
+          "required": true,
+          "validation": {
+            "max_length": 1500
+          },
+          "help_text": "Please leave out anything confidential for now.",
+          "position": 13
+        },
+        {
+          "id": "notice",
+          "type": "paragraph",
+          "label": "Sending this form does not start a client relationship.",
+          "text": "Sending this form does not start a client relationship.",
+          "required": false,
+          "position": 14
+        },
+        {
+          "id": "heard",
+          "type": "select",
+          "label": "How did you hear about us?",
+          "name": "heard",
+          "required": false,
+          "options": [
+            {
+              "label": "Search",
+              "value": "search"
+            },
+            {
+              "label": "Recommendation",
+              "value": "recommendation"
+            },
+            {
+              "label": "Social media",
+              "value": "social"
+            },
+            {
+              "label": "Event",
+              "value": "event"
+            },
+            {
+              "label": "Other",
+              "value": "other"
+            }
+          ],
+          "position": 15
+        },
+        {
+          "id": "consent",
+          "type": "consent",
+          "label": "You may use these details to reply to my enquiry. We keep them for 90 days.",
+          "name": "consent",
+          "required": true,
+          "link": "/privacy",
+          "position": 16
+        }
+      ]
+    },
+    {
+      "slug": "newsletter",
+      "name": "Newsletter",
+      "fields": [
+        {
+          "id": "email",
+          "type": "email",
+          "label": "Email",
+          "name": "email",
+          "required": true,
+          "position": 0
+        },
+        {
+          "id": "consent",
+          "type": "consent",
+          "label": "Send me the newsletter. I can unsubscribe at any time",
+          "name": "consent",
+          "required": true,
+          "link": "/privacy",
+          "position": 1
+        }
+      ],
+      "settings": {
+        "submit_button_text": "Subscribe",
+        "success_message": "Thanks, you are on the list.",
+        "enable_captcha": false,
+        "confirmation_email": false,
+        "store_submissions": true,
+        "retention_days": 365,
+        "no_ip": true,
+        "success_redirect_url": "/thanks"
+      }
+    }
+  ],
+  "person_schema": {
+    "settings": {
+      "url_pattern": "/people/{slug}"
+    },
+    "schema": {
+      "properties": {
+        "qualifications": {
+          "type": "string",
+          "title": "Qualifications and admissions"
+        },
+        "education": {
+          "type": "string",
+          "title": "Education"
+        },
+        "languages": {
+          "type": "string",
+          "title": "Languages"
+        },
+        "office": {
+          "type": "string",
+          "title": "Office"
+        },
+        "practice_areas": {
+          "type": "array",
+          "title": "Practice areas",
+          "items": {
+            "type": "string"
+          }
+        },
+        "booking_link": {
+          "type": "string",
+          "title": "Booking link"
+        }
+      },
+      "x-hm-order": [
+        "qualifications",
+        "education",
+        "languages",
+        "office",
+        "practice_areas",
+        "booking_link"
+      ]
+    }
+  },
+  "people": [
+    {
+      "name": "Anna Calder",
+      "slug": "anna-calder",
+      "job_title": "Partner, head of family",
+      "on_team": true,
+      "photo": "{{media:portrait-anna-calder.png}}",
+      "short_bio": "Leads the family team in Leeds. Settlements, arrangements for children and consent orders.",
+      "bio": "<p>Anna leads the family team and has worked with separating couples for most of her career. She is known for plain explanations and for keeping the temperature down when talks get difficult.</p><p>She prefers agreement to argument where it is safe to reach one, and will say early if it is not.</p>",
+      "expertise": [
+        "Financial settlements",
+        "Arrangements for children",
+        "Consent orders"
+      ],
+      "qualifications": "Solicitor, admitted [year]; [family law accreditation]",
+      "education": "[University], law degree",
+      "languages": "English, French",
+      "office": "Leeds",
+      "practice_areas": [
+        "Separation and divorce"
+      ],
+      "booking_link": "https://cal.com/calderwren-example/anna-calder"
+    },
+    {
+      "name": "Joel Mensah",
+      "slug": "joel-mensah",
+      "job_title": "Associate, family and mediation",
+      "on_team": true,
+      "photo": "{{media:portrait-joel-mensah.png}}",
+      "short_bio": "Works with Anna on separations and trains as a mediator. Practical, calm and quick to reply.",
+      "bio": "<p>Joel joined the family team after several years in a high-street practice. He splits his time between the Leeds and Harrogate offices.</p><p>He helps clients prepare for mediation and turns what they agree into a consent order.</p>",
+      "expertise": [
+        "Mediation",
+        "Disclosure",
+        "Consent orders"
+      ],
+      "qualifications": "Solicitor, admitted [year]; [mediation qualification]",
+      "education": "[University], law degree",
+      "languages": "English, Twi",
+      "office": "Leeds, Harrogate",
+      "practice_areas": [
+        "Separation and divorce"
+      ],
+      "booking_link": "https://cal.com/calderwren-example/joel-mensah"
+    },
+    {
+      "name": "Priya Wren",
+      "slug": "priya-wren",
+      "job_title": "Partner, private client tax",
+      "on_team": true,
+      "photo": "{{media:portrait-priya-wren.png}}",
+      "short_bio": "Leads private client work and tax from Harrogate: wills, estates and the accounts of small businesses.",
+      "bio": "<p>Priya founded the firm's tax practice and now leads its private client work. Families bring her wills, lasting powers and estates; owners bring her the accounts and the tax that follow from them.</p><p>She likes to explain the numbers once, clearly, so that clients can make their own decisions.</p>",
+      "expertise": [
+        "Wills and lasting powers",
+        "Estate administration",
+        "Small business tax"
+      ],
+      "qualifications": "Solicitor, admitted [year]; [tax qualification]",
+      "education": "[University], accounting and law",
+      "languages": "English, Hindi",
+      "office": "Harrogate",
+      "practice_areas": [
+        "Wills and lasting powers",
+        "Probate and estates",
+        "Business tax and accounts"
+      ],
+      "booking_link": "https://cal.com/calderwren-example/priya-wren"
+    },
+    {
+      "name": "Tom Hale",
+      "slug": "tom-hale",
+      "job_title": "Associate, property",
+      "on_team": true,
+      "photo": "{{media:portrait-tom-hale.png}}",
+      "short_bio": "Handles purchases, sales and remortgages in Leeds, with a habit of ringing before the deadline, not after.",
+      "bio": "<p>Tom acts for buyers and sellers of homes, and for landlords with a small portfolio. He keeps clients informed at each stage so that nobody has to chase.</p><p>Outside work he coaches a youth football team.</p>",
+      "expertise": [
+        "Residential purchases",
+        "Sales",
+        "Leasehold"
+      ],
+      "qualifications": "Solicitor, admitted [year]",
+      "education": "[University], law degree",
+      "languages": "English",
+      "office": "Leeds",
+      "practice_areas": [
+        "Buying and selling property"
+      ],
+      "booking_link": "https://cal.com/calderwren-example/tom-hale"
+    },
+    {
+      "name": "Mei Ito",
+      "slug": "mei-ito",
+      "job_title": "Tax manager",
+      "on_team": true,
+      "photo": "{{media:portrait-mei-ito.png}}",
+      "short_bio": "Prepares personal tax returns and helps with small business accounts from the Harrogate office.",
+      "bio": "<p>Mei manages the tax team's returns and accounts work. She is the person most clients speak to in January, and she makes the process a good deal less painful than it sounds.</p><p>She also runs the firm's short guides to record keeping.</p>",
+      "expertise": [
+        "Self assessment",
+        "Bookkeeping review",
+        "Small business accounts"
+      ],
+      "qualifications": "[Tax qualification], [professional body membership]",
+      "education": "[University], mathematics",
+      "languages": "English, Japanese",
+      "office": "Harrogate",
+      "practice_areas": [
+        "Personal tax returns",
+        "Business tax and accounts"
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "slug": "home",
+      "name": "Home",
+      "sections": [
+        {
+          "id": "hero-1",
+          "type": "hero",
+          "content": {
+            "eyebrow": "Calder & Wren",
+            "headline": "Family, wills, property and tax advice from two Yorkshire offices",
+            "subheadline": "<p>We are solicitors and tax advisers in Leeds and Harrogate. We explain your options in plain words, agree the fee first and keep you told at every step.</p>",
+            "primaryCta": "Book a consultation",
+            "ctaUrl": "/consultation",
+            "secondaryCta": "See our services",
+            "secondaryCtaUrl": "/services"
+          }
+        },
+        {
+          "id": "entry_list-2",
+          "type": "entry_list",
+          "content": {
+            "heading": "How we can help",
+            "schema": "service",
+            "order": "menu_order",
+            "limit": 6,
+            "display": "cards",
+            "showImage": false,
+            "showExcerpt": true,
+            "moreLabel": "All services",
+            "moreUrl": "/services",
+            "emptyText": "No services yet."
+          }
+        },
+        {
+          "id": "entry_list-3",
+          "type": "entry_list",
+          "content": {
+            "heading": "Our people",
+            "schema": "person",
+            "filterAttr": "on_team",
+            "filterValue": "true",
+            "order": "title",
+            "limit": 4,
+            "display": "cards",
+            "showImage": true,
+            "showExcerpt": true,
+            "moreLabel": "Meet the team",
+            "moreUrl": "/people",
+            "emptyText": "No people yet."
+          }
+        },
+        {
+          "id": "process_steps-4",
+          "type": "process_steps",
+          "content": {
+            "heading": "How it works",
+            "steps": [
+              {
+                "number": "1",
+                "title": "Tell us what you need",
+                "description": "Answer a few questions about your matter. It takes about five minutes."
+              },
+              {
+                "number": "2",
+                "title": "Pick a time",
+                "description": "Choose a slot with the person who will lead your matter."
+              },
+              {
+                "number": "3",
+                "title": "We confirm scope and fee",
+                "description": "We agree what we will do and what it costs before any work starts."
+              }
+            ]
+          }
+        },
+        {
+          "id": "reviews-5",
+          "type": "reviews",
+          "content": {}
+        },
+        {
+          "id": "entry_list-6",
+          "type": "entry_list",
+          "content": {
+            "heading": "Latest insights",
+            "schema": "post",
+            "order": "newest",
+            "limit": 3,
+            "display": "cards",
+            "showImage": true,
+            "showExcerpt": true,
+            "showDate": true,
+            "moreLabel": "All insights",
+            "moreUrl": "/insights",
+            "emptyText": "No articles yet."
+          }
+        },
+        {
+          "id": "cta-7",
+          "type": "cta",
+          "content": {
+            "headline": "Talk to us",
+            "subheadline": "<p>Tell us about your matter and choose a time. We reply within [one working day].</p>",
+            "buttonText": "Book a consultation",
+            "buttonUrl": "/consultation"
+          }
+        }
+      ],
+      "home": true
+    },
+    {
+      "slug": "consultation",
+      "name": "Book a consultation",
+      "sections": [
+        {
+          "id": "content-1",
+          "type": "content",
+          "content": {
+            "body": "<p>The questions take about five minutes, then you choose a time. Please leave out anything confidential for now: [we will ask for details at the meeting].</p>",
+            "headline": "Book a consultation"
+          }
+        },
+        {
+          "id": "contact_form-2",
+          "type": "contact_form",
+          "content": {
+            "form_slug": "consultation",
+            "heading": "Tell us about your matter",
+            "variant": "centered"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "book",
+      "name": "Book",
+      "sections": [
+        {
+          "id": "content-1",
+          "type": "content",
+          "content": {
+            "body": "<p>Pick a time below, or we will contact you within [one working day].</p>",
+            "headline": "Thanks. We have your answers."
+          }
+        },
+        {
+          "id": "appointments-2",
+          "type": "appointments",
+          "content": {}
+        },
+        {
+          "id": "content-3",
+          "type": "content",
+          "content": {
+            "body": "<p>Any fee is paid through the scheduler's own checkout: [fee note].</p>"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "people",
+      "name": "People",
+      "sections": [
+        {
+          "id": "content-1",
+          "type": "content",
+          "content": {
+            "body": "<p>Five lawyers and advisers across two offices, working in small teams so that you know who is dealing with your matter. Each profile lists qualifications, languages and a link to book.</p>",
+            "headline": "Our people"
+          }
+        },
+        {
+          "id": "entry_list-2",
+          "type": "entry_list",
+          "content": {
+            "schema": "person",
+            "filterAttr": "on_team",
+            "filterValue": "true",
+            "order": "title",
+            "limit": 24,
+            "display": "cards",
+            "showImage": true,
+            "showExcerpt": true,
+            "emptyText": "No people yet."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "insights",
+      "name": "Insights",
+      "sections": [
+        {
+          "id": "content-1",
+          "type": "content",
+          "content": {
+            "body": "<p>Short, practical notes from our team on family, wills and probate, property and tax. They are general information, not advice on your own case.</p>",
+            "headline": "Insights"
+          }
+        },
+        {
+          "id": "entry_list-2",
+          "type": "entry_list",
+          "content": {
+            "schema": "post",
+            "order": "newest",
+            "limit": 12,
+            "display": "cards",
+            "showImage": true,
+            "showExcerpt": true,
+            "showDate": true,
+            "moreLabel": "All insights",
+            "moreUrl": "/blog",
+            "emptyText": "No articles yet."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "about",
+      "name": "About",
+      "sections": [
+        {
+          "id": "content-1",
+          "type": "content",
+          "content": {
+            "body": "<p>Calder &amp; Wren is a small practice with offices in Leeds and Harrogate. We started with family law and added tax and private client work because the same clients kept asking for all three.</p><p>We agree fees up front, write in plain words and answer the phone. [Add the firm's history, values and any community work here.]</p>",
+            "headline": "About us"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "fees",
+      "name": "Fees",
+      "sections": [
+        {
+          "id": "content-1",
+          "type": "content",
+          "content": {
+            "body": "<p>We agree the fee before work starts. Most matters are fixed fee; some are charged by the hour with an estimate. The amounts below are shown as [amount] until the firm sets them.</p><table><thead><tr><th>Service</th><th>From</th><th>What is included</th></tr></thead><tbody><tr><td>Separation and divorce</td><td>[amount]</td><td>[What is included]</td></tr><tr><td>Wills and lasting powers</td><td>[amount]</td><td>[What is included]</td></tr><tr><td>Probate and estates</td><td>[amount]</td><td>[What is included]</td></tr><tr><td>Buying and selling property</td><td>[amount]</td><td>[What is included]</td></tr><tr><td>Personal tax returns</td><td>[amount]</td><td>[What is included]</td></tr><tr><td>Business tax and accounts</td><td>[amount]</td><td>[What is included]</td></tr></tbody></table><p>[VAT and disbursements note.]</p>",
+            "headline": "Fees"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "thanks",
+      "name": "Thanks",
+      "sections": [
+        {
+          "id": "content-1",
+          "type": "content",
+          "content": {
+            "body": "<p>We have your message. [Say what happens next and when to expect a reply.]</p>",
+            "headline": "Thank you"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "contact",
+      "name": "Contact",
+      "sections": [
+        {
+          "id": "contact_info-1",
+          "type": "contact_info",
+          "content": {
+            "heading": "Find us",
+            "email": "hello@calderwren.example",
+            "phone": "0113 496 0750",
+            "address": "Leeds: 7 Wren Court, Leeds LS1 0CW. Harrogate: 2 Station Mews, Harrogate HG1 0ZZ, 01632 960418."
+          }
+        },
+        {
+          "id": "cta-2",
+          "type": "cta",
+          "content": {
+            "headline": "Prefer to book?",
+            "subheadline": "<p>Tell us about your matter and choose a time.</p>",
+            "buttonText": "Book a consultation",
+            "buttonUrl": "/consultation"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "client-login",
+      "name": "Client login",
+      "sections": [
+        {
+          "id": "content-1",
+          "type": "content",
+          "content": {
+            "body": "<p>[Link to the client portal and a note on who can use it.]</p>",
+            "headline": "Client login"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "legal-notice",
+      "name": "Legal notice",
+      "sections": [
+        {
+          "id": "content-1",
+          "type": "content",
+          "content": {
+            "body": "<p>[Firm name, regulator and number, registered office.]</p>",
+            "headline": "Legal notice"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "complaints",
+      "name": "Complaints",
+      "sections": [
+        {
+          "id": "content-1",
+          "type": "content",
+          "content": {
+            "body": "<p>[How to complain and who reviews it.]</p>",
+            "headline": "Complaints"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "privacy",
+      "name": "Privacy",
+      "sections": [
+        {
+          "id": "content-1",
+          "type": "content",
+          "content": {
+            "body": "<p>[Who we are, what we collect, why. Consultation requests are kept for 90 days, newsletter sign-ups for 1 year. We do not store IP addresses from these forms.]</p>",
+            "headline": "Privacy"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "cookies",
+      "name": "Cookies",
+      "sections": [
+        {
+          "id": "content-1",
+          "type": "content",
+          "content": {
+            "body": "<p>[Which cookies the site sets and why.]</p>",
+            "headline": "Cookies"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "accessibility",
+      "name": "Accessibility",
+      "sections": [
+        {
+          "id": "content-1",
+          "type": "content",
+          "content": {
+            "body": "<p>[Accessibility statement and how to report a problem.]</p>",
+            "headline": "Accessibility"
+          }
+        }
+      ]
+    }
+  ],
+  "posts": [
+    {
+      "name": "What a consent order does and does not cover",
+      "slug": "what-a-consent-order-covers",
+      "category": "Family",
+      "category_slug": "family",
+      "days_ago": 6,
+      "byline": "anna-calder",
+      "excerpt": "A consent order makes a financial agreement binding. Here is what it settles, and what it leaves open.",
+      "featured_image": "{{media:insight-family.png}}",
+      "content": "<p>When a couple agrees how to divide their money, the agreement is not binding until a court approves it as a consent order. Without one, either side may be able to bring a claim later, even years after the divorce.</p><p>An order can cover the home, savings, pensions and ongoing payments. It does not usually cover arrangements for children in the same way, because those are decided around the child's needs at the time.</p><p>The court looks at whether the terms are fair on the information provided, so full and honest disclosure matters. The court fee is [amount], and our own fee is set out on the fees page.</p><p>If you have reached an agreement, tell us before you sign anything. A short review can save a great deal of trouble later.</p>"
+    },
+    {
+      "name": "Mediation before court: what the first meeting looks like",
+      "slug": "mediation-before-court",
+      "category": "Family",
+      "category_slug": "family",
+      "days_ago": 20,
+      "byline": "joel-mensah",
+      "excerpt": "Mediation is often faster and calmer than court. This is what happens when you go to the first meeting.",
+      "featured_image": "{{media:insight-family.png}}",
+      "content": "<p>Many separating couples are asked to attend a mediation information meeting before applying to court. It is not an argument and nobody is forced to agree to anything.</p><p>The mediator explains the process, asks what matters most to each of you and checks whether mediation is suitable. If there are concerns about safety, other routes are available.</p><p>Most people find the first meeting less daunting than expected. It helps to bring a list of questions and a rough idea of your income and outgoings.</p><p>We can prepare you for mediation and review any agreement before you sign: ask us about [fixed fee].</p>"
+    },
+    {
+      "name": "Sorting out arrangements for children after separation",
+      "slug": "arrangements-for-children",
+      "category": "Family",
+      "category_slug": "family",
+      "days_ago": 41,
+      "byline": "anna-calder",
+      "excerpt": "Agreeing where children live and how time is shared, and when it helps to write the plan down.",
+      "featured_image": "{{media:insight-family.png}}",
+      "content": "<p>Parents who separate usually agree arrangements for the children between themselves, and that is often the best result. A written plan can still help, especially when routines change.</p><p>A good plan covers school days, holidays, handovers and how you will talk about changes. It should be realistic for both homes and flexible as the children grow.</p><p>If you cannot agree, mediation can help before anyone considers going to court. The court puts the children's welfare first.</p><p>Our family team can help you draft a parenting plan and explain what the court may expect.</p>"
+    },
+    {
+      "name": "Leasehold or freehold: questions to ask before you buy",
+      "slug": "leasehold-or-freehold",
+      "category": "Property",
+      "category_slug": "property",
+      "days_ago": 12,
+      "byline": "tom-hale",
+      "excerpt": "The difference matters for cost and control. These are the first questions we ask about a flat.",
+      "featured_image": "{{media:insight-property.png}}",
+      "content": "<p>Freehold means you own the building and the land. Leasehold means you own the right to live in a property for a fixed term, and someone else owns the building.</p><p>For a leasehold home, ask how long the lease has left, what the ground rent is, what the service charge covers and who manages the building. A short lease can be costly to extend.</p><p>Ask also about planned works and any dispute between the owners and the management company. We check these in the paperwork before you commit.</p><p>Typical costs, such as the lease extension premium, depend on the lease: ask us for an estimate of [amount] for your case.</p>"
+    },
+    {
+      "name": "What happens between offer accepted and completion",
+      "slug": "offer-accepted-to-completion",
+      "category": "Property",
+      "category_slug": "property",
+      "days_ago": 58,
+      "byline": "tom-hale",
+      "excerpt": "A plain guide to the weeks after your offer is accepted, and where delays usually begin.",
+      "featured_image": "{{media:insight-property.png}}",
+      "content": "<p>Once an offer is accepted, the work moves to the solicitors. We receive the contract pack, check the title and order searches, and raise questions with the seller's side.</p><p>Delays are most often caused by missing documents, slow mortgage valuations and chains with several parties. We will tell you early when something looks stuck.</p><p>Exchange is when the contract becomes binding and a completion date is set. Before then, either side can still withdraw, so do not commit to moving costs too soon.</p><p>On completion we send the funds, register your ownership and release the keys to you.</p>"
+    },
+    {
+      "name": "Self assessment: a short checklist before you file",
+      "slug": "self-assessment-checklist",
+      "category": "Tax",
+      "category_slug": "tax",
+      "days_ago": 9,
+      "byline": "mei-ito",
+      "excerpt": "Gather these papers first and the return is quicker, cheaper and less stressful.",
+      "featured_image": "{{media:insight-tax.png}}",
+      "content": "<p>Start with your tax reference and your online account details, then collect all income records from the year: pay, self-employment, rent, interest and dividends.</p><p>Keep receipts for business expenses and note the dates and amounts of any sales of property or shares. Gains can be taxed even when no money seems to have changed hands.</p><p>File early if you can. Penalties and interest apply when returns or payments are late, at rates of [rate].</p><p>If you are unsure whether you need to file, ask us. A short call will usually settle it.</p>"
+    },
+    {
+      "name": "Paying yourself from a small company: salary or dividends?",
+      "slug": "salary-or-dividends",
+      "category": "Tax",
+      "category_slug": "tax",
+      "days_ago": 75,
+      "byline": "priya-wren",
+      "excerpt": "Owners of small companies usually mix pay and dividends. A few questions help to find the right balance.",
+      "featured_image": "{{media:insight-tax.png}}",
+      "content": "<p>Directors who own their company can be paid by salary, by dividends or both. Each is taxed differently and has different effects on your pension and benefits.</p><p>The right mix depends on how much profit the company makes, what you need to live on and whether you have other income. There is no single answer.</p><p>Dividends can only be paid from profits and must be properly recorded. Salary has to go through payroll. Both need to follow the thresholds that apply: [amount].</p><p>We review the company's figures and your personal position, then suggest a plan you can follow all year.</p>"
+    },
+    {
+      "name": "Executors: what to do in the first month",
+      "slug": "executors-first-month",
+      "category": "Wills and probate",
+      "category_slug": "wills-and-probate",
+      "days_ago": 105,
+      "byline": "priya-wren",
+      "excerpt": "If you have been named as an executor, these are the first practical steps to take.",
+      "featured_image": "{{media:insight-wills.png}}",
+      "content": "<p>Start with the will. Check who is named, find the original and keep it safe. Register the death and ask for several copies of the certificate.</p><p>Make a list of the assets and debts and notify the banks. Do not distribute anything yet, and keep records of every payment you make from the estate.</p><p>Check whether the estate owes tax and whether a grant of probate is needed. The rules depend on the size and type of estate: [thresholds].</p><p>You can ask us to take on any part of this. A first meeting is a good way to learn what is required.</p>"
+    }
+  ],
+  "entries": {
+    "service": [
+      {
+        "name": "Separation and divorce",
+        "slug": "separation-and-divorce",
+        "excerpt": "Agreeing a fair settlement and arrangements for children, without a court fight where that is safe.",
+        "content": "<p>Ending a marriage or civil partnership is hard enough without the paperwork. We explain what the law expects, what is usual and what is open to negotiation, then help you reach terms you can live with.</p><p>Most of our clients settle through discussion or mediation. If that is not possible, we prepare your case and tell you plainly what it is likely to involve.</p>",
+        "attributes": {
+          "summary": "For couples ending a marriage or civil partnership who want a fair settlement without a court fight.",
+          "deliverables": [
+            "Written advice on your position",
+            "Financial disclosure checked and summarised",
+            "Negotiation or mediation support",
+            "Draft consent order for the court"
+          ],
+          "timeline": "Usually 3 to 6 months",
+          "from_price": "From [amount]",
+          "situations": [
+            "You are agreeing terms with your former partner",
+            "You need arrangements for children set down in writing",
+            "You own a home or a business together",
+            "You want to understand your position before you decide"
+          ],
+          "process": [
+            {
+              "step": "45-minute consultation",
+              "text": "We hear the facts, explain the options and agree what you want from the process."
+            },
+            {
+              "step": "Disclosure, 6-10 weeks",
+              "text": "Both sides share their finances. We check the figures and tell you what they mean."
+            },
+            {
+              "step": "Negotiation or mediation",
+              "text": "We help you reach terms, in meetings or by letter, whichever suits the case."
+            },
+            {
+              "step": "Consent order",
+              "text": "We draft the order, both sides sign and the court approves it."
+            }
+          ],
+          "fee_basis": "Fixed fee for an agreed consent order",
+          "what_to_bring": [
+            "Photo ID and proof of address",
+            "Recent statements for bank, savings and pensions",
+            "Mortgage statement and property details",
+            "Latest payslips or business accounts"
+          ],
+          "faq": [
+            {
+              "q": "Do we have to go to court?",
+              "a": "Not always. Many couples settle by agreement, and the court is then asked only to approve the order. We will tell you early if a hearing looks likely."
+            },
+            {
+              "q": "Can we use one solicitor?",
+              "a": "No. Each of you needs your own adviser, although you may share a mediator."
+            }
+          ],
+          "lead": "anna-calder"
+        }
+      },
+      {
+        "name": "Wills and lasting powers",
+        "slug": "wills-and-lasting-powers",
+        "excerpt": "Wills, lasting powers of attorney and the planning that goes with them, explained plainly.",
+        "content": "<p>A will says who gets what and who is in charge. A lasting power of attorney says who can act for you if you cannot. Both are simple documents when they are drafted well, and costly to fix when they are not.</p><p>We ask about your family, your home and your wishes, then draft documents to match.</p>",
+        "attributes": {
+          "summary": "For people who want their wishes written down properly and someone they trust ready to act for them.",
+          "deliverables": [
+            "A will drafted to your wishes",
+            "Lasting powers of attorney for property and health",
+            "Guidance on signing and witnessing",
+            "Safe storage on request"
+          ],
+          "timeline": "2 to 4 weeks",
+          "from_price": "From [amount]",
+          "situations": [
+            "You have bought a home or had a child",
+            "You have remarried or separated",
+            "You want someone to manage your affairs if you cannot",
+            "Your will is more than ten years old"
+          ],
+          "process": [
+            {
+              "step": "30-minute consultation",
+              "text": "We ask about your family and assets and explain the choices."
+            },
+            {
+              "step": "Draft documents",
+              "text": "You receive drafts in plain English to read at home."
+            },
+            {
+              "step": "Signing",
+              "text": "We arrange signing and witnessing, then store the originals if you wish."
+            }
+          ],
+          "fee_basis": "Fixed fee per document",
+          "what_to_bring": [
+            "Photo ID and proof of address",
+            "Names and dates of birth of your family",
+            "A list of your main assets",
+            "Names of the people you would like to appoint"
+          ],
+          "faq": [
+            {
+              "q": "Can I change my will later?",
+              "a": "Yes. A will can be replaced at any time while you have capacity, and we recommend a review after any major change in your life."
+            },
+            {
+              "q": "When is a lasting power used?",
+              "a": "Only when it is registered and you cannot decide for yourself, unless you choose to let it be used sooner."
+            }
+          ],
+          "lead": "priya-wren"
+        }
+      },
+      {
+        "name": "Probate and estates",
+        "slug": "probate-and-estates",
+        "excerpt": "Practical help for executors and families dealing with an estate after a death.",
+        "content": "<p>Dealing with an estate while grieving is a lot to ask. We take on as much of the paperwork as you wish, from the application to the final accounts, and keep you told at each stage.</p><p>We also advise executors who want to do the work themselves but need a second pair of eyes.</p>",
+        "attributes": {
+          "summary": "For executors and families who want help with the legal and tax steps after someone has died.",
+          "deliverables": [
+            "Application for the grant of probate",
+            "Valuation of assets and settlement of debts",
+            "Estate tax return where one is due",
+            "Estate accounts and distribution"
+          ],
+          "timeline": "6 to 12 months",
+          "from_price": "From [amount]",
+          "situations": [
+            "You have been named as an executor",
+            "There is no will and you need to know who can act",
+            "The estate includes a property or a business",
+            "You want advice on tax owed by the estate"
+          ],
+          "process": [
+            {
+              "step": "Initial meeting",
+              "text": "We review the will, the assets and what has to be done first."
+            },
+            {
+              "step": "Grant of probate",
+              "text": "We prepare the application and send it to the court on your behalf."
+            },
+            {
+              "step": "Collecting and paying",
+              "text": "We collect the assets, settle debts and deal with any tax."
+            },
+            {
+              "step": "Final accounts",
+              "text": "We prepare accounts and distribute the estate as the will directs."
+            }
+          ],
+          "fee_basis": "Hourly rate, with an estimate up front",
+          "what_to_bring": [
+            "The original will, if there is one",
+            "The death certificate",
+            "Details of bank accounts, property and investments",
+            "Recent bills and any debts you know of"
+          ],
+          "faq": [
+            {
+              "q": "How long does it take?",
+              "a": "Simple estates can be settled within months. Estates with property to sell or tax to settle take longer, and we will give you a realistic timeline at the start."
+            },
+            {
+              "q": "Do I have to use a solicitor?",
+              "a": "No, but many executors want help with the application, the tax and the personal liability that the role carries."
+            }
+          ],
+          "lead": "priya-wren"
+        }
+      },
+      {
+        "name": "Buying and selling property",
+        "slug": "buying-and-selling-property",
+        "excerpt": "Conveyancing for homes: clear updates, early warnings and a named contact throughout.",
+        "content": "<p>Buying or selling a home involves a long chain of small steps. We handle the legal ones, explain each document and tell you what is holding things up before you have to ask.</p><p>We act for buyers, sellers and those remortgaging, and we work with lenders' requirements as well as yours.</p>",
+        "attributes": {
+          "summary": "For people buying, selling or remortgaging a home who want steady updates and no surprises.",
+          "deliverables": [
+            "Contract and title checks",
+            "Searches and enquiries",
+            "Mortgage and funds handling",
+            "Registration and completion"
+          ],
+          "timeline": "8 to 14 weeks",
+          "from_price": "From [amount]",
+          "situations": [
+            "You are buying or selling a home",
+            "You are buying a leasehold flat",
+            "You are transferring a property between family members",
+            "You are remortgaging"
+          ],
+          "process": [
+            {
+              "step": "Instruction",
+              "text": "You send us the sale details and we confirm the fee and who will act for you."
+            },
+            {
+              "step": "Checks and searches",
+              "text": "We review the title and contract and order the searches."
+            },
+            {
+              "step": "Exchange",
+              "text": "You sign, funds are in place and we agree a completion date."
+            },
+            {
+              "step": "Completion",
+              "text": "We move the funds, register the change and send you the paperwork."
+            }
+          ],
+          "fee_basis": "Fixed fee plus disbursements",
+          "what_to_bring": [
+            "Photo ID and proof of address",
+            "Proof of where the deposit comes from",
+            "Mortgage offer, if you have one",
+            "Details of your estate agent and seller or buyer"
+          ],
+          "faq": [
+            {
+              "q": "What are disbursements?",
+              "a": "They are costs we pay on your behalf, such as searches and registration fees. We list them in your estimate."
+            },
+            {
+              "q": "Can you act if I am buying with a mortgage?",
+              "a": "Yes. We act for you and, where the lender requires it, for the lender too."
+            }
+          ],
+          "lead": "tom-hale"
+        }
+      },
+      {
+        "name": "Personal tax returns",
+        "slug": "personal-tax-returns",
+        "excerpt": "Self assessment returns prepared accurately and on time, with plain explanations of what you owe.",
+        "content": "<p>If you have income that is not taxed at source, a return has to be filed each year. We collect what we need, prepare the return and tell you what is due and when.</p><p>We also help when income changes, such as after a sale of property or shares or a move abroad.</p>",
+        "attributes": {
+          "summary": "For people who must file a self assessment return and want it prepared correctly and on time.",
+          "deliverables": [
+            "Self assessment return prepared and filed",
+            "A summary of tax due and payment dates",
+            "Advice on allowable expenses and reliefs",
+            "Help with letters from the tax authority"
+          ],
+          "timeline": "1 to 3 weeks",
+          "from_price": "From [amount]",
+          "situations": [
+            "You are self-employed or a landlord",
+            "You have income from overseas",
+            "You sold a property or investments",
+            "You received a letter asking for a return"
+          ],
+          "process": [
+            {
+              "step": "Collect your records",
+              "text": "You send us income, expenses and any tax paperwork through a secure upload."
+            },
+            {
+              "step": "Prepare the return",
+              "text": "We complete the return and send you a summary to approve."
+            },
+            {
+              "step": "File and plan",
+              "text": "We file it and tell you what to pay, and when."
+            }
+          ],
+          "fee_basis": "Fixed fee per return",
+          "what_to_bring": [
+            "Your tax reference number",
+            "Records of income and expenses",
+            "Bank and savings interest certificates",
+            "Details of any gains or foreign income"
+          ],
+          "faq": [
+            {
+              "q": "When is the deadline?",
+              "a": "The dates are set each year by the tax authority. We tell every client the dates that apply to them well in advance: [filing dates]."
+            },
+            {
+              "q": "What if I am late?",
+              "a": "Penalties can apply. Tell us as soon as you realise and we will help you file and deal with any penalty."
+            }
+          ],
+          "lead": "mei-ito"
+        }
+      },
+      {
+        "name": "Business tax and accounts",
+        "slug": "business-tax-and-accounts",
+        "excerpt": "Year-end accounts, tax returns and straightforward advice for owner-managed businesses.",
+        "content": "<p>Owners of small businesses usually want the same thing: accurate numbers, filed on time, with no unpleasant surprises. We prepare accounts and tax returns for sole traders, partnerships and companies.</p><p>We also review how you keep your records through the year, which is often where the savings are.</p>",
+        "attributes": {
+          "summary": "For owner-managed businesses that want year-end accounts and tax handled so they can run the business.",
+          "deliverables": [
+            "Annual accounts prepared and filed",
+            "Company or partnership tax return",
+            "Review of records and bookkeeping",
+            "Advice on pay, dividends and reliefs"
+          ],
+          "timeline": "2 to 6 weeks after year end",
+          "from_price": "From [amount]",
+          "situations": [
+            "You run a limited company or partnership",
+            "You want accounts prepared each year",
+            "You are planning to take on staff",
+            "You want to review how you pay yourself"
+          ],
+          "process": [
+            {
+              "step": "Introductory call",
+              "text": "We learn how the business runs and what you need from us."
+            },
+            {
+              "step": "Records review",
+              "text": "We check your books and ask for anything missing."
+            },
+            {
+              "step": "Accounts and return",
+              "text": "We prepare the accounts and tax return for your approval."
+            },
+            {
+              "step": "Filing and planning",
+              "text": "We file them and talk through what the numbers suggest for the year ahead."
+            }
+          ],
+          "fee_basis": "Monthly or annual fixed fee",
+          "what_to_bring": [
+            "Bank statements for the year",
+            "Sales and purchase records",
+            "Payroll summaries",
+            "Last year's accounts and tax return"
+          ],
+          "faq": [
+            {
+              "q": "Do you do bookkeeping?",
+              "a": "We review and tidy records, and can recommend software and bookkeepers if you want the work done through the year."
+            },
+            {
+              "q": "Can you take over from my current accountant?",
+              "a": "Yes. We write to them for the records we need and handle the handover."
+            }
+          ],
+          "lead": "priya-wren"
+        }
+      }
+    ]
+  },
+  "menus": {
+    "header": [
+      {
+        "label": "Services",
+        "url": "/services"
+      },
+      {
+        "label": "People",
+        "url": "/people"
+      },
+      {
+        "label": "Insights",
+        "url": "/insights"
+      },
+      {
+        "label": "Fees",
+        "url": "/fees"
+      },
+      {
+        "label": "About",
+        "url": "/about"
+      },
+      {
+        "label": "Client login",
+        "url": "/client-login"
+      },
+      {
+        "label": "Book a consultation",
+        "url": "/consultation"
+      }
+    ],
+    "footer": [
+      {
+        "label": "Contact",
+        "url": "/contact"
+      },
+      {
+        "label": "Fees",
+        "url": "/fees"
+      },
+      {
+        "label": "Complaints",
+        "url": "/complaints"
+      },
+      {
+        "label": "Legal notice",
+        "url": "/legal-notice"
+      },
+      {
+        "label": "Privacy",
+        "url": "/privacy"
+      },
+      {
+        "label": "Cookies",
+        "url": "/cookies"
+      },
+      {
+        "label": "Accessibility",
+        "url": "/accessibility"
+      }
+    ]
+  },
+  "theme_settings": {
+    "murasaki": {
+      "regulator_line": "Authorised and regulated by [regulator], no. [number]",
+      "header_cta_label": "Book a consultation",
+      "header_cta_url": "/consultation"
+    }
+  },
+  "screenshot": "/",
+  "shots": [
+    {
+      "name": "home",
+      "path": "/"
+    },
+    {
+      "name": "services",
+      "path": "/services"
+    },
+    {
+      "name": "service",
+      "path": "/services/separation-and-divorce"
+    },
+    {
+      "name": "people",
+      "path": "/people"
+    },
+    {
+      "name": "person",
+      "path": "/people/anna-calder"
+    },
+    {
+      "name": "person-no-booking",
+      "path": "/people/mei-ito"
+    },
+    {
+      "name": "insights",
+      "path": "/insights"
+    },
+    {
+      "name": "post",
+      "path": "/blog/what-a-consent-order-covers"
+    },
+    {
+      "name": "consultation",
+      "path": "/consultation"
+    },
+    {
+      "name": "book",
+      "path": "/book"
+    },
+    {
+      "name": "fees",
+      "path": "/fees"
+    },
+    {
+      "name": "not-found",
+      "path": "/nope",
+      "status": 404
+    }
+  ]
+}
