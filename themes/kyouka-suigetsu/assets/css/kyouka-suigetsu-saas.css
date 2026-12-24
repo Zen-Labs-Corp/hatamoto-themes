@@ -1,0 +1,39 @@
+/* Saas surfaces: feature, customer and changelog layouts. Each block is
+   self-contained so the conference kit can sit beside it in its own file. */
+
+.ks-eyebrow { display: inline-block; margin: 0 0 .75rem; padding: .2rem .65rem; border: 1px solid var(--ks-line); border-radius: 999px; background: var(--ks-surface); color: var(--ks-muted); font-size: .75rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+
+.ks-listing { padding-block: clamp(2.5rem, 6vw, 4.5rem) 0; }
+.ks-listing__head { max-inline-size: 44rem; margin-block-end: 2.5rem; }
+.ks-listing__head h1 { margin: 0 0 .75rem; font-size: clamp(2rem, 5vw, 3.25rem); line-height: 1.05; letter-spacing: -.03em; overflow-wrap: anywhere; }
+.ks-listing__lede { margin: 0; color: var(--ks-muted); font-size: 1.15rem; }
+
+/* ---- features: bento archive ---- */
+.ks-bento { display: grid; gap: var(--ks-gap); grid-template-columns: 1fr; }
+@media (min-width: 900px) { .ks-bento { grid-template-columns: repeat(3, 1fr); } .ks-bento__item--wide { grid-column: span 2; } }
+.ks-bento__item { display: flex; flex-direction: column; gap: .6rem; padding: 1.5rem; background: var(--ks-surface); border: 1px solid var(--ks-line); border-radius: var(--hm-radius-lg); }
+.ks-bento__icon { inline-size: 2.5rem; block-size: 2.5rem; object-fit: contain; }
+.ks-bento__title { margin: 0; font-size: 1.25rem; overflow-wrap: anywhere; }
+.ks-bento__title a { color: var(--hm-text); text-decoration: none; }
+.ks-bento__title a::after { content: ""; position: absolute; inset: 0; }
+.ks-bento__item { position: relative; }
+.ks-bento__item:hover { border-color: color-mix(in srgb, var(--hm-primary) 45%, var(--ks-line)); }
+.ks-bento__text { margin: 0; color: var(--ks-muted); }
+.ks-bento__shot { margin-block-start: auto; inline-size: 100%; aspect-ratio: 16 / 9; object-fit: cover; border: 1px solid var(--ks-line); border-radius: var(--hm-radius-md); }
+
+/* ---- features: single ---- */
+.ks-feature { padding-block: clamp(2.5rem, 6vw, 4.5rem) 0; display: grid; gap: clamp(2rem, 5vw, 3.5rem); }
+.ks-feature__head { display: grid; gap: 2rem; align-items: center; }
+@media (min-width: 1024px) { .ks-feature__head { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); } }
+.ks-feature h1 { margin: 0 0 1rem; font-size: clamp(2rem, 5vw, 3.25rem); line-height: 1.05; letter-spacing: -.03em; overflow-wrap: anywhere; }
+.ks-feature__lede { margin: 0; color: var(--ks-muted); font-size: 1.2rem; }
+.ks-shot { position: relative; padding-block-end: 1px; margin-block-end: 2.5rem; }
+.ks-shot img { display: block; inline-size: 100%; background: var(--ks-surface); border: 1px solid var(--ks-line); border-radius: var(--hm-radius-lg); box-shadow: 0 1.25rem 2.5rem -1.5rem color-mix(in srgb, var(--hm-text) 28%, transparent); -webkit-box-reflect: below 2px linear-gradient(to bottom, transparent 82%, color-mix(in srgb, var(--hm-text) 14%, transparent)); }
+.ks-feature__problem, .ks-feature__steps, .ks-feature__body { max-inline-size: 44rem; }
+.ks-feature__body .hm-page-body, .ks-feature__body .hm-entry { padding-inline: 0; margin-inline: 0; max-inline-size: none; }
+.ks-feature h2 { margin: 0 0 .75rem; font-size: 1.5rem; }
+.ks-feature__problem p { margin: 0; color: var(--ks-muted); font-size: 1.1rem; }
+.ks-steps { display: grid; gap: .75rem; margin: 0; padding: 0; list-style: none; counter-reset: ks-step; }
+.ks-steps li { position: relative; padding: .9rem 1rem .9rem 3.25rem; background: var(--ks-surface); border: 1px solid var(--ks-line); border-radius: var(--hm-radius-md); counter-increment: ks-step; }
+.ks-steps li::before { content: counter(ks-step); position: absolute; inset-inline-start: 1rem; inset-block-start: .9rem; display: grid; place-items: center; inline-size: 1.5rem; block-size: 1.5rem; border-radius: 50%; background: var(--hm-primary); color: var(--ks-on-primary); font-size: .8rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.ks-cta-band { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; padding: 1.5rem; background: var(--ks-surface); border: 1px solid var(--ks-line); border-radius: var(--hm-radius-lg); }
