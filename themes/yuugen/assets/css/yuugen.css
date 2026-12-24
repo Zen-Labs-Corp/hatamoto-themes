@@ -20,6 +20,8 @@
   --yg-card: var(--hm-bg);
   --yg-on-primary: #ffffff;
   --yg-ok: #1f7a4d;
+  --yg-control: #80868f;          /* form control borders: 3:1 on white and on --yg-surface */
+  --yg-danger: #b3261e;           /* error text and invalid borders */
   --yg-scrim: 8 12 18;            /* rgb triple of the hero scrim */
   /* the default theme's names, so its sections follow this palette */
   --hm-sumi: var(--hm-text);
@@ -29,6 +31,11 @@
   --hm-shiro: var(--yg-surface);
   --hm-kasumi: var(--yg-surface);
   --hm-shu: var(--hm-primary);
+  /* names the plugin widgets read (event-tickets, event-calendar) */
+  --hm-color-muted: var(--yg-muted);
+  --hm-color-border: var(--yg-control);
+  --hm-color-danger: var(--yg-danger);
+  --hm-color-focus: var(--hm-primary);
 
   /* ---- type ---- */
   --hm-font-mono: var(--hm-font); /* no monospace anywhere */
@@ -58,6 +65,8 @@
   --hm-primary: #7fb6dd;
   --yg-on-primary: #0e1013;
   --yg-ok: #6fcf9a;
+  --yg-control: #6b737d;
+  --yg-danger: #ff8f87;
   color-scheme: dark;
 }
 
@@ -77,6 +86,10 @@ h4 { font-size: var(--yg-s4); }
 
 [data-yg-density="compact"] { --yg-section: clamp(2.5rem, 6vw, 4.5rem); --yg-gap: clamp(12px, 2.2vw, 22px); }
 .hm-section { padding-block: var(--yg-section); }
+/* a section with nothing to show (no tours, no guides, no reviews yet) leaves no band;
+   the engine always prints the <section> wrapper, so hide it when it has no element inside */
+.hm-section:empty { display: none; }
+.hm-section:not(:has(> *)) { display: none; }
 
 /* ---- shell ---- */
 .yg-wrap { width: min(100% - 2 * var(--yg-gap), var(--hm-container)); margin-inline: auto; }
