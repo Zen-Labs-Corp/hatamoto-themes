@@ -1,0 +1,29 @@
+{{/* A service page: a back link to the archive, display title, the summary, a facts row (timeline, price), the deliverables, the body, then up to three related projects. Every part shows only when it has content. Block-built services render through page-body. */}}
+{{define "content"}}{{if and .Entity (not (and .Blocks (not .Body)))}}{{$e := .Entity}}{{$a := $e.Attributes}}{{$b := docBody .Body}}
+<article class="hm-container mu-article mu-service">
+<header class="mu-article__head">
+{{if gt (len .Breadcrumb) 2}}{{with index .Breadcrumb 1}}<p class="mu-article__kick"><a href="{{.URL}}"><span aria-hidden="true">&larr;</span> {{.Name}}</a></p>{{end}}{{end}}
+<h1 class="mu-article__title">{{$e.Title}}</h1>
+{{with $a.summary}}<p class="mu-article__lede">{{.}}</p>{{else}}{{with $e.Excerpt}}<p class="mu-article__lede">{{.}}</p>{{end}}{{end}}
+</header>
+{{if or $a.timeline $a.from_price}}<dl class="mu-service__facts">{{with $a.timeline}}<div><dt>Typical timeline</dt><dd>{{.}}</dd></div>{{end}}{{with $a.from_price}}<div><dt>Price</dt><dd>{{.}}</dd></div>{{end}}</dl>
+{{end}}<div class="mu-article__cols mu-article__cols--solo">
+<div class="mu-article__main">
+{{with $a.deliverables}}<section class="mu-service__deliverables" aria-labelledby="mu-deliverables"><h2 id="mu-deliverables">Deliverables</h2><ul>{{range .}}<li>{{.}}</li>{{end}}</ul></section>
+{{end}}{{if .Body}}<div class="hm-prose hm-entry mu-entry">{{$b.HTML}}</div>{{end}}
+{{range .Blocks}}{{template "section" .}}
+{{end}}{{$rel := query (dict "schema" "project" "attr" "services" "eq" $e.Slug "limit" 3)}}{{with $rel.Items}}<section class="mu-service__related" aria-labelledby="mu-service-related">
+<h2 id="mu-service-related">Related work</h2>
+<ol class="mu-work">{{range $i, $it := .}}<li class="mu-work__row">
+<span class="mu-work__no" aria-hidden="true">{{printf "%02d" (add $i 1)}}</span>
+<div class="mu-work__text"><h3 class="mu-work__title"><a href="{{$it.URL}}">{{$it.Title}}</a></h3>{{with $it.Excerpt}}<p class="mu-work__excerpt">{{.}}</p>{{end}}</div>
+<p class="mu-work__meta">{{with $it.Attrs.industry}}<span>{{.}}</span>{{end}}{{with $it.Attrs.year}}<span>{{printf "%.0f" .}}</span>{{end}}</p>
+<span class="mu-work__go" aria-hidden="true">&rarr;</span>
+</li>
+{{end}}</ol>
+</section>{{end}}
+{{template "mu-comments" .}}
+</div>
+</div>
+</article>
+{{else}}{{template "page-body" .}}{{end}}{{end}}
