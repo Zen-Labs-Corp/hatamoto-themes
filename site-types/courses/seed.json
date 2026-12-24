@@ -1,0 +1,569 @@
+{
+  "owner": {
+    "email": "office@example.com",
+    "name": "Elsa Brandt",
+    "password": "theme-dev-password"
+  },
+  "site": {
+    "name": "Northlight School",
+    "tagline": "Watercolour, taught slowly, online",
+    "colour": "#2f5d7c"
+  },
+  "media": [
+    {
+      "name": "hero.jpg",
+      "file": "media/hero.jpg"
+    },
+    {
+      "name": "course-watercolour.jpg",
+      "file": "media/course-watercolour.jpg"
+    },
+    {
+      "name": "course-children.jpg",
+      "file": "media/course-children.jpg"
+    },
+    {
+      "name": "studio.jpg",
+      "file": "media/studio.jpg"
+    },
+    {
+      "name": "palette.jpg",
+      "file": "media/palette.jpg"
+    },
+    {
+      "name": "brushes.jpg",
+      "file": "media/brushes.jpg"
+    },
+    {
+      "name": "wash.jpg",
+      "file": "media/wash.jpg"
+    },
+    {
+      "name": "paper.jpg",
+      "file": "media/paper.jpg"
+    },
+    {
+      "name": "sketchbook.jpg",
+      "file": "media/sketchbook.jpg"
+    }
+  ],
+  "schemas": [
+    {
+      "slug": "course",
+      "name": "Courses",
+      "like": "page",
+      "schema": {
+        "type": "object",
+        "title": "Course",
+        "description": "A course students can enrol in.",
+        "properties": {
+          "subtitle": {
+            "type": "string",
+            "title": "Subtitle",
+            "x-hm-field": "plaintext"
+          },
+          "level": {
+            "type": "string",
+            "title": "Level",
+            "enum": [
+              "Beginner",
+              "Intermediate",
+              "Advanced"
+            ]
+          },
+          "length_text": {
+            "type": "string",
+            "title": "Length",
+            "x-hm-field": "plaintext"
+          },
+          "outcomes": {
+            "type": "array",
+            "title": "What students learn",
+            "items": {
+              "type": "string"
+            },
+            "x-hm-field": "lines"
+          },
+          "audience": {
+            "type": "string",
+            "title": "Who it is for",
+            "x-hm-field": "plaintext"
+          },
+          "instructor": {
+            "type": "string",
+            "title": "Instructor",
+            "description": "Slug of a person entry.",
+            "x-hm-field": "plaintext"
+          },
+          "cover": {
+            "type": "string",
+            "title": "Cover",
+            "x-hm-field": "image"
+          },
+          "order": {
+            "type": "integer",
+            "title": "Order",
+            "minimum": 0
+          }
+        },
+        "x-hm-order": [
+          "subtitle",
+          "level",
+          "length_text",
+          "outcomes",
+          "audience",
+          "instructor",
+          "cover",
+          "order"
+        ]
+      },
+      "settings": {
+        "url_pattern": "/courses/{slug}",
+        "archive_path": "/courses",
+        "schema_org_type": "Course",
+        "author_from": "instructor",
+        "comments": {
+          "mode": "hidden"
+        }
+      }
+    },
+    {
+      "slug": "lesson",
+      "name": "Lessons",
+      "like": "post",
+      "schema": {
+        "type": "object",
+        "title": "Lesson",
+        "description": "One lesson of a course. Set the course as its parent.",
+        "properties": {
+          "content": {
+            "type": "string",
+            "title": "Content"
+          },
+          "module": {
+            "type": "string",
+            "title": "Module",
+            "x-hm-field": "plaintext"
+          },
+          "duration_minutes": {
+            "type": "integer",
+            "title": "Duration (minutes)",
+            "minimum": 1,
+            "maximum": 600
+          },
+          "preview": {
+            "type": "boolean",
+            "title": "Free preview",
+            "default": false
+          },
+          "summary": {
+            "type": "string",
+            "title": "Summary",
+            "x-hm-field": "plaintext"
+          }
+        },
+        "x-hm-order": [
+          "content",
+          "module",
+          "duration_minutes",
+          "preview",
+          "summary"
+        ]
+      },
+      "settings": {
+        "url_pattern": "/courses/{parent}/{slug}",
+        "editor": "post"
+      }
+    }
+  ],
+  "people": [
+    {
+      "name": "Mara Lindqvist",
+      "slug": "mara-lindqvist",
+      "job_title": "Watercolour teacher",
+      "short_bio": "Mara teaches watercolour to beginners and has painted landscapes for twenty years.",
+      "bio": "<p>Mara teaches watercolour to beginners and has painted landscapes for twenty years. She believes most first paintings go wrong because of too much water, and fixes that in lesson two.</p>",
+      "on_team": true
+    },
+    {
+      "name": "Ines Varga",
+      "slug": "ines-varga",
+      "job_title": "Art teacher, children's classes",
+      "short_bio": "Ines teaches art to children and shows adults how to join in.",
+      "bio": "<p>Ines teaches art to children and shows adults how to join in. Her projects need paper, a few colours and an afternoon.</p>",
+      "on_team": true
+    }
+  ],
+  "pages": [
+    {
+      "home": true,
+      "name": "Home",
+      "sections": [
+        {
+          "id": "hero",
+          "type": "hero",
+          "content": {
+            "eyebrow": "Online watercolour school",
+            "headline": "Learn watercolour, one short lesson at a time",
+            "subheadline": "<p>Paint along with Mara and Ines in lessons of ten to twenty minutes. Start with a free lesson, finish a whole painting.</p>",
+            "primaryCta": "See the courses",
+            "ctaUrl": "/courses",
+            "secondaryCta": "Try a free lesson",
+            "secondaryCtaUrl": "/courses/watercolour-from-zero/watercolour-from-zero-what-you-need",
+            "layout": "split",
+            "heroImage": "{{media:hero.jpg}}",
+            "imageAlt": "A pan of watercolour paints and a set of brushes on a wooden table"
+          }
+        },
+        {
+          "id": "how",
+          "type": "features",
+          "content": {
+            "eyebrow": "How it works",
+            "heading": "Paint at your own pace",
+            "variant": "cards",
+            "columns": 3,
+            "features": [
+              {
+                "title": "Short lessons",
+                "description": "Each lesson fits in a coffee break and ends with one small thing to paint."
+              },
+              {
+                "title": "Paint along",
+                "description": "Watch the brush, pause, try it on your own paper, then press play again."
+              },
+              {
+                "title": "A certificate",
+                "description": "Finish every lesson of a course and download a certificate with your name on it."
+              }
+            ]
+          }
+        },
+        {
+          "id": "courses",
+          "type": "features",
+          "content": {
+            "eyebrow": "Courses",
+            "heading": "Two ways to begin",
+            "variant": "cards",
+            "columns": 2,
+            "features": [
+              {
+                "title": "Watercolour from zero",
+                "description": "Fourteen lessons from your first wash to a finished landscape.",
+                "badge": "Beginner · 3 h 40 min",
+                "link": "/courses/watercolour-from-zero",
+                "linkText": "See the course"
+              },
+              {
+                "title": "Painting with Children",
+                "description": "Six easy projects for a table, a few sheets of paper and a free afternoon.",
+                "badge": "Free · 1 h 10 min",
+                "link": "/courses/painting-with-children",
+                "linkText": "See the course"
+              }
+            ]
+          }
+        },
+        {
+          "id": "quotes",
+          "type": "testimonials",
+          "content": {
+            "variant": "grid",
+            "testimonials": [
+              {
+                "quote": "I thought my water was always wrong. Lesson two fixed it in ten minutes.",
+                "name": "Hannah",
+                "company": "Student, Watercolour from zero",
+                "rating": 5
+              },
+              {
+                "quote": "We painted blot butterflies on a rainy Sunday and the fridge is now full.",
+                "name": "Marco",
+                "company": "Parent, Painting with Children",
+                "rating": 5
+              },
+              {
+                "quote": "Short enough to do after work, clear enough that I finished the whole course.",
+                "name": "Aiko",
+                "company": "Student, Watercolour from zero",
+                "rating": 5
+              }
+            ]
+          }
+        },
+        {
+          "id": "faq",
+          "type": "faq",
+          "content": {
+            "heading": "Before you enrol",
+            "variant": "accordion",
+            "faqs": [
+              {
+                "question": "Do I need any experience?",
+                "answer": "No. Watercolour from zero starts with what to buy and how much water to use."
+              },
+              {
+                "question": "How long do I have access?",
+                "answer": "Once you enrol, the course stays in your account for as long as the school runs it, so you can go back to any lesson."
+              },
+              {
+                "question": "Can I try before I enrol?",
+                "answer": "Yes. Two lessons of Watercolour from zero are free to watch without an account."
+              }
+            ]
+          }
+        },
+        {
+          "id": "cta",
+          "type": "cta",
+          "content": {
+            "heading": "Your first wash is free",
+            "body": "Watch the first two lessons of Watercolour from zero without an account.",
+            "primaryCta": "Watch a free lesson",
+            "ctaUrl": "/courses/watercolour-from-zero/watercolour-from-zero-what-you-need"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "about",
+      "name": "About",
+      "description": "Northlight School teaches watercolour in short online lessons.",
+      "sections": [
+        {
+          "id": "title",
+          "type": "hero",
+          "content": {
+            "headline": "About Northlight School"
+          }
+        },
+        {
+          "id": "story",
+          "type": "content",
+          "content": {
+            "body": "<p>Northlight School is a small watercolour school that teaches online. We began with one course for people who had never held a brush, and added a free one for families.</p><p>Every lesson is short, filmed over the shoulder at the table, and ends with something small to paint. We keep the groups of lessons small enough to finish.</p>"
+          }
+        },
+        {
+          "id": "studio",
+          "type": "overview",
+          "content": {
+            "eyebrow": "The studio",
+            "headline": "A bright room with a long table",
+            "body": "<p>The lessons are filmed in one north-facing room with a long table, a sink and more jars than we admit to. Mara and Ines teach there on weekdays.</p>",
+            "image": "{{media:studio.jpg}}"
+          }
+        },
+        {
+          "id": "cta",
+          "type": "cta",
+          "content": {
+            "heading": "Start with a free lesson",
+            "primaryCta": "See the courses",
+            "ctaUrl": "/courses"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "faq",
+      "name": "FAQ",
+      "description": "Questions students ask before they enrol.",
+      "sections": [
+        {
+          "id": "title",
+          "type": "hero",
+          "content": {
+            "headline": "Questions before you enrol"
+          }
+        },
+        {
+          "id": "faq",
+          "type": "faq",
+          "content": {
+            "heading": "Asked before enrolling",
+            "variant": "accordion",
+            "faqs": [
+              {
+                "question": "What materials do I need?",
+                "answer": "A small pan set, two round brushes, a jar of water and a pad of cold-press paper. Lesson one explains what to buy and what to skip."
+              },
+              {
+                "question": "How much time does it take?",
+                "answer": "Watercolour from zero is 3 h 40 min in total. Most students do one or two lessons a week."
+              },
+              {
+                "question": "Can I get a refund?",
+                "answer": "Yes, within 14 days of enrolling in a paid course, as long as you have not completed it. Write to office@example.com."
+              },
+              {
+                "question": "Is there a certificate?",
+                "answer": "Yes. Finish every lesson of a course and you can download a certificate with your name."
+              },
+              {
+                "question": "Are the courses for children?",
+                "answer": "Painting with Children is made for a child and an adult at the same table. Watercolour from zero is written for adults and teenagers."
+              },
+              {
+                "question": "Which devices work?",
+                "answer": "Any recent phone, tablet or computer with a web browser. Nothing to install."
+              },
+              {
+                "question": "How long do I keep access?",
+                "answer": "For as long as the school runs the course. We tell students well before a course is retired."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "terms-of-sale",
+      "name": "Terms of sale",
+      "description": "The terms for buying a course from Northlight School.",
+      "content": "<p>Northlight School sells access to digital courses. A course is available as soon as you enrol.</p><p>You may withdraw within 14 days of enrolling in a paid course, provided you have not completed it, and we will refund you in full. Access lasts for as long as the course is offered. Questions about an order go to office@example.com.</p>"
+    },
+    {
+      "slug": "privacy",
+      "name": "Privacy",
+      "description": "How Northlight School handles your details.",
+      "content": "<p>Northlight School keeps the details you give when you enrol, such as your name and email address, to run your account and send receipts. We do not sell them. Write to office@example.com to see or delete your data.</p>"
+    },
+    {
+      "slug": "signin",
+      "name": "Sign in",
+      "description": "Sign in to your student account.",
+      "content": "<p>Students sign in here to watch their courses.</p><p>This page is handled by the members plugin on a live site.</p>"
+    },
+    {
+      "slug": "account",
+      "name": "Your account",
+      "description": "Your courses and progress.",
+      "content": "<p>Your courses, progress and certificates live here.</p><p>This page is handled by the members plugin on a live site.</p>"
+    },
+    {
+      "slug": "enrol",
+      "name": "Enrol",
+      "description": "Enrol in a course.",
+      "content": "<p>Choose a course and enrol here.</p><p>This page is handled by the members plugin on a live site.</p>"
+    },
+    {
+      "slug": "certificate",
+      "name": "Certificate",
+      "description": "Download your certificate.",
+      "content": "<p>Your certificate of completion appears here.</p><p>This page is handled by the members plugin on a live site.</p>"
+    }
+  ],
+  "entries": {},
+  "menus": {
+    "header": [
+      {
+        "label": "Courses",
+        "archive": "course"
+      },
+      {
+        "label": "About",
+        "page": "about"
+      },
+      {
+        "label": "FAQ",
+        "page": "faq"
+      },
+      {
+        "label": "Your account",
+        "page": "account"
+      }
+    ],
+    "footer": [
+      {
+        "label": "About",
+        "page": "about"
+      },
+      {
+        "label": "FAQ",
+        "page": "faq"
+      },
+      {
+        "label": "Terms of sale",
+        "page": "terms-of-sale"
+      },
+      {
+        "label": "Privacy",
+        "page": "privacy"
+      },
+      {
+        "label": "Sign in",
+        "page": "signin"
+      }
+    ]
+  },
+  "screenshot": "/",
+  "shots": [
+    {
+      "name": "home",
+      "path": "/"
+    },
+    {
+      "name": "catalogue",
+      "path": "/courses"
+    },
+    {
+      "name": "course-paid",
+      "path": "/courses/watercolour-from-zero"
+    },
+    {
+      "name": "course-free",
+      "path": "/courses/painting-with-children"
+    },
+    {
+      "name": "lesson-preview",
+      "path": "/courses/watercolour-from-zero/watercolour-from-zero-what-you-need"
+    },
+    {
+      "name": "lesson-locked",
+      "path": "/courses/watercolour-from-zero/watercolour-from-zero-your-first-wash"
+    },
+    {
+      "name": "instructor",
+      "path": "/author/mara-lindqvist"
+    },
+    {
+      "name": "about",
+      "path": "/about"
+    },
+    {
+      "name": "faq",
+      "path": "/faq"
+    },
+    {
+      "name": "terms-of-sale",
+      "path": "/terms-of-sale"
+    },
+    {
+      "name": "privacy",
+      "path": "/privacy"
+    },
+    {
+      "name": "signin",
+      "path": "/signin"
+    },
+    {
+      "name": "account",
+      "path": "/account"
+    },
+    {
+      "name": "enrol",
+      "path": "/enrol"
+    },
+    {
+      "name": "certificate",
+      "path": "/certificate"
+    },
+    {
+      "name": "not-found",
+      "path": "/no-such-page",
+      "status": 404
+    }
+  ]
+}
