@@ -63,6 +63,10 @@ media resolve next to it and in `site-types/<type>`.
                                                                // like; its other keys replace like's
   ],
   "categories": [{"slug": "news", "name": "News"}],
+  "forms": [{"slug": "contact", "name": "Contact",             // optional: made through the admin and set
+             "description": "...",                              // active; "fields" and "settings" as the form
+             "fields": [{"type": "text", "name": "name"}],      // designer saves them; a field without an
+             "settings": {}}],                                  // "id" gets its name as id; an existing form is kept
   "people": [{"name": "...", "slug": "...", "job_title": "...",  // optional: author profiles that are not
               "short_bio": "...", "photo": "{{media:x.png}}",    // users (/author/<slug>); entries take "byline": "<slug>";
               "on_team": true}],                                 // on_team (true or false) feeds a theme's team rail
@@ -97,10 +101,17 @@ media resolve next to it and in `site-types/<type>`.
 created earlier in the seed (people, pages, posts, then `entries` in key order,
 so list referenced types first); an unknown slug stops the seed.
 
+A site that finished its setup wizard (a kit-applied site) only gets what is
+missing: types, forms, pages and entries that already exist (by slug; an entry
+without a slug, by name) and menus that already have items are kept as they are,
+and the setup wizard, name, tagline, header button, business and theme settings
+are left alone. A fresh site replaces its default menus and home page as before.
+
 Checking a seed against a plugin contract: the seeded kit types copy the
 plugin's `contract/<slug>.json` fields (properties, required, `x-hm-order`,
 settings). `scripts/check-seed-contract.sh <type> <path to the plugin's contract
-dir>` diffs them and exits 1 on a mismatch. It needs a checkout of the plugin,
+dir> [<forms dir>]` diffs them and exits 1 on a mismatch; with a forms
+directory each form file must equal the seed's form of that slug. It needs a checkout of the plugin,
 so CI does not run it; `scripts/test-check-seed-contract.sh` tests the script.
 
 All content is invented for the sample (names, companies, people, homes,
