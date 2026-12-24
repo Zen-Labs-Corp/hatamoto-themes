@@ -9,9 +9,11 @@
 </div>
 {{end}}</nav>
 {{end}}</div>
-{{if .Site.SocialLinks}}<ul class="kn-social">
-{{range .Site.SocialLinks}}<li><a href="{{cta .URL}}" target="_blank" rel="noopener noreferrer">{{.Label}}</a></li>
-{{end}}</ul>
+{{$soc := .Site.SocialLinks}}{{$same := list}}{{if and (not $soc) .Business}}{{with .Business.SameAs}}{{$same = .}}{{end}}{{end}}
+{{if $soc}}<ul class="kn-social" aria-label="Social">{{range $soc}}<li><a href="{{cta .URL}}" rel="noopener noreferrer me">{{.Label}}</a></li>{{end}}</ul>
+{{else if $same}}<ul class="kn-social" aria-label="Social">{{range $same}}{{with safeHref .}}<li><a href="{{.}}" rel="noopener noreferrer me">{{template "kn-host" .}}</a></li>{{end}}{{end}}</ul>
 {{end}}<p class="kn-footer__legal">&copy; {{year}} {{.Site.Name}}{{if ne (printf "%v" $.Settings.show_credit) "false"}} &middot; <a class="kn-credit" href="https://hatamoto.dev">Powered by Hatamoto CMS</a>{{end}}</p>
 </div>
 </footer>{{end}}
+
+{{define "kn-host"}}{{trimSuffix (trimPrefix (trimPrefix (trimPrefix . "https://") "http://") "www.") "/"}}{{end}}
