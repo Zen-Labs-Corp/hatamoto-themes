@@ -3,10 +3,23 @@
 .mu-body .hm-contact-form__subheading { font-size: var(--mu-step-1); line-height: 1.45; color: var(--mu-muted); }
 .mu-body .hm-form { gap: var(--mu-space-2); }
 .mu-body .hm-form__label, .mu-body .hm-form__group legend { font-family: var(--mu-font-mono); font-size: var(--mu-step--1); font-weight: 400; letter-spacing: .02em; text-transform: uppercase; color: var(--mu-muted); }
-.mu-body .hm-form :is(input[type="text"], input[type="email"], input[type="tel"], textarea, select) {
+.mu-body .hm-form :is(input[type="text"], input[type="email"], input[type="tel"], input[type="url"], input[type="number"], input[type="date"], textarea, select) {
   padding: .8rem 1rem; background: var(--mu-surface); color: var(--mu-ink); border: 1px solid var(--mu-ink); border-radius: var(--mu-radius);
 }
 .mu-body .hm-form :is(input, textarea, select):focus-visible { outline: 2px solid var(--mu-primary); outline-offset: 2px; }
 .mu-body .hm-form__help { font-size: var(--mu-step--1); color: var(--mu-muted); }
 .mu-body .hm-form__error, .mu-body .hm-form__success { border-radius: var(--mu-radius); border-color: var(--mu-ink); }
 .mu-body .hm-form__success { background: var(--mu-snow); }
+
+/* Brief steps (only when murasaki-steps.js runs): one group per step, a mono step counter, Back and Next. */
+.mu-body .mu-steps__step { display: grid; gap: var(--mu-space-2); }
+.mu-body .mu-steps__step[hidden], .mu-body .mu-steps :is(.mu-steps__nav, .hm-form__submit, .hm-form__captcha, .mu-steps__back, .mu-steps__next)[hidden] { display: none; }
+.mu-body .mu-steps__count { margin: 0; font-family: var(--mu-font-mono); font-size: var(--mu-step--1); letter-spacing: .02em; text-transform: uppercase; color: var(--mu-muted); overflow-wrap: anywhere; }
+.mu-body .mu-steps__nav { display: flex; flex-wrap: wrap; gap: var(--mu-space-1); justify-content: space-between; }
+.mu-body .mu-steps__back { background: transparent; color: var(--mu-ink); border: 1px solid var(--mu-ink); }
+.mu-body .mu-steps__back::after { content: none; }
+.mu-body .mu-steps__next { margin-inline-start: auto; }
+.mu-body .mu-steps .hm-form__heading:focus { outline: none; }
+.mu-body .mu-steps .hm-form__heading:focus-visible { outline: 2px solid var(--mu-primary); outline-offset: 4px; }
+/* script off: headed groups read as sections */
+.mu-body .hm-form__field--heading .hm-form__heading { margin-block-start: var(--mu-space-3); }

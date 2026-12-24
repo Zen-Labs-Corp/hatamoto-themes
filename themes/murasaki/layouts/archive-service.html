@@ -1,0 +1,16 @@
+{{/* The /services index: one card per service (title, summary, starting price). The whole card is the link. */}}
+{{define "content"}}<div class="hm-container hm-listing mu-services-page">
+<header class="hm-listing__header">
+<p class="hm-listing__eyebrow">What we do</p>
+<h1 class="hm-listing__title">{{.Page.Name}}</h1>
+{{with .Page.Description}}<p class="hm-listing__lede">{{.}}</p>{{end}}
+</header>
+{{if .Items}}<ul class="mu-services">
+{{range .Items}}<li class="mu-services__card">
+<h2 class="mu-services__title"><a href="{{.URL}}">{{.Title}}</a></h2>
+{{with .Attrs.summary}}<p class="mu-services__summary">{{.}}</p>{{else}}{{with .Excerpt}}<p class="mu-services__summary">{{.}}</p>{{end}}{{end}}
+{{with .Attrs.from_price}}<p class="mu-services__price">{{.}}</p>{{end}}
+</li>
+{{end}}</ul>
+{{template "pagination" .}}{{else}}<p class="hm-empty">No services listed yet.</p>{{end}}
+</div>{{end}}

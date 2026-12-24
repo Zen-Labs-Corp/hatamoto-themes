@@ -1,20 +1,34 @@
 {{/* A project page: a back link to the archive (the trail's second crumb, so any archive path works; none when the trail has no archive), display title, a ruled meta row (date, reading time, category, each
 only when present), the optional featured image, then the body in the shared prose
 styles of the blog post. Block-built projects render through page-body. */}}
-{{define "content"}}{{if and .Entity (not (and .Blocks (not .Body)))}}{{$e := .Entity}}{{$b := docBody .Body}}{{$m := readingTime .Body}}
+{{define "content"}}{{if and .Entity (not (and .Blocks (not .Body)))}}{{$e := .Entity}}{{$b := docBody .Body}}{{$m := readingTime .Body}}{{$a := $e.Attributes}}{{$agency := or $a.client $a.industry $a.services $a.year $a.results $a.quote $a.gallery $a.live_url}}{{$anon := eq (printf "%v" $a.anonymised) "true"}}{{$arch := "/work"}}{{if gt (len .Breadcrumb) 2}}{{with index .Breadcrumb 1}}{{$arch = .URL}}{{end}}{{end}}{{$svcs := 0}}{{if $agency}}{{$svcs = query (dict "schema" "service" "order" "name" "limit" 50)}}{{end}}
 <article class="hm-container mu-article mu-project">
 <header class="mu-article__head">
 {{if gt (len .Breadcrumb) 2}}{{with index .Breadcrumb 1}}<p class="mu-article__kick"><a href="{{.URL}}"><span aria-hidden="true">&larr;</span> {{.Name}}</a></p>{{end}}{{end}}
 <h1 class="mu-article__title">{{$e.Title}}</h1>
-{{with $e.Excerpt}}<p class="mu-article__lede">{{.}}</p>{{end}}
-<p class="hm-meta">{{if not $e.PublishedAt.IsZero}}<time datetime="{{formatDate $e.PublishedAt "2006-01-02"}}">{{formatDate $e.PublishedAt "Jan 2006"}}</time>{{end}}{{if $m}}<span>{{$m}} min read</span>{{end}}{{range $e.Categories}}<a href="{{.URL}}">{{.Name}}</a>{{end}}</p>
-</header>
+{{with $e.Excerpt}}<p class="mu-article__lede">{{.}}</p>{{end}}{{if $agency}}
+{{if $anon}}{{with $a.industry}}<p class="mu-project__client">{{.}}</p>{{end}}{{else}}{{with $a.client}}<p class="mu-project__client">{{.}}</p>{{end}}{{end}}
+{{with $a.live_url}}<p class="mu-project__live-wrap"><a class="hm-btn mu-project__live" href="{{cta .}}" rel="noopener">Visit the site</a></p>{{end}}
+{{with $a.services}}{{if eq (printf "%T" .) "[]interface {}"}}<ul class="mu-project__chips" aria-label="Services">{{range .}}{{$s := printf "%v" .}}{{$label := $s}}{{range $svcs.Items}}{{if hasSuffix (trimSuffix .URL "/") (printf "/%s" $s)}}{{$label = .Title}}{{end}}{{end}}<li><a href="{{$arch}}?service={{$s}}">{{$label}}</a></li>{{end}}</ul>{{end}}{{end}}{{end}}
+<p class="hm-meta">{{if not $e.PublishedAt.IsZero}}<time datetime="{{formatDate $e.PublishedAt "2006-01-02"}}">{{formatDate $e.PublishedAt "Jan 2006"}}</time>{{end}}{{if $m}}<span>{{$m}} min read</span>{{end}}{{range $e.Categories}}<a href="{{.URL}}">{{.Name}}</a>{{end}}{{if $agency}}{{if not $anon}}{{with $a.industry}}<span>{{.}}</span>{{end}}{{end}}{{with $a.year}}<span>{{printf "%.0f" .}}</span>{{end}}{{end}}</p>
+</header>{{if $agency}}
+{{with $a.results}}{{if eq (printf "%T" .) "[]interface {}"}}<ul class="mu-project__results" aria-label="Results">{{range .}}{{if eq (printf "%T" .) "map[string]interface {}"}}<li class="mu-project__result"><strong>{{.value}}</strong> <span>{{.label}}</span></li>{{end}}{{end}}</ul>
+{{end}}{{end}}{{end}}
 {{with $e.Image}}<figure class="mu-article__image"><img src="{{imgsrc .}}"{{with srcset .}} srcset="{{.}}" sizes="(min-width: 1360px) 1264px, 100vw"{{end}} alt="{{with $e.Attributes.featured_image_alt}}{{.}}{{end}}" fetchpriority="high"></figure>{{end}}
 <div class="mu-article__cols mu-article__cols--solo">
 <div class="mu-article__main">
 {{if .Body}}<div class="hm-prose hm-entry mu-entry">{{$b.HTML}}</div>{{end}}
 {{range .Blocks}}{{template "section" .}}
-{{end}}
+{{end}}{{if $agency}}
+{{with $a.quote}}{{if eq (printf "%T" .) "map[string]interface {}"}}{{with .text}}<figure class="mu-project__quote"><blockquote><p>{{.}}</p></blockquote>{{with $a.quote.name}}<figcaption>{{.}}{{with $a.quote.role}}, {{.}}{{end}}</figcaption>{{end}}</figure>{{end}}{{end}}{{end}}
+{{with $a.gallery}}{{if eq (printf "%T" .) "[]interface {}"}}<div class="mu-project__gallery">{{range .}}<img src="{{imgsrc .}}"{{with srcset .}} srcset="{{.}}" sizes="(min-width: 60rem) 50vw, 100vw"{{end}} alt="" loading="lazy" decoding="async">{{end}}</div>{{end}}{{end}}
+{{with $a.services}}{{if eq (printf "%T" .) "[]interface {}"}}{{$first := printf "%v" (index . 0)}}{{$label := $first}}{{range $svcs.Items}}{{if hasSuffix (trimSuffix .URL "/") (printf "/%s" $first)}}{{$label = .Title}}{{end}}{{end}}{{$rel := query (dict "schema" "project" "attr" "services" "eq" $first "order" "-published_at" "limit" 4)}}{{$n := 0}}
+<section class="mu-project__related" aria-labelledby="mu-project-related">
+<h2 id="mu-project-related" class="mu-project__related-title">More {{$label}} work</h2>
+<ul class="mu-project__related-list">{{range $rel.Items}}{{if and (ne .URL $e.URL) (lt $n 3)}}{{$n = add $n 1}}<li><a href="{{.URL}}">{{.Title}}</a>{{with .Attrs.industry}} <span>{{.}}</span>{{end}}</li>{{end}}{{end}}</ul>
+</section>{{end}}{{end}}
+{{$all := query (dict "schema" "project" "order" "-published_at" "limit" 100)}}{{$next := 0}}{{$hit := false}}{{range $all.Items}}{{if and $hit (not $next)}}{{$next = .}}{{end}}{{if eq .URL $e.URL}}{{$hit = true}}{{end}}{{end}}{{if and (not $next) $all.Items}}{{with index $all.Items 0}}{{if ne .URL $e.URL}}{{$next = .}}{{end}}{{end}}{{end}}
+{{if $next}}<nav class="mu-project__next" aria-label="Next project"><a href="{{$next.URL}}">Next project: {{$next.Title}} <span aria-hidden="true">&rarr;</span></a>{{with .Site.HeaderCTA}}<a class="hm-btn" href="{{cta .URL}}">{{.Label}}</a>{{else}}{{with trim .Settings.header_cta_label}}<a class="hm-btn" href="{{cta (default "/contact" $.Settings.header_cta_url)}}">{{.}}</a>{{else}}{{with .Site.Nav}}{{with index . (sub (len .) 1)}}{{if and .Href (ne .Href "#") (not .Children)}}<a class="hm-btn" href="{{cta .Href}}">{{.Label}}</a>{{end}}{{end}}{{end}}{{end}}{{end}}</nav>{{end}}{{end}}
 {{with $e.Tags}}<footer class="mu-article__foot">{{template "term-chips" dict "Terms" . "Label" "Tags"}}</footer>{{end}}
 {{template "mu-comments" .}}
 </div>

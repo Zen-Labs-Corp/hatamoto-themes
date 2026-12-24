@@ -1,13 +1,21 @@
 {{/* The /work index: a numbered list of ruled rows (number, big title, excerpt, category
 and date, square arrow). The whole row is the link. The thumbnail, category and date
 are all optional; nothing here needs a custom attribute on the project. */}}
-{{define "content"}}<div class="hm-container hm-listing mu-work-page">
+{{define "content"}}{{$svc := trim (queryParam . "service")}}{{$svcs := query (dict "schema" "service" "order" "name" "limit" 50)}}{{$feat := query (dict "schema" "project" "attr" "featured" "eq" true "limit" 1)}}{{$have := " "}}{{range $svcs.Items}}{{$parts := split (trimSuffix .URL "/") "/"}}{{$slug := index $parts (sub (len $parts) 1)}}{{if (query (dict "schema" "project" "attr" "services" "eq" $slug "limit" 1)).Items}}{{$have = printf "%s%s " $have $slug}}{{end}}{{end}}{{$chips := ne $have " "}}{{$filter := and $svc $chips}}{{$mode := or $filter $feat.Items}}<div class="hm-container hm-listing mu-work-page">
 <header class="hm-listing__header">
 <p class="hm-listing__eyebrow">Selected work</p>
 <h1 class="hm-listing__title">{{.Page.Name}}</h1>
 {{with .Page.Description}}<p class="hm-listing__lede">{{.}}</p>{{end}}
 </header>
-{{if .Items}}<ol class="mu-work">
+{{if $chips}}<nav class="mu-work__chips-nav" aria-label="Filter by service"><ul class="mu-work__chips">
+<li><a class="mu-work__chip" href="{{.Path}}"{{if not $filter}} aria-current="page"{{end}}>All</a></li>
+{{range $svcs.Items}}{{$parts := split (trimSuffix .URL "/") "/"}}{{$slug := index $parts (sub (len $parts) 1)}}{{if contains $have (printf " %s " $slug)}}<li><a class="mu-work__chip" href="{{$.Path}}?service={{$slug}}"{{if and $filter (eq $slug $svc)}} aria-current="page"{{end}}>{{.Title}}</a></li>
+{{end}}{{end}}</ul></nav>{{end}}{{if $mode}}{{$all := 0}}{{if $filter}}{{$all = query (dict "schema" "project" "attr" "services" "eq" $svc "limit" 100)}}{{else}}{{$all = query (dict "schema" "project" "limit" 100)}}{{end}}
+{{if $all.Items}}<ol class="mu-work">{{$n := 0}}
+{{range $all.Items}}{{if eq (printf "%v" .Attrs.featured) "true"}}{{$n = add $n 1}}{{template "mu-work-row" dict "It" . "No" $n}}{{end}}{{end}}
+{{range $all.Items}}{{if ne (printf "%v" .Attrs.featured) "true"}}{{$n = add $n 1}}{{template "mu-work-row" dict "It" . "No" $n}}{{end}}{{end}}
+</ol>{{else}}<p class="hm-empty">No projects for this service yet. <a href="{{.Path}}">See all work</a></p>{{end}}
+{{else}}{{if .Items}}<ol class="mu-work">
 {{range $i, $it := .Items}}<li class="mu-work__row">
 <span class="mu-work__no" aria-hidden="true">{{printf "%02d" (add $i 1)}}</span>
 <div class="mu-work__text">
@@ -19,5 +27,15 @@ are all optional; nothing here needs a custom attribute on the project. */}}
 <span class="mu-work__go" aria-hidden="true">&rarr;</span>
 </li>
 {{end}}</ol>
-{{template "pagination" .}}{{else}}<p class="hm-empty">Nothing here yet. Check back soon.</p>{{end}}
+{{template "pagination" .}}{{else}}<p class="hm-empty">Nothing here yet. Check back soon.</p>{{end}}{{end}}
 </div>{{end}}
+{{define "mu-work-row"}}{{$it := .It}}<li class="mu-work__row">
+<span class="mu-work__no" aria-hidden="true">{{printf "%02d" .No}}</span>
+<div class="mu-work__text">
+<h2 class="mu-work__title"><a href="{{$it.URL}}">{{$it.Title}}</a></h2>
+{{with $it.Excerpt}}<p class="mu-work__excerpt">{{.}}</p>{{end}}
+</div>
+<p class="mu-work__meta">{{with $it.Category}}<span class="mu-work__cat">{{.}}</span>{{end}}{{with $it.Attrs.industry}}<span>{{.}}</span>{{end}}{{with $it.Attrs.year}}<span>{{printf "%.0f" .}}</span>{{end}}{{if not $it.PublishedAt.IsZero}}<time datetime="{{formatDate $it.PublishedAt "2006-01-02"}}">{{formatDate $it.PublishedAt "Jan 2006"}}</time>{{end}}</p>
+{{with $it.Image}}<img class="mu-work__thumb" src="{{imgsrc .}}" alt="" loading="lazy" decoding="async">{{end}}
+<span class="mu-work__go" aria-hidden="true">&rarr;</span>
+</li>{{end}}

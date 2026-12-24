@@ -1,0 +1,22 @@
+/* entry_list: cards as hairline tiles, rows as ruled lines like the work index; a mono meta line and a text "Closed" tag. */
+.mu-body .hm-entry-list__heading { font-size: var(--mu-step-3); line-height: 1; letter-spacing: var(--mu-track-display); }
+.mu-body .hm-entry-list__subheading { color: var(--mu-muted); font-size: var(--mu-step-1); line-height: 1.45; }
+.mu-body .hm-entry-list__title { margin: 0; font-family: var(--mu-font-display); letter-spacing: -.03em; line-height: 1.1; overflow-wrap: anywhere; }
+.mu-body .hm-entry-list__title a { color: var(--mu-ink); text-decoration: none; }
+.mu-body .hm-entry-list__title a:hover { color: var(--mu-primary-text); }
+.mu-body .hm-entry-list__date, .mu-body .mu-entry-list__meta {
+  font-family: var(--mu-font-mono); font-size: var(--mu-step--1); letter-spacing: .02em; text-transform: uppercase; color: var(--mu-muted);
+}
+.mu-body .mu-entry-list__meta { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 0; margin: 0; overflow-wrap: anywhere; }
+.mu-body .mu-entry-list__meta > span + span::before { content: " \00b7\20"; white-space: pre; }
+.mu-body .mu-entry-list__badge:not([hidden]) { display: inline-block; margin-inline-start: .5rem; padding: .1rem .5rem; border: 1px solid var(--mu-ink); border-radius: var(--mu-radius); color: var(--mu-ink); }
+.mu-body .mu-entry-list__badge::before { content: none !important; }
+.mu-body .hm-entry-list__excerpt { color: var(--mu-muted); }
+
+.mu-body .hm-entry-list--cards .hm-entry-list__item { gap: var(--mu-space-1); padding: var(--mu-space-3); background: var(--mu-surface); border: 1px solid var(--mu-line); border-radius: var(--mu-radius-lg); }
+.mu-body .hm-entry-list--cards .hm-entry-list__item:hover { border-color: var(--mu-ink); }
+.mu-body .hm-entry-list--cards .hm-entry-list__title { font-size: var(--mu-step-2); }
+
+.mu-body .hm-entry-list--rows .hm-entry-list__list { border-block-start: 1px solid var(--mu-ink); }
+.mu-body .hm-entry-list--rows .hm-entry-list__item { padding: var(--mu-space-3) 0; background: none; border: 0; border-block-end: 1px solid var(--mu-line); border-radius: 0; }
+.mu-body .hm-entry-list--rows .hm-entry-list__title { font-size: clamp(1.5rem, 3vw, 2.25rem); }
