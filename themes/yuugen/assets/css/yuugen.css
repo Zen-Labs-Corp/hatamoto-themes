@@ -86,6 +86,10 @@ h4 { font-size: var(--yg-s4); }
 
 [data-yg-density="compact"] { --yg-section: clamp(2.5rem, 6vw, 4.5rem); --yg-gap: clamp(12px, 2.2vw, 22px); }
 .hm-section { padding-block: var(--yg-section); }
+/* a section with nothing to show (no tours, no guides, no reviews yet) leaves no band;
+   the engine always prints the <section> wrapper, so hide it when it has no element inside */
+.hm-section:empty { display: none; }
+.hm-section:not(:has(> *)) { display: none; }
 
 /* ---- shell ---- */
 .yg-wrap { width: min(100% - 2 * var(--yg-gap), var(--hm-container)); margin-inline: auto; }
