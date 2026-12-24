@@ -129,6 +129,8 @@ ok(!R('enrolled-signed-in').includes('/signin'), 'enrolled-signed-in: sign in li
 ok(R('enrolled-free').includes('6 lessons. Free') && R('enrolled-free').includes('course=painting-with-children'), 'enrolled-free');
 ok(count(R('enrolled-two'), 'Enrol now') === 2 && count(R('enrolled-two'), '<h2') === 1, 'enrolled-two');
 for (const n of ['enrolled-no-plans', 'enrolled-bad-id']) ok(R(n).includes('for enrolled students') && !R(n).includes('/enrol?'), n + ': generic card');
+ok(R('enrolled-no-plans').includes('href="/courses/watercolour-from-zero">See the course') && R('enrolled-no-plans').includes('/signin'), 'enrolled-no-plans: link to the course and sign in');
+ok(R('enrolled-signed-in').includes('href="/enrol?course='), 'enrolled-signed-in: enrol link');
 eq(R('tiers-paid'), G('fallback-paid'), 'tiers-paid');
 ok(!R('enrolled-tiers-string').includes('kz-gate--course'), 'enrolled-tiers-string');
 ok(count(R('tiers-course-picker'), 'name="tier"') >= 1 && !R('tiers-course-picker').includes('kz-gate--course'), 'tiers-course-picker: 1.5.0 picker expected');

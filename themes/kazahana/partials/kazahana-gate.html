@@ -136,7 +136,8 @@
 <p class="kz-gate__tag"><span class="kz-tag kz-tag--paid">{{template "kz-lock"}}Course</span></p>
 <h2 id="hm-kz-gate-h">{{if eq .N 1}}This lesson is part of {{.Name}}{{else if .N}}This lesson is part of these courses{{else}}This lesson is for enrolled students{{end}}</h2>
 {{if not .N}}<p>Enrol in the course to read the rest and follow along.</p>
-{{end}}{{end}}
+{{$last := index (split .Path "/") (sub (len (split .Path "/")) 1)}}{{$course := ""}}{{if $last}}{{$course = trimSuffix .Path (printf "/%s" $last)}}{{end}}{{if $course}}<p class="kz-gate__cta"><a class="kz-btn kz-btn--accent kz-btn--lg" href="{{$course}}">See the course</a></p>
+{{end}}{{end}}{{end}}
 {{define "kz-gate-course-row"}}<div class="kz-gate__course">{{if .Many}}<h3>{{.Name}}</h3>{{end}}<p>{{range .Feat}}{{.}}. {{end}}{{.Summary}}</p>
 <p class="kz-gate__cta"><a class="kz-btn kz-btn--accent kz-btn--lg" href="/enrol?course={{.Key}}">Enrol now{{if .Many}}<span class="kz-sr"> in {{.Name}}</span>{{end}}</a></p></div>
 {{end}}
