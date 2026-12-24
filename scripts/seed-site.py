@@ -2,7 +2,7 @@
 """Seed a FRESH local Hatamoto site from a site-type seed (site-types/<type>/seed.json).
 
 Creates the owner, finishes the setup wizard ("start empty"), then adds what the
-seed lists: generated or committed images in the media library, categories, extra schemas,
+seed lists: generated or committed images in the media library, categories, extra schemas, forms (through the admin),
 people (author profiles that are not users, at /author/<slug>), pages built from sections (the home page becomes the homepage), posts and
 entities with spread-out publish dates, and menus (header, footer, sidebar,
 nested items allowed). An entry's optional "byline" is a person slug. The owner may carry
@@ -129,6 +129,21 @@ def token(path):
     _, body = get(path)
     m = re.search(r'<meta name="csrf-token" content="([^"]*)"', body)
     TOKEN = m.group(1) if m else next((c.value for c in jar if c.name == "hatamoto_csrf"), "")
+
+
+def put_json(path, obj):
+    req = urllib.request.Request(BASE + path, data=json.dumps(obj).encode(), method="PUT", headers={
+        "Content-Type": "application/json", "Origin": BASE, "X-CSRF-Token": TOKEN,
+        "Sec-Fetch-Site": "same-origin", "Sec-Fetch-Mode": "cors", "Sec-Fetch-Dest": "empty"})
+    try:
+        r = op.open(req)
+        code, body = r.status, r.read()
+    except urllib.error.HTTPError as e:
+        code, body = e.code, e.read()
+    try:
+        return code, json.loads(body)
+    except ValueError:
+        return code, {"error": body.decode("utf-8", "replace")[:200]}
 
 
 def form(path, **kv):
@@ -294,6 +309,35 @@ for sc in S.get("schemas", []):
 
 for t in S.get("categories", []):
     sql("insert into hatamoto_terms(kind, slug, name) values ('category', :'v1', :'v2') on conflict do nothing", t["slug"], t["name"])
+
+
+# ---- forms: made through the admin (blank form, then its definition), set active -------------
+# An existing form (by slug) is kept as is, never updated.
+
+for f in S.get("forms", []):
+    if sql("select id from hatamoto_forms where slug = :'v1'", f["slug"]):
+        print("form", f["slug"] + ": kept")
+        continue
+    token("/admin/forms/new")
+    code = form("/admin/forms", name=f["name"], slug=f["slug"], template="blank")
+    if code not in (302, 303):
+        sys.exit(f"seed: form {f['slug']}: create answered {code}")
+    fid = sql("select id from hatamoto_forms where slug = :'v1'", f["slug"])
+    code, body = get("/admin/forms/design/" + fid)
+    m = re.search(r'data-hm-fd-boot>.*?"version":\s*"([^"]+)"', body, re.S)
+    if code != 200 or not m:
+        sys.exit(f"seed: form {f['slug']}: design page answered {code} without a version")
+    # The admin needs an id on every field; a given id is never changed (logic refers to it).
+    fields = [fl if fl.get("id") else {**fl, "id": fl.get("name") or f"f{i + 1}"} for i, fl in enumerate(f.get("fields", []))]
+    token("/admin/forms/design/" + fid)
+    defn = {"version": m.group(1), "name": f["name"], "status": "active", "fields": fields,
+            "settings": f.get("settings", {})}
+    if f.get("description"):
+        defn["description"] = f["description"]
+    code, reply = put_json(f"/admin/forms/{fid}/definition", defn)
+    if code != 200 or not reply.get("ok"):
+        sys.exit(f"seed: form {f['slug']}: {code} {reply.get('error', '')} {reply.get('errors', '')}")
+    print("form", f["slug"])
 
 
 # ---- pages and entries -----------------------------------------------------------------------
