@@ -171,3 +171,38 @@
 .kn-links .kn-links__next { margin-block-start: var(--kn-space); text-align: start; }
 .kn-links .kn-links__next:has(.kn-shows:empty) { display: none; }
 .kn-links .kn-shows--compact .kn-show { grid-template-columns: 1fr; }
+
+/* ---- plugin output on band pages (members, payment links, share buttons, event calendar); plugin class first, loads after the plugin's own inline styles so specificity decides ---- */
+[class*="hm-section--members_"] .hm-mb.hm-mb { max-inline-size: 32rem; padding: var(--kn-space); background: var(--kn-surface); border: 1px solid var(--kn-line); border-radius: var(--hm-radius-md); color: var(--hm-text); }
+[class*="hm-section--members_"] { padding-inline: var(--kn-space); padding-block: var(--kn-space); }
+[class*="hm-section--members_"] .hm-mb :is(h2, h3) { font-family: var(--hm-font-heading); font-weight: 500; line-height: 1.2; }
+[class*="hm-section--members_"] .hm-mb input:not([type="checkbox"]) { box-sizing: border-box; min-block-size: 2.75rem; padding: .5rem .75rem; border: 1px solid var(--kn-line); border-radius: var(--hm-radius-sm); background: var(--hm-bg); color: var(--hm-text); }
+[class*="hm-section--members_"] .hm-mb button { min-block-size: 2.75rem; padding-inline: 1.25rem; border-color: var(--hm-text); border-radius: var(--hm-radius-sm); color: var(--hm-text); }
+[class*="hm-section--members_"] .hm-mb :is(a, button, input):focus-visible { outline: 2px solid var(--hm-primary); outline-offset: 3px; }
+[class*="hm-section--members_"] .hm-mb small { color: var(--kn-muted); opacity: 1; }
+[class*="hm-section--members_"] .hm-mb a { color: var(--hm-text); }
+.hm-section--payment_button .pl-button-wrap .pl-button { min-block-size: 2.75rem; box-sizing: border-box; border-radius: var(--hm-radius-sm); background: var(--hm-primary); color: var(--hm-bg); font-family: var(--hm-font); }
+.hm-section--payment_button .pl-button-wrap .pl-button-off { background: var(--kn-surface); color: var(--kn-muted); border: 1px solid var(--kn-line); }
+.hm-section--payment_button .pl-button-wrap a.pl-button:focus-visible { outline: 2px solid var(--hm-text); outline-offset: 3px; }
+.hm-section--share_buttons .share-buttons .share-buttons__link { min-block-size: 2.75rem; box-sizing: border-box; border-color: var(--kn-line); border-radius: var(--hm-radius-sm); color: var(--hm-text); }
+.hm-section--share_buttons .share-buttons .share-buttons__link:focus-visible { outline: 2px solid var(--hm-primary); outline-offset: 3px; }
+.hm-section--downloads ul { list-style: none; margin: 0; padding: 0; border-block-start: 1px solid var(--kn-line); }
+.hm-section--downloads li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1rem; padding-block: .75rem; border-block-end: 1px solid var(--kn-line); }
+.hm-section--downloads a { display: inline-flex; align-items: center; min-block-size: 2.75rem; color: var(--hm-text); }
+.hm-section--social_feeds .hm-loop, .hm-section--social_feeds ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--kn-gap); grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr)); }
+.hm-section--social_feeds img { display: block; inline-size: 100%; block-size: auto; aspect-ratio: 1; object-fit: cover; border-radius: var(--hm-radius-md); }
+.hm-section--event_details .hm-ec-details { max-inline-size: 40rem; margin-inline: auto; padding: var(--kn-space); background: var(--kn-surface); border: 1px solid var(--kn-line); border-radius: var(--hm-radius-md); color: var(--hm-text); }
+.hm-section--event_details .hm-ec-details h2 { margin: 0 0 1rem; font-family: var(--hm-font-heading); font-size: var(--kn-step-2); font-weight: 500; }
+.hm-section--event_details .hm-ec-details dl { display: grid; grid-template-columns: max-content 1fr; gap: .5rem 1rem; margin: 0 0 1rem; }
+.hm-section--event_details .hm-ec-details dt { color: var(--kn-muted); }
+.hm-section--event_details .hm-ec-details dd { margin: 0; overflow-wrap: anywhere; }
+.hm-section--event_details .hm-ec-details .hm-ec-ticket { display: inline-flex; align-items: center; min-block-size: 2.75rem; padding-inline: 1.25rem; border-radius: var(--hm-radius-sm); background: var(--hm-primary); color: var(--hm-bg); text-decoration: none; }
+.hm-section--event_details .hm-ec-details a:focus-visible { outline: 2px solid var(--hm-primary); outline-offset: 3px; }
+.hm-section--event_details .hm-ec-details p a { color: var(--hm-text); }
+.hm-section--event_details .hm-ec-details .hm-ec-ticket:hover { filter: brightness(.92); }
+.hm-section--event_details .hm-ec-details .hm-ec-chip { display: inline-block; padding: .1rem .55rem; border: 1px solid currentColor; border-radius: var(--hm-radius-sm); color: var(--hm-text); background: var(--kn-surface); font: 500 .8rem/1.6 var(--hm-font); font-variant-caps: all-small-caps; letter-spacing: .1em; }
+.hm-section--event_details .hm-ec-details .hm-ec-chip--few-left { color: var(--hm-bg); background: var(--hm-text); border-color: var(--hm-text); }
+.hm-section--event_details .hm-ec-details .hm-ec-chip--sold-out { color: var(--kn-muted); border-color: var(--kn-line); text-decoration: line-through; }
+.hm-section--event_details .hm-ec-details .hm-ec-chip--not-yet { color: var(--kn-muted); background: transparent; border-style: dashed; }
+.hm-section--event_details .hm-ec-details .hm-ec-chip--rescheduled { border-style: double; }
+.hm-section--event_details .hm-ec-details .hm-ec-status { margin: 0 0 1rem; padding: .4rem .75rem; border: 1px solid var(--hm-text); border-radius: var(--hm-radius-sm); }
