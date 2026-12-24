@@ -1,3 +1,7 @@
+@font-face { font-family: "Schibsted Grotesk"; src: url("/theme/assets/fonts/schibsted-grotesk/schibsted-grotesk-latin-wght-normal.woff2") format("woff2"); font-weight: 400 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Figtree"; src: url("/theme/assets/fonts/figtree/figtree-latin-wght-normal.woff2") format("woff2"); font-weight: 300 900; font-style: normal; font-display: swap; }
+/* Fonts: Schibsted Grotesk and Figtree, OFL-1.1 (licences in assets/fonts/). */
+
 /* Kyouka Suigetsu: the theme's own stylesheet.
    The engine bundles assets/css/base.css, then every other assets/css/*.css
    (sorted), then assets/css/sections/*.css, across the theme AND the built-in
@@ -9,12 +13,19 @@
 
 :root {
   /* ---- palette (light) ---- */
-  --hm-primary: #1f5f8b;          /* the owner's primary colour replaces this */
-  --hm-bg: #ffffff;
-  --hm-text: #16181d;
-  --ks-muted: #5d636e;
-  --ks-line: #e4e6ea;
-  --ks-surface: #f6f7f9;
+  --hm-primary: #3b5bdb;          /* the owner's primary colour replaces this */
+  --hm-bg: #f7f8fa;
+  --hm-text: #0e1726;
+  --ks-surface: #ffffff;
+  --ks-muted: #5b6576;
+  --ks-line: #dde2ea;
+  --ks-moon: #b08a2e;             /* decoration only: 3.2:1 on white */
+  --ks-moon-ink: #7f6218;         /* moon accent for text, 5.7:1 on white */
+  --ks-on-primary: #ffffff;       /* 5.7:1 on the primary */
+  /* builder.tokens defaults the owner may override */
+  --hm-surface: var(--ks-surface);
+  --hm-muted: var(--ks-muted);
+  --hm-accent: var(--ks-moon);
   /* the default theme's names, so its sections follow this palette */
   --hm-sumi: var(--hm-text);
   --hm-hai: var(--ks-muted);
@@ -25,24 +36,28 @@
   --hm-shu: var(--hm-primary);
 
   /* ---- type ---- */
-  --hm-font: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
-  --hm-font-heading: var(--hm-font);
+  --hm-font: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --hm-font-heading: "Schibsted Grotesk", var(--hm-font);
 
   /* ---- shape and rhythm ---- */
   --hm-radius-sm: 6px;
   --hm-radius-md: 10px;
   --hm-radius-lg: 16px;
-  --hm-container: 72rem;
+  --hm-container: 76rem;
   --ks-gap: clamp(1rem, 3vw, 2rem);
   --ks-section: clamp(4rem, 9vw, 7rem);
 }
 
 :root[data-theme="dark"] {
-  --hm-bg: #0f1115;
-  --hm-text: #e8eaee;
-  --ks-muted: #9aa1ad;
-  --ks-line: #262a31;
-  --ks-surface: #161920;
+  --hm-bg: #0b111c;
+  --hm-text: #e6eaf2;
+  --hm-primary: #8da2fb;
+  --ks-surface: #121a28;
+  --ks-muted: #9aa5b8;
+  --ks-line: #243045;
+  --ks-moon: #d9b65a;
+  --ks-moon-ink: #d9b65a;
+  --ks-on-primary: #0b111c;       /* 7.8:1 on the dark primary */
   color-scheme: dark;
 }
 
@@ -82,6 +97,20 @@
   .ks-header__end { margin-inline-start: auto; }
 }
 
-/* "Powered by Hatamoto CMS" footer link (setting show_credit) */
+/* "Powered by Hatamoto CMS" footer link  */
 .ks-credit { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 .ks-credit:hover, .ks-credit:focus-visible { color: inherit; text-decoration-thickness: 2px; }
+
+/* ---- base ---- */
+body { font-family: var(--hm-font); color: var(--hm-text); background: var(--hm-bg); }
+h1, h2, h3, h4 { font-family: var(--hm-font-heading); letter-spacing: -.02em; }
+.ks-num { font-variant-numeric: tabular-nums; }
+
+.ks-body .hm-btn { background: var(--hm-primary); border-color: var(--hm-primary); color: var(--ks-on-primary); }
+.ks-body .hm-btn--secondary { background: transparent; color: var(--hm-text); border-color: var(--ks-line); }
+.ks-body .hm-btn--secondary:hover { border-color: var(--hm-text); filter: none; }
+.ks-body :focus-visible { outline: 2px solid var(--hm-primary); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ks-body *, .ks-body *::before, .ks-body *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}
