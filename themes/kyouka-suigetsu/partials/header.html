@@ -1,11 +1,11 @@
 {{define "header"}}<header class="ks-header">
 <div class="ks-wrap ks-header__inner">
 <a class="ks-brand" href="/" aria-label="{{.Site.Name}}, home">{{if .Site.LogoURL}}<img src="{{imgsrc .Site.LogoURL}}" alt="{{.Site.Name}}" height="28">{{else}}<span class="ks-brand__name">{{.Site.Name}}</span>{{end}}</a>
-{{if .Site.Nav}}<nav class="ks-nav" aria-label="Primary">{{range .Site.Nav}}{{template "nav-link" dict "Item" . "Path" $.Path}}{{end}}</nav>
+{{if .Site.Nav}}<nav class="ks-nav" aria-label="Primary">{{range .Site.Nav}}<div class="ks-nav__item">{{template "nav-link" dict "Item" . "Path" $.Path}}{{with .Children}}<ul class="ks-nav__sub">{{range .}}<li>{{template "nav-link" dict "Item" . "Path" $.Path}}</li>{{end}}</ul>{{end}}</div>{{end}}</nav>
 {{end}}<div class="ks-header__end">
 <details class="ks-menu"><summary class="ks-menu__toggle">Menu</summary>
 <div class="ks-menu__panel">
-{{if .Site.Nav}}<nav aria-label="Primary mobile">{{range .Site.Nav}}{{template "nav-link" dict "Item" . "Path" $.Path}}{{end}}</nav>
+{{if .Site.Nav}}<nav aria-label="Primary mobile">{{range .Site.Nav}}{{template "nav-link" dict "Item" . "Path" $.Path}}{{range .Children}}{{template "nav-link" dict "Item" . "Path" $.Path}}{{end}}{{end}}</nav>
 {{end}}<div class="ks-menu__actions">
 {{template "ks-setting-link" (dict "URL" .Settings.app_signin_url "Label" .Settings.app_signin_label "Fallback" "Sign in" "Class" "hm-btn hm-btn--secondary ks-signin")}}
 {{template "ks-setting-link" (dict "URL" .Settings.app_signup_url "Label" .Settings.app_signup_label "Fallback" "Start free" "Class" "hm-btn ks-signup")}}

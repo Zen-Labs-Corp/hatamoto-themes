@@ -104,6 +104,12 @@
 .ks-actions { display: flex; align-items: center; gap: .5rem; }
 .ks-body .ks-actions .hm-btn, .ks-body .ks-menu__actions .hm-btn { min-height: 2.25rem; padding-inline: .95rem; }
 .ks-nav a { padding-block: .25rem; }
+.ks-nav__item { position: relative; }
+.ks-nav__item > span { color: var(--ks-muted); font-size: .95rem; cursor: default; }
+.ks-nav__sub { display: none; position: absolute; inset-inline-start: 0; inset-block-start: 100%; z-index: 30; min-inline-size: 12rem; margin: 0; padding: .4rem; list-style: none; background: var(--ks-surface); border: 1px solid var(--ks-line); border-radius: var(--hm-radius-md); box-shadow: 0 12px 32px color-mix(in srgb, var(--hm-text) 14%, transparent); }
+.ks-nav__item:hover > .ks-nav__sub, .ks-nav__item:focus-within > .ks-nav__sub { display: block; }
+.ks-nav__sub a { display: block; padding: .4rem .6rem; border-radius: var(--hm-radius-sm); white-space: nowrap; }
+.ks-nav__sub a:hover { background: color-mix(in srgb, var(--hm-text) 6%, transparent); }
 .ks-menu { display: none; position: relative; }
 .ks-menu__toggle { display: inline-flex; align-items: center; min-height: 2.25rem; padding-inline: .9rem; border: 1px solid var(--ks-line); border-radius: 999px; color: var(--hm-text); font-size: .9rem; cursor: pointer; list-style: none; }
 .ks-menu__toggle::-webkit-details-marker { display: none; }

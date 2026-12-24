@@ -140,6 +140,12 @@ const count = (types, t) => types.filter((x) => x === t).length;
     await page.keyboard.press('Tab');
     if (!(await page.evaluate(() => document.activeElement.classList.contains('ks-signup')))) bad(where, '.ks-signup does not follow .ks-signin');
   }
+  const subs = await page.$$eval('.ks-nav__sub a', (as) => as.map((a) => a.getAttribute('href')));
+  const flat = await page.$$eval('.ks-menu__panel nav a', (as) => as.map((a) => a.getAttribute('href')));
+  if (!subs.includes('/features/client-portal')) bad(where, 'desktop nav has no submenu link');
+  if (!flat.includes('/features/client-portal')) bad(where, 'mobile menu has no submenu link');
+  if (subs.length) await page.hover('.ks-nav__item:first-child > a');
+  if (!(await page.isVisible('.ks-nav__sub a'))) bad(where, 'submenu not shown on hover');
   console.log('done header');
 
   // A large uploaded logo (the seed has no site logo) must stay header sized.
