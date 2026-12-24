@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- Course pages for the members plugin's courses: a course list, a course page with the facts and the price card beside the course's own blocks, and a lesson page with the course outline as a side rail (in place on phones, height-limited), Mark complete and previous / next.
+- Locked lessons show "This lesson is part of <course>" with Enrol now and Sign in; paid and members posts keep their gate.
+- Styles for the enrol page, My courses on the account page and a printable certificate (one A4 page). They load only on pages that show course content.
+- A home page with no posts shows the courses; a teacher's page lists their courses.
+- Publisher and podcast pages are unchanged.
+
 ## 1.5.0
 
 - The footer shows a “Powered by Hatamoto CMS” link to hatamoto.dev after the copyright.

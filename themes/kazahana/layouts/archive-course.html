@@ -1,0 +1,5 @@
+{{/* The course list: every published course in the owner's order (attribute order), as cards with cover, level, length and teacher. Prices are on each course page. */}}
+{{define "content"}}{{$q := query (dict "schema" "course" "order" "attr:order" "limit" 100)}}<div class="kz-wrap kz-listing kz-crs-list">
+{{template "kz-pagehead" dict "Eyebrow" "Courses" "Title" .Page.Name "Lede" .Page.Description "Total" $q "One" "course" "Many" "courses"}}
+{{with $q.Items}}<div class="kz-crs-cards">{{range .}}{{template "kz-crs-card" dict "Item" . "Level" 2}}{{end}}</div>{{else}}<p class="kz-empty">No courses yet.</p>{{end}}
+</div>{{end}}

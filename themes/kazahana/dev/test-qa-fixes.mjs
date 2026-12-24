@@ -41,8 +41,10 @@ const checks = {
     }
   },
   version() {
-    ok(JSON.parse(T('theme.json')).version === '1.4.0', 'version: theme.json is not 1.4.0');
-    ok(/^## (.+)$/m.exec(T('CHANGELOG.md'))?.[1] === '1.4.0', 'version: CHANGELOG first entry is not ## 1.4.0');
+    const v = JSON.parse(T('theme.json')).version;
+    const first = /^## (\d+\.\d+\.\d+)\s*$/m.exec(T('CHANGELOG.md'))?.[1]; // skips "## Unreleased"
+    ok(/^\d+\.\d+\.\d+$/.test(v), `version: theme.json version "${v}" is not x.y.z`);
+    ok(first === v, `version: first released CHANGELOG heading ${first} differs from theme.json ${v}`);
   },
 };
 for (const n of want) { if (!checks[n]) { console.error('unknown check ' + n); process.exit(2); } checks[n](); }

@@ -1,0 +1,26 @@
+{{/* Kazahana courses library: defines for course, lesson and course archive pages, all named kz-crs-*. Styles: assets/courses.css, linked by kz-crs-css (head) only where course markup is. */}}
+{{/* kz-crs-css: dot is the page view. Links courses.css on course and lesson pages and the course archive, and on pages with a members course block, the certificate or an account with courses. Prints nothing anywhere else. */}}
+{{define "kz-crs-css"}}{{$on := false}}{{$s := printf "%v" .SchemaSlug}}{{if or (eq $s "course") (eq $s "lesson")}}{{$on = true}}{{end}}{{range .Blocks}}{{if or (hasPrefix .Type "members_course_") (eq .Type "members_certificate")}}{{$on = true}}{{else if eq .Type "members_account"}}{{with .Content}}{{if or .courses .withdrawals}}{{$on = true}}{{end}}{{end}}{{end}}{{end}}{{if $on}}<link rel="stylesheet" href="/theme/assets/courses.css">
+{{end}}{{end}}
+
+{{/* kz-crs-card: one course card: cover, level and length, title, subtitle (else excerpt), instructor. dict "Item" (query item) "Level" 2|3 "Lead" bool */}}
+{{define "kz-crs-card"}}{{$it := .Item}}{{$a := $it.Attrs}}<article class="kz-crs-card{{if .Lead}} kz-crs-card--lead{{end}}">
+{{with $it.Image}}<a class="kz-crs-card__img" href="{{$it.URL}}" tabindex="-1" aria-hidden="true"><img src="{{imgsrc .}}"{{with srcset .}} srcset="{{.}}" sizes="(max-width: 719px) 100vw, 520px"{{end}} alt="" loading="lazy" decoding="async"></a>{{end}}
+<div class="kz-crs-card__txt">{{if or $a.level $a.length_text}}<p class="kz-eyebrow">{{with $a.level}}<b>{{.}}</b>{{end}}{{if and $a.level $a.length_text}}<span class="kz-sep"></span>{{end}}{{with $a.length_text}}{{.}}{{end}}</p>{{end}}
+{{if eq .Level 2}}<h2><a href="{{$it.URL}}">{{$it.Title}}</a></h2>{{else}}<h3><a href="{{$it.URL}}">{{$it.Title}}</a></h3>{{end}}
+{{with default $it.Excerpt $a.subtitle}}<p class="kz-dek">{{.}}</p>{{end}}
+{{with $it.Author}}<p class="kz-meta"><span>{{.}}</span></p>{{end}}</div></article>{{end}}
+
+{{/* kz-crs-facts: the course facts card (level, length, who it is for, instructor); nothing when all are empty. dict "A" .Attrs "Author" .Entity.Author */}}
+{{define "kz-crs-facts"}}{{$a := .A}}{{if or $a.level $a.length_text $a.audience .Author}}<dl class="kz-crs-facts">{{with $a.level}}<div><dt>Level</dt><dd>{{.}}</dd></div>{{end}}{{with $a.length_text}}<div><dt>Length</dt><dd>{{.}}</dd></div>{{end}}{{with $a.audience}}<div><dt>For</dt><dd>{{.}}</dd></div>{{end}}{{with .Author}}<div><dt>Teacher</dt><dd>{{if .URL}}<a href="{{.URL}}">{{.Name}}</a>{{else}}{{.Name}}{{end}}</dd></div>{{end}}</dl>{{end}}{{end}}
+
+{{/* kz-crs-home: a courses site's home (no posts, at least one course): the hero block when it comes first, the featured course band, then the other blocks (as page-body does). dict "Root" . "Courses" (query result) */}}
+{{define "kz-crs-home"}}{{$r := .Root}}{{$items := .Courses.Items}}{{$hero := false}}{{with $r.Blocks}}{{with index . 0}}{{if or (eq .Type "hero") .Native}}{{$hero = true}}{{end}}{{end}}{{end}}{{$arch := ""}}{{with index $items 0}}{{$parts := split .URL "/"}}{{$last := index $parts (sub (len $parts) 1)}}{{if $last}}{{$arch = trimSuffix .URL (printf "/%s" $last)}}{{end}}{{end}}
+{{if $hero}}{{template "section" (index $r.Blocks 0)}}
+{{end}}<link rel="stylesheet" href="/theme/assets/courses.css">
+<section class="kz-wrap kz-crs-feature" aria-labelledby="hm-kz-crs-feat-h"><h2 id="hm-kz-crs-feat-h" class="kz-label">{{if gt (len $items) 1}}Courses{{else}}Featured course{{end}}</h2>
+{{template "kz-crs-card" dict "Item" (index $items 0) "Level" 3 "Lead" true}}
+{{if gt (len $items) 1}}<div class="kz-crs-cards">{{range $i, $it := $items}}{{if $i}}{{template "kz-crs-card" dict "Item" $it "Level" 3}}{{end}}{{end}}</div>
+{{end}}{{with $arch}}<p><a class="kz-more" href="{{.}}">All courses <span aria-hidden="true">&rarr;</span></a></p>{{end}}</section>
+{{range $i, $b := $r.Blocks}}{{if not (and $hero (eq $i 0))}}{{template "section" $b}}
+{{end}}{{end}}{{if and $r.Body (not $r.Blocks)}}<div class="kz-wrap kz-col"><div class="kz-prose hm-prose">{{$r.Body}}</div></div>{{end}}{{end}}

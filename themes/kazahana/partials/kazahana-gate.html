@@ -1,10 +1,10 @@
 {{/* The gate at the cut: plan picker when core sends plans, the plain 1.3.0 card otherwise. The first region (CONTRACT) is the only place that reads core gate data (.Content keys other than level, and the plan maps); everything after it gets normalised values. Keys: THEMES.md, Gated entries and the cut. Prices are core's display strings in major units (monthly_major, yearly_major, yearly_per_month_major); the minor-unit keys monthly and yearly are never read, and nothing here does arithmetic on money. */}}
 
 {{/* ==== CONTRACT region start ==== */}}
-{{/* kz-gate: dot is the section context. Picker when the level is not members and some plan has id, name and free false; otherwise the 1.3.0 card. */}}
+{{/* kz-gate: dot is the section context. Picker when the level is not members and some plan has id, name and free false; otherwise the 1.3.0 card. Level tiers with enrolled in tiers prints the course gate instead. */}}
 {{define "kz-gate" -}}
 {{- $p := "" -}}{{with .Page}}{{with .Path}}{{$p = .}}{{end}}{{end -}}
-{{- $lvl := "" -}}{{$plans := list -}}{{$min := 0 -}}{{$co := "" -}}{{$su := "" -}}{{$cur := "" -}}{{$in := false -}}
+{{- $lvl := "" -}}{{$plans := list -}}{{$min := 0 -}}{{$co := "" -}}{{$su := "" -}}{{$cur := "" -}}{{$in := false -}}{{$enr := false -}}
 {{- with .Content}}
   {{- with .level}}{{$lvl = printf "%v" .}}{{end -}}
   {{- with .plans}}{{if eq (printf "%T" .) "[]interface {}"}}{{$plans = .}}{{end}}{{end -}}
@@ -13,7 +13,9 @@
   {{- with .signup_action}}{{$v := printf "%v" .}}{{if hasPrefix $v "/p/"}}{{with cta $v}}{{$su = .}}{{end}}{{end}}{{end -}}
   {{- if eq (printf "%v" .signed_in) "true"}}{{$in = true}}{{end -}}
   {{- with .viewer_plan}}{{$cur = printf "%v" .}}{{$in = true}}{{end -}}
+  {{- with .tiers}}{{$tt := printf "%T" .}}{{if or (eq $tt "[]interface {}") (eq $tt "[]string")}}{{range .}}{{if eq (printf "%v" .) "enrolled"}}{{$enr = true}}{{end}}{{end}}{{end}}{{end -}}
 {{- end -}}
+{{- if ne $lvl "tiers"}}{{$enr = false}}{{end -}}
 {{- $hasFree := false -}}{{$nP := 0 -}}{{$nM := 0 -}}{{$nY := 0 -}}{{$nB := 0 -}}
 {{- range $i, $pl := $plans -}}
   {{- if eq (printf "%T" $pl) "map[string]interface {}" -}}
@@ -52,7 +54,9 @@
 {{- end -}}
 {{- $sel := $r1 -}}{{if lt $sel 0}}{{$sel = $r2}}{{end -}}
 {{- $m := eq $lvl "members" -}}
-{{- if and (not $m) (ge $sel 0) -}}
+{{- if $enr -}}
+  {{- template "kz-gate-course" (dict "Path" $p "Plans" $plans "In" $in) -}}
+{{- else if and (not $m) (ge $sel 0) -}}
   {{- $g := dict "Path" $p "Plans" $plans "Rec" $sel "Min" $min "Checkout" $co "Signup" $su "In" $in "Cur" $cur "HasFree" $hasFree "Both" $both "Iv" $iv -}}
   {{- template "kz-gate-head" (dict "G" $g "N" $sel "P" (index $plans $sel)) -}}
 {{- else -}}
@@ -106,6 +110,14 @@
   {{- template "kz-gate-label-text" (dict "N" .N "Trial" $tr "Upgrade" (ne .G.Cur "")) -}}
 {{- end -}}
 {{- end}}
+{{/* kz-gate-course: dict "Path" "Plans" (raw) "In". Course plans of access.gate: id course-<key>, name, features, summary. Others are skipped. */}}
+{{define "kz-gate-course" -}}
+{{- $r := . -}}{{$n := 0 -}}{{$first := "" -}}
+{{- range .Plans}}{{if eq (printf "%T" .) "map[string]interface {}"}}{{$id := printf "%v" .id}}{{if and (hasPrefix $id "course-") (gt (len $id) 7) .name}}{{$n = add $n 1}}{{if not $first}}{{$first = printf "%v" .name}}{{end}}{{end}}{{end}}{{end -}}
+{{- template "kz-gate-course-open" (dict "Path" $r.Path "N" $n "Name" $first) -}}
+{{- range .Plans}}{{if eq (printf "%T" .) "map[string]interface {}"}}{{$id := printf "%v" .id}}{{if and (hasPrefix $id "course-") (gt (len $id) 7) .name}}{{$feat := list}}{{with .features}}{{if eq (printf "%T" .) "[]interface {}"}}{{$feat = .}}{{end}}{{end}}{{$sum := ""}}{{with .summary}}{{$sum = printf "%v" .}}{{end}}{{template "kz-gate-course-row" (dict "Name" (printf "%v" .name) "Key" (slice $id 7) "Feat" $feat "Summary" $sum "Many" (gt $n 1))}}{{end}}{{end}}{{end -}}
+{{- template "kz-gate-course-close" (dict "Path" $r.Path "In" $r.In) -}}
+{{- end}}
 {{/* ==== CONTRACT region end ==== */}}
 
 {{/* kz-gate-basic: the 1.3.0 card (links only), kept byte for byte. dict "Path" "Members" */}}
@@ -117,6 +129,20 @@
 <p class="kz-gate__cta"><a class="kz-btn kz-btn--accent kz-btn--lg" href="/subscribe{{with $p}}?from={{.}}{{end}}">{{if $m}}Join free{{else}}See plans{{end}}</a></p>
 <p class="kz-gate__alt"><span>Already a reader? <a href="/signin{{with $p}}?from={{.}}{{end}}">Sign in</a></span></p>
 </section>{{end}}
+
+{{/* kz-gate-course-open / -row / -close: the course gate (enrolled lessons). */}}
+{{define "kz-gate-course-open"}}<p class="kz-cut"><span>The cut &middot; the rest is for enrolled students</span></p>
+<section class="kz-gate kz-gate--course" aria-labelledby="hm-kz-gate-h">
+<p class="kz-gate__tag"><span class="kz-tag kz-tag--paid">{{template "kz-lock"}}Course</span></p>
+<h2 id="hm-kz-gate-h">{{if eq .N 1}}This lesson is part of {{.Name}}{{else if .N}}This lesson is part of these courses{{else}}This lesson is for enrolled students{{end}}</h2>
+{{if not .N}}<p>Enrol in the course to read the rest and follow along.</p>
+{{$last := index (split .Path "/") (sub (len (split .Path "/")) 1)}}{{$course := ""}}{{if $last}}{{$course = trimSuffix .Path (printf "/%s" $last)}}{{end}}{{if $course}}<p class="kz-gate__cta"><a class="kz-btn kz-btn--accent kz-btn--lg" href="{{$course}}">See the course</a></p>
+{{end}}{{end}}{{end}}
+{{define "kz-gate-course-row"}}<div class="kz-gate__course">{{if .Many}}<h3>{{.Name}}</h3>{{end}}<p>{{range .Feat}}{{.}}. {{end}}{{.Summary}}</p>
+<p class="kz-gate__cta"><a class="kz-btn kz-btn--accent kz-btn--lg" href="/enrol?course={{.Key}}">Enrol now{{if .Many}}<span class="kz-sr"> in {{.Name}}</span>{{end}}</a></p></div>
+{{end}}
+{{define "kz-gate-course-close"}}{{if not .In}}<p class="kz-gate__alt"><span>Already a student? <a href="/signin{{with .Path}}?from={{.}}{{end}}">Sign in</a></span></p>
+{{end}}</section>{{end}}
 
 {{/* kz-gate-label-text: dict "N" "Trial" "Upgrade" */}}
 {{define "kz-gate-label-text"}}<span class="kz-go__l kz-go--{{.N}}">{{if .Upgrade}}Upgrade{{else if .Trial}}Start {{.Trial}} day{{if ne .Trial 1}}s{{end}} free{{else}}Continue to checkout{{end}}</span>{{end}}

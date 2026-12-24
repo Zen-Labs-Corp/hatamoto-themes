@@ -1,0 +1,406 @@
+<!--
+Dev only, never packaged. Markup of the members plugin's course sections, to check
+the theme's styles without the plugin installed. dev/shoot-courses.mjs inserts one
+<template> at a time into a seed page.
+
+  a-*  the markup skeletons of the members courses contract (appendix "markup"),
+       rendered with sample data. a-account is the members_account shell with the
+       contract's My courses block inside.
+  r-*  the real output of the members plugin 0.1.9 sections (members_course_outline,
+       members_course_enrol, members_course_player, members_course_catalogue,
+       members_course_enrol_form, members_account, members_signin, members_welcome),
+       including their inline <style> blocks.
+  lesson-teaser  two paragraphs of lesson text before the cut, shown above the
+       gate card rendered by dev/gate-render (gate-cases.json, enrolled cases).
+
+The contract's .hm-members-gate branch is not fixtured: kazahana overrides
+members_gate, so its gate comes from dev/gate-render, not from the plugin.
+
+The sample course is invented (Northlight School, "Watercolour from zero").
+Every section is wrapped in core's <section class="hm-section hm-section--TYPE">.
+/media/photo.png is a placeholder the shoot script swaps for a seed photo.
+
+Regenerate: take the contract's markup appendix and the plugin's section files from
+the first-party repository (the members plugin at 0.1.9), copy the two sets into two
+folders, parse each folder with a copy of dev/gate-render/main.go (glob changed to
+the folder), execute section-<type> on the sample data, wrap each output as above and
+paste it here. Do not edit the rendered markup by hand.
+-->
+<template id="a-outline">
+<section class="hm-section hm-section--members_course_outline"><nav class="hm-crs hm-crs-outline" aria-label="Course outline">
+<section class="hm-crs-outline__module">
+<h3>Basics</h3>
+<ol><li class="hm-crs-outline__item hm-crs-outline__item--done hm-crs-outline__item--preview"><a href="/courses/watercolour-from-zero/watercolour-from-zero-what-you-need">What you need</a></li><li class="hm-crs-outline__item hm-crs-outline__item--done"><a href="/courses/watercolour-from-zero/watercolour-from-zero-your-first-wash">Your first wash</a></li></ol>
+</section><section class="hm-crs-outline__module">
+<h3>Colour</h3>
+<ol><li class="hm-crs-outline__item hm-crs-outline__item--done"><a href="/courses/watercolour-from-zero/watercolour-from-zero-mixing-greens">Mixing greens</a></li><li class="hm-crs-outline__item hm-crs-outline__item--current"><a href="/courses/watercolour-from-zero/watercolour-from-zero-skies-in-one-pass">Skies in one pass</a></li><li class="hm-crs-outline__item hm-crs-outline__item--locked"><a href="/courses/watercolour-from-zero/watercolour-from-zero-trees-and-distance">Trees and distance</a></li></ol>
+</section>
+</nav></section>
+</template>
+<template id="a-enrol">
+<section class="hm-section hm-section--members_course_enrol"><aside class="hm-crs hm-crs-enrol">
+<div class="hm-crs-price"><span class="hm-crs-price__amount">€89</span></div>
+<p class="hm-crs-progress">14 lessons</p>
+<a class="hm-crs-btn" href="/enrol?course=watercolour-from-zero">Enrol now</a>
+</aside></section>
+</template>
+<template id="a-player">
+<section class="hm-section hm-section--members_course_player"><div class="hm-crs hm-crs-player">
+<nav class="hm-crs hm-crs-outline" aria-label="Course outline">
+<section class="hm-crs-outline__module">
+<h3>Basics</h3>
+<ol><li class="hm-crs-outline__item hm-crs-outline__item--done hm-crs-outline__item--preview"><a href="/courses/watercolour-from-zero/watercolour-from-zero-what-you-need">What you need</a></li><li class="hm-crs-outline__item hm-crs-outline__item--done"><a href="/courses/watercolour-from-zero/watercolour-from-zero-your-first-wash">Your first wash</a></li></ol>
+</section><section class="hm-crs-outline__module">
+<h3>Colour</h3>
+<ol><li class="hm-crs-outline__item hm-crs-outline__item--done"><a href="/courses/watercolour-from-zero/watercolour-from-zero-mixing-greens">Mixing greens</a></li><li class="hm-crs-outline__item hm-crs-outline__item--current"><a href="/courses/watercolour-from-zero/watercolour-from-zero-skies-in-one-pass">Skies in one pass</a></li><li class="hm-crs-outline__item hm-crs-outline__item--locked"><a href="/courses/watercolour-from-zero/watercolour-from-zero-trees-and-distance">Trees and distance</a></li></ol>
+</section>
+</nav>
+<div class="hm-crs-player__body">
+<p class="hm-crs-progress">7 of 14 lessons done</p>
+<form class="hm-crs-complete" method="post" action="/p/members/complete">
+<input type="hidden" name="csrf" value="fixture">
+<input type="hidden" name="lesson" value="skies-in-one-pass">
+<button type="submit">Mark complete</button>
+</form>
+<p class="hm-crs-player__nav"><a href="/courses/watercolour-from-zero/watercolour-from-zero-mixing-greens">Previous</a> <a href="/courses/watercolour-from-zero/watercolour-from-zero-trees-and-distance">Next</a></p>
+</div>
+</div></section>
+</template>
+<template id="a-catalogue">
+<section class="hm-section hm-section--members_course_catalogue"><div class="hm-crs">
+<article class="hm-crs-enrol">
+<h3><a href="/courses/watercolour-from-zero">Watercolour from zero</a></h3>
+<div class="hm-crs-price"><span class="hm-crs-price__amount">€89</span></div>
+<p class="hm-crs-progress">14 lessons</p>
+</article><article class="hm-crs-enrol">
+<h3><a href="/courses/painting-with-children">Painting with children</a></h3>
+<div class="hm-crs-price"><span class="hm-crs-price__amount">Free</span></div>
+<p class="hm-crs-progress">8 lessons</p>
+</article>
+</div></section>
+</template>
+<template id="a-enrol-form">
+<section class="hm-section hm-section--members_course_enrol_form"><form class="hm-crs hm-crs-enrol" method="post" action="/p/members/enrol">
+<ol class="hm-crs-steps"><li>Your email</li><li>Confirm</li><li>Start</li></ol>
+<input type="hidden" name="csrf" value="fixture">
+<input type="hidden" name="course" value="watercolour-from-zero">
+
+<label>Your email <input type="email" name="email" required></label>
+<div class="hm-crs-price"><span class="hm-crs-price__amount">€89</span></div>
+<label class="hm-crs-waiver"><input type="checkbox" name="waiver" value="1"> I agree the course starts now and I lose the 14 day withdrawal right once I begin.</label>
+<p class="hm-crs-notice">You get access as soon as you pay.</p>
+<button type="submit" class="hm-crs-btn">Enrol</button>
+</form></section>
+</template>
+<template id="a-certificate">
+<section class="hm-section hm-section--members_certificate"><article class="hm-crs hm-crs-certificate">
+<h1>Certificate of completion</h1>
+<p>Alex Example</p>
+<p>Watercolour from zero</p>
+<p>Northlight School, 24 December 2026</p>
+<p class="hm-crs-notice">Code NL-7Q2-K9P</p>
+</article></section>
+</template>
+<template id="a-account">
+<section class="hm-section hm-section--members_account"><div class="hm-mb">
+<p>reader@example.com</p>
+<h2>Your plan</h2>
+<p><strong>Free</strong></p>
+<section class="hm-crs hm-crs-account">
+<h2>My courses</h2>
+<div>
+<p>Watercolour from zero</p>
+<p class="hm-crs-progress">7 of 14 lessons</p>
+<a class="hm-crs-continue" href="/courses/watercolour-from-zero/watercolour-from-zero-skies-in-one-pass">Continue</a>
+</div><div>
+<p>Painting with children</p>
+<p class="hm-crs-progress">8 of 8 lessons</p>
+<a class="hm-crs-continue" href="/courses/painting-with-children">Continue</a>
+</div>
+</section>
+</div></section>
+</template>
+<template id="r-outline">
+<section class="hm-section hm-section--members_course_outline"><nav class="hm-crs hm-crs-outline" aria-label="Course outline">
+<style>.hm-crs-outline ol{list-style:none;margin:0;padding:0}.hm-crs-outline__item{padding:.2rem 0}.hm-crs-outline__item--current{font-weight:600}.hm-crs-outline__item--locked{opacity:.6}</style>
+<p class="hm-crs-progress">7 of 14 lessons done</p>
+<section class="hm-crs-outline__module">
+<h3>Basics</h3>
+<ol><li class="hm-crs-outline__item hm-crs-outline__item--done hm-crs-outline__item--preview"><span>1</span> <a href="/courses/watercolour-from-zero/watercolour-from-zero-what-you-need">What you need</a> <small>Done</small> <small>4 min</small></li>
+<li class="hm-crs-outline__item hm-crs-outline__item--done"><span>2</span> <a href="/courses/watercolour-from-zero/watercolour-from-zero-your-first-wash">Your first wash</a> <small>Done</small> <small>12 min</small></li>
+</ol>
+</section>
+<section class="hm-crs-outline__module">
+<h3>Colour</h3>
+<ol><li class="hm-crs-outline__item hm-crs-outline__item--done"><span>3</span> <a href="/courses/watercolour-from-zero/watercolour-from-zero-mixing-greens">Mixing greens</a> <small>Done</small> <small>9 min</small></li>
+<li class="hm-crs-outline__item hm-crs-outline__item--current"><span>4</span> <a href="/courses/watercolour-from-zero/watercolour-from-zero-skies-in-one-pass" aria-current="page">Skies in one pass</a> <small>15 min</small></li>
+<li class="hm-crs-outline__item hm-crs-outline__item--locked"><span>5</span> <a href="/courses/watercolour-from-zero/watercolour-from-zero-trees-and-distance">Trees and distance</a> <small>Locked</small> <small>11 min</small></li>
+</ol>
+</section>
+</nav></section>
+</template>
+<template id="r-enrol">
+<section class="hm-section hm-section--members_course_enrol"><aside class="hm-crs hm-crs-enrol">
+<style>
+.hm-crs-enrol{max-width:30rem;margin:1.5rem auto;padding:1rem;border:1px solid currentColor;border-radius:.4rem;line-height:1.5}
+.hm-crs-enrol .hm-crs-price__amount{font-size:1.5rem;font-weight:600}
+.hm-crs-enrol .hm-crs-btn{display:inline-block;padding:.55rem 1.1rem;border:1px solid currentColor;border-radius:.4rem;color:inherit;text-decoration:none}
+</style>
+<div class="hm-crs-price"><span class="hm-crs-price__amount">€89</span></div>
+<p class="hm-crs-progress">14 lessons</p>
+<a class="hm-crs-btn" href="/enrol?course=watercolour-from-zero">Enrol now</a>
+</aside></section>
+</template>
+<template id="r-enrol-closed">
+<section class="hm-section hm-section--members_course_enrol"><aside class="hm-crs hm-crs-enrol">
+<style>
+.hm-crs-enrol{max-width:30rem;margin:1.5rem auto;padding:1rem;border:1px solid currentColor;border-radius:.4rem;line-height:1.5}
+.hm-crs-enrol .hm-crs-price__amount{font-size:1.5rem;font-weight:600}
+.hm-crs-enrol .hm-crs-btn{display:inline-block;padding:.55rem 1.1rem;border:1px solid currentColor;border-radius:.4rem;color:inherit;text-decoration:none}
+</style>
+<div class="hm-crs-price"><span class="hm-crs-price__amount">€89</span></div>
+<p class="hm-crs-progress">14 lessons</p>
+<p class="hm-crs-notice">Enrolment is closed for this course.</p>
+</aside></section>
+</template>
+<template id="r-player">
+<section class="hm-section hm-section--members_course_player"><div class="hm-crs hm-crs-player">
+<p class="hm-crs-progress">7 / 14</p>
+<div class="hm-crs-complete"><form method="post" action="/p/members/complete"><input type="hidden" name="csrf" value="fixture"><input type="hidden" name="lesson" value="skies-in-one-pass"><button class="hm-crs-btn" type="submit">Mark complete</button></form></div>
+<nav class="hm-crs-player__nav" aria-label="Previous and next lesson"><a href="/courses/watercolour-from-zero/watercolour-from-zero-mixing-greens" rel="prev">‹ Mixing greens</a> <a href="/courses/watercolour-from-zero/watercolour-from-zero-trees-and-distance" rel="next">Next: Trees and distance ›</a></nav>
+<nav class="hm-crs hm-crs-outline" aria-label="Course outline">
+<style>.hm-crs-outline ol{list-style:none;margin:0;padding:0}.hm-crs-outline__item{padding:.2rem 0}.hm-crs-outline__item--current{font-weight:600}.hm-crs-outline__item--locked{opacity:.6}</style>
+<p class="hm-crs-progress">7 of 14 lessons done</p>
+<section class="hm-crs-outline__module">
+<h3>Basics</h3>
+<ol><li class="hm-crs-outline__item hm-crs-outline__item--done hm-crs-outline__item--preview"><span>1</span> <a href="/courses/watercolour-from-zero/watercolour-from-zero-what-you-need">What you need</a> <small>Done</small> <small>4 min</small></li>
+<li class="hm-crs-outline__item hm-crs-outline__item--done"><span>2</span> <a href="/courses/watercolour-from-zero/watercolour-from-zero-your-first-wash">Your first wash</a> <small>Done</small> <small>12 min</small></li>
+</ol>
+</section>
+<section class="hm-crs-outline__module">
+<h3>Colour</h3>
+<ol><li class="hm-crs-outline__item hm-crs-outline__item--done"><span>3</span> <a href="/courses/watercolour-from-zero/watercolour-from-zero-mixing-greens">Mixing greens</a> <small>Done</small> <small>9 min</small></li>
+<li class="hm-crs-outline__item hm-crs-outline__item--current"><span>4</span> <a href="/courses/watercolour-from-zero/watercolour-from-zero-skies-in-one-pass" aria-current="page">Skies in one pass</a> <small>15 min</small></li>
+<li class="hm-crs-outline__item hm-crs-outline__item--locked"><span>5</span> <a href="/courses/watercolour-from-zero/watercolour-from-zero-trees-and-distance">Trees and distance</a> <small>Locked</small> <small>11 min</small></li>
+</ol>
+</section>
+</nav>
+</div></section>
+</template>
+<template id="r-player-done">
+<section class="hm-section hm-section--members_course_player"><div class="hm-crs hm-crs-player">
+<p class="hm-crs-progress">7 / 14</p>
+<p class="hm-crs-complete">Completed</p>
+<nav class="hm-crs-player__nav" aria-label="Previous and next lesson"><a href="/courses/watercolour-from-zero/watercolour-from-zero-mixing-greens" rel="prev">‹ Mixing greens</a> <a href="/courses/watercolour-from-zero/watercolour-from-zero-trees-and-distance" rel="next">Next: Trees and distance ›</a></nav>
+<nav class="hm-crs hm-crs-outline" aria-label="Course outline">
+<style>.hm-crs-outline ol{list-style:none;margin:0;padding:0}.hm-crs-outline__item{padding:.2rem 0}.hm-crs-outline__item--current{font-weight:600}.hm-crs-outline__item--locked{opacity:.6}</style>
+<p class="hm-crs-progress">7 of 14 lessons done</p>
+<section class="hm-crs-outline__module">
+<h3>Basics</h3>
+<ol><li class="hm-crs-outline__item hm-crs-outline__item--done hm-crs-outline__item--preview"><span>1</span> <a href="/courses/watercolour-from-zero/watercolour-from-zero-what-you-need">What you need</a> <small>Done</small> <small>4 min</small></li>
+<li class="hm-crs-outline__item hm-crs-outline__item--done"><span>2</span> <a href="/courses/watercolour-from-zero/watercolour-from-zero-your-first-wash">Your first wash</a> <small>Done</small> <small>12 min</small></li>
+</ol>
+</section>
+<section class="hm-crs-outline__module">
+<h3>Colour</h3>
+<ol><li class="hm-crs-outline__item hm-crs-outline__item--done"><span>3</span> <a href="/courses/watercolour-from-zero/watercolour-from-zero-mixing-greens">Mixing greens</a> <small>Done</small> <small>9 min</small></li>
+<li class="hm-crs-outline__item hm-crs-outline__item--current"><span>4</span> <a href="/courses/watercolour-from-zero/watercolour-from-zero-skies-in-one-pass" aria-current="page">Skies in one pass</a> <small>15 min</small></li>
+<li class="hm-crs-outline__item hm-crs-outline__item--locked"><span>5</span> <a href="/courses/watercolour-from-zero/watercolour-from-zero-trees-and-distance">Trees and distance</a> <small>Locked</small> <small>11 min</small></li>
+</ol>
+</section>
+</nav>
+</div></section>
+</template>
+<template id="r-player-locked">
+<section class="hm-section hm-section--members_course_player"><div class="hm-crs hm-crs-player">
+<p class="hm-crs-progress">7 / 14</p>
+<nav class="hm-crs-player__nav" aria-label="Previous and next lesson"><a href="/courses/watercolour-from-zero/watercolour-from-zero-mixing-greens" rel="prev">‹ Mixing greens</a> <a href="/courses/watercolour-from-zero/watercolour-from-zero-trees-and-distance" rel="next">Next: Trees and distance ›</a></nav>
+<nav class="hm-crs hm-crs-outline" aria-label="Course outline">
+<style>.hm-crs-outline ol{list-style:none;margin:0;padding:0}.hm-crs-outline__item{padding:.2rem 0}.hm-crs-outline__item--current{font-weight:600}.hm-crs-outline__item--locked{opacity:.6}</style>
+<p class="hm-crs-progress">7 of 14 lessons done</p>
+<section class="hm-crs-outline__module">
+<h3>Basics</h3>
+<ol><li class="hm-crs-outline__item hm-crs-outline__item--done hm-crs-outline__item--preview"><span>1</span> <a href="/courses/watercolour-from-zero/watercolour-from-zero-what-you-need">What you need</a> <small>Done</small> <small>4 min</small></li>
+<li class="hm-crs-outline__item hm-crs-outline__item--done"><span>2</span> <a href="/courses/watercolour-from-zero/watercolour-from-zero-your-first-wash">Your first wash</a> <small>Done</small> <small>12 min</small></li>
+</ol>
+</section>
+<section class="hm-crs-outline__module">
+<h3>Colour</h3>
+<ol><li class="hm-crs-outline__item hm-crs-outline__item--done"><span>3</span> <a href="/courses/watercolour-from-zero/watercolour-from-zero-mixing-greens">Mixing greens</a> <small>Done</small> <small>9 min</small></li>
+<li class="hm-crs-outline__item hm-crs-outline__item--current"><span>4</span> <a href="/courses/watercolour-from-zero/watercolour-from-zero-skies-in-one-pass" aria-current="page">Skies in one pass</a> <small>15 min</small></li>
+<li class="hm-crs-outline__item hm-crs-outline__item--locked"><span>5</span> <a href="/courses/watercolour-from-zero/watercolour-from-zero-trees-and-distance">Trees and distance</a> <small>Locked</small> <small>11 min</small></li>
+</ol>
+</section>
+</nav>
+</div></section>
+</template>
+<template id="r-catalogue">
+<section class="hm-section hm-section--members_course_catalogue"><div class="hm-crs">
+<article class="hm-crs-enrol">
+<img src="/media/photo.png" alt="">
+<h3><a href="/courses/watercolour-from-zero">Watercolour from zero</a></h3>
+<p>Beginner</p>
+<div class="hm-crs-price"><span class="hm-crs-price__amount">€89</span></div>
+<p class="hm-crs-progress">14 lessons · 3 h 40 min</p>
+</article>
+<article class="hm-crs-enrol">
+<img src="/media/photo.png" alt="">
+<h3><a href="/courses/painting-with-children">Painting with children</a></h3>
+<p>Beginner</p>
+<div class="hm-crs-price"><span class="hm-crs-price__amount">Free</span></div>
+<p class="hm-crs-progress">8 lessons · 2 h 10 min</p>
+</article>
+</div></section>
+</template>
+<template id="r-enrol-form-paid">
+<section class="hm-section hm-section--members_course_enrol_form"><div class="hm-crs hm-crs-enrol">
+<style>
+.hm-crs-enrol{max-width:30rem;margin:0 auto;padding:2rem 1rem;line-height:1.5}
+.hm-crs-enrol h2{margin:0 0 .5rem}
+.hm-crs-enrol label{display:block;margin:.5rem 0}
+.hm-crs-enrol input[type=email],.hm-crs-enrol input[type=text]{display:block;width:100%;box-sizing:border-box;margin-top:.25rem}
+.hm-crs-enrol .hm-crs-price__amount{font-size:1.5rem;font-weight:600}
+.hm-crs-enrol .hm-crs-btn{display:inline-block;padding:.55rem 1.1rem;border:1px solid currentColor;border-radius:.4rem;background:transparent;color:inherit;font:inherit;text-decoration:none;cursor:pointer}
+.hm-crs-enrol small{opacity:.75}
+</style>
+<h2>Watercolour from zero</h2>
+<p class="hm-crs-progress">14 lessons</p>
+<ol class="hm-crs-steps"><li>Enrol</li><li>Pay</li><li>Start</li></ol>
+<form method="post" action="/p/members/enrol"><input type="hidden" name="csrf" value="fixture"><input type="hidden" name="course" value="watercolour-from-zero">
+<label>Email <input type="email" name="email" autocomplete="email" required></label>
+<label>Name on your certificate <input type="text" name="name" maxlength="120" autocomplete="name"></label>
+<div class="hm-crs-price"><span class="hm-crs-price__amount">€89</span></div>
+<p><small>Includes VAT where it applies.</small></p>
+<label class="hm-crs-waiver"><input type="checkbox" name="waiver" value="1"> I want to start the course now. I understand that I lose my 14-day right to withdraw once access starts.</label>
+<p><small>Not ticked: you keep the 14 days, and your lessons unlock as soon as you pay.</small></p>
+<label><input type="checkbox" name="newsletter" value="1"> Also send me the newsletter</label>
+<button type="submit" class="hm-crs-btn">Enrol and pay €89</button>
+<p><small>Promo codes go in on the next screen.</small></p>
+</form>
+</div></section>
+</template>
+<template id="r-enrol-form-free">
+<section class="hm-section hm-section--members_course_enrol_form"><div class="hm-crs hm-crs-enrol">
+<style>
+.hm-crs-enrol{max-width:30rem;margin:0 auto;padding:2rem 1rem;line-height:1.5}
+.hm-crs-enrol h2{margin:0 0 .5rem}
+.hm-crs-enrol label{display:block;margin:.5rem 0}
+.hm-crs-enrol input[type=email],.hm-crs-enrol input[type=text]{display:block;width:100%;box-sizing:border-box;margin-top:.25rem}
+.hm-crs-enrol .hm-crs-price__amount{font-size:1.5rem;font-weight:600}
+.hm-crs-enrol .hm-crs-btn{display:inline-block;padding:.55rem 1.1rem;border:1px solid currentColor;border-radius:.4rem;background:transparent;color:inherit;font:inherit;text-decoration:none;cursor:pointer}
+.hm-crs-enrol small{opacity:.75}
+</style>
+<h2>Watercolour from zero</h2>
+<p class="hm-crs-progress">14 lessons</p>
+<ol class="hm-crs-steps"><li>Enrol</li><li>Start</li></ol>
+<form method="post" action="/p/members/enrol"><input type="hidden" name="csrf" value="fixture"><input type="hidden" name="course" value="watercolour-from-zero">
+<label>Email <input type="email" name="email" autocomplete="email" required></label>
+<div class="hm-crs-price"><span class="hm-crs-price__amount">Free</span></div>
+<button type="submit" class="hm-crs-btn">Enrol</button>
+</form>
+</div></section>
+</template>
+<template id="r-enrol-form-closed">
+<section class="hm-section hm-section--members_course_enrol_form"><div class="hm-crs hm-crs-enrol">
+<style>
+.hm-crs-enrol{max-width:30rem;margin:0 auto;padding:2rem 1rem;line-height:1.5}
+.hm-crs-enrol h2{margin:0 0 .5rem}
+.hm-crs-enrol label{display:block;margin:.5rem 0}
+.hm-crs-enrol input[type=email],.hm-crs-enrol input[type=text]{display:block;width:100%;box-sizing:border-box;margin-top:.25rem}
+.hm-crs-enrol .hm-crs-price__amount{font-size:1.5rem;font-weight:600}
+.hm-crs-enrol .hm-crs-btn{display:inline-block;padding:.55rem 1.1rem;border:1px solid currentColor;border-radius:.4rem;background:transparent;color:inherit;font:inherit;text-decoration:none;cursor:pointer}
+.hm-crs-enrol small{opacity:.75}
+</style>
+<h2>Watercolour from zero</h2>
+<p class="hm-crs-progress">14 lessons</p>
+<ol class="hm-crs-steps"><li>Enrol</li><li>Pay</li><li>Start</li></ol>
+<p class="hm-crs-notice">Enrolment is closed for this course.</p>
+<p><a href="/courses/watercolour-from-zero">Back to the course</a></p>
+</div></section>
+</template>
+<template id="r-account">
+<section class="hm-section hm-section--members_account"><div class="hm-mb">
+<style>
+.hm-mb{max-width:30rem;margin:0 auto;padding:2rem 1rem;line-height:1.5}
+.hm-mb h2{margin:0 0 .5rem}
+.hm-mb h3{margin:1.5rem 0 .5rem}
+.hm-mb label{display:block;margin:.5rem 0}
+.hm-mb ul{list-style:none;margin:0;padding:0}
+.hm-mb li{display:flex;gap:.75rem;align-items:center;justify-content:space-between;margin:.4rem 0}
+.hm-mb form{margin:0}
+.hm-mb button{display:inline-block;padding:.45rem 1rem;border:1px solid currentColor;border-radius:.4rem;background:transparent;color:inherit;font:inherit;cursor:pointer}
+.hm-mb small{opacity:.75}
+.hm-mb label small{display:block}
+.hm-mb li small{display:block}
+</style>
+<p>reader@example.com</p>
+<h2>Your plan</h2>
+<p><strong>Free</strong></p>
+<section class="hm-crs hm-crs-account">
+<h3>My courses</h3>
+<div>
+<p><strong>Watercolour from zero</strong></p>
+<p class="hm-crs-progress"><progress max="14" value="7">7 of 14</progress> <small>7 of 14 lessons</small></p>
+<p><a class="hm-crs-continue" href="/courses/watercolour-from-zero/watercolour-from-zero-skies-in-one-pass">Continue: Skies in one pass</a></p>
+</div>
+<div>
+<p><strong>Painting with children</strong></p>
+<p class="hm-crs-progress"><progress max="8" value="8">8 of 8</progress> <small>8 of 8 lessons</small></p>
+<p>Finished · <a class="hm-crs-continue" href="/courses/painting-with-children">Review the course</a></p>
+</div>
+</section>
+<section class="hm-crs hm-crs-account">
+<h3>Withdraw from a course</h3>
+<details><summary>Watercolour from zero: you can withdraw until 7 January 2027</summary>
+<form method="post" action="/p/members/withdraw"><input type="hidden" name="csrf" value="fixture"><input type="hidden" name="order" value="o1">
+<label><input type="checkbox" name="confirm" value="1" required> Yes, withdraw from Watercolour from zero. My access ends and I get €89 back.</label>
+<p><button type="submit">Withdraw and get a refund</button></p></form></details>
+</section>
+<h3>Saved (0)</h3>
+<p><small>Nothing saved yet.</small></p>
+<h3>Your data</h3>
+<p><a href="/p/members/export">Download my data</a></p>
+<form method="post" action="/p/members/signout"><input type="hidden" name="csrf" value="fixture"><p><button type="submit">Sign out</button></p></form>
+</div></section>
+</template>
+<template id="r-signin">
+<section class="hm-section hm-section--members_signin"><div class="hm-mb">
+<style>
+.hm-mb{max-width:30rem;margin:0 auto;padding:2rem 1rem;line-height:1.5}
+.hm-mb h2{margin:0 0 .5rem}
+.hm-mb label{display:block;margin:.75rem 0}
+.hm-mb input[type=email]{display:block;width:100%;max-width:26rem;padding:.5rem;margin-top:.25rem;font:inherit}
+.hm-mb button{display:inline-block;padding:.55rem 1.1rem;border:1px solid currentColor;border-radius:.4rem;background:transparent;color:inherit;font:inherit;cursor:pointer}
+.hm-mb-flash{padding:.6rem .8rem;border:1px solid currentColor;border-radius:.4rem}
+.hm-mb small{opacity:.75}
+</style>
+<p>We'll email you a link. No password.</p>
+<form method="post" action="/p/members/signin"><input type="hidden" name="from" value="/account"><label>Email<input type="email" name="email" required autocomplete="email"></label><p><button type="submit">Email me a link</button></p></form>
+<p><small>The link works once, for 15 minutes.</small></p>
+<p><small>Not a member yet? <a href="/signin?join=1&from=%2faccount">Join free</a></small></p>
+</div></section>
+</template>
+<template id="r-welcome">
+<section class="hm-section hm-section--members_welcome"><div class="hm-mb">
+<style>
+.hm-mb{max-width:30rem;margin:0 auto;padding:2rem 1rem;line-height:1.5}
+.hm-mb h2{margin:0 0 .5rem}
+.hm-mb label{display:block;margin:.5rem 0}
+.hm-mb button{display:inline-block;padding:.55rem 1.1rem;border:1px solid currentColor;border-radius:.4rem;background:transparent;color:inherit;font:inherit;cursor:pointer}
+.hm-mb small{opacity:.75}
+.hm-mb label small{display:block}
+</style>
+<h2>You're in. Thank you.</h2>
+<p>Receipt sent to reader@example.com</p>
+<style>.hm-mb .hm-crs-btn{display:inline-block;padding:.55rem 1.1rem;border:1px solid currentColor;border-radius:.4rem;color:inherit;text-decoration:none}</style>
+<p><a class="hm-crs-btn" href="/courses/watercolour-from-zero/watercolour-from-zero-what-you-need">Go to the course</a></p>
+<p><small>Your lessons are unlocked.</small></p>
+<p>We signed you in on this device.</p>
+
+<p><a href="/account">Your account</a></p>
+</div></section>
+</template>
+<template id="lesson-teaser">
+<p>Start with a flat brush, a lot of water and a pale mix of blue. Wet the paper first, then let the colour run from the top edge in one slow stroke.</p>
+<p>Tilt the board a little and leave it alone. The pigment settles on its own, and the soft edge you get is the sky.</p>
+</template>

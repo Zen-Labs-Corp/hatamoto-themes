@@ -1,0 +1,15 @@
+{{/* One lesson: the course, module and length above the title, the lesson text (core puts the members gate at the cut), then the page's blocks (the members course player: Mark complete, previous / next and the course outline, a left rail on wide screens), and comments. The outline stays in the player's markup: a left rail on wide screens, in place and height-limited on phones (a disclosure cannot wrap plugin output, so there is none). */}}
+{{define "content"}}{{if .Entity}}{{$e := .Entity}}{{$a := .Attrs}}{{$b := docBody .Body}}{{$cu := ""}}{{if hasSuffix $e.URL (printf "/%s" $e.Slug)}}{{$cu = trimSuffix $e.URL (printf "/%s" $e.Slug)}}{{end}}{{$ct := ""}}{{with $cu}}{{$cs := query (dict "schema" "course" "limit" 100)}}{{range $cs.Items}}{{if eq .URL $cu}}{{$ct = .Title}}{{end}}{{end}}{{end}}
+<article class="kz-article kz-lesson">
+<div class="kz-wrap kz-lesson__grid">
+<header class="kz-post-hd kz-lesson__hd">
+<p class="kz-eyebrow">{{if $cu}}<a href="{{$cu}}"><b>{{default "Course" $ct}}</b></a>{{else}}<b>Lesson</b>{{end}}{{with $a.module}}<span class="kz-sep"></span>{{.}}{{end}}{{with $a.duration_minutes}}<span class="kz-sep"></span>{{.}} min{{end}}{{if eq (printf "%v" $a.preview) "true"}} <span class="kz-tag">Free preview</span>{{end}}</p>
+<h1>{{$e.Title}}</h1>
+{{with default $e.Excerpt $a.summary}}<p class="kz-dek">{{.}}</p>{{end}}
+</header>
+{{if .Body}}<div class="kz-prose hm-prose kz-lesson__body">{{$b.HTML}}</div>{{end}}
+{{with .Blocks}}{{range .}}{{template "section" .}}{{end}}{{end}}
+{{template "kz-comments" .}}
+</div>
+</article>
+{{else}}{{template "page-body" .}}{{end}}{{end}}
