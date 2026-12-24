@@ -1,0 +1,1145 @@
+{
+  "owner": {
+    "email": "office@example.com",
+    "name": "Elsa Brandt",
+    "password": "theme-dev-password"
+  },
+  "site": {
+    "name": "Northlight School",
+    "tagline": "Watercolour, taught slowly, online",
+    "colour": "#2f5d7c"
+  },
+  "media": [
+    {
+      "name": "hero.jpg",
+      "file": "media/hero.jpg"
+    },
+    {
+      "name": "course-watercolour.jpg",
+      "file": "media/course-watercolour.jpg"
+    },
+    {
+      "name": "course-children.jpg",
+      "file": "media/course-children.jpg"
+    },
+    {
+      "name": "studio.jpg",
+      "file": "media/studio.jpg"
+    },
+    {
+      "name": "palette.jpg",
+      "file": "media/palette.jpg"
+    },
+    {
+      "name": "brushes.jpg",
+      "file": "media/brushes.jpg"
+    },
+    {
+      "name": "wash.jpg",
+      "file": "media/wash.jpg"
+    },
+    {
+      "name": "paper.jpg",
+      "file": "media/paper.jpg"
+    },
+    {
+      "name": "sketchbook.jpg",
+      "file": "media/sketchbook.jpg"
+    }
+  ],
+  "schemas": [
+    {
+      "slug": "course",
+      "name": "Courses",
+      "like": "page",
+      "schema": {
+        "type": "object",
+        "title": "Course",
+        "description": "A course students can enrol in.",
+        "properties": {
+          "subtitle": {
+            "type": "string",
+            "title": "Subtitle",
+            "x-hm-field": "plaintext"
+          },
+          "level": {
+            "type": "string",
+            "title": "Level",
+            "enum": [
+              "Beginner",
+              "Intermediate",
+              "Advanced"
+            ]
+          },
+          "length_text": {
+            "type": "string",
+            "title": "Length",
+            "x-hm-field": "plaintext"
+          },
+          "outcomes": {
+            "type": "array",
+            "title": "What students learn",
+            "items": {
+              "type": "string"
+            },
+            "x-hm-field": "lines"
+          },
+          "audience": {
+            "type": "string",
+            "title": "Who it is for",
+            "x-hm-field": "plaintext"
+          },
+          "instructor": {
+            "type": "string",
+            "title": "Instructor",
+            "description": "Slug of a person entry.",
+            "x-hm-field": "plaintext"
+          },
+          "cover": {
+            "type": "string",
+            "title": "Cover",
+            "x-hm-field": "image"
+          },
+          "order": {
+            "type": "integer",
+            "title": "Order",
+            "minimum": 0
+          }
+        },
+        "x-hm-order": [
+          "subtitle",
+          "level",
+          "length_text",
+          "outcomes",
+          "audience",
+          "instructor",
+          "cover",
+          "order"
+        ]
+      },
+      "settings": {
+        "url_pattern": "/courses/{slug}",
+        "archive_path": "/courses",
+        "schema_org_type": "Course",
+        "author_from": "instructor",
+        "comments": {
+          "mode": "hidden"
+        }
+      }
+    },
+    {
+      "slug": "lesson",
+      "name": "Lessons",
+      "like": "post",
+      "schema": {
+        "type": "object",
+        "title": "Lesson",
+        "description": "One lesson of a course. Set the course as its parent.",
+        "properties": {
+          "content": {
+            "type": "string",
+            "title": "Content"
+          },
+          "module": {
+            "type": "string",
+            "title": "Module",
+            "x-hm-field": "plaintext"
+          },
+          "duration_minutes": {
+            "type": "integer",
+            "title": "Duration (minutes)",
+            "minimum": 1,
+            "maximum": 600
+          },
+          "preview": {
+            "type": "boolean",
+            "title": "Free preview",
+            "default": false
+          },
+          "summary": {
+            "type": "string",
+            "title": "Summary",
+            "x-hm-field": "plaintext"
+          }
+        },
+        "x-hm-order": [
+          "content",
+          "module",
+          "duration_minutes",
+          "preview",
+          "summary"
+        ]
+      },
+      "settings": {
+        "url_pattern": "/courses/{parent}/{slug}",
+        "editor": "post"
+      }
+    }
+  ],
+  "people": [
+    {
+      "name": "Mara Lindqvist",
+      "slug": "mara-lindqvist",
+      "job_title": "Watercolour teacher",
+      "short_bio": "Mara teaches watercolour to beginners and has painted landscapes for twenty years.",
+      "bio": "<p>Mara teaches watercolour to beginners and has painted landscapes for twenty years. She believes most first paintings go wrong because of too much water, and fixes that in lesson two.</p>",
+      "on_team": true
+    },
+    {
+      "name": "Ines Varga",
+      "slug": "ines-varga",
+      "job_title": "Art teacher, children's classes",
+      "short_bio": "Ines teaches art to children and shows adults how to join in.",
+      "bio": "<p>Ines teaches art to children and shows adults how to join in. Her projects need paper, a few colours and an afternoon.</p>",
+      "on_team": true
+    }
+  ],
+  "pages": [
+    {
+      "home": true,
+      "name": "Home",
+      "sections": [
+        {
+          "id": "hero",
+          "type": "hero",
+          "content": {
+            "eyebrow": "Online watercolour school",
+            "headline": "Learn watercolour, one short lesson at a time",
+            "subheadline": "<p>Paint along with Mara and Ines in lessons of ten to twenty minutes. Start with a free lesson, finish a whole painting.</p>",
+            "primaryCta": "See the courses",
+            "ctaUrl": "/courses",
+            "secondaryCta": "Try a free lesson",
+            "secondaryCtaUrl": "/courses/watercolour-from-zero/watercolour-from-zero-what-you-need",
+            "layout": "split",
+            "heroImage": "{{media:hero.jpg}}",
+            "imageAlt": "A pan of watercolour paints and a set of brushes on a wooden table"
+          }
+        },
+        {
+          "id": "how",
+          "type": "features",
+          "content": {
+            "eyebrow": "How it works",
+            "heading": "Paint at your own pace",
+            "variant": "cards",
+            "columns": 3,
+            "features": [
+              {
+                "title": "Short lessons",
+                "description": "Each lesson fits in a coffee break and ends with one small thing to paint."
+              },
+              {
+                "title": "Paint along",
+                "description": "Watch the brush, pause, try it on your own paper, then press play again."
+              },
+              {
+                "title": "A certificate",
+                "description": "Finish every lesson of a course and download a certificate with your name on it."
+              }
+            ]
+          }
+        },
+        {
+          "id": "courses",
+          "type": "features",
+          "content": {
+            "eyebrow": "Courses",
+            "heading": "Two ways to begin",
+            "variant": "cards",
+            "columns": 2,
+            "features": [
+              {
+                "title": "Watercolour from zero",
+                "description": "Fourteen lessons from your first wash to a finished landscape.",
+                "badge": "Beginner · 3 h 40 min",
+                "link": "/courses/watercolour-from-zero",
+                "linkText": "See the course"
+              },
+              {
+                "title": "Painting with Children",
+                "description": "Six easy projects for a table, a few sheets of paper and a free afternoon.",
+                "badge": "Free · 1 h 10 min",
+                "link": "/courses/painting-with-children",
+                "linkText": "See the course"
+              }
+            ]
+          }
+        },
+        {
+          "id": "quotes",
+          "type": "testimonials",
+          "content": {
+            "variant": "grid",
+            "testimonials": [
+              {
+                "quote": "I thought my water was always wrong. Lesson two fixed it in ten minutes.",
+                "name": "Hannah",
+                "company": "Student, Watercolour from zero",
+                "rating": 5
+              },
+              {
+                "quote": "We painted blot butterflies on a rainy Sunday and the fridge is now full.",
+                "name": "Marco",
+                "company": "Parent, Painting with Children",
+                "rating": 5
+              },
+              {
+                "quote": "Short enough to do after work, clear enough that I finished the whole course.",
+                "name": "Aiko",
+                "company": "Student, Watercolour from zero",
+                "rating": 5
+              }
+            ]
+          }
+        },
+        {
+          "id": "faq",
+          "type": "faq",
+          "content": {
+            "heading": "Before you enrol",
+            "variant": "accordion",
+            "faqs": [
+              {
+                "question": "Do I need any experience?",
+                "answer": "No. Watercolour from zero starts with what to buy and how much water to use."
+              },
+              {
+                "question": "How long do I have access?",
+                "answer": "Once you enrol, the course stays in your account for as long as the school runs it, so you can go back to any lesson."
+              },
+              {
+                "question": "Can I try before I enrol?",
+                "answer": "Yes. Two lessons of Watercolour from zero are free to watch without an account."
+              }
+            ]
+          }
+        },
+        {
+          "id": "cta",
+          "type": "cta",
+          "content": {
+            "headline": "Your first wash is free",
+            "subheadline": "Watch the first two lessons of Watercolour from zero without an account.",
+            "buttonText": "Watch a free lesson",
+            "buttonUrl": "/courses/watercolour-from-zero/watercolour-from-zero-what-you-need",
+            "backgroundStyle": "tinted"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "about",
+      "name": "About",
+      "description": "Northlight School teaches watercolour in short online lessons.",
+      "sections": [
+        {
+          "id": "title",
+          "type": "hero",
+          "content": {
+            "headline": "About Northlight School"
+          }
+        },
+        {
+          "id": "story",
+          "type": "content",
+          "content": {
+            "body": "<p>Northlight School is a small watercolour school that teaches online. We began with one course for people who had never held a brush, and added a free one for families.</p><p>Every lesson is short, filmed over the shoulder at the table, and ends with something small to paint. We keep the groups of lessons small enough to finish.</p>"
+          }
+        },
+        {
+          "id": "studio",
+          "type": "overview",
+          "content": {
+            "eyebrow": "The studio",
+            "headline": "A bright room with a long table",
+            "body": "<p>The lessons are filmed in one north-facing room with a long table, a sink and more jars than we admit to. Mara and Ines teach there on weekdays.</p>",
+            "image": "{{media:studio.jpg}}"
+          }
+        },
+        {
+          "id": "cta",
+          "type": "cta",
+          "content": {
+            "headline": "Start with a free lesson",
+            "subheadline": "Two lessons of Watercolour from zero are free to watch.",
+            "buttonText": "See the courses",
+            "buttonUrl": "/courses",
+            "backgroundStyle": "tinted"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "faq",
+      "name": "FAQ",
+      "description": "Questions students ask before they enrol.",
+      "sections": [
+        {
+          "id": "title",
+          "type": "hero",
+          "content": {
+            "headline": "Questions before you enrol"
+          }
+        },
+        {
+          "id": "faq",
+          "type": "faq",
+          "content": {
+            "heading": "Asked before enrolling",
+            "variant": "accordion",
+            "faqs": [
+              {
+                "question": "What materials do I need?",
+                "answer": "A small pan set, two round brushes, a jar of water and a pad of cold-press paper. Lesson one explains what to buy and what to skip."
+              },
+              {
+                "question": "How much time does it take?",
+                "answer": "Watercolour from zero is 3 h 40 min in total. Most students do one or two lessons a week."
+              },
+              {
+                "question": "Can I get a refund?",
+                "answer": "Yes, within 14 days of enrolling in a paid course, as long as you have not completed it. Write to office@example.com."
+              },
+              {
+                "question": "Is there a certificate?",
+                "answer": "Yes. Finish every lesson of a course and you can download a certificate with your name."
+              },
+              {
+                "question": "Are the courses for children?",
+                "answer": "Painting with Children is made for a child and an adult at the same table. Watercolour from zero is written for adults and teenagers."
+              },
+              {
+                "question": "Which devices work?",
+                "answer": "Any recent phone, tablet or computer with a web browser. Nothing to install."
+              },
+              {
+                "question": "How long do I keep access?",
+                "answer": "For as long as the school runs the course. We tell students well before a course is retired."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "terms-of-sale",
+      "name": "Terms of sale",
+      "description": "The terms for buying a course from Northlight School.",
+      "content": "<p>Northlight School sells access to digital courses. A course is available as soon as you enrol.</p><p>You may withdraw within 14 days of enrolling in a paid course, provided you have not completed it, and we will refund you in full. Access lasts for as long as the course is offered. Questions about an order go to office@example.com.</p>"
+    },
+    {
+      "slug": "privacy",
+      "name": "Privacy",
+      "description": "How Northlight School handles your details.",
+      "content": "<p>Northlight School keeps the details you give when you enrol, such as your name and email address, to run your account and send receipts. We do not sell them. Write to office@example.com to see or delete your data.</p>"
+    },
+    {
+      "slug": "signin",
+      "name": "Sign in",
+      "description": "Sign in to your student account.",
+      "content": "<p>Students sign in here to watch their courses.</p><p>This page is handled by the members plugin on a live site.</p>"
+    },
+    {
+      "slug": "account",
+      "name": "Your account",
+      "description": "Your courses and progress.",
+      "content": "<p>Your courses, progress and certificates live here.</p><p>This page is handled by the members plugin on a live site.</p>"
+    },
+    {
+      "slug": "enrol",
+      "name": "Enrol",
+      "description": "Enrol in a course.",
+      "content": "<p>Choose a course and enrol here.</p><p>This page is handled by the members plugin on a live site.</p>"
+    },
+    {
+      "slug": "certificate",
+      "name": "Certificate",
+      "description": "Download your certificate.",
+      "content": "<p>Your certificate of completion appears here.</p><p>This page is handled by the members plugin on a live site.</p>"
+    }
+  ],
+  "entries": {
+    "course": [
+      {
+        "name": "Watercolour from zero",
+        "slug": "watercolour-from-zero",
+        "days_ago": 60,
+        "excerpt": "Fourteen short lessons from your first wash to a finished landscape.",
+        "featured_image": "{{media:course-watercolour.jpg}}",
+        "attributes": {
+          "subtitle": "From your first wash to a finished landscape, in fourteen short lessons",
+          "level": "Beginner",
+          "length_text": "3 h 40 min",
+          "outcomes": [
+            "Control how much water is on the brush",
+            "Lay a flat wash and a graded wash",
+            "Mix a full palette from three colours",
+            "Build depth with glazes and temperature",
+            "Paint soft and hard edges where you choose",
+            "Finish a whole landscape from sketch to signature"
+          ],
+          "audience": "Complete beginners, and anyone who has tried watercolour and found it unruly",
+          "instructor": "mara-lindqvist",
+          "cover": "{{media:course-watercolour.jpg}}",
+          "order": 1
+        },
+        "sections": [
+          {
+            "id": "hero",
+            "type": "hero",
+            "content": {
+              "headline": "Watercolour from zero",
+              "subheadline": "<p>Fourteen short lessons from your first wash to a finished landscape.</p>",
+              "layout": "split",
+              "heroImage": "{{media:course-watercolour.jpg}}",
+              "imageAlt": "A loose watercolour wash on textured paper",
+              "secondaryCta": "Watch a free lesson",
+              "secondaryCtaUrl": "/courses/watercolour-from-zero/watercolour-from-zero-what-you-need"
+            }
+          },
+          {
+            "id": "about",
+            "type": "content",
+            "content": {
+              "body": "<p>This course is for people who want to paint and do not know where to begin. You will learn how water behaves, how to mix colours you can repeat and how to plan a picture, and then paint one from start to finish.</p><p>Each lesson is between nine and twenty-one minutes. Paint along, pause as often as you like, and keep your sheets: by the end you will have a small portfolio of your own.</p>"
+            }
+          },
+          {
+            "id": "learn",
+            "type": "features",
+            "content": {
+              "eyebrow": "What you will learn",
+              "heading": "Skills you will take away",
+              "variant": "minimal",
+              "columns": 3,
+              "features": [
+                {
+                  "title": "Water control",
+                  "description": "Read the shine on the paper and load the brush with confidence."
+                },
+                {
+                  "title": "Colour that works",
+                  "description": "Mix from three colours and know what you made."
+                },
+                {
+                  "title": "A finished painting",
+                  "description": "Sketch, paint and sign a landscape of your own."
+                }
+              ]
+            }
+          },
+          {
+            "id": "faq",
+            "type": "faq",
+            "content": {
+              "heading": "About this course",
+              "variant": "accordion",
+              "faqs": [
+                {
+                  "question": "What do I need to buy?",
+                  "answer": "A small pan set, two round brushes, a jar and a pad of cold-press paper. The first lesson explains each."
+                },
+                {
+                  "question": "How long does it take?",
+                  "answer": "3 h 40 min of lessons. Most students take four to six weeks."
+                },
+                {
+                  "question": "Can I watch a lesson before I enrol?",
+                  "answer": "Yes, the first two lessons are free to watch."
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Painting with Children",
+        "slug": "painting-with-children",
+        "days_ago": 59,
+        "excerpt": "Six easy projects for a table, some paper and a free afternoon.",
+        "featured_image": "{{media:course-children.jpg}}",
+        "attributes": {
+          "subtitle": "Six easy projects for a child and an adult at the same table",
+          "level": "Beginner",
+          "length_text": "1 h 10 min",
+          "outcomes": [
+            "Set up a table that does not mind a mess",
+            "Choose paint and paper for small hands",
+            "Make blot, salt and wax-resist pictures",
+            "Paint one picture to hang at home"
+          ],
+          "audience": "Parents, carers and teachers; children of any age",
+          "instructor": "ines-varga",
+          "cover": "{{media:course-children.jpg}}",
+          "order": 2
+        },
+        "sections": [
+          {
+            "id": "hero",
+            "type": "hero",
+            "content": {
+              "headline": "Painting with Children",
+              "subheadline": "<p>Six easy projects for a child and an adult at the same table.</p>",
+              "layout": "split",
+              "heroImage": "{{media:course-children.jpg}}",
+              "imageAlt": "Children's hands painting on sheets of paper at a table"
+            }
+          },
+          {
+            "id": "about",
+            "type": "content",
+            "content": {
+              "body": "<p>You do not need to be able to paint to teach this course. Each project takes about twelve minutes to watch and an afternoon to enjoy.</p><p>The course is free. Enrol with your email address and the lessons appear in your account.</p>"
+            }
+          },
+          {
+            "id": "learn",
+            "type": "features",
+            "content": {
+              "eyebrow": "What you will make",
+              "heading": "Projects for small hands",
+              "variant": "minimal",
+              "columns": 2,
+              "features": [
+                {
+                  "title": "Blot butterflies",
+                  "description": "Fold, press and open to find a new butterfly every time."
+                },
+                {
+                  "title": "Salt skies",
+                  "description": "Night skies that sparkle as they dry."
+                },
+                {
+                  "title": "Wax resist night",
+                  "description": "A hidden picture that appears under the paint."
+                },
+                {
+                  "title": "A picture for the fridge",
+                  "description": "One last painting to put on show."
+                }
+              ]
+            }
+          },
+          {
+            "id": "faq",
+            "type": "faq",
+            "content": {
+              "heading": "About this course",
+              "variant": "accordion",
+              "faqs": [
+                {
+                  "question": "What age is it for?",
+                  "answer": "Children of any age can join in with an adult. The projects suit about four to ten."
+                },
+                {
+                  "question": "What do we need?",
+                  "answer": "Paper, a simple pan set, large brushes, water jars and a covered table."
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "lesson": [
+      {
+        "name": "What you need, and what you don't",
+        "slug": "watercolour-from-zero-what-you-need",
+        "parent": "watercolour-from-zero",
+        "days_ago": 58,
+        "excerpt": "A short shopping list and a few things you can leave in the shop.",
+        "content": "<p>You can start with far less than the art shop suggests. A small pan set, two round brushes, a jar of water and a pad of paper will carry you through this whole course.</p><p>In this lesson we lay it all out on the table and say why each thing is there.</p><hr class=\"hm-cut\"><p>The pan set matters less than the paper. Cold-press paper of 300 gsm holds water without buckling, and that single choice will save you more frustration than any colour.</p><p>Skip the masking fluid, the sprays and the twelve-brush sets for now. You will know when you need them.</p><figure><img src=\"{{media:brushes.jpg}}\" alt=\"Round brushes standing in a glass jar\"></figure>",
+        "attributes": {
+          "module": "Materials and water",
+          "duration_minutes": 9,
+          "preview": true,
+          "summary": "A short shopping list and a few things you can leave in the shop."
+        }
+      },
+      {
+        "name": "How much water is too much",
+        "slug": "watercolour-from-zero-how-much-water",
+        "parent": "watercolour-from-zero",
+        "days_ago": 57,
+        "excerpt": "Learn to read the shine on the paper and the load on the brush.",
+        "content": "<p>Most beginners drown the paper. The trick is to look at the shine: wet paint should glisten, not shimmer like a puddle.</p><p>We test three brush loads side by side and watch what each one does.</p><hr class=\"hm-cut\"><p>Tilt the board a little and you will see how paint travels. A damp brush stays where you put it, a full brush runs downhill.</p><p>Finish by painting three squares, one dry, one damp and one wet, and keep them to compare later.</p>",
+        "attributes": {
+          "module": "Materials and water",
+          "duration_minutes": 14,
+          "preview": true,
+          "summary": "Learn to read the shine on the paper and the load on the brush."
+        }
+      },
+      {
+        "name": "Your first wash",
+        "slug": "watercolour-from-zero-your-first-wash",
+        "parent": "watercolour-from-zero",
+        "days_ago": 56,
+        "excerpt": "Lay a flat wash and a graded wash from top to bottom.",
+        "content": "<p>A wash is a patch of colour with no streaks. It sounds plain and it is the heart of watercolour.</p><p>We tape the paper, mix a puddle and pull the brush across in one steady motion.</p><hr class=\"hm-cut\"><p>Work from the top, keep a bead of paint on the lower edge and let gravity help. Do not go back into it while it dries.</p><p>For the graded wash, add clean water to the puddle with every stroke and watch the colour fade.</p><figure><img src=\"{{media:wash.jpg}}\" alt=\"A pale blue graded wash on paper\"></figure>",
+        "attributes": {
+          "module": "Materials and water",
+          "duration_minutes": 18,
+          "preview": false,
+          "summary": "Lay a flat wash and a graded wash from top to bottom.",
+          "access": {
+            "level": "tiers",
+            "tiers": [
+              "enrolled"
+            ]
+          }
+        }
+      },
+      {
+        "name": "Mixing a limited palette",
+        "slug": "watercolour-from-zero-limited-palette",
+        "parent": "watercolour-from-zero",
+        "days_ago": 55,
+        "excerpt": "Paint a whole sheet with three colours and see how many greens appear.",
+        "content": "<p>Three colours are enough for most paintings: a warm and a cool of one family, and one earth tone.</p><p>We mix a chart of every pair and name the colours that come out.</p><hr class=\"hm-cut\"><p>Keep notes next to the chart. A mix you can repeat is worth more than a tube you cannot place.</p><p>Try the same chart on a damp sheet and see how the edges soften.</p><figure><img src=\"{{media:palette.jpg}}\" alt=\"A pan palette with mixed colours\"></figure>",
+        "attributes": {
+          "module": "Colour",
+          "duration_minutes": 15,
+          "preview": false,
+          "summary": "Paint a whole sheet with three colours and see how many greens appear.",
+          "access": {
+            "level": "tiers",
+            "tiers": [
+              "enrolled"
+            ]
+          }
+        }
+      },
+      {
+        "name": "Warm and cool",
+        "slug": "watercolour-from-zero-warm-and-cool",
+        "parent": "watercolour-from-zero",
+        "days_ago": 54,
+        "excerpt": "Use temperature to push shapes forward and pull them back.",
+        "content": "<p>Warm colours come forward and cool ones sit back. That one idea turns a flat picture into a place.</p><p>We paint three pebbles and move them in space using nothing but temperature.</p><hr class=\"hm-cut\"><p>Start with the coolest shape at the back and let each nearer shape lean warmer. Squint to check it.</p>",
+        "attributes": {
+          "module": "Colour",
+          "duration_minutes": 16,
+          "preview": false,
+          "summary": "Use temperature to push shapes forward and pull them back.",
+          "access": {
+            "level": "tiers",
+            "tiers": [
+              "enrolled"
+            ]
+          }
+        }
+      },
+      {
+        "name": "Glazing in layers",
+        "slug": "watercolour-from-zero-glazing",
+        "parent": "watercolour-from-zero",
+        "days_ago": 53,
+        "excerpt": "Build depth with thin layers that let the earlier ones show through.",
+        "content": "<p>A glaze is a thin, clear layer laid over dry paint. Colours mix on the paper rather than in the pan, and they glow.</p><p>We glaze a simple jug in four layers.</p><hr class=\"hm-cut\"><p>Always wait until the layer below is dry to the touch. If it is cool against your cheek, it is still wet.</p><p>Keep each layer paler than you think and add the darks last.</p>",
+        "attributes": {
+          "module": "Colour",
+          "duration_minutes": 17,
+          "preview": false,
+          "summary": "Build depth with thin layers that let the earlier ones show through.",
+          "access": {
+            "level": "tiers",
+            "tiers": [
+              "enrolled"
+            ]
+          }
+        }
+      },
+      {
+        "name": "Lifting out",
+        "slug": "watercolour-from-zero-lifting-out",
+        "parent": "watercolour-from-zero",
+        "days_ago": 52,
+        "excerpt": "Remove paint with a damp brush or a tissue to make clouds and highlights.",
+        "content": "<p>Not every mistake needs a new sheet. A clean, damp brush will lift most of the colour you do not want.</p><p>We lift a path through a green field and a cloud from a blue sky.</p><hr class=\"hm-cut\"><p>Blot with a folded tissue, press, do not rub. Some pigments stain and will not lift, so test your own colours in a corner first.</p>",
+        "attributes": {
+          "module": "Colour",
+          "duration_minutes": 14,
+          "preview": false,
+          "summary": "Remove paint with a damp brush or a tissue to make clouds and highlights.",
+          "access": {
+            "level": "tiers",
+            "tiers": [
+              "enrolled"
+            ]
+          }
+        }
+      },
+      {
+        "name": "Wet into wet",
+        "slug": "watercolour-from-zero-wet-into-wet",
+        "parent": "watercolour-from-zero",
+        "days_ago": 51,
+        "excerpt": "Drop colour onto damp paper and let it bloom.",
+        "content": "<p>On damp paper colour spreads in soft feathers. It is hard to control and lovely to watch.</p><p>We paint a misty hillside and keep our hands off it.</p><hr class=\"hm-cut\"><p>Timing is everything. Too wet and the colour floods, too dry and it stops dead. Practise the moment when the shine has just gone matt.</p>",
+        "attributes": {
+          "module": "Edges and texture",
+          "duration_minutes": 13,
+          "preview": false,
+          "summary": "Drop colour onto damp paper and let it bloom.",
+          "access": {
+            "level": "tiers",
+            "tiers": [
+              "enrolled"
+            ]
+          }
+        }
+      },
+      {
+        "name": "Hard and soft edges",
+        "slug": "watercolour-from-zero-hard-and-soft-edges",
+        "parent": "watercolour-from-zero",
+        "days_ago": 50,
+        "excerpt": "Choose where the eye rests by choosing how sharp each edge is.",
+        "content": "<p>Sharp edges draw attention and soft ones let it go. A painter decides where each one goes.</p><p>We paint a bowl of fruit with one hard edge and many soft ones.</p><hr class=\"hm-cut\"><p>You can soften a hard edge with a damp brush while the paint is wet. After it dries, you can only live with it, so choose early.</p>",
+        "attributes": {
+          "module": "Edges and texture",
+          "duration_minutes": 16,
+          "preview": false,
+          "summary": "Choose where the eye rests by choosing how sharp each edge is.",
+          "access": {
+            "level": "tiers",
+            "tiers": [
+              "enrolled"
+            ]
+          }
+        }
+      },
+      {
+        "name": "Dry brush",
+        "slug": "watercolour-from-zero-dry-brush",
+        "parent": "watercolour-from-zero",
+        "days_ago": 49,
+        "excerpt": "Drag a nearly dry brush over rough paper for grass, bark and sparkle.",
+        "content": "<p>Dry brush is the opposite of a wash. Almost no water, a little paint and a light touch on the tooth of the paper.</p><p>We paint a weathered fence post.</p><hr class=\"hm-cut\"><p>Hold the brush low on the handle and use the side of the hairs. Turn the paper to change the direction of the grain.</p>",
+        "attributes": {
+          "module": "Edges and texture",
+          "duration_minutes": 15,
+          "preview": false,
+          "summary": "Drag a nearly dry brush over rough paper for grass, bark and sparkle.",
+          "access": {
+            "level": "tiers",
+            "tiers": [
+              "enrolled"
+            ]
+          }
+        }
+      },
+      {
+        "name": "Sketching a simple landscape",
+        "slug": "watercolour-from-zero-sketching",
+        "parent": "watercolour-from-zero",
+        "days_ago": 48,
+        "excerpt": "Plan the picture with a light pencil drawing and three value notes.",
+        "content": "<p>A good painting starts with a quiet sketch. Three shapes, a horizon line and a note about where the light comes from.</p><p>We sketch the landscape we will paint for the rest of the course.</p><hr class=\"hm-cut\"><p>Keep the pencil light so it does not show through the paint. Mark the darkest area with a small cross so you remember to save it.</p><figure><img src=\"{{media:sketchbook.jpg}}\" alt=\"A pencil sketch and a small painting beside a palette\"></figure>",
+        "attributes": {
+          "module": "A whole painting",
+          "duration_minutes": 14,
+          "preview": false,
+          "summary": "Plan the picture with a light pencil drawing and three value notes.",
+          "access": {
+            "level": "tiers",
+            "tiers": [
+              "enrolled"
+            ]
+          }
+        }
+      },
+      {
+        "name": "Skies in one pass",
+        "slug": "watercolour-from-zero-skies",
+        "parent": "watercolour-from-zero",
+        "days_ago": 47,
+        "excerpt": "Paint a sky with a graded wash and two lifted clouds.",
+        "content": "<p>The sky sets the mood of the whole picture, so we paint it first and in one go.</p><p>A graded wash from deep blue down to a pale warm band does most of the work.</p><hr class=\"hm-cut\"><p>Lift the clouds while the paint is still damp, and leave the edge nearest the light a little harder.</p>",
+        "attributes": {
+          "module": "A whole painting",
+          "duration_minutes": 18,
+          "preview": false,
+          "summary": "Paint a sky with a graded wash and two lifted clouds.",
+          "access": {
+            "level": "tiers",
+            "tiers": [
+              "enrolled"
+            ]
+          }
+        }
+      },
+      {
+        "name": "Trees and foreground",
+        "slug": "watercolour-from-zero-trees-and-foreground",
+        "parent": "watercolour-from-zero",
+        "days_ago": 46,
+        "excerpt": "Add distant trees, a mid-ground and a few strokes in front.",
+        "content": "<p>Distance is made of temperature and edge. Far trees are pale, cool and soft. Near ones are dark, warm and crisp.</p><p>We paint three layers of trees and a path in the foreground.</p><hr class=\"hm-cut\"><p>Use the dry brush from the last module for the grass at the front, and keep the darkest dark for the nearest tree trunk.</p><figure><img src=\"{{media:course-watercolour.jpg}}\" alt=\"A loose watercolour wash on textured paper\"></figure>",
+        "attributes": {
+          "module": "A whole painting",
+          "duration_minutes": 20,
+          "preview": false,
+          "summary": "Add distant trees, a mid-ground and a few strokes in front.",
+          "access": {
+            "level": "tiers",
+            "tiers": [
+              "enrolled"
+            ]
+          }
+        }
+      },
+      {
+        "name": "Knowing when to stop",
+        "slug": "watercolour-from-zero-when-to-stop",
+        "parent": "watercolour-from-zero",
+        "days_ago": 45,
+        "excerpt": "Step back, decide what the picture needs and sign it.",
+        "content": "<p>Most paintings are spoiled by one stroke too many. This lesson is about putting the brush down.</p><p>We look at the finished landscape and list the three things it still needs.</p><hr class=\"hm-cut\"><p>Prop the painting at the other side of the room and look for five minutes. If you still want to change something, change one thing, then stop.</p><p>Remove the tape, sign the corner and celebrate.</p><figure><img src=\"{{media:paper.jpg}}\" alt=\"A clean sheet of watercolour paper\"></figure>",
+        "attributes": {
+          "module": "A whole painting",
+          "duration_minutes": 21,
+          "preview": false,
+          "summary": "Step back, decide what the picture needs and sign it.",
+          "access": {
+            "level": "tiers",
+            "tiers": [
+              "enrolled"
+            ]
+          }
+        }
+      },
+      {
+        "name": "Setting up the table",
+        "slug": "painting-with-children-setting-up-the-table",
+        "parent": "painting-with-children",
+        "days_ago": 44,
+        "excerpt": "Cover the table, find the water pots and agree the rules.",
+        "content": "<p>A good afternoon of painting starts with a table that does not mind a mess.</p><p>We cover it, set out the paper and find jars for the water.</p><hr class=\"hm-cut\"><p>Put a damp cloth within reach and give every painter an apron or an old shirt. Agree one rule: the brush stays on the paper.</p>",
+        "attributes": {
+          "module": "Setting up",
+          "duration_minutes": 8,
+          "preview": false,
+          "summary": "Cover the table, find the water pots and agree the rules.",
+          "access": {
+            "level": "tiers",
+            "tiers": [
+              "enrolled"
+            ]
+          }
+        }
+      },
+      {
+        "name": "Paper and paint for small hands",
+        "slug": "painting-with-children-paper-and-paint-for-small-hands",
+        "parent": "painting-with-children",
+        "days_ago": 43,
+        "excerpt": "Choose paint, brushes and paper that are easy for children to use.",
+        "content": "<p>Children do best with large brushes, a few strong colours and thick paper.</p><p>We lay out a simple kit that costs very little.</p><hr class=\"hm-cut\"><p>A pan set with a short list of colours works better than a rainbow. Tape each sheet to the table so it stays put.</p>",
+        "attributes": {
+          "module": "Setting up",
+          "duration_minutes": 12,
+          "preview": false,
+          "summary": "Choose paint, brushes and paper that are easy for children to use.",
+          "access": {
+            "level": "tiers",
+            "tiers": [
+              "enrolled"
+            ]
+          }
+        }
+      },
+      {
+        "name": "Blot butterflies",
+        "slug": "painting-with-children-blot-butterflies",
+        "parent": "painting-with-children",
+        "days_ago": 42,
+        "excerpt": "Fold a painted sheet to make a butterfly that looks the same on both sides.",
+        "content": "<p>Drop a few blobs of paint on one half of a folded sheet, press, and open it up.</p><p>Every butterfly is different and every child is delighted.</p><hr class=\"hm-cut\"><p>Add feelers with a thin brush once it dries, and cut the wings out for a window.</p>",
+        "attributes": {
+          "module": "Projects",
+          "duration_minutes": 12,
+          "preview": false,
+          "summary": "Fold a painted sheet to make a butterfly that looks the same on both sides.",
+          "access": {
+            "level": "tiers",
+            "tiers": [
+              "enrolled"
+            ]
+          }
+        }
+      },
+      {
+        "name": "Salt skies",
+        "slug": "painting-with-children-salt-skies",
+        "parent": "painting-with-children",
+        "days_ago": 41,
+        "excerpt": "Sprinkle salt on a wet sky and watch the stars appear.",
+        "content": "<p>Salt pulls the colour out of damp paint and leaves small pale stars.</p><p>We paint a night sky in dark blue and purple.</p><hr class=\"hm-cut\"><p>Sprinkle while the paint is shiny, then leave it flat until it is completely dry. Brush the salt off at the end.</p>",
+        "attributes": {
+          "module": "Projects",
+          "duration_minutes": 13,
+          "preview": false,
+          "summary": "Sprinkle salt on a wet sky and watch the stars appear.",
+          "access": {
+            "level": "tiers",
+            "tiers": [
+              "enrolled"
+            ]
+          }
+        }
+      },
+      {
+        "name": "Wax resist night",
+        "slug": "painting-with-children-wax-resist-night",
+        "parent": "painting-with-children",
+        "days_ago": 40,
+        "excerpt": "Draw with a candle or white crayon, then paint over it to reveal the picture.",
+        "content": "<p>A white crayon draws a picture nobody can see until the paint goes over it.</p><p>It feels like magic, even for adults.</p><hr class=\"hm-cut\"><p>Press firmly with the crayon. Use thin, watery paint so the wax shows through.</p>",
+        "attributes": {
+          "module": "Projects",
+          "duration_minutes": 13,
+          "preview": false,
+          "summary": "Draw with a candle or white crayon, then paint over it to reveal the picture.",
+          "access": {
+            "level": "tiers",
+            "tiers": [
+              "enrolled"
+            ]
+          }
+        }
+      },
+      {
+        "name": "A picture for the fridge",
+        "slug": "painting-with-children-a-picture-for-the-fridge",
+        "parent": "painting-with-children",
+        "days_ago": 39,
+        "excerpt": "Combine what you have learned into one picture to hang up at home.",
+        "content": "<p>The last project takes the best of the others: a wash, a few blots, some salt and a bit of wax.</p><p>Everyone chooses a favourite way to start.</p><hr class=\"hm-cut\"><p>Finish by choosing a place to hang it. A picture on show makes the next afternoon of painting much easier to begin.</p>",
+        "attributes": {
+          "module": "Projects",
+          "duration_minutes": 12,
+          "preview": false,
+          "summary": "Combine what you have learned into one picture to hang up at home.",
+          "access": {
+            "level": "tiers",
+            "tiers": [
+              "enrolled"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "menus": {
+    "header": [
+      {
+        "label": "Courses",
+        "archive": "course"
+      },
+      {
+        "label": "About",
+        "page": "about"
+      },
+      {
+        "label": "FAQ",
+        "page": "faq"
+      },
+      {
+        "label": "Your account",
+        "page": "account"
+      }
+    ],
+    "footer": [
+      {
+        "label": "About",
+        "page": "about"
+      },
+      {
+        "label": "FAQ",
+        "page": "faq"
+      },
+      {
+        "label": "Terms of sale",
+        "page": "terms-of-sale"
+      },
+      {
+        "label": "Privacy",
+        "page": "privacy"
+      },
+      {
+        "label": "Sign in",
+        "page": "signin"
+      }
+    ]
+  },
+  "screenshot": "/",
+  "shots": [
+    {
+      "name": "home",
+      "path": "/"
+    },
+    {
+      "name": "catalogue",
+      "path": "/courses"
+    },
+    {
+      "name": "course-paid",
+      "path": "/courses/watercolour-from-zero"
+    },
+    {
+      "name": "course-free",
+      "path": "/courses/painting-with-children"
+    },
+    {
+      "name": "lesson-preview",
+      "path": "/courses/watercolour-from-zero/watercolour-from-zero-what-you-need"
+    },
+    {
+      "name": "lesson-locked",
+      "path": "/courses/watercolour-from-zero/watercolour-from-zero-your-first-wash"
+    },
+    {
+      "name": "instructor",
+      "path": "/author/mara-lindqvist"
+    },
+    {
+      "name": "about",
+      "path": "/about"
+    },
+    {
+      "name": "faq",
+      "path": "/faq"
+    },
+    {
+      "name": "terms-of-sale",
+      "path": "/terms-of-sale"
+    },
+    {
+      "name": "privacy",
+      "path": "/privacy"
+    },
+    {
+      "name": "signin",
+      "path": "/signin"
+    },
+    {
+      "name": "account",
+      "path": "/account"
+    },
+    {
+      "name": "enrol",
+      "path": "/enrol"
+    },
+    {
+      "name": "certificate",
+      "path": "/certificate"
+    },
+    {
+      "name": "not-found",
+      "path": "/no-such-page",
+      "status": 404
+    }
+  ]
+}
