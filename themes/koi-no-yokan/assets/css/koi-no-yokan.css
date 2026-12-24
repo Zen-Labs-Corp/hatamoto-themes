@@ -1,53 +1,7 @@
-/* Koi no yokan: the theme's own stylesheet.
-   The engine bundles assets/css/base.css, then every other assets/css/*.css
-   (sorted), then assets/css/sections/*.css, across the theme AND the built-in
-   default theme it falls back to. So this file restyles the default's markup
-   (hm-* classes) and styles this theme's own (kn-* classes).
-   Rules: only --hm-* tokens for colour, type and radius, so Theme > Colours and
-   fonts keeps working; no request to another host (fonts live in
-   assets/fonts/, added with scripts/add-font.sh). */
-
-:root {
-  /* ---- palette (light) ---- */
-  --hm-primary: #1f5f8b;          /* the owner's primary colour replaces this */
-  --hm-bg: #ffffff;
-  --hm-text: #16181d;
-  --kn-muted: #5d636e;
-  --kn-line: #e4e6ea;
-  --kn-surface: #f6f7f9;
-  /* the default theme's names, so its sections follow this palette */
-  --hm-sumi: var(--hm-text);
-  --hm-hai: var(--kn-muted);
-  --hm-label: var(--kn-muted);
-  --hm-hair: var(--kn-line);
-  --hm-shiro: var(--kn-surface);
-  --hm-kasumi: var(--kn-surface);
-  --hm-shu: var(--hm-primary);
-
-  /* ---- type ---- */
-  --hm-font: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
-  --hm-font-heading: var(--hm-font);
-
-  /* ---- shape and rhythm ---- */
-  --hm-radius-sm: 6px;
-  --hm-radius-md: 10px;
-  --hm-radius-lg: 16px;
-  --hm-container: 72rem;
-  --kn-gap: clamp(1rem, 3vw, 2rem);
-  --kn-section: clamp(4rem, 9vw, 7rem);
-}
-
-:root[data-theme="dark"] {
-  --hm-bg: #0f1115;
-  --hm-text: #e8eaee;
-  --kn-muted: #9aa1ad;
-  --kn-line: #262a31;
-  --kn-surface: #161920;
-  color-scheme: dark;
-}
-
-[data-kn-density="compact"] { --kn-section: clamp(2.5rem, 6vw, 4.5rem); }
-.hm-section { padding-block: var(--kn-section); }
+/* Koi no yokan: shell and built-in markup restyles.
+   Tokens and fonts live in kn-tokens.css (sorts first). The default theme's
+   stylesheets are bundled after this file, so every rule on hm-* markup is
+   prefixed .kn-body. No request to another host. */
 
 /* ---- shell ---- */
 .kn-wrap { width: min(100% - 2 * var(--kn-gap), var(--hm-container)); margin-inline: auto; }
