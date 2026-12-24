@@ -20,6 +20,10 @@ const L = '<link rel="stylesheet" href="/theme/assets/courses.css">\n';
 for (const n of ['css-course', 'css-lesson', 'css-enrol-page', 'css-certificate', 'css-account-courses']) ok(R(n) === L, n + ': expected the courses.css link');
 for (const n of ['css-account-plain', 'css-post', 'css-none']) ok(R(n) === '', n + ': expected nothing');
 
+// layouts cannot run without core: guard their source
+const src = (f) => readFileSync(join(THEME, f), 'utf8');
+ok(/kz-course__main">\n\{\{if \.Body\}\}<div class="kz-prose hm-prose">\{\{\(docBody \.Body\)\.HTML\}\}/.test(src('layouts/single-course.html')), 'single-course: prints .Body in the main column');
+
 rmSync(out, { recursive: true, force: true });
 if (fails.length) { console.error(fails.join('\n')); process.exit(1); }
 console.log('ok   test-courses');

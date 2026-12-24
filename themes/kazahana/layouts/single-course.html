@@ -9,7 +9,8 @@
 <aside class="kz-course__side" aria-label="Course details">{{template "kz-crs-facts" dict "A" $a "Author" $e.Author}}
 {{range .Blocks}}{{if eq .Type "members_course_enrol"}}{{template "section" .}}{{end}}{{end}}</aside>
 <div class="kz-course__main">
-{{$o := $a.outcomes}}{{if and $o (eq (printf "%T" $o) "[]interface {}")}}<section class="kz-crs-outcomes" aria-labelledby="hm-kz-crs-out-h"><h2 id="hm-kz-crs-out-h">What you will be able to do</h2><ul>{{range $o}}<li>{{.}}</li>{{end}}</ul></section>{{end}}
+{{if .Body}}<div class="kz-prose hm-prose">{{(docBody .Body).HTML}}</div>
+{{end}}{{$o := $a.outcomes}}{{if and $o (eq (printf "%T" $o) "[]interface {}")}}<section class="kz-crs-outcomes" aria-labelledby="hm-kz-crs-out-h"><h2 id="hm-kz-crs-out-h">What you will be able to do</h2><ul>{{range $o}}<li>{{.}}</li>{{end}}</ul></section>{{end}}
 {{range $i, $s := .Blocks}}{{if not (and $hero (eq $i 0))}}{{if ne $s.Type "members_course_enrol"}}{{template "section" $s}}
 {{end}}{{end}}{{end}}
 {{with $e.Author}}<aside class="kz-author" aria-label="About the teacher"><span class="kz-ava kz-ava--md" aria-hidden="true">{{with .Avatar}}<img src="{{imgsrc .}}" alt="" width="56" height="56" loading="lazy" decoding="async">{{else}}{{initial .Name}}{{end}}</span>
