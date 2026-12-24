@@ -1,0 +1,23 @@
+/* Person profile (author layout): photo beside the intro, mono credential labels, booking button, insights. */
+.mu-body .mu-person__head { display: grid; grid-template-columns: minmax(0, 20rem) minmax(0, 1fr); gap: var(--mu-space-4); align-items: start; margin-block: var(--mu-space-4); }
+.mu-body .mu-person__head:not(:has(.mu-person__photo)) { grid-template-columns: minmax(0, 1fr); }
+.mu-body .mu-person__photo { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--mu-radius-lg); }
+.mu-body .mu-person__role { display: flex; flex-wrap: wrap; margin: var(--mu-space-1) 0 0; font-family: var(--mu-font-mono); font-size: var(--mu-step--1); text-transform: uppercase; letter-spacing: .02em; color: var(--mu-muted); overflow-wrap: anywhere; }
+.mu-body .mu-person__role > span + span::before { content: " \00b7\20"; white-space: pre; }
+.mu-body .mu-person__creds { display: grid; gap: var(--mu-space-1); margin: var(--mu-space-3) 0; padding: var(--mu-space-2) 0; border-block: 1px solid var(--mu-ink); }
+.mu-body .mu-person__creds dt { font-family: var(--mu-font-mono); font-size: var(--mu-step--1); letter-spacing: .02em; text-transform: uppercase; color: var(--mu-muted); }
+.mu-body .mu-person__creds dd { margin: .25rem 0 0; overflow-wrap: anywhere; }
+.mu-body .mu-person__book:empty { display: none; }
+.mu-body .mu-person__book .appointments__button { display: inline-flex; align-items: center; gap: .75rem; padding: .9rem 1.25rem; border-radius: var(--mu-radius); background: var(--mu-primary); color: var(--mu-on-primary); border: 1px solid var(--mu-primary); font-size: .95rem; font-weight: 600; line-height: 1; text-decoration: none; }
+.mu-body .mu-person__book .appointments__button:focus-visible { outline: 2px solid var(--mu-primary); outline-offset: 2px; }
+.mu-body .mu-person__bio { max-width: 62ch; }
+.mu-body .mu-person__links { display: flex; flex-wrap: wrap; gap: var(--mu-space-1); margin: var(--mu-space-3) 0 0; padding: 0; list-style: none; }
+.mu-body .mu-person__links a { display: inline-flex; min-height: 44px; align-items: center; padding: 0 1rem; border: 1px solid var(--mu-ink); border-radius: 999px; color: var(--mu-ink); text-decoration: none; font-family: var(--mu-font-mono); font-size: var(--mu-step--1); overflow-wrap: anywhere; }
+.mu-body .mu-person__links a:hover { background: var(--mu-snow); }
+.mu-body .mu-person__links a:focus-visible { outline: 2px solid var(--mu-primary); outline-offset: 2px; }
+.mu-body .mu-person__posts { margin-block: var(--mu-space-5) var(--mu-space-4); }
+.mu-body .mu-person__posts h2 { font-size: var(--mu-step-1); letter-spacing: -.02em; }
+@media (max-width: 48rem) {
+  .mu-body .mu-person__head { grid-template-columns: minmax(0, 1fr); }
+  .mu-body .mu-person__photo { max-width: 16rem; }
+}

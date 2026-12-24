@@ -20,3 +20,15 @@
 .mu-body .hm-entry-list--rows .hm-entry-list__list { border-block-start: 1px solid var(--mu-ink); }
 .mu-body .hm-entry-list--rows .hm-entry-list__item { padding: var(--mu-space-3) 0; background: none; border: 0; border-block-end: 1px solid var(--mu-line); border-radius: 0; }
 .mu-body .hm-entry-list--rows .hm-entry-list__title { font-size: clamp(1.5rem, 3vw, 2.25rem); }
+
+/* People: practice-area chips (same look as the work chips), areas line, portrait cards. */
+.mu-body .mu-people__chips { display: flex; flex-wrap: wrap; gap: var(--mu-space-1); margin: 0 0 var(--mu-space-3); padding: 0; list-style: none; }
+.mu-body .mu-people__chip {
+  display: inline-flex; min-height: 44px; align-items: center; padding: 0 1rem; border: 1px solid var(--mu-ink); border-radius: 999px;
+  color: var(--mu-ink); text-decoration: none; font-family: var(--mu-font-mono); font-size: var(--mu-step--1); overflow-wrap: anywhere;
+}
+.mu-body .mu-people__chip:hover { background: var(--mu-snow); }
+.mu-body .mu-people__chip:focus-visible { outline: 2px solid var(--mu-primary); outline-offset: 2px; }
+.mu-body .mu-people__chip[aria-current="page"] { background: var(--mu-ink); color: var(--mu-paper); font-weight: 700; text-decoration: underline; text-underline-offset: .25em; }
+.mu-body .mu-people__areas { margin: 0; font-size: var(--mu-step--1); color: var(--mu-muted); overflow-wrap: anywhere; }
+.mu-body .hm-entry-list--cards .hm-entry-list__item:has(.mu-people__areas) .hm-entry-list__image { aspect-ratio: 4 / 5; object-fit: cover; width: 100%; }

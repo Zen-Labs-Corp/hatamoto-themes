@@ -33,13 +33,15 @@ page keeps rendering.
 | Header button address (`header_cta_url`) | text | `/contact` | where the header button goes |
 | Hero accent (`hero_accent`) | on/off | on | the last sentence of the home headline in the accent colour |
 | Show “Powered by Hatamoto CMS” (`show_credit`) | on/off | on | the link to hatamoto.dev after the copyright in the footer |
+| Regulator line (`regulator_line`) | text, at most 200 | empty | a line in the footer under the copyright, for example "Authorised and regulated by ..., number ..."; empty hides it |
 
 ## Agency sites
 
 murasaki reads three content types when a site has them; each block shows only when its attribute is set, so a site without them looks as before.
 
 - `project` (`/work`): `client`, `industry`, `services` (service slugs), `year`, `results` (value and label pairs), `quote` (text, name, role), `gallery`, `live_url`, `featured`, `anonymised`. An anonymised project shows its industry and never its client. Related work and a link to the next project (the next older one, wrapping to the newest) appear on projects with these details.
-- `service` (`/services`): `summary`, `deliverables`, `timeline`, `from_price`, plus related work.
+- `service` (`/services`): `summary`, `deliverables`, `timeline`, `from_price`, plus related work. Firm details, each shown only when set: `situations`, `process` (step and text), `fee_basis`, `what_to_bring`, `faq` (q and a), `lead` (a person slug); every service page ends with a "Book a consultation" link to `/consultation`.
+- `person`: the profile page shows `job_title`, `office`, `expertise`, `qualifications`, `education`, `languages`, `bio` and the person's articles, with a booking button from the Appointments plugin when installed. A people list without a "see all" link filters by practice area with `?area=<service>`.
 - `job` (`/careers/<role>`): `title`, `description`, `valid_through`, `employment_type`, `job_location_type`, `location`, `location_label`, `salary`.
 
 How it behaves:
