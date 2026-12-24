@@ -1,0 +1,41 @@
+/* Inner pages: legal and prose pages, contact and demo forms, the booking
+   embed, the thank-you page and the 404. Only section and type classes. */
+
+/* ---- prose pages (about, security, terms, privacy, docs) ---- */
+.ks-body .hm-content { max-inline-size: 44rem; padding-block: 1rem; }
+.ks-body .hm-content__headline { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.08; letter-spacing: -.03em; text-wrap: balance; }
+.ks-body .hm-prose { max-inline-size: 68ch; font-size: 1.0625rem; line-height: 1.7; }
+.ks-body .hm-prose, .ks-body .hm-prose :is(h2, h3, h4) { color: var(--hm-text); }
+.ks-body .hm-prose > * + * { margin-block-start: 1em; }
+.ks-body .hm-prose h2 { margin-block: 2.2em .6em; font-size: 1.5rem; line-height: 1.2; }
+.ks-body .hm-prose h3 { margin-block: 1.8em .5em; font-size: 1.2rem; }
+.ks-body .hm-prose a { color: var(--hm-primary); text-underline-offset: 3px; }
+.ks-body .hm-prose blockquote { border-inline-start-color: var(--hm-primary); color: var(--ks-muted); }
+.ks-body .hm-prose hr { border: 0; border-block-start: 1px solid var(--ks-line); margin-block: 2.5em; }
+.ks-body .hm-prose table { inline-size: 100%; border-collapse: collapse; }
+.ks-body .hm-prose th, .ks-body .hm-prose td { padding: .6rem .75rem; border-block-end: 1px solid var(--ks-line); text-align: start; }
+.ks-body .hm-prose code { background: var(--ks-surface); border: 1px solid var(--ks-line); }
+
+/* ---- contact and demo forms ---- */
+.ks-body .hm-section--contact_form { padding-block: 1rem var(--ks-section); }
+.ks-body .hm-contact-form--centered { max-inline-size: 44rem; }
+.ks-body .hm-contact-form--centered .hm-contact-form__intro { margin-block-end: 1.5rem; }
+.ks-body .hm-contact-form--centered .hm-contact-form__heading { font-size: clamp(1.6rem, 4vw, 2.25rem); }
+.ks-body .hm-contact-form--centered .hm-form, .ks-body .hm-contact-form--split .hm-form { padding: clamp(1.25rem, 3vw, 2rem); background: var(--ks-surface); border: 1px solid var(--ks-line); border-radius: var(--hm-radius-lg); }
+.ks-home .hm-contact-form--split .hm-form { padding: 0; background: none; border: 0; border-radius: 0; }
+.ks-body .hm-form__success { background: var(--ks-surface); border-color: var(--ks-line); }
+.ks-body .hm-form__error { border-color: var(--ks-line); background: var(--ks-surface); }
+.ks-body .hm-form__submit { min-block-size: 2.6rem; }
+.ks-body .hm-form__check, .ks-body .hm-form__consent { color: var(--hm-text); }
+
+/* ---- booking embed (appointments) ---- */
+.ks-body .appointments { max-inline-size: 48rem; margin-inline: auto; padding: 1rem 1.5rem var(--ks-section); }
+.ks-body .appointments__frame { display: block; inline-size: 100%; min-block-size: 38rem; background: var(--ks-surface); border: 1px solid var(--ks-line); border-radius: var(--hm-radius-lg); }
+.ks-body .appointments__fallback { margin-block-start: 1rem; color: var(--ks-muted); font-size: .95rem; }
+.ks-body .appointments__fallback a { color: var(--hm-primary); text-underline-offset: 3px; }
+
+/* ---- 404 ---- */
+.ks-notfound { display: grid; justify-items: start; gap: 1rem; padding-block: clamp(4rem, 12vw, 8rem); }
+.ks-notfound h1 { margin: 0; font-size: clamp(2rem, 5vw, 3.25rem); letter-spacing: -.03em; }
+.ks-notfound__code { margin: 0; color: var(--hm-primary); font-family: var(--hm-font-heading); font-size: clamp(4rem, 14vw, 8rem); font-weight: 700; line-height: 1; letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
+.ks-notfound__lede { margin: 0; color: var(--ks-muted); font-size: 1.15rem; }

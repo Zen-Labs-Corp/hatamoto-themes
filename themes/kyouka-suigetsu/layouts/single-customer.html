@@ -1,0 +1,19 @@
+{{define "content"}}{{$e := .Entity}}{{$a := .Attrs}}{{$logo := imgsrc (printf "%v" $a.logo)}}{{$title := .Page.Name}}{{with $e}}{{$title = .Title}}{{end}}{{$name := trim $a.company}}{{if not $name}}{{$name = $title}}{{end}}{{$ind := trim $a.industry}}{{$size := trim $a.team_size}}
+<article class="hm-container ks-customer">
+<header class="ks-customer__head">
+{{if $logo}}<img class="ks-customer__logo" src="{{$logo}}" alt="" loading="eager">
+{{end}}<p class="ks-eyebrow">Customer story</p>
+<h1>{{$name}}</h1>
+{{if or $ind $size}}<dl class="ks-facts">{{if $ind}}<div><dt>Industry</dt><dd>{{$ind}}</dd></div>{{end}}{{if $size}}<div><dt>Team size</dt><dd>{{$size}}</dd></div>{{end}}</dl>
+{{end}}</header>
+{{with trim $a.quote}}<figure class="ks-quote"><blockquote><p>{{.}}</p></blockquote>{{$au := trim $a.quote_author}}{{if $au}}<figcaption>{{$au}}{{with trim $a.quote_role}}, {{.}}{{end}}</figcaption>{{end}}</figure>
+{{end}}{{$res := ""}}{{with $a.results}}{{if eq (printf "%T" .) "[]interface {}"}}{{$res = .}}{{else if eq (printf "%T" .) "string"}}{{$res = split . "\n"}}{{end}}{{end}}{{if $res}}<section class="ks-results" aria-labelledby="ks-results">
+<h2 id="ks-results">Results</h2>
+<ul class="ks-results__list">{{range $i, $r := $res}}{{if and (lt $i 3) (trim $r)}}<li class="ks-results__item">{{trim $r}}</li>{{end}}{{end}}</ul>
+</section>
+{{end}}<div class="ks-customer__body">{{template "page-body" .}}</div>
+<aside class="ks-cta-band" aria-label="Next step">
+{{template "ks-setting-link" (dict "URL" .Settings.app_signup_url "Label" .Settings.app_signup_label "Fallback" "Start free" "Class" "hm-btn")}}
+<a class="hm-btn hm-btn--secondary" href="/demo">Book a demo</a>
+</aside>
+</article>{{end}}
