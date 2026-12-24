@@ -6,7 +6,7 @@
 #   scripts/dev-site.sh <type> [themes/<name>] [--serve] [--shots DIR] [--screenshot]
 #
 #   <type>           a folder under site-types/ (business, blog, portfolio, docs,
-#                    landing, restaurant, hotel, publisher, realty, dealer, studio, retail, salon, charity, directory, jobs, tours, trades, clinic, photo, courses, agency, saas, firm, band); themes/<name>/dev/seed.json,
+#                    landing, restaurant, hotel, publisher, realty, dealer, studio, retail, salon, charity, directory, jobs, tours, trades, clinic, photo, courses, agency, saas, firm, band, conference); themes/<name>/dev/seed.json,
 #                    when it exists, replaces site-types/<type>/seed.json
 #   themes/<name>    the theme to push with `hatamoto theme dev` (live reload);
 #                    without it the site runs the built-in default theme
@@ -119,7 +119,7 @@ start_server
 # A theme dev seed reuses its site type's committed media (no symlinks in a theme).
 SEED_MEDIA_DIR=$ROOT/site-types/$type python3 "$ROOT/scripts/seed-site.py" "$seed" || die "seed failed"
 # The server reads content types (and their routes) at boot: restart it when
-# the seed added one or changed the person type (docs, portfolio, hotel, publisher, realty, dealer, studio, retail, salon, charity, directory, jobs, tours, trades, clinic, photo, courses, agency, saas, firm, band).
+# the seed added one or changed the person type (docs, portfolio, hotel, publisher, realty, dealer, studio, retail, salon, charity, directory, jobs, tours, trades, clinic, photo, courses, agency, saas, firm, band, conference).
 if python3 -c 'import json,sys;d=json.load(open(sys.argv[1]));sys.exit(0 if d.get("schemas") or d.get("person_schema") else 1)' "$seed"; then
   kill "$SRV"; wait "$SRV" 2>/dev/null || true
   start_server
