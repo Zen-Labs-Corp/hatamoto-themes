@@ -67,8 +67,8 @@ not install, so they are checked in two ways.
   members plugin's sections (`r-*`). `shoot-courses.mjs <base> <outdir>`
   (run against `courses-site.sh --serve`) inserts them into the seed pages,
   shoots light and dark at 1440 and 390, probes contrast, focus and overflow,
-  checks the DOM order and the sticky outline rail, the outline disclosure
-  without JavaScript, and that the certificate prints on one A4 page.
+  checks the DOM order and the sticky outline rail, the phone outline (visible,
+  no empty disclosure, without JavaScript), and that the certificate prints on one A4 page.
 - `courses-cases.json` and `test-courses.mjs`: the course stylesheet helper
   through `gate-render`.
 - `snapshot-html.mjs <base> <seed.json> <outdir>` saves the normalised HTML

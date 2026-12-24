@@ -70,7 +70,7 @@ With the members plugin's courses the theme styles:
 
 - the course list at the archive, as cards;
 - the course page: facts, the price card and the outline beside the course's own blocks;
-- the lesson page: the course outline as a side rail (a Course outline disclosure on phones), Mark complete, previous and next;
+- the lesson page: the course outline as a side rail (in place on phones, height-limited), Mark complete, previous and next;
 - locked lessons: "This lesson is part of <course>" with Enrol now;
 - My courses on the account page, the enrol page and a printable certificate.
 

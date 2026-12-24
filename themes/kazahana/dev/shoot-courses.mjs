@@ -4,8 +4,8 @@
 // Usage: node themes/kazahana/dev/shoot-courses.mjs <base> <outdir>
 // Run the site first: themes/kazahana/dev/courses-site.sh --serve
 // Light and dark, 1440 and 390 wide. Fails on console errors, horizontal overflow at 390, a focus outline under
-// 2px, text under AA contrast, a wrong DOM order, a missing sticky rail, an outline that does not open without
-// JavaScript and a certificate that does not print on one A4 page.
+// 2px, text under AA contrast, a wrong DOM order, a missing sticky rail, an outline that is hidden or inside an empty
+// disclosure without JavaScript and a certificate that does not print on one A4 page.
 // ONLY=lesson-real,signin re-shoots those fixtures and skips the other checks. AXE_JS is not used here.
 import { createRequire } from 'node:module';
 import { readFileSync, mkdirSync, mkdtempSync } from 'node:fs';
@@ -142,11 +142,11 @@ const checks = {
   }),
   'lesson-real': (page) => page.evaluate(() => {
     const out = [], q = (s) => document.querySelector(s);
-    const [body, player, toc, rail] = ['.kz-lesson__body', '.hm-section--members_course_player', '.kz-lesson__toc', '.hm-crs-player > .hm-crs-outline'].map(q);
-    if (!body || !player || !toc || !rail) return ['a lesson element is missing'];
+    const [body, player, rail] = ['.kz-lesson__body', '.hm-section--members_course_player', '.hm-crs-player > .hm-crs-outline'].map(q);
+    if (!body || !player || !rail) return ['a lesson element is missing'];
     const before = (a, b) => !!(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
     if (!before(body, player)) out.push('the lesson text is not before the player');
-    if (!before(player, toc)) out.push('the player is not before the outline toggle');
+    if (document.querySelector('.kz-lesson details')) out.push('an empty disclosure is back in the lesson');
     if (!(rail.getBoundingClientRect().x < body.getBoundingClientRect().x)) out.push('the outline is not left of the lesson text');
     if (getComputedStyle(rail).position !== 'sticky') out.push(`the outline rail is ${getComputedStyle(rail).position}, not sticky`);
     return out;
@@ -169,7 +169,7 @@ for (const [id, [path]] of Object.entries(fixtures)) {
   }
 }
 
-// no JS: the phone outline opens with the Course outline disclosure (the player is added to the served page by a route)
+// no JS: the phone outline is plain content in the player (no disclosure, no :has) and visible
 if (!only) {
   const ctx = await browser.newContext({ viewport: { width: 390, height: 900 }, javaScriptEnabled: false });
   const page = await ctx.newPage();
@@ -179,10 +179,8 @@ if (!only) {
     await route.fulfill({ response: res, body: (await res.text()).replace(/(<div class="kz-prose[^>]*kz-lesson__body[^>]*>[\s\S]*?<\/div>)/, `$1${html}`) });
   });
   await page.goto(BASE + L);
-  const vis = () => page.locator('.hm-crs-player .hm-crs-outline').first().isVisible();
-  if (await vis()) problems.push('no-js: the outline is visible before the disclosure is opened');
-  await page.click('.kz-lesson__toc summary');
-  if (!(await vis())) problems.push('no-js: the outline did not open with the disclosure');
+  if (!(await page.locator('.hm-crs-player .hm-crs-outline').first().isVisible())) problems.push('no-js: the outline is not visible');
+  if (await page.locator('.kz-lesson details').count()) problems.push('no-js: an empty disclosure is in the lesson');
   console.log('ok   no-js outline');
   await ctx.close();
 }

@@ -77,7 +77,7 @@
 .hm-section--members_course_catalogue .hm-crs-progress { color: var(--kz-ink-2); font: 400 var(--kz-t14)/1.5 var(--kz-sans); }
 
 /* ---- lesson: text column, player, outline ---- */
-.kz-lesson__hd, .kz-lesson__body, .kz-lesson__grid > .hm-section, .kz-lesson__toc, .kz-lesson__grid > .kz-comments { max-inline-size: var(--kz-col); margin-inline: auto; inline-size: 100%; box-sizing: border-box; min-inline-size: 0; }
+.kz-lesson__hd, .kz-lesson__body, .kz-lesson__grid > .hm-section, .kz-lesson__grid > .kz-comments { max-inline-size: var(--kz-col); margin-inline: auto; inline-size: 100%; box-sizing: border-box; min-inline-size: 0; }
 .kz-lesson__grid { padding-block: 64px var(--kz-section); }
 .kz-lesson__hd { padding-block-end: 8px; }
 .kz-lesson__body { margin-block: 24px; }
@@ -106,22 +106,14 @@
 .hm-crs-outline .hm-crs-outline__item--locked { opacity: 1; color: var(--kz-ink-2); }
 .hm-crs-outline .hm-crs-outline__item--done > span { position: relative; color: transparent; }
 .hm-crs-outline .hm-crs-outline__item--done > span::before { content: ""; position: absolute; inset-inline-start: .3ch; inset-block-start: .2em; inline-size: 5px; block-size: 9px; border: solid var(--hm-text); border-width: 0 2px 2px 0; transform: rotate(45deg); }
-/* phones: a disclosure above the outline (CSS only; the toggle is placed after the player) */
-.kz-lesson__toc > summary { display: flex; align-items: center; justify-content: space-between; min-block-size: 44px; padding: 0 16px; border: 1px solid var(--kz-hair-2); border-radius: var(--hm-radius-sm); font: 500 var(--kz-t15)/1 var(--kz-sans); cursor: pointer; list-style: none; }
-.kz-lesson__toc > summary::-webkit-details-marker { display: none; }
-.kz-lesson__toc > summary::after { content: ""; inline-size: 8px; block-size: 8px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); }
-.kz-lesson__toc[open] > summary::after { transform: rotate(-135deg); }
 @media (min-width: 1024px) {
   .kz-lesson__grid { display: grid; grid-template-columns: 240px minmax(0, var(--kz-col)); column-gap: 48px; justify-content: center; align-items: start; }
   .kz-lesson__grid > * { grid-column: 2; }
   .kz-lesson__grid > .hm-section--members_course_player, .kz-lesson__grid > .hm-section--members_course_player > .hm-crs-player, .kz-lesson__grid > .hm-section--members_course_player .hm-crs-player__body { display: contents; }
   .kz-lesson__grid .hm-crs-player > .hm-crs-outline { grid-column: 1; grid-row: 1 / span 40; position: sticky; top: 24px; max-block-size: calc(100vh - 48px); overflow: auto; }
-  .kz-lesson__toc { display: none; }
 }
 @media (max-width: 1023px) {
-  .kz-lesson__toc { display: none; }
-  .kz-lesson:has(.hm-crs-player .hm-crs-outline) .kz-lesson__toc { display: block; }
-  .kz-lesson:has(.kz-lesson__toc:not([open])) .hm-crs-player .hm-crs-outline { display: none; }
+  .kz-lesson .hm-crs-player > .hm-crs-outline { max-block-size: 50vh; overflow: auto; }
   .kz-lesson__grid > .hm-section--members_course_player { padding-block-end: 0; }
 }
 
