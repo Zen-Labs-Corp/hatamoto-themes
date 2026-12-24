@@ -14,6 +14,8 @@ cat >"$tmp/base-seed.json" <<'JSON'
   "schema":{"type":"object","required":["b","a"],"x-hm-order":["a","b"],
    "properties":{"a":{"type":"string"},"b":{"type":"number"}}}},
  {"slug":"other","name":"Other","like":"post","settings":{},"schema":{"type":"object","properties":{}}}
+],"forms":[
+ {"slug":"hello","name":"Hello","fields":[{"id":"n","type":"text","name":"n","label":"Name"}],"settings":{"a":1}}
 ]}
 JSON
 cat >"$tmp/base-contract.json" <<'JSON'
@@ -22,15 +24,23 @@ cat >"$tmp/base-contract.json" <<'JSON'
   "required":["a","b"],"type":"object"}}
 JSON
 
+cat >"$tmp/base-form.json" <<'JSON'
+{"settings":{"a":1},"fields":[{"label":"Name","name":"n","type":"text","id":"n"}],"name":"Hello","slug":"hello"}
+JSON
+
 # reset: fresh fixture seed + contract; mutate <jq filter> [seed|contract]
 reset() {
   cp "$tmp/base-seed.json" "$tmp/types/fx/seed.json"
   rm -f "$tmp"/c/*.json
   cp "$tmp/base-contract.json" "$tmp/c/thing.json"
+  rm -rf "$tmp/f"
+  mkdir "$tmp/f"
+  cp "$tmp/base-form.json" "$tmp/f/hello.json"
 }
 mutate() {
   local f=$tmp/types/fx/seed.json
   [[ ${2:-seed} == contract ]] && f=$tmp/c/thing.json
+  [[ ${2:-seed} == form ]] && f=$tmp/f/hello.json
   jq "$1" "$f" >"$f.new" && mv "$f.new" "$f"
 }
 fail() { echo "FAIL $1" >&2; exit 1; }
@@ -101,3 +111,21 @@ reset
 mutate '.schema.required="a"' contract
 mutate '.schemas[0].schema.required="a"'
 expect jq-failure-not-ok 1 "FAIL thing: jq failed" fx "$tmp/c"
+
+reset
+expect forms-equal 0 "^OK form hello" fx "$tmp/c" "$tmp/f"
+
+reset
+mutate '.fields[0].label="Full name"' form
+expect forms-field-differs 1 "@@" fx "$tmp/c" "$tmp/f"
+
+reset
+jq '.slug="ghost"' "$tmp/base-form.json" >"$tmp/f/ghost.json"
+expect forms-not-seeded 1 "form ghost: in the contract" fx "$tmp/c" "$tmp/f"
+
+reset
+expect missing-forms-dir 2 "no forms dir" fx "$tmp/c" "$tmp/nope"
+
+reset
+mutate 'del(.forms)'
+expect two-args-ignore-forms 0 "" fx "$tmp/c"

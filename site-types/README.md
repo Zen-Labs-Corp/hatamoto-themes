@@ -30,6 +30,7 @@ media resolve next to it and in `site-types/<type>`.
 | `clinic` | an invented three-discipline clinic (physiotherapy, dental hygiene, counselling) | `service`, `team-member` and `condition` types at `/treatments/{slug}`, `/practitioners/{slug}` and `/conditions/{slug}` (the service-booking and clinic contracts' schemas merged over `like: post`; the `service` archive is `/treatments`, `/practitioners` and `/conditions` are pages), 8 treatments in 4 categories with time and price, 5 practitioners with sample registration lines and generated portraits, 6 conditions linked to 2 treatments and their practitioners, the kit's 12 content pages incl. new patients, fees, video appointments and policies with blanks (booking and form pages come with the plugins), 3 posts, a business block; photos from Unsplash, free to use, and generated portraits (see `clinic/media/CREDITS.md`) |
 | `photo` | an invented two-photographer studio (weddings, portraits, commercial) | `project` and `package` types at `/work/{slug}` and `/investment/{slug}` with their archives at `/work` and `/investment` (the photo kit contract's schemas merged over `like: post`), 6 stories (3 weddings, 2 portraits, 1 commercial) with galleries of 6-7 photos, venues and credited suppliers, 4 packages with from prices, category pages listing stories by category, process, about, reviews, journal with 4 posts, FAQ, licensing, terms, privacy, enquire and client galleries pages with placeholders (forms and galleries come with the kit and the plugin); 40 photos from Unsplash, free to use (see `photo/media/CREDITS.md`) |
 | `courses` | a small online watercolour school | `course` and `lesson` types at `/courses/{slug}` and `/courses/{course}/{lesson}` with the archive at `/courses` (the members courses contract's schemas merged over `like: page` and `like: post`), 2 courses (a paid one with 14 lessons in 4 modules and 2 free previews, a free one with 6 lessons), all lessons except the two free previews locked to enrolled students (`access` tiers `enrolled`, one cut each), lesson slugs prefixed with their course slug, 2 instructors as people with monograms, about, FAQ, terms of sale, privacy and sign in, account, enrol and certificate placeholders (the members plugin replaces them; prices and offers are plugin data); photos from Pexels, free to use (see `courses/media/CREDITS.md`) |
+| `agency` | an invented 24-person brand and web studio in Leeds | `project`, `service` and `job` types at `/work/{slug}`, `/services/{slug}` and `/careers/{slug}` (the agency contract's schemas merged over `like: post`, archives at `/work` and `/services`; `/careers` is a page), 6 case studies with results and quotes (one client anonymised, two featured), 5 services, 3 roles (one closed), the brief, application, contact and newsletter forms, the kit's 13 pages (the call scheduler comes with its plugin), 4 posts by team members; generated images and client logos (no files) |
 
 ## Format
 
@@ -63,6 +64,10 @@ media resolve next to it and in `site-types/<type>`.
                                                                // like; its other keys replace like's
   ],
   "categories": [{"slug": "news", "name": "News"}],
+  "forms": [{"slug": "contact", "name": "Contact",             // optional: made through the admin and set
+             "description": "...",                              // active; "fields" and "settings" as the form
+             "fields": [{"type": "text", "name": "name"}],      // designer saves them; a field without an
+             "settings": {}}],                                  // "id" gets its name as id; an existing form is kept
   "people": [{"name": "...", "slug": "...", "job_title": "...",  // optional: author profiles that are not
               "short_bio": "...", "photo": "{{media:x.png}}",    // users (/author/<slug>); entries take "byline": "<slug>";
               "on_team": true}],                                 // on_team (true or false) feeds a theme's team rail
@@ -97,10 +102,17 @@ media resolve next to it and in `site-types/<type>`.
 created earlier in the seed (people, pages, posts, then `entries` in key order,
 so list referenced types first); an unknown slug stops the seed.
 
+A site that finished its setup wizard (a kit-applied site) only gets what is
+missing: types, forms, pages and entries that already exist (by slug; an entry
+without a slug, by name) and menus that already have items are kept as they are,
+and the setup wizard, name, tagline, header button, business and theme settings
+are left alone. A fresh site replaces its default menus and home page as before.
+
 Checking a seed against a plugin contract: the seeded kit types copy the
 plugin's `contract/<slug>.json` fields (properties, required, `x-hm-order`,
 settings). `scripts/check-seed-contract.sh <type> <path to the plugin's contract
-dir>` diffs them and exits 1 on a mismatch. It needs a checkout of the plugin,
+dir> [<forms dir>]` diffs them and exits 1 on a mismatch; with a forms
+directory each form file must equal the seed's form of that slug. It needs a checkout of the plugin,
 so CI does not run it; `scripts/test-check-seed-contract.sh` tests the script.
 
 All content is invented for the sample (names, companies, people, homes,
@@ -110,7 +122,7 @@ are generated, or committed: photos for `hotel` (credits in
 `hotel/media/CREDITS.md`), photos for `blog` (`blog/media/CREDITS.md`), synthetic illustrations for `realty`
 (`realty/media/CREDITS.md`), `dealer` (`dealer/media/CREDITS.md`) and `directory`
 (`directory/media/CREDITS.md`), generated images for `studio`
-(`studio/media/CREDITS.md`), `restaurant` and `jobs` (no files), photos for `salon`
+(`studio/media/CREDITS.md`), `restaurant`, `jobs` and `agency` (no files), photos for `salon`
 (`salon/media/CREDITS.md`), photos for `charity`
 (`charity/media/CREDITS.md`) and photos for `publisher`
 (`publisher/media/CREDITS.md`) and photos for `tours`

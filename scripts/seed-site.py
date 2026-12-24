@@ -2,7 +2,7 @@
 """Seed a FRESH local Hatamoto site from a site-type seed (site-types/<type>/seed.json).
 
 Creates the owner, finishes the setup wizard ("start empty"), then adds what the
-seed lists: generated or committed images in the media library, categories, extra schemas,
+seed lists: generated or committed images in the media library, categories, extra schemas, forms (through the admin),
 people (author profiles that are not users, at /author/<slug>), pages built from sections (the home page becomes the homepage), posts and
 entities with spread-out publish dates, and menus (header, footer, sidebar,
 nested items allowed). An entry's optional "byline" is a person slug. The owner may carry
@@ -131,6 +131,21 @@ def token(path):
     TOKEN = m.group(1) if m else next((c.value for c in jar if c.name == "hatamoto_csrf"), "")
 
 
+def put_json(path, obj):
+    req = urllib.request.Request(BASE + path, data=json.dumps(obj).encode(), method="PUT", headers={
+        "Content-Type": "application/json", "Origin": BASE, "X-CSRF-Token": TOKEN,
+        "Sec-Fetch-Site": "same-origin", "Sec-Fetch-Mode": "cors", "Sec-Fetch-Dest": "empty"})
+    try:
+        r = op.open(req)
+        code, body = r.status, r.read()
+    except urllib.error.HTTPError as e:
+        code, body = e.code, e.read()
+    try:
+        return code, json.loads(body)
+    except ValueError:
+        return code, {"error": body.decode("utf-8", "replace")[:200]}
+
+
 def form(path, **kv):
     kv["_csrf"] = TOKEN
     req = urllib.request.Request(BASE + path, data=urllib.parse.urlencode(kv).encode(),
@@ -164,11 +179,15 @@ def ok(step, code):
         sys.exit(f"seed: {step} failed ({code})")
 
 
+# A site that finished its setup wizard (a kit-applied site) only gets what is missing.
+SET_UP = sql("select coalesce((select setup_completed_at is not null from hatamoto_site_config limit 1), false)") == "t"
+if SET_UP:
+    print("seed: site already set up: adding what is missing")
 r = sh(BIN, "user", "create", "--email", OWNER["email"], "--name", OWNER["name"], "--role", "owner",
        "--password-stdin", stdin=OWNER["password"])
 print("owner:", "created" if r.returncode == 0 else "exists (" + r.stderr.strip()[:80] + ")")
 COMMENTS_ON = 0
-if "\"comments\"" in json.dumps(S) and sql("select to_regclass('hatamoto_comment_settings') is not null") == "t":
+if not SET_UP and "\"comments\"" in json.dumps(S) and sql("select to_regclass('hatamoto_comment_settings') is not null") == "t":
     # Before the first request: the server caches the comment settings for 30 s.
     # A core without comments (an older HATAMOTO_BIN) has no such table: the seed skips them.
     sql("""update hatamoto_comment_settings set enabled = true,
@@ -190,20 +209,21 @@ png(av, 256, 256, [site.get("colour", "#c23b22"), "#ffffff", "#000000"], "dots")
 photo = upload(av)
 os.remove(av)
 ok("profile", form("/admin/profile/complete", name=OWNER["name"], photo=photo, public="true" if OWNER.get("public", True) else "false"))
-ok("setup site", form("/admin/setup/site", name=site["name"], url="", language=site.get("language", "en"), timezone="UTC"))
-ok("setup theme", form("/admin/setup/theme", colour=site.get("colour", "#c23b22")))
-ok("setup content", form("/admin/setup/content", content="empty"))
+if not SET_UP:
+    ok("setup site", form("/admin/setup/site", name=site["name"], url="", language=site.get("language", "en"), timezone="UTC"))
+    ok("setup theme", form("/admin/setup/theme", colour=site.get("colour", "#c23b22")))
+    ok("setup content", form("/admin/setup/content", content="empty"))
 token("/admin")
-if site.get("tagline"):
+if site.get("tagline") and not SET_UP:
     sql("update hatamoto_site_config set tagline = :'v1'", site["tagline"])
-hb = site.get("header_button")
+hb = None if SET_UP else site.get("header_button")
 if hb:
     if not (hb.get("text") and hb.get("url")):
         sys.exit("seed: site.header_button needs text and url")
     sql("""update hatamoto_site_config set theme_extra = coalesce(theme_extra, '{}'::jsonb)
            || jsonb_build_object('headerCta', :'v1'::jsonb)""", json.dumps({"text": hb["text"], "url": hb["url"]}))
 
-biz = S.get("business")
+biz = None if SET_UP else S.get("business")
 if biz:
     # Optional business details. phone, hours (free text) and address stay in their own
     # columns (core reads them as the single source); type -> business_type; every other
@@ -284,9 +304,40 @@ for sc in S.get("schemas", []):
             sc["slug"], sc["name"], sc.get("description", ""), json.dumps(sc.get("settings", {})), sc.get("like", "page"),
             json.dumps(sc.get("schema", {})))
         print("schema", sc["slug"])
+    else:
+        print("schema", sc["slug"] + ": kept")
 
 for t in S.get("categories", []):
     sql("insert into hatamoto_terms(kind, slug, name) values ('category', :'v1', :'v2') on conflict do nothing", t["slug"], t["name"])
+
+
+# ---- forms: made through the admin (blank form, then its definition), set active -------------
+# An existing form (by slug) is kept as is, never updated.
+
+for f in S.get("forms", []):
+    if sql("select id from hatamoto_forms where slug = :'v1'", f["slug"]):
+        print("form", f["slug"] + ": kept")
+        continue
+    token("/admin/forms/new")
+    code = form("/admin/forms", name=f["name"], slug=f["slug"], template="blank")
+    if code not in (302, 303):
+        sys.exit(f"seed: form {f['slug']}: create answered {code}")
+    fid = sql("select id from hatamoto_forms where slug = :'v1'", f["slug"])
+    code, body = get("/admin/forms/design/" + fid)
+    m = re.search(r'data-hm-fd-boot>.*?"version":\s*"([^"]+)"', body, re.S)
+    if code != 200 or not m:
+        sys.exit(f"seed: form {f['slug']}: design page answered {code} without a version")
+    # The admin needs an id on every field; a given id is never changed (logic refers to it).
+    fields = [fl if fl.get("id") else {**fl, "id": fl.get("name") or f"f{i + 1}"} for i, fl in enumerate(f.get("fields", []))]
+    token("/admin/forms/design/" + fid)
+    defn = {"version": m.group(1), "name": f["name"], "status": "active", "fields": fields,
+            "settings": f.get("settings", {})}
+    if f.get("description"):
+        defn["description"] = f["description"]
+    code, reply = put_json(f"/admin/forms/{fid}/definition", defn)
+    if code != 200 or not reply.get("ok"):
+        sys.exit(f"seed: form {f['slug']}: {code} {reply.get('error', '')} {reply.get('errors', '')}")
+    print("form", f["slug"])
 
 
 # ---- pages and entries -----------------------------------------------------------------------
@@ -324,7 +375,23 @@ def refs(v, where):
     return v
 
 
+def existing(schema, slug, name=""):
+    # By slug; an entry without a slug (core makes one from the name) is matched by name.
+    return sql("""select e.id from hatamoto_entities e join hatamoto_entity_schemas s on s.id = e.schema_id
+                  where s.slug = :'v1' and e.variant_key is null
+                  and (case when :'v2' <> '' then e.slug = :'v2' else e.name = :'v3' end) limit 1""", schema, slug, name)
+
+
 def create(schema, e):
+    # A fresh site's home page replaces the wizard's; on a set-up site it is a page like any other.
+    home = e.get("home") and not SET_UP
+    slug = e.get("slug") or ("home" if e.get("home") else "")
+    if not home:
+        eid = existing(schema, slug, e["name"])
+        if eid:
+            IDS[slug or e["name"]] = eid
+            print(f"{schema} {slug or e['name']}: kept")
+            return
     attrs = dict(e.get("attributes", {}))
     if "sections" in e:
         attrs["page_doc"] = page_doc(e["sections"])
@@ -334,8 +401,7 @@ def create(schema, e):
         if e.get(k):
             attrs[k] = e[k]
     attrs = refs(attrs, f"{schema} {e['name']}")
-    slug = e.get("slug", "")
-    if e.get("home"):
+    if home:
         # The wizard's "start empty" made the home page; replace its attributes.
         sql("""update hatamoto_entities set name = :'v2', attributes = attributes || :'v3'::jsonb, status = 'published',
                published_at = coalesce(published_at, now()) where slug = :'v1'""", "home", e["name"], json.dumps(attrs))
@@ -450,7 +516,7 @@ if COMMENTS_ON:
 
 # ---- theme settings ----------------------------------------------------------------------------
 
-for theme, values in S.get("theme_settings", {}).items():
+for theme, values in ({} if SET_UP else S.get("theme_settings", {})).items():
     sql("""insert into hatamoto_theme_settings (theme, settings) values (:'v1', :'v2'::jsonb)
            on conflict (theme) do update set settings = excluded.settings, updated_at = now()""",
         theme, json.dumps(values))
@@ -478,6 +544,9 @@ def item(menu_id, it, pos, parent=None):
 
 for loc, items in S.get("menus", {}).items():
     mid = sql("select id from hatamoto_menus where location = :'v1'", loc)
+    if mid and SET_UP and sql("select count(*) from hatamoto_menu_items where menu_id = :'v1'", mid) != "0":
+        print("menu", loc + ": kept")
+        continue
     if mid:
         sql("delete from hatamoto_menu_items where menu_id = :'v1'", mid)
     else:
