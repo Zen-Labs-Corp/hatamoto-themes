@@ -9,7 +9,7 @@ are all optional; nothing here needs a custom attribute on the project. */}}
 </header>
 {{if $svcs.Items}}<nav class="mu-work__chips-nav" aria-label="Filter by service"><ul class="mu-work__chips">
 <li><a class="mu-work__chip" href="{{.Path}}"{{if not $filter}} aria-current="page"{{end}}>All</a></li>
-{{range $svcs.Items}}{{$parts := split .URL "/"}}{{$slug := index $parts (sub (len $parts) 1)}}<li><a class="mu-work__chip" href="{{$.Path}}?service={{$slug}}"{{if and $filter (eq $slug $svc)}} aria-current="page"{{end}}>{{.Title}}</a></li>
+{{range $svcs.Items}}{{$parts := split (trimSuffix .URL "/") "/"}}{{$slug := index $parts (sub (len $parts) 1)}}<li><a class="mu-work__chip" href="{{$.Path}}?service={{$slug}}"{{if and $filter (eq $slug $svc)}} aria-current="page"{{end}}>{{.Title}}</a></li>
 {{end}}</ul></nav>{{end}}{{if $mode}}{{$all := 0}}{{if $filter}}{{$all = query (dict "schema" "project" "attr" "services" "eq" $svc "limit" 100)}}{{else}}{{$all = query (dict "schema" "project" "limit" 100)}}{{end}}
 {{if $all.Items}}<ol class="mu-work">{{$n := 0}}
 {{range $all.Items}}{{if eq (printf "%v" .Attrs.featured) "true"}}{{$n = add $n 1}}{{template "mu-work-row" dict "It" . "No" $n}}{{end}}{{end}}

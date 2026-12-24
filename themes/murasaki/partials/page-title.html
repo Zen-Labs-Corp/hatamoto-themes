@@ -3,5 +3,5 @@ node with an <h1>), add the page name as a visually hidden h1 so the page has ex
 It comes first; the inner-page opener CSS matches the first section (:first-of-type), so
 the h1 does not break it. */}}
 {{define "mu-page-body"}}{{$h1 := false}}{{range .Blocks}}{{if or (eq .Type "hero") (and .Native (contains (lower .Native) "<h1"))}}{{$h1 = true}}{{end}}{{end}}{{if and .Blocks (not $h1)}}<h1 class="hm-visually-hidden">{{.Page.Name}}</h1>
-{{end}}{{$form := false}}{{range .Blocks}}{{if eq .Type "contact_form"}}{{$form = true}}{{end}}{{end}}{{with trim (queryParam . "job")}}{{$slug := .}}{{if $form}}{{range (query (dict "schema" "job" "limit" 100)).Items}}{{if hasSuffix .URL (printf "/%s" $slug)}}<p class="hm-container mu-apply-for">Applying for <a href="{{.URL}}">{{.Title}}</a></p>
+{{end}}{{$form := false}}{{range .Blocks}}{{if eq .Type "contact_form"}}{{$form = true}}{{end}}{{end}}{{with trim (queryParam . "job")}}{{$slug := .}}{{if $form}}{{range (query (dict "schema" "job" "limit" 100)).Items}}{{if hasSuffix (trimSuffix .URL "/") (printf "/%s" $slug)}}<p class="hm-container mu-apply-for">Applying for <a href="{{.URL}}">{{.Title}}</a></p>
 {{end}}{{end}}{{end}}{{end}}{{template "page-body" .}}{{end}}

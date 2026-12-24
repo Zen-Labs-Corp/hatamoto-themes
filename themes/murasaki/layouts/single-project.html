@@ -9,7 +9,7 @@ styles of the blog post. Block-built projects render through page-body. */}}
 {{with $e.Excerpt}}<p class="mu-article__lede">{{.}}</p>{{end}}{{if $agency}}
 {{if $anon}}{{with $a.industry}}<p class="mu-project__client">{{.}}</p>{{end}}{{else}}{{with $a.client}}<p class="mu-project__client">{{.}}</p>{{end}}{{end}}
 {{with $a.live_url}}<p class="mu-project__live-wrap"><a class="hm-btn mu-project__live" href="{{cta .}}" rel="noopener">Visit the site</a></p>{{end}}
-{{with $a.services}}<ul class="mu-project__chips" aria-label="Services">{{range .}}{{$s := printf "%v" .}}{{$label := $s}}{{range $svcs.Items}}{{if hasSuffix .URL (printf "/%s" $s)}}{{$label = .Title}}{{end}}{{end}}<li><a href="{{$arch}}?service={{$s}}">{{$label}}</a></li>{{end}}</ul>{{end}}{{end}}
+{{with $a.services}}<ul class="mu-project__chips" aria-label="Services">{{range .}}{{$s := printf "%v" .}}{{$label := $s}}{{range $svcs.Items}}{{if hasSuffix (trimSuffix .URL "/") (printf "/%s" $s)}}{{$label = .Title}}{{end}}{{end}}<li><a href="{{$arch}}?service={{$s}}">{{$label}}</a></li>{{end}}</ul>{{end}}{{end}}
 <p class="hm-meta">{{if not $e.PublishedAt.IsZero}}<time datetime="{{formatDate $e.PublishedAt "2006-01-02"}}">{{formatDate $e.PublishedAt "Jan 2006"}}</time>{{end}}{{if $m}}<span>{{$m}} min read</span>{{end}}{{range $e.Categories}}<a href="{{.URL}}">{{.Name}}</a>{{end}}{{if $agency}}{{if not $anon}}{{with $a.industry}}<span>{{.}}</span>{{end}}{{end}}{{with $a.year}}<span>{{printf "%.0f" .}}</span>{{end}}{{end}}</p>
 </header>{{if $agency}}
 {{with $a.results}}<ul class="mu-project__results" aria-label="Results">{{range .}}<li class="mu-project__result"><strong>{{.value}}</strong> <span>{{.label}}</span></li>{{end}}</ul>
@@ -22,7 +22,7 @@ styles of the blog post. Block-built projects render through page-body. */}}
 {{end}}{{if $agency}}
 {{with $a.quote}}{{with .text}}<figure class="mu-project__quote"><blockquote><p>{{.}}</p></blockquote>{{with $a.quote.name}}<figcaption>{{.}}{{with $a.quote.role}}, {{.}}{{end}}</figcaption>{{end}}</figure>{{end}}{{end}}
 {{with $a.gallery}}<div class="mu-project__gallery">{{range .}}<img src="{{imgsrc .}}"{{with srcset .}} srcset="{{.}}" sizes="(min-width: 60rem) 50vw, 100vw"{{end}} alt="" loading="lazy" decoding="async">{{end}}</div>{{end}}
-{{with $a.services}}{{$first := printf "%v" (index . 0)}}{{$label := $first}}{{range $svcs.Items}}{{if hasSuffix .URL (printf "/%s" $first)}}{{$label = .Title}}{{end}}{{end}}{{$rel := query (dict "schema" "project" "attr" "services" "eq" $first "order" "-published_at" "limit" 4)}}{{$n := 0}}
+{{with $a.services}}{{$first := printf "%v" (index . 0)}}{{$label := $first}}{{range $svcs.Items}}{{if hasSuffix (trimSuffix .URL "/") (printf "/%s" $first)}}{{$label = .Title}}{{end}}{{end}}{{$rel := query (dict "schema" "project" "attr" "services" "eq" $first "order" "-published_at" "limit" 4)}}{{$n := 0}}
 <section class="mu-project__related" aria-labelledby="mu-project-related">
 <h2 id="mu-project-related" class="mu-project__related-title">More {{$label}} work</h2>
 <ul class="mu-project__related-list">{{range $rel.Items}}{{if and (ne .URL $e.URL) (lt $n 3)}}{{$n = add $n 1}}<li><a href="{{.URL}}">{{.Title}}</a>{{with .Attrs.industry}} <span>{{.}}</span>{{end}}</li>{{end}}{{end}}</ul>
