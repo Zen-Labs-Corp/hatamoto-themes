@@ -6,6 +6,8 @@
 // Fails when the gallery background is not dark, text is under AA contrast (4.5, large 3),
 // the page overflows sideways at 390, a keyboard Tab pass does not reach every control in
 // the gallery or lands on one with no focus outline, or an error, status or closed notice is hidden.
+// The "mixed" state puts a hero, a find form and a text section side by side: the hero h1 and the
+// text outside the gallery must keep AA contrast in light and dark site mode.
 import { createRequire } from 'node:module';
 import { readFileSync, mkdirSync } from 'node:fs';
 
@@ -14,7 +16,7 @@ const BASE = (process.argv[2] || 'http://127.0.0.1:8080').replace(/\/$/, '');
 const OUT = process.argv[3] || 'build/shots/koi-no-yokan-gallery';
 mkdirSync(OUT, { recursive: true });
 const fixture = readFileSync(new URL('./gallery-fixture.html', import.meta.url), 'utf8');
-const ids = ['door', 'find', 'grid', 'grid-download', 'photo', 'picks', 'picks-send', 'grid-closed'];
+const ids = ['door', 'find', 'grid', 'grid-download', 'photo', 'picks', 'picks-send', 'grid-closed', 'mixed'];
 const notices = { door: '.cg-error', find: '.cg-status', 'grid-download': '.cg-error', picks: '.cg-status', 'picks-send': '.cg-status', 'grid-closed': '.cg-closed' };
 const work = await (await fetch(BASE + '/work')).text();
 const photo = (work.match(/src="(\/media\/[^"]+)"/) || [])[1] || '';
@@ -48,6 +50,20 @@ function audit() {
     const px = parseFloat(cs.fontSize);
     const need = px >= 24 || (px >= 18.66 && +cs.fontWeight >= 700) ? 3 : 4.5;
     if (ratio < need) low.push(`${ratio.toFixed(2)}<${need} <${el.tagName.toLowerCase()} class="${el.className}"> "${text.slice(0, 30)}"`);
+  }
+  // text outside the gallery, on whatever the page paints behind it
+  for (const el of document.querySelectorAll('main :is(h1, h2, p, a)')) {
+    if (el.closest('.cg')) continue;
+    const text = [...el.childNodes].filter((c) => c.nodeType === 3).map((c) => c.textContent).join('').trim();
+    if (!text) continue;
+    const cs = getComputedStyle(el);
+    const back = backdrop(el);
+    const fg = rgba(cs.color);
+    const a = lum(fg[3] < 1 ? over(fg, back) : fg), b = lum(back);
+    const ratio = (Math.max(a, b) + .05) / (Math.min(a, b) + .05);
+    const px = parseFloat(cs.fontSize);
+    const need = px >= 24 || (px >= 18.66 && +cs.fontWeight >= 700) ? 3 : 4.5;
+    if (ratio < need) low.push(`${ratio.toFixed(2)}<${need} outside the gallery <${el.tagName.toLowerCase()} class="${el.className}"> "${text.slice(0, 30)}"`);
   }
   return { bg: lum(backdrop(cg)), low };
 }
