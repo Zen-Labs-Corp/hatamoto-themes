@@ -70,3 +70,15 @@ scripts/dev-site.sh photo themes/koi-no-yokan --serve &    # note the PID and th
 node themes/koi-no-yokan/dev/shoot-gallery.mjs <base> build/shots/koi-no-yokan-gallery
 kill <PID>
 ```
+
+## Scripts at a glance
+
+| File | Usage |
+| --- | --- |
+| `grid-seed.json` | `DEV_SITE_SEED=themes/koi-no-yokan/dev/grid-seed.json scripts/dev-site.sh photo themes/koi-no-yokan --serve` |
+| `shoot-a6.mjs` | `node themes/koi-no-yokan/dev/shoot-a6.mjs <base> build/shots/koi-no-yokan-a6` (with the grid seed served) |
+| `shoot-dark.mjs` | `node themes/koi-no-yokan/dev/shoot-dark.mjs <base> build/shots/koi-no-yokan-dark [<dark-base>]` |
+| `gallery-fixture.html` | the plugin's section markup, read by `shoot-gallery.mjs` |
+| `shoot-gallery.mjs` | `node themes/koi-no-yokan/dev/shoot-gallery.mjs <base> build/shots/koi-no-yokan-gallery` |
+
+Each section above gives the full steps.
