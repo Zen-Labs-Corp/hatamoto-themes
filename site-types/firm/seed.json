@@ -775,7 +775,378 @@
       ]
     }
   ],
-  "pages": [],
+  "pages": [
+    {
+      "slug": "home",
+      "name": "Home",
+      "sections": [
+        {
+          "id": "hero-1",
+          "type": "hero",
+          "content": {
+            "eyebrow": "Calder & Wren",
+            "headline": "Family, wills, property and tax advice from two Yorkshire offices",
+            "subheadline": "<p>We are solicitors and tax advisers in Leeds and Harrogate. We explain your options in plain words, agree the fee first and keep you told at every step.</p>",
+            "primaryCta": "Book a consultation",
+            "ctaUrl": "/consultation",
+            "secondaryCta": "See our services",
+            "secondaryCtaUrl": "/services"
+          }
+        },
+        {
+          "id": "entry_list-2",
+          "type": "entry_list",
+          "content": {
+            "heading": "How we can help",
+            "schema": "service",
+            "order": "menu_order",
+            "limit": 6,
+            "display": "cards",
+            "showImage": false,
+            "showExcerpt": true,
+            "moreLabel": "All services",
+            "moreUrl": "/services",
+            "emptyText": "No services yet."
+          }
+        },
+        {
+          "id": "entry_list-3",
+          "type": "entry_list",
+          "content": {
+            "heading": "Our people",
+            "schema": "person",
+            "filterAttr": "on_team",
+            "filterValue": "true",
+            "order": "title",
+            "limit": 4,
+            "display": "cards",
+            "showImage": true,
+            "showExcerpt": true,
+            "moreLabel": "Meet the team",
+            "moreUrl": "/people",
+            "emptyText": "No people yet."
+          }
+        },
+        {
+          "id": "process_steps-4",
+          "type": "process_steps",
+          "content": {
+            "heading": "How it works",
+            "steps": [
+              {
+                "number": "1",
+                "title": "Tell us what you need",
+                "description": "Answer a few questions about your matter. It takes about five minutes."
+              },
+              {
+                "number": "2",
+                "title": "Pick a time",
+                "description": "Choose a slot with the person who will lead your matter."
+              },
+              {
+                "number": "3",
+                "title": "We confirm scope and fee",
+                "description": "We agree what we will do and what it costs before any work starts."
+              }
+            ]
+          }
+        },
+        {
+          "id": "reviews-5",
+          "type": "reviews",
+          "content": {}
+        },
+        {
+          "id": "entry_list-6",
+          "type": "entry_list",
+          "content": {
+            "heading": "Latest insights",
+            "schema": "post",
+            "order": "newest",
+            "limit": 3,
+            "display": "cards",
+            "showImage": true,
+            "showExcerpt": true,
+            "showDate": true,
+            "moreLabel": "All insights",
+            "moreUrl": "/insights",
+            "emptyText": "No articles yet."
+          }
+        },
+        {
+          "id": "cta-7",
+          "type": "cta",
+          "content": {
+            "headline": "Talk to us",
+            "subheadline": "<p>Tell us about your matter and choose a time. We reply within [one working day].</p>",
+            "buttonText": "Book a consultation",
+            "buttonUrl": "/consultation"
+          }
+        }
+      ],
+      "home": true
+    },
+    {
+      "slug": "consultation",
+      "name": "Book a consultation",
+      "sections": [
+        {
+          "id": "content-1",
+          "type": "content",
+          "content": {
+            "body": "<p>The questions take about five minutes, then you choose a time. Please leave out anything confidential for now: [we will ask for details at the meeting].</p>",
+            "headline": "Book a consultation"
+          }
+        },
+        {
+          "id": "contact_form-2",
+          "type": "contact_form",
+          "content": {
+            "form_slug": "consultation",
+            "heading": "Tell us about your matter",
+            "variant": "centered"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "book",
+      "name": "Book",
+      "sections": [
+        {
+          "id": "content-1",
+          "type": "content",
+          "content": {
+            "body": "<p>Pick a time below, or we will contact you within [one working day].</p>",
+            "headline": "Thanks. We have your answers."
+          }
+        },
+        {
+          "id": "appointments-2",
+          "type": "appointments",
+          "content": {}
+        },
+        {
+          "id": "content-3",
+          "type": "content",
+          "content": {
+            "body": "<p>Any fee is paid through the scheduler's own checkout: [fee note].</p>"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "people",
+      "name": "People",
+      "sections": [
+        {
+          "id": "content-1",
+          "type": "content",
+          "content": {
+            "body": "<p>Five lawyers and advisers across two offices, working in small teams so that you know who is dealing with your matter. Each profile lists qualifications, languages and a link to book.</p>",
+            "headline": "Our people"
+          }
+        },
+        {
+          "id": "entry_list-2",
+          "type": "entry_list",
+          "content": {
+            "schema": "person",
+            "filterAttr": "on_team",
+            "filterValue": "true",
+            "order": "title",
+            "limit": 24,
+            "display": "cards",
+            "showImage": true,
+            "showExcerpt": true,
+            "emptyText": "No people yet."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "insights",
+      "name": "Insights",
+      "sections": [
+        {
+          "id": "content-1",
+          "type": "content",
+          "content": {
+            "body": "<p>Short, practical notes from our team on family, wills and probate, property and tax. They are general information, not advice on your own case.</p>",
+            "headline": "Insights"
+          }
+        },
+        {
+          "id": "entry_list-2",
+          "type": "entry_list",
+          "content": {
+            "schema": "post",
+            "order": "newest",
+            "limit": 12,
+            "display": "cards",
+            "showImage": true,
+            "showExcerpt": true,
+            "showDate": true,
+            "moreLabel": "All insights",
+            "moreUrl": "/blog",
+            "emptyText": "No articles yet."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "about",
+      "name": "About",
+      "sections": [
+        {
+          "id": "content-1",
+          "type": "content",
+          "content": {
+            "body": "<p>Calder &amp; Wren is a small practice with offices in Leeds and Harrogate. We started with family law and added tax and private client work because the same clients kept asking for all three.</p><p>We agree fees up front, write in plain words and answer the phone. [Add the firm's history, values and any community work here.]</p>",
+            "headline": "About us"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "fees",
+      "name": "Fees",
+      "sections": [
+        {
+          "id": "content-1",
+          "type": "content",
+          "content": {
+            "body": "<p>We agree the fee before work starts. Most matters are fixed fee; some are charged by the hour with an estimate. The amounts below are shown as [amount] until the firm sets them.</p><table><thead><tr><th>Service</th><th>From</th><th>What is included</th></tr></thead><tbody><tr><td>Separation and divorce</td><td>[amount]</td><td>[What is included]</td></tr><tr><td>Wills and lasting powers</td><td>[amount]</td><td>[What is included]</td></tr><tr><td>Probate and estates</td><td>[amount]</td><td>[What is included]</td></tr><tr><td>Buying and selling property</td><td>[amount]</td><td>[What is included]</td></tr><tr><td>Personal tax returns</td><td>[amount]</td><td>[What is included]</td></tr><tr><td>Business tax and accounts</td><td>[amount]</td><td>[What is included]</td></tr></tbody></table><p>[VAT and disbursements note.]</p>",
+            "headline": "Fees"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "thanks",
+      "name": "Thanks",
+      "sections": [
+        {
+          "id": "content-1",
+          "type": "content",
+          "content": {
+            "body": "<p>We have your message. [Say what happens next and when to expect a reply.]</p>",
+            "headline": "Thank you"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "contact",
+      "name": "Contact",
+      "sections": [
+        {
+          "id": "contact_info-1",
+          "type": "contact_info",
+          "content": {
+            "heading": "Find us",
+            "email": "hello@calderwren.example",
+            "phone": "0113 496 0750",
+            "address": "Leeds: 7 Wren Court, Leeds LS1 0CW. Harrogate: 2 Station Mews, Harrogate HG1 0ZZ, 01632 960418."
+          }
+        },
+        {
+          "id": "cta-2",
+          "type": "cta",
+          "content": {
+            "headline": "Prefer to book?",
+            "subheadline": "<p>Tell us about your matter and choose a time.</p>",
+            "buttonText": "Book a consultation",
+            "buttonUrl": "/consultation"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "client-login",
+      "name": "Client login",
+      "sections": [
+        {
+          "id": "content-1",
+          "type": "content",
+          "content": {
+            "body": "<p>[Link to the client portal and a note on who can use it.]</p>",
+            "headline": "Client login"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "legal-notice",
+      "name": "Legal notice",
+      "sections": [
+        {
+          "id": "content-1",
+          "type": "content",
+          "content": {
+            "body": "<p>[Firm name, regulator and number, registered office.]</p>",
+            "headline": "Legal notice"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "complaints",
+      "name": "Complaints",
+      "sections": [
+        {
+          "id": "content-1",
+          "type": "content",
+          "content": {
+            "body": "<p>[How to complain and who reviews it.]</p>",
+            "headline": "Complaints"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "privacy",
+      "name": "Privacy",
+      "sections": [
+        {
+          "id": "content-1",
+          "type": "content",
+          "content": {
+            "body": "<p>[Who we are, what we collect, why. Consultation requests are kept for 90 days, newsletter sign-ups for 1 year. We do not store IP addresses from these forms.]</p>",
+            "headline": "Privacy"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "cookies",
+      "name": "Cookies",
+      "sections": [
+        {
+          "id": "content-1",
+          "type": "content",
+          "content": {
+            "body": "<p>[Which cookies the site sets and why.]</p>",
+            "headline": "Cookies"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "accessibility",
+      "name": "Accessibility",
+      "sections": [
+        {
+          "id": "content-1",
+          "type": "content",
+          "content": {
+            "body": "<p>[Accessibility statement and how to report a problem.]</p>",
+            "headline": "Accessibility"
+          }
+        }
+      ]
+    }
+  ],
   "posts": [
     {
       "name": "What a consent order does and does not cover",
