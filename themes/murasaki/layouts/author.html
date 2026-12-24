@@ -1,0 +1,20 @@
+{{/* Person profile (author view): photo, name, job title, office, focus, credentials, bio, booking button (plugin section, fail-open), insights, links. Every block hides when empty; a person with only core fields gets the plain profile. */}}
+{{define "content"}}{{$a := dict}}{{with .Entity}}{{with .Attributes}}{{$a = .}}{{end}}{{end}}{{$au := .Author}}
+<article class="hm-container mu-person">
+<header class="mu-person__head">
+{{with $au.Avatar}}<img class="mu-person__photo" src="{{imgsrc .}}"{{with srcset .}} srcset="{{.}}" sizes="(min-width: 60rem) 20rem, 60vw"{{end}} alt="" width="320" height="400">{{end}}
+<div class="mu-person__intro">
+<h1 class="mu-article__title">{{$au.Name}}</h1>
+{{if or $au.JobTitle $a.office}}<p class="mu-person__role">{{with $au.JobTitle}}<span>{{.}}</span>{{end}}{{with $a.office}}<span>{{.}}</span>{{end}}</p>{{end}}
+{{if or $a.expertise $a.qualifications $a.education $a.languages}}<dl class="mu-person__creds">
+{{with $a.expertise}}<div class="mu-person__focus"><dt>Focus</dt><dd>{{join . ", "}}</dd></div>{{end}}
+{{with $a.qualifications}}<div><dt>Qualified</dt><dd>{{.}}</dd></div>{{end}}
+{{with $a.education}}<div><dt>Education</dt><dd>{{.}}</dd></div>{{end}}
+{{with $a.languages}}<div><dt>Languages</dt><dd>{{.}}</dd></div>{{end}}
+</dl>{{end}}
+{{$first := index (split (trim $au.Name) " ") 0}}<div class="mu-person__book">{{template "section-dispatch" (dict "Type" "appointments_button" "Content" (dict "link" (trim (printf "%v" (default "" $a.booking_link))) "label" (printf "Book with %s" $first)))}}</div>
+</div></header>
+{{with $a.bio}}<div class="hm-prose hm-entry mu-entry mu-person__bio">{{sanitisedHTML .}}</div>{{else}}{{with $au.Bio}}<p class="mu-article__lede mu-person__bio">{{.}}</p>{{end}}{{end}}
+{{with $au.Links}}<ul class="mu-person__links">{{range .}}<li><a href="{{cta .URL}}" rel="noopener noreferrer">{{.Label}}</a></li>{{end}}</ul>{{end}}
+{{if .Items}}<section class="mu-person__posts" aria-labelledby="mu-person-posts"><h2 id="mu-person-posts">Their insights</h2>{{template "post-list" .}}</section>{{end}}
+</article>{{end}}
