@@ -17,6 +17,8 @@
   --kn-line: #e4dfd8;
   --kn-surface: #f2eee8;
   --kn-on-primary: #ffffff;
+  --kn-night: #121110;            /* fixed in both modes: hero, photo captions */
+  --kn-bone: #f1eee9;
   /* the default theme's names, so its sections follow this palette */
   --hm-sumi: var(--hm-text);
   --hm-hai: var(--kn-muted);
@@ -52,8 +54,12 @@
 :root[data-kn-rows="compact"] { --kn-row-h: 13rem; }
 :root[data-kn-density="compact"] { --kn-space: 1rem; }
 
-/* ---- palette (dark) ---- */
-:root[data-theme="dark"] {
+/* ---- palette (dark) ----
+   With JavaScript (data-kn-js) the data-theme attribute alone decides, because the
+   engine toggle removes it for "light". Without JavaScript the owner's colour mode
+   on <html> decides. The two blocks hold the same values; keep them together. */
+:root[data-theme="dark"],
+:root[data-kn-mode="dark"]:not([data-kn-js]) {
   --hm-primary: #d9a07a;
   --hm-bg: #121110;
   --hm-text: #f1eee9;
@@ -62,4 +68,16 @@
   --kn-surface: #1b1a18;
   --kn-on-primary: #121110;       /* #121110 on #d9a07a is 8.3:1; white would be 2.3:1 */
   color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-kn-mode="auto"]:not([data-kn-js]) {
+    --hm-primary: #d9a07a;
+    --hm-bg: #121110;
+    --hm-text: #f1eee9;
+    --kn-muted: #a39e96;
+    --kn-line: #2b2926;
+    --kn-surface: #1b1a18;
+    --kn-on-primary: #121110;
+    color-scheme: dark;
+  }
 }

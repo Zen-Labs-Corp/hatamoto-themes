@@ -16,14 +16,14 @@
 /* ---- entry lists: cards = justified photo rows ---- */
 .kn-body .hm-entry-list--cards .hm-entry-list__list { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; margin: 0; padding: 0; }
 .kn-body .hm-entry-list--cards .hm-entry-list__list::after { content: ""; flex-grow: 999; }
-.kn-body .hm-entry-list--cards .hm-entry-list__item { --r: 1.5; position: relative; display: block; flex: var(--r) 1 calc(var(--r) * var(--kn-row-h)); aspect-ratio: var(--r); min-inline-size: 0; overflow: hidden; margin: 0; padding: 0; border: 0; background: var(--kn-surface); }
+.kn-body .hm-entry-list--cards .hm-entry-list__item { --r: 1.5; position: relative; display: block; flex: var(--r) 1 calc(var(--r) * var(--kn-row-h)); aspect-ratio: var(--r); min-inline-size: 0; overflow: hidden; margin: 0; padding: 0; border: 0; background: var(--kn-night); }
 .kn-body .hm-entry-list--cards .hm-entry-list__item:nth-child(3n + 2) { --r: .75; }
 .kn-body .hm-entry-list--cards .hm-entry-list__item:nth-child(5n + 3) { --r: 1.333; }
 .kn-body .hm-entry-list--cards picture { display: block; inline-size: 100%; block-size: 100%; }
 .kn-body .hm-entry-list--cards .hm-entry-list__image { display: block; inline-size: 100%; block-size: 100%; aspect-ratio: auto; object-fit: cover; border-radius: 0; transition: transform .6s ease; }
 .kn-body .hm-entry-list--cards .hm-entry-list__item:hover .hm-entry-list__image { transform: scale(1.03); }
 .kn-body .hm-entry-list--cards .hm-entry-list__title { position: absolute; inset-inline: 0; inset-block-end: 0; margin: 0; padding: 2.5rem 1rem .8rem; background: linear-gradient(to top, rgba(0, 0, 0, .72), rgba(0, 0, 0, 0)); font: 500 .9rem/1.2 var(--hm-font); font-variant-caps: all-small-caps; letter-spacing: .08em; }
-.kn-body .hm-entry-list--cards .hm-entry-list__title a { display: block; color: #f1eee9; text-decoration: none; }
+.kn-body .hm-entry-list--cards .hm-entry-list__title a { display: block; color: var(--kn-bone); text-decoration: none; }
 .kn-body .hm-entry-list--cards .hm-entry-list__title a::after { content: ""; position: absolute; inset: 0; }
 .kn-body .hm-entry-list--cards .hm-entry-list__title a:focus-visible { outline: 3px solid var(--hm-primary); outline-offset: -3px; text-decoration: underline; }
 .kn-body .hm-entry-list--cards .hm-entry-list__date, .kn-body .hm-entry-list--cards .hm-entry-list__excerpt { display: none; }
