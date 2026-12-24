@@ -4,5 +4,5 @@
 {{with $a.hours}}<p class="kn-package__hours">{{printf "%v" .}} hours</p>{{end}}</header>
 {{with $e.Image}}{{with imgsrc .}}<figure class="kn-package-page__photo"><img src="{{.}}" alt="" loading="eager" fetchpriority="high" decoding="async"></figure>{{end}}{{end}}
 {{with $a.includes}}<section class="kn-includes" aria-labelledby="kn-includes-h"><h2 id="kn-includes-h">What is included</h2><ul class="kn-includes__list">{{range .}}<li>{{.}}</li>{{end}}</ul></section>{{end}}
-{{if not (isBlankHTML .Body)}}<div class="kn-package-page__body">{{template "page-body" .}}</div>{{end}}
+{{if or .Blocks (not (isBlankHTML .Body))}}<div class="kn-package-page__body">{{template "page-body" .}}</div>{{end}}
 <p class="kn-story__cta"><a class="hm-btn" href="/enquire">Check my date</a></p></article>{{end}}

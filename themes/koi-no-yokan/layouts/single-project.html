@@ -3,8 +3,8 @@
 <div class="kn-wrap">
 <p class="kn-meta">{{with $a.date}}<time datetime="{{.}}">{{formatDate . "2 January 2006"}}</time>{{end}}{{with $a.venue}}<span>{{.}}</span>{{end}}{{with $a.location}}<span>{{.}}</span>{{end}}{{with $a.category}}<span>{{.}}</span>{{end}}</p>
 {{with $a.story}}<div class="kn-story__text hm-prose">{{sanitisedHTML .}}</div>{{end}}
-{{if $a.gallery}}<div class="kn-story__photos">{{range $i, $u := $a.gallery}}{{with $u}}<figure class="kn-story__photo"><img src="{{imgsrc .}}" alt="{{$e.Title}}, photo {{add $i 1}}" loading="lazy" decoding="async"></figure>{{end}}{{end}}</div>
-{{else if not (isBlankHTML .Body)}}<div class="kn-story__photos kn-story__photos--body">{{template "page-body" .}}</div>{{end}}
-{{with $a.vendors}}<section class="kn-vendors" aria-labelledby="kn-vendors-h"><h2 id="kn-vendors-h">Credits</h2><ul>{{range $v := .}}{{with $v.name}}<li>{{with $v.url}}<a href="{{safeHref .}}" rel="noopener">{{$v.name}}</a>{{else}}{{$v.name}}{{end}}</li>{{end}}{{end}}</ul></section>{{end}}
+{{if or .Blocks (not (isBlankHTML .Body))}}<div class="kn-story__photos kn-story__photos--body">{{template "page-body" .}}</div>
+{{end}}{{if $a.gallery}}<div class="kn-story__photos">{{range $i, $u := $a.gallery}}{{with $u}}<figure class="kn-story__photo"><img src="{{imgsrc .}}" alt="{{$e.Title}}, photo {{add $i 1}}" loading="lazy" decoding="async"></figure>{{end}}{{end}}</div>
+{{end}}{{with $a.vendors}}<section class="kn-vendors" aria-labelledby="kn-vendors-h"><h2 id="kn-vendors-h">Credits</h2><ul>{{range $v := .}}{{with $v.name}}<li>{{with $v.url}}<a href="{{safeHref .}}" rel="noopener">{{$v.name}}</a>{{else}}{{$v.name}}{{end}}</li>{{end}}{{end}}</ul></section>{{end}}
 <p class="kn-story__cta"><a class="hm-btn" href="/enquire">Check my date</a></p>
 </div></article>{{end}}
