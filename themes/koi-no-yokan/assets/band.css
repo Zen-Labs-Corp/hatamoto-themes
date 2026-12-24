@@ -105,3 +105,13 @@
 .kn-covers .kn-cover__link:hover .kn-cover__title { text-decoration: underline; text-underline-offset: .2em; }
 .kn-covers .kn-cover__link .kn-meta { justify-content: flex-start; margin: .25rem 0 0; }
 .kn-covers .kn-cover__link:focus-visible { outline: 2px solid var(--hm-primary); outline-offset: 4px; }
+
+/* ---- single video ---- */
+.kn-band.kn-vid { padding-block: calc(var(--kn-space) * 2); }
+.kn-vid .kn-vid__thumb { margin: 0 0 var(--kn-space); }
+.kn-vid .kn-vid__thumb img { display: block; inline-size: 100%; block-size: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--hm-radius-md); background: var(--kn-surface); }
+.kn-vid .kn-player--video iframe { aspect-ratio: 16 / 9; }
+.kn-vid .kn-player__link { margin: .5rem 0 0; font-size: .9rem; }
+.kn-vid .kn-player__link a { color: var(--kn-muted); }
+.kn-vid .kn-vid__from { margin: var(--kn-space) 0 0; color: var(--kn-muted); }
+.kn-vid .kn-vid__body { margin-block-start: calc(var(--kn-space) * 2); max-inline-size: 48rem; }

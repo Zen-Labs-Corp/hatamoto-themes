@@ -1,0 +1,7 @@
+{{define "content"}}{{$a := .Attrs}}{{$e := .Entity}}{{template "kn-band-css"}}
+<article class="kn-band kn-vid kn-wrap"><header class="kn-pagehead"><h1 class="kn-pagehead__title">{{$e.Title}}</h1><p class="kn-meta">{{with $a.video_date}}<time datetime="{{.}}">{{formatDate . "2 January 2006"}}</time>{{end}}</p></header>
+{{with $a.thumbnail}}{{with imgsrc .}}<figure class="kn-vid__thumb"><img src="{{.}}" alt="" width="1280" height="720" loading="eager" decoding="async"></figure>{{end}}{{end}}
+{{with $a.video_url}}{{$u := .}}{{with videoID $u}}{{$p := printf "https:%s%s" "//www.youtube-nocookie.com/embed/" .}}{{if contains $u "vimeo.com"}}{{$p = printf "https:%s%s" "//player.vimeo.com/video/" .}}{{end}}{{if embedAllowed $p}}<details class="kn-player kn-player--video"><summary>Play video<span class="hm-visually-hidden">: {{$e.Title}}</span></summary><iframe src="{{$p}}" title="{{$e.Title}}" loading="lazy" allow="fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe></details>{{end}}{{end}}{{with safeHref $u}}<p class="kn-player__link"><a href="{{.}}" rel="noopener">Watch on {{template "kn-host" $u}}</a></p>{{end}}{{end}}
+{{with $a.release}}{{$slug := .}}{{range (query (dict "schema" "release" "order" "-attr:release_date" "limit" 100)).Items}}{{if hasSuffix .URL (printf "/%s" $slug)}}<p class="kn-vid__from">From <a href="{{.URL}}">{{.Title}}</a></p>{{end}}{{end}}{{end}}
+{{if or .Blocks (not (isBlankHTML .Body))}}<div class="kn-vid__body hm-prose">{{template "page-body" .}}</div>{{end}}
+</article>{{end}}
