@@ -2,7 +2,9 @@
 (function () {
   var HEAD = 'hm-form__field--heading';
   document.querySelectorAll('form.hm-form').forEach(function (form) {
-    var fields = Array.prototype.filter.call(form.children, function (n) { return n.classList.contains('hm-form__field'); });
+    // Not form.children: a field named "children" (a form control) shadows that property on a form.
+    var kids = form.querySelectorAll(':scope > *');
+    var fields = Array.prototype.filter.call(kids, function (n) { return n.classList.contains('hm-form__field'); });
     var heads = fields.filter(function (n) { return n.classList.contains(HEAD); });
     if (heads.length < 2 || fields[0] !== heads[0]) return;
 
@@ -19,7 +21,7 @@
     form.classList.add('mu-steps');
 
     var last = steps.length - 1, at = 0;
-    var finals = Array.prototype.filter.call(form.children, function (n) {
+    var finals = Array.prototype.filter.call(kids, function (n) {
       return n.classList.contains('hm-form__submit') || n.classList.contains('hm-form__captcha');
     });
 
