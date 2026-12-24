@@ -1,0 +1,35 @@
+/* Koi no yokan: photographer pages (work archive, story, packages). Every rule
+   that touches hm-* markup is prefixed .kn-body. */
+
+/* ---- work archive ---- */
+.kn-work { padding-block-end: calc(var(--kn-space) * 3); }
+.kn-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: .25rem 1.75rem; margin: 0 0 2.5rem; }
+.kn-tabs a { display: inline-flex; align-items: center; min-block-size: 2.75rem; color: var(--kn-muted); text-decoration: none; font: 500 .9rem/1 var(--hm-font); font-variant-caps: all-small-caps; letter-spacing: .1em; border-bottom: 1px solid transparent; }
+.kn-tabs a:hover { color: var(--hm-text); }
+.kn-tabs a[aria-current="page"] { color: var(--hm-text); border-bottom-color: var(--hm-primary); }
+.kn-work .hm-empty { text-align: center; color: var(--kn-muted); }
+
+/* ---- story ---- */
+.kn-story .kn-wrap { padding-block-end: calc(var(--kn-space) * 2); }
+.kn-meta { display: flex; flex-wrap: wrap; justify-content: center; gap: .25rem 0; margin: 2.5rem 0 0; color: var(--kn-muted); font: 500 .9rem/1.6 var(--hm-font); font-variant-caps: all-small-caps; letter-spacing: .1em; }
+.kn-meta:empty { display: none; }
+.kn-meta > * + *::before { content: "\00b7"; margin-inline: .8rem; }
+.kn-story__text { margin: 2.5rem auto 0; font-size: var(--kn-step-1); line-height: 1.7; }
+.kn-story__text > :first-child::first-line { font-variant-caps: all-small-caps; letter-spacing: .06em; }
+.kn-story__photos { display: grid; gap: clamp(1rem, 3vw, 2rem); max-inline-size: 72rem; margin: clamp(2.5rem, 6vw, 4.5rem) auto 0; }
+.kn-story__photo { margin: 0; background: var(--kn-surface); }
+.kn-story__photo img { display: block; inline-size: 100%; block-size: auto; }
+@media (min-width: 48rem) {
+  .kn-story__photos { grid-template-columns: 1fr 1fr; align-items: center; }
+  .kn-story__photo:nth-child(3n + 1) { grid-column: 1 / -1; }
+  .kn-story__photo:nth-child(3n + 1) img { max-block-size: 85svh; object-fit: cover; }
+}
+.kn-story__photos--body { display: block; }
+.kn-story__photos--body figure { margin: 0 0 clamp(1rem, 3vw, 2rem); }
+.kn-story__photos--body img { display: block; inline-size: 100%; block-size: auto; }
+.kn-vendors { max-inline-size: 72rem; margin: clamp(3rem, 7vw, 5rem) auto 0; padding-block-start: 1.5rem; border-top: 1px solid var(--kn-line); }
+.kn-vendors h2 { margin: 0 0 1rem; font: 500 .9rem/1.2 var(--hm-font); font-variant-caps: all-small-caps; letter-spacing: .12em; color: var(--kn-muted); }
+.kn-vendors ul { columns: 14rem 3; column-gap: 2rem; list-style: none; margin: 0; padding: 0; font-size: .95rem; }
+.kn-vendors li { break-inside: avoid; padding-block: .25rem; }
+.kn-vendors a { color: var(--hm-text); text-underline-offset: 3px; }
+.kn-story__cta { margin: clamp(2.5rem, 6vw, 4rem) 0 0; text-align: center; }
