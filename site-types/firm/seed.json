@@ -1,0 +1,791 @@
+{
+  "owner": {
+    "email": "owner@example.com",
+    "name": "Helen Marsh",
+    "password": "theme-dev-password",
+    "job_title": "Practice manager",
+    "short_bio": "Runs the two offices and the diary.",
+    "photo": ""
+  },
+  "site": {
+    "name": "Calder & Wren",
+    "tagline": "Solicitors and tax advisers in Leeds and Harrogate",
+    "colour": "#4b3a6b"
+  },
+  "business": {
+    "name": "Calder & Wren LLP",
+    "type": "LegalService",
+    "phone": "0113 496 0750",
+    "email": "hello@calderwren.example",
+    "currency": "GBP",
+    "address": {
+      "street": "7 Wren Court",
+      "city": "Leeds",
+      "postal_code": "LS1 0CW",
+      "country": "GB"
+    }
+  },
+  "media": [
+    {
+      "name": "portrait-anna-calder.png",
+      "w": 800,
+      "h": 1000,
+      "colours": [
+        "#4b3a6b",
+        "#d9cfe8",
+        "#ffffff"
+      ],
+      "style": "dots"
+    },
+    {
+      "name": "portrait-joel-mensah.png",
+      "w": 800,
+      "h": 1000,
+      "colours": [
+        "#1d5c63",
+        "#d8ecea",
+        "#ffffff"
+      ],
+      "style": "arcs"
+    },
+    {
+      "name": "portrait-priya-wren.png",
+      "w": 800,
+      "h": 1000,
+      "colours": [
+        "#7a2e3a",
+        "#f3dfe0",
+        "#ffffff"
+      ],
+      "style": "dots"
+    },
+    {
+      "name": "portrait-tom-hale.png",
+      "w": 800,
+      "h": 1000,
+      "colours": [
+        "#2f4b3a",
+        "#dfe9dc",
+        "#ffffff"
+      ],
+      "style": "arcs"
+    },
+    {
+      "name": "portrait-mei-ito.png",
+      "w": 800,
+      "h": 1000,
+      "colours": [
+        "#3b3a8c",
+        "#dddcf3",
+        "#ffffff"
+      ],
+      "style": "dots"
+    },
+    {
+      "name": "insight-family.png",
+      "w": 1600,
+      "h": 1000,
+      "colours": [
+        "#4b3a6b",
+        "#e6dff2",
+        "#ffffff"
+      ],
+      "style": "stripes"
+    },
+    {
+      "name": "insight-wills.png",
+      "w": 1600,
+      "h": 1000,
+      "colours": [
+        "#7a2e3a",
+        "#f3dfe0",
+        "#ffffff"
+      ],
+      "style": "grid"
+    },
+    {
+      "name": "insight-property.png",
+      "w": 1600,
+      "h": 1000,
+      "colours": [
+        "#2f4b3a",
+        "#dfe9dc",
+        "#ffffff"
+      ],
+      "style": "stripes"
+    },
+    {
+      "name": "insight-tax.png",
+      "w": 1600,
+      "h": 1000,
+      "colours": [
+        "#1d5c63",
+        "#d8ecea",
+        "#ffffff"
+      ],
+      "style": "grid"
+    }
+  ],
+  "schemas": [
+    {
+      "slug": "service",
+      "name": "Services",
+      "like": "post",
+      "settings": {
+        "url_pattern": "/services/{slug}",
+        "archive_path": "/services",
+        "archive_title": "Services",
+        "schema_org_type": "Service",
+        "comments": {
+          "mode": "hidden"
+        }
+      },
+      "schema": {
+        "type": "object",
+        "title": "Service",
+        "description": "One thing the firm advises on.",
+        "properties": {
+          "summary": {
+            "type": "string",
+            "title": "Summary",
+            "description": "One or two sentences, shown on cards and in search results.",
+            "maxLength": 300,
+            "x-hm-field": "plaintext"
+          },
+          "deliverables": {
+            "type": "array",
+            "title": "Deliverables",
+            "description": "What the client gets, one per line. At most 12.",
+            "items": {
+              "type": "string",
+              "maxLength": 120
+            },
+            "x-hm-field": "lines",
+            "maxItems": 12
+          },
+          "timeline": {
+            "type": "string",
+            "title": "Typical timeline",
+            "description": "For example 6 to 10 weeks.",
+            "maxLength": 80,
+            "x-hm-field": "plaintext"
+          },
+          "from_price": {
+            "type": "string",
+            "title": "From price",
+            "description": "Free text, for example From 15k. Leave empty to show nothing.",
+            "maxLength": 40,
+            "x-hm-field": "plaintext"
+          },
+          "situations": {
+            "type": "array",
+            "title": "You might be",
+            "description": "Situations this service is for, one per line. At most 8.",
+            "items": {
+              "type": "string",
+              "maxLength": 160
+            },
+            "x-hm-field": "lines",
+            "maxItems": 8
+          },
+          "process": {
+            "type": "array",
+            "title": "How it runs",
+            "description": "The steps, in order. At most 8.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "step": {
+                  "type": "string",
+                  "title": "Step",
+                  "maxLength": 80,
+                  "x-hm-field": "plaintext"
+                },
+                "text": {
+                  "type": "string",
+                  "title": "What happens",
+                  "maxLength": 300,
+                  "x-hm-field": "plaintext"
+                }
+              }
+            },
+            "maxItems": 8
+          },
+          "fee_basis": {
+            "type": "string",
+            "title": "Fee basis",
+            "description": "For example Fixed fee or Hourly.",
+            "maxLength": 80,
+            "x-hm-field": "plaintext"
+          },
+          "what_to_bring": {
+            "type": "array",
+            "title": "What to bring",
+            "description": "Documents or details to have ready, one per line. At most 12.",
+            "items": {
+              "type": "string",
+              "maxLength": 120
+            },
+            "x-hm-field": "lines",
+            "maxItems": 12
+          },
+          "faq": {
+            "type": "array",
+            "title": "Questions",
+            "description": "Common questions and answers. At most 10.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "q": {
+                  "type": "string",
+                  "title": "Question",
+                  "maxLength": 200,
+                  "x-hm-field": "plaintext"
+                },
+                "a": {
+                  "type": "string",
+                  "title": "Answer",
+                  "maxLength": 600,
+                  "x-hm-field": "plaintext"
+                }
+              }
+            },
+            "maxItems": 10
+          },
+          "lead": {
+            "type": "string",
+            "title": "Lead person",
+            "description": "The slug of the person who leads this service, for example anna-lopez.",
+            "maxLength": 80,
+            "x-hm-field": "plaintext"
+          }
+        },
+        "x-hm-order": [
+          "summary",
+          "deliverables",
+          "timeline",
+          "from_price",
+          "situations",
+          "process",
+          "fee_basis",
+          "what_to_bring",
+          "faq",
+          "lead"
+        ]
+      }
+    }
+  ],
+  "categories": [
+    {
+      "slug": "family",
+      "name": "Family"
+    },
+    {
+      "slug": "wills-and-probate",
+      "name": "Wills and probate"
+    },
+    {
+      "slug": "property",
+      "name": "Property"
+    },
+    {
+      "slug": "tax",
+      "name": "Tax"
+    }
+  ],
+  "forms": [
+    {
+      "slug": "consultation",
+      "name": "Consultation",
+      "settings": {
+        "submit_button_text": "Send and choose a time",
+        "success_message": "Thanks. We have your answers. Pick a time next.",
+        "success_redirect_url": "/book",
+        "enable_captcha": false,
+        "confirmation_email": true,
+        "confirmation_subject": "We have your request",
+        "confirmation_message": "Thanks for contacting us. We will reply within [one working day].",
+        "store_submissions": true,
+        "notify_subject": "New consultation request: {{area}} from {{name}}",
+        "notify_reply_to": "email",
+        "rate_limit_per_hour": 5,
+        "retention_days": 90,
+        "no_ip": true
+      },
+      "fields": [
+        {
+          "id": "step_you",
+          "type": "heading",
+          "label": "About you",
+          "text": "About you",
+          "required": false,
+          "position": 0
+        },
+        {
+          "id": "name",
+          "type": "text",
+          "label": "Your name",
+          "name": "name",
+          "required": true,
+          "position": 1
+        },
+        {
+          "id": "email",
+          "type": "email",
+          "label": "Email",
+          "name": "email",
+          "required": true,
+          "position": 2
+        },
+        {
+          "id": "phone",
+          "type": "phone",
+          "label": "Phone",
+          "name": "phone",
+          "required": false,
+          "position": 3
+        },
+        {
+          "id": "channel",
+          "type": "radio",
+          "label": "How should we reach you?",
+          "name": "channel",
+          "required": true,
+          "options": [
+            {
+              "label": "Email",
+              "value": "email"
+            },
+            {
+              "label": "Phone",
+              "value": "phone"
+            },
+            {
+              "label": "Either",
+              "value": "either"
+            }
+          ],
+          "position": 4
+        },
+        {
+          "id": "area",
+          "type": "select",
+          "label": "What do you need help with?",
+          "name": "area",
+          "required": true,
+          "options": [
+            {
+              "label": "Family",
+              "value": "family"
+            },
+            {
+              "label": "Wills and probate",
+              "value": "wills-probate"
+            },
+            {
+              "label": "Property",
+              "value": "property"
+            },
+            {
+              "label": "Personal tax",
+              "value": "personal-tax"
+            },
+            {
+              "label": "Business tax",
+              "value": "business-tax"
+            },
+            {
+              "label": "Something else",
+              "value": "other"
+            }
+          ],
+          "position": 5
+        },
+        {
+          "id": "children",
+          "type": "radio",
+          "label": "Are children involved?",
+          "name": "children",
+          "required": false,
+          "options": [
+            {
+              "label": "Yes",
+              "value": "yes"
+            },
+            {
+              "label": "No",
+              "value": "no"
+            }
+          ],
+          "logic": {
+            "field_id": "area",
+            "op": "is",
+            "value": "family"
+          },
+          "position": 6
+        },
+        {
+          "id": "court",
+          "type": "radio",
+          "label": "Has a court case started?",
+          "name": "court",
+          "required": false,
+          "options": [
+            {
+              "label": "Yes",
+              "value": "yes"
+            },
+            {
+              "label": "No",
+              "value": "no"
+            },
+            {
+              "label": "Not sure",
+              "value": "not-sure"
+            }
+          ],
+          "logic": {
+            "field_id": "area",
+            "op": "is",
+            "value": "family"
+          },
+          "position": 7
+        },
+        {
+          "id": "estate_role",
+          "type": "radio",
+          "label": "Which describes you?",
+          "name": "estate_role",
+          "required": false,
+          "options": [
+            {
+              "label": "Making or updating a will",
+              "value": "will"
+            },
+            {
+              "label": "Dealing with the estate of someone who died",
+              "value": "estate"
+            }
+          ],
+          "logic": {
+            "field_id": "area",
+            "op": "is",
+            "value": "wills-probate"
+          },
+          "position": 8
+        },
+        {
+          "id": "tax_letter",
+          "type": "radio",
+          "label": "Have you had a letter from the tax office?",
+          "name": "tax_letter",
+          "required": false,
+          "options": [
+            {
+              "label": "Yes",
+              "value": "yes"
+            },
+            {
+              "label": "No",
+              "value": "no"
+            }
+          ],
+          "logic": {
+            "field_id": "area",
+            "op": "contains",
+            "value": "tax"
+          },
+          "position": 9
+        },
+        {
+          "id": "area_note",
+          "type": "paragraph",
+          "label": "These questions change with the area you pick.",
+          "text": "These questions change with the area you pick.",
+          "required": false,
+          "position": 10
+        },
+        {
+          "id": "step_matter",
+          "type": "heading",
+          "label": "Other people and your matter",
+          "text": "Other people and your matter",
+          "required": false,
+          "position": 11
+        },
+        {
+          "id": "other_parties",
+          "type": "textarea",
+          "label": "Other people or organisations involved",
+          "name": "other_parties",
+          "required": false,
+          "help_text": "We check these names before we speak, so we never act for both sides.",
+          "position": 12
+        },
+        {
+          "id": "summary",
+          "type": "textarea",
+          "label": "What is this about?",
+          "name": "summary",
+          "required": true,
+          "validation": {
+            "max_length": 1500
+          },
+          "help_text": "Please leave out anything confidential for now.",
+          "position": 13
+        },
+        {
+          "id": "notice",
+          "type": "paragraph",
+          "label": "Sending this form does not start a client relationship.",
+          "text": "Sending this form does not start a client relationship.",
+          "required": false,
+          "position": 14
+        },
+        {
+          "id": "heard",
+          "type": "select",
+          "label": "How did you hear about us?",
+          "name": "heard",
+          "required": false,
+          "options": [
+            {
+              "label": "Search",
+              "value": "search"
+            },
+            {
+              "label": "Recommendation",
+              "value": "recommendation"
+            },
+            {
+              "label": "Social media",
+              "value": "social"
+            },
+            {
+              "label": "Event",
+              "value": "event"
+            },
+            {
+              "label": "Other",
+              "value": "other"
+            }
+          ],
+          "position": 15
+        },
+        {
+          "id": "consent",
+          "type": "consent",
+          "label": "You may use these details to reply to my enquiry. We keep them for 90 days.",
+          "name": "consent",
+          "required": true,
+          "link": "/privacy",
+          "position": 16
+        }
+      ]
+    },
+    {
+      "slug": "newsletter",
+      "name": "Newsletter",
+      "fields": [
+        {
+          "id": "email",
+          "type": "email",
+          "label": "Email",
+          "name": "email",
+          "required": true,
+          "position": 0
+        },
+        {
+          "id": "consent",
+          "type": "consent",
+          "label": "Send me the newsletter. I can unsubscribe at any time",
+          "name": "consent",
+          "required": true,
+          "link": "/privacy",
+          "position": 1
+        }
+      ],
+      "settings": {
+        "submit_button_text": "Subscribe",
+        "success_message": "Thanks, you are on the list.",
+        "enable_captcha": false,
+        "confirmation_email": false,
+        "store_submissions": true,
+        "retention_days": 365,
+        "no_ip": true,
+        "success_redirect_url": "/thanks"
+      }
+    }
+  ],
+  "person_schema": {
+    "settings": {
+      "url_pattern": "/people/{slug}"
+    },
+    "schema": {
+      "properties": {
+        "qualifications": {
+          "type": "string",
+          "title": "Qualifications and admissions"
+        },
+        "education": {
+          "type": "string",
+          "title": "Education"
+        },
+        "languages": {
+          "type": "string",
+          "title": "Languages"
+        },
+        "office": {
+          "type": "string",
+          "title": "Office"
+        },
+        "practice_areas": {
+          "type": "array",
+          "title": "Practice areas",
+          "items": {
+            "type": "string"
+          }
+        },
+        "booking_link": {
+          "type": "string",
+          "title": "Booking link"
+        }
+      },
+      "x-hm-order": [
+        "qualifications",
+        "education",
+        "languages",
+        "office",
+        "practice_areas",
+        "booking_link"
+      ]
+    }
+  },
+  "people": [],
+  "pages": [],
+  "posts": [],
+  "entries": {
+    "service": []
+  },
+  "menus": {
+    "header": [
+      {
+        "label": "Services",
+        "url": "/services"
+      },
+      {
+        "label": "People",
+        "url": "/people"
+      },
+      {
+        "label": "Insights",
+        "url": "/insights"
+      },
+      {
+        "label": "Fees",
+        "url": "/fees"
+      },
+      {
+        "label": "About",
+        "url": "/about"
+      },
+      {
+        "label": "Client login",
+        "url": "/client-login"
+      },
+      {
+        "label": "Book a consultation",
+        "url": "/consultation"
+      }
+    ],
+    "footer": [
+      {
+        "label": "Contact",
+        "url": "/contact"
+      },
+      {
+        "label": "Fees",
+        "url": "/fees"
+      },
+      {
+        "label": "Complaints",
+        "url": "/complaints"
+      },
+      {
+        "label": "Legal notice",
+        "url": "/legal-notice"
+      },
+      {
+        "label": "Privacy",
+        "url": "/privacy"
+      },
+      {
+        "label": "Cookies",
+        "url": "/cookies"
+      },
+      {
+        "label": "Accessibility",
+        "url": "/accessibility"
+      }
+    ]
+  },
+  "theme_settings": {
+    "murasaki": {
+      "regulator_line": "Authorised and regulated by [regulator], no. [number]",
+      "header_cta_label": "Book a consultation",
+      "header_cta_url": "/consultation"
+    }
+  },
+  "screenshot": "/",
+  "shots": [
+    {
+      "name": "home",
+      "path": "/"
+    },
+    {
+      "name": "services",
+      "path": "/services"
+    },
+    {
+      "name": "service",
+      "path": "/services/separation-and-divorce"
+    },
+    {
+      "name": "people",
+      "path": "/people"
+    },
+    {
+      "name": "person",
+      "path": "/people/anna-calder"
+    },
+    {
+      "name": "person-no-booking",
+      "path": "/people/mei-ito"
+    },
+    {
+      "name": "insights",
+      "path": "/insights"
+    },
+    {
+      "name": "post",
+      "path": "/blog/POST-SLUG"
+    },
+    {
+      "name": "consultation",
+      "path": "/consultation"
+    },
+    {
+      "name": "book",
+      "path": "/book"
+    },
+    {
+      "name": "fees",
+      "path": "/fees"
+    },
+    {
+      "name": "not-found",
+      "path": "/nope",
+      "status": 404
+    }
+  ]
+}
