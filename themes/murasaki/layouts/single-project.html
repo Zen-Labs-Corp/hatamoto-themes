@@ -8,7 +8,7 @@ styles of the blog post. Block-built projects render through page-body. */}}
 <h1 class="mu-article__title">{{$e.Title}}</h1>
 {{with $e.Excerpt}}<p class="mu-article__lede">{{.}}</p>{{end}}{{if $agency}}
 {{if $anon}}{{with $a.industry}}<p class="mu-project__client">{{.}}</p>{{end}}{{else}}{{with $a.client}}<p class="mu-project__client">{{.}}</p>{{end}}{{end}}
-{{with $a.live_url}}<p class="mu-project__live-wrap"><a class="hm-btn mu-project__live" href="{{cta .}}" rel="noopener">Visit the site <span aria-hidden="true">&rarr;</span></a></p>{{end}}
+{{with $a.live_url}}<p class="mu-project__live-wrap"><a class="hm-btn mu-project__live" href="{{cta .}}" rel="noopener">Visit the site</a></p>{{end}}
 {{with $a.services}}<ul class="mu-project__chips" aria-label="Services">{{range .}}{{$s := printf "%v" .}}{{$label := $s}}{{range $svcs.Items}}{{if hasSuffix .URL (printf "/%s" $s)}}{{$label = .Title}}{{end}}{{end}}<li><a href="{{$arch}}?service={{$s}}">{{$label}}</a></li>{{end}}</ul>{{end}}{{end}}
 <p class="hm-meta">{{if not $e.PublishedAt.IsZero}}<time datetime="{{formatDate $e.PublishedAt "2006-01-02"}}">{{formatDate $e.PublishedAt "Jan 2006"}}</time>{{end}}{{if $m}}<span>{{$m}} min read</span>{{end}}{{range $e.Categories}}<a href="{{.URL}}">{{.Name}}</a>{{end}}{{if $agency}}{{if not $anon}}{{with $a.industry}}<span>{{.}}</span>{{end}}{{end}}{{with $a.year}}<span>{{printf "%.0f" .}}</span>{{end}}{{end}}</p>
 </header>{{if $agency}}

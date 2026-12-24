@@ -1,0 +1,49 @@
+/* Agency case study: client line, live link, service chips, results tiles, quote, gallery, related
+   work and next project. The service chips of the /work index share the chip rules. */
+.mu-body .mu-project__client { margin: var(--mu-space-2) 0 0; font-family: var(--mu-font-mono); font-size: var(--mu-step--1); letter-spacing: .02em; text-transform: uppercase; color: var(--mu-primary-text); }
+.mu-body .mu-project__live-wrap { margin: var(--mu-space-2) 0 0; }
+.mu-body .mu-project__live:focus-visible { outline: 2px solid var(--mu-primary); outline-offset: 3px; }
+
+.mu-body .mu-project__chips, .mu-body .mu-work__chips { display: flex; flex-wrap: wrap; gap: var(--mu-space-1); margin: var(--mu-space-2) 0 0; padding: 0; list-style: none; }
+.mu-body :is(.mu-project__chips, .mu-work__chips) a {
+  display: inline-flex; min-height: 44px; align-items: center; padding: 0 1rem; border: 1px solid var(--mu-ink); border-radius: 999px;
+  color: var(--mu-ink); text-decoration: none; font-family: var(--mu-font-mono); font-size: var(--mu-step--1); overflow-wrap: anywhere;
+}
+.mu-body :is(.mu-project__chips, .mu-work__chips) a:hover { background: var(--mu-snow); }
+.mu-body :is(.mu-project__chips, .mu-work__chips) a:focus-visible { outline: 2px solid var(--mu-primary); outline-offset: 2px; }
+/* The current chip is filled, bold and underlined: not colour alone. */
+.mu-body .mu-work__chip[aria-current="page"] { background: var(--mu-ink); color: var(--mu-paper); font-weight: 700; text-decoration: underline; text-underline-offset: .25em; }
+.mu-body .mu-work__chips-nav { margin-block-start: var(--mu-space-2); }
+
+.mu-body .mu-project__results {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: var(--mu-space-2);
+  margin: var(--mu-space-4) 0; padding: var(--mu-space-3) 0; list-style: none; border-block: 1px solid var(--mu-ink);
+}
+.mu-body .mu-project__result { min-width: 0; }
+.mu-body .mu-project__result strong { display: block; font-family: var(--mu-font-display); font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1; letter-spacing: -.04em; overflow-wrap: anywhere; }
+.mu-body .mu-project__result span { display: block; margin-top: .5rem; font-size: var(--mu-step--1); color: var(--mu-muted); }
+
+.mu-body .mu-project__quote { margin: var(--mu-space-4) 0; padding: var(--mu-space-3) 0 var(--mu-space-3) var(--mu-space-3); border-inline-start: 3px solid var(--mu-primary); }
+.mu-body .mu-project__quote blockquote { margin: 0; }
+.mu-body .mu-project__quote p { margin: 0; font-family: var(--mu-font-display); font-size: var(--mu-step-2); line-height: 1.2; letter-spacing: -.02em; overflow-wrap: anywhere; }
+.mu-body .mu-project__quote figcaption { margin-top: var(--mu-space-2); font-family: var(--mu-font-mono); font-size: var(--mu-step--1); color: var(--mu-muted); }
+
+.mu-body .mu-project__gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: var(--mu-space-2); margin: var(--mu-space-4) 0; }
+.mu-body .mu-project__gallery img { display: block; inline-size: 100%; block-size: auto; border-radius: var(--mu-radius-lg); background: var(--mu-snow); }
+
+.mu-body .mu-project__related { margin: var(--mu-space-5) 0 var(--mu-space-4); }
+.mu-body .mu-project__related-title { margin: 0 0 var(--mu-space-2); font-size: var(--mu-step-1); letter-spacing: -.02em; }
+.mu-body .mu-project__related-list { margin: 0; padding: 0; list-style: none; border-block-start: 1px solid var(--mu-ink); }
+.mu-body .mu-project__related-list li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; padding: var(--mu-space-2) 0; border-block-end: 1px solid var(--mu-line); }
+.mu-body .mu-project__related-list a { color: var(--mu-ink); font-weight: 600; overflow-wrap: anywhere; }
+.mu-body .mu-project__related-list a:focus-visible { outline: 2px solid var(--mu-primary); outline-offset: 2px; }
+.mu-body .mu-project__related-list span { font-family: var(--mu-font-mono); font-size: var(--mu-step--1); color: var(--mu-muted); }
+
+.mu-body .mu-project__next { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--mu-space-2); margin-block-start: var(--mu-space-4); padding-block: var(--mu-space-3); border-block-start: 1px solid var(--mu-ink); }
+.mu-body .mu-project__next > a:not(.hm-btn) { color: var(--mu-ink); font-family: var(--mu-font-display); font-size: var(--mu-step-1); letter-spacing: -.02em; text-decoration: none; overflow-wrap: anywhere; }
+.mu-body .mu-project__next > a:not(.hm-btn):hover { text-decoration: underline; }
+.mu-body .mu-project__next a:focus-visible { outline: 2px solid var(--mu-primary); outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .mu-body :is(.mu-project__chips, .mu-work__chips) a { transition: none; }
+}
