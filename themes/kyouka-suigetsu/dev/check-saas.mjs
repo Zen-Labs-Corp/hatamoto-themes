@@ -141,6 +141,23 @@ const count = (types, t) => types.filter((x) => x === t).length;
     if (!(await page.evaluate(() => document.activeElement.classList.contains('ks-signup')))) bad(where, '.ks-signup does not follow .ks-signin');
   }
   console.log('done header');
+
+  // A large uploaded logo (the seed has no site logo) must stay header sized.
+  where = 'header logo';
+  for (const w of [1440, 390]) {
+    await page.setViewportSize({ width: w, height: 900 });
+    const box = await page.evaluate(() => {
+      const c = document.createElement('canvas');
+      c.width = 1200; c.height = 300;
+      const brand = document.querySelector('.ks-brand');
+      brand.innerHTML = `<img src="${c.toDataURL()}" alt="Logo" height="28">`;
+      const r = brand.querySelector('img').getBoundingClientRect();
+      return { w: r.width, h: r.height, scroll: document.documentElement.scrollWidth };
+    });
+    if (box.h > 40 || box.w > 200) bad(where, `1200x300 logo renders ${box.w}x${box.h} at ${w}px`);
+    if (w === 390 && box.scroll > 391) bad(where, 'wide logo overflows horizontally at 390');
+  }
+  await page.setViewportSize({ width: 1440, height: 900 });
   await ctx.close();
 }
 

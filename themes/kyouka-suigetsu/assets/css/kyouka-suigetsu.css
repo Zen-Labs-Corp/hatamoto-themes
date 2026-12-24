@@ -69,7 +69,8 @@
 
 .ks-header { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--hm-bg) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--ks-line); }
 .ks-header__inner { display: flex; align-items: center; gap: 1.5rem; min-height: 4rem; }
-.ks-brand { display: inline-flex; align-items: center; gap: .5rem; color: var(--hm-text); text-decoration: none; font-weight: 650; letter-spacing: -.01em; }
+.ks-brand { display: inline-flex; align-items: center; gap: .5rem; color: var(--hm-text); text-decoration: none; font-weight: 650; letter-spacing: -.01em; min-inline-size: 0; }
+.ks-brand img { display: block; block-size: 1.75rem; inline-size: auto; max-inline-size: min(12rem, 45vw); object-fit: contain; object-position: left center; }
 .ks-nav { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; margin-inline-start: auto; }
 .ks-nav a { color: var(--ks-muted); text-decoration: none; font-size: .95rem; }
 .ks-nav a:hover, .ks-nav a[aria-current="page"] { color: var(--hm-text); }
