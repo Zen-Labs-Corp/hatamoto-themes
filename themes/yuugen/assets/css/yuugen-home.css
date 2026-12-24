@@ -42,7 +42,7 @@
    The rooms and offers bands use the room_cards and offer_cards sections for photo cards.
    Empty sections are hidden and do not count. */
 @supports selector(:nth-child(1 of :has(a))) {
-  .yg-kind-home main > .hm-section:nth-child(even of :where(:has(> *))) { background: var(--yg-surface); }
+  .yg-kind-home main > .hm-section:nth-child(even of :where(.hm-section:has(> *))) { background: var(--yg-surface); }
 }
 @supports not selector(:nth-child(1 of :has(a))) {
   .yg-kind-home main > .hm-section:nth-of-type(even) { background: var(--yg-surface); }
