@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.2
+
+- The booking widget of the event-tickets plugin now uses the theme colours in light and dark mode. Secondary text, error text, field borders and the focus ring meet WCAG AA contrast on the tour panel.
+- Form fields have borders with at least 3:1 contrast, so an empty field is visible: the widget's day, time and step buttons and fields, the booking bar, the stay-booking forms and the contact form.
+- A homepage section with nothing to show yet (no tours, no guides, no reviews) no longer leaves an empty band, and the white and grey bands still alternate.
+
 ## 0.3.1
 
 - When two header menu items link to the same page (for example "Tours" and "Book now" both to /tours), only the first is marked as the current page. Before, both were underlined.
