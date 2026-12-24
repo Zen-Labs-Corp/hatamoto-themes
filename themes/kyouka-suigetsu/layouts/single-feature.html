@@ -1,4 +1,4 @@
-{{define "content"}}{{$e := .Entity}}{{$a := .Attrs}}{{$shot := imgsrc (printf "%v" $a.screenshot)}}{{if not $shot}}{{with $e}}{{$shot = imgsrc .Image}}{{end}}{{end}}{{$title := .Page.Name}}{{with $e}}{{$title = .Title}}{{end}}
+{{define "content"}}{{$e := .Entity}}{{$a := .Attrs}}{{$shot := imgsrc $a.screenshot}}{{if not $shot}}{{with $e}}{{$shot = imgsrc .Image}}{{end}}{{end}}{{$title := .Page.Name}}{{with $e}}{{$title = .Title}}{{end}}
 <article class="hm-container ks-feature">
 <header class="ks-feature__head">
 <div class="ks-feature__intro">

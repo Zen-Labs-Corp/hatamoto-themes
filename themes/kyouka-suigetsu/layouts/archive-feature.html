@@ -3,7 +3,7 @@
 <h1>{{.Page.Name}}</h1>
 {{with .Page.Description}}<p class="ks-listing__lede">{{.}}</p>
 {{end}}</header>
-{{if .Items}}<div class="ks-bento">{{range $i, $it := .Items}}{{$icon := imgsrc (printf "%v" $it.Attrs.icon)}}{{$shot := imgsrc (printf "%v" $it.Attrs.screenshot)}}{{$sum := printf "%v" $it.Attrs.summary}}{{if or (eq $sum "") (eq $sum "<nil>")}}{{$sum = $it.Excerpt}}{{end}}
+{{if .Items}}<div class="ks-bento">{{range $i, $it := .Items}}{{$icon := imgsrc $it.Attrs.icon}}{{$shot := imgsrc $it.Attrs.screenshot}}{{$sum := printf "%v" $it.Attrs.summary}}{{if or (eq $sum "") (eq $sum "<nil>")}}{{$sum = $it.Excerpt}}{{end}}
 <article class="ks-bento__item{{if eq $i 0}} ks-bento__item--wide{{end}}">
 {{if $icon}}<img class="ks-bento__icon" src="{{$icon}}" alt="" width="40" height="40" loading="lazy">
 {{end}}<h2 class="ks-bento__title"><a href="{{$it.URL}}">{{$it.Title}}</a></h2>

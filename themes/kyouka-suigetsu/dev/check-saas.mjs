@@ -174,6 +174,8 @@ for (const shot of shots) {
     const want = shot.status || 200;
     if (!resp || resp.status() !== want) bad(where, `status ${resp && resp.status()}, want ${want}`);
     if (!(await page.evaluate(() => document.body.classList.contains('ks-body')))) bad(where, 'body has no ks-body (theme not active)');
+    const noSrc = await page.$$eval('img', (els) => els.map((e) => e.getAttribute('src')).filter((v) => !v || /nil/i.test(v)));
+    if (noSrc.length) bad(where, `img with an empty or <nil> src: ${JSON.stringify(noSrc)}`);
     const h1 = await page.locator('h1').count();
     if (h1 !== 1) bad(where, `${h1} h1, want 1`);
     if ((await page.evaluate(() => document.documentElement.dataset.theme)) !== 'dark') bad(where, 'not dark');

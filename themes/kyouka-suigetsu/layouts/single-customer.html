@@ -1,4 +1,4 @@
-{{define "content"}}{{$e := .Entity}}{{$a := .Attrs}}{{$logo := imgsrc (printf "%v" $a.logo)}}{{$title := .Page.Name}}{{with $e}}{{$title = .Title}}{{end}}{{$name := trim $a.company}}{{if not $name}}{{$name = $title}}{{end}}{{$ind := trim $a.industry}}{{$size := trim $a.team_size}}
+{{define "content"}}{{$e := .Entity}}{{$a := .Attrs}}{{$logo := imgsrc $a.logo}}{{$title := .Page.Name}}{{with $e}}{{$title = .Title}}{{end}}{{$name := trim $a.company}}{{if not $name}}{{$name = $title}}{{end}}{{$ind := trim $a.industry}}{{$size := trim $a.team_size}}
 <article class="hm-container ks-customer">
 <header class="ks-customer__head">
 {{if $logo}}<img class="ks-customer__logo" src="{{$logo}}" alt="" loading="eager">

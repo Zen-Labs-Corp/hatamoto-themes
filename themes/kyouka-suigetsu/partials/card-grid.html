@@ -1,5 +1,5 @@
 {{define "ks-card-grid"}}{{$g := .}}{{$h := default 2 .H}}<div class="ks-card-grid">
-{{range .Items}}{{$src := ""}}{{if $g.Image}}{{$src = imgsrc (printf "%v" (index .Attrs $g.Image))}}{{end}}{{if not $src}}{{$src = imgsrc .Image}}{{end}}{{$line := ""}}{{if $g.Line}}{{$line = printf "%v" (index .Attrs $g.Line)}}{{if eq $line "<nil>"}}{{$line = ""}}{{end}}{{end}}{{$sum := printf "%v" .Attrs.summary}}{{if or (eq $sum "") (eq $sum "<nil>")}}{{$sum = .Excerpt}}{{end}}<article class="ks-card{{with $g.Class}} {{.}}{{end}}">
+{{range .Items}}{{$src := ""}}{{if $g.Image}}{{$src = imgsrc (index .Attrs $g.Image)}}{{end}}{{if not $src}}{{$src = imgsrc .Image}}{{end}}{{$line := ""}}{{if $g.Line}}{{$line = printf "%v" (index .Attrs $g.Line)}}{{if eq $line "<nil>"}}{{$line = ""}}{{end}}{{end}}{{$sum := printf "%v" .Attrs.summary}}{{if or (eq $sum "") (eq $sum "<nil>")}}{{$sum = .Excerpt}}{{end}}<article class="ks-card{{with $g.Class}} {{.}}{{end}}">
 {{if $src}}<img class="ks-card__image" src="{{$src}}" alt="" loading="lazy">
 {{end}}{{if eq $h 3}}<h3 class="ks-card__title"><a href="{{.URL}}">{{.Title}}</a></h3>{{else}}<h2 class="ks-card__title"><a href="{{.URL}}">{{.Title}}</a></h2>{{end}}
 {{with $line}}<p class="ks-card__line">{{.}}</p>

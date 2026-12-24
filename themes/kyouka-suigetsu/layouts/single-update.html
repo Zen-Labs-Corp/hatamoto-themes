@@ -1,4 +1,4 @@
-{{define "content"}}{{$e := .Entity}}{{$a := .Attrs}}{{$title := .Page.Name}}{{with $e}}{{$title = .Title}}{{end}}{{$img := imgsrc (printf "%v" $a.image)}}
+{{define "content"}}{{$e := .Entity}}{{$a := .Attrs}}{{$title := .Page.Name}}{{with $e}}{{$title = .Title}}{{end}}{{$img := imgsrc $a.image}}
 <article class="hm-container ks-update">
 <header class="ks-update__head">
 <p class="ks-update__meta">{{with $e}}{{if not .PublishedAt.IsZero}}<time class="ks-num" datetime="{{.PublishedAt.Format "2006-01-02"}}">{{formatDate .PublishedAt "2 January 2006"}}</time>{{end}}{{end}}{{with $a.version}}<span class="ks-version">{{.}}</span>{{end}}</p>
