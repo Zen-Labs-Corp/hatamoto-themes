@@ -3,15 +3,17 @@
 <div class="ks-footer__top">
 <p class="ks-footer__brand">{{.Site.Name}}{{with .Site.Tagline}}<span>{{.}}</span>{{end}}</p>
 {{if .Site.FooterNav}}<nav class="ks-footer__nav" aria-label="Footer">
-{{range .Site.FooterNav}}<div class="ks-footer__col">
-{{if .Children}}<p class="ks-footer__title">{{.Label}}</p>
-<ul>{{range .Children}}<li>{{template "nav-link" dict "Item" . "Path" $.Path}}</li>{{end}}</ul>{{else}}<ul><li>{{template "nav-link" dict "Item" . "Path" $.Path}}</li></ul>{{end}}
+<ul class="ks-footer__links">{{range .Site.FooterNav}}{{if not .Children}}<li>{{template "nav-link" dict "Item" . "Path" $.Path}}</li>
+{{end}}{{end}}</ul>
+{{range .Site.FooterNav}}{{if .Children}}<div class="ks-footer__col">
+<p class="ks-footer__title">{{.Label}}</p>
+<ul>{{range .Children}}<li>{{template "nav-link" dict "Item" . "Path" $.Path}}</li>{{end}}</ul>
 </div>
-{{end}}</nav>
+{{end}}{{end}}</nav>
 {{end}}</div>
 {{if .Site.SocialLinks}}<ul class="ks-social">
 {{range .Site.SocialLinks}}<li><a href="{{cta .URL}}" target="_blank" rel="noopener noreferrer">{{.Label}}</a></li>
 {{end}}</ul>
-{{end}}<p class="ks-footer__legal">&copy; {{year}} {{.Site.Name}}{{if ne (printf "%v" $.Settings.show_credit) "false"}} &middot; <a class="ks-credit" href="https://hatamoto.dev">Powered by Hatamoto CMS</a>{{end}}</p>
+{{end}}<p class="ks-footer__legal">{{template "ks-setting-link" (dict "URL" .Settings.status_url "Label" "Status" "Fallback" "Status" "Class" "ks-footer__status")}}<span>&copy; {{year}} {{.Site.Name}} &middot; <a class="ks-credit" href="https://hatamoto.dev">Powered by Hatamoto CMS</a></span></p>
 </div>
 </footer>{{end}}
