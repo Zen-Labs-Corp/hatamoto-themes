@@ -64,6 +64,18 @@ email field that posts to `/p/members/signup`, so it needs a members plugin that
 Without that setting it has the Subscribe button. To put a sign-up form on other pages, add the
 members plugin's sign-up section and the theme styles it.
 
+## Courses
+
+With the members plugin's courses the theme styles:
+
+- the course list at the archive, as cards;
+- the course page: facts, the price card and the outline beside the course's own blocks;
+- the lesson page: the course outline as a side rail (a Course outline disclosure on phones), Mark complete, previous and next;
+- locked lessons: "This lesson is part of <course>" with Enrol now;
+- My courses on the account page, the enrol page and a printable certificate.
+
+A home page with no posts shows a featured course band. There is no new setting.
+
 ## Develop
 
 From the root of the `hatamoto-themes` repository:

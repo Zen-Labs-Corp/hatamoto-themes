@@ -47,6 +47,40 @@ and the gate card on those pages.
   tags, home order, signed-in header) and the 1.4 markup. `node themes/kazahana/dev/test-qa-fixes-2.mjs [l22 l23 l24 l25 l210 l30]`;
   add `--base http://127.0.0.1:PORT` for the rendered checks, including the
   header swap against a stubbed `/p/members/session`.
+- `test-courses.mjs`: renders the course helpers through `gate-render` with
+  `courses-cases.json` and checks when the course stylesheet is linked.
+  `node themes/kazahana/dev/test-courses.mjs` (needs Go).
+- `shoot-courses.mjs`: browser checks of the course pages, see Courses below.
+
+## Courses
+
+The course pages need the members plugin's courses, which the dev site does
+not install, so they are checked in two ways.
+
+- `courses-site.sh [--plain] [--serve | --shots DIR]` boots the `courses`
+  site type with this theme (the seed plus Sign in and Account links on, no
+  session probe; `--plain` uses the seed as committed). Every seed page must
+  answer; it checks the list, course, lesson, enrol, account and certificate
+  pages the theme renders itself.
+- `courses-fixture.html` holds the plugin's markup, one `<template>` per
+  scene: the contract's markup skeletons (`a-*`) and the real output of the
+  members plugin's sections (`r-*`). `shoot-courses.mjs <base> <outdir>`
+  (run against `courses-site.sh --serve`) inserts them into the seed pages,
+  shoots light and dark at 1440 and 390, probes contrast, focus and overflow,
+  checks the DOM order and the sticky outline rail, the outline disclosure
+  without JavaScript, and that the certificate prints on one A4 page.
+- `courses-cases.json` and `test-courses.mjs`: the course stylesheet helper
+  through `gate-render`.
+- `snapshot-html.mjs <base> <seed.json> <outdir>` saves the normalised HTML
+  of every shots page. To prove the publisher and podcast pages did not
+  change: (1) check out the base commit in a worktree; (2) serve
+  `scripts/dev-site.sh publisher themes/kazahana --serve` there and
+  snapshot it; (3) repeat on the branch; (4) `diff -r` the two folders, which
+  must be empty; (5) run a base against base control first to see what needs
+  normalising.
+
+`scripts/check.sh` only runs the publisher site type; the courses checks are
+run by hand with the commands above.
 
 ## Gate render harness
 
