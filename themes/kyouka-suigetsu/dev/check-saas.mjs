@@ -59,6 +59,7 @@ const count = (types, t) => types.filter((x) => x === t).length;
   if ((await checked()) !== 1) bad(where, 'ArrowRight did not select the next period');
   await page.keyboard.press('ArrowLeft');
   if ((await checked()) !== 0) bad(where, 'ArrowLeft did not select the previous period');
+  if (await page.isVisible('.ks-mode')) bad(where, 'the dark toggle shows without JavaScript');
   console.log('done A3');
   await ctx.close();
 }
