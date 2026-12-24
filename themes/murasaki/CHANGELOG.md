@@ -2,9 +2,9 @@
 
 ## 0.5.0
 
-- Person pages: photo, job title and office, focus, qualifications, education and languages, the full biography and the person's articles. A "Book with <first name>" button appears when the Appointments plugin is installed. People with only a name, photo and short biography get a plain profile.
+- Person pages: photo, job title and office, focus, qualifications, education and languages, the full biography and the person's articles. A "Book with <first name>" button appears when the Appointments plugin is installed and the person has a booking link or firm details. People with only a name, photo and short biography get a plain profile.
 - The people list on a page without a "see all" link shows practice-area filters (`?area=<service>`) that work without script; a person matches when the service name is in their practice areas.
-- Service pages can show who the service is for, numbered steps, the fee basis, what to bring, questions and answers, the lead person, related articles and a "Book a consultation" button. Services without these details look as before, plus the button.
+- Service pages can show who the service is for, numbered steps, the fee basis, what to bring, questions and answers, the lead person, related articles and a "Book a consultation" button. Services without these details look as before, with no button.
 - Person and article cards in entry lists show job title, office and practice areas, or the category.
 - Tables in page and article text (for example a fees table) get a header row, zebra rows and a stacked layout on phones.
 - New setting `regulator_line`: a line under the copyright in the footer, for example who regulates the firm. Empty hides it.
