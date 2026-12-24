@@ -1,0 +1,76 @@
+/* Kazahana courses. Not part of the bundle (it lives outside assets/css/), so publisher and podcast pages never pay for it.
+   Linked by kz-crs-css in the <head> on course, lesson and course archive pages and on pages with a members course block,
+   the certificate or an account with courses, and by the home course band.
+   Specificity rule: the members plugin prints its own <style> inside each section with one or two class selectors, after
+   this sheet. Every rule for plugin markup therefore starts with the section's wrapper class (.hm-section--members_*), which
+   beats it. Colour, type and radius come from the --kz-* / --hm-* tokens only, so dark mode and Theme > Colours and fonts
+   apply without blocks of their own. */
+
+/* ---- course archive and home band ---- */
+.kz-wrap.kz-listing.kz-crs-list { width: min(100% - 2 * var(--kz-gap), var(--hm-container)); }
+.kz-crs-cards { display: grid; gap: var(--kz-gap); grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+.kz-crs-card { display: grid; gap: 12px; align-content: start; border: 1px solid var(--kz-hair); border-radius: var(--hm-radius-lg); overflow: hidden; background: var(--kz-surface); }
+.kz-crs-card__img { display: block; }
+.kz-crs-card__img img { display: block; inline-size: 100%; aspect-ratio: 3 / 2; object-fit: cover; background: var(--kz-hair); }
+.kz-crs-card__txt { min-inline-size: 0; padding: 0 16px 16px; }
+.kz-crs-card:not(:has(.kz-crs-card__img)) .kz-crs-card__txt { padding-block-start: 16px; }
+.kz-crs-card h2, .kz-crs-card h3 { margin: 0 0 8px; font: 500 var(--kz-t20)/1.25 var(--kz-head); letter-spacing: -.025em; overflow-wrap: anywhere; }
+.kz-crs-card h2 a, .kz-crs-card h3 a { text-decoration: none; }
+.kz-crs-card h2 a:hover, .kz-crs-card h3 a:hover { text-decoration: underline; text-decoration-color: var(--kz-hair-2); text-underline-offset: 4px; }
+.kz-crs-card .kz-dek { margin: 0 0 12px; font-size: var(--kz-t16); line-height: 1.55; }
+.kz-crs-card .kz-meta { margin: 0; }
+.kz-crs-card--lead { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: center; gap: 24px; }
+.kz-crs-card--lead .kz-crs-card__txt { padding: 24px 24px 24px 0; }
+.kz-crs-card--lead:not(:has(.kz-crs-card__img)) { grid-template-columns: minmax(0, 1fr); }
+.kz-crs-card--lead:not(:has(.kz-crs-card__img)) .kz-crs-card__txt { padding: 24px; }
+.kz-crs-card--lead h3 { font-size: var(--kz-t28); }
+.kz-crs-feature { padding-block: var(--kz-section); display: grid; gap: var(--kz-gap); }
+.kz-crs-feature .kz-label { margin: 0; }
+.kz-crs-feature > p { margin: 0; }
+@media (max-width: 719px) {
+  .kz-crs-card--lead { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .kz-crs-card--lead .kz-crs-card__txt { padding: 0 16px 16px; }
+  .kz-crs-card--lead h3 { font-size: var(--kz-t24); }
+}
+
+/* ---- course page ---- */
+.kz-course__grid { display: grid; gap: 32px; padding-block: 32px 64px; }
+.kz-course__side, .kz-course__main { min-inline-size: 0; }
+.kz-course__side { display: grid; gap: 16px; align-content: start; }
+.kz-course__main > * + * { margin-block-start: 32px; }
+.kz-course__main > .kz-comments { margin-block-start: 48px; }
+@media (min-width: 1024px) {
+  .kz-course__grid { grid-template-columns: minmax(0, 1fr) 340px; align-items: start; column-gap: 48px; }
+  .kz-course__side { grid-column: 2; grid-row: 1; position: sticky; top: 24px; }
+  .kz-course__main { grid-column: 1; grid-row: 1; }
+}
+.kz-crs-facts { margin: 0; display: grid; gap: 8px; border: 1px solid var(--kz-hair); border-radius: var(--hm-radius-md); padding: 16px; background: var(--kz-surface); font: 400 var(--kz-t14)/1.5 var(--kz-sans); }
+.kz-crs-facts div { display: flex; justify-content: space-between; gap: 12px; }
+.kz-crs-facts dt { color: var(--kz-ink-2); }
+.kz-crs-facts dd { margin: 0; text-align: end; overflow-wrap: anywhere; }
+.kz-crs-outcomes h2 { margin: 0 0 16px; font: 500 var(--kz-t24)/1.25 var(--kz-head); letter-spacing: -.03em; }
+.kz-crs-outcomes ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.kz-crs-outcomes li { position: relative; padding-inline-start: 28px; }
+/* a drawn check in the text colour: a rotated corner, no image */
+.kz-crs-outcomes li::before { content: ""; position: absolute; inset-inline-start: 6px; inset-block-start: .35em; inline-size: 6px; block-size: 11px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+
+/* ---- the members enrol card on the sales page ---- */
+.hm-section--members_course_enrol .hm-crs-enrol { max-width: none; margin: 0; padding: 20px; border: 1px solid var(--kz-edge); border-radius: var(--hm-radius-lg); background: var(--kz-surface); color: var(--hm-text); }
+.hm-section--members_course_enrol .hm-crs-price { margin: 0 0 8px; }
+.hm-section--members_course_enrol .hm-crs-price__amount { font: 600 var(--kz-t28)/1.1 var(--kz-head); letter-spacing: -.03em; }
+.hm-section--members_course_enrol .hm-crs-progress { margin: 0 0 16px; color: var(--kz-ink-2); font: 400 var(--kz-t14)/1.5 var(--kz-sans); }
+.hm-section--members_course_enrol .hm-crs-notice { margin: 0; color: var(--kz-ink-2); font: 400 var(--kz-t14)/1.5 var(--kz-sans); }
+.hm-section--members_course_enrol .hm-crs-btn,
+.hm-section--members_course_catalogue .hm-crs-btn { display: flex; align-items: center; justify-content: center; box-sizing: border-box; min-block-size: 44px; padding: 0 20px; border: 1px solid var(--kz-primary); border-radius: var(--hm-radius-sm); background: var(--kz-primary); color: var(--kz-accent-ink); font: 500 var(--kz-t15)/1 var(--kz-sans); text-align: center; text-decoration: none; cursor: pointer; }
+.hm-section--members_course_enrol .hm-crs-btn:hover,
+.hm-section--members_course_catalogue .hm-crs-btn:hover { opacity: .88; }
+
+/* ---- the members catalogue section (placed by the owner) ---- */
+.hm-section--members_course_catalogue .hm-crs { max-width: var(--hm-container); margin-inline: auto; padding-inline: var(--kz-gap); display: grid; gap: var(--kz-gap); grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+.hm-section--members_course_catalogue .hm-crs-enrol { display: grid; gap: 8px; align-content: start; max-width: none; margin: 0; padding: 0 0 16px; border: 1px solid var(--kz-hair); border-radius: var(--hm-radius-lg); overflow: hidden; background: var(--kz-surface); color: var(--hm-text); }
+.hm-section--members_course_catalogue .hm-crs-enrol > * { margin: 0; padding-inline: 16px; }
+.hm-section--members_course_catalogue .hm-crs-enrol > img { display: block; inline-size: 100%; aspect-ratio: 3 / 2; object-fit: cover; padding: 0; background: var(--kz-hair); }
+.hm-section--members_course_catalogue .hm-crs-enrol h3 { font: 500 var(--kz-t20)/1.25 var(--kz-head); letter-spacing: -.025em; overflow-wrap: anywhere; }
+.hm-section--members_course_catalogue .hm-crs-enrol h3 a { text-decoration: none; }
+.hm-section--members_course_catalogue .hm-crs-price__amount { font: 600 var(--kz-t20)/1.2 var(--kz-head); }
+.hm-section--members_course_catalogue .hm-crs-progress { color: var(--kz-ink-2); font: 400 var(--kz-t14)/1.5 var(--kz-sans); }
