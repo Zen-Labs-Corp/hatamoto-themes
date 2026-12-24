@@ -115,3 +115,30 @@
 .kn-vid .kn-player__link a { color: var(--kn-muted); }
 .kn-vid .kn-vid__from { margin: var(--kn-space) 0 0; color: var(--kn-muted); }
 .kn-vid .kn-vid__body { margin-block-start: calc(var(--kn-space) * 2); max-inline-size: 48rem; }
+
+/* ---- show list ---- */
+.kn-band .kn-shows { list-style: none; margin: 0; padding: 0; border-block-start: 1px solid var(--kn-line); }
+.kn-band .kn-shows:not(:empty) + .kn-shows__empty { display: none; }
+.kn-band .kn-shows__empty { margin: 0; color: var(--kn-muted); }
+.kn-shows .kn-show { display: grid; gap: .25rem .75rem; align-items: center; padding-block: .85rem; border-block-end: 1px solid var(--kn-line); }
+.kn-shows .kn-show__date { display: inline-flex; align-items: center; min-block-size: 2.75rem; color: var(--hm-text); font: 500 1rem/1.3 var(--hm-font); font-variant-numeric: tabular-nums; text-decoration: none; }
+.kn-shows .kn-show__date:hover { text-decoration: underline; text-underline-offset: .2em; }
+.kn-shows .kn-show__where { overflow-wrap: anywhere; }
+.kn-shows .kn-show__lineup, .kn-shows .kn-show__note { display: block; color: var(--kn-muted); font-size: .9rem; }
+.kn-shows .kn-show__tix { justify-self: start; min-block-size: 2.75rem; }
+.kn-shows .kn-show--cancelled .kn-show__where { text-decoration: line-through; }
+@media (min-width: 48rem) {
+  .kn-shows .kn-show { grid-template-columns: 9rem minmax(0, 1fr) auto auto; gap: 1rem; }
+  .kn-shows.kn-shows--compact .kn-show { grid-template-columns: 9rem minmax(0, 1fr); }
+}
+.kn-band .kn-shows__nav { margin: var(--kn-space) 0 0; color: var(--kn-muted); font-size: .9rem; }
+.kn-band .kn-shows__nav a { display: inline-flex; align-items: center; min-block-size: 2.75rem; color: var(--hm-text); }
+
+/* ---- status chips (theme and event calendar plugin): text always, border and fill from tokens ---- */
+.kn-band .kn-chip--on-sale, .kn-band .kn-chip--free, .kn-band .hm-ec-chip--on-sale, .kn-band .hm-ec-chip--free { color: var(--hm-text); background: var(--kn-surface); border-color: var(--hm-text); }
+.kn-band .kn-chip--few-left, .kn-band .hm-ec-chip--few-left { color: var(--hm-bg); background: var(--hm-text); border-color: var(--hm-text); }
+.kn-band .kn-chip--sold-out, .kn-band .hm-ec-chip--sold-out { color: var(--kn-muted); background: var(--kn-surface); border-color: var(--kn-line); text-decoration: line-through; }
+.kn-band .kn-chip--not-yet, .kn-band .hm-ec-chip--not-yet { color: var(--kn-muted); background: transparent; border-style: dashed; }
+.kn-band .kn-chip--cancelled, .kn-band .hm-ec-chip--cancelled { color: var(--hm-text); background: transparent; border-color: var(--hm-text); text-decoration: line-through; }
+.kn-band .hm-ec-chip--rescheduled, .kn-band .hm-ec-status { color: var(--hm-text); background: var(--kn-surface); border-color: var(--hm-text); border-style: double; }
+.kn-band .hm-ec-chip { display: inline-block; padding: .1rem .55rem; border: 1px solid currentColor; border-radius: var(--hm-radius-sm); font: 500 .8rem/1.6 var(--hm-font); font-variant-caps: all-small-caps; letter-spacing: .1em; }

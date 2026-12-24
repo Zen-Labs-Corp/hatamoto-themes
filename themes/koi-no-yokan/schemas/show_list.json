@@ -1,0 +1,16 @@
+{
+  "x-hm-section": {
+    "title": "Show list",
+    "description": "Upcoming or past shows from the event calendar",
+    "example": {"heading": "Tour", "scope": "upcoming", "limit": 10, "moreLabel": "", "moreUrl": "", "emptyText": "No shows announced yet."}
+  },
+  "type": "object",
+  "properties": {
+    "heading": {"type": "string", "title": "Heading", "x-hm-field": "plaintext"},
+    "scope": {"type": "string", "title": "Show", "enum": ["upcoming", "past"], "default": "upcoming"},
+    "limit": {"type": "integer", "title": "How many", "minimum": 1, "maximum": 50, "default": 10},
+    "moreLabel": {"type": "string", "title": "More link text", "x-hm-field": "plaintext"},
+    "moreUrl": {"type": "string", "title": "More link", "x-hm-field": "url"},
+    "emptyText": {"type": "string", "title": "Text when there are no shows", "x-hm-field": "plaintext"}
+  }
+}
