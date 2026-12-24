@@ -36,6 +36,7 @@
 /* ---- course page ---- */
 .kz-course__grid { display: grid; gap: 32px; padding-block: 32px 64px; }
 .kz-course__side, .kz-course__main { min-inline-size: 0; }
+.kz-course__side > .hm-section { padding: 0; inline-size: 100%; max-inline-size: none; }
 .kz-course__side { display: grid; gap: 16px; align-content: start; }
 .kz-course__main > * + * { margin-block-start: 32px; }
 .kz-course__main > .kz-comments { margin-block-start: 48px; }
@@ -60,10 +61,10 @@
 .hm-section--members_course_enrol .hm-crs-price__amount { font: 600 var(--kz-t28)/1.1 var(--kz-head); letter-spacing: -.03em; }
 .hm-section--members_course_enrol .hm-crs-progress { margin: 0 0 16px; color: var(--kz-ink-2); font: 400 var(--kz-t14)/1.5 var(--kz-sans); }
 .hm-section--members_course_enrol .hm-crs-notice { margin: 0; color: var(--kz-ink-2); font: 400 var(--kz-t14)/1.5 var(--kz-sans); }
-.hm-section--members_course_enrol .hm-crs-btn,
-.hm-section--members_course_catalogue .hm-crs-btn { display: flex; align-items: center; justify-content: center; box-sizing: border-box; min-block-size: 44px; padding: 0 20px; border: 1px solid var(--kz-primary); border-radius: var(--hm-radius-sm); background: var(--kz-primary); color: var(--kz-accent-ink); font: 500 var(--kz-t15)/1 var(--kz-sans); text-align: center; text-decoration: none; cursor: pointer; }
-.hm-section--members_course_enrol .hm-crs-btn:hover,
-.hm-section--members_course_catalogue .hm-crs-btn:hover { opacity: .88; }
+.hm-section.hm-section--members_course_enrol .hm-crs-btn,
+.hm-section.hm-section--members_course_catalogue .hm-crs-btn { display: flex; align-items: center; justify-content: center; box-sizing: border-box; min-block-size: 44px; padding: 0 20px; border: 1px solid var(--kz-primary); border-radius: var(--hm-radius-sm); background: var(--kz-primary); color: var(--kz-accent-ink); font: 500 var(--kz-t15)/1 var(--kz-sans); text-align: center; text-decoration: none; cursor: pointer; }
+.hm-section.hm-section--members_course_enrol .hm-crs-btn:hover,
+.hm-section.hm-section--members_course_catalogue .hm-crs-btn:hover { opacity: .88; }
 
 /* ---- the members catalogue section (placed by the owner) ---- */
 .hm-section--members_course_catalogue .hm-crs { max-width: var(--hm-container); margin-inline: auto; padding-inline: var(--kz-gap); display: grid; gap: var(--kz-gap); grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
@@ -79,8 +80,8 @@
 .kz-lesson__hd, .kz-lesson__body, .kz-lesson__grid > .hm-section, .kz-lesson__toc, .kz-lesson__grid > .kz-comments { max-inline-size: var(--kz-col); margin-inline: auto; inline-size: 100%; box-sizing: border-box; min-inline-size: 0; }
 .kz-lesson__grid { padding-block: 64px var(--kz-section); }
 .kz-lesson__hd { padding-block-end: 8px; }
-.kz-lesson__body { margin-block-start: 24px; }
-.kz-lesson__grid > .hm-section { padding-block: 16px; }
+.kz-lesson__body { margin-block: 24px; }
+.kz-lesson__grid > .hm-section { padding: 16px 0; }
 .hm-section--members_course_player .hm-crs { max-width: none; margin: 0; padding: 0; color: var(--hm-text); }
 .hm-section--members_course_player .hm-crs-progress { margin: 0 0 16px; color: var(--kz-ink-2); font: 400 var(--kz-t14)/1.5 var(--kz-sans); }
 .hm-section--members_course_player .hm-crs-complete { margin: 0 0 24px; color: var(--kz-ink-2); font: 500 var(--kz-t15)/1.4 var(--kz-sans); }
@@ -93,10 +94,11 @@
 .hm-section .hm-crs-outline { margin: 0; padding: 16px; border: 1px solid var(--kz-hair); border-radius: var(--hm-radius-md); background: var(--kz-surface); color: var(--hm-text); font: 400 var(--kz-t14)/1.45 var(--kz-sans); }
 .hm-section .hm-crs-outline h3 { margin: 16px 0 8px; color: var(--kz-ink-2); font: 500 var(--kz-t13)/1.4 var(--kz-sans); }
 .hm-section .hm-crs-outline ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
-.hm-crs-outline .hm-crs-outline__item { display: grid; grid-template-columns: 2ch minmax(0, 1fr) auto; gap: 8px; align-items: baseline; padding: 4px 8px; border-inline-start: 2px solid transparent; }
+.hm-crs-outline .hm-crs-outline__item { display: grid; grid-template-columns: 2ch minmax(0, 1fr) auto auto; gap: 8px; align-items: baseline; padding: 4px 8px; border-inline-start: 2px solid transparent; }
 .hm-crs-outline .hm-crs-outline__item > span { color: var(--kz-ink-3); font-variant-numeric: tabular-nums; }
 .hm-crs-outline .hm-crs-outline__item a { text-decoration: none; overflow-wrap: anywhere; }
 .hm-crs-outline .hm-crs-outline__item a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.hm-crs-outline .hm-crs-outline__item small:last-child { grid-column: 4; }
 .hm-crs-outline .hm-crs-outline__item small { color: var(--kz-ink-2); font-size: var(--kz-t13); }
 .hm-crs-outline .hm-crs-outline__item--current { border-inline-start-color: currentColor; }
 .hm-crs-outline .hm-crs-outline__item--current a, .hm-crs-outline a[aria-current="page"] { font-weight: 600; }
@@ -136,14 +138,14 @@
 .hm-section--members_course_enrol_form input:focus-visible { outline: 2px solid var(--kz-focus); outline-offset: 2px; }
 .hm-section--members_course_enrol_form .hm-crs-price { margin: 0; }
 .hm-section--members_course_enrol_form .hm-crs-price__amount { font: 600 var(--kz-t24)/1.1 var(--kz-head); }
-.hm-section--members_course_enrol_form small { color: var(--kz-ink-2); font-size: var(--kz-t13); }
+.hm-section.hm-section--members_course_enrol_form small { color: var(--kz-ink-2); font-size: var(--kz-t13); opacity: 1; }
 .hm-section--members_course_enrol_form .hm-crs-steps { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; counter-reset: s; margin: 0 0 16px; padding: 0; font-size: var(--kz-t13); color: var(--kz-ink-2); }
 .hm-section--members_course_enrol_form .hm-crs-steps li { display: inline-flex; align-items: center; gap: 6px; counter-increment: s; }
 .hm-section--members_course_enrol_form .hm-crs-steps li::before { content: counter(s); display: inline-grid; place-items: center; inline-size: 22px; block-size: 22px; border: 1px solid var(--kz-edge); border-radius: 50%; font-size: var(--kz-t13); line-height: 1; }
 .hm-section--members_course_enrol_form .hm-crs-waiver { grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 8px; }
 .hm-section--members_course_enrol_form input[type=checkbox] { inline-size: 18px; block-size: 18px; margin: 2px 0 0; accent-color: var(--kz-primary); }
-.hm-section--members_course_enrol_form .hm-crs-btn { display: flex; align-items: center; justify-content: center; box-sizing: border-box; inline-size: 100%; min-block-size: 44px; padding: 0 20px; border: 1px solid var(--kz-primary); border-radius: var(--hm-radius-sm); background: var(--kz-primary); color: var(--kz-accent-ink); font: 500 var(--kz-t15)/1 var(--kz-sans); text-decoration: none; cursor: pointer; }
-.hm-section--members_course_enrol_form .hm-crs-btn:hover { opacity: .88; }
+.hm-section.hm-section--members_course_enrol_form .hm-crs-btn { display: flex; align-items: center; justify-content: center; box-sizing: border-box; inline-size: 100%; min-block-size: 44px; padding: 0 20px; border: 1px solid var(--kz-primary); border-radius: var(--hm-radius-sm); background: var(--kz-primary); color: var(--kz-accent-ink); font: 500 var(--kz-t15)/1 var(--kz-sans); text-decoration: none; cursor: pointer; }
+.hm-section.hm-section--members_course_enrol_form .hm-crs-btn:hover { opacity: .88; }
 
 /* ---- My courses on /account ---- */
 .hm-section--members_account .hm-crs-account { margin-block-start: 32px; }
