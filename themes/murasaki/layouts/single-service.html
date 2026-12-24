@@ -9,8 +9,8 @@
 {{if or $a.timeline $a.from_price}}<dl class="mu-service__facts">{{with $a.timeline}}<div><dt>Typical timeline</dt><dd>{{.}}</dd></div>{{end}}{{with $a.from_price}}<div><dt>Price</dt><dd>{{.}}</dd></div>{{end}}</dl>
 {{end}}<div class="mu-article__cols mu-article__cols--solo">
 <div class="mu-article__main">
-{{with $a.deliverables}}<section class="mu-service__deliverables" aria-labelledby="mu-deliverables"><h2 id="mu-deliverables">Deliverables</h2><ul>{{range .}}<li>{{.}}</li>{{end}}</ul></section>
-{{end}}{{if .Body}}<div class="hm-prose hm-entry mu-entry">{{$b.HTML}}</div>{{end}}
+{{with $a.deliverables}}{{if eq (printf "%T" .) "[]interface {}"}}<section class="mu-service__deliverables" aria-labelledby="mu-deliverables"><h2 id="mu-deliverables">Deliverables</h2><ul>{{range .}}<li>{{.}}</li>{{end}}</ul></section>
+{{end}}{{end}}{{if .Body}}<div class="hm-prose hm-entry mu-entry">{{$b.HTML}}</div>{{end}}
 {{range .Blocks}}{{template "section" .}}
 {{end}}{{$rel := query (dict "schema" "project" "attr" "services" "eq" $e.Slug "limit" 3)}}{{with $rel.Items}}<section class="mu-service__related" aria-labelledby="mu-service-related">
 <h2 id="mu-service-related">Related work</h2>
