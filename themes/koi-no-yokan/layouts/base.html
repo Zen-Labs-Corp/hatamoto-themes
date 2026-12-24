@@ -9,7 +9,7 @@
 {{end}}<script src="/theme/assets/js/koi-no-yokan-head.js"></script>
 {{template "plugin-head" .}}</head>
 <body class="kn-body kn-kind-{{.Kind}}">
-<a class="hm-skip" href="#main-content">Skip to content</a>
+<a class="hm-skip" href="#main-content">{{t . "skip_to_content"}}</a>
 {{template "header" .}}
 <main id="main-content" tabindex="-1"{{with .EntityID}} {{hment .}}{{end}}>
 {{template "content" .}}
