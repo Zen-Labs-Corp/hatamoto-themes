@@ -8,7 +8,92 @@
   },
   "builder": {
     "tokens": true,
-    "parts": ["header", "footer", "single", "archive"]
+    "parts": [
+      "header",
+      "footer",
+      "single",
+      "archive"
+    ]
+  },
+  "menus": {
+    "header": {
+      "title": "Main navigation",
+      "default": [
+        {
+          "label": "Product",
+          "archive": "feature"
+        },
+        {
+          "label": "Customers",
+          "archive": "customer"
+        },
+        {
+          "label": "Pricing",
+          "url": "/pricing"
+        },
+        {
+          "label": "Changelog",
+          "archive": "update"
+        },
+        {
+          "label": "Docs",
+          "url": "/docs"
+        },
+        {
+          "label": "Book a demo",
+          "url": "/demo"
+        }
+      ]
+    },
+    "footer": {
+      "title": "Footer",
+      "default": [
+        {
+          "label": "Features",
+          "archive": "feature"
+        },
+        {
+          "label": "Pricing",
+          "url": "/pricing"
+        },
+        {
+          "label": "Changelog",
+          "archive": "update"
+        },
+        {
+          "label": "Customers",
+          "archive": "customer"
+        },
+        {
+          "label": "Blog",
+          "url": "/blog"
+        },
+        {
+          "label": "Docs",
+          "url": "/docs"
+        },
+        {
+          "label": "Security",
+          "url": "/security"
+        },
+        {
+          "label": "Contact",
+          "url": "/contact"
+        },
+        {
+          "label": "Terms",
+          "url": "/terms"
+        },
+        {
+          "label": "Privacy",
+          "url": "/privacy"
+        },
+        {
+          "label": "Changelog RSS",
+          "url": "/changelog/feed.xml"
+        }
+      ]
+    }
   },
   "settings_schema": {
     "type": "object",
@@ -17,20 +102,62 @@
         "type": "string",
         "title": "Colour mode",
         "description": "What a first-time visitor sees. Visitors can still switch with the header toggle.",
-        "enum": ["light", "dark", "auto"],
+        "enum": [
+          "light",
+          "dark",
+          "auto"
+        ],
         "default": "light"
       },
       "density": {
         "type": "string",
         "title": "Spacing",
-        "enum": ["comfortable", "compact"],
+        "enum": [
+          "comfortable",
+          "compact"
+        ],
         "default": "comfortable"
       },
-      "show_credit": {
-        "type": "boolean",
-        "title": "Show “Powered by Hatamoto CMS”",
-        "description": "The link to hatamoto.dev after the copyright in the footer. Turn it off to hide it.",
-        "default": true
+      "app_signin_label": {
+        "type": "string",
+        "title": "Sign in label",
+        "default": "Sign in"
+      },
+      "app_signin_url": {
+        "type": "string",
+        "title": "Sign in URL",
+        "description": "https://... or /path. Empty hides the button.",
+        "default": ""
+      },
+      "app_signup_label": {
+        "type": "string",
+        "title": "Sign up label",
+        "default": "Start free"
+      },
+      "app_signup_url": {
+        "type": "string",
+        "title": "Sign up URL",
+        "description": "https://... or /path. Empty hides the button.",
+        "default": ""
+      },
+      "status_url": {
+        "type": "string",
+        "title": "Status page URL",
+        "description": "Empty hides the footer Status link.",
+        "default": ""
+      },
+      "offer_currency": {
+        "type": "string",
+        "title": "Price data currency",
+        "description": "ISO 4217 code such as USD. Empty prints no price data.",
+        "pattern": "^([A-Z]{3})?$",
+        "default": ""
+      },
+      "app_category": {
+        "type": "string",
+        "title": "Application category",
+        "description": "schema.org applicationCategory, such as BusinessApplication.",
+        "default": "BusinessApplication"
       }
     }
   }
