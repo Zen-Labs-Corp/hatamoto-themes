@@ -146,14 +146,19 @@ def put_json(path, obj):
         return code, {"error": body.decode("utf-8", "replace")[:200]}
 
 
-def form(path, **kv):
+def form_reply(path, **kv):
     kv["_csrf"] = TOKEN
     req = urllib.request.Request(BASE + path, data=urllib.parse.urlencode(kv).encode(),
                                  headers={**NAV, "Origin": BASE, "X-CSRF-Token": TOKEN})
     try:
-        return op.open(req).status
+        r = op.open(req)
+        return r.status, r.read().decode("utf-8", "replace")
     except urllib.error.HTTPError as e:
-        return e.code
+        return e.code, e.read().decode("utf-8", "replace")
+
+
+def form(path, **kv):
+    return form_reply(path, **kv)[0]
 
 
 def upload(path, mime="image/png"):
@@ -311,6 +316,53 @@ for t in S.get("categories", []):
     sql("insert into hatamoto_terms(kind, slug, name) values ('category', :'v1', :'v2') on conflict do nothing", t["slug"], t["name"])
 
 
+# ---- person_schema: fields and URL pattern added to the built-in person type ------------------
+# Saved through Settings > Content types > Person (the admin's JSON save), as a site owner would.
+# Existing fields are never changed; a set-up site gets only the missing fields, its settings stay.
+
+PERSON_SETTING_KEYS = ("url_pattern", "archive_path", "sitemap_group", "archive_title", "archive_crumb_label",
+                       "archive_description", "schema_org_type", "editor", "modified_from", "author_from",
+                       "term_set_url", "emit_webpage", "emit_breadcrumb")
+ps = S.get("person_schema")
+if ps:
+    row = json.loads(sql("""select json_build_object('id', id, 'name', name, 'description', coalesce(description, ''),
+                            'schema', schema, 'settings', settings) from hatamoto_entity_schemas where slug = 'person'"""))
+    cur, want_props = row["schema"], (ps.get("schema") or {}).get("properties", {})
+    new = {k: v for k, v in want_props.items() if k not in cur.get("properties", {})}
+    st = dict(row["settings"] or {})
+    want = {} if SET_UP else ps.get("settings", {})
+    if new or any(st.get(k) != v for k, v in want.items()):
+        cur["properties"] = {**cur.get("properties", {}), **new}
+        order = cur.get("x-hm-order") or []
+        seed_order = (ps.get("schema") or {}).get("x-hm-order") or list(new)
+        cur["x-hm-order"] = order + [k for k in seed_order if k in new and k not in order]
+        st.update(want)
+        # The admin deletes a setting posted empty: post every one the type has.
+        kv = {k: st[k] for k in PERSON_SETTING_KEYS if isinstance(st.get(k), str) and st[k]}
+        if st.get("aliases"):
+            kv["aliases"] = ", ".join(st["aliases"])
+        for b in ("section_pages", "locale_neutral", "feed"):
+            if st.get(b) is True:
+                kv[b] = "true"
+        path = "/admin/settings/types/" + row["id"]
+        token(path)
+        code, body = form_reply(path, name=row["name"], description=row["description"], op="save_json",
+                                schema_json=json.dumps(cur), **kv)
+        if code not in (302, 303):
+            text = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", body)).strip()
+            sys.exit(f"seed: person_schema: the admin answered {code}: {text[:300]}")
+        saved = json.loads(sql("select json_build_object('schema', schema, 'settings', settings) "
+                               "from hatamoto_entity_schemas where slug = 'person'"))
+        if any(k not in saved["schema"].get("properties", {}) for k in new) or \
+                any(saved["settings"].get(k) != v for k, v in want.items()):
+            sys.exit("seed: person_schema: the saved person type lacks the seeded fields or settings")
+        if any(st.get(k) != saved["settings"].get(k) for k in st if k not in want):
+            sys.exit("seed: person_schema: the save changed settings it should have kept")
+        print("person_schema:", ", ".join(new) or "settings")
+    else:
+        print("person_schema: kept")
+
+
 # ---- forms: made through the admin (blank form, then its definition), set active -------------
 # An existing form (by slug) is kept as is, never updated.
 
@@ -446,13 +498,24 @@ def as_bool(v):
     return bool(v)
 
 
-# Optional "people": author profiles that are not users (person entities, /author/<slug>).
+# Optional "people": author profiles that are not users (person entities, /author/<slug>, or the
+# url_pattern of "person_schema"). Every key of an item other than name, slug, public and on_team is
+# an attribute (a site type that adds person fields with "person_schema" lists them here); empty
+# values are skipped.
+PERSON_SKIP = ("name", "slug", "public", "on_team")
+PERSON_CORE = ("job_title", "short_bio", "bio", "photo", "public", "on_team")
 for p in S.get("people", []):
-    attrs = {k: p[k] for k in ("job_title", "short_bio", "bio", "photo") if p.get(k)}
+    attrs = {k: v for k, v in p.items() if k not in PERSON_SKIP and v not in ("", None, [], {})}
     attrs["public"] = p.get("public", True)
     if "on_team" in p:
         attrs["on_team"] = as_bool(p["on_team"])
     create("person", {"name": p["name"], "slug": p["slug"], "attributes": attrs})
+    extra = sorted(set(attrs) - set(PERSON_CORE))
+    if extra and p["slug"] in IDS:
+        for k in extra:
+            if sql("select attributes ? :'v2' from hatamoto_entities where id = :'v1'", IDS[p["slug"]], k) != "t":
+                sys.exit(f"seed: person {p['slug']}: attribute {k} not stored")
+        print(f"person {p['slug']}: attributes ok")
 
 # The owner's own author profile: the person linked to the owner's user (made by the profile step).
 OWNER_PERSON = "(select entity_id from hatamoto_user_people where user_id = (select id from hatamoto_users where email = :'v1'))"
