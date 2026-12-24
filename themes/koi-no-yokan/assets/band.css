@@ -162,3 +162,12 @@
 @media (min-width: 40rem) { .kn-press .kn-press__photos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 60rem) { .kn-press .kn-press__photos { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (min-width: 48rem) { .kn-press .kn-press__contacts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* ---- links page ---- */
+.kn-band.kn-links { max-inline-size: 30rem; margin-inline: auto; text-align: center; }
+.kn-links .kn-btnrow { flex-direction: column; list-style: none; padding: 0; }
+.kn-links .kn-btnrow .hm-btn { display: flex; align-items: center; justify-content: center; inline-size: 100%; min-block-size: 2.75rem; text-align: center; }
+.kn-links .kn-links__label { margin: 0 0 .5rem; color: var(--kn-muted); font: 500 .85rem/1.4 var(--hm-font); font-variant-caps: all-small-caps; letter-spacing: .1em; }
+.kn-links .kn-links__next { margin-block-start: var(--kn-space); text-align: start; }
+.kn-links .kn-links__next:has(.kn-shows:empty) { display: none; }
+.kn-links .kn-shows--compact .kn-show { grid-template-columns: 1fr; }

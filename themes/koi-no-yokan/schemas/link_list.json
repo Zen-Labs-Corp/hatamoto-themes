@@ -1,0 +1,14 @@
+{
+  "x-hm-section": {
+    "title": "Link list",
+    "description": "A links page: logo, name, status line, stacked buttons and the next show",
+    "example": {"links": [{"label": "Listen to Salt Year", "url": "/music/salt-year"}, {"label": "Tour dates", "url": "/tour"}, {"label": "Merch", "url": "https://shop.example.com"}]}
+  },
+  "type": "object",
+  "properties": {
+    "links": {"type": "array", "title": "Links", "x-hm-item-label": "label", "items": {"type": "object", "properties": {
+      "label": {"type": "string", "title": "Label", "x-hm-field": "plaintext"},
+      "url": {"type": "string", "title": "Link", "x-hm-field": "url"}
+    }}}
+  }
+}
