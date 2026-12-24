@@ -1,0 +1,7 @@
+{{/* grid-justified: justified photo rows, no JavaScript.
+dict keys: Items (listing items, or a list of dicts with Image Title URL), Media (list of image URLs, used when Items is empty),
+Alt (alt prefix for Media), Label (aria-label of the list), Eager (number of eager images for Media, default 0). */}}
+{{define "grid-justified"}}{{if .Items}}<ul class="kn-grid"{{with .Label}} aria-label="{{.}}"{{end}}>{{range .Items}}<li class="kn-grid__item{{if not .Image}} kn-grid__item--text{{end}}">
+<a class="kn-grid__link" href="{{.URL}}">{{$img := .Image}}{{with $img}}{{with imgsrc .}}<img class="kn-grid__img" src="{{.}}"{{with srcset $img}} srcset="{{.}}" sizes="(min-width: 60rem) 33vw, 100vw"{{end}} alt="" loading="lazy" decoding="async">{{end}}{{end}}
+<span class="kn-grid__cap">{{.Title}}</span></a></li>{{end}}</ul>
+{{else if .Media}}<ul class="kn-grid kn-grid--media"{{with .Label}} aria-label="{{.}}"{{end}}>{{range $i, $u := .Media}}{{with $u}}<li class="kn-grid__item"><img class="kn-grid__img" src="{{imgsrc .}}" alt="{{$.Alt}} {{add $i 1}}" loading="{{if lt $i (default 0 $.Eager)}}eager{{else}}lazy{{end}}" decoding="async"></li>{{end}}{{end}}</ul>{{end}}{{end}}

@@ -1,0 +1,70 @@
+/* Shared parts: hero-fullbleed and grid-justified (and the quiet page header
+   used when a hero has no photo). Colours come from tokens in kn-tokens.css. */
+
+/* ---- hero-fullbleed ---- */
+.kn-hero { position: relative; display: flex; align-items: flex-end; overflow: hidden; background: #121110; color: #f1eee9; min-block-size: calc(100svh - 4.25rem); }
+.kn-hero--tall { min-block-size: 70svh; }
+.kn-hero__img { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: cover; }
+.kn-hero__body { position: relative; z-index: 1; padding-block: clamp(2.5rem, 8vw, 6rem); }
+:root[data-kn-overlay="soft"] .kn-hero:not(.kn-hero--noimg)::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0, 0, 0, .78) 0%, rgba(0, 0, 0, .55) 38%, rgba(0, 0, 0, .12) 75%, rgba(0, 0, 0, 0) 100%); }
+:root[data-kn-overlay="none"] .kn-hero__body { text-shadow: 0 1px 3px rgba(0, 0, 0, .6), 0 0 24px rgba(0, 0, 0, .35); }
+.kn-hero__eyebrow, .kn-pagehead__eyebrow { margin: 0 0 .75rem; font: 500 .85rem/1.2 var(--hm-font); font-variant-caps: all-small-caps; letter-spacing: .12em; }
+.kn-hero__title { margin: 0; max-inline-size: 18ch; font-family: var(--hm-font-heading); font-weight: 300; font-size: var(--kn-step-5); line-height: 1.04; letter-spacing: -.02em; color: inherit; }
+.kn-hero__line { max-inline-size: 36rem; margin-block-start: 1rem; font-size: var(--kn-step-1); line-height: 1.5; }
+.kn-hero__line > * { margin: 0; }
+.kn-hero__actions { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1.75rem 0 0; }
+.kn-hero .hm-btn { background: #f1eee9; border-color: #f1eee9; color: #121110; }
+.kn-hero .hm-btn:hover { background: transparent; color: #f1eee9; }
+.kn-hero .kn-btn--ghost { background: transparent; border-color: rgba(241, 238, 233, .8); color: #f1eee9; }
+.kn-hero .kn-btn--ghost:hover { background: #f1eee9; color: #121110; }
+.kn-hero :focus-visible { outline-color: #f1eee9; }
+.kn-hero--noimg { min-block-size: 0; background: var(--hm-bg); color: var(--hm-text); }
+.kn-hero--noimg .hm-btn { background: var(--hm-primary); border-color: var(--hm-primary); color: var(--kn-on-primary); }
+.kn-hero--noimg .kn-btn--ghost { background: transparent; color: var(--hm-text); border-color: var(--kn-line); }
+
+@media (max-width: 40rem) {
+  .kn-hero:not(.kn-hero--noimg) { min-block-size: min(72svh, 34rem); }
+}
+
+/* ---- quiet page header (a hero without a photo) ---- */
+.kn-pagehead { padding-block: clamp(3rem, 9vw, 6rem) clamp(2rem, 5vw, 3.5rem); text-align: center; }
+.kn-pagehead__title { margin: 0; font-family: var(--hm-font-heading); font-weight: 300; font-size: var(--kn-step-5); line-height: 1.06; letter-spacing: -.02em; }
+.kn-pagehead__eyebrow { color: var(--kn-muted); }
+.kn-pagehead__line { max-inline-size: 38rem; margin: 1rem auto 0; color: var(--kn-muted); font-size: var(--kn-step-1); line-height: 1.5; }
+.kn-pagehead__line > * { margin: 0; }
+.kn-pagehead__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; margin: 1.75rem 0 0; }
+.kn-pagehead .kn-btn--ghost { background: transparent; color: var(--hm-text); border-color: var(--kn-line); }
+
+/* ---- grid-justified: flex rows, the tile's aspect ratio drives its width ---- */
+.kn-grid { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; margin: 0; padding: 0; }
+.kn-grid::after { content: ""; flex-grow: 999; }
+.kn-grid__item { --r: 1.5; position: relative; flex: var(--r) 1 calc(var(--r) * var(--kn-row-h)); aspect-ratio: var(--r); min-inline-size: 0; overflow: hidden; background: var(--kn-surface); }
+.kn-grid__item:nth-child(3n + 2) { --r: .75; }
+.kn-grid__item:nth-child(5n + 3) { --r: 1.333; }
+.kn-grid__link { display: block; inline-size: 100%; block-size: 100%; color: inherit; text-decoration: none; }
+.kn-grid__img { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; transition: transform .6s ease; }
+.kn-grid__link:hover .kn-grid__img { transform: scale(1.03); }
+.kn-grid__cap { position: absolute; inset-inline: 0; inset-block-end: 0; padding: 2.5rem 1rem .8rem; background: linear-gradient(to top, rgba(0, 0, 0, .72), rgba(0, 0, 0, 0)); color: #f1eee9; font: 500 .9rem/1.2 var(--hm-font); font-variant-caps: all-small-caps; letter-spacing: .08em; }
+.kn-grid__item--text { display: grid; place-items: center; padding: 1.5rem; text-align: center; background: var(--kn-surface); }
+.kn-grid__item--text .kn-grid__link { display: grid; place-items: center; }
+.kn-grid__item--text .kn-grid__cap { position: static; padding: 0; background: none; color: var(--hm-text); font: 350 var(--kn-step-2)/1.2 var(--hm-font-heading); font-variant-caps: normal; letter-spacing: -.01em; }
+.kn-grid__link:focus-visible { outline: 3px solid var(--hm-primary); outline-offset: -3px; }
+.kn-grid__link:focus-visible .kn-grid__cap { text-decoration: underline; }
+
+/* on a pointer that can hover, captions appear on hover and focus */
+@media (hover: hover) and (min-width: 40.01rem) {
+  .kn-grid__item:not(.kn-grid__item--text) .kn-grid__cap { opacity: 0; transition: opacity .25s; }
+  .kn-grid__link:hover .kn-grid__cap, .kn-grid__link:focus-visible .kn-grid__cap { opacity: 1; }
+}
+
+@media (max-width: 40rem) {
+  .kn-grid { gap: .35rem; --kn-row-h: 7rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kn-grid__img { transition: none; }
+  .kn-grid__link:hover .kn-grid__img { transform: none; }
+}
+
+/* the hero section carries no band padding: the photo runs edge to edge */
+.kn-body .hm-section.hm-section--hero { padding-block: 0; border-top: 0; }
+.kn-body .hm-section.hm-section--hero:has(.kn-pagehead) { border-bottom: 1px solid var(--kn-line); }

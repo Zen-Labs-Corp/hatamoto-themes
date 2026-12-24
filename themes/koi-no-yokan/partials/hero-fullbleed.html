@@ -1,0 +1,11 @@
+{{/* hero-fullbleed: an edge-to-edge photo with the text on a soft scrim.
+dict keys: Image (URL), Alt, Eyebrow, Heading, Line (string or HTML), Buttons (list of dict Text URL Attr, max 2),
+Level ("h1" default | "h2"), Size ("full" default | "tall"), Eager (bool),
+HeadingAttr / LineAttr / EyebrowAttr (optional hmf results). */}}
+{{define "hero-fullbleed"}}{{$lv := default "h1" .Level}}<div class="kn-hero kn-hero--{{default "full" .Size}}{{if not .Image}} kn-hero--noimg{{end}}">
+{{with .Image}}{{with imgsrc .}}<img class="kn-hero__img" src="{{.}}"{{with srcset $.Image}} srcset="{{.}}" sizes="100vw"{{end}} alt="{{$.Alt}}" {{if $.Eager}}loading="eager" fetchpriority="high"{{else}}loading="lazy"{{end}} decoding="async">{{end}}{{end}}
+<div class="kn-hero__body kn-wrap">{{with .Eyebrow}}<p class="kn-hero__eyebrow" {{with $.EyebrowAttr}}{{.}}{{end}}>{{.}}</p>{{end}}
+{{if eq $lv "h2"}}<h2 class="kn-hero__title" {{with .HeadingAttr}}{{.}}{{end}}>{{.Heading}}</h2>{{else}}<h1 class="kn-hero__title" {{with .HeadingAttr}}{{.}}{{end}}>{{.Heading}}</h1>{{end}}
+{{with .Line}}<div class="kn-hero__line" {{with $.LineAttr}}{{.}}{{end}}>{{.}}</div>{{end}}
+{{with .Buttons}}<p class="kn-hero__actions">{{range $i, $b := .}}{{if lt $i 2}}{{with $b.Text}}<a class="hm-btn{{if $i}} kn-btn--ghost{{end}}" href="{{cta $b.URL}}" {{with $b.Attr}}{{.}}{{end}}>{{.}}</a>{{end}}{{end}}{{end}}</p>{{end}}
+</div></div>{{end}}
