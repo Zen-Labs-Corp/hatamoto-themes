@@ -40,3 +40,13 @@
 @media (prefers-reduced-motion: reduce) {
   .kn-band *, .kn-band *::before, .kn-band *::after { transition: none; animation: none; scroll-behavior: auto; }
 }
+
+/* ---- listen buttons ---- */
+.kn-band .kn-listen { list-style: none; margin: 0; padding: 0; max-inline-size: 28rem; border-block-start: 1px solid var(--kn-line); }
+.kn-band .kn-listen > li { border-block-end: 1px solid var(--kn-line); }
+.kn-band .kn-listen .kn-listen__btn { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-block-size: 2.75rem; padding-block: .5rem; color: var(--hm-text); text-decoration: none; font: 500 1rem/1.4 var(--hm-font); }
+.kn-band .kn-listen .kn-listen__btn:hover { color: var(--hm-primary); }
+.kn-band .kn-listen .kn-listen__verb { color: var(--kn-muted); font-size: .8rem; font-variant-caps: all-small-caps; letter-spacing: .1em; }
+.kn-band .kn-listen__more { max-inline-size: 28rem; }
+.kn-band .kn-listen__more > summary { display: flex; align-items: center; min-block-size: 2.75rem; color: var(--kn-muted); font: 500 .9rem/1 var(--hm-font); font-variant-caps: all-small-caps; letter-spacing: .1em; cursor: pointer; }
+.kn-band .kn-listen__more > .kn-listen { border-block-start: 0; }
