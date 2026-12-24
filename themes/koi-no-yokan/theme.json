@@ -1,0 +1,37 @@
+{
+  "name": "koi-no-yokan",
+  "version": "0.1.0",
+  "description": "Image-first theme for photographers and bands: full-bleed hero, justified photo grids, long story pages, light and dark colour modes and a dark private-gallery mode.",
+  "screenshot": "assets/screenshot.png",
+  "csp": {
+    "strictScripts": true
+  },
+  "builder": {
+    "tokens": true,
+    "parts": ["header", "footer", "single", "archive"]
+  },
+  "settings_schema": {
+    "type": "object",
+    "properties": {
+      "color_mode": {
+        "type": "string",
+        "title": "Colour mode",
+        "description": "What a first-time visitor sees. Visitors can still switch with the header toggle.",
+        "enum": ["light", "dark", "auto"],
+        "default": "light"
+      },
+      "density": {
+        "type": "string",
+        "title": "Spacing",
+        "enum": ["comfortable", "compact"],
+        "default": "comfortable"
+      },
+      "show_credit": {
+        "type": "boolean",
+        "title": "Show “Powered by Hatamoto CMS”",
+        "description": "The link to hatamoto.dev after the copyright in the footer. Turn it off to hide it.",
+        "default": true
+      }
+    }
+  }
+}
