@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+- Band pages: release page with cover, listen buttons, tracklist with lyrics and credits and a sign-up block; release archive; video page.
+- Sections: release hero, release grid, listen buttons, video grid, show list, press bio, press photos, press contacts, link list and social row.
+- Players load on click and only for the providers switched on in Settings > Embeds; every release and video also links to the service.
+- Tour lists from the event calendar, with sold out, few left, rescheduled and cancelled states.
+- Plugin styles for members, payment links, share buttons and event details on band pages.
+- Photo pages are unchanged.
+
 ## 0.1.0
 
 First release.

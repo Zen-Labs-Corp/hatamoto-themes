@@ -53,6 +53,23 @@ redefine the plugin's templates. Galleries are dark whatever the site's colour m
 hearts, tabs, previous and next, forms and notices kept readable (AA contrast) and with a
 visible focus ring.
 
+## Band pages
+
+For a band or musician site. Three layouts: `single-release` (cover, listen buttons, tracklist with lyrics and credits, sign-up block), `archive-release` (cover grid) and `single-video`. Ten section types:
+
+- `release_hero`: the newest release (or a chosen one) with cover, listen buttons and pre-save.
+- `release_grid`: cover grid of releases, newest first, optionally one type (album, EP, single).
+- `listen_buttons`: streaming and store links for a release, the first few shown and the rest under "More services".
+- `video_grid`: thumbnail grid of videos, newest first.
+- `show_list`: upcoming or past shows with date, venue, lineup, status chips and a Tickets link.
+- `press_bio`: short bio and a folded long bio and fact sheet.
+- `press_photos`: press photos with credit and a Download link.
+- `press_contacts`: role, name and email.
+- `link_list`: stacked buttons for a links page, with the next show under them.
+- `social_row`: the site's social profiles as a row of links (prints nothing until the core exposes site data to sections).
+
+Set Colour mode to Dark for a band site. Players (audio and video) load on click, and only for the providers switched on in Settings > Embeds; every release and video also has a plain link to the service. Band styles are in one extra stylesheet that loads only on band pages, so photo pages are unchanged; members-only pages and event pages use the plugins' own styles. Tour lists come from the event calendar's events (a recurring event shows its first date). A release with a pre-save link shows it until the release date.
+
 ## Building on it
 
 The shared parts are meant for other site kinds too:
