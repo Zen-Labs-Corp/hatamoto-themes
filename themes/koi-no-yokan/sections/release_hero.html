@@ -1,0 +1,11 @@
+{{define "section-release_hero"}}{{template "kn-band-css"}}{{$c := .Content}}{{/* h2 always: the home layout prints the site-name h1 above the first block (Task 12 dropped) */}}
+{{$slug := $c.release}}{{$it := ""}}{{range (query (dict "schema" "release" "order" "-attr:release_date" "limit" 100)).Items}}{{if and (not $it) $slug (hasSuffix .URL (printf "/%s" $slug))}}{{$it = .}}{{end}}{{end}}
+{{if not $it}}{{range (query (dict "schema" "release" "order" "-attr:release_date" "limit" 1)).Items}}{{$it = .}}{{end}}{{end}}
+{{with $it}}{{$a := .Attrs}}{{$title := .Title}}{{$url := .URL}}{{/* kn-today: interim lower bound of today until core has a today func (plan D2) */}}{{$today := ""}}{{range (list (recent "post" 1) (recent "release" 1) (recent "calendar-event" 1))}}{{range .}}{{$d := formatDate .PublishedAt "2006-01-02"}}{{if gt $d $today}}{{$today = $d}}{{end}}{{end}}{{end}}
+<div class="kn-band kn-relhero kn-wrap">{{with $a.cover}}{{with imgsrc .}}<a class="kn-relhero__cover" href="{{$url}}" tabindex="-1" aria-hidden="true"><img src="{{.}}" alt="" width="640" height="640" loading="eager" decoding="async"></a>{{end}}{{end}}
+<div class="kn-relhero__body">{{with $c.heading}}<p class="kn-relhero__eyebrow" {{hmf "heading"}}>{{.}}</p>{{end}}
+<h2 class="kn-relhero__title"><a href="{{$url}}">{{$title}}</a></h2>
+<p class="kn-meta">{{with $a.release_type}}<span>{{if eq . "ep"}}EP{{else if eq . "single"}}Single{{else}}Album{{end}}</span>{{end}}{{with $a.release_date}}<time datetime="{{.}}">{{formatDate . "2 Jan 2006"}}</time>{{end}}</p>
+{{if $c.showPresave}}{{with $a.presave_url}}{{if gt (printf "%v" $a.release_date) $today}}<p class="kn-rel__presave"><a class="hm-btn" href="{{safeHref .}}" rel="noopener">Pre-save</a> <span>Out {{formatDate $a.release_date "2 January"}}</span></p>{{end}}{{end}}{{end}}
+{{if $c.showListen}}{{template "kn-listen" (dict "Attrs" $a "Title" $title "Services" (list))}}{{end}}
+<p class="kn-relhero__more"><a class="hm-btn" href="{{$url}}">Listen to {{$title}}</a></p></div></div>{{end}}{{end}}

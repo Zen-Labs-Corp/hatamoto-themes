@@ -1,0 +1,14 @@
+{
+  "x-hm-section": {
+    "title": "Release hero",
+    "description": "The newest (or a chosen) release with its cover, listen buttons and a pre-save link before it is out",
+    "example": {"heading": "Latest release", "release": "", "showListen": true, "showPresave": true}
+  },
+  "type": "object",
+  "properties": {
+    "heading": {"type": "string", "title": "Heading", "x-hm-field": "plaintext"},
+    "release": {"type": "string", "title": "Release (slug, empty = newest)", "x-hm-field": "plaintext"},
+    "showListen": {"type": "boolean", "title": "Show listen buttons", "default": true},
+    "showPresave": {"type": "boolean", "title": "Show the pre-save link before release", "default": true}
+  }
+}
