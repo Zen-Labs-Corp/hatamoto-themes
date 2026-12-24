@@ -1,0 +1,4 @@
+{{/* Kazahana courses library: defines for course, lesson and course archive pages, all named kz-crs-*. Styles: assets/courses.css, linked by kz-crs-css (head) only where course markup is. */}}
+{{/* kz-crs-css: dot is the page view. Links courses.css on course and lesson pages and the course archive, and on pages with a members course block, the certificate or an account with courses. Prints nothing anywhere else. */}}
+{{define "kz-crs-css"}}{{$on := false}}{{$s := printf "%v" .SchemaSlug}}{{if or (eq $s "course") (eq $s "lesson")}}{{$on = true}}{{end}}{{range .Blocks}}{{if or (hasPrefix .Type "members_course_") (eq .Type "members_certificate")}}{{$on = true}}{{else if eq .Type "members_account"}}{{with .Content}}{{if or .courses .withdrawals}}{{$on = true}}{{end}}{{end}}{{end}}{{end}}{{if $on}}<link rel="stylesheet" href="/theme/assets/courses.css">
+{{end}}{{end}}

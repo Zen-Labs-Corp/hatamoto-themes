@@ -89,6 +89,10 @@ func main() {
 		"add":       func(a, b any) int { return atoiAny(a) + atoiAny(b) },
 		"sub":       func(a, b any) int { return atoiAny(a) - atoiAny(b) },
 		"split":     func(s, sep any) []string { return strings.Split(fmt.Sprint(s), fmt.Sprint(sep)) },
+		"hasSuffix": func(s, p any) bool { return strings.HasSuffix(fmt.Sprint(s), fmt.Sprint(p)) },
+		"trimSuffix": func(s, suf any) string {
+			return strings.TrimSuffix(fmt.Sprint(s), fmt.Sprint(suf))
+		},
 		"initial": func(s any) string {
 			r := []rune(strings.TrimSpace(fmt.Sprint(s)))
 			if len(r) == 0 {
