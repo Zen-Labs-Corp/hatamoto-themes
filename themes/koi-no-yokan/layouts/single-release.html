@@ -1,0 +1,12 @@
+{{define "content"}}{{$a := .Attrs}}{{$e := .Entity}}{{template "kn-band-css"}}{{/* kn-today: interim lower bound of today until core has a today func (plan D2) */}}{{$today := ""}}{{range (list (recent "post" 1) (recent "release" 1) (recent "calendar-event" 1))}}{{range .}}{{$d := formatDate .PublishedAt "2006-01-02"}}{{if gt $d $today}}{{$today = $d}}{{end}}{{end}}{{end}}
+<article class="kn-band kn-rel kn-wrap">
+<div class="kn-rel__top">{{with $a.cover}}{{with imgsrc .}}<figure class="kn-rel__cover"><img src="{{.}}" alt="{{$e.Title}} cover" width="640" height="640" loading="eager" fetchpriority="high" decoding="async"></figure>{{end}}{{end}}
+<header class="kn-rel__head"><h1 class="kn-rel__title">{{$e.Title}}</h1>
+<p class="kn-meta">{{with $a.release_type}}<span>{{if eq . "ep"}}EP{{else if eq . "single"}}Single{{else}}Album{{end}}</span>{{end}}{{with $a.release_date}}<time datetime="{{.}}">{{formatDate . "2 Jan 2006"}}</time>{{end}}{{with $a.tracks}}<span>{{len .}} track{{if ne (len .) 1}}s{{end}}</span>{{end}}</p>
+{{with $a.presave_url}}{{if gt (printf "%v" $a.release_date) $today}}<p class="kn-rel__presave"><a class="hm-btn" href="{{safeHref .}}" rel="noopener">Pre-save</a> <span>Out {{formatDate $a.release_date "2 January"}}</span></p>{{end}}{{end}}
+{{template "kn-listen" (dict "Attrs" $a "Title" $e.Title "Services" (list))}}
+{{with $a.player_url}}{{$pu := .}}{{if embedAllowed .}}<details class="kn-player kn-player--audio"><summary>Play {{$e.Title}}</summary><iframe src="{{.}}" title="{{$e.Title}} player" loading="lazy" allow="encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe></details>{{end}}{{with safeHref .}}<p class="kn-player__link"><a href="{{.}}" rel="noopener">Listen on {{index (split (trimPrefix (trimPrefix $pu "https://") "http://") "/") 0}}</a></p>{{end}}{{end}}
+{{with $a.buy_url}}<p class="kn-rel__buy"><a class="hm-btn" href="{{safeHref .}}" rel="noopener">{{default "Buy" $a.buy_label}}</a></p>{{end}}
+</header></div>
+{{/* kn-rel bottom */}}
+</article>{{end}}
