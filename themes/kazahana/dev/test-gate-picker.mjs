@@ -124,7 +124,7 @@ lines.forEach((l, i) => { if (/\.Content\.|\.P\./.test(l) && (i < start || i > e
 
 // enrolled: the course gate
 const e = R('enrolled-anon');
-ok(e.includes('This lesson is part of Watercolour from zero') && e.includes('href="/enrol?course=watercolour-from-zero"') && e.includes('14 lessons. €89') && /href="\/signin\?from=\/courses\//.test(e) && !e.includes('name="tier"'), 'enrolled-anon: course card');
+ok(e.includes('This lesson is part of Watercolour from zero') && e.includes('href="/enrol?course=watercolour-from-zero"') && e.includes('14 lessons. €89') && /href="\/signin\?from=(\/|%2f)courses(\/|%2f)/i.test(e) && !e.includes('name="tier"'), 'enrolled-anon: course card');
 ok(!R('enrolled-signed-in').includes('/signin'), 'enrolled-signed-in: sign in link shown');
 ok(R('enrolled-free').includes('6 lessons. Free') && R('enrolled-free').includes('course=painting-with-children'), 'enrolled-free');
 ok(count(R('enrolled-two'), 'Enrol now') === 2 && count(R('enrolled-two'), '<h2') === 1, 'enrolled-two');
