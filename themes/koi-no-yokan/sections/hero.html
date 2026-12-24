@@ -1,0 +1,10 @@
+{{define "section-hero"}}{{$c := .Content}}{{$size := "tall"}}{{if eq .Page.Path "/"}}{{$size = "full"}}{{end}}
+{{$t0 := ""}}{{$u0 := ""}}{{$a0 := ""}}{{$t1 := ""}}{{$u1 := ""}}{{$a1 := ""}}{{if $c.ctas}}{{range $i, $b := $c.ctas}}{{if eq $i 0}}{{$t0 = $b.text}}{{$u0 = $b.url}}{{$a0 = hmf "ctas" 0 "text"}}{{else if eq $i 1}}{{$t1 = $b.text}}{{$u1 = $b.url}}{{$a1 = hmf "ctas" 1 "text"}}{{end}}{{end}}{{else}}{{with $c.primaryCta}}{{$t0 = .}}{{$u0 = $c.ctaUrl}}{{$a0 = hmf "primaryCta"}}{{end}}{{with $c.secondaryCta}}{{$t1 = .}}{{$u1 = $c.secondaryCtaUrl}}{{$a1 = hmf "secondaryCta"}}{{end}}{{end}}
+{{$btns := list}}{{if or $t0 $t1}}{{$btns = list (dict "Text" $t0 "URL" $u0 "Attr" $a0) (dict "Text" $t1 "URL" $u1 "Attr" $a1)}}{{end}}
+{{if $c.heroImage}}{{template "hero-fullbleed" (dict "Image" $c.heroImage "Alt" $c.imageAlt "Eyebrow" $c.eyebrow "EyebrowAttr" (hmf "eyebrow") "Heading" $c.headline "HeadingAttr" (hmf "headline") "Line" $c.subheadline "LineAttr" (hmf "subheadline") "Buttons" $btns "Size" $size "Eager" true)}}
+{{else}}<div class="kn-wrap kn-pagehead">
+{{with $c.eyebrow}}<p class="kn-pagehead__eyebrow" {{hmf "eyebrow"}}>{{.}}</p>{{end}}
+<h1 class="kn-pagehead__title" {{hmf "headline"}}>{{$c.headline}}</h1>
+{{with $c.subheadline}}<div class="kn-pagehead__line" {{hmf "subheadline"}} data-hm-kind="richtext">{{.}}</div>{{end}}
+{{with $btns}}<p class="kn-pagehead__actions">{{range $i, $b := .}}{{with $b.Text}}<a class="hm-btn{{if $i}} kn-btn--ghost{{end}}" href="{{cta $b.URL}}" {{$b.Attr}}>{{.}}</a>{{end}}{{end}}</p>{{end}}
+</div>{{end}}{{end}}

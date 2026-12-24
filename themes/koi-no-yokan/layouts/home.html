@@ -1,0 +1,4 @@
+{{define "content"}}{{$first := ""}}{{with .Blocks}}{{$first = (index . 0).Type}}{{end}}
+{{if ne $first "hero"}}{{template "hero-fullbleed" (dict "Heading" .Site.Name "Line" .Site.Tagline "Size" "tall" "Eager" true)}}{{end}}
+{{if .Blocks}}{{range .Blocks}}{{template "section" .}}
+{{end}}{{else}}{{template "page-body" .}}{{end}}{{end}}

@@ -1,0 +1,161 @@
+{
+  "owner": {
+    "email": "owner@example.com",
+    "name": "Sample Owner",
+    "password": "theme-dev-password",
+    "photo": ""
+  },
+  "site": {
+    "name": "Example Studio",
+    "tagline": "Photographs of places and people",
+    "colour": "#2b2b2b"
+  },
+  "business": {
+    "name": "Example Studio",
+    "type": "ProfessionalService",
+    "email": "hello@example.com"
+  },
+  "media": [],
+  "schemas": [
+    {
+      "slug": "series",
+      "name": "Series",
+      "like": "post",
+      "settings": {
+        "url_pattern": "/series/{slug}",
+        "archive_path": "/series"
+      }
+    }
+  ],
+  "pages": [
+    {
+      "home": true,
+      "name": "Home",
+      "sections": [
+        {
+          "id": "hero",
+          "type": "hero",
+          "content": {
+            "headline": "Places and the people in them",
+            "subheadline": "<p>An invented studio used to try the shared grid on lists that are not projects.</p>",
+            "eyebrow": "Series and journal",
+            "heroImage": "{{media:maya-alex-01.jpg}}",
+            "imageAlt": "A couple walking along a field path",
+            "primaryCta": "See the series",
+            "ctaUrl": "/series"
+          }
+        }
+      ]
+    }
+  ],
+  "posts": [
+    {
+      "name": "Choosing a lens for rooms",
+      "days_ago": 4,
+      "category": "Journal",
+      "category_slug": "journal",
+      "excerpt": "A short note on wide glass.",
+      "featured_image": "{{media:priya-jon-01.jpg}}",
+      "content": "<p>A short note on wide glass.</p>"
+    },
+    {
+      "name": "Printing on matt paper",
+      "days_ago": 9,
+      "category": "Journal",
+      "category_slug": "journal",
+      "excerpt": "Why we prefer a quiet surface.",
+      "featured_image": "{{media:rowan-portraits-01.jpg}}",
+      "content": "<p>Why we prefer a quiet surface.</p>"
+    },
+    {
+      "name": "A day on location",
+      "days_ago": 15,
+      "category": "Journal",
+      "category_slug": "journal",
+      "excerpt": "Packing light for a long walk.",
+      "featured_image": "{{media:grace-family-03.jpg}}",
+      "content": "<p>Packing light for a long walk.</p>"
+    }
+  ],
+  "entries": {
+    "series": [
+      {
+        "name": "Harbour mornings",
+        "slug": "harbour-mornings",
+        "days_ago": 1,
+        "excerpt": "Early light along an invented quay.",
+        "featured_image": "{{media:ellie-sam-01.jpg}}",
+        "content": "<p>Early light along an invented quay.</p>"
+      },
+      {
+        "name": "Market days",
+        "slug": "market-days",
+        "days_ago": 4,
+        "excerpt": "Stalls, awnings and weighing scales.",
+        "featured_image": "{{media:maya-alex-02.jpg}}",
+        "content": "<p>Stalls, awnings and weighing scales.</p>"
+      },
+      {
+        "name": "Hill farms",
+        "slug": "hill-farms",
+        "days_ago": 7,
+        "excerpt": "Slow work on high ground.",
+        "featured_image": "{{media:priya-jon-03.jpg}}",
+        "content": "<p>Slow work on high ground.</p>"
+      },
+      {
+        "name": "Winter rooms",
+        "slug": "winter-rooms",
+        "days_ago": 10,
+        "excerpt": "Quiet interiors with the heating on.",
+        "featured_image": "{{media:grace-family-02.jpg}}",
+        "content": "<p>Quiet interiors with the heating on.</p>"
+      },
+      {
+        "name": "Night buses",
+        "slug": "night-buses",
+        "days_ago": 13,
+        "excerpt": "The last route home.",
+        "featured_image": "{{media:rowan-portraits-04.jpg}}",
+        "content": "<p>The last route home.</p>"
+      }
+    ]
+  },
+  "categories": [
+    {
+      "slug": "journal",
+      "name": "Journal"
+    }
+  ],
+  "menus": {
+    "header": [
+      {
+        "label": "Series archive",
+        "archive": "series"
+      },
+      {
+        "label": "Journal archive",
+        "archive": "post"
+      }
+    ]
+  },
+  "screenshot": "/",
+  "shots": [
+    {
+      "name": "home",
+      "path": "/"
+    },
+    {
+      "name": "series",
+      "path": "/series"
+    },
+    {
+      "name": "blog",
+      "path": "/blog"
+    },
+    {
+      "name": "series-entry",
+      "path": "/series/harbour-mornings"
+    }
+  ]
+}
