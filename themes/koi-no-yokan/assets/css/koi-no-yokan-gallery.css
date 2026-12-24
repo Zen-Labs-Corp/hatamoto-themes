@@ -1,0 +1,76 @@
+/* Gallery mode: the client-gallery plugin's sections, always dark. The gallery keeps
+   its own colours (so the owner's --hm-bg never leaks in) and is styled by classes
+   only. The plugin's stylesheet loads after the bundle, so every rule here carries
+   one class more than the plugin's selector. */
+.kn-body .cg[data-cg-mode="dark"] {
+  --cg-bg: #121110; --cg-ink: #f1eee9; --cg-muted: #a39e96; --cg-line: #6e6a63; --cg-surface: #1b1a18; --cg-accent: #d9a07a;
+  --cg-row-h: 12rem;
+  background: var(--cg-bg); color: var(--cg-ink); font-family: var(--hm-font);
+  max-width: none; margin: 0; padding-block: clamp(1rem, 4vw, 3rem);
+  padding-inline: max(clamp(1rem, 4vw, 3rem), (100% - var(--kn-wrap)) / 2);
+}
+.kn-body:has(.cg[data-cg-mode="dark"]) main { background: #121110; }
+.kn-body .cg h1 { font: 300 var(--kn-step-4)/1.1 var(--hm-font-heading); letter-spacing: -.02em; margin: 0 0 .75rem; }
+.kn-body .cg a { color: var(--cg-ink); text-underline-offset: .2em; }
+.kn-body .cg[data-cg-mode="dark"] :focus-visible { outline: 3px solid var(--cg-accent); outline-offset: 3px; }
+.kn-body .cg .cg-meta, .kn-body .cg .cg-note-text, .kn-body .cg .cg-hint, .kn-body .cg .cg-photo figcaption { color: var(--cg-muted); opacity: 1; }
+.kn-body .cg .cg-meta { font: 500 .85rem/1.4 var(--hm-font); font-variant-caps: all-small-caps; letter-spacing: .1em; }
+
+/* notices stay visible and plain */
+.kn-body .cg .cg-error { border: 1px solid #ff8a80; background: #2a1715; color: var(--cg-ink); border-radius: var(--hm-radius-sm); }
+.kn-body .cg .cg-status { padding-inline-start: .75rem; border-inline-start: 3px solid var(--cg-accent); color: var(--cg-ink); }
+.kn-body .cg .cg-closed { color: var(--cg-ink); font: 300 var(--kn-step-2)/1.3 var(--hm-font-heading); }
+
+/* forms: door, find, send, note, download */
+.kn-body .cg .cg-door, .kn-body .cg .cg-find { max-inline-size: 24rem; }
+.kn-body .cg label { color: var(--cg-ink); }
+.kn-body .cg[data-cg-mode] input:is([type="text"], [type="email"], [type="password"]) { min-block-size: 44px; border: 1px solid var(--cg-line); border-radius: var(--hm-radius-sm); background: var(--cg-surface); color: var(--cg-ink); }
+.kn-body .cg :is(.cg-door, .cg-find, .cg-note, .cg-send-form, .cg-download, .cg-picks) button:not(.cg-heart) {
+  min-block-size: 44px; padding: .6rem 1.4rem; border: 1px solid var(--cg-accent); border-radius: var(--hm-radius-sm);
+  background: var(--cg-accent); color: #121110; font: 500 .85rem/1 var(--hm-font); font-variant-caps: all-small-caps; letter-spacing: .1em; cursor: pointer;
+}
+.kn-body .cg .cg-picks button:disabled { opacity: 1; background: transparent; color: var(--cg-muted); border-color: var(--cg-line); cursor: not-allowed; }
+.kn-body .cg .cg-download fieldset { border-color: var(--cg-line); }
+.kn-body .cg .cg-download legend { padding-inline: .35rem; color: var(--cg-muted); }
+.kn-body .cg .cg-download input[type="radio"] { accent-color: var(--cg-accent); inline-size: 1.1rem; block-size: 1.1rem; margin-inline-end: .5rem; }
+.kn-body .cg .cg-download { margin-inline: 0; }
+
+/* cover, message, tabs */
+.kn-body .cg .cg-cover { max-block-size: 70svh; margin-block: 1.5rem; }
+.kn-body .cg .cg-message { max-inline-size: 40rem; margin-inline: 0; color: var(--cg-ink); font: 300 var(--kn-step-1)/1.5 var(--hm-font-heading); }
+.kn-body .cg .cg-tabs { gap: 1.5rem; padding: 0; border-bottom: 1px solid var(--cg-line); }
+.kn-body .cg .cg-tab { display: inline-flex; align-items: center; min-block-size: 44px; padding: 0 .1rem; border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: none; color: var(--cg-muted); text-decoration: none; font: 500 .85rem/1 var(--hm-font); font-variant-caps: all-small-caps; letter-spacing: .1em; }
+.kn-body .cg .cg-tab:hover { color: var(--cg-ink); }
+.kn-body .cg .cg-tab[aria-current="page"] { background: none; border-color: transparent; border-bottom-color: var(--cg-accent); color: var(--cg-ink); }
+
+/* tiles: justified-like rows */
+.kn-body .cg .cg-grid { display: flex; flex-wrap: wrap; gap: .4rem; }
+.kn-body .cg .cg-grid::after { content: ""; flex-grow: 999; }
+.kn-body .cg .cg-grid li { --r: 1; flex: var(--r) 1 calc(var(--r) * var(--cg-row-h)); aspect-ratio: var(--r); min-inline-size: 0; max-inline-size: 28rem; }
+.kn-body .cg .cg-grid li:nth-child(4n + 2) { --r: 1.333; }
+.kn-body .cg .cg-grid li:nth-child(7n + 4) { --r: .8; }
+.kn-body .cg .cg-tile { inline-size: 100%; block-size: 100%; background: var(--cg-surface); }
+.kn-body .cg .cg-tile img { object-fit: cover; }
+@media (max-width: 40rem) { .kn-body .cg[data-cg-mode="dark"] { --cg-row-h: 7rem; } .kn-body .cg .cg-grid { gap: .3rem; } }
+.kn-body .cg .cg-more { margin-block: 1.5rem; border: 1px solid var(--cg-line); border-radius: var(--hm-radius-sm); color: var(--cg-ink); font: 500 .85rem/1 var(--hm-font); font-variant-caps: all-small-caps; letter-spacing: .1em; }
+
+/* hearts: an opaque chip, so it reads on any photo */
+.kn-body .cg .cg-heart { min-inline-size: 44px; min-block-size: 44px; border: 1px solid var(--cg-line); border-radius: var(--hm-radius-sm); background: var(--cg-surface); color: var(--cg-ink); font: 500 .8rem/1 var(--hm-font); }
+.kn-body .cg .cg-heart:not(:disabled) { justify-content: center; font-size: 0; gap: 0; } /* icon only; the label stays for screen readers */
+.kn-body .cg .cg-heart[aria-pressed="true"] { background: var(--cg-accent); border-color: var(--cg-accent); color: #121110; }
+.kn-body .cg .cg-heart[aria-pressed="true"]::before { color: #121110; }
+.kn-body .cg .cg-heart:disabled { opacity: 1; color: var(--cg-muted); border-style: dashed; }
+.kn-body .cg .cg-faved { background: var(--cg-accent); color: #121110; }
+.kn-body .cg .cg-photo ~ .cg-heart-form { position: static; display: flex; justify-content: center; margin: .5rem 0; }
+
+/* single photo and previous / next */
+.kn-body .cg .cg-photo img { max-block-size: 80svh; margin-inline: auto; }
+.kn-body .cg .cg-nav a { display: inline-flex; align-items: center; min-block-size: 44px; min-inline-size: 44px; padding: .5rem .75rem; }
+.kn-body .cg .cg-nav span { color: var(--cg-muted); }
+.kn-body .cg .cg-note-read { color: var(--cg-muted); text-align: center; }
+.kn-body .cg .cg-note { justify-content: center; }
+
+/* picks bar and links */
+.kn-body .cg .cg-picks-bar { margin-block: 1rem; }
+.kn-body .cg .cg-count { border: 1px solid var(--cg-line); border-radius: 999px; color: var(--cg-ink); text-decoration: none; }
+.kn-body .cg .cg-send, .kn-body .cg .cg-favs, .kn-body .cg .cg-back, .kn-body .cg .cg-download-link { display: inline-flex; align-items: center; min-block-size: 44px; padding-block: 0; color: var(--cg-accent); }

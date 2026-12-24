@@ -48,3 +48,25 @@ kill <PID> <PID>
 ```
 
 Without the third argument only the dark-with-JavaScript and light passes run.
+
+## Gallery mode (`gallery-fixture.html`, `shoot-gallery.mjs`)
+
+The client-gallery plugin prints its own markup, always inside
+`<div class="cg" data-cg-mode="dark">`. The theme styles it by class only
+(`assets/css/koi-no-yokan-gallery.css`) and defines no `section-client_gallery_*`
+template. `gallery-fixture.html` holds one template per state (door with an
+error, find with its status, grid with hearts pressed, open and at the limit,
+download form, single photo, favourites, send form, closed gallery) plus the
+plugin's stylesheet, copied from the plugin. Re-copy it when the plugin changes.
+
+`shoot-gallery.mjs` puts each state into the `/galleries` page, in light and
+dark site mode at 1440 and 390 wide, and fails when the gallery is not dark,
+text is under AA contrast, the page overflows sideways, a Tab pass misses a
+control or lands on one without a focus ring, or an error, status or closed
+notice is hidden.
+
+```sh
+scripts/dev-site.sh photo themes/koi-no-yokan --serve &    # note the PID and the printed base
+node themes/koi-no-yokan/dev/shoot-gallery.mjs <base> build/shots/koi-no-yokan-gallery
+kill <PID>
+```
