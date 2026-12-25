@@ -4,7 +4,8 @@
     {{with $c.heading}}<h2 class="om-cards__heading" {{hmf "heading"}}>{{.}}</h2>{{end}}
     {{with $c.intro}}<p class="om-cards__intro" {{hmf "intro"}}>{{.}}</p>{{end}}
   </header>
-  {{end}}<div class="om-grid">{{range $r.Items}}{{template "om-card" (dict "Item" . "H" 3)}}
-{{end}}</div>
+  {{end}}{{if eq (default "post" $c.schema) "object"}}<div class="om-labels">{{range $r.Items}}{{template "om-label" (dict "Item" . "H" 3 "V" $)}}
+{{end}}</div>{{else}}<div class="om-grid">{{range $r.Items}}{{template "om-card" (dict "Item" . "H" 3)}}
+{{end}}</div>{{end}}
   {{with $c.link_url}}{{$u := .}}{{with $c.link_label}}<p class="om-cards__more"><a class="om-btn" href="{{cta $u}}" {{hmf "link_label"}}>{{.}}</a></p>{{end}}{{end}}
 </div>{{end}}{{end}}
