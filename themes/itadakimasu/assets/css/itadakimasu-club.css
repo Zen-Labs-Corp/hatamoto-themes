@@ -1,0 +1,118 @@
+/* Itadakimasu: the members plugin's sections (sign-in, welcome, account, signup, pricing), styled
+   here. The plugin prints an inline <style> after this sheet, with one- and two-class selectors
+   on .hm-mb and .hm-pricing; the selectors below carry two or three classes (the section's own
+   class first) and win without !important. Members pages render in <main> with no wrapper, so
+   the section gets its own side padding. Interval and tier choices are radios: the checked one
+   is always marked by more than colour (a heavier border, a filled dot, a filled segment). */
+[class*="hm-section--members_"] { box-sizing: border-box; max-inline-size: var(--hm-container); margin-inline: auto; padding-inline: var(--ita-pad); }
+:is(.hm-section--members_signin, .hm-section--members_welcome, .hm-section--members_account) .hm-mb { max-inline-size: 30rem; margin-inline: auto; padding: 32px; border: 1px solid var(--ita-rule); border-radius: var(--hm-radius-lg); background: var(--hm-bg); color: var(--hm-text); font: 400 18px/1.6 var(--hm-font); }
+.hm-section--members_welcome .hm-mb { max-inline-size: 36rem; }
+[class*="hm-section--members_"] .hm-mb :is(h2, h3) { color: var(--hm-text); font-family: var(--hm-font-heading); font-weight: 500; letter-spacing: -.005em; line-height: 32px; }
+[class*="hm-section--members_"] .hm-mb h2 { margin: 0 0 8px; font-size: 26px; }
+[class*="hm-section--members_"] .hm-mb h3 { margin: 24px 0 8px; font-size: 20px; line-height: 28px; letter-spacing: 0; }
+[class*="hm-section--members_"] .hm-mb p { margin-block: 0 16px; color: var(--hm-muted); }
+[class*="hm-section--members_"] .hm-mb label { display: block; margin: 16px 0 0; font: 500 16px/1.4 var(--hm-font); }
+[class*="hm-section--members_"] .hm-mb input[type="email"] { display: block; box-sizing: border-box; inline-size: 100%; max-inline-size: none; min-block-size: 40px; margin-block-start: 4px; padding: 0 12px; border: 1px solid var(--ita-field); border-radius: var(--hm-radius-sm); background: var(--hm-bg); color: var(--hm-text); font: 400 16px/1.3 var(--hm-font); }
+[class*="hm-section--members_"] .hm-mb button { min-block-size: 40px; padding: 0 16px; border: 1px solid var(--hm-primary); border-radius: var(--hm-radius-sm); background: var(--hm-primary); color: var(--ita-on-accent); font: 500 16px/1 var(--hm-font); cursor: pointer; }
+[class*="hm-section--members_"] .hm-mb button:hover { border-color: var(--hm-primary); opacity: .88; }
+[class*="hm-section--members_"] .hm-mb a { color: var(--hm-text); text-decoration-color: var(--ita-field); text-underline-offset: 4px; }
+/* the plugin dims small print to .75, which fails AA */
+[class*="hm-section--members_"] .hm-mb small { color: var(--hm-muted); font: 400 14px/20px var(--hm-font); opacity: 1; }
+/* flash messages: washed, with an ink edge */
+[class*="hm-section--members_"] .hm-mb-flash { margin-block-end: 24px; padding: 12px 16px; border: 1px solid var(--ita-rule); border-inline-start: 2px solid var(--hm-text); border-radius: var(--hm-radius-sm); background: var(--hm-surface); color: var(--hm-text); font: 500 16px/1.45 var(--hm-font); }
+
+[class*="hm-section--members_"] .hm-mb form > p:has(> button) { margin-block-start: 16px; }
+
+/* welcome and account: the list checkboxes are switches (the native input stays focusable) */
+:is(.hm-section--members_welcome, .hm-section--members_account) .hm-mb form label { display: flex; align-items: center; gap: 12px; min-block-size: 44px; margin: 0; color: var(--hm-text); font-weight: 500; cursor: pointer; }
+:is(.hm-section--members_welcome, .hm-section--members_account) .hm-mb input[type="checkbox"] { appearance: none; position: relative; flex: none; box-sizing: border-box; inline-size: 44px; block-size: 26px; margin: 0; border: 1px solid var(--ita-field); border-radius: 99px; background: var(--ita-field); cursor: pointer; transition: background-color .15s; }
+:is(.hm-section--members_welcome, .hm-section--members_account) .hm-mb input[type="checkbox"]::before { content: ""; position: absolute; inset-block-start: 2px; inset-inline-start: 2px; inline-size: 20px; block-size: 20px; border-radius: 50%; background: var(--hm-bg); box-shadow: 0 0 0 1px var(--ita-field); transition: inset-inline-start .15s; }
+:is(.hm-section--members_welcome, .hm-section--members_account) .hm-mb input[type="checkbox"]:checked { border-color: var(--hm-text); background: var(--hm-text); }
+:is(.hm-section--members_welcome, .hm-section--members_account) .hm-mb input[type="checkbox"]:checked::before { inset-inline-start: 20px; box-shadow: none; }
+
+/* account: the plan as a definition-like block, quiet secondary buttons */
+.hm-section--members_account .hm-mb h2 + p:has(> strong:only-child) { display: flex; align-items: baseline; gap: 12px; margin-block-end: 0; padding: 12px 16px; border: 1px solid var(--ita-rule); border-radius: var(--hm-radius-md); background: var(--hm-surface); }
+.hm-section--members_account .hm-mb h2 + p:has(> strong:only-child)::before { content: "Plan"; color: var(--hm-muted); font: 400 14px/1 var(--hm-font); }
+.hm-section--members_account .hm-mb strong { color: var(--hm-text); font-weight: 500; }
+.hm-section--members_account .hm-mb ul { padding: 0; list-style: none; border-block-start: 1px solid var(--ita-rule); }
+.hm-section--members_account .hm-mb li { padding-block: 8px; border-block-end: 1px solid var(--ita-rule); }
+.hm-section--members_account .hm-mb li a { font: 500 18px/1.3 var(--hm-font); text-decoration: none; }
+.hm-section--members_account .hm-mb li button, .hm-section--members_account .hm-mb form:last-child button { background: none; border-color: var(--ita-field); color: var(--hm-text); }
+.hm-section--members_account .hm-mb li button:hover, .hm-section--members_account .hm-mb form:last-child button:hover { border-color: var(--ita-field); background: none; opacity: 1; }
+
+/* signup block: the inline subscribe line of the front page, one row, hairlines instead of a band.
+   The label's text node is hidden by size; it stays the field's accessible name. */
+.hm-section--members_signup .hm-mb { max-inline-size: var(--ita-max); margin: 0 auto; padding: 32px 0; border-block: 1px solid var(--ita-rule); border-radius: 0; background: none; color: var(--hm-text); }
+.hm-section--members_signup .hm-mb h2 { font-size: 26px; }
+.hm-section--members_signup .hm-mb form { display: flex; flex-wrap: wrap; gap: 8px; align-items: stretch; max-inline-size: 36rem; margin: 0; }
+.hm-section--members_signup .hm-mb form label { flex: 1 1 14rem; margin: 0; font-size: 0; line-height: 0; }
+.hm-section--members_signup .hm-mb form input[type="email"] { margin: 0; }
+.hm-section--members_signup .hm-mb form p { flex: none; margin: 0; }
+.hm-section--members_signup .hm-mb form button { block-size: 100%; }
+@media (max-width: 479px) {
+  .hm-section--members_signup .hm-mb form { flex-direction: column; }
+  .hm-section--members_signup .hm-mb form label { flex: none; }
+  .hm-section--members_signup .hm-mb form p, .hm-section--members_signup .hm-mb form button { inline-size: 100%; }
+}
+
+/* pricing: a plan panel. The interval is a segmented control, the tiers are rows, the benefits
+   open under the chosen tier, the submit is one accent bar (sticky on phones). */
+.hm-section--members_pricing { max-inline-size: 34rem; }
+.hm-section--members_pricing .hm-pricing { max-inline-size: none; margin: 0; padding: 32px; border: 1px solid var(--ita-rule); border-radius: var(--hm-radius-lg); background: var(--hm-bg); color: var(--hm-text); font: 400 18px/1.6 var(--hm-font); }
+.hm-section--members_pricing .hm-pricing h2 { margin: 0 0 16px; }
+.hm-section--members_pricing .hm-pricing .hm-fs { position: relative; }
+.hm-section--members_pricing .hm-pricing .hm-fs > input[type="radio"] { position: absolute; inline-size: 1px; block-size: 1px; margin: 0; opacity: 0; }
+.hm-section--members_pricing .hm-pricing label.hm-int { display: inline-flex; align-items: center; box-sizing: border-box; min-block-size: 36px; margin: 0; padding: 0 14px; border: 1px solid var(--ita-field); background: var(--hm-bg); color: var(--hm-text); font: 500 14px/1 var(--hm-font); cursor: pointer; }
+.hm-section--members_pricing .hm-pricing label.hm-int:first-of-type { border-start-start-radius: var(--hm-radius-sm); border-end-start-radius: var(--hm-radius-sm); }
+.hm-section--members_pricing .hm-pricing label.hm-int + input + label.hm-int { margin-inline-start: -1px; border-start-end-radius: var(--hm-radius-sm); border-end-end-radius: var(--hm-radius-sm); }
+.hm-section--members_pricing .hm-pricing input:checked + label.hm-int { background: var(--hm-text); color: var(--hm-bg); }
+.hm-section--members_pricing .hm-pricing input:focus-visible + label.hm-int { position: relative; outline: 2px solid var(--hm-focus); outline-offset: 2px; }
+.hm-section--members_pricing .hm-pricing .hm-tiers { display: block; margin: 20px 0 16px; }
+.hm-section--members_pricing .hm-pricing .hm-tier { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 12px; flex: none; box-sizing: border-box; margin: 0 0 12px; padding: 16px; border: 1px solid var(--ita-field); border-radius: var(--hm-radius-md); background: var(--hm-bg); cursor: pointer; }
+.hm-section--members_pricing .hm-pricing div.hm-tier { cursor: default; }
+.hm-section--members_pricing .hm-pricing .hm-tier > * { grid-column: 2; min-inline-size: 0; }
+.hm-section--members_pricing .hm-pricing .hm-tier > input { grid-column: 1; grid-row: 1; }
+.hm-section--members_pricing .hm-pricing .hm-tier:has(input:checked) { padding: 15px; border: 2px solid var(--hm-text); }
+.hm-section--members_pricing .hm-pricing .hm-tier p { margin: 4px 0 0; }
+.hm-section--members_pricing .hm-pricing .hm-tier strong { font: 500 16px/20px var(--hm-font); }
+.hm-section--members_pricing .hm-pricing .hm-tier input[type="radio"] { appearance: none; box-sizing: border-box; inline-size: 16px; block-size: 16px; margin: 0; border: 1px solid var(--ita-field); border-radius: 50%; background: var(--hm-bg); cursor: pointer; }
+.hm-section--members_pricing .hm-pricing .hm-tier input[type="radio"]:checked { border: 5px solid var(--hm-text); }
+
+/* members 0.2: price per 3 months (display is the plugin's: .hm-q is shown by its interval switch) */
+.hm-section--members_pricing .hm-pricing .hm-q { font-variant-numeric: lining-nums tabular-nums; }
+.hm-section--members_pricing .hm-pricing .hm-tier :is(.hm-m, .hm-q, .hm-y) { font: 400 22px/1.2 var(--hm-font-heading); font-variant-numeric: lining-nums tabular-nums; }
+.hm-section--members_pricing .hm-pricing .hm-tier ul { margin: 8px 0 0; padding-inline-start: 1.1rem; color: var(--hm-muted); }
+
+/* delivery choice: two radio cards side by side from 480px, stacked at 390 */
+.hm-section--members_pricing .hm-pricing .hm-fs.hm-fulfil { display: grid; gap: 10px; margin: 20px 0 0; padding: 0; border: 0; }
+.hm-section--members_pricing .hm-pricing .hm-fulfil legend { margin-block-end: 8px; padding: 0; font: 500 14px/1.3 var(--hm-font); letter-spacing: .09em; text-transform: uppercase; color: var(--hm-muted); }
+.hm-section--members_pricing .hm-pricing .hm-fulfil label:not(.hm-confirm) { display: flex; align-items: flex-start; gap: 10px; box-sizing: border-box; min-block-size: 44px; margin: 0; padding: 12px 14px; border: 1px solid var(--ita-field); border-radius: var(--hm-radius-md); background: var(--hm-bg); cursor: pointer; }
+.hm-section--members_pricing .hm-pricing .hm-fulfil label:not(.hm-confirm):has(input:checked) { padding: 11px 13px; border: 2px solid var(--hm-text); }
+.hm-section--members_pricing .hm-pricing .hm-fulfil label:has(:focus-visible) { outline: 2px solid var(--hm-focus); outline-offset: 2px; }
+.hm-section--members_pricing .hm-pricing .hm-fulfil input[type="radio"] { flex: none; inline-size: 18px; block-size: 18px; margin: 3px 0 0; accent-color: var(--hm-text); }
+@media (min-width: 480px) {
+  .hm-section--members_pricing .hm-pricing .hm-fs.hm-fulfil { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hm-section--members_pricing .hm-pricing .hm-fulfil legend, .hm-section--members_pricing .hm-pricing .hm-fulfil .hm-confirm { grid-column: 1 / -1; }
+}
+
+/* age statement: a tick with a 44px target */
+.hm-section--members_pricing .hm-pricing .hm-confirm { display: flex; align-items: center; gap: 12px; min-block-size: 44px; margin: 0; cursor: pointer; }
+.hm-section--members_pricing .hm-pricing .hm-confirm input[type="checkbox"] { flex: none; inline-size: 24px; block-size: 24px; margin: 0; accent-color: var(--hm-text); }
+.hm-section--members_pricing .hm-pricing .hm-confirm:has(:focus-visible) { outline: 2px solid var(--hm-focus); outline-offset: 2px; }
+.hm-section--members_pricing .hm-pricing button { min-block-size: 48px; padding: 0 24px; border: 1px solid var(--hm-primary); border-radius: var(--hm-radius-sm); background: var(--hm-primary); color: var(--ita-on-accent); font: 500 18px/1 var(--hm-font); cursor: pointer; }
+.hm-section--members_pricing .hm-pricing button:focus-visible, .hm-section--members_pricing .hm-pricing a:focus-visible { outline: 2px solid var(--hm-focus); outline-offset: 2px; }
+.hm-section--members_pricing .hm-pricing input[type="email"] { display: block; box-sizing: border-box; inline-size: 100%; max-inline-size: none; min-block-size: 44px; margin-block-start: 4px; padding: 0 12px; border: 1px solid var(--ita-field); border-radius: var(--hm-radius-sm); background: var(--hm-bg); color: var(--hm-text); font: inherit; }
+.hm-section--members_pricing .hm-pricing small { color: var(--hm-muted); opacity: 1; }
+
+/* account perks: the code sits in a dashed box and can be selected */
+.hm-section--members_account .hm-mb .hm-perks { margin-block: 24px 16px; padding: 16px 18px; border: 1px solid var(--ita-rule); background: var(--hm-surface); }
+.hm-section--members_account .hm-mb .hm-perks h3 { margin-block-start: 0; }
+.hm-section--members_account .hm-mb .hm-perks p:last-child { margin-block-end: 0; }
+.hm-section--members_account .hm-mb .hm-perks__code { display: inline-block; padding: 4px 10px; border: 1px dashed var(--hm-text); font: 600 18px/1.3 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; letter-spacing: .06em; user-select: all; overflow-wrap: anywhere; }
+.hm-section--members_account .hm-mb :is(a, button, input):focus-visible, :is(.hm-section--members_signin, .hm-section--members_welcome, .hm-section--members_signup) .hm-mb :is(a, button, input):focus-visible { outline: 2px solid var(--hm-focus); outline-offset: 2px; }
+
+@media (forced-colors: active) {
+  [class*="hm-section--members_"] .hm-mb { border-color: CanvasText; }
+  .hm-section--members_pricing .hm-pricing input:checked + label.hm-int { outline: 3px solid Highlight; outline-offset: -3px; }
+  .hm-section--members_pricing .hm-pricing input:focus-visible + label.hm-int { outline: 3px solid CanvasText; outline-offset: 2px; }
+}

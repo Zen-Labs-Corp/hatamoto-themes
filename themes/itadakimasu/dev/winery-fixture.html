@@ -1,5 +1,5 @@
-<!-- Dev only, never packaged. The structure of the cart plugin's sections as the
-     first-party goldens print them, each wrapped the way the engine wraps a page
+<!-- Dev only, never packaged. The structure of the cart and members plugins' sections as the
+     first-party goldens and templates print them, each wrapped the way the engine wraps a page
      block, text invented. The payment link points at /checkout so nothing here
      leaves the site. Re-copy when the plugin changes. shoot-winery.mjs swaps one
      template into a seed page. -->
@@ -152,4 +152,146 @@
 <section class="hm-section hm-section--cart_notice">
 <p class="cart cart-notice">Added to your cart.</p>
 </section>
+</template>
+
+<template id="members_pricing">
+<section class="hm-section hm-section--members_pricing"><div class="hm-mb hm-pricing">
+<style>
+.hm-pricing{max-width:44rem;margin:0 auto;padding:2rem 1rem;line-height:1.5}
+.hm-pricing h2{margin:0 0 1rem}
+.hm-pricing .hm-fs{border:0;padding:0;margin:0;min-width:0}
+.hm-pricing .hm-vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.hm-pricing .hm-tiers{display:flex;flex-wrap:wrap;gap:1rem;margin:1rem 0}
+.hm-pricing .hm-tier{display:block;flex:1 1 11rem;padding:1rem;border:1px solid currentColor;border-radius:.5rem}
+.hm-pricing .hm-tier ul{margin:.5rem 0 0;padding-left:1.1rem}
+.hm-pricing .hm-y{display:none}
+.hm-pricing #hm-int-y:checked ~ .hm-tiers .hm-m{display:none}
+.hm-pricing #hm-int-y:checked ~ .hm-tiers .hm-y{display:inline}
+.hm-pricing label.hm-int{display:inline-block;margin-right:1rem}
+.hm-pricing input[type=email]{display:block;width:100%;max-width:26rem;padding:.5rem;margin-top:.25rem;font:inherit}
+.hm-pricing button{display:inline-block;padding:.55rem 1.1rem;border:1px solid currentColor;border-radius:.4rem;background:transparent;color:inherit;font:inherit;cursor:pointer}
+.hm-pricing small{opacity:.75}
+</style>
+<style>
+.hm-pricing .hm-q{display:none}
+.hm-pricing #hm-int-q:checked ~ .hm-tiers .hm-m{display:none}
+.hm-pricing #hm-int-q:checked ~ .hm-tiers .hm-y{display:none}
+.hm-pricing #hm-int-q:checked ~ .hm-tiers .hm-q{display:inline}
+.hm-pricing .hm-fulfil{margin:1rem 0}
+.hm-pricing .hm-fulfil label{display:block;margin:.25rem 0}
+</style>
+<style>
+@supports selector(:has(a)){
+.hm-pricing form:not(:has(.hm-tiers label.hm-tier:nth-of-type(1) input:checked)) .hm-fulfil[data-n="0"]{display:none}
+.hm-pricing form:not(:has(.hm-tiers label.hm-tier:nth-of-type(2) input:checked)) .hm-fulfil[data-n="1"]{display:none}
+.hm-pricing form:not(:has(.hm-tiers label.hm-tier:nth-of-type(3) input:checked)) .hm-fulfil[data-n="2"]{display:none}
+}
+</style>
+<h2>Choose a plan</h2>
+<form method="post" action="/checkout"><fieldset class="hm-fs"><legend class="hm-vh">Billing</legend><input type="radio" name="interval" value="quarter" id="hm-int-q" checked><label class="hm-int" for="hm-int-q">Every 3 months</label><input type="radio" name="interval" value="year" id="hm-int-y"><label class="hm-int" for="hm-int-y">Yearly</label>
+<fieldset class="hm-fs hm-tiers"><legend class="hm-vh">Plan</legend>
+<label class="hm-tier"><input type="radio" name="tier" value="three" checked> <strong>Three</strong>
+<p><span class="hm-m">£18 / month</span><span class="hm-q">£54 / 3 months</span><span class="hm-y">£204 / year</span></p>
+<ul><li>Three bottles each release</li><li>Free tasting for two</li></ul></label>
+<label class="hm-tier"><input type="radio" name="tier" value="six"> <strong>Six</strong>
+<p><span class="hm-m">£33 / month</span><span class="hm-q">£99 / 3 months</span><span class="hm-y">£372 / year</span></p>
+<ul><li>Six bottles each release</li><li>Member price on events</li></ul></label>
+<label class="hm-tier"><input type="radio" name="tier" value="twelve"> <strong>Twelve</strong>
+<p><span class="hm-m">£63 / month</span><span class="hm-q">£189 / 3 months</span><span class="hm-y">£720 / year</span></p>
+<small>First release free</small><ul><li>Twelve bottles each release</li><li>Cellar tour twice a year</li></ul></label>
+</fieldset></fieldset>
+<fieldset class="hm-fs hm-fulfil" data-tier="three" data-n="0"><legend>Delivery for Three</legend>
+<label><input type="radio" name="fulfil_three" value="delivery"> Deliver to me (UK mainland). Address on the next step.</label>
+<label><input type="radio" name="fulfil_three" value="pickup"> I'll collect: Mossfield Lane, Wed to Sun</label>
+<label class="hm-confirm"><input type="checkbox" name="confirm_three" value="1"> I am over 18 and the person who will receive the delivery.</label>
+</fieldset>
+<input type="hidden" name="from" value="/subscribe">
+<p><button type="submit">Continue to checkout</button></p>
+<p><small>Prices in your currency at checkout. Cancel any time from your account.</small></p>
+</form></div></section>
+</template>
+
+<template id="members_account">
+<section class="hm-section hm-section--members_account"><div class="hm-mb">
+<style>
+.hm-mb{max-width:30rem;margin:0 auto;padding:2rem 1rem;line-height:1.5}
+.hm-mb h2{margin:0 0 .5rem}
+.hm-mb h3{margin:1.5rem 0 .5rem}
+.hm-mb label{display:block;margin:.5rem 0}
+.hm-mb ul{list-style:none;margin:0;padding:0}
+.hm-mb li{display:flex;gap:.75rem;align-items:center;justify-content:space-between;margin:.4rem 0}
+.hm-mb form{margin:0}
+.hm-mb button{display:inline-block;padding:.45rem 1rem;border:1px solid currentColor;border-radius:.4rem;background:transparent;color:inherit;font:inherit;cursor:pointer}
+.hm-mb small{opacity:.75}
+.hm-mb label small{display:block}
+.hm-mb label>span:first-child:not(:last-child){display:block;margin-bottom:.25rem}
+.hm-mb li small{display:block}
+</style>
+<p>sam@example.com</p>
+<h2>Your plan</h2>
+<p><strong>Six, every 3 months</strong></p>
+<p><small>Renews on 12 March</small></p>
+<p>Next release: Spring release, ships w/c 14 April, to 12 Elm Road</p>
+<div class="hm-perks"><h3>Your perks</h3><p>10% off at the cellar door.</p><p>Code: <strong class="hm-perks__code">MOSS-6F3K-2209</strong></p></div>
+<p><a href="/account/billing">Manage billing</a></p>
+<h3>Emails</h3>
+<form method="post" action="/account"><label><input type="checkbox" name="list" value="news" aria-labelledby="hm-ln-news" checked> <span><span id="hm-ln-news">Release news</span> <small>One email per release.</small></span></label>
+<p><button type="submit">Save</button></p></form>
+<h3>Saved (1)</h3>
+<ul><li><span><a href="/shop">2022 Pinot Noir</a></span><form method="post" action="/account"><button type="submit">Remove</button></form></li></ul>
+<h3>Your data</h3>
+<p><a href="/account/export">Download my data</a></p>
+<form method="post" action="/account"><p><button type="submit">Sign out</button></p></form>
+</div></section>
+</template>
+
+<template id="members_signin">
+<section class="hm-section hm-section--members_signin"><div class="hm-mb">
+<style>
+.hm-mb{max-width:30rem;margin:0 auto;padding:2rem 1rem;line-height:1.5}
+.hm-mb h2{margin:0 0 .5rem}
+.hm-mb h3{margin:1.5rem 0 .5rem}
+.hm-mb label{display:block;margin:.5rem 0}
+.hm-mb ul{list-style:none;margin:0;padding:0}
+.hm-mb li{display:flex;gap:.75rem;align-items:center;justify-content:space-between;margin:.4rem 0}
+.hm-mb form{margin:0}
+.hm-mb button{display:inline-block;padding:.45rem 1rem;border:1px solid currentColor;border-radius:.4rem;background:transparent;color:inherit;font:inherit;cursor:pointer}
+.hm-mb small{opacity:.75}
+.hm-mb label small{display:block}
+.hm-mb label>span:first-child:not(:last-child){display:block;margin-bottom:.25rem}
+.hm-mb li small{display:block}
+</style>
+<p class="hm-mb-flash" role="alert">That link has expired or was already used. Ask for a new one below.</p>
+<p>We'll email you a link. No password.</p>
+<form method="post" action="/signin"><input type="hidden" name="from" value="/account"><label>Email<input type="email" name="email" required autocomplete="email"></label><p><button type="submit">Email me a link</button></p></form>
+<p><small>Not a member yet? <a href="/signin?join=1">Join free</a></small></p>
+</div></section>
+</template>
+
+<template id="members_welcome">
+<section class="hm-section hm-section--members_welcome"><div class="hm-mb">
+<style>
+.hm-mb{max-width:30rem;margin:0 auto;padding:2rem 1rem;line-height:1.5}
+.hm-mb h2{margin:0 0 .5rem}
+.hm-mb h3{margin:1.5rem 0 .5rem}
+.hm-mb label{display:block;margin:.5rem 0}
+.hm-mb ul{list-style:none;margin:0;padding:0}
+.hm-mb li{display:flex;gap:.75rem;align-items:center;justify-content:space-between;margin:.4rem 0}
+.hm-mb form{margin:0}
+.hm-mb button{display:inline-block;padding:.45rem 1rem;border:1px solid currentColor;border-radius:.4rem;background:transparent;color:inherit;font:inherit;cursor:pointer}
+.hm-mb small{opacity:.75}
+.hm-mb label small{display:block}
+.hm-mb label>span:first-child:not(:last-child){display:block;margin-bottom:.25rem}
+.hm-mb li small{display:block}
+</style>
+<h2>You're in. Paid £99</h2>
+<p>Receipt sent to sam@example.com</p>
+<p>We signed you in on this device.</p>
+<h3>What should we send you?</h3>
+<form method="post" action="/welcome">
+<label><input type="checkbox" name="list" value="news" aria-labelledby="hm-ln-w1" checked> <span><span id="hm-ln-w1">Release news</span> <small>One email per release.</small></span></label>
+<label><input type="checkbox" name="list" value="events" aria-labelledby="hm-ln-w2"> <span><span id="hm-ln-w2">Events</span> <small>Harvest days and tastings.</small></span></label>
+<p><button type="submit">Save</button></p></form>
+<p><a href="/account">Your account</a></p>
+</div></section>
 </template>
