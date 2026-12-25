@@ -40,3 +40,20 @@
 @media (prefers-reduced-motion: reduce) {
   .om-museum * { scroll-behavior: auto; }
 }
+
+/* ---- exhibition page ---- */
+.om-ex { padding-block: clamp(32px, 5vw, 64px) 0; }
+.om-ex__head { max-inline-size: 60rem; margin-block-end: 24px; }
+.om-body .om-ex__title { margin: 8px 0 0; font-size: clamp(52px, 8vw, var(--om-t-display)); line-height: 1; letter-spacing: -.02em; overflow-wrap: break-word; }
+.om-ex__lede { margin: 20px 0 0; max-inline-size: 60ch; font-size: var(--om-t-lede); line-height: 1.45; }
+.om-ex__spec { max-inline-size: 40rem; margin-block-end: 24px; }
+.om-ex__book { margin: 0 0 24px; }
+.om-ex__fig { margin: 0 0 clamp(28px, 4vw, 48px); }
+.om-ex__fig img { display: block; inline-size: 100%; block-size: auto; aspect-ratio: 21 / 9; object-fit: cover; background: var(--om-tint); }
+.om-ex__fig figcaption { margin-top: 8px; color: var(--om-mute); font-size: var(--om-t-meta); font-style: italic; }
+.om-ex__body { max-inline-size: 68ch; }
+.om-ex__body .hm-container { max-width: none; padding-inline: 0; }
+@media (max-width: 860px) {
+  .om-ex__spec { grid-template-columns: minmax(0, 1fr); }
+  .om-ex__spec dt { padding-bottom: 0; border-bottom: 0; }
+}
