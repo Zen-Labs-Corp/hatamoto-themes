@@ -35,3 +35,16 @@
   var mq = window.matchMedia('(max-width: 56rem)');
   mq.addEventListener('change', function () { if (!mq.matches) d.open = false; });
 })();
+
+/* A table that scrolls sideways can be reached by keyboard: it becomes focusable only while it overflows. */
+(function () {
+  var ts = document.querySelectorAll('.hm-content__body table, .hm-prose table, .hm-entry table, .mu-fees table');
+  if (!ts.length) return;
+  function update() {
+    ts.forEach(function (t) {
+      if (t.scrollWidth > t.clientWidth) t.tabIndex = 0; else t.removeAttribute('tabindex');
+    });
+  }
+  update();
+  window.addEventListener('resize', update);
+})();
