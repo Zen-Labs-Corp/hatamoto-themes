@@ -1,0 +1,2392 @@
+{
+  "owner": {
+    "email": "owner@example.com",
+    "name": "Imogen Hartley",
+    "password": "theme-dev-password"
+  },
+  "site": {
+    "name": "Mossfield Estate",
+    "tagline": "Wine, cider and a tasting barn in the Weald",
+    "colour": "#6b1f2f"
+  },
+  "business": {
+    "name": "Mossfield Estate",
+    "type": "Winery",
+    "phone": "01632 960 240",
+    "email": "hello@example.com",
+    "hours": "Wed-Sun 11:00-17:00 (tastings by booking)",
+    "currency": "GBP",
+    "address": {
+      "street": "Mossfield Lane",
+      "city": "Wealdbridge",
+      "postal_code": "WB4 7MF",
+      "country": "United Kingdom"
+    },
+    "opening_hours": [
+      {
+        "days": [
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+          "Sunday"
+        ],
+        "opens": "11:00",
+        "closes": "17:00"
+      }
+    ]
+  },
+  "media": [
+    {
+      "name": "cellar.webp",
+      "file": "media/cellar.webp"
+    },
+    {
+      "name": "cheese-and-sparkling.webp",
+      "file": "media/cheese-and-sparkling.webp"
+    },
+    {
+      "name": "cider-bottle.webp",
+      "file": "media/cider-bottle.webp"
+    },
+    {
+      "name": "cider-cans.webp",
+      "file": "media/cider-cans.webp"
+    },
+    {
+      "name": "club-box.webp",
+      "file": "media/club-box.webp"
+    },
+    {
+      "name": "gin.webp",
+      "file": "media/gin.webp"
+    },
+    {
+      "name": "hero-estate.webp",
+      "file": "media/hero-estate.webp"
+    },
+    {
+      "name": "map-estate.webp",
+      "file": "media/map-estate.webp"
+    },
+    {
+      "name": "orchard.webp",
+      "file": "media/orchard.webp"
+    },
+    {
+      "name": "pouring.webp",
+      "file": "media/pouring.webp"
+    },
+    {
+      "name": "press-house.webp",
+      "file": "media/press-house.webp"
+    },
+    {
+      "name": "sparkling.webp",
+      "file": "media/sparkling.webp"
+    },
+    {
+      "name": "tasting-barn.webp",
+      "file": "media/tasting-barn.webp"
+    },
+    {
+      "name": "the-barn.webp",
+      "file": "media/the-barn.webp"
+    },
+    {
+      "name": "the-long-room.webp",
+      "file": "media/the-long-room.webp"
+    },
+    {
+      "name": "vineyard-walk.webp",
+      "file": "media/vineyard-walk.webp"
+    },
+    {
+      "name": "wine-red.webp",
+      "file": "media/wine-red.webp"
+    },
+    {
+      "name": "wine-white.webp",
+      "file": "media/wine-white.webp"
+    }
+  ],
+  "schemas": [
+    {
+      "slug": "product",
+      "name": "Products",
+      "description": "A product buyers can add to the cart.",
+      "like": "post",
+      "settings": {
+        "url_pattern": "/products/{slug}",
+        "archive_path": "/shop"
+      },
+      "schema": {
+        "type": "object",
+        "title": "Product",
+        "description": "A product buyers can add to the cart.",
+        "properties": {
+          "gallery": {
+            "type": "array",
+            "title": "Gallery",
+            "items": {
+              "type": "string",
+              "x-hm-field": "image"
+            },
+            "maxItems": 12
+          },
+          "price": {
+            "type": "number",
+            "title": "Price",
+            "description": "Price in the site currency, at most 2 decimals.",
+            "minimum": 0
+          },
+          "compare_at_price": {
+            "type": "number",
+            "title": "Compare-at price",
+            "minimum": 0
+          },
+          "summary": {
+            "type": "string",
+            "title": "Summary",
+            "format": "textarea",
+            "x-hm-field": "plaintext"
+          },
+          "details": {
+            "type": "string",
+            "title": "Details",
+            "x-hm-field": "richtext"
+          },
+          "option_label": {
+            "type": "string",
+            "title": "Option label",
+            "x-hm-field": "plaintext",
+            "maxLength": 40
+          },
+          "variants": {
+            "type": "array",
+            "title": "Variants",
+            "maxItems": 100,
+            "items": {
+              "type": "object",
+              "properties": {
+                "key": {
+                  "type": "string",
+                  "title": "Key",
+                  "pattern": "^[a-z0-9][a-z0-9-]{0,39}$"
+                },
+                "label": {
+                  "type": "string",
+                  "title": "Label",
+                  "x-hm-field": "plaintext",
+                  "maxLength": 60
+                },
+                "sku": {
+                  "type": "string",
+                  "title": "SKU",
+                  "x-hm-field": "plaintext",
+                  "maxLength": 64
+                },
+                "price": {
+                  "type": "number",
+                  "title": "Price",
+                  "minimum": 0
+                },
+                "image": {
+                  "type": "string",
+                  "title": "Image",
+                  "x-hm-field": "image"
+                },
+                "weight_g": {
+                  "type": "integer",
+                  "title": "Weight (g)",
+                  "minimum": 0
+                },
+                "gtin": {
+                  "type": "string",
+                  "title": "GTIN",
+                  "pattern": "^([0-9]{8}|[0-9]{12,14})$"
+                }
+              },
+              "required": [
+                "key",
+                "label"
+              ],
+              "x-hm-order": [
+                "key",
+                "label",
+                "sku",
+                "price",
+                "image",
+                "weight_g",
+                "gtin"
+              ]
+            }
+          },
+          "sku": {
+            "type": "string",
+            "title": "SKU",
+            "x-hm-field": "plaintext",
+            "maxLength": 64
+          },
+          "weight_g": {
+            "type": "integer",
+            "title": "Weight (g)",
+            "minimum": 0
+          },
+          "brand": {
+            "type": "string",
+            "title": "Brand",
+            "x-hm-field": "plaintext",
+            "maxLength": 120
+          },
+          "gtin": {
+            "type": "string",
+            "title": "GTIN",
+            "pattern": "^([0-9]{8}|[0-9]{12,14})$"
+          },
+          "tax_code": {
+            "type": "string",
+            "title": "Tax code",
+            "x-hm-field": "plaintext",
+            "maxLength": 64
+          },
+          "confirm_text": {
+            "type": "string",
+            "title": "Buyer must confirm",
+            "x-hm-field": "plaintext",
+            "maxLength": 200
+          },
+          "pickup_only": {
+            "type": "boolean",
+            "title": "Collection only",
+            "default": false
+          },
+          "max_per_order": {
+            "type": "integer",
+            "title": "Max per order",
+            "minimum": 0,
+            "default": 0
+          },
+          "no_withdrawal": {
+            "type": "boolean",
+            "title": "No right of withdrawal",
+            "default": false
+          },
+          "specs": {
+            "type": "array",
+            "title": "Facts",
+            "maxItems": 20,
+            "items": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "type": "string",
+                  "title": "Label",
+                  "x-hm-field": "plaintext",
+                  "maxLength": 40
+                },
+                "value": {
+                  "type": "string",
+                  "title": "Value",
+                  "x-hm-field": "plaintext",
+                  "maxLength": 120
+                }
+              },
+              "required": [
+                "label",
+                "value"
+              ],
+              "x-hm-order": [
+                "label",
+                "value"
+              ]
+            }
+          },
+          "quantity_step": {
+            "type": "integer",
+            "title": "Sold in steps of",
+            "minimum": 1,
+            "maximum": 48,
+            "default": 1
+          },
+          "min_per_order": {
+            "type": "integer",
+            "title": "Minimum per order",
+            "minimum": 0,
+            "maximum": 480,
+            "default": 0
+          }
+        },
+        "required": [
+          "price"
+        ],
+        "x-hm-order": [
+          "gallery",
+          "price",
+          "compare_at_price",
+          "summary",
+          "details",
+          "option_label",
+          "variants",
+          "sku",
+          "weight_g",
+          "brand",
+          "gtin",
+          "tax_code",
+          "confirm_text",
+          "pickup_only",
+          "max_per_order",
+          "no_withdrawal",
+          "specs",
+          "quantity_step",
+          "min_per_order"
+        ]
+      }
+    },
+    {
+      "slug": "experience",
+      "name": "Experience",
+      "description": "A bookable experience with a price per person.",
+      "like": "post",
+      "settings": {
+        "url_pattern": "/tastings/{slug}"
+      },
+      "schema": {
+        "type": "object",
+        "title": "Experience",
+        "properties": {
+          "code": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]{0,39}$",
+            "title": "Code",
+            "description": "Links the entry to the plugin's experience."
+          },
+          "price_per_person": {
+            "type": "string",
+            "pattern": "^\\d{1,6}(\\.\\d{2})?$",
+            "title": "Price per person"
+          },
+          "guests_min": {
+            "type": "integer",
+            "title": "Guests (min)",
+            "minimum": 1
+          },
+          "guests_max": {
+            "type": "integer",
+            "title": "Guests (max)",
+            "minimum": 1
+          },
+          "duration_minutes": {
+            "type": "integer",
+            "title": "Duration (minutes)",
+            "minimum": 15,
+            "maximum": 720
+          },
+          "includes": {
+            "type": "array",
+            "title": "Includes",
+            "items": {
+              "type": "string"
+            },
+            "x-hm-field": "lines"
+          },
+          "gallery": {
+            "type": "array",
+            "title": "Gallery",
+            "items": {
+              "type": "string",
+              "x-hm-field": "image"
+            },
+            "maxItems": 12
+          },
+          "summary": {
+            "type": "string",
+            "title": "Summary",
+            "x-hm-field": "plaintext"
+          },
+          "price_options": {
+            "type": "array",
+            "title": "Price options",
+            "items": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "type": "string",
+                  "title": "Label"
+                },
+                "price": {
+                  "type": "string",
+                  "pattern": "^\\d{1,6}(\\.\\d{2})?$",
+                  "title": "Price"
+                }
+              },
+              "required": [
+                "label",
+                "price"
+              ]
+            }
+          },
+          "confirm_text": {
+            "type": "string",
+            "title": "Confirmation text",
+            "x-hm-field": "plaintext"
+          }
+        },
+        "required": [
+          "code"
+        ],
+        "x-hm-order": [
+          "code",
+          "summary",
+          "price_per_person",
+          "price_options",
+          "guests_min",
+          "guests_max",
+          "duration_minutes",
+          "includes",
+          "gallery",
+          "confirm_text"
+        ]
+      }
+    },
+    {
+      "slug": "space",
+      "name": "Private space",
+      "description": "A private space guests can enquire about.",
+      "like": "post",
+      "settings": {
+        "url_pattern": "/private-events/{slug}"
+      },
+      "schema": {
+        "type": "object",
+        "title": "Private space",
+        "properties": {
+          "area_code": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]{0,39}$",
+            "title": "Area code",
+            "description": "Links the entry to the plugin's area."
+          },
+          "seated": {
+            "type": "integer",
+            "title": "Seated",
+            "minimum": 0
+          },
+          "standing": {
+            "type": "integer",
+            "title": "Standing",
+            "minimum": 0
+          },
+          "minimum_spend": {
+            "type": "string",
+            "pattern": "^\\d{1,6}(\\.\\d{2})?$",
+            "title": "Minimum spend"
+          },
+          "includes": {
+            "type": "array",
+            "title": "Includes",
+            "items": {
+              "type": "string"
+            },
+            "x-hm-field": "lines"
+          },
+          "gallery": {
+            "type": "array",
+            "title": "Gallery",
+            "items": {
+              "type": "string",
+              "x-hm-field": "image"
+            },
+            "maxItems": 12
+          },
+          "summary": {
+            "type": "string",
+            "title": "Summary",
+            "x-hm-field": "plaintext"
+          },
+          "exclusive": {
+            "type": "boolean",
+            "title": "Exclusive",
+            "description": "A paid hold closes every area."
+          }
+        },
+        "required": [
+          "area_code"
+        ],
+        "x-hm-order": [
+          "area_code",
+          "summary",
+          "seated",
+          "standing",
+          "minimum_spend",
+          "includes",
+          "gallery",
+          "exclusive"
+        ]
+      }
+    },
+    {
+      "slug": "menu",
+      "name": "Menu",
+      "description": "A menu with sections, prices, diet tags and allergens.",
+      "like": "post",
+      "settings": {
+        "url_pattern": "/pouring/{slug}"
+      },
+      "schema": {
+        "type": "object",
+        "title": "Menu",
+        "properties": {
+          "items": {
+            "type": "array",
+            "title": "Items",
+            "items": {
+              "type": "object",
+              "properties": {
+                "section": {
+                  "type": "string",
+                  "title": "Section"
+                },
+                "name": {
+                  "type": "string",
+                  "title": "Name"
+                },
+                "description": {
+                  "type": "string",
+                  "title": "Description",
+                  "x-hm-field": "plaintext"
+                },
+                "price": {
+                  "type": "string",
+                  "pattern": "^\\d{1,6}(\\.\\d{2})?$",
+                  "title": "Price"
+                },
+                "diets": {
+                  "type": "array",
+                  "title": "Diets",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "vegan",
+                      "vegetarian",
+                      "gluten_free",
+                      "dairy_free"
+                    ]
+                  }
+                },
+                "allergens": {
+                  "type": "array",
+                  "title": "Allergens",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "celery",
+                      "gluten",
+                      "crustaceans",
+                      "eggs",
+                      "fish",
+                      "lupin",
+                      "milk",
+                      "molluscs",
+                      "mustard",
+                      "tree_nuts",
+                      "peanuts",
+                      "sesame",
+                      "soy",
+                      "sulphites",
+                      "wheat"
+                    ]
+                  }
+                },
+                "photo": {
+                  "type": "string",
+                  "title": "Photo",
+                  "x-hm-field": "image"
+                },
+                "sold_out": {
+                  "type": "boolean",
+                  "title": "Sold out"
+                }
+              },
+              "required": [
+                "name"
+              ]
+            }
+          },
+          "served": {
+            "type": "string",
+            "title": "Served",
+            "description": "For example Tue to Sat, dinner."
+          },
+          "valid_on": {
+            "type": "string",
+            "title": "Valid on",
+            "format": "date"
+          },
+          "notes": {
+            "type": "string",
+            "title": "Notes",
+            "x-hm-field": "plaintext"
+          }
+        },
+        "x-hm-order": [
+          "items",
+          "served",
+          "valid_on",
+          "notes"
+        ]
+      }
+    },
+    {
+      "slug": "table-booking-page",
+      "name": "Booking pages",
+      "description": "Pages the table-booking plugin renders: reserve, manage, enquire and gift cards.",
+      "like": "page",
+      "settings": {
+        "url_pattern": "/{path}"
+      },
+      "schema": {
+        "type": "object",
+        "properties": {}
+      }
+    }
+  ],
+  "categories": [
+    {
+      "slug": "wine",
+      "name": "Wine"
+    },
+    {
+      "slug": "sparkling",
+      "name": "Sparkling"
+    },
+    {
+      "slug": "cider",
+      "name": "Cider"
+    },
+    {
+      "slug": "spirits",
+      "name": "Spirits"
+    }
+  ],
+  "forms": [
+    {
+      "slug": "contact",
+      "name": "Contact",
+      "description": "Questions for the estate team.",
+      "fields": [
+        {
+          "id": "name",
+          "type": "text",
+          "label": "Your name",
+          "name": "name",
+          "required": true,
+          "position": 0
+        },
+        {
+          "id": "email",
+          "type": "email",
+          "label": "Email",
+          "name": "email",
+          "required": true,
+          "position": 1
+        },
+        {
+          "id": "phone",
+          "type": "text",
+          "label": "Phone",
+          "name": "phone",
+          "required": false,
+          "position": 2
+        },
+        {
+          "id": "message",
+          "type": "textarea",
+          "label": "Message",
+          "name": "message",
+          "required": true,
+          "position": 3
+        }
+      ],
+      "settings": {}
+    },
+    {
+      "slug": "trade",
+      "name": "Trade enquiry",
+      "description": "Enquiries from shops, bars and restaurants.",
+      "fields": [
+        {
+          "id": "business",
+          "type": "text",
+          "label": "Business name",
+          "name": "business",
+          "required": true,
+          "position": 0
+        },
+        {
+          "id": "name",
+          "type": "text",
+          "label": "Your name",
+          "name": "name",
+          "required": true,
+          "position": 1
+        },
+        {
+          "id": "email",
+          "type": "email",
+          "label": "Email",
+          "name": "email",
+          "required": true,
+          "position": 2
+        },
+        {
+          "id": "phone",
+          "type": "text",
+          "label": "Phone",
+          "name": "phone",
+          "required": false,
+          "position": 3
+        },
+        {
+          "id": "interest",
+          "type": "select",
+          "label": "What are you looking for?",
+          "name": "interest",
+          "required": true,
+          "position": 4,
+          "options": [
+            {
+              "label": "Wine",
+              "value": "Wine"
+            },
+            {
+              "label": "Sparkling",
+              "value": "Sparkling"
+            },
+            {
+              "label": "Cider",
+              "value": "Cider"
+            },
+            {
+              "label": "Gin",
+              "value": "Gin"
+            },
+            {
+              "label": "A mixed range",
+              "value": "A mixed range"
+            }
+          ]
+        },
+        {
+          "id": "message",
+          "type": "textarea",
+          "label": "Tell us about your business",
+          "name": "message",
+          "required": true,
+          "position": 5
+        }
+      ],
+      "settings": {}
+    }
+  ],
+  "pages": [
+    {
+      "home": true,
+      "name": "Home",
+      "description": "Wine, cider and gin from Mossfield Estate, with tastings in the barn.",
+      "sections": [
+        {
+          "id": "hero",
+          "type": "hero",
+          "content": {
+            "eyebrow": "Wealdbridge",
+            "headline": "Wine, cider and a tasting barn in the Weald",
+            "subheadline": "<p>We grow, press and bottle everything on a south-facing slope. Come for a tasting, walk the vines, or order a case to be sent home.</p>",
+            "heroImage": "{{media:hero-estate.webp}}",
+            "imageAlt": "Vineyard rows running up to a farmhouse at sunrise",
+            "primaryCta": "Book a tasting",
+            "ctaUrl": "/tastings",
+            "secondaryCta": "Shop the wines",
+            "secondaryCtaUrl": "/shop"
+          }
+        },
+        {
+          "id": "tastings",
+          "type": "entry_list",
+          "content": {
+            "heading": "Tastings in the barn",
+            "schema": "experience",
+            "order": "newest",
+            "limit": 3,
+            "display": "cards",
+            "showImage": true,
+            "showExcerpt": true,
+            "emptyText": "Nothing to show yet.",
+            "moreLabel": "All tastings",
+            "moreUrl": "/tastings"
+          }
+        },
+        {
+          "id": "new-releases",
+          "type": "entry_list",
+          "content": {
+            "heading": "New releases",
+            "schema": "product",
+            "order": "newest",
+            "limit": 4,
+            "display": "cards",
+            "showImage": true,
+            "showExcerpt": true,
+            "emptyText": "Nothing to show yet.",
+            "moreLabel": "Visit the shop",
+            "moreUrl": "/shop"
+          }
+        },
+        {
+          "id": "club",
+          "type": "pricing",
+          "content": {
+            "heading": "The Mossfield Club",
+            "subheading": "Three, four or six bottles every quarter, chosen by the vineyard team.",
+            "variant": "cards",
+            "tiers": [
+              {
+                "name": "Seasonal",
+                "price": "45",
+                "currency": "£",
+                "billingPeriod": "per quarter",
+                "description": "Two bottles each season.",
+                "features": [
+                  "Two bottles, one white and one red or rosé",
+                  "Tasting notes in the box",
+                  "10% off other orders"
+                ],
+                "ctaText": "Join the club",
+                "ctaLink": "/subscribe"
+              },
+              {
+                "name": "Estate",
+                "price": "85",
+                "currency": "£",
+                "billingPeriod": "per quarter",
+                "description": "Four bottles, with a sparkling.",
+                "features": [
+                  "Four bottles including a sparkling",
+                  "Free delivery",
+                  "Two guest tastings a year",
+                  "15% off other orders"
+                ],
+                "ctaText": "Join the club",
+                "ctaLink": "/subscribe",
+                "isPopular": true,
+                "badgeText": "Most chosen"
+              },
+              {
+                "name": "Cellar",
+                "price": "120",
+                "currency": "£",
+                "billingPeriod": "per quarter",
+                "description": "Six bottles and first call on small batches.",
+                "features": [
+                  "Six bottles, including small-batch releases",
+                  "Free delivery",
+                  "Harvest day for two",
+                  "20% off other orders"
+                ],
+                "ctaText": "Join the club",
+                "ctaLink": "/subscribe"
+              }
+            ]
+          }
+        },
+        {
+          "id": "events",
+          "type": "content",
+          "content": {
+            "headline": "Next at the estate",
+            "body": "<p><strong>{{date:+9}}: Long-table supper in the barn.</strong> Four courses cooked over fire, with a glass of each wine. Seats are limited.</p><p><strong>{{date:+23}}: Cider pressing weekend.</strong> Help bring in the first apples and take home a bottle of the new juice.</p><p><strong>{{date:+44}}: Harvest lunch.</strong> A long lunch for the pickers and their friends. Book early.</p><p><a href=\"/events\">See all events</a></p>"
+          }
+        },
+        {
+          "id": "reviews",
+          "type": "testimonials",
+          "content": {
+            "heading": "What visitors say",
+            "variant": "grid",
+            "testimonials": [
+              {
+                "quote": "A warm welcome, a proper walk in the vines and wines that were better than I expected. We left with a case.",
+                "name": "Priya Nair",
+                "title": "Visited in June"
+              },
+              {
+                "quote": "The cheese and sparkling afternoon was the best 48 pounds we spent all year. The Brut is on our table every Christmas.",
+                "name": "Tom Aldridge",
+                "title": "Club member"
+              },
+              {
+                "quote": "We held our wedding supper in the barn. The team looked after every detail and the cider went down very well.",
+                "name": "Hannah and Luke",
+                "title": "Private event"
+              }
+            ]
+          }
+        },
+        {
+          "id": "visit",
+          "type": "contact_info",
+          "content": {
+            "heading": "Visit the estate",
+            "email": "hello@example.com",
+            "phone": "01632 960 240",
+            "address": {
+              "street": "Mossfield Lane",
+              "city": "Wealdbridge",
+              "postal_code": "WB4 7MF",
+              "country": "GB"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "tastings",
+      "name": "Tastings",
+      "description": "Tastings in the barn, the vineyard and the long room.",
+      "sections": [
+        {
+          "id": "hero",
+          "type": "hero",
+          "content": {
+            "eyebrow": "Tastings",
+            "headline": "Pour, sniff and talk",
+            "subheadline": "<p>Every tasting is led by one of the team who made the wines. Pick the length that suits your day.</p>",
+            "heroImage": "{{media:tasting-barn.webp}}",
+            "imageAlt": "A tasting counter with glasses under hanging lamps",
+            "primaryCta": "Book a tasting",
+            "ctaUrl": "/reserve"
+          }
+        },
+        {
+          "id": "list",
+          "type": "entry_list",
+          "content": {
+            "heading": "Choose a tasting",
+            "schema": "experience",
+            "order": "newest",
+            "limit": 12,
+            "display": "cards",
+            "showImage": true,
+            "showExcerpt": true,
+            "emptyText": "Nothing to show yet.",
+            "moreLabel": "",
+            "showDate": false
+          }
+        },
+        {
+          "id": "good-to-know",
+          "type": "content",
+          "content": {
+            "headline": "Good to know",
+            "body": "<p>Tastings run Wednesday to Sunday between 11:00 and 17:00. Please arrive ten minutes early. Children are welcome with an adult, and we serve juice and soft drinks.</p><p>We pour only to guests aged 18 or over, and we may ask for ID. There is parking for 30 cars and a bus stop at the end of the lane.</p>"
+          }
+        },
+        {
+          "id": "cta",
+          "type": "cta",
+          "content": {
+            "headline": "Booking a group?",
+            "subheadline": "<p>For parties of more than twelve, see our private events.</p>",
+            "buttonText": "Private events",
+            "buttonUrl": "/private-events"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "pouring",
+      "name": "What's pouring",
+      "description": "The tasting list this week at the counter.",
+      "sections": [
+        {
+          "id": "hero",
+          "type": "hero",
+          "content": {
+            "eyebrow": "At the counter",
+            "headline": "What's pouring this week",
+            "subheadline": "<p>The wines, ciders and gin open for tasting now, with strength and allergens for each.</p>",
+            "heroImage": "{{media:pouring.webp}}",
+            "imageAlt": "A tasting bar with taps and six glasses"
+          }
+        },
+        {
+          "id": "list",
+          "type": "entry_list",
+          "content": {
+            "heading": "This week",
+            "schema": "menu",
+            "order": "newest",
+            "limit": 1,
+            "display": "rows",
+            "showImage": false,
+            "showExcerpt": true,
+            "emptyText": "Nothing to show yet.",
+            "showDate": true
+          }
+        },
+        {
+          "id": "note",
+          "type": "content",
+          "content": {
+            "headline": "Taking some home",
+            "body": "<p>Anything you taste can be bought at the counter or in the <a href=\"/shop\">shop</a>. Open bottles are charged at the shop price.</p>"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "private-events",
+      "name": "Private events",
+      "description": "Weddings, parties and dinners in the barn and the long room.",
+      "sections": [
+        {
+          "id": "hero",
+          "type": "hero",
+          "content": {
+            "eyebrow": "Private events",
+            "headline": "Your day, our barn",
+            "subheadline": "<p>Two spaces for weddings, birthdays, team days and long suppers, with our own wines and ciders to pour.</p>",
+            "heroImage": "{{media:the-barn.webp}}",
+            "imageAlt": "The barn set with long tables under string lights",
+            "primaryCta": "Ask about a date",
+            "ctaUrl": "/visit"
+          }
+        },
+        {
+          "id": "spaces",
+          "type": "entry_list",
+          "content": {
+            "heading": "Our spaces",
+            "schema": "space",
+            "order": "newest",
+            "limit": 4,
+            "display": "cards",
+            "showImage": true,
+            "showExcerpt": true,
+            "emptyText": "Nothing to show yet.",
+            "moreLabel": ""
+          }
+        },
+        {
+          "id": "how",
+          "type": "content",
+          "content": {
+            "headline": "How it works",
+            "body": "<p>Tell us the date, the number of guests and what you have in mind. We reply within two working days with availability and a quote. A deposit holds the date.</p><p>You bring your own caterer or we introduce you to the local ones we work with. Our wines, ciders and gin are served at the bar for the length of the event.</p>"
+          }
+        },
+        {
+          "id": "faq",
+          "type": "faq",
+          "content": {
+            "heading": "Questions about events",
+            "variant": "accordion",
+            "faqs": [
+              {
+                "question": "How far ahead should we book?",
+                "answer": "<p>Saturdays in summer go about a year ahead. Weekdays and winter dates are often free at a few weeks' notice.</p>"
+              },
+              {
+                "question": "Is there a curfew?",
+                "answer": "<p>Music finishes at 23:00 and the barn closes at 23:30, to be kind to our neighbours.</p>"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "events",
+      "name": "Events",
+      "description": "What is on at Mossfield Estate.",
+      "sections": [
+        {
+          "id": "hero",
+          "type": "hero",
+          "content": {
+            "eyebrow": "What's on",
+            "headline": "Events at the estate",
+            "subheadline": "<p>Suppers, pressing weekends and harvest days. Most are small, and all of them book up.</p>",
+            "heroImage": "{{media:the-long-room.webp}}",
+            "imageAlt": "A long room with tall windows and a trestle table"
+          }
+        },
+        {
+          "id": "list",
+          "type": "content",
+          "content": {
+            "headline": "Coming up",
+            "body": "<h3>Long-table supper in the barn</h3><p><strong>{{date:+9}}, 18:30.</strong> Four courses cooked over fire with a glass of each wine. £65.00 per person.</p><h3>Cider pressing weekend</h3><p><strong>{{date:+23}}, 10:00 to 16:00.</strong> Help bring in the first apples, press the juice and taste last year's cider. £12.00 per adult, children free.</p><h3>Harvest lunch</h3><p><strong>{{date:+44}}, 13:00.</strong> A long lunch for the pickers and their friends, with the new vintage in the glass. £48.00 per person.</p>"
+          }
+        },
+        {
+          "id": "book",
+          "type": "content",
+          "content": {
+            "headline": "Booking",
+            "body": "<p>Call <a href=\"tel:+441632960240\">01632 960 240</a> or write to <a href=\"mailto:hello@example.com\">hello@example.com</a> to book a place. All events are for guests aged 18 and over unless we say otherwise.</p>"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "subscribe",
+      "name": "The Mossfield Club",
+      "description": "Join the wine club: bottles chosen by the vineyard team every quarter.",
+      "sections": [
+        {
+          "id": "hero",
+          "type": "hero",
+          "content": {
+            "eyebrow": "The club",
+            "headline": "A box from the vineyard every quarter",
+            "subheadline": "<p>Two, four or six bottles picked by the people who made them. Pause, skip or cancel any time.</p>",
+            "heroImage": "{{media:club-box.webp}}",
+            "imageAlt": "A gift box holding three bottles",
+            "primaryCta": "Join the club",
+            "ctaUrl": "/visit"
+          }
+        },
+        {
+          "id": "tiers",
+          "type": "pricing",
+          "content": {
+            "heading": "Choose your box",
+            "subheading": "Prices include delivery on the Estate and Cellar boxes.",
+            "variant": "cards",
+            "tiers": [
+              {
+                "name": "Seasonal",
+                "price": "45",
+                "currency": "£",
+                "billingPeriod": "per quarter",
+                "description": "Two bottles each season.",
+                "features": [
+                  "Two bottles, one white and one red or rosé",
+                  "Tasting notes in the box",
+                  "10% off other orders"
+                ],
+                "ctaText": "Ask to join",
+                "ctaLink": "/visit"
+              },
+              {
+                "name": "Estate",
+                "price": "85",
+                "currency": "£",
+                "billingPeriod": "per quarter",
+                "description": "Four bottles, with a sparkling.",
+                "features": [
+                  "Four bottles including a sparkling",
+                  "Free delivery",
+                  "Two guest tastings a year",
+                  "15% off other orders"
+                ],
+                "ctaText": "Ask to join",
+                "ctaLink": "/visit",
+                "isPopular": true,
+                "badgeText": "Most chosen"
+              },
+              {
+                "name": "Cellar",
+                "price": "120",
+                "currency": "£",
+                "billingPeriod": "per quarter",
+                "description": "Six bottles and first call on small batches.",
+                "features": [
+                  "Six bottles, including small-batch releases",
+                  "Free delivery",
+                  "Harvest day for two",
+                  "20% off other orders"
+                ],
+                "ctaText": "Ask to join",
+                "ctaLink": "/visit"
+              }
+            ]
+          }
+        },
+        {
+          "id": "how",
+          "type": "content",
+          "content": {
+            "headline": "How the club works",
+            "body": "<p>Each quarter we choose bottles from what is ready and tell you what is in the box and why. You can swap any bottle for another from the shop, and pause or skip whenever you like.</p><p>The club is for guests aged 18 or over. The courier will ask for an adult's signature on delivery.</p>"
+          }
+        },
+        {
+          "id": "faq",
+          "type": "faq",
+          "content": {
+            "heading": "Club questions",
+            "variant": "accordion",
+            "faqs": [
+              {
+                "question": "Can I give a membership as a gift?",
+                "answer": "<p>Yes. Write to us and we will post a card with the first box.</p>"
+              },
+              {
+                "question": "What if I do not like a wine?",
+                "answer": "<p>Tell us. We swap it or credit you.</p>"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "cart",
+      "name": "Cart",
+      "description": "Your cart.",
+      "sections": [
+        {
+          "id": "cart",
+          "type": "content",
+          "content": {
+            "headline": "Cart",
+            "body": "<p>Online ordering is not available on this page right now. Please call 01632 960 240 or write to hello@example.com.</p>"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "about",
+      "name": "Our story",
+      "description": "How Mossfield Estate began and how we work.",
+      "sections": [
+        {
+          "id": "hero",
+          "type": "hero",
+          "content": {
+            "eyebrow": "Our story",
+            "headline": "Twenty years of vines and apple trees",
+            "subheadline": "<p>We planted the first rows on a bare slope. Today the estate makes wine, sparkling wine, cider and a small batch of gin.</p>",
+            "heroImage": "{{media:hero-estate.webp}}",
+            "imageAlt": "A farmhouse above vineyard rows"
+          }
+        },
+        {
+          "id": "story",
+          "type": "content",
+          "content": {
+            "headline": "From one field to four",
+            "body": "<p>Imogen and Daniel Hartley planted two acres of Pinot Noir in the year their daughter was born. They added Bacchus for the white, an old orchard for cider and a press house for everything.</p><p>Today we farm eleven acres of vines and four of apples, with a team of nine. We pick by hand, use native yeasts where we can and keep our spray to the minimum the weather allows.</p>"
+          }
+        },
+        {
+          "id": "making",
+          "type": "overview",
+          "content": {
+            "eyebrow": "In the press house",
+            "headline": "Made on site",
+            "body": "<p>Everything we sell is grown, pressed, fermented and bottled within a few hundred metres. The steel tanks and the old barrel store are part of the tour.</p>",
+            "image": "{{media:press-house.webp}}"
+          }
+        },
+        {
+          "id": "orchard",
+          "type": "overview",
+          "content": {
+            "eyebrow": "In the orchard",
+            "headline": "Cider and gin from the same trees",
+            "body": "<p>The orchard feeds the cider and gives the gin its apple note. We leave the grass long for the insects, and the sheep keep it tidy in winter.</p>",
+            "image": "{{media:orchard.webp}}"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "visit",
+      "name": "Visit",
+      "description": "Opening hours, directions, parking and a contact form.",
+      "sections": [
+        {
+          "id": "hero",
+          "type": "hero",
+          "content": {
+            "eyebrow": "Visit",
+            "headline": "Come and see us",
+            "subheadline": "<p>The estate is open Wednesday to Sunday from 11:00 to 17:00. Tastings are by booking, and the shop and terrace are open to everyone.</p>",
+            "heroImage": "{{media:vineyard-walk.webp}}",
+            "imageAlt": "Two visitors walking between vineyard rows",
+            "primaryCta": "Book a tasting",
+            "ctaUrl": "/tastings"
+          }
+        },
+        {
+          "id": "info",
+          "type": "contact_info",
+          "content": {
+            "heading": "Find us",
+            "email": "hello@example.com",
+            "phone": "01632 960 240",
+            "address": {
+              "street": "Mossfield Lane",
+              "city": "Wealdbridge",
+              "postal_code": "WB4 7MF",
+              "country": "GB"
+            }
+          }
+        },
+        {
+          "id": "hours",
+          "type": "content",
+          "content": {
+            "headline": "Opening hours",
+            "body": "<ul><li>Wednesday to Sunday: 11:00 to 17:00</li><li>Monday and Tuesday: closed, except for booked groups</li><li>Christmas week: closed</li></ul>"
+          }
+        },
+        {
+          "id": "map",
+          "type": "content",
+          "content": {
+            "headline": "Getting here",
+            "body": "<p><img src=\"{{media:map-estate.webp}}\" alt=\"A simple map of the estate showing the lane, the barn and the vineyard blocks\"></p><p>We are two miles from Wealdbridge station: a taxi takes five minutes, and we can suggest a driver. The lane is single track, so please drive slowly. Free parking for 30 cars. Dogs are welcome on a lead on the terrace and in the vineyard.</p>"
+          }
+        },
+        {
+          "id": "form",
+          "type": "contact_form",
+          "content": {
+            "form_slug": "contact",
+            "heading": "Send us a message",
+            "variant": "centered"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "trade",
+      "name": "Trade",
+      "description": "Wholesale wines, cider and gin for shops, bars and restaurants.",
+      "sections": [
+        {
+          "id": "hero",
+          "type": "hero",
+          "content": {
+            "eyebrow": "Trade",
+            "headline": "Mossfield for your shelves and your list",
+            "subheadline": "<p>We supply independent shops, pubs and restaurants within a day's drive, and ship further on pallets.</p>",
+            "heroImage": "{{media:cellar.webp}}",
+            "imageAlt": "Racked bottles and a barrel in the cellar"
+          }
+        },
+        {
+          "id": "terms",
+          "type": "content",
+          "content": {
+            "headline": "How trade works",
+            "body": "<p>Mixed cases from six bottles, free delivery over £250 and trade prices on request. We bring samples for your team to taste.</p><p>Trade customers must hold the right licence to sell alcohol; we ask for your premises licence number before the first order.</p>"
+          }
+        },
+        {
+          "id": "form",
+          "type": "contact_form",
+          "content": {
+            "form_slug": "trade",
+            "heading": "Trade enquiry",
+            "variant": "centered"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "delivery-and-returns",
+      "name": "Delivery and returns",
+      "description": "How we send wine, cider and gin, and what to do if something is wrong.",
+      "sections": [
+        {
+          "id": "hero",
+          "type": "hero",
+          "content": {
+            "eyebrow": "Delivery",
+            "headline": "Delivery and returns",
+            "subheadline": "<p>We send to addresses in mainland Britain, packed in cartons that hold the bottles tight.</p>",
+            "heroImage": "{{media:club-box.webp}}",
+            "imageAlt": "A box holding three bottles"
+          }
+        },
+        {
+          "id": "delivery",
+          "type": "content",
+          "content": {
+            "headline": "Delivery",
+            "body": "<ul><li>Orders under £100: £7.50</li><li>Orders of £100 and over: free</li><li>Usually dispatched within three working days</li><li>An adult aged 18 or over must sign for every parcel (we operate Challenge 25)</li></ul><p>We do not deliver to addresses outside mainland Britain. Magnums and some gift items are for collection from the barn only.</p>"
+          }
+        },
+        {
+          "id": "returns",
+          "type": "content",
+          "content": {
+            "headline": "Returns and breakages",
+            "body": "<p>If a bottle arrives broken or corked, take a photo and write to <a href=\"mailto:hello@example.com\">hello@example.com</a> within seven days. We will send a replacement or refund you.</p><p>You may cancel an order within 14 days of receiving it and return unopened bottles at your cost. We cannot take back opened bottles unless they are faulty.</p>"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "faq",
+      "name": "FAQ",
+      "description": "Answers about tastings, the shop, delivery and the club.",
+      "sections": [
+        {
+          "id": "hero",
+          "type": "hero",
+          "content": {
+            "eyebrow": "FAQ",
+            "headline": "Questions we get asked",
+            "subheadline": "<p>If you cannot find your answer, call us or write.</p>",
+            "heroImage": "{{media:orchard.webp}}",
+            "imageAlt": "Apple trees in an orchard"
+          }
+        },
+        {
+          "id": "tastings",
+          "type": "faq",
+          "content": {
+            "heading": "Tastings",
+            "variant": "accordion",
+            "faqs": [
+              {
+                "question": "Do I need to book?",
+                "answer": "<p>Yes for tastings, so a member of the team is free to look after you. The shop and terrace are open to walk-ins.</p>"
+              },
+              {
+                "question": "Can I bring children?",
+                "answer": "<p>Yes, with an adult. We pour only to guests aged 18 or over, and we operate Challenge 25.</p>"
+              },
+              {
+                "question": "Are the wines vegan?",
+                "answer": "<p>Our wines and ciders are made without animal products. The menu and each product page show allergens.</p>"
+              }
+            ]
+          }
+        },
+        {
+          "id": "shop",
+          "type": "faq",
+          "content": {
+            "heading": "Shop and delivery",
+            "variant": "accordion",
+            "faqs": [
+              {
+                "question": "Do you deliver?",
+                "answer": "<p>To mainland Britain, with a signature from an adult. See delivery and returns.</p>"
+              },
+              {
+                "question": "Why is a product collection only?",
+                "answer": "<p>Large bottles are heavy and fragile. We keep them at the barn for you to collect.</p>"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "terms",
+      "name": "Terms",
+      "description": "Terms of sale and use.",
+      "sections": [
+        {
+          "id": "terms",
+          "type": "content",
+          "content": {
+            "headline": "Terms of sale",
+            "body": "<p>These are sample terms for a demonstration site, written for illustration only.</p><h2>Who we are</h2><p>Mossfield Estate Ltd, Mossfield Lane, Wealdbridge WB4 7MF. This is an invented company.</p><h2>Age</h2><p>We sell alcohol only to people aged 18 or over, and we operate Challenge 25: we may ask for ID at the counter, at the door and on delivery.</p><h2>Prices and payment</h2><p>Prices include VAT and are in pounds sterling. We take payment when you order.</p><h2>Delivery and returns</h2><p>See the <a href=\"/delivery-and-returns\">delivery and returns</a> page.</p><h2>Bookings</h2><p>A booking is confirmed when you receive our email. You can move or cancel up to 48 hours before the start for a full refund.</p>"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "privacy",
+      "name": "Privacy",
+      "description": "What we do with your data.",
+      "sections": [
+        {
+          "id": "privacy",
+          "type": "content",
+          "content": {
+            "headline": "Privacy",
+            "body": "<p>This is sample text for a demonstration site, written for illustration only.</p><h2>What we collect</h2><p>Your name, email, phone and delivery address when you order or book, and the messages you send us.</p><h2>What we use it for</h2><p>To take your order or booking, to send what you bought, to answer you and, with your consent, to send the club newsletter.</p><h2>Who sees it</h2><p>Our team, our courier and our payment provider. We do not sell your data.</p><h2>Your rights</h2><p>You can ask to see, correct or delete what we hold by writing to <a href=\"mailto:hello@example.com\">hello@example.com</a>.</p>"
+          }
+        }
+      ]
+    }
+  ],
+  "entries": {
+    "experience": [
+      {
+        "name": "Estate tasting",
+        "slug": "estate-tasting",
+        "days_ago": 40,
+        "excerpt": "Five of our wines and ciders, poured in the tasting barn",
+        "featured_image": "{{media:tasting-barn.webp}}",
+        "content": "<p>An hour at the counter in the tasting barn with one of the team. We pour two whites, a rosé, a red and one of our ciders, and tell you what happened in the vineyard that year.</p><p>£25.00 per person, 1 to 8 guests.</p><ul><li>Five tastings of wine and cider</li><li>A short talk on how each is made</li><li>A bowl of local crisps and nuts</li><li>Water throughout</li></ul>",
+        "attributes": {
+          "code": "estate-tasting",
+          "summary": "Five of our wines and ciders, poured in the tasting barn",
+          "price_per_person": "25.00",
+          "guests_min": 1,
+          "guests_max": 8,
+          "duration_minutes": 60,
+          "includes": [
+            "Five tastings of wine and cider",
+            "A short talk on how each is made",
+            "A bowl of local crisps and nuts",
+            "Water throughout"
+          ],
+          "gallery": [
+            "{{media:tasting-barn.webp}}",
+            "{{media:pouring.webp}}",
+            "{{media:wine-red.webp}}"
+          ],
+          "price_options": [
+            {
+              "label": "Estate tasting",
+              "price": "25.00"
+            },
+            {
+              "label": "Estate tasting with a bottle to take home",
+              "price": "38.00"
+            }
+          ],
+          "confirm_text": "I confirm that everyone in my party is 18 or over."
+        }
+      },
+      {
+        "name": "Vineyard walk and tasting",
+        "slug": "vineyard-walk-and-tasting",
+        "days_ago": 38,
+        "excerpt": "A guided walk between the vines, then a tasting in the barn",
+        "featured_image": "{{media:vineyard-walk.webp}}",
+        "content": "<p>We walk the rows with the vineyard manager, stop at the press house and finish with a tasting in the barn. Wear shoes you do not mind getting muddy.</p><p>£40.00 per person, 2 to 12 guests.</p><ul><li>A guided walk of about 45 minutes</li><li>A look inside the press house</li><li>Six tastings of wine, cider and gin</li><li>A glass of sparkling at the top of the hill</li></ul>",
+        "attributes": {
+          "code": "vineyard-walk-and-tasting",
+          "summary": "A guided walk between the vines, then a tasting in the barn",
+          "price_per_person": "40.00",
+          "guests_min": 2,
+          "guests_max": 12,
+          "duration_minutes": 150,
+          "includes": [
+            "A guided walk of about 45 minutes",
+            "A look inside the press house",
+            "Six tastings of wine, cider and gin",
+            "A glass of sparkling at the top of the hill"
+          ],
+          "gallery": [
+            "{{media:vineyard-walk.webp}}",
+            "{{media:hero-estate.webp}}",
+            "{{media:press-house.webp}}"
+          ],
+          "price_options": [
+            {
+              "label": "Vineyard walk and tasting",
+              "price": "40.00"
+            },
+            {
+              "label": "Walk and tasting, non-alcoholic pairing",
+              "price": "32.00"
+            }
+          ],
+          "confirm_text": "I confirm that everyone in my party is 18 or over."
+        }
+      },
+      {
+        "name": "Cheese and sparkling",
+        "slug": "cheese-and-sparkling",
+        "days_ago": 35,
+        "excerpt": "Three of our sparkling wines with a board of local cheeses",
+        "featured_image": "{{media:cheese-and-sparkling.webp}}",
+        "content": "<p>Our three sparkling wines, each with the cheese we think suits it best, in the long room. Vegetarian and gluten-free boards on request.</p><p>£48.00 per person, 2 to 10 guests.</p><ul><li>Three sparkling wines and a glass of cider</li><li>A board of five local cheeses</li><li>Bread, chutney and fruit</li><li>Notes to take home</li></ul>",
+        "attributes": {
+          "code": "cheese-and-sparkling",
+          "summary": "Three of our sparkling wines with a board of local cheeses",
+          "price_per_person": "48.00",
+          "guests_min": 2,
+          "guests_max": 10,
+          "duration_minutes": 90,
+          "includes": [
+            "Three sparkling wines and a glass of cider",
+            "A board of five local cheeses",
+            "Bread, chutney and fruit",
+            "Notes to take home"
+          ],
+          "gallery": [
+            "{{media:cheese-and-sparkling.webp}}",
+            "{{media:sparkling.webp}}",
+            "{{media:the-long-room.webp}}"
+          ],
+          "price_options": [
+            {
+              "label": "Cheese and sparkling",
+              "price": "48.00"
+            },
+            {
+              "label": "Cheese and sparkling for two, with a bottle to share",
+              "price": "110.00"
+            }
+          ],
+          "confirm_text": "I confirm that everyone in my party is 18 or over."
+        }
+      }
+    ],
+    "space": [
+      {
+        "name": "The Barn",
+        "slug": "the-barn",
+        "days_ago": 30,
+        "excerpt": "Our restored barn for weddings, parties and tastings: seats 40, holds 80 standing",
+        "featured_image": "{{media:the-barn.webp}}",
+        "content": "<p>The Barn has a timber frame, a stone floor and a bar at one end. It seats 40 at long tables or holds 80 standing, and opens onto a terrace with views of the vines.</p><ul><li>The whole barn for the day</li><li>Tables, benches and string lighting</li><li>A cellar-door bar with our own wines and ciders</li><li>Step-free access and parking for 30 cars</li></ul>",
+        "attributes": {
+          "area_code": "the-barn",
+          "summary": "Our restored barn for weddings, parties and tastings: seats 40, holds 80 standing",
+          "seated": 40,
+          "standing": 80,
+          "minimum_spend": "1500.00",
+          "includes": [
+            "The whole barn for the day",
+            "Tables, benches and string lighting",
+            "A cellar-door bar with our own wines and ciders",
+            "Step-free access and parking for 30 cars"
+          ],
+          "gallery": [
+            "{{media:the-barn.webp}}",
+            "{{media:tasting-barn.webp}}",
+            "{{media:cellar.webp}}"
+          ],
+          "exclusive": true
+        }
+      },
+      {
+        "name": "The Long Room",
+        "slug": "the-long-room",
+        "days_ago": 28,
+        "excerpt": "A bright room for small dinners and meetings, seats 16",
+        "featured_image": "{{media:the-long-room.webp}}",
+        "content": "<p>The Long Room is a quiet space above the press house with a single oak table. Good for a family dinner, a team day or a small celebration.</p><ul><li>A single table for up to 16</li><li>Tall windows onto the orchard</li><li>Screen and flip chart for meetings</li><li>Our wines by the bottle</li></ul>",
+        "attributes": {
+          "area_code": "the-long-room",
+          "summary": "A bright room for small dinners and meetings, seats 16",
+          "seated": 16,
+          "standing": 24,
+          "minimum_spend": "400.00",
+          "includes": [
+            "A single table for up to 16",
+            "Tall windows onto the orchard",
+            "Screen and flip chart for meetings",
+            "Our wines by the bottle"
+          ],
+          "gallery": [
+            "{{media:the-long-room.webp}}",
+            "{{media:orchard.webp}}",
+            "{{media:cheese-and-sparkling.webp}}"
+          ],
+          "exclusive": false
+        }
+      }
+    ],
+    "menu": [
+      {
+        "name": "This week's tasting list",
+        "slug": "this-week",
+        "days_ago": 3,
+        "featured_image": "{{media:pouring.webp}}",
+        "excerpt": "What is open at the tasting counter this week, with strength and allergens",
+        "content": "<p>What is open at the counter this week. Prices are per pour. Ask us about allergens.</p>",
+        "attributes": {
+          "items": [
+            {
+              "section": "Sparkling",
+              "name": "Mossfield Brut 2020",
+              "description": "Bright apple and brioche. 12% ABV. Contains sulphites.",
+              "price": "6.50",
+              "diets": [
+                "vegan"
+              ],
+              "allergens": [
+                "sulphites"
+              ]
+            },
+            {
+              "section": "Sparkling",
+              "name": "Rosé Brut 2021",
+              "description": "Wild strawberry and a dry finish. 12% ABV. Contains sulphites.",
+              "price": "7.00",
+              "diets": [
+                "vegan"
+              ],
+              "allergens": [
+                "sulphites"
+              ]
+            },
+            {
+              "section": "White",
+              "name": "2023 Bacchus",
+              "description": "Elderflower, lime and a crisp finish. 11.5% ABV. Contains sulphites.",
+              "price": "5.00",
+              "diets": [
+                "vegan"
+              ],
+              "allergens": [
+                "sulphites"
+              ]
+            },
+            {
+              "section": "White",
+              "name": "2022 Estate Chardonnay",
+              "description": "Pear and toast from a short time in oak. 12.5% ABV. Contains sulphites.",
+              "price": "6.00",
+              "diets": [
+                "vegan"
+              ],
+              "allergens": [
+                "sulphites"
+              ],
+              "sold_out": true
+            },
+            {
+              "section": "Red",
+              "name": "2022 Pinot Noir",
+              "description": "Cherry, tea and soft tannins. 12.5% ABV. Contains sulphites.",
+              "price": "6.50",
+              "diets": [
+                "vegan"
+              ],
+              "allergens": [
+                "sulphites"
+              ]
+            },
+            {
+              "section": "Cider",
+              "name": "Farmhouse Dry Cider",
+              "description": "Still, dry and tannic, made from our own orchard. 6.0% ABV.",
+              "price": "4.00"
+            },
+            {
+              "section": "Cider",
+              "name": "Orchard Medium Cider",
+              "description": "Lightly sparkling and juicy. 5.0% ABV.",
+              "price": "4.00"
+            },
+            {
+              "section": "Gin",
+              "name": "Mossfield Dry Gin with tonic",
+              "description": "Juniper, orange peel and orchard apple, served long. 40% ABV.",
+              "price": "5.50"
+            },
+            {
+              "section": "Cheese plate",
+              "name": "Local cheese plate",
+              "description": "Three cheeses with chutney and bread. Contains milk, gluten and sulphites.",
+              "price": "9.50",
+              "allergens": [
+                "milk",
+                "gluten",
+                "sulphites"
+              ]
+            }
+          ],
+          "served": "Wed to Sun, 11:00 to 17:00",
+          "valid_on": "{{date:+0}}",
+          "notes": "Everyone pouring is over 18. We may ask for ID: we operate Challenge 25."
+        }
+      }
+    ],
+    "table-booking-page": [
+      {
+        "name": "Book a tasting",
+        "slug": "reserve",
+        "days_ago": 30,
+        "content": "<p>This page is provided by the table-booking plugin: guests pick a tasting, a date, a time and the number of people. It appears here once the plugin is installed. Until then, call <a href=\"tel:+441632960240\">+44 1632 960240</a> or write to <a href=\"mailto:hello@example.com\">hello@example.com</a>.</p>"
+      },
+      {
+        "name": "Manage your booking",
+        "slug": "my-reservation",
+        "days_ago": 30,
+        "content": "<p>This page is provided by the table-booking plugin: guests change or cancel a booking with the link in their confirmation email. It appears here once the plugin is installed. Until then, call <a href=\"tel:+441632960240\">+44 1632 960240</a>.</p>"
+      },
+      {
+        "name": "Gift cards",
+        "slug": "gift-cards",
+        "days_ago": 30,
+        "content": "<p>This page is provided by the table-booking plugin: guests buy a gift card for a tasting or an amount. It appears here once the plugin is installed. Until then, write to <a href=\"mailto:hello@example.com\">hello@example.com</a> and we will post one.</p>"
+      }
+    ],
+    "product": [
+      {
+        "name": "2022 Pinot Noir",
+        "slug": "2022-pinot-noir",
+        "days_ago": 1,
+        "category_slug": "wine",
+        "description": "Cherry, tea and soft tannins from the top block.",
+        "excerpt": "Cherry, tea and soft tannins from the top block.",
+        "featured_image": "{{media:wine-red.webp}}",
+        "attributes": {
+          "price": 22,
+          "summary": "Cherry, tea and soft tannins from the top block.",
+          "details": "<p>Picked by hand in the first week of October and aged for ten months in old oak. Soft and savoury, it is at its best with roast chicken or mushrooms.</p><p>Contains sulphites.</p>",
+          "brand": "Mossfield Estate",
+          "confirm_text": "I confirm that I am 18 or over.",
+          "specs": [
+            {
+              "label": "Vintage",
+              "value": "2022"
+            },
+            {
+              "label": "Grape",
+              "value": "Pinot Noir"
+            },
+            {
+              "label": "ABV",
+              "value": "12.5%"
+            },
+            {
+              "label": "Bottle",
+              "value": "75 cl"
+            },
+            {
+              "label": "Contains",
+              "value": "Sulphites"
+            }
+          ],
+          "gallery": [
+            "{{media:wine-red.webp}}",
+            "{{media:cellar.webp}}"
+          ],
+          "sku": "MFE-PN22",
+          "weight_g": 1300,
+          "option_label": "Pack",
+          "variants": [
+            {
+              "key": "bottle",
+              "label": "Bottle",
+              "sku": "MFE-PN22-1",
+              "price": 22
+            },
+            {
+              "key": "case-of-six",
+              "label": "Case of six",
+              "sku": "MFE-PN22-6",
+              "price": 120,
+              "weight_g": 7800
+            }
+          ],
+          "max_per_order": 24
+        }
+      },
+      {
+        "name": "2023 Bacchus",
+        "slug": "2023-bacchus",
+        "days_ago": 2,
+        "category_slug": "wine",
+        "description": "Elderflower, lime and a crisp, dry finish.",
+        "excerpt": "Elderflower, lime and a crisp, dry finish.",
+        "featured_image": "{{media:wine-white.webp}}",
+        "attributes": {
+          "price": 18,
+          "summary": "Elderflower, lime and a crisp, dry finish.",
+          "details": "<p>A cool, slow ferment keeps the fruit bright. Drink it young with fish, goat's cheese or on its own in the garden.</p><p>Contains sulphites.</p>",
+          "brand": "Mossfield Estate",
+          "confirm_text": "I confirm that I am 18 or over.",
+          "specs": [
+            {
+              "label": "Vintage",
+              "value": "2023"
+            },
+            {
+              "label": "Grape",
+              "value": "Bacchus"
+            },
+            {
+              "label": "ABV",
+              "value": "11.5%"
+            },
+            {
+              "label": "Bottle",
+              "value": "75 cl"
+            },
+            {
+              "label": "Contains",
+              "value": "Sulphites"
+            }
+          ],
+          "gallery": [
+            "{{media:wine-white.webp}}",
+            "{{media:orchard.webp}}"
+          ],
+          "sku": "MFE-BA23",
+          "weight_g": 1300,
+          "compare_at_price": 21
+        }
+      },
+      {
+        "name": "2023 Estate Rosé",
+        "slug": "2023-estate-rose",
+        "days_ago": 3,
+        "category_slug": "wine",
+        "description": "Pale, dry and full of wild strawberry.",
+        "excerpt": "Pale, dry and full of wild strawberry.",
+        "featured_image": "{{media:wine-white.webp}}",
+        "attributes": {
+          "price": 16,
+          "summary": "Pale, dry and full of wild strawberry.",
+          "details": "<p>Pressed straight after picking for a pale colour and a dry finish. One of the first wines to sell out each summer.</p><p>Contains sulphites.</p>",
+          "brand": "Mossfield Estate",
+          "confirm_text": "I confirm that I am 18 or over.",
+          "specs": [
+            {
+              "label": "Vintage",
+              "value": "2023"
+            },
+            {
+              "label": "Grape",
+              "value": "Pinot Noir, Pinot Meunier"
+            },
+            {
+              "label": "ABV",
+              "value": "12%"
+            },
+            {
+              "label": "Bottle",
+              "value": "75 cl"
+            },
+            {
+              "label": "Contains",
+              "value": "Sulphites"
+            }
+          ],
+          "gallery": [
+            "{{media:wine-white.webp}}",
+            "{{media:hero-estate.webp}}"
+          ],
+          "sku": "MFE-RO23",
+          "weight_g": 1300,
+          "max_per_order": 12
+        }
+      },
+      {
+        "name": "Mossfield Brut 2020",
+        "slug": "mossfield-brut-2020",
+        "days_ago": 4,
+        "category_slug": "sparkling",
+        "description": "Our traditional-method sparkling, bright apple and brioche.",
+        "excerpt": "Our traditional-method sparkling, bright apple and brioche.",
+        "featured_image": "{{media:sparkling.webp}}",
+        "attributes": {
+          "price": 32,
+          "summary": "Our traditional-method sparkling, bright apple and brioche.",
+          "details": "<p>Made by the traditional method and left on its lees for thirty months. Fine bubbles, green apple and a toasty finish.</p><p>Contains sulphites.</p>",
+          "brand": "Mossfield Estate",
+          "confirm_text": "I confirm that I am 18 or over.",
+          "specs": [
+            {
+              "label": "Vintage",
+              "value": "2020"
+            },
+            {
+              "label": "Method",
+              "value": "Traditional"
+            },
+            {
+              "label": "Time on lees",
+              "value": "30 months"
+            },
+            {
+              "label": "ABV",
+              "value": "12%"
+            },
+            {
+              "label": "Bottle",
+              "value": "75 cl"
+            },
+            {
+              "label": "Contains",
+              "value": "Sulphites"
+            }
+          ],
+          "gallery": [
+            "{{media:sparkling.webp}}",
+            "{{media:club-box.webp}}"
+          ],
+          "sku": "MFE-BR20",
+          "weight_g": 1400,
+          "option_label": "Size",
+          "variants": [
+            {
+              "key": "bottle",
+              "label": "Bottle",
+              "sku": "MFE-BR20-75",
+              "price": 32
+            },
+            {
+              "key": "half",
+              "label": "Half bottle",
+              "sku": "MFE-BR20-37",
+              "price": 18,
+              "weight_g": 750
+            }
+          ]
+        }
+      },
+      {
+        "name": "Brut Reserve magnum",
+        "slug": "brut-reserve-magnum",
+        "days_ago": 5,
+        "category_slug": "sparkling",
+        "description": "A 1.5 litre bottle of our Brut, for a table of eight.",
+        "excerpt": "A 1.5 litre bottle of our Brut, for a table of eight.",
+        "featured_image": "{{media:sparkling.webp}}",
+        "attributes": {
+          "price": 70,
+          "summary": "A 1.5 litre bottle of our Brut, for a table of eight.",
+          "details": "<p>Our Brut in a magnum, aged in the bottle for a further six months. Heavy and fragile, so it is collection only from the barn.</p><p>Contains sulphites.</p>",
+          "brand": "Mossfield Estate",
+          "confirm_text": "I confirm that I am 18 or over.",
+          "specs": [
+            {
+              "label": "Vintage",
+              "value": "2019"
+            },
+            {
+              "label": "Size",
+              "value": "150 cl"
+            },
+            {
+              "label": "ABV",
+              "value": "12%"
+            },
+            {
+              "label": "Contains",
+              "value": "Sulphites"
+            }
+          ],
+          "gallery": [
+            "{{media:sparkling.webp}}",
+            "{{media:cellar.webp}}"
+          ],
+          "sku": "MFE-BRM",
+          "weight_g": 2900,
+          "pickup_only": true,
+          "max_per_order": 2
+        }
+      },
+      {
+        "name": "Orchard Dry Cider cans",
+        "slug": "orchard-dry-cider-cans",
+        "days_ago": 6,
+        "category_slug": "cider",
+        "description": "Our dry cider in 330 ml cans, sold in fours.",
+        "excerpt": "Our dry cider in 330 ml cans, sold in fours.",
+        "featured_image": "{{media:cider-cans.webp}}",
+        "attributes": {
+          "price": 3.2,
+          "summary": "Our dry cider in 330 ml cans, sold in fours.",
+          "details": "<p>Dry, crisp and lightly sparkling, from apples grown a hundred metres from the press house. Sold in fours, one price per can.</p><p>No added sugar.</p>",
+          "brand": "Mossfield Estate",
+          "confirm_text": "I confirm that I am 18 or over.",
+          "specs": [
+            {
+              "label": "Apples",
+              "value": "Dessert and cider blend"
+            },
+            {
+              "label": "ABV",
+              "value": "5.0%"
+            },
+            {
+              "label": "Can",
+              "value": "330 ml"
+            },
+            {
+              "label": "Sold",
+              "value": "In fours"
+            }
+          ],
+          "gallery": [
+            "{{media:cider-cans.webp}}",
+            "{{media:orchard.webp}}"
+          ],
+          "sku": "MFE-CAN",
+          "weight_g": 380,
+          "quantity_step": 4,
+          "min_per_order": 4,
+          "max_per_order": 48
+        }
+      },
+      {
+        "name": "Farmhouse Still Cider",
+        "slug": "farmhouse-still-cider",
+        "days_ago": 7,
+        "category_slug": "cider",
+        "description": "Still, dry and tannic: cider the old way.",
+        "excerpt": "Still, dry and tannic: cider the old way.",
+        "featured_image": "{{media:cider-bottle.webp}}",
+        "attributes": {
+          "price": 9,
+          "summary": "Still, dry and tannic: cider the old way.",
+          "details": "<p>Wild-yeast fermented in old barrels and bottled flat. A savoury drink for the table, good with pork and strong cheese.</p>",
+          "brand": "Mossfield Estate",
+          "confirm_text": "I confirm that I am 18 or over.",
+          "specs": [
+            {
+              "label": "ABV",
+              "value": "6.0%"
+            },
+            {
+              "label": "Bottle",
+              "value": "75 cl"
+            },
+            {
+              "label": "Apples",
+              "value": "Bittersweet blend"
+            }
+          ],
+          "gallery": [
+            "{{media:cider-bottle.webp}}",
+            "{{media:orchard.webp}}"
+          ],
+          "sku": "MFE-CFS",
+          "weight_g": 1250,
+          "option_label": "Style",
+          "variants": [
+            {
+              "key": "dry",
+              "label": "Dry",
+              "sku": "MFE-CFS-D",
+              "price": 9
+            },
+            {
+              "key": "medium",
+              "label": "Medium",
+              "sku": "MFE-CFS-M",
+              "price": 9
+            }
+          ]
+        }
+      },
+      {
+        "name": "Mossfield Dry Gin",
+        "slug": "mossfield-dry-gin",
+        "days_ago": 8,
+        "category_slug": "spirits",
+        "description": "Juniper, orange peel and orchard apple.",
+        "excerpt": "Juniper, orange peel and orchard apple.",
+        "featured_image": "{{media:gin.webp}}",
+        "attributes": {
+          "price": 34,
+          "summary": "Juniper, orange peel and orchard apple.",
+          "details": "<p>A small-batch gin distilled with juniper, orange peel and apples from our own trees. Serve long with tonic and a slice of apple.</p>",
+          "brand": "Mossfield Estate",
+          "confirm_text": "I confirm that I am 18 or over.",
+          "specs": [
+            {
+              "label": "ABV",
+              "value": "40%"
+            },
+            {
+              "label": "Bottle",
+              "value": "70 cl"
+            },
+            {
+              "label": "Botanicals",
+              "value": "Juniper, orange peel, apple, coriander"
+            }
+          ],
+          "gallery": [
+            "{{media:gin.webp}}",
+            "{{media:orchard.webp}}"
+          ],
+          "sku": "MFE-GIN",
+          "weight_g": 1100,
+          "max_per_order": 6,
+          "option_label": "Size",
+          "variants": [
+            {
+              "key": "70cl",
+              "label": "70 cl",
+              "sku": "MFE-GIN-70",
+              "price": 34
+            },
+            {
+              "key": "20cl",
+              "label": "20 cl",
+              "sku": "MFE-GIN-20",
+              "price": 12,
+              "weight_g": 450
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "menus": {
+    "header": [
+      {
+        "label": "Tastings",
+        "page": "tastings"
+      },
+      {
+        "label": "Shop",
+        "url": "/shop"
+      },
+      {
+        "label": "Club",
+        "page": "subscribe"
+      },
+      {
+        "label": "Events",
+        "page": "events"
+      },
+      {
+        "label": "Visit",
+        "page": "visit"
+      },
+      {
+        "label": "Cart",
+        "page": "cart"
+      }
+    ],
+    "footer": [
+      {
+        "label": "Our story",
+        "page": "about"
+      },
+      {
+        "label": "What's pouring",
+        "page": "pouring"
+      },
+      {
+        "label": "Private events",
+        "page": "private-events"
+      },
+      {
+        "label": "Gift cards",
+        "url": "/gift-cards"
+      },
+      {
+        "label": "Trade",
+        "page": "trade"
+      },
+      {
+        "label": "Delivery and returns",
+        "page": "delivery-and-returns"
+      },
+      {
+        "label": "FAQ",
+        "page": "faq"
+      },
+      {
+        "label": "Terms",
+        "page": "terms"
+      },
+      {
+        "label": "Privacy",
+        "page": "privacy"
+      },
+      {
+        "label": "Manage booking",
+        "url": "/my-reservation"
+      }
+    ]
+  },
+  "screenshot": "/",
+  "shots": [
+    {
+      "name": "home",
+      "path": "/"
+    },
+    {
+      "name": "shop",
+      "path": "/shop"
+    },
+    {
+      "name": "product",
+      "path": "/products/2022-pinot-noir"
+    },
+    {
+      "name": "tasting",
+      "path": "/tastings/estate-tasting"
+    },
+    {
+      "name": "space",
+      "path": "/private-events/the-barn"
+    },
+    {
+      "name": "menu",
+      "path": "/pouring/this-week"
+    },
+    {
+      "name": "tastings",
+      "path": "/tastings"
+    },
+    {
+      "name": "pouring",
+      "path": "/pouring"
+    },
+    {
+      "name": "events",
+      "path": "/events"
+    },
+    {
+      "name": "private-events",
+      "path": "/private-events"
+    },
+    {
+      "name": "subscribe",
+      "path": "/subscribe"
+    },
+    {
+      "name": "cart",
+      "path": "/cart"
+    },
+    {
+      "name": "visit",
+      "path": "/visit"
+    },
+    {
+      "name": "about",
+      "path": "/about"
+    },
+    {
+      "name": "trade",
+      "path": "/trade"
+    },
+    {
+      "name": "delivery-and-returns",
+      "path": "/delivery-and-returns"
+    },
+    {
+      "name": "faq",
+      "path": "/faq"
+    },
+    {
+      "name": "terms",
+      "path": "/terms"
+    },
+    {
+      "name": "privacy",
+      "path": "/privacy"
+    },
+    {
+      "name": "reserve",
+      "path": "/reserve"
+    },
+    {
+      "name": "my-reservation",
+      "path": "/my-reservation"
+    },
+    {
+      "name": "gift-cards",
+      "path": "/gift-cards"
+    }
+  ]
+}
