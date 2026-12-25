@@ -508,52 +508,60 @@
           "content": {
             "payments_ready": true,
             "email_needed": false,
-            "from": "£180",
-            "then": "per year",
+            "from": "/",
             "annual_only": true,
             "show_free": false,
             "tiers": [
               {
                 "slug": "full",
                 "name": "Full",
-                "monthly": "",
-                "annual": "£480",
-                "trial": 0,
+                "monthly": "Annual only",
+                "annual": "£480 a year (£40 a month)",
                 "invoice": true,
                 "benefits": [
                   "Directory listing",
                   "Every resource",
                   "Vote at the annual meeting",
                   "Policy briefings"
-                ]
+                ],
+                "per_year": "£480 per year"
               },
               {
                 "slug": "associate",
                 "name": "Associate",
-                "monthly": "",
-                "annual": "£320",
-                "trial": 0,
+                "monthly": "Annual only",
+                "annual": "£320 a year (£26.67 a month)",
                 "invoice": true,
                 "benefits": [
                   "Directory listing",
                   "Every resource",
                   "Events at member rates"
-                ]
+                ],
+                "per_year": "£320 per year"
               },
               {
                 "slug": "affiliate",
                 "name": "Affiliate",
-                "monthly": "",
-                "annual": "£180",
-                "trial": 0,
+                "monthly": "Annual only",
+                "annual": "£180 a year (£15 a month)",
                 "invoice": false,
                 "benefits": [
                   "Directory listing",
                   "Public resources",
                   "Newsletter"
-                ]
+                ],
+                "per_year": "£180 per year"
               }
-            ]
+            ],
+            "invoice_form": {
+              "countries": [
+                {
+                  "code": "GB",
+                  "name": "United Kingdom"
+                }
+              ],
+              "days": 30
+            }
           }
         }
       ]
@@ -586,7 +594,13 @@
             "renews": {
               "date": "{{date:+200}}",
               "by": "invoice"
-            }
+            },
+            "state": "member",
+            "email": "owner@example.com",
+            "plan": "Full",
+            "lists": [],
+            "saved": [],
+            "saved_count": 0
           }
         }
       ]
@@ -712,13 +726,13 @@
               {
                 "name": "Harrow Pike",
                 "image": "{{media:logo-1.png}}",
-                "link": "https://harrow.example",
+                "link": "https://harrowpike.example",
                 "size": "md"
               },
               {
                 "name": "Fenwick",
                 "image": "{{media:logo-2.png}}",
-                "link": "https://fenwick.example",
+                "link": "https://fenwickjoinery.example",
                 "size": "md"
               },
               {
@@ -855,11 +869,26 @@
                   "key": "f1",
                   "label": "Sector",
                   "options": [
-                    "Sawmills",
-                    "Merchants",
-                    "Joinery",
-                    "Forestry",
-                    "Haulage"
+                    {
+                      "value": "Sawmills",
+                      "label": "Sawmills"
+                    },
+                    {
+                      "value": "Merchants",
+                      "label": "Merchants"
+                    },
+                    {
+                      "value": "Joinery",
+                      "label": "Joinery"
+                    },
+                    {
+                      "value": "Forestry",
+                      "label": "Forestry"
+                    },
+                    {
+                      "value": "Haulage",
+                      "label": "Haulage"
+                    }
                   ],
                   "selected": ""
                 },
@@ -867,11 +896,26 @@
                   "key": "f2",
                   "label": "Region",
                   "options": [
-                    "North",
-                    "Midlands",
-                    "South West",
-                    "Scotland",
-                    "Wales"
+                    {
+                      "value": "North",
+                      "label": "North"
+                    },
+                    {
+                      "value": "Midlands",
+                      "label": "Midlands"
+                    },
+                    {
+                      "value": "South West",
+                      "label": "South West"
+                    },
+                    {
+                      "value": "Scotland",
+                      "label": "Scotland"
+                    },
+                    {
+                      "value": "Wales",
+                      "label": "Wales"
+                    }
                   ],
                   "selected": ""
                 },
@@ -879,26 +923,153 @@
                   "key": "type",
                   "label": "Membership type",
                   "options": [
-                    "Full",
-                    "Associate",
-                    "Affiliate"
+                    {
+                      "value": "full",
+                      "label": "Full"
+                    },
+                    {
+                      "value": "associate",
+                      "label": "Associate"
+                    },
+                    {
+                      "value": "affiliate",
+                      "label": "Affiliate"
+                    }
                   ],
                   "selected": ""
                 }
               ],
               "letters": [
-                "A",
-                "B",
-                "C",
-                "D",
-                "E",
-                "F",
-                "G",
-                "H",
-                "K",
-                "L",
-                "O",
-                "W"
+                {
+                  "letter": "A",
+                  "href": "/directory?letter=A",
+                  "on": false
+                },
+                {
+                  "letter": "B",
+                  "href": "/directory?letter=B",
+                  "on": false
+                },
+                {
+                  "letter": "C",
+                  "href": "/directory?letter=C",
+                  "on": false
+                },
+                {
+                  "letter": "D",
+                  "href": "/directory?letter=D",
+                  "on": false
+                },
+                {
+                  "letter": "E",
+                  "href": "/directory?letter=E",
+                  "on": false
+                },
+                {
+                  "letter": "F",
+                  "href": "/directory?letter=F",
+                  "on": false
+                },
+                {
+                  "letter": "G",
+                  "href": "/directory?letter=G",
+                  "on": false
+                },
+                {
+                  "letter": "H",
+                  "href": "/directory?letter=H",
+                  "on": false
+                },
+                {
+                  "letter": "I",
+                  "href": "/directory?letter=I",
+                  "on": false
+                },
+                {
+                  "letter": "J",
+                  "href": "/directory?letter=J",
+                  "on": false
+                },
+                {
+                  "letter": "K",
+                  "href": "/directory?letter=K",
+                  "on": false
+                },
+                {
+                  "letter": "L",
+                  "href": "/directory?letter=L",
+                  "on": false
+                },
+                {
+                  "letter": "M",
+                  "href": "/directory?letter=M",
+                  "on": false
+                },
+                {
+                  "letter": "N",
+                  "href": "/directory?letter=N",
+                  "on": false
+                },
+                {
+                  "letter": "O",
+                  "href": "/directory?letter=O",
+                  "on": false
+                },
+                {
+                  "letter": "P",
+                  "href": "/directory?letter=P",
+                  "on": false
+                },
+                {
+                  "letter": "Q",
+                  "href": "/directory?letter=Q",
+                  "on": false
+                },
+                {
+                  "letter": "R",
+                  "href": "/directory?letter=R",
+                  "on": false
+                },
+                {
+                  "letter": "S",
+                  "href": "/directory?letter=S",
+                  "on": false
+                },
+                {
+                  "letter": "T",
+                  "href": "/directory?letter=T",
+                  "on": false
+                },
+                {
+                  "letter": "U",
+                  "href": "/directory?letter=U",
+                  "on": false
+                },
+                {
+                  "letter": "V",
+                  "href": "/directory?letter=V",
+                  "on": false
+                },
+                {
+                  "letter": "W",
+                  "href": "/directory?letter=W",
+                  "on": false
+                },
+                {
+                  "letter": "X",
+                  "href": "/directory?letter=X",
+                  "on": false
+                },
+                {
+                  "letter": "Y",
+                  "href": "/directory?letter=Y",
+                  "on": false
+                },
+                {
+                  "letter": "Z",
+                  "href": "/directory?letter=Z",
+                  "on": false
+                }
               ],
               "results": [
                 {
@@ -907,7 +1078,8 @@
                   "initials": "HP",
                   "line": "Sawmill and kiln drying, Yorkshire",
                   "since": 1994,
-                  "tier": "Full"
+                  "tier": "Full",
+                  "href": "/directory/harrow-pike-timber"
                 },
                 {
                   "slug": "fenwick-and-daughters-joinery",
@@ -915,15 +1087,8 @@
                   "initials": "FD",
                   "line": "Bespoke joinery and staircases, Midlands",
                   "since": 2003,
-                  "tier": "Full"
-                },
-                {
-                  "slug": "oldmoor-sawmill",
-                  "name": "Oldmoor Sawmill",
-                  "initials": "OS",
-                  "line": "Small sawmill, North",
-                  "since": 2011,
-                  "tier": "Affiliate"
+                  "tier": "Full",
+                  "href": "/directory/fenwick-and-daughters-joinery"
                 },
                 {
                   "slug": "ashgrove-timber-merchants",
@@ -931,7 +1096,8 @@
                   "initials": "AT",
                   "line": "Merchant and delivery, South West",
                   "since": 1989,
-                  "tier": "Full"
+                  "tier": "Full",
+                  "href": "/directory/ashgrove-timber-merchants"
                 },
                 {
                   "slug": "brackenridge-forestry",
@@ -939,7 +1105,8 @@
                   "initials": "BF",
                   "line": "Forest management and harvesting, Scotland",
                   "since": 2008,
-                  "tier": "Associate"
+                  "tier": "Associate",
+                  "href": "/directory/brackenridge-forestry"
                 },
                 {
                   "slug": "calder-vale-haulage",
@@ -947,7 +1114,8 @@
                   "initials": "CV",
                   "line": "Round timber haulage, North",
                   "since": 2015,
-                  "tier": "Associate"
+                  "tier": "Associate",
+                  "href": "/directory/calder-vale-haulage"
                 },
                 {
                   "slug": "dunmore-oak-frames",
@@ -955,7 +1123,8 @@
                   "initials": "DO",
                   "line": "Green oak frames, Wales",
                   "since": 2001,
-                  "tier": "Full"
+                  "tier": "Full",
+                  "href": "/directory/dunmore-oak-frames"
                 },
                 {
                   "slug": "elmstead-pallets",
@@ -963,7 +1132,8 @@
                   "initials": "EP",
                   "line": "Pallets and packaging, Midlands",
                   "since": 2019,
-                  "tier": "Affiliate"
+                  "tier": "Affiliate",
+                  "href": "/directory/elmstead-pallets"
                 },
                 {
                   "slug": "greywater-treatment-co",
@@ -971,7 +1141,8 @@
                   "initials": "GT",
                   "line": "Preservation and treatment, South West",
                   "since": 2006,
-                  "tier": "Associate"
+                  "tier": "Associate",
+                  "href": "/directory/greywater-treatment-co"
                 },
                 {
                   "slug": "kestle-moor-sawmills",
@@ -979,7 +1150,8 @@
                   "initials": "KM",
                   "line": "Hardwood sawmill, Wales",
                   "since": 1997,
-                  "tier": "Full"
+                  "tier": "Full",
+                  "href": "/directory/kestle-moor-sawmills"
                 },
                 {
                   "slug": "larchfield-timber-engineering",
@@ -987,7 +1159,8 @@
                   "initials": "LT",
                   "line": "Trusses and engineered timber, Scotland",
                   "since": 2012,
-                  "tier": "Full"
+                  "tier": "Full",
+                  "href": "/directory/larchfield-timber-engineering"
                 },
                 {
                   "slug": "westbeck-panel-products",
@@ -995,13 +1168,34 @@
                   "initials": "WP",
                   "line": "Panels and boards, Midlands",
                   "since": 2017,
-                  "tier": "Affiliate"
+                  "tier": "Affiliate",
+                  "href": "/directory/westbeck-panel-products"
+                },
+                {
+                  "slug": "thornley-kiln-services",
+                  "name": "Thornley Kiln Services",
+                  "initials": "TK",
+                  "line": "Kiln drying and conditioning, Midlands",
+                  "since": 2014,
+                  "tier": "Associate",
+                  "href": "/directory/thornley-kiln-services"
                 }
               ],
               "count": 12,
               "page": 1,
               "pages": 1,
-              "mode": "public"
+              "mode": "public",
+              "count_text": "12 members match",
+              "has_pages": false,
+              "pages_links": [
+                {
+                  "n": 1,
+                  "href": "/directory",
+                  "on": true
+                }
+              ],
+              "prev_href": "",
+              "next_href": ""
             }
           }
         ]
@@ -1043,8 +1237,9 @@
                 }
               ],
               "members_only_hidden": true,
-              "signin_url": "/signin",
-              "not_listed": false
+              "signin_url": "/signin?from=%2Fdirectory%2Fharrow-pike-timber",
+              "not_listed": false,
+              "back_href": "/directory"
             }
           }
         ]
@@ -1101,30 +1296,25 @@
                 }
               ],
               "members_only_hidden": false,
-              "signin_url": "/signin",
-              "not_listed": false
+              "signin_url": "/signin?from=%2Fdirectory%2Ffenwick-and-daughters-joinery",
+              "not_listed": false,
+              "back_href": "/directory"
             }
           }
         ]
       },
       {
-        "name": "Oldmoor Sawmill",
-        "slug": "oldmoor-sawmill",
+        "name": "Pennine Stave Works",
+        "slug": "pennine-stave-works",
         "parent": "directory",
-        "description": "Member profile: Oldmoor Sawmill.",
+        "description": "Member profile: not listed.",
         "sections": [
           {
             "id": "profile",
             "type": "members_profile",
             "content": {
-              "name": "Oldmoor Sawmill",
-              "tier": "Affiliate",
-              "since": 2011,
-              "current": false,
-              "fields": [],
-              "members_only_hidden": false,
-              "signin_url": "/signin",
-              "not_listed": true
+              "not_listed": true,
+              "back_href": "/directory"
             }
           }
         ]
@@ -1316,7 +1506,7 @@
     },
     {
       "name": "profile-not-listed",
-      "path": "/directory/oldmoor-sawmill"
+      "path": "/directory/pennine-stave-works"
     },
     {
       "name": "not-found",
