@@ -1,7 +1,8 @@
-<!-- Dev only, never packaged. The structure of the cart and members plugins' sections as the
-     first-party goldens and templates print them, each wrapped the way the engine wraps a page
-     block, text invented. The payment link points at /checkout so nothing here
-     leaves the site. Re-copy when the plugin changes. shoot-winery.mjs swaps one
+<!-- Dev only, never packaged. The structure of the cart, members, event and reviews plugins'
+     pieces as the first-party goldens and templates print them, each wrapped the way the engine
+     wraps a page block (the event widgets sit in a builder container, with the widget's own CSS
+     inline as the plugin links it), text invented. The payment link points at /checkout so
+     nothing here leaves the site. Re-copy when a plugin changes. shoot-winery.mjs swaps one
      template into a seed page. -->
 <template id="buy-basic">
 <div class="ita-wrap ita-entry--product"><div class="ita-prod__intro"><div class="ita-buy">
@@ -294,4 +295,172 @@
 <p><button type="submit">Save</button></p></form>
 <p><a href="/account">Your account</a></p>
 </div></section>
+</template>
+
+<template id="reviews">
+<section class="hm-section hm-section--reviews"><section class="reviews hm-reviews">
+<style>
+.hm-reviews { box-sizing: border-box; max-width: var(--hm-reviews-width, 1100px); margin: 0 auto; padding: var(--hm-reviews-padding, 48px 24px); color: inherit; font: inherit; }
+.hm-reviews *, .hm-reviews *::before, .hm-reviews *::after { box-sizing: inherit; }
+.hm-reviews p { margin: 0; }
+.hm-reviews a { color: inherit; text-decoration: underline; }
+.hm-reviews .reviews-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 24px; margin-bottom: 24px; }
+.hm-reviews .reviews-summary { margin-left: auto; opacity: 0.75; }
+.hm-reviews .reviews-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--hm-reviews-gap, 16px); }
+.hm-reviews .review { display: flex; flex-direction: column; gap: 8px; padding: 16px; border: 1px solid var(--hm-reviews-border, rgba(128, 128, 128, 0.3)); border-radius: var(--hm-reviews-radius, 8px); background: var(--hm-reviews-card-bg, transparent); }
+.hm-reviews .review-stars { color: var(--hm-reviews-star, #d99a00); letter-spacing: 1px; }
+.hm-reviews .review-text { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 5; line-clamp: 5; overflow: hidden; }
+.hm-reviews .review-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin-top: auto; font-size: 0.9em; font-weight: 600; }
+.hm-reviews .review-source { font-size: 0.8em; opacity: 0.65; }
+.hm-reviews .reviews-attribution { margin-top: 16px; font-size: 0.8em; opacity: 0.65; }
+@media (max-width: 900px) { .hm-reviews .reviews-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .hm-reviews .reviews-list { grid-template-columns: 1fr; } }
+</style>
+<header class="reviews-header"><p class="reviews-summary">4.8 out of 5 from 126 reviews</p></header>
+<div class="reviews-list">
+<article class="review">
+<p class="review-stars" aria-label="5 out of 5">★★★★★</p>
+<p class="review-text">A lovely afternoon in the barn. The Pinot was the best bottle we took home.</p>
+<p class="review-meta">Alex P. · 2 weeks ago</p>
+<p class="review-source">Google Maps</p>
+</article>
+<article class="review">
+<p class="review-stars" aria-label="5 out of 5">★★★★★</p>
+<p class="review-text">Friendly, unhurried and very good value. We will be back for the harvest day.</p>
+<p class="review-meta">Sam W. · a month ago</p>
+<p class="review-source">Google Maps</p>
+</article>
+<article class="review">
+<p class="review-stars" aria-label="4 out of 5">★★★★☆</p>
+<p class="review-text">Great cider flight and a beautiful view. Parking is a short walk.</p>
+<p class="review-meta">Jo R. · 2 months ago</p>
+<p class="review-source">Google Maps</p>
+</article>
+</div>
+<p class="reviews-attribution"><a href="#" rel="noopener nofollow">Reviews from Google Maps</a></p>
+</section></section>
+</template>
+
+<template id="event-card">
+<div class="ita-wrap"><style>
+.hm-event-calendar_event-card{display:block;margin:var(--hm-space-4,1rem) 0;padding:var(--hm-space-4,1rem);border:1px solid var(--hm-color-border,#d8dce3);border-radius:var(--hm-radius,.5rem)}
+.hm-event-calendar_event-card h2{margin:0 0 var(--hm-space-3,.75rem);font-size:1.25rem}
+.hm-event-calendar_event-card .name{margin:0 0 var(--hm-space-3,.75rem);font-weight:600}
+.hm-event-calendar_event-card .badge{display:inline-block;margin-inline-start:var(--hm-space-2,.5rem);padding:0 var(--hm-space-2,.5rem);border:1px solid var(--hm-color-border,#d8dce3);border-radius:999px;font-size:.75rem;font-weight:600;vertical-align:middle}
+.hm-event-calendar_event-card .hm-ec-chip{display:inline-block;padding:0 var(--hm-space-2,.5rem);border:1px solid var(--hm-color-border,#d8dce3);border-radius:999px;font-size:.75rem;font-weight:600}
+.hm-event-calendar_event-card .tickets{margin:var(--hm-space-4,1rem) 0 var(--hm-space-3,.75rem)}
+.hm-event-calendar_event-card dl{display:grid;grid-template-columns:max-content 1fr;gap:var(--hm-space-2,.5rem) var(--hm-space-4,1rem);margin:0}
+.hm-event-calendar_event-card dt{font-weight:600}
+.hm-event-calendar_event-card dd{margin:0}
+.hm-event-calendar_event-card .map{display:block;max-width:32rem;margin-bottom:var(--hm-space-2,.5rem)}
+.hm-event-calendar_event-card .tiles{display:grid;grid-template-columns:1fr 1fr}
+.hm-event-calendar_event-card .map img{display:block;max-width:100%;height:auto}
+.hm-event-calendar_event-card .pin{position:relative;display:block;width:100%;aspect-ratio:1/1;margin-top:-100%;pointer-events:none}
+.hm-event-calendar_event-card .attrib{margin:var(--hm-space-1,.25rem) 0 0;font-size:.75rem}
+.hm-event-calendar_event-card .btn{display:inline-block;padding:var(--hm-space-2,.5rem) var(--hm-space-4,1rem);border-radius:var(--hm-radius,.5rem);background:var(--hm-color-accent,#1a56db);color:var(--hm-color-on-accent,#fff);font-weight:600;text-decoration:none}
+.hm-event-calendar_event-card .video{display:grid;place-items:center;aspect-ratio:16/9;margin:var(--hm-space-4,1rem) 0;background:var(--hm-color-text,#111);border-radius:var(--hm-radius,.5rem);overflow:hidden}
+.hm-event-calendar_event-card .video iframe{display:block;width:100%;height:100%;border:0}
+.hm-event-calendar_event-card .zoom{margin:var(--hm-space-4,1rem) 0}
+.hm-event-calendar_event-card .cal a{margin-inline-start:var(--hm-space-2,.5rem)}
+@media (max-width:600px){.hm-event-calendar_event-card dl{grid-template-columns:1fr}.hm-event-calendar_event-card dd{margin-bottom:var(--hm-space-2,.5rem)}}
+</style>
+<section class="hm-event-calendar_event-card">
+<h2>Event details</h2>
+<p class="name">Harvest Supper <span class="badge">Rescheduled</span></p>
+<dl>
+<dt>When</dt><dd>Saturday 12 October, 18:30 to 22:00</dd>
+<dt>Status</dt><dd>Rescheduled · Rescheduled from Saturday 5 October</dd>
+<dt>Venue</dt><dd>The Tasting Barn <a href="#venue">View venue</a></dd>
+<dt>Lineup</dt><dd>Four courses, wines poured by the maker</dd>
+<dt>Map</dt><dd><a href="#map">View on the map</a></dd>
+<dt>Organizer</dt><dd>Mossfield Estate <a href="#">events@example.com</a></dd>
+<dt>Price</dt><dd>£65</dd>
+<dt>Tickets</dt><dd><span class="hm-ec-chip">12 left</span></dd>
+</dl>
+<p class="tickets"><a class="btn" href="#tickets">Get tickets</a></p>
+<p class="cal">Add to calendar: <a href="#google">Google</a> <a href="#outlook">Outlook</a> <a href="#ics">Apple/iCal</a></p>
+</section></div>
+</template>
+
+<template id="calendar">
+<div class="ita-wrap"><style>
+.hm-event-calendar_calendar .bar,.hm-event-calendar_calendar .filters,.hm-event-calendar_calendar .tabs,.hm-event-calendar_calendar .nav,.hm-event-calendar_calendar .subscribe{display:flex;flex-wrap:wrap;align-items:center;gap:var(--hm-space-2,.5rem);margin:0 0 var(--hm-space-3,.75rem)}
+.hm-event-calendar_calendar .bar input[type="search"]{flex:1 1 14rem}
+.hm-event-calendar_calendar input,.hm-event-calendar_calendar select,.hm-event-calendar_calendar button{padding:var(--hm-space-1,.25rem) var(--hm-space-2,.5rem);font:inherit;border:1px solid var(--hm-color-border,#d8dce3);border-radius:var(--hm-radius,.5rem);background:var(--hm-color-bg,#fff);color:inherit}
+.hm-event-calendar_calendar button{cursor:pointer}
+.hm-event-calendar_calendar .tabs button[aria-pressed="true"]{background:var(--hm-color-accent,#1a56db);color:var(--hm-color-on-accent,#fff);border-color:transparent}
+.hm-event-calendar_calendar .nav .title{flex:1 1 auto;margin:0;font-size:1.25rem;text-align:center}
+.hm-event-calendar_calendar .status{min-height:1.5rem;margin:0 0 var(--hm-space-2,.5rem);color:var(--hm-color-muted,#5b6475)}
+.hm-event-calendar_calendar .grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid var(--hm-color-border,#d8dce3);border-left:1px solid var(--hm-color-border,#d8dce3)}
+.hm-event-calendar_calendar .dow{padding:var(--hm-space-1,.25rem);border-right:1px solid var(--hm-color-border,#d8dce3);border-bottom:1px solid var(--hm-color-border,#d8dce3);font-weight:600;text-align:center}
+.hm-event-calendar_calendar .cell{min-width:0;min-height:5.5rem;padding:var(--hm-space-1,.25rem);border-right:1px solid var(--hm-color-border,#d8dce3);border-bottom:1px solid var(--hm-color-border,#d8dce3)}
+.hm-event-calendar_calendar .cell.out{opacity:.5}
+.hm-event-calendar_calendar .cell.today{background:var(--hm-color-surface,#eef4ff)}
+.hm-event-calendar_calendar .num{display:block;font-weight:600}
+.hm-event-calendar_calendar .chip{display:block;overflow:hidden;margin-top:2px;padding:0 var(--hm-space-1,.25rem);border-radius:var(--hm-radius,.5rem);background:var(--hm-color-surface,#eef4ff);font-size:.8125rem;text-overflow:ellipsis;white-space:nowrap}
+.hm-event-calendar_calendar .more{margin-top:2px;padding:0;border:0;background:none;font-size:.8125rem;text-decoration:underline}
+.hm-event-calendar_calendar .days{display:grid;gap:var(--hm-space-3,.75rem)}
+.hm-event-calendar_calendar .days.week{grid-template-columns:repeat(7,minmax(0,1fr))}
+.hm-event-calendar_calendar .day h3{margin:0 0 var(--hm-space-1,.25rem);font-size:1rem}
+.hm-event-calendar_calendar .list{display:grid;gap:var(--hm-space-3,.75rem);margin:0;padding:0;list-style:none}
+.hm-event-calendar_calendar .item{padding:var(--hm-space-3,.75rem);border:1px solid var(--hm-color-border,#d8dce3);border-radius:var(--hm-radius,.5rem)}
+.hm-event-calendar_calendar .item h4,.hm-event-calendar_calendar .item p{margin:0}
+.hm-event-calendar_calendar .photos{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(14rem,1fr));gap:var(--hm-space-3,.75rem)}
+.hm-event-calendar_calendar .photos img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.hm-event-calendar_calendar .summary dt{margin-top:var(--hm-space-3,.75rem);font-weight:700}
+.hm-event-calendar_calendar .summary dd{margin:0}
+.hm-event-calendar_calendar .places{margin:0;padding:0;list-style:none}
+.hm-event-calendar_calendar .places li{padding:var(--hm-space-2,.5rem) 0;border-bottom:1px solid var(--hm-color-border,#d8dce3)}
+.hm-event-calendar_calendar .subscribe{margin-top:var(--hm-space-3,.75rem)}
+@media (max-width:700px){.hm-event-calendar_calendar .days.week{grid-template-columns:1fr}.hm-event-calendar_calendar .cell{min-height:3.5rem}.hm-event-calendar_calendar .chip{font-size:.75rem}}
+</style>
+<div class="hm-event-calendar_calendar" data-view="month">
+<div class="bar"><input type="search" aria-label="Search events" placeholder="Search events"><select aria-label="Type"><option>All events</option><option>Tastings</option></select></div>
+<div class="tabs"><button type="button" aria-pressed="true">Month</button><button type="button" aria-pressed="false">Week</button><button type="button" aria-pressed="false">List</button></div>
+<div class="nav"><button type="button" aria-label="Previous month">&lsaquo;</button><h3 class="title">October 2030</h3><button type="button" aria-label="Next month">&rsaquo;</button></div>
+<p class="status" role="status">3 events this month</p>
+<div class="grid"><div class="dow">Mon</div><div class="dow">Tue</div><div class="dow">Wed</div><div class="dow">Thu</div><div class="dow">Fri</div><div class="dow">Sat</div><div class="dow">Sun</div>
+<div class="cell out"><span class="num">30</span></div><div class="cell"><span class="num">1</span></div><div class="cell"><span class="num">2</span></div><div class="cell today"><span class="num">3</span></div><div class="cell"><span class="num">4</span></div><div class="cell"><span class="num">5</span><a class="chip" href="#e1">Tasting flight</a></div><div class="cell"><span class="num">6</span></div>
+<div class="cell"><span class="num">7</span></div><div class="cell"><span class="num">8</span></div><div class="cell"><span class="num">9</span></div><div class="cell"><span class="num">10</span></div><div class="cell"><span class="num">11</span></div><div class="cell"><span class="num">12</span><a class="chip" href="#e2">Harvest Supper</a></div><div class="cell"><span class="num">13</span><a class="chip" href="#e3">Cider day</a><button class="more" type="button">+1 more</button></div>
+</div>
+<ul class="list"><li class="item"><h4>Harvest Supper</h4><p>Saturday 12 October, 18:30</p></li></ul>
+<p class="subscribe"><a href="#ics">Subscribe to this calendar</a></p>
+</div></div>
+</template>
+
+<template id="tickets">
+<div class="ita-wrap"><style>
+.hm-event-tickets_tickets{display:block;margin:var(--hm-space-4,1rem) 0;padding:var(--hm-space-4,1rem);border:1px solid var(--hm-color-border,#d8dce3);border-radius:var(--hm-radius,.5rem)}
+.hm-event-tickets_tickets h3{margin:0 0 var(--hm-space-2,.5rem);font-size:1.25rem}
+.hm-event-tickets_tickets .field{display:flex;flex-direction:column;gap:.25rem;margin:0 0 var(--hm-space-2,.5rem)}
+.hm-event-tickets_tickets .field input,.hm-event-tickets_tickets .field textarea{padding:.4rem .5rem;border:1px solid var(--hm-color-border,#d8dce3);border-radius:var(--hm-radius,.5rem);font:inherit;max-width:100%}
+.hm-event-tickets_tickets .field .invalid{border-color:var(--hm-color-danger,#b3261e)}
+.hm-event-tickets_tickets .trap{width:0;height:0;margin:0;padding:0;border:0;overflow:hidden;opacity:0}
+.hm-event-tickets_tickets button{padding:.4rem 1rem;font:inherit;cursor:pointer}
+.hm-event-tickets_tickets .status{margin:var(--hm-space-2,.5rem) 0 0;color:var(--hm-color-muted,#5b6475)}
+.hm-event-tickets_tickets .types{display:block}
+.hm-event-tickets_tickets .row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:0 0 var(--hm-space-2,.5rem)}
+.hm-event-tickets_tickets .field select{padding:.4rem .5rem;font:inherit}
+.hm-event-tickets_tickets .links{margin:var(--hm-space-2,.5rem) 0 0;padding:0;list-style:none}
+.hm-event-tickets_tickets[hidden]{display:none}
+.hm-event-tickets_tickets .totals{margin:0 0 var(--hm-space-2,.5rem)}
+.hm-event-tickets_tickets .totals .line{display:flex;justify-content:space-between;gap:1rem;margin:0}
+.hm-event-tickets_tickets .totals .line:last-child{font-weight:600}
+.hm-event-tickets_tickets .coupon-note{margin:0 0 var(--hm-space-2,.5rem);color:var(--hm-color-danger,#b3261e)}
+.hm-event-tickets_tickets .pay-buttons{display:flex;flex-wrap:wrap;gap:.5rem}
+.hm-event-tickets_tickets .pay-box[hidden]{display:none}
+.hm-event-tickets_tickets .invoice-details[hidden]{display:none}
+.hm-event-tickets_tickets .field textarea{min-height:4rem}
+</style>
+<div class="hm-event-tickets_tickets" data-heading="Tickets">
+<h3>Tickets</h3>
+<div class="types">
+<div class="row"><label class="field"><span>Harvest Supper, £65</span><select name="qty"><option>0</option><option selected>2</option><option>3</option></select></label></div>
+<label class="field"><span>Name</span><input type="text" name="name" autocomplete="name"></label>
+<label class="field"><span>Email</span><input type="email" name="email" autocomplete="email"></label>
+<div class="totals"><p class="line"><span>2 tickets</span><span>£130</span></p><p class="line"><span>Total</span><span>£130</span></p></div>
+<div class="pay-buttons"><button type="button">Pay by card</button></div>
+</div>
+<p class="note">Turn on JavaScript to reserve tickets.</p>
+</div></div>
 </template>
