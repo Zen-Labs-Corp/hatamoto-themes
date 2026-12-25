@@ -1,0 +1,6 @@
+{{define "yg-story-card"}}{{$sp := .Spaces}}{{with .Item}}<article class="yg-card yg-card--story">
+<a class="yg-card__link" href="{{.URL}}">
+{{$img := .Image}}{{if not $img}}{{range .Attrs.gallery}}{{if not $img}}{{$img = .}}{{end}}{{end}}{{end}}{{with $img}}{{with imgsrc .}}<img class="yg-card__img" src="{{.}}" alt="" loading="lazy" width="800" height="600">
+{{end}}{{end}}<h3 class="yg-card__title">{{.Title}}</h3></a>
+{{$f := ""}}{{with .Attrs.season}}{{$f = printf "%v" .}}{{end}}{{$g := atoi .Attrs.guests}}{{if gt $g 0}}{{if $f}}{{$f = printf "%s · " $f}}{{end}}{{$f = printf "%s%d guests" $f $g}}{{end}}{{$n := ""}}{{with .Attrs.space}}{{$s := printf "/%v" .}}{{range $sp}}{{if hasSuffix .URL $s}}{{$n = .Title}}{{end}}{{end}}{{end}}{{if $n}}{{if $f}}{{$f = printf "%s · " $f}}{{end}}{{$f = printf "%s%s" $f $n}}{{end}}{{if $f}}<p class="yg-card__facts yg-story-card__facts">{{$f}}</p>
+{{end}}{{with .Attrs.summary}}<p class="yg-story-card__summary">{{.}}</p>{{end}}</article>{{end}}{{end}}
