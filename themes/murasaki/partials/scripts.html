@@ -1,4 +1,5 @@
 {{define "scripts"}}{{if .JSHref}}<script src="{{.JSHref}}" defer></script>
 {{end}}{{/* Not deferred: it runs when the parser reaches the end of the body, before the first paint, so a closed role never shows Apply. */}}<script src="/theme/assets/js/murasaki-closed.js"></script>
 <script src="/theme/assets/js/murasaki-steps.js" defer></script>
+<script src="/theme/assets/js/murasaki-ui.js" defer></script>
 {{end}}
