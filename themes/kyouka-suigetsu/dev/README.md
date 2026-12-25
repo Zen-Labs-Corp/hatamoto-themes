@@ -48,7 +48,7 @@ of the plugins needs to be installed.
   DEV_SITE_SEED=/tmp/ks-conf-event.json scripts/dev-site.sh conference themes/kyouka-suigetsu --serve
   ```
 
-  The overlay adds a `calendar-event` entry, so the dev site has an event page
+  The seed filter adds a `calendar-event` entry, so the dev site has an event page
   (`/events/lanternfield-conf-2030`) that goes through `single-calendar-event`.
 
 - Shoot every conference page and fixture, light and dark, 1440 and 390 wide
