@@ -4,7 +4,7 @@
 
 - Band pages: releases archive and single release with tracklist, listen buttons and sign-up, shows, videos and press layouts.
 - Release hero section and listen buttons section, styled by the new band stylesheet.
-- Dev seed overlay for a band site with twelve shows.
+- Dev seed extension for a band site with twelve shows.
 
 ## Unreleased
 
