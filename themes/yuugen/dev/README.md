@@ -85,3 +85,32 @@ Fields the tour and guide templates read (from the tours seed):
 | guide | photo, role, short_bio, body | string |
 | guide | languages, specialties | array of strings |
 
+## Venue
+
+The venue sections, the space, package and story pages and the quotes date styles are shot on the venue sample
+site, with a filter (`venue-seed.jq`) that adds the yuugen blocks to the site type's seed (not a copied seed):
+
+```sh
+jq -f themes/yuugen/dev/venue-seed.jq site-types/venue/seed.json > /tmp/yg-venue.json
+DEV_SITE_SEED=/tmp/yg-venue.json scripts/dev-site.sh venue themes/yuugen --shots build/shots/yuugen-venue
+```
+
+Add `--serve` instead of `--shots` for a live site. The filter puts `date_check_bar` in the home hero, then
+`space_grid`, `package_cards`, `story_cards` and `video_tour`, `capacity_table` on `/spaces`, `supplier_list` on
+`/suppliers`, adds a video link to one space and four extra shots.
+
+Entry fields the venue templates read:
+
+| Type | Fields |
+|---|---|
+| space | `summary`, `area_code`, `includes[]`, `gallery[]`, `floorplan` (image string); `ceremony`, `seated`, `standing`, `theatre`, `boardroom`, `size_sqm` (integers); `minimum_spend` (decimal string); `exclusive`, `licensed` (bool); `accessible` (free text); `video_url` |
+| package | `event_type`, `price_per_unit` (minor units), `min_units`, `min_note`, `days`, `includes` (rich text), `image` |
+| story | `season`, `guests`, `space` (space slug), `suppliers[]` (`role`, `name`, `url`?), `gallery[]`, `summary` |
+
+`dates-fixture.html` holds the quotes plugin markup (date check, month calendar, price grid, proposal with the
+hold banner), copied from the plugin with invented content. `shoot-dates.mjs` swaps one template into a seed page
+and checks the state cues, forced colours, focus and overflow (site running as above):
+
+```sh
+node themes/yuugen/dev/shoot-dates.mjs http://127.0.0.1:<port> /tmp/yg-dates
+```
