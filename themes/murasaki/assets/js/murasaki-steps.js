@@ -44,6 +44,9 @@
     nav.appendChild(next);
     steps[last].after(nav);
 
+    // Centre the field so it is neither under the sticky header nor at the very edge of the viewport. scrollIntoView is instant by default (reduced motion).
+    function reveal(el) { if (el && el.scrollIntoView) el.scrollIntoView({ block: 'center' }); }
+
     function headingOf(i) { return steps[i].querySelector('.hm-form__heading'); }
 
     function show(i, focus) {
@@ -62,7 +65,7 @@
       for (var k = 0; k < controls.length; k++) {
         var c = controls[k];
         if (c.type === 'hidden' || c.disabled || c.closest('[hidden]')) continue;
-        if (!c.checkValidity()) { c.reportValidity(); return false; }
+        if (!c.checkValidity()) { reveal(c); c.reportValidity(); return false; }
       }
       return true;
     }
@@ -81,7 +84,7 @@
         if (i === at && !steps[i].hidden) return;
         show(i, false);
         var f = errs[k].matches('[aria-invalid="true"]') ? errs[k] : form.querySelector('[name="' + errs[k].getAttribute('data-hm-error-for') + '"]');
-        if (focus && f) f.focus();
+        if (focus && f) { reveal(f); f.focus({ preventScroll: true }); }
         return;
       }
     }
