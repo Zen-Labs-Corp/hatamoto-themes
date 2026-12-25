@@ -32,6 +32,10 @@
     if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); s.focus(); }
     else if (e.shiftKey && document.activeElement === s) { e.preventDefault(); last.focus(); }
   });
+  p.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (a && a.getAttribute('href').indexOf('#') !== -1 && a.hash && a.pathname === location.pathname) d.open = false;
+  });
   var mq = window.matchMedia('(max-width: 56rem)');
   mq.addEventListener('change', function () { if (!mq.matches) d.open = false; });
 })();
