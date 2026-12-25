@@ -18,7 +18,7 @@
     "address": {
       "street": "1 Quay Street",
       "city": "Saltmarsh",
-      "postal_code": "SM1 1AA",
+      "postal_code": "KB9 1QS",
       "country": "GB"
     },
     "hours": "Tuesday to Sunday 10:00 to 17:00, closed Mondays"
@@ -592,7 +592,7 @@
     {
       "slug": "product",
       "name": "Products",
-      "description": "Products of the shop (the cart contract's fields).",
+      "description": "A product buyers can add to the cart.",
       "like": "post",
       "settings": {
         "url_pattern": "/products/{slug}",
@@ -1188,6 +1188,8 @@
           "content": {
             "heading": "From the collection",
             "schema": "object",
+            "filterAttr": "display",
+            "filterValue": "on_display",
             "order": "newest",
             "limit": 3,
             "display": "cards",
@@ -1237,7 +1239,7 @@
           "type": "content",
           "content": {
             "headline": "Visit",
-            "body": "<p>Open Tuesday to Sunday 10:00 to 17:00. Last entry 16:30. Closed Mondays.</p><p>Adult £8 · Concession £6 · Under 18, carers Free · Members Free.</p><p>The museum is step-free, with a lift to the galleries, a quiet room and seating throughout. Details are on the <a href=\"/access\">access page</a>.</p><p><a href=\"/tickets\">Book tickets</a></p>"
+            "body": "<figure><img src=\"{{media:visit-entrance.png}}\" alt=\"The museum entrance on the quay\" width=\"1200\" height=\"800\"></figure><p>Open Tuesday to Sunday 10:00 to 17:00. Last entry 16:30. Closed Mondays.</p><p>Adult £8 · Concession £6 · Under 18, carers Free · Members Free.</p><p>The museum is step-free, with a lift to the galleries, a quiet room and seating throughout. Details are on the <a href=\"/access\">access page</a>.</p><p><a href=\"/tickets\">Book tickets</a></p>"
           }
         }
       ]
@@ -1589,7 +1591,7 @@
           "type": "content",
           "content": {
             "headline": "Contact",
-            "body": "<p>Saltmarsh Museum & Gallery, 1 Quay Street, Saltmarsh SM1 1AA.</p><p>Telephone 01632 960123. Email hello@example.com.</p>"
+            "body": "<p>Saltmarsh Museum & Gallery, 1 Quay Street, Saltmarsh KB9 1QS.</p><p>Telephone 01632 960123. Email hello@example.com.</p>"
           }
         }
       ]
@@ -1814,7 +1816,7 @@
       {
         "name": "Low Water at Ferry Point",
         "slug": "low-water-at-ferry-point",
-        "days_ago": 200,
+        "days_ago": 189,
         "description": "An oil painting of the estuary at low water, 1888.",
         "attributes": {
           "object_number": "SM.1952.14",
@@ -1844,7 +1846,7 @@
       {
         "name": "Saltings at Dusk",
         "slug": "saltings-at-dusk",
-        "days_ago": 199,
+        "days_ago": 190,
         "description": "A small oil of the salt marsh at dusk.",
         "attributes": {
           "object_number": "SM.1952.15",
@@ -1871,7 +1873,7 @@
       {
         "name": "Chart of the Saltmarsh Estuary",
         "slug": "estuary-chart-1792",
-        "days_ago": 198,
+        "days_ago": 191,
         "description": "A hand-coloured survey chart of the estuary, 1792.",
         "attributes": {
           "object_number": "SM.1920.3",
@@ -1898,7 +1900,7 @@
       {
         "name": "Plan of the Harbour Extension",
         "slug": "harbour-plan-1864",
-        "days_ago": 197,
+        "days_ago": 192,
         "description": "An engineer's plan for the 1864 extension of the quay.",
         "attributes": {
           "object_number": "SM.1938.9",
@@ -1923,7 +1925,7 @@
       {
         "name": "Model of the brig Margaret Ann",
         "slug": "brig-model-margaret-ann",
-        "days_ago": 196,
+        "days_ago": 193,
         "description": "A fully rigged builder's model of a trading brig.",
         "attributes": {
           "object_number": "SM.1947.21",
@@ -1948,7 +1950,7 @@
       {
         "name": "Oyster smack model",
         "slug": "oyster-smack-model",
-        "days_ago": 195,
+        "days_ago": 194,
         "description": "A model of a local oyster smack under sail.",
         "attributes": {
           "object_number": "SM.1966.40",
@@ -1973,7 +1975,7 @@
       {
         "name": "The quay in 1902",
         "slug": "quay-photograph-1902",
-        "days_ago": 194,
+        "days_ago": 195,
         "description": "A glass-plate photograph of the quay at high summer.",
         "attributes": {
           "object_number": "SM.1949.112",
@@ -2000,7 +2002,7 @@
       {
         "name": "The oyster fleet under sail",
         "slug": "oyster-fleet-photograph",
-        "days_ago": 193,
+        "days_ago": 196,
         "description": "A photograph of the oyster fleet leaving harbour.",
         "attributes": {
           "object_number": "SM.1949.140",
@@ -2027,7 +2029,7 @@
       {
         "name": "The lifeboat crew",
         "slug": "lifeboat-crew-photograph",
-        "days_ago": 192,
+        "days_ago": 197,
         "description": "A group photograph of the lifeboat crew in oilskins.",
         "attributes": {
           "object_number": "SM.1972.5",
@@ -2052,7 +2054,7 @@
       {
         "name": "Mudflat Study 3",
         "slug": "mudflat-study-3",
-        "days_ago": 191,
+        "days_ago": 198,
         "description": "A contemporary photograph of the mudflats at first light.",
         "attributes": {
           "object_number": "SM.2026.1",
@@ -2079,7 +2081,7 @@
       {
         "name": "Ferry Point, 1951",
         "slug": "ferry-point-1951",
-        "days_ago": 190,
+        "days_ago": 199,
         "description": "A mid-century painting of the ferry point in bright colour.",
         "attributes": {
           "object_number": "SM.1998.30",
@@ -2104,7 +2106,7 @@
       {
         "name": "Burial urn",
         "slug": "burial-urn",
-        "days_ago": 189,
+        "days_ago": 200,
         "description": "A Bronze Age burial urn found on the saltings.",
         "attributes": {
           "object_number": "SM.1931.207",
@@ -2174,7 +2176,7 @@
       {
         "name": "The Harbour Gallery",
         "slug": "the-harbour-gallery",
-        "days_ago": 3000,
+        "days_ago": 150,
         "description": "Ship models, charts and photographs of the working harbour.",
         "featured_image": "{{media:exh-harbour-gallery.png}}",
         "content": "<p>The Harbour Gallery tells the story of the quay, from the first chart of the channels to the last working oyster smack.</p><p>It is always on and always included in your ticket.</p>",
@@ -2258,7 +2260,7 @@
           "price_note": "Adult £8 · Concession £6 · Under 18, carers Free · Members Free",
           "meeting_point": {
             "name": "Main entrance",
-            "address": "1 Quay Street, Saltmarsh, SM1 1AA",
+            "address": "1 Quay Street, Saltmarsh, KB9 1QS",
             "directions": "The entrance is on Quay Street. Step-free entry is by the garden gate to the left of the steps.",
             "map_query": "1 Quay Street Saltmarsh"
           }
@@ -2568,6 +2570,26 @@
       "name": "not-found",
       "path": "/no-such-page",
       "status": 404
+    },
+    {
+      "name": "harbour-gallery-permanent",
+      "path": "/exhibitions/the-harbour-gallery"
+    },
+    {
+      "name": "ropes-and-nets-past",
+      "path": "/exhibitions/ropes-and-nets"
+    },
+    {
+      "name": "low-tide-light-ticketed",
+      "path": "/exhibitions/low-tide-light"
+    },
+    {
+      "name": "maker-no-portrait",
+      "path": "/collection/makers/josiah-crane"
+    },
+    {
+      "name": "object-maker-text",
+      "path": "/collection/harbour-plan-1864"
     }
   ]
 }
