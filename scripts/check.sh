@@ -11,6 +11,7 @@
 #      on a throwaway database, every page of the seed answers, then the browser
 #      checks of scripts/shoot.mjs (desktop and mobile, console, CSP, remote
 #      requests, broken images, overflow)
+#   5. themes/<name>/dev/check.sh, when present (the theme's own checks)
 # --screenshot also rewrites assets/screenshot.png from the seeded site.
 # Needs: hatamoto (HATAMOTO_BIN), Postgres binaries (PG_BIN), node and Chrome
 # (CHROME) with `npm ci` done in scripts/.
@@ -75,6 +76,12 @@ type=$(cat "$dir/dev/site-type" 2>/dev/null || true)
 shots=${shots:-build/shots/$name}
 scripts/dev-site.sh "$type" "$dir" --shots "$shots" "${shot_flag[@]}" \
   || die "$name: the seeded site failed (dev-site exit $?, shots in $shots)"
+
+# 5. the theme's own checks: dev/check.sh, when the theme ships one (gets a shots dir)
+if [ -f "$dir/dev/check.sh" ]; then
+  HATAMOTO_BIN="$BIN" bash "$dir/dev/check.sh" "$shots/dev" || die "$name: dev/check.sh failed (shots in $shots/dev)"
+  echo "ok   dev/check.sh"
+fi
 "$BIN" theme check "$dir" --registry --expect-name "$name" 2>"$tmp/check.err" || { cat "$tmp/check.err" >&2; die "$name: registry rules (a screenshot in assets/, at most 2 MiB; --screenshot writes one)"; }
 echo "ok   theme check --registry"
 echo "check: OK $name $version ($type)"
