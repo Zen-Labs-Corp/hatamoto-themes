@@ -44,7 +44,8 @@
 .ks-header [data-agenda-count]:focus-visible { outline: 2px solid var(--hm-primary); outline-offset: 2px; }
 
 /* ---- agenda grid (section hook) ---- */
-.hm-section--agenda_grid { overflow-x: auto; max-inline-size: 100%; }
+.hm-section--agenda_grid { inline-size: min(100% - 2 * var(--ks-gap), var(--hm-container)); margin-inline: auto; padding-block: clamp(1.5rem, 4vw, 3rem); overflow-x: auto; }
+.hm-section--agenda_grid nav { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; margin-block: .75rem; }
 .hm-section--agenda_grid table { border-collapse: collapse; inline-size: 100%; min-inline-size: 36rem; }
 .hm-section--agenda_grid caption { padding-block: .5rem; color: var(--ks-muted); text-align: start; }
 .hm-section--agenda_grid th, .hm-section--agenda_grid td { padding: .6rem .75rem; border: 1px solid var(--ks-line); text-align: start; vertical-align: top; }
