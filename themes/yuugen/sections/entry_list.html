@@ -11,7 +11,7 @@
   </header>{{end}}
   {{if $r.Items}}<div class="yg-grid yg-grid--homes">{{range $r.Items}}{{template "yg-room-card-h" (dict "Item" . "H" 3)}}{{end}}</div>{{end}}
   {{if $c.moreUrl}}<p class="hm-entry-list__more"><a href="{{cta $c.moreUrl}}" {{hmf "moreLabel"}}>{{if $c.moreLabel}}{{$c.moreLabel}}{{else}}{{t $ "entry_list_more"}}{{end}}</a></p>{{end}}
-</div>{{else}}<div class="hm-container hm-entry-list hm-entry-list--{{if eq (printf "%v" $c.display) "rows"}}rows{{else}}cards{{end}}">
+</div>{{else}}<div class="hm-container hm-entry-list hm-entry-list--{{if eq (printf "%v" $c.display) "rows"}}rows{{else}}cards{{end}}{{if or (eq $schema "space") (eq $schema "package") (eq $schema "story")}} yg-elist--venue{{end}}">
   {{if or $c.heading $c.subheading}}<header class="hm-entry-list__header">
     {{if $c.heading}}<h2 class="hm-entry-list__heading" {{hmf "heading"}}>{{$c.heading}}</h2>{{end}}
     {{if $c.subheading}}<p class="hm-entry-list__subheading" {{hmf "subheading"}}>{{$c.subheading}}</p>{{end}}
