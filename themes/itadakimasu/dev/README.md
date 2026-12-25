@@ -9,12 +9,14 @@ Development files, never packaged.
 - `tb-fixture.html`: the table-booking plugin's sections and partials, one
   `<template id>` per piece (`menu_board`, `tb_book_button` and
   `tb_enquire_button` are the plugin's real markup, the rest an invented shape).
-- `plugin-sections.txt`: the table-booking section names (`<plugin> <section>`).
+- `plugin-sections.txt`: the plugin section names (`<plugin> <section>`): table-booking and cart.
 - `check-sections.sh`: fails when a template dispatches a section type that is
   neither a theme section nor in `plugin-sections.txt` (the engine renders
   nothing for an unknown type). `test-check-sections.sh` proves it. Neither
   runs in `scripts/check.sh`; run them by hand after touching a dispatch.
-- `shoot-tb.mjs`, `shoot-dark.mjs`, `business-hours.mjs`: the dev scripts below.
+- `winery-fixture.html`: the cart, members, event and reviews pieces, one `<template id>` each (the plugins' markup as their goldens and templates print it, text invented).
+- `check.sh`: the winery run `scripts/check.sh` starts after the restaurant run (below).
+- `age-gate.mjs`, `shoot-winery.mjs`, `shoot-tb.mjs`, `shoot-dark.mjs`, `business-hours.mjs`: the dev scripts below.
 
 ## Dev seed
 
@@ -56,11 +58,25 @@ scripts/dev-site.sh restaurant themes/itadakimasu --serve
 
 | Script | Does |
 |---|---|
-| `node themes/itadakimasu/dev/shoot-dark.mjs <base> build/shots/itadakimasu-dark` | dark shots of every seed page at 1440 and 390; fails on a console error, a wrong status, a page that is not dark, or horizontal overflow at 390 |
+| `node themes/itadakimasu/dev/shoot-dark.mjs <base> build/shots/itadakimasu-dark [seed]` | dark shots of every seed page at 1440 and 390; fails on a console error, a wrong status, a page that is not dark, or horizontal overflow at 390 |
 | `node themes/itadakimasu/dev/shoot-tb.mjs <base> build/shots/itadakimasu-tb` | puts each piece of `tb-fixture.html` into `main` of a seed page and shoots it light and dark at 1440 and 390; fails on a console error, overflow at 390, a missing focus outline, or an empty plugin section that takes room |
+| `bash themes/itadakimasu/dev/check.sh [shots dir]` | the whole winery run: `check-sections.sh`, a temporary winery seed with drinks settings, every seed page, dark shots, the fixtures and the age form; `scripts/check.sh` runs it |
+| `node themes/itadakimasu/dev/shoot-winery.mjs <base> build/shots/itadakimasu-winery` | the same as `shoot-tb.mjs` for `winery-fixture.html`, inside the `/shop` page |
+| `node themes/itadakimasu/dev/age-gate.mjs <base> <seed> <outdir>` | turns the age confirmation on through the admin form and, with JavaScript off, checks the labels, the inert page, the first Tab, a valid date returning to the deep link and the under-age message |
 | `node themes/itadakimasu/dev/business-hours.mjs <base> site-types/restaurant/seed.json` | sets a business profile through the API and checks that the footer and `/visit` print its hours and closures |
 
 `tb-fixture.html` is the plugin's markup as the theme assumes it, except
 `menu_board`, `tb_book_button` and `tb_enquire_button`, which are the plugin's real markup. When the plugin ships more
 sections, copy their markup into the fixture and adjust
 `assets/css/itadakimasu-tb.css`.
+
+## The winery run by hand
+
+`dev/site-type` stays `restaurant`, so the main check is the restaurant regression. To look at the
+theme on the winery site type with the drinks settings, as `dev/check.sh` does:
+
+```sh
+jq '.theme_settings = {"itadakimasu": {"booking_url": "/tastings", "book_label": "Book a tasting", "lines_style": "list", "footer_note": "Please enjoy responsibly. 18+"}}' \
+  site-types/winery/seed.json > /tmp/winery.json
+DEV_SITE_SEED=/tmp/winery.json scripts/dev-site.sh winery themes/itadakimasu --serve
+```

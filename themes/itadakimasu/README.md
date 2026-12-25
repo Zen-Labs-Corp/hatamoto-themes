@@ -1,10 +1,11 @@
 # Itadakimasu
 
-A type-led theme for independent restaurants and cafes: dated menus, booking, private dining and gift cards.
+A type-led theme for independent restaurants, cafes and drinks makers: dated menus and pouring lists, booking, private dining, a shop, a club and gift cards.
 
 ![Itadakimasu](assets/screenshot.png)
 
-A theme for [Hatamoto](https://hatamoto.dev), built for restaurant sites.
+A theme for [Hatamoto](https://hatamoto.dev), built for restaurant sites and, with its drinks-maker
+pieces, for wineries, breweries and distilleries (the `winery` site type).
 
 ## Install
 
@@ -45,6 +46,12 @@ the page paints.
 | Sold-out items | `strike` | `strike` crosses sold-out items through and says so in words, `hide` removes them |
 | Visit page path | `/visit` | the page that also prints hours, address and directions |
 | Show “Powered by Hatamoto CMS” | on | the link to hatamoto.dev after the copyright in the footer |
+| Dated list style | `menu` | `menu` shows dishes with the price on the right; `list` is a compact list for drinks by the glass, on dated list pages and the booking plugin's menu board |
+| Currency symbol | `£` | printed before shop prices (up to four characters); match the currency set in the cart |
+| Footer note | empty | one line above the copyright, such as “Please enjoy responsibly. 18+”; empty prints nothing |
+
+A drinks site sets Booking link to `/tastings` and Booking label to “Book a tasting”: the phone bar
+and the header button then say so.
 
 Colours, fonts and corners follow **Theme > Colours and fonts**; a primary colour set
 there wins over the palette.
@@ -66,6 +73,7 @@ archives, search, 404) comes from the built-in theme, skinned by the stylesheets
 | Layout | For |
 | --- | --- |
 | `single-table-booking-page` | the booking plugin's flow pages (reserve, details, confirmation, enquiry, gift cards): a title unless the first block is a hero, then the blocks; no date or author |
+| `single-product`, `archive-product` | a product page (photos, price with the currency symbol, facts, the cart plugin's buy box when installed, more from the shop) and the `/shop` page (category links, product grid, pager) |
 | `single-menu`, `single-experience`, `single-space` | entries with dated lines, experiences and private rooms: title, lede, picture, facts, lines, body, and the plugin's Book and Enquire buttons |
 
 `single-menu.html` keeps the content type's name because the file name is dictated by
@@ -97,18 +105,33 @@ each piece (the menu board is a copy of the plugin's markup) and `dev/shoot-tb.m
 shoots them light and dark; when the plugin ships more of its sections, copy their
 markup into the fixture and adjust the stylesheet.
 
-## Hooks for the sibling wine theme
+## Age confirmation
 
-- `partials/age-gate.html` defines `age-gate`, called first in `<body>` by `base.html`.
-  It is empty here, so a restaurant page prints nothing from it; a sibling theme fills
-  it in.
-- `partials/product-card.html` defines `ita-product-card`, a card for one thing that is
-  bought or poured. It takes a dict: `Title`, `URL`, and optionally `Image`, `Facts` (a
-  list of dicts with `Label` and `Value`) and `Price`. The restaurant pages do not use
-  it.
-- Class and partial names stay drinks-neutral (`ita-card`, `ita-line`, `ita-facts`,
-  `ita-chit`), and the footer, service line and sheet copy are settings or business
-  data, not text in the templates.
+When the owner turns on **Settings > Age confirmation**, the core form is shown over the page and
+this theme styles it (`partials/age-gate.html`, `assets/css/itadakimasu-age.css`): a full-screen
+panel with the site name, labelled date fields, a visible focus ring and a clear message for an
+under-age date. It works without JavaScript; the page under it is inert until the form is passed,
+and a valid date returns to the page that was asked for. The theme adds no field of its own.
+
+## Drinks makers
+
+- **Shop.** `/shop` and the product pages use `archive-product` and `single-product`; prices print
+  with the Currency symbol setting. The cart plugin's buy box, cart, checkout and order pages are
+  styled (`itadakimasu-cart.css`). Without the plugin the product page lists its facts instead.
+- **Club.** The members plugin's pricing, sign-in, welcome and account sections are styled
+  (`itadakimasu-club.css`), including the price per three months, the delivery choice, the age
+  statement and the perks code.
+- **Events and reviews.** The event-calendar and event-tickets widgets and the `reviews` section
+  take the theme's colours and type (`itadakimasu-events.css`).
+- **Pouring list.** Set Dated list style to `list` for a compact list on dated list pages and the
+  booking plugin's menu board.
+- **Crumbs.** Entry pages link back to their parent page whatever its address is.
+- **Partials.** `ita-product-card` (a card for one thing that is bought or poured: `Title`, `URL`,
+  and optionally `Image`, `Facts`, `Price`, `Attrs`, `Symbol`, `H`, `Dispatch`) and `ita-price-tag`
+  (the product price, "from" for variants, the old price struck through).
+- Class and partial names stay drinks-neutral (`ita-card`, `ita-line`, `ita-facts`, `ita-chit`),
+  and the footer, service line and sheet copy are settings or business data, not text in the
+  templates.
 
 ## Fonts
 
@@ -131,6 +154,9 @@ From the root of the `hatamoto-themes` repository:
 scripts/dev-site.sh restaurant themes/itadakimasu --serve   # a seeded local site with this theme, live reload
 scripts/check.sh themes/itadakimasu                            # the full check: package, render, browser, screenshot
 ```
+
+`scripts/check.sh` also runs `dev/check.sh`: the winery site type with drinks settings, the plugin
+fixtures (cart, club, events, reviews) in light and dark, and the age form with JavaScript off.
 
 `dev/` is not part of the package.
 
