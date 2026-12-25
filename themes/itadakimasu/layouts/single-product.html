@@ -1,0 +1,25 @@
+{{define "content"}}{{$e := .Entity}}{{$a := .Attrs}}{{$title := .Page.Name}}{{with $e}}{{$title = .Title}}{{end}}{{$sym := default "£" .Settings.currency_symbol}}{{$cat := ""}}{{with $e}}{{range .Categories}}{{if not $cat}}{{$cat = .}}{{end}}{{end}}{{end}}
+{{$feat := ""}}{{with $e}}{{with .Image}}{{$feat = .}}{{end}}{{end}}{{if not $feat}}{{with $a.gallery}}{{$feat = index . 0}}{{end}}{{end}}
+<article class="ita-entry ita-entry--product"><div class="ita-wrap">
+<p class="ita-crumb"><a href="{{localeURL . "/shop"}}">Shop</a>{{with $cat}} / <a href="{{.URL}}">{{.Name}}</a>{{end}}</p>
+<div class="ita-prod">
+<div class="ita-prod__media">{{with $feat}}{{with imgsrc .}}<figure class="ita-r45"><img src="{{.}}" alt="{{$title}}" loading="eager" fetchpriority="high"></figure>
+{{end}}{{end}}{{$more := false}}{{range $a.gallery}}{{if ne . $feat}}{{$more = true}}{{end}}{{end}}{{if $more}}<ul class="ita-prod__thumbs">{{$n := 1}}{{range $a.gallery}}{{if ne . $feat}}{{$n = add $n 1}}{{with imgsrc .}}<li><figure class="ita-r45"><img src="{{.}}" alt="{{$title}}, photo {{$n}}" loading="lazy"></figure></li>{{end}}{{end}}{{end}}</ul>
+{{end}}</div>
+<div class="ita-prod__intro">
+{{with $cat}}<p class="ita-prod__cat">{{.Name}}</p>
+{{end}}<h1>{{$title}}</h1>
+{{template "ita-price-tag" (dict "Attrs" $a "Symbol" $sym)}}
+{{with $a.summary}}<p class="ita-lede">{{.}}</p>
+{{end}}{{if $a.pickup_only}}<p class="ita-prod__note">Collect in person only</p>
+{{end}}{{$buy := false}}{{range .Blocks}}{{if eq .Type "cart_buy"}}{{$buy = true}}{{end}}{{end}}{{$facts := false}}{{range $a.specs}}{{if eq (printf "%T" .) "map[string]interface {}"}}{{if and .label .value}}{{$facts = true}}{{end}}{{end}}{{end}}{{if $buy}}<div class="ita-buy">{{range .Blocks}}{{if eq .Type "cart_buy"}}{{template "section" .}}{{end}}{{end}}</div>
+{{else if $facts}}<dl class="ita-facts ita-facts--specs">{{range $a.specs}}{{if eq (printf "%T" .) "map[string]interface {}"}}{{if and .label .value}}<div><dt>{{.label}}</dt><dd>{{.value}}</dd></div>{{end}}{{end}}{{end}}</dl>
+{{end}}</div>
+</div>
+{{$det := ""}}{{if .Body}}{{$det = .Body}}{{else}}{{with $a.details}}{{$det = sanitisedHTML .}}{{end}}{{end}}{{with $det}}<div class="ita-entry__body hm-prose">{{.}}</div>
+{{end}}</div></article>
+{{$self := ""}}{{with $e}}{{$self = .URL}}{{end}}{{$rel := ""}}{{if $cat}}{{$rel = (query (dict "schema" "product" "term" (printf "category:%s" $cat.Slug) "limit" 5)).Items}}{{else}}{{$rel = related . 4}}{{end}}{{$shown := 0}}{{range $rel}}{{if and (ne .URL $self) (lt $shown 4)}}{{$shown = add $shown 1}}{{end}}{{end}}
+{{if $shown}}<section class="ita-wrap ita-prod__more" aria-labelledby="ita-more-h"><h2 id="ita-more-h">More from the shop</h2>
+<div class="ita-shop__grid">{{$n := 0}}{{range $rel}}{{if and (ne .URL $self) (lt $n 4)}}{{$n = add $n 1}}{{$img := .Image}}{{if not $img}}{{with .Attrs.gallery}}{{$img = index . 0}}{{end}}{{end}}{{template "ita-product-card" (dict "Title" .Title "URL" .URL "Image" $img "Attrs" .Attrs "Symbol" $sym "H" 3 "Dispatch" true)}}{{end}}{{end}}</div></section>
+{{end}}{{range .Blocks}}{{if ne .Type "cart_buy"}}{{template "section" .}}
+{{end}}{{end}}{{end}}

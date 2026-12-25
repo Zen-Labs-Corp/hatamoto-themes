@@ -1,0 +1,165 @@
+/* Itadakimasu: the cart plugin's markup (cart-* classes): buy box, cart, checkout, pay, order,
+   withdrawal and notices. The plugin links its own stylesheet after this theme's bundle, so
+   every rule here uses two classes (.ita-body .cart-*) to win. Status is never colour alone:
+   stock, sold out and the order steps are always words as well. */
+
+/* page sections: the plugin prints no container, so the wrapper takes the gutter */
+.ita-body main > .hm-section[class*="hm-section--cart_"] { box-sizing: border-box; inline-size: min(100%, 52rem); margin-inline: auto; padding: 40px var(--ita-pad) 80px; }
+.ita-body .cart { margin: 0; color: var(--hm-text); }
+.ita-body .cart + .cart { margin-block-start: 1.5rem; }
+.ita-body .cart h2 { margin: 0 0 24px; padding-block-start: 18px; border-block-start: 1px solid var(--hm-text); font-size: 28px; line-height: 1.2; }
+.ita-body .cart a:not(.cart-button) { color: var(--hm-primary); text-underline-offset: .2em; }
+.ita-body .cart p { margin: .5rem 0; }
+
+/* form controls, one look: used by the quantity, note, select and text inputs */
+.ita-body .cart :is(input[type="text"], input[type="number"], input[type="email"], input:not([type]), select) { box-sizing: border-box; min-block-size: 48px; padding: .5rem .75rem; border: 1px solid var(--ita-field); border-radius: var(--hm-radius-sm); background: var(--hm-surface); font-size: 16px; color: var(--hm-text); font: inherit; }
+.ita-body .cart :is(input, select, button, a):focus-visible { outline: 2px solid var(--hm-primary); outline-offset: 2px; }
+.ita-body .cart input[type="radio"], .ita-body .cart input[type="checkbox"] { inline-size: 1.15rem; block-size: 1.15rem; margin: 0; accent-color: var(--hm-primary); flex: none; }
+
+/* buttons: square, outline by default, ink fill for the main action of each step */
+.ita-body .cart-button { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; min-block-size: 52px; padding: 0 26px; border: 1px solid var(--hm-text); border-radius: var(--hm-radius-sm); background: transparent; color: var(--hm-text); font: 500 16px/1 var(--hm-font); text-decoration: none; cursor: pointer; }
+.ita-body .cart-button:hover { border-color: var(--hm-primary); color: var(--hm-primary); }
+.ita-body .cart-button[disabled] { opacity: 1; border-color: var(--ita-rule); color: var(--hm-muted); cursor: not-allowed; }
+.ita-body :is(.cart-buy__add, .cart-lines > a.cart-button, .cart-methods button[value="pay"], .cart-pay a.cart-button, .cart-pay form .cart-button, .cart-withdraw .cart-button) { border-color: var(--hm-text); background: var(--hm-text); color: var(--hm-bg); }
+.ita-body :is(.cart-buy__add, .cart-lines > a.cart-button, .cart-methods button[value="pay"], .cart-pay a.cart-button, .cart-pay form .cart-button, .cart-withdraw .cart-button):hover { border-color: var(--hm-primary); background: var(--hm-primary); color: var(--hm-bg); }
+
+/* buy box. The theme prints the price above it, so the plugin's own price line stays out of the way */
+.ita-body .cart-buy__price { font: 400 28px/1.2 var(--hm-font-heading); margin: 0 0 .75rem; }
+.ita-body .cart-buy form { display: grid; gap: 1rem; justify-items: start; }
+.ita-body .cart-buy__variants { box-sizing: border-box; inline-size: 100%; min-inline-size: 0; display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; border: 0; }
+.ita-body .cart-buy__variants legend { padding: 0; margin-block-end: .5rem; font-weight: 600; }
+.ita-body .cart-buy__variants label { display: inline-flex; align-items: center; gap: .5rem; margin: 0; padding: .5rem .9rem; border: 1px solid var(--ita-field); border-radius: var(--hm-radius-sm); background: var(--hm-surface); cursor: pointer; }
+.ita-body .cart-buy__variants label:has(:checked) { border-color: var(--hm-primary); box-shadow: 0 0 0 1px var(--hm-primary); }
+.ita-body .cart-buy__variants label:has(:disabled) { color: var(--hm-muted); text-decoration: line-through; cursor: not-allowed; border-style: dashed; }
+.ita-body .cart-buy__variants label:has(:focus-visible) { outline: 2px solid var(--hm-primary); outline-offset: 2px; }
+.ita-body .cart-buy__stock { margin: 0; color: var(--hm-muted); font: italic 400 16px/1.4 var(--hm-font); }
+.ita-body .cart-buy__qty { inline-size: 5.5rem; }
+.ita-body .cart-buy__add { inline-size: 100%; }
+.ita-body .cart-buy__rule { margin: 0 0 .25rem; color: var(--hm-muted); }
+.ita-body .cart-buy__incart { margin: 1rem 0 0; padding-block-start: 1rem; border-block-start: 1px solid var(--ita-rule); color: var(--hm-muted); }
+
+/* notices and the test-mode banner */
+.ita-body .cart-notice { padding: 14px 16px; border: 0; border-radius: 0; background: var(--ita-tint); }
+.ita-body p.cart-testmode { margin: 0 0 1.25rem; padding: 14px 16px; border-radius: 0; background: var(--ita-tint); color: var(--hm-text); font: italic 400 16px/1.4 var(--hm-font); }
+
+/* cart lines */
+.ita-body .cart-line { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; padding: 1rem 0; border-block-end: 1px solid var(--ita-rule); }
+.ita-body .cart-line > * { min-inline-size: 0; }
+.ita-body .cart-line > span:first-child { flex: 1 1 calc(100% - 6rem); font-weight: 500; }
+@media (min-width: 48rem) { .ita-body .cart-line > span:first-child { flex-basis: 12rem; } .ita-body .cart-line { gap: .5rem 1rem; } }
+.ita-body .cart-line > span:nth-child(2) { font-variant-numeric: tabular-nums; }
+.ita-body .cart-line > span:nth-child(3):not(.cart-line__qty) { padding: 2px 8px; border-radius: var(--hm-radius-sm); background: var(--ita-tint); color: var(--hm-muted); font: 600 14px/1.4 var(--hm-font); }
+.ita-body .cart-line form { display: contents; }
+.ita-body .cart-line .cart-button { min-block-size: 44px; padding-inline: 16px; }
+.ita-body .cart-line__qty { min-inline-size: 1.5rem; text-align: center; font-variant-numeric: tabular-nums; font-weight: 600; }
+.ita-body .cart-lines > form { display: flex; flex-wrap: wrap; gap: .5rem; margin-block: 1.25rem; }
+.ita-body .cart-note { flex: 1 1 14rem; inline-size: auto; max-inline-size: 30rem; }
+.ita-body .cart-lines > a { margin-block-start: .5rem; }
+.ita-body .cart-lines > a:not(.cart-button) { margin-inline-start: 1rem; }
+
+/* cart 0.2 and 0.3 on /cart: the discount and gift card box. Two columns from 1080px when the box
+   is there (lines left, box right); a single column without it (D14) */
+.ita-body .cart-code { padding: 26px; border: 1px solid var(--ita-rule); background: var(--hm-surface); }
+.ita-body .cart-code form { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: end; margin: 0 0 16px; }
+.ita-body .cart-code form:last-child { margin-block-end: 0; }
+.ita-body .cart-code form label { display: grid; gap: 6px; min-inline-size: 0; font-weight: 500; }
+.ita-body .cart-code form input[type="text"] { inline-size: 100%; }
+.ita-body .cart-code .cart-code__applied { align-items: center; padding: 10px 12px; border: 1px dashed var(--hm-primary); font-size: 16px; }
+.ita-body .cart-code .cart-gc { padding-block-start: 16px; border-block-start: 1px solid var(--ita-rule); }
+@media (min-width: 1080px) {
+  .ita-body main > .hm-section--cart_lines:has(> .cart-code) { inline-size: min(100%, calc(var(--ita-max) + 2 * var(--ita-pad))); display: grid; grid-template-columns: minmax(0, 8fr) minmax(18rem, 4fr); column-gap: 64px; align-items: start; }
+  .ita-body .hm-section--cart_lines > .cart-code { position: sticky; inset-block-start: 100px; margin: 0; }
+}
+/* phones: the Checkout link stays in reach (D8) */
+@media (max-width: 760px) {
+  html { scroll-padding-block-end: 84px; }
+  .ita-body .cart-lines > a.cart-button { position: sticky; inset-block-end: 12px; inline-size: 100%; z-index: 5; }
+}
+
+/* summary, totals */
+.ita-body .cart-summary { display: grid; grid-template-columns: 1fr auto; gap: .4rem 0; margin: 1rem 0; padding: 16px 20px; border: 1px solid var(--ita-rule); background: var(--hm-surface); font-size: 16px; font-variant-numeric: tabular-nums; }
+.ita-body .cart-summary dt { display: flex; align-items: baseline; min-inline-size: 0; }
+.ita-body .cart-summary dt::after { content: ""; flex: 1; margin-inline: 8px; border-block-end: 1px dotted var(--hm-muted); }
+.ita-body .cart-summary dd { margin: 0; text-align: end; }
+.ita-body :is(.cart-pay, .cart-lines) .cart-summary dt:last-of-type, .ita-body :is(.cart-pay, .cart-lines) .cart-summary dt:last-of-type + dd { padding-block-start: .6rem; border-block-start: 1px solid var(--hm-text); font-weight: 600; }
+.ita-body .cart-gap { margin: .5rem 0; color: var(--hm-muted); font: italic 400 16px/1.4 var(--hm-font); }
+.ita-body .cart-total { margin: 1.25rem 0; padding-block: 14px; border-block: 1px solid var(--hm-text); font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* checkout */
+.ita-body .cart-methods form { display: grid; gap: .75rem; justify-items: start; margin-block-end: 1.25rem; }
+.ita-body .cart-methods form > * { max-inline-size: 100%; }
+.ita-body .cart-method { box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .75rem; inline-size: 100%; }
+.ita-body .cart-ticks { position: relative; box-sizing: border-box; inline-size: 100%; padding-inline-start: 1.9rem; }
+.ita-body .cart-ticks input { position: absolute; inset-inline-start: 0; inset-block-start: .15em; }
+.ita-body .cart-method { padding: .9rem 1rem; border: 1px solid var(--ita-field); border-radius: var(--hm-radius-sm); background: var(--hm-surface); cursor: pointer; font-weight: 500; }
+.ita-body .cart-method:has(:checked) { border-color: var(--hm-text); box-shadow: inset 0 0 0 1px var(--hm-text); background: var(--ita-tint); }
+.ita-body .cart-method:has(:focus-visible) { outline: 2px solid var(--hm-primary); outline-offset: 2px; }
+.ita-body .cart-method span { flex: 1 0 100%; padding-inline-start: 1.9rem; color: var(--hm-muted); font-weight: 400; font-size: 16px; }
+.ita-body .cart-region { inline-size: 100%; max-inline-size: 20rem; }
+.ita-body .cart-email { display: grid; gap: 6px; inline-size: 100%; max-inline-size: 28rem; font-weight: 500; }
+.ita-body .cart-email input { inline-size: 100%; }
+.ita-body .cart-remind { position: relative; box-sizing: border-box; inline-size: 100%; padding-inline-start: 1.9rem; color: var(--hm-muted); }
+.ita-body .cart-remind input { position: absolute; inset-inline-start: 0; inset-block-start: .15em; }
+.ita-body .cart-postcode { inline-size: 12rem; max-inline-size: 100%; }
+.ita-body .cart-methods label:not([class]) { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; font-weight: 500; }
+
+/* order timeline (mockup .timeline): a 3px bar per step, ink once done or current. Phones stack
+   the steps with the bar on the inline-start edge */
+.ita-body .cart-steps { display: grid; margin: 1rem 0 1.5rem; padding: 0; list-style: none; }
+.ita-body .cart-step { position: relative; padding: 10px 0 10px 16px; color: var(--hm-muted); font-size: 16px; }
+.ita-body .cart-step::before { content: ""; position: absolute; inset: 0 auto 0 0; inline-size: 3px; background: var(--ita-rule); }
+.ita-body .cart-step:is(.is-done, .is-current) { color: var(--hm-text); font-weight: 600; }
+.ita-body .cart-step:is(.is-done, .is-current)::before { background: var(--hm-text); }
+.ita-body .cart-step > :is(span, time, a) { display: block; font-size: 14px; font-weight: 400; color: var(--hm-muted); }
+@media (min-width: 48rem) {
+  .ita-body .cart-steps { grid-auto-flow: column; grid-auto-columns: 1fr; border-block-start: 1px solid var(--ita-rule); }
+  .ita-body .cart-step { padding: 16px 16px 0 0; }
+  .ita-body .cart-step::before { inset: -1px 0 auto 0; inline-size: auto; block-size: 3px; }
+}
+.ita-body .cart-flag { display: inline-block; margin: .5rem 0; padding: 4px 10px; border: 1px solid var(--hm-text); border-radius: var(--hm-radius-sm); color: var(--hm-text); font: 600 14px/1.4 var(--hm-font); }
+.ita-body .cart-flag.is-address-check { border-style: dashed; }
+
+/* an availability badge outside a card */
+.cart-badge { display: inline-block; padding: 2px 8px; border-radius: var(--hm-radius-sm); background: var(--ita-tint); color: var(--hm-muted); font: 600 14px/1.4 var(--hm-font); }
+.cart-badge.is-low { color: var(--hm-text); }
+
+/* buy box in the product column (cart 0.2 options, price pairs, back-in-stock form) */
+.ita-body .ita-buy .hm-section { padding: 0; }
+.ita-body .ita-buy .cart-buy form { grid-template-columns: 6rem minmax(0, 1fr); gap: 12px; justify-items: stretch; align-items: end; }
+.ita-body .ita-buy .cart-buy form > * { min-inline-size: 0; }
+.ita-body .ita-buy .cart-buy__variants, .ita-body .ita-buy .cart-buy__stock { grid-column: 1 / -1; }
+.ita-body .ita-buy .cart-buy__variants legend { font-size: 16px; }
+.ita-body .ita-buy .cart-buy__variants label { padding: 10px 14px; border-radius: var(--hm-radius-sm); border-color: var(--ita-field); background: var(--hm-surface); font-size: 16px; }
+.ita-body .ita-buy .cart-buy__variants label:has(:checked) { border: 1.5px solid var(--hm-text); background: var(--ita-tint); box-shadow: none; padding: 9.5px 13.5px; }
+.ita-body .ita-buy .cart-buy__stock { margin: 0; color: var(--hm-muted); font: italic 400 16px/1.4 var(--hm-font); }
+.ita-body .ita-buy .cart-buy__qty { inline-size: 100%; min-block-size: 52px; background: var(--hm-surface); border-color: var(--ita-field); }
+.ita-body .ita-buy .cart-buy__rule { grid-column: 1 / -1; margin: 0; color: var(--hm-muted); font-size: 16px; }
+.ita-body .ita-buy button.cart-buy__add { min-block-size: 52px; border-radius: var(--hm-radius-sm); border-color: var(--hm-text); background: var(--hm-text); color: var(--hm-bg); font-size: 16px; font-weight: 500; }
+.ita-body .ita-buy button.cart-buy__add:hover { border-color: var(--hm-text); color: var(--hm-bg); }
+.ita-body .ita-buy .cart-buy__incart { margin: 18px 0 0; padding-block-start: 14px; border-color: var(--ita-rule); font-size: 16px; }
+/* cart 0.2 option groups, price pairs and back-in-stock form (contract 30.2): one row of tiles per option */
+.ita-body .ita-buy .cart-opt { grid-column: 1 / -1; display: grid; gap: 16px; min-inline-size: 0; margin: 0; padding: 0; border: 0; }
+.ita-body .ita-buy .cart-opt__group { display: flex; flex-wrap: wrap; gap: 8px; min-inline-size: 0; }
+.ita-body .ita-buy .cart-opt__group > span { flex: 1 0 100%; font: 600 14px/1.4 var(--hm-font); letter-spacing: .12em; text-transform: uppercase; }
+.ita-body .ita-buy .cart-opt__value { box-sizing: border-box; display: inline-flex; align-items: center; gap: 8px; min-block-size: 44px; padding: 10px 14px; border: 1px solid var(--ita-field); border-radius: var(--hm-radius-sm); background: var(--hm-surface); font-size: 16px; cursor: pointer; }
+.ita-body .ita-buy .cart-opt__value:has(:checked) { padding: 9.5px 13.5px; border: 1.5px solid var(--hm-text); background: var(--ita-tint); }
+.ita-body .ita-buy .cart-opt__value:has(:focus-visible) { outline: 2px solid var(--hm-primary); outline-offset: 2px; }
+.ita-body .ita-buy .cart-opt__value.is-unavailable { background: transparent; color: var(--hm-muted); text-decoration: line-through; cursor: not-allowed; }
+.ita-body .ita-buy .cart-buy form:not(:has(.cart-buy__qty)) .cart-buy__add { grid-column: 1 / -1; }
+.ita-body .ita-buy .cart-pairs { grid-column: 1 / -1; inline-size: 100%; border-collapse: collapse; font-size: 16px; font-variant-numeric: tabular-nums; }
+.ita-body .ita-buy .cart-pairs :is(th, td) { padding: 6px 0; border-block-end: 1px solid var(--ita-rule); font-weight: 400; vertical-align: baseline; }
+.ita-body .ita-buy .cart-pairs th { text-align: start; }
+.ita-body .ita-buy .cart-pairs td { text-align: end; white-space: nowrap; }
+.ita-body .ita-buy .cart-buy .cart-alert { grid-template-columns: minmax(0, 1fr) auto; gap: 8px; margin-block-start: 16px; padding-block-start: 16px; border-block-start: 1px solid var(--ita-rule); }
+.ita-body .ita-buy .cart-alert label { display: grid; gap: 6px; min-inline-size: 0; font-weight: 500; }
+.ita-body .ita-buy .cart-alert input[type="email"] { box-sizing: border-box; inline-size: 100%; min-block-size: 48px; padding: .5rem .75rem; border: 1px solid var(--ita-field); border-radius: var(--hm-radius-sm); background: var(--hm-surface); color: var(--hm-text); font: inherit; font-size: 16px; }
+
+/* the plugin's specs table, styled like the theme's own fact list */
+.ita-body .cart-specs { inline-size: 100%; margin: 24px 0 0; border-collapse: collapse; }
+.ita-body .cart-specs__row :is(th, td) { padding: 10px 12px 10px 0; border-block-end: 1px solid var(--ita-rule); text-align: start; vertical-align: baseline; font-variant-numeric: lining-nums tabular-nums; }
+.ita-body .cart-specs__row th { inline-size: 40%; font: 500 14px/1.3 var(--hm-font); letter-spacing: .09em; text-transform: uppercase; color: var(--hm-muted); }
+.ita-body .cart-specs__row td { font: 400 20px/1.3 var(--hm-font-heading); overflow-wrap: anywhere; }
+@media (forced-colors: active) {
+  .ita-body .cart-step::before { background: CanvasText; }
+  .ita-body .cart-button { border-color: ButtonText; }
+}

@@ -1,0 +1,36 @@
+/* Itadakimasu: the event-calendar and event-tickets widgets (.hm-<plugin>_<widget>). The theme's tokens go into the widgets' own variables, then a few two-class looks win
+   over the widgets' one-class rules (the widget CSS loads after this sheet). The plugins' markup is
+   never redefined; a pressed tab, a badge or a chip is always marked by weight or an edge as well as colour. */
+.ita-body :is([class*="hm-event-calendar_"], [class*="hm-event-tickets_"]) {
+  --hm-color-accent: var(--hm-primary); --hm-color-on-accent: var(--ita-on-accent); --hm-color-border: var(--ita-field);
+  --hm-color-text: var(--hm-text); --hm-color-bg: var(--hm-bg); --hm-color-surface: var(--hm-surface); --hm-color-muted: var(--hm-muted);
+  --hm-radius: var(--hm-radius-sm); color: var(--hm-text); font-size: 18px;
+}
+.ita-body :is([class*="hm-event-calendar_"], [class*="hm-event-tickets_"]) :is(a, button, input, select, textarea):focus-visible { outline: 2px solid var(--hm-focus); outline-offset: 2px; }
+.ita-body :is([class*="hm-event-calendar_"], [class*="hm-event-tickets_"]) :is(input, select, textarea, button) { min-block-size: 44px; font-size: 18px; }
+.ita-body :is([class*="hm-event-calendar_"], [class*="hm-event-tickets_"]) :is(h2, h3) { font-family: var(--hm-font-heading); font-weight: 400; letter-spacing: -.005em; }
+
+/* event card */
+.ita-body .hm-event-calendar_event-card { border-color: var(--hm-text); background: var(--hm-surface); }
+.ita-body .hm-event-calendar_event-card h2 { font-size: 26px; }
+.ita-body .hm-event-calendar_event-card dt { font: 500 14px/1.6 var(--hm-font); letter-spacing: .09em; text-transform: uppercase; color: var(--hm-muted); }
+.ita-body .hm-event-calendar_event-card :is(.badge, .hm-ec-chip) { border-color: var(--hm-text); font: 600 14px/1.5 var(--hm-font); }
+.ita-body .hm-event-calendar_event-card .btn { min-block-size: 44px; box-sizing: border-box; display: inline-flex; align-items: center; font: 500 18px/1 var(--hm-font); }
+.ita-body .hm-event-calendar_event-card .btn:hover { filter: brightness(1.08); }
+.ita-body .hm-event-calendar_event-card a:not(.btn) { color: var(--hm-text); text-underline-offset: .2em; }
+
+/* calendar */
+.ita-body .hm-event-calendar_calendar :is(input, select, button) { background: var(--hm-surface); }
+.ita-body .hm-event-calendar_calendar .tabs button[aria-pressed="true"] { font-weight: 700; text-decoration: underline; text-underline-offset: .25em; }
+.ita-body .hm-event-calendar_calendar .nav .title { font-family: var(--hm-font-heading); font-weight: 400; }
+.ita-body .hm-event-calendar_calendar .cell.today { background: var(--ita-tint); box-shadow: inset 0 2px 0 var(--hm-primary); }
+.ita-body .hm-event-calendar_calendar .chip { border-inline-start: 3px solid var(--hm-primary); border-radius: 0; background: var(--ita-tint); }
+.ita-body .hm-event-calendar_calendar .item { background: var(--hm-surface); }
+.ita-body .hm-event-calendar_calendar .item h4 { font: 400 22px/1.2 var(--hm-font-heading); }
+
+/* tickets */
+.ita-body .hm-event-tickets_tickets { background: var(--hm-surface); border-color: var(--hm-text); }
+.ita-body .hm-event-tickets_tickets button { border: 1px solid var(--hm-primary); border-radius: var(--hm-radius-sm); background: var(--hm-primary); color: var(--ita-on-accent); font-weight: 500; }
+.ita-body .hm-event-tickets_tickets button:hover { filter: brightness(1.08); }
+.ita-body .hm-event-tickets_tickets .field :is(input, textarea, select) { background: var(--hm-bg); color: var(--hm-text); }
+.ita-body .hm-event-tickets_tickets .note { color: var(--hm-muted); font-style: italic; }

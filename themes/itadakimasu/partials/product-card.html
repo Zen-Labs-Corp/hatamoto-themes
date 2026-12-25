@@ -1,7 +1,9 @@
-{{/* ita-product-card: a card for one thing that is bought or poured. Unused by the pages of this theme; a sibling theme calls it. Takes a dict: Title, URL, Image (optional), Facts (optional list of dicts with Label and Value), Price (optional). */}}
+{{/* ita-product-card: a card for one thing that is bought or poured. Takes a dict: Title, URL, Image (optional), Facts (optional list of dicts with Label and Value), Price (optional text), Attrs and Symbol (optional: the product's attributes and the currency symbol, printed as a price tag when Price is empty), H (heading level 2 or 3, default 3), Dispatch (optional bool: print the cart plugin's availability note under the price; prints nothing when that plugin is not installed). */}}
 {{define "ita-product-card"}}<article class="ita-product">
 {{with .Image}}{{with imgsrc .}}<figure class="ita-r45"><img src="{{.}}" alt="" loading="lazy"></figure>
-{{end}}{{end}}<h3 class="ita-product__title"><a href="{{cta .URL}}">{{.Title}}</a></h3>
+{{end}}{{end}}{{$h := 3}}{{with .H}}{{$h = .}}{{end}}<h{{$h}} class="ita-product__title"><a href="{{cta .URL}}">{{.Title}}</a></h{{$h}}>
 {{with .Facts}}<dl class="ita-facts ita-facts--small">{{range .}}<div><dt>{{.Label}}</dt><dd>{{.Value}}</dd></div>{{end}}</dl>
 {{end}}{{with .Price}}<p class="ita-product__price ita-price">{{.}}</p>
+{{else}}{{with .Attrs}}{{template "ita-price-tag" (dict "Attrs" . "Symbol" $.Symbol)}}
+{{end}}{{end}}{{if .Dispatch}}{{template "section-dispatch" dict "Type" "cart_availability" "Content" (dict "product" .URL)}}
 {{end}}</article>{{end}}

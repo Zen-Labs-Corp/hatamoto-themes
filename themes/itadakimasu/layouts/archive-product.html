@@ -1,0 +1,14 @@
+{{define "content"}}{{$sym := default "£" .Settings.currency_symbol}}<div class="ita-wrap ita-shop">
+<header class="ita-shop__head"><h1>{{with .Term}}{{.Name}}{{else}}{{with .Page}}{{default "Shop" .Name}}{{else}}Shop{{end}}{{end}}</h1>
+{{with .Page}}{{with .Description}}<p class="ita-lede">{{.}}</p>
+{{end}}{{end}}</header>
+{{$cur := ""}}{{with .Term}}{{$cur = .URL}}{{end}}{{$ts := terms "category" 12 "manual"}}{{if $ts}}<nav class="ita-shop__cats" aria-label="Categories"><ul>
+<li><a href="{{localeURL . "/shop"}}"{{if not $cur}} aria-current="page"{{end}}>All</a></li>
+{{range $ts}}<li><a href="{{.URL}}"{{if eq $cur .URL}} aria-current="page"{{end}}>{{.Name}}</a></li>
+{{end}}</ul></nav>
+{{end}}{{if .Items}}<div class="ita-shop__grid">
+{{range .Items}}{{$img := .Image}}{{if not $img}}{{with .Attrs.gallery}}{{$img = index . 0}}{{end}}{{end}}{{template "ita-product-card" (dict "Title" .Title "URL" .URL "Image" $img "Attrs" .Attrs "Symbol" $sym "H" 2 "Dispatch" true)}}
+{{end}}</div>
+{{else}}<p class="hm-empty">{{t . "nothing_here_yet"}}</p>
+{{end}}{{template "pagination" .}}
+</div>{{end}}
