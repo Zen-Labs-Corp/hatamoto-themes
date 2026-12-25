@@ -84,3 +84,33 @@
 @media (max-width: 860px) {
   .om-exl__item, .om-exl__b#now .om-exl__item:first-child, .om-exl__b#past .om-exl__item { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* ---- object page ---- */
+.om-obj { padding-block: clamp(32px, 5vw, 64px) 0; }
+.om-obj__grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 32px clamp(24px, 4vw, 56px); align-items: start; }
+.om-obj__media, .om-obj__text { min-width: 0; }
+.om-obj__fig { margin: 0; }
+.om-obj__img { display: grid; place-items: center; padding: 40px; background: #EDEBE5; }
+.om-obj__img img { display: block; inline-size: auto; block-size: auto; max-inline-size: 100%; max-block-size: 640px; object-fit: contain; }
+.om-obj__more { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 0; padding: 0; list-style: none; }
+.om-obj__more a { display: grid; place-items: center; inline-size: 88px; aspect-ratio: 1; background: #EDEBE5; }
+.om-obj__more img { max-inline-size: 100%; max-block-size: 100%; inline-size: auto; block-size: auto; object-fit: contain; }
+.om-obj__acts { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 0; }
+.om-obj__acts:empty { display: none; }
+.om-body .om-obj__title { margin: 8px 0 12px; font-size: clamp(36px, 5vw, var(--om-t-h1)); line-height: 1.05; overflow-wrap: anywhere; }
+.om-obj__maker { margin: 0 0 20px; font-size: var(--om-t-lede); }
+.om-obj__spec { margin-block-end: 8px; }
+.om-obj__in { margin: 16px 0 0; }
+.om-obj__prose { max-inline-size: 68ch; }
+.om-cn { position: relative; }
+.om-cn summary { list-style: none; cursor: pointer; }
+.om-cn summary::-webkit-details-marker { display: none; }
+.om-cn__veil { display: grid; gap: 12px; justify-items: start; padding: 32px; border: 2px solid var(--hm-text); background: var(--om-tint); }
+.om-cn__veil:focus-visible { outline: 3px solid var(--hm-text); outline-offset: 3px; }
+.om-cn[open] .om-cn__show { display: none; }
+.om-cn[open] > summary { padding: 12px 16px; margin-block-end: 8px; }
+.om-cn__text { max-inline-size: 46ch; }
+@media (max-width: 860px) {
+  .om-obj__grid { grid-template-columns: minmax(0, 1fr); }
+  .om-obj__img { padding: 16px; }
+}

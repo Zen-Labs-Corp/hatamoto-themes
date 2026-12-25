@@ -1,0 +1,18 @@
+{{define "content"}}{{$e := .Entity}}{{$a := .Attrs}}{{$title := .Page.Name}}{{with $e}}{{$title = .Title}}{{end}}{{$d := dict "A" $a "V" . "Title" $title}}
+<article class="om-wrap om-museum om-obj">
+<div class="om-obj__grid">
+<div class="om-obj__media">{{template "content-note" $d}}
+<p class="om-obj__acts">{{template "rights-download" $d}}{{with $a.print}}{{with ref .}}<a class="om-btn om-btn--accent" href="{{.URL}}">{{t $ "buy_print"}}{{with .Attrs.price}}, {{t $ "currency_format" (printf "%v" .)}}{{end}}</a>{{end}}{{end}}</p></div>
+<div class="om-obj__text">{{with $a.object_number}}<p class="om-cap">{{.}}</p>{{end}}<h1 class="om-obj__title">{{$title}}</h1>
+{{with $a.maker}}{{with ref .}}<p class="om-obj__maker"><a href="{{.URL}}">{{.Title}}</a>{{with $a.date_made}}, {{.}}{{end}}</p>{{end}}{{else}}{{with $a.maker_text}}<p class="om-obj__maker">{{.}}{{with $a.date_made}}, {{.}}{{end}}</p>{{end}}{{end}}
+{{template "object-record" $d}}
+{{with $a.label}}<div class="om-note"><p class="om-cap">{{t $ "label"}}</p>{{sanitisedHTML .}}</div>{{end}}
+{{with .EntityID}}{{$ex := query (dict "schema" "exhibition" "ref" "objects" "ref_to" . "limit" 1)}}{{range $ex.Items}}<p class="om-obj__in"><a href="{{.URL}}">{{t $ "in_show" .Title}}</a>{{with .Attrs.ends_on}} · {{t $ "until" (formatDate . "2 January 2006")}}{{end}}</p>{{end}}{{end}}
+<div class="om-share">{{template "plugin/share_buttons/links" .}}</div></div></div>
+{{with $a.story}}<section aria-labelledby="om-obj-story"><header class="om-sh"><h2 id="om-obj-story">{{t $ "story"}}</h2></header><div class="hm-prose om-obj__prose">{{sanitisedHTML .}}</div></section>{{end}}
+{{with $a.provenance}}<section aria-labelledby="om-obj-prov"><header class="om-sh"><h2 id="om-obj-prov">{{t $ "provenance"}}</h2></header><div class="hm-prose om-obj__prose">{{sanitisedHTML .}}</div></section>{{end}}
+{{template "page-body" .}}
+{{with $a.maker}}{{with ref .}}{{$m := .}}{{$more := query (dict "schema" "object" "ref" "maker" "ref_to" .ID "limit" 5)}}{{$n := 0}}{{range $more.Items}}{{if and (ne .URL $e.URL) (lt $n 4)}}{{$n = add $n 1}}{{end}}{{end}}{{if $n}}<section aria-labelledby="om-obj-more"><header class="om-sh"><h2 id="om-obj-more">{{t $ "more_by" $m.Title}}</h2>{{if gt $more.Total 4}}<a href="{{$m.URL}}">{{t $ "see_all"}}</a>{{end}}</header>
+<div class="om-labels">{{$k := 0}}{{range $more.Items}}{{if and (ne .URL $e.URL) (lt $k 4)}}{{$k = add $k 1}}{{template "om-label" (dict "Item" . "H" 3 "V" $)}}
+{{end}}{{end}}</div></section>{{end}}{{end}}{{end}}
+</article>{{end}}
