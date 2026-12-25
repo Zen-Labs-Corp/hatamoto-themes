@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.1
+
+- Venue sections for an event venue site: space grid, capacity table, package cards, story cards, supplier list, video tour and a date check bar. Each shows only what the site has.
+- Space page with capacities and prices, package and story pages, and styles for the quotes plugin's price table and date check, light and dark.
+- Hotel, tour and home pages are unchanged.
+
 ## 0.4.0
 
 - Homes: a room entry booked as a whole home (`stay_kind: entire_place`) shows "Homes", a facts row (sleeps, bedrooms, bathrooms, pets), a "See dates and prices" button to the stay-booking calendar, the area with a "View on a map" link (a plain link, nothing loads before a click) and the registration number when set. "In the home" names the amenities.
