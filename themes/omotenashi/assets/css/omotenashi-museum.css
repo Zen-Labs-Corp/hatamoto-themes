@@ -138,3 +138,21 @@
 @media (max-width: 860px) {
   .om-mk__grid { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* ---- book bar and footer hours ---- */
+.om-bookbar { display: none; }
+@media (max-width: 860px) {
+  .om-bookbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; position: sticky; bottom: 0; z-index: 10; padding: 10px var(--om-pad) calc(10px + env(safe-area-inset-bottom)); border-top: 2px solid var(--hm-text); background: var(--hm-bg); }
+  .om-bookbar__t { margin: 0; min-width: 0; font-size: var(--om-t-meta); }
+  .om-bookbar__go { flex: none; }
+  html:has(.om-bookbar) { scroll-padding-bottom: 5.5rem; }
+  body:has(.om-bookbar) .hm-contact-float { bottom: calc(5rem + env(safe-area-inset-bottom)); }
+}
+.om-hours { margin: 24px 0; padding: 16px 20px; border: 2px solid currentColor; max-inline-size: 36rem; }
+.om-hours p { margin: 0 0 8px; }
+.om-hours__h { font: 600 var(--om-t-label)/1.4 var(--hm-font-mono); letter-spacing: .06em; text-transform: uppercase; }
+.om-hours__list { display: grid; grid-template-columns: minmax(7rem, max-content) 1fr; gap: 4px 20px; margin: 0 0 12px; }
+.om-hours__list > div { display: contents; }
+.om-hours__list dt, .om-hours__list dd { margin: 0; }
+.om-hours__list dt { font-family: var(--hm-font-mono); }
+.om-hours__special { margin: 0 0 12px; padding: 0; list-style: none; }
