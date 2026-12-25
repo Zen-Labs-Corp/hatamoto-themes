@@ -1,7 +1,7 @@
 {
   "name": "itadakimasu",
-  "version": "0.2.0",
-  "description": "A type-led theme for independent restaurants and cafes: dated menus, booking, private dining and gift cards.",
+  "version": "0.3.0",
+  "description": "A type-led theme for independent restaurants, cafes and drinks makers: dated menus and pouring lists, booking, a shop, a club and gift cards.",
   "screenshot": "assets/screenshot.png",
   "csp": {
     "strictScripts": true
@@ -93,6 +93,29 @@
         "title": "Show “Powered by Hatamoto CMS”",
         "description": "The link to hatamoto.dev after the copyright in the footer. Turn it off to hide it.",
         "default": true
+      },
+      "lines_style": {
+        "type": "string",
+        "title": "Dated list style",
+        "description": "menu: dishes with the price on the right. list: a compact list for drinks by the glass, used on dated list pages and the booking plugin's menu board.",
+        "enum": [
+          "menu",
+          "list"
+        ],
+        "default": "menu"
+      },
+      "currency_symbol": {
+        "type": "string",
+        "title": "Currency symbol",
+        "description": "Printed before shop prices. Match the currency set in the cart.",
+        "default": "£",
+        "maxLength": 4
+      },
+      "footer_note": {
+        "type": "string",
+        "title": "Footer note",
+        "description": "One line above the copyright, for example \"Please enjoy responsibly. 18+\". Empty prints nothing.",
+        "default": ""
       }
     }
   }

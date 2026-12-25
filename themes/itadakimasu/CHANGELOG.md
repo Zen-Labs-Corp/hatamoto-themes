@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.0
+
+- For wineries, breweries and distilleries.
+
 ## 0.2.0
 
 - The footer shows a “Powered by Hatamoto CMS” link to hatamoto.dev after the copyright.
