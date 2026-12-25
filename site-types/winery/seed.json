@@ -793,6 +793,475 @@
       "settings": {}
     }
   ],
+  "pages": [
+    {
+      "home": true,
+      "name": "Home",
+      "description": "Wine, cider and gin from Mossfield Estate, with tastings in the barn.",
+      "sections": [
+        {
+          "id": "hero",
+          "type": "hero",
+          "content": {
+            "eyebrow": "Wealdbridge",
+            "headline": "Wine, cider and a tasting barn in the Weald",
+            "subheadline": "<p>We grow, press and bottle everything on a south-facing slope. Come for a tasting, walk the vines, or order a case to be sent home.</p>",
+            "heroImage": "{{media:hero-estate.webp}}",
+            "imageAlt": "Vineyard rows running up to a farmhouse at sunrise",
+            "primaryCta": "Book a tasting",
+            "ctaUrl": "/tastings",
+            "secondaryCta": "Shop the wines",
+            "secondaryCtaUrl": "/shop"
+          }
+        },
+        {
+          "id": "tastings",
+          "type": "entry_list",
+          "content": {
+            "heading": "Tastings in the barn",
+            "schema": "experience",
+            "order": "newest",
+            "limit": 3,
+            "display": "cards",
+            "showImage": true,
+            "showExcerpt": true,
+            "emptyText": "Nothing to show yet.",
+            "moreLabel": "All tastings",
+            "moreUrl": "/tastings"
+          }
+        },
+        {
+          "id": "new-releases",
+          "type": "entry_list",
+          "content": {
+            "heading": "New releases",
+            "schema": "product",
+            "order": "newest",
+            "limit": 4,
+            "display": "cards",
+            "showImage": true,
+            "showExcerpt": true,
+            "emptyText": "Nothing to show yet.",
+            "moreLabel": "Visit the shop",
+            "moreUrl": "/shop"
+          }
+        },
+        {
+          "id": "club",
+          "type": "pricing",
+          "content": {
+            "heading": "The Mossfield Club",
+            "subheading": "Three, four or six bottles every quarter, chosen by the vineyard team.",
+            "variant": "cards",
+            "tiers": [
+              {
+                "name": "Seasonal",
+                "price": "45",
+                "currency": "£",
+                "billingPeriod": "per quarter",
+                "description": "Two bottles each season.",
+                "features": [
+                  "Two bottles, one white and one red or rosé",
+                  "Tasting notes in the box",
+                  "10% off other orders"
+                ],
+                "ctaText": "Join the club",
+                "ctaLink": "/subscribe"
+              },
+              {
+                "name": "Estate",
+                "price": "85",
+                "currency": "£",
+                "billingPeriod": "per quarter",
+                "description": "Four bottles, with a sparkling.",
+                "features": [
+                  "Four bottles including a sparkling",
+                  "Free delivery",
+                  "Two guest tastings a year",
+                  "15% off other orders"
+                ],
+                "ctaText": "Join the club",
+                "ctaLink": "/subscribe",
+                "isPopular": true,
+                "badgeText": "Most chosen"
+              },
+              {
+                "name": "Cellar",
+                "price": "120",
+                "currency": "£",
+                "billingPeriod": "per quarter",
+                "description": "Six bottles and first call on small batches.",
+                "features": [
+                  "Six bottles, including small-batch releases",
+                  "Free delivery",
+                  "Harvest day for two",
+                  "20% off other orders"
+                ],
+                "ctaText": "Join the club",
+                "ctaLink": "/subscribe"
+              }
+            ]
+          }
+        },
+        {
+          "id": "events",
+          "type": "content",
+          "content": {
+            "headline": "Next at the estate",
+            "body": "<p><strong>{{date:+9}}: Long-table supper in the barn.</strong> Four courses cooked over fire, with a glass of each wine. Seats are limited.</p><p><strong>{{date:+23}}: Cider pressing weekend.</strong> Help bring in the first apples and take home a bottle of the new juice.</p><p><strong>{{date:+44}}: Harvest lunch.</strong> A long lunch for the pickers and their friends. Book early.</p><p><a href=\"/events\">See all events</a></p>"
+          }
+        },
+        {
+          "id": "reviews",
+          "type": "testimonials",
+          "content": {
+            "heading": "What visitors say",
+            "variant": "grid",
+            "testimonials": [
+              {
+                "quote": "A warm welcome, a proper walk in the vines and wines that were better than I expected. We left with a case.",
+                "name": "Priya Nair",
+                "title": "Visited in June"
+              },
+              {
+                "quote": "The cheese and sparkling afternoon was the best 48 pounds we spent all year. The Brut is on our table every Christmas.",
+                "name": "Tom Aldridge",
+                "title": "Club member"
+              },
+              {
+                "quote": "We held our wedding supper in the barn. The team looked after every detail and the cider went down very well.",
+                "name": "Hannah and Luke",
+                "title": "Private event"
+              }
+            ]
+          }
+        },
+        {
+          "id": "visit",
+          "type": "contact_info",
+          "content": {
+            "heading": "Visit the estate",
+            "email": "hello@example.com",
+            "phone": "01632 960 240",
+            "address": {
+              "street": "Mossfield Lane",
+              "city": "Wealdbridge",
+              "postal_code": "WB4 7MF",
+              "country": "GB"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "tastings",
+      "name": "Tastings",
+      "description": "Tastings in the barn, the vineyard and the long room.",
+      "sections": [
+        {
+          "id": "hero",
+          "type": "hero",
+          "content": {
+            "eyebrow": "Tastings",
+            "headline": "Pour, sniff and talk",
+            "subheadline": "<p>Every tasting is led by one of the team who made the wines. Pick the length that suits your day.</p>",
+            "heroImage": "{{media:tasting-barn.webp}}",
+            "imageAlt": "A tasting counter with glasses under hanging lamps",
+            "primaryCta": "Book a tasting",
+            "ctaUrl": "/reserve"
+          }
+        },
+        {
+          "id": "list",
+          "type": "entry_list",
+          "content": {
+            "heading": "Choose a tasting",
+            "schema": "experience",
+            "order": "newest",
+            "limit": 12,
+            "display": "cards",
+            "showImage": true,
+            "showExcerpt": true,
+            "emptyText": "Nothing to show yet.",
+            "moreLabel": "",
+            "showDate": false
+          }
+        },
+        {
+          "id": "good-to-know",
+          "type": "content",
+          "content": {
+            "headline": "Good to know",
+            "body": "<p>Tastings run Wednesday to Sunday between 11:00 and 17:00. Please arrive ten minutes early. Children are welcome with an adult, and we serve juice and soft drinks.</p><p>We pour only to guests aged 18 or over, and we may ask for ID. There is parking for 30 cars and a bus stop at the end of the lane.</p>"
+          }
+        },
+        {
+          "id": "cta",
+          "type": "cta",
+          "content": {
+            "headline": "Booking a group?",
+            "subheadline": "<p>For parties of more than twelve, see our private events.</p>",
+            "buttonText": "Private events",
+            "buttonUrl": "/private-events"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "pouring",
+      "name": "What's pouring",
+      "description": "The tasting list this week at the counter.",
+      "sections": [
+        {
+          "id": "hero",
+          "type": "hero",
+          "content": {
+            "eyebrow": "At the counter",
+            "headline": "What's pouring this week",
+            "subheadline": "<p>The wines, ciders and gin open for tasting now, with strength and allergens for each.</p>",
+            "heroImage": "{{media:pouring.webp}}",
+            "imageAlt": "A tasting bar with taps and six glasses"
+          }
+        },
+        {
+          "id": "list",
+          "type": "entry_list",
+          "content": {
+            "heading": "This week",
+            "schema": "menu",
+            "order": "newest",
+            "limit": 1,
+            "display": "rows",
+            "showImage": false,
+            "showExcerpt": true,
+            "emptyText": "Nothing to show yet.",
+            "showDate": true
+          }
+        },
+        {
+          "id": "note",
+          "type": "content",
+          "content": {
+            "headline": "Taking some home",
+            "body": "<p>Anything you taste can be bought at the counter or in the <a href=\"/shop\">shop</a>. Open bottles are charged at the shop price.</p>"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "private-events",
+      "name": "Private events",
+      "description": "Weddings, parties and dinners in the barn and the long room.",
+      "sections": [
+        {
+          "id": "hero",
+          "type": "hero",
+          "content": {
+            "eyebrow": "Private events",
+            "headline": "Your day, our barn",
+            "subheadline": "<p>Two spaces for weddings, birthdays, team days and long suppers, with our own wines and ciders to pour.</p>",
+            "heroImage": "{{media:the-barn.webp}}",
+            "imageAlt": "The barn set with long tables under string lights",
+            "primaryCta": "Ask about a date",
+            "ctaUrl": "/visit"
+          }
+        },
+        {
+          "id": "spaces",
+          "type": "entry_list",
+          "content": {
+            "heading": "Our spaces",
+            "schema": "space",
+            "order": "newest",
+            "limit": 4,
+            "display": "cards",
+            "showImage": true,
+            "showExcerpt": true,
+            "emptyText": "Nothing to show yet.",
+            "moreLabel": ""
+          }
+        },
+        {
+          "id": "how",
+          "type": "content",
+          "content": {
+            "headline": "How it works",
+            "body": "<p>Tell us the date, the number of guests and what you have in mind. We reply within two working days with availability and a quote. A deposit holds the date.</p><p>You bring your own caterer or we introduce you to the local ones we work with. Our wines, ciders and gin are served at the bar for the length of the event.</p>"
+          }
+        },
+        {
+          "id": "faq",
+          "type": "faq",
+          "content": {
+            "heading": "Questions about events",
+            "variant": "accordion",
+            "faqs": [
+              {
+                "question": "How far ahead should we book?",
+                "answer": "<p>Saturdays in summer go about a year ahead. Weekdays and winter dates are often free at a few weeks' notice.</p>"
+              },
+              {
+                "question": "Is there a curfew?",
+                "answer": "<p>Music finishes at 23:00 and the barn closes at 23:30, to be kind to our neighbours.</p>"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "events",
+      "name": "Events",
+      "description": "What is on at Mossfield Estate.",
+      "sections": [
+        {
+          "id": "hero",
+          "type": "hero",
+          "content": {
+            "eyebrow": "What's on",
+            "headline": "Events at the estate",
+            "subheadline": "<p>Suppers, pressing weekends and harvest days. Most are small, and all of them book up.</p>",
+            "heroImage": "{{media:the-long-room.webp}}",
+            "imageAlt": "A long room with tall windows and a trestle table"
+          }
+        },
+        {
+          "id": "list",
+          "type": "content",
+          "content": {
+            "headline": "Coming up",
+            "body": "<h3>Long-table supper in the barn</h3><p><strong>{{date:+9}}, 18:30.</strong> Four courses cooked over fire with a glass of each wine. £65.00 per person.</p><h3>Cider pressing weekend</h3><p><strong>{{date:+23}}, 10:00 to 16:00.</strong> Help bring in the first apples, press the juice and taste last year's cider. £12.00 per adult, children free.</p><h3>Harvest lunch</h3><p><strong>{{date:+44}}, 13:00.</strong> A long lunch for the pickers and their friends, with the new vintage in the glass. £48.00 per person.</p>"
+          }
+        },
+        {
+          "id": "book",
+          "type": "content",
+          "content": {
+            "headline": "Booking",
+            "body": "<p>Call <a href=\"tel:+441632960240\">01632 960 240</a> or write to <a href=\"mailto:hello@example.com\">hello@example.com</a> to book a place. All events are for guests aged 18 and over unless we say otherwise.</p>"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "subscribe",
+      "name": "The Mossfield Club",
+      "description": "Join the wine club: bottles chosen by the vineyard team every quarter.",
+      "sections": [
+        {
+          "id": "hero",
+          "type": "hero",
+          "content": {
+            "eyebrow": "The club",
+            "headline": "A box from the vineyard every quarter",
+            "subheadline": "<p>Two, four or six bottles picked by the people who made them. Pause, skip or cancel any time.</p>",
+            "heroImage": "{{media:club-box.webp}}",
+            "imageAlt": "A gift box holding three bottles",
+            "primaryCta": "Join the club",
+            "ctaUrl": "/visit"
+          }
+        },
+        {
+          "id": "tiers",
+          "type": "pricing",
+          "content": {
+            "heading": "Choose your box",
+            "subheading": "Prices include delivery on the Estate and Cellar boxes.",
+            "variant": "cards",
+            "tiers": [
+              {
+                "name": "Seasonal",
+                "price": "45",
+                "currency": "£",
+                "billingPeriod": "per quarter",
+                "description": "Two bottles each season.",
+                "features": [
+                  "Two bottles, one white and one red or rosé",
+                  "Tasting notes in the box",
+                  "10% off other orders"
+                ],
+                "ctaText": "Ask to join",
+                "ctaLink": "/visit"
+              },
+              {
+                "name": "Estate",
+                "price": "85",
+                "currency": "£",
+                "billingPeriod": "per quarter",
+                "description": "Four bottles, with a sparkling.",
+                "features": [
+                  "Four bottles including a sparkling",
+                  "Free delivery",
+                  "Two guest tastings a year",
+                  "15% off other orders"
+                ],
+                "ctaText": "Ask to join",
+                "ctaLink": "/visit",
+                "isPopular": true,
+                "badgeText": "Most chosen"
+              },
+              {
+                "name": "Cellar",
+                "price": "120",
+                "currency": "£",
+                "billingPeriod": "per quarter",
+                "description": "Six bottles and first call on small batches.",
+                "features": [
+                  "Six bottles, including small-batch releases",
+                  "Free delivery",
+                  "Harvest day for two",
+                  "20% off other orders"
+                ],
+                "ctaText": "Ask to join",
+                "ctaLink": "/visit"
+              }
+            ]
+          }
+        },
+        {
+          "id": "how",
+          "type": "content",
+          "content": {
+            "headline": "How the club works",
+            "body": "<p>Each quarter we choose bottles from what is ready and tell you what is in the box and why. You can swap any bottle for another from the shop, and pause or skip whenever you like.</p><p>The club is for guests aged 18 or over. The courier will ask for an adult's signature on delivery.</p>"
+          }
+        },
+        {
+          "id": "faq",
+          "type": "faq",
+          "content": {
+            "heading": "Club questions",
+            "variant": "accordion",
+            "faqs": [
+              {
+                "question": "Can I give a membership as a gift?",
+                "answer": "<p>Yes. Write to us and we will post a card with the first box.</p>"
+              },
+              {
+                "question": "What if I do not like a wine?",
+                "answer": "<p>Tell us. We swap it or credit you.</p>"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "cart",
+      "name": "Cart",
+      "description": "Your cart.",
+      "sections": [
+        {
+          "id": "cart",
+          "type": "content",
+          "content": {
+            "headline": "Cart",
+            "body": "<p>Online ordering is not available on this page right now. Please call 01632 960 240 or write to hello@example.com.</p>"
+          }
+        }
+      ]
+    }
+  ],
   "entries": {
     "experience": [
       {
@@ -1503,11 +1972,35 @@
   "menus": {
     "header": [
       {
+        "label": "Tastings",
+        "page": "tastings"
+      },
+      {
         "label": "Shop",
         "url": "/shop"
+      },
+      {
+        "label": "Club",
+        "page": "subscribe"
+      },
+      {
+        "label": "Events",
+        "page": "events"
+      },
+      {
+        "label": "Cart",
+        "page": "cart"
       }
     ],
     "footer": [
+      {
+        "label": "What's pouring",
+        "page": "pouring"
+      },
+      {
+        "label": "Private events",
+        "page": "private-events"
+      },
       {
         "label": "Gift cards",
         "url": "/gift-cards"
@@ -1518,8 +2011,12 @@
       }
     ]
   },
-  "screenshot": "/shop",
+  "screenshot": "/",
   "shots": [
+    {
+      "name": "home",
+      "path": "/"
+    },
     {
       "name": "shop",
       "path": "/shop"
@@ -1539,6 +2036,30 @@
     {
       "name": "menu",
       "path": "/pouring/this-week"
+    },
+    {
+      "name": "tastings",
+      "path": "/tastings"
+    },
+    {
+      "name": "pouring",
+      "path": "/pouring"
+    },
+    {
+      "name": "events",
+      "path": "/events"
+    },
+    {
+      "name": "private-events",
+      "path": "/private-events"
+    },
+    {
+      "name": "subscribe",
+      "path": "/subscribe"
+    },
+    {
+      "name": "cart",
+      "path": "/cart"
     },
     {
       "name": "reserve",
