@@ -7,7 +7,8 @@
 // PNGs: <outdir>/<id>-<mode>-<width>.png (pages and fixtures).
 // Pass 1  band pages at 1440 and 390: console errors, any request to another origin (player frames
 //         stay unloaded), horizontal overflow at 390, text under AA (4.5, large text 3), h1 count not 1,
-//         a keyboard Tab pass (every control of the band block shows a focus ring).
+//         a keyboard Tab pass (every control of the band block shows a focus ring); light 390: the opened
+//         mobile menu (details.kn-menu) is audited too.
 // Pass 2  JavaScript off: More services and the first lyrics open with a click on the summary,
 //         /tour links to #kn-shows-past, /links buttons are anchors, press downloads have "download".
 // Pass 3  player and pre-save: salt-year has a closed details.kn-player with an iframe, low-tide has no
@@ -15,6 +16,8 @@
 // Pass 4  plugin fixtures (band-fixture.html) injected after the last .hm-section of /links (members,
 //         payment, share) and /tour (event details and chips), light and dark, 1440 and 390: contrast,
 //         overflow, and every .hm-ec-chip has text.
+// Pass 5  tour window: /tour Upcoming starts at the nearest show (today+3) ascending and all >= today, Past starts at
+//         today-2 descending and all < today, /links "Next show" is today+3 (dev data: 118 upcoming, quiet publishing).
 // Exit 1 on any problem.
 import { createRequire } from 'node:module';
 import { readFileSync, mkdirSync } from 'node:fs';
@@ -26,6 +29,8 @@ const LIGHT = process.argv[4] ? process.argv[4].replace(/\/$/, '') : '';
 mkdirSync(OUT, { recursive: true });
 const fixture = readFileSync(new URL('./band-fixture.html', import.meta.url), 'utf8');
 const browser = await chromium.launch({ executablePath: process.env.CHROME || '/usr/bin/google-chrome', args: ['--no-sandbox'] });
+// SKIP_H1=1 (dev/check.sh): leave the h1 count out; the band seed's builder pages print no h1 on the pinned core.
+const SKIP_H1 = process.env.SKIP_H1 === '1';
 const problems = [];
 
 // [id, path]. /links and /store may have no h1: the seed pages hold only plugin and link sections, and
@@ -116,13 +121,18 @@ for (const [mode, base] of [['dark', BASE], ...(LIGHT ? [['light', LIGHT]] : [])
       const resp = await page.goto(base + path, { waitUntil: 'networkidle' });
       if (!resp || resp.status() !== 200) problems.push(`${where}: status ${resp && resp.status()}`);
       const h1 = await page.locator('h1').count();
-      if (h1 !== 1 && !(['links', 'store'].includes(id) && h1 === 0)) problems.push(`${where}: ${h1} h1`);
+      if (!SKIP_H1 && h1 !== 1 && !(['links', 'store'].includes(id) && h1 === 0)) problems.push(`${where}: ${h1} h1`);
       const r = await page.evaluate(audit, 'body');
       if ((mode === 'dark') !== (r.bg < .1)) problems.push(`${where}: page background is not ${mode}`);
       for (const l of r.low) problems.push(`${where}: contrast ${l}`);
       if (w === 390 && (await overflow(page))) problems.push(`${where}: horizontal overflow`);
       if (w === 1440 && mode === 'dark') await tabPass(page, where);
       await page.screenshot({ path: `${OUT}/${id}-${mode}-${w}.png`, fullPage: true });
+      if (mode === 'light' && w === 390 && id === 'tour') {
+        await page.locator('details.kn-menu > summary').click();
+        const m = await page.evaluate(audit, '.kn-menu__panel');
+        for (const l of m.low) problems.push(`${where}: menu contrast ${l}`);
+      }
       console.log('ok  ', where);
       await ctx.close();
     }
@@ -192,6 +202,25 @@ for (const [mode, base] of [['dark', BASE], ...(LIGHT ? [['light', LIGHT]] : [])
       await ctx.close();
     }
   }
+}
+// Pass 5: tour window
+{
+  const day = (n) => new Date(Date.now() + n * 864e5).toISOString().slice(0, 10);
+  const today = day(0);
+  const { ctx, page } = await open(BASE, 1440, 'tour-window');
+  await page.goto(`${BASE}/tour`, { waitUntil: 'load' });
+  const dates = (sel) => page.$$eval(sel, (els) => els.map((e) => (e.getAttribute('datetime') || '').slice(0, 10)));
+  const up = await dates('#kn-shows-upcoming .kn-show time[datetime]');
+  const past = await dates('#kn-shows-past .kn-show time[datetime]');
+  if (up[0] !== day(3)) problems.push(`tour-window: first upcoming ${up[0]}, want ${day(3)}`);
+  if (up.some((d, i) => d < today || (i && d < up[i - 1]))) problems.push(`tour-window: upcoming not ascending from ${today}: ${up.join(' ')}`);
+  if (past[0] !== day(-2)) problems.push(`tour-window: first past ${past[0]}, want ${day(-2)}`);
+  if (past.some((d, i) => d >= today || (i && d > past[i - 1]))) problems.push(`tour-window: past not descending before ${today}: ${past.join(' ')}`);
+  await page.goto(`${BASE}/links`, { waitUntil: 'load' });
+  const next = await dates('.kn-links__next .kn-show time[datetime]');
+  if (next[0] !== day(3)) problems.push(`tour-window: /links next show ${next[0]}, want ${day(3)}`);
+  console.log('ok  ', 'tour-window');
+  await ctx.close();
 }
 await browser.close();
 if (problems.length) { console.error([...new Set(problems)].join('\n')); process.exit(1); }

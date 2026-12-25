@@ -1,7 +1,36 @@
-{{/* kn-shows: tour list from the event calendar's calendar-event entries. Dot = dict "Scope" ("upcoming"|"past") "Limit" (int) "Compact" (bool). Prints an empty <ol></ol> with no whitespace when nothing matches; the caller's .kn-shows__empty follows it and CSS hides it otherwise. */}}
-{{define "kn-shows"}}{{/* kn-today: interim lower bound of today until core has a today func (plan D2) */}}{{$today := ""}}{{range (list (recent "post" 1) (recent "release" 1) (recent "calendar-event" 1))}}{{range .}}{{$d := formatDate .PublishedAt "2006-01-02"}}{{if gt $d $today}}{{$today = $d}}{{end}}{{end}}{{end}}
-{{$past := eq .Scope "past"}}{{$r := query (dict "schema" "calendar-event" "order" "-attr:start_at" "limit" 100)}}{{$lim := atoi (printf "%v" .Limit)}}
-<ol class="kn-shows{{if .Compact}} kn-shows--compact{{end}}">{{if $past}}{{$n := 0}}{{range $r.Items}}{{$d := formatDate (printf "%v" .Attrs.start_at) "2006-01-02"}}{{if and $d (lt $n $lim) (lt $d $today)}}{{$n = add $n 1}}{{template "kn-show" (dict "It" . "Past" true)}}{{end}}{{end}}{{else}}{{/* newest first so the 100-row window always holds the upcoming rows; print the earliest ones in ascending order */}}{{$k := 0}}{{$run := true}}{{range $r.Items}}{{$d := formatDate (printf "%v" .Attrs.start_at) "2006-01-02"}}{{if and $run $d (ge $d $today)}}{{$k = add $k 1}}{{else}}{{$run = false}}{{end}}{{end}}{{$m := $k}}{{if lt $lim $k}}{{$m = $lim}}{{end}}{{range seq $m}}{{template "kn-show" (dict "It" (index $r.Items (sub (sub $k 1) .)) "Past" false)}}{{end}}{{end}}</ol>{{end}}
+{{/* kn-shows: tour list from the event calendar's calendar-event entries. Dot = dict "Scope" ("upcoming"|"past") "Limit" (int, 1..50) "Compact" (bool).
+Upcoming: the Limit shows nearest to today, ascending. Past: the Limit latest shows before today, newest first. Prints an empty <ol></ol> with no
+whitespace when nothing matches; the caller's .kn-shows__empty follows it and CSS hides it otherwise.
+kn-today (interim until core has a now/today func): `ago` is the only clock a theme has, so step a published date forward 30 days at a time
+until `ago` reaches the day count, then use the hour count to cross midnight: today's date in the site zone, +-1 h.
+Rows: query newest start first, 100 per page, walking at most 10 pages (1000 upcoming shows) to the first row before today. */}}
+{{define "kn-shows"}}
+{{- $lim := atoi (printf "%v" .Limit)}}{{if lt $lim 1}}{{$lim = 1}}{{end}}{{if gt $lim 50}}{{$lim = 50}}{{end}}
+{{- $past := eq .Scope "past"}}
+{{- $cur := query (dict "schema" "calendar-event" "order" "-attr:start_at" "limit" 100)}}
+{{- $today := ""}}{{with $cur.Items}}{{$t := (index . 0).PublishedAt}}
+  {{- range seq 600}}{{if ne (ago $t).Unit "date"}}{{break}}{{end}}{{$t = $t.AddDate 0 0 30}}{{end}}
+  {{- with ago $t}}{{if eq .Unit "day"}}{{$t = $t.AddDate 0 0 .N}}{{end}}{{end}}
+  {{- $h := 0}}{{with ago $t}}{{if eq .Unit "hour"}}{{$h = .N}}{{end}}{{end}}
+  {{- $today = formatDate $t "2006-01-02"}}{{if ge (add (atoi (formatDate $t "15")) $h) 24}}{{$today = formatDate ($t.AddDate 0 0 1) "2006-01-02"}}{{end}}
+{{- end}}
+{{- $prev := $cur}}{{$base := 0}}{{$u := 0}}{{$found := false}}
+{{- range $p := seq 10}}
+  {{- if gt $p 0}}{{$base = add $base (len $cur.Items)}}{{$prev = $cur}}{{$cur = query (dict "schema" "calendar-event" "order" "-attr:start_at" "limit" 100 "page" (add $p 1))}}{{end}}
+  {{- $k := 0}}{{range $cur.Items}}{{$d := formatDate (printf "%v" .Attrs.start_at) "2006-01-02"}}{{if and $d (ge $d $today)}}{{$k = add $k 1}}{{else}}{{break}}{{end}}{{end}}
+  {{- $u = add $base $k}}
+  {{- if or (lt $k (len $cur.Items)) (ge $cur.Page $cur.Pages)}}{{$found = true}}{{break}}{{end}}
+{{- end}}
+<ol class="kn-shows{{if .Compact}} kn-shows--compact{{end}}">
+{{- if $past}}{{if $found}}
+  {{- $n := 0}}{{$off := sub $u $base}}
+  {{- range $i, $it := $cur.Items}}{{if and (ge $i $off) (lt $n $lim)}}{{$d := formatDate (printf "%v" $it.Attrs.start_at) "2006-01-02"}}{{if $d}}{{$n = add $n 1}}{{template "kn-show" (dict "It" $it "Past" true)}}{{end}}{{end}}{{end}}
+  {{- if and (lt $n $lim) (lt $cur.Page $cur.Pages)}}{{range (query (dict "schema" "calendar-event" "order" "-attr:start_at" "limit" 100 "page" (add $cur.Page 1))).Items}}{{if lt $n $lim}}{{$d := formatDate (printf "%v" .Attrs.start_at) "2006-01-02"}}{{if $d}}{{$n = add $n 1}}{{template "kn-show" (dict "It" . "Past" true)}}{{end}}{{end}}{{end}}{{end}}
+{{- end}}{{else}}
+  {{- $m := $u}}{{if lt $lim $m}}{{$m = $lim}}{{end}}
+  {{- range seq $m}}{{$i := sub (sub $u 1) .}}{{if ge $i $base}}{{template "kn-show" (dict "It" (index $cur.Items (sub $i $base)) "Past" false)}}{{else}}{{template "kn-show" (dict "It" (index $prev.Items (sub $i (sub $base (len $prev.Items)))) "Past" false)}}{{end}}{{end}}
+{{- end}}</ol>
+{{- end}}
 {{define "kn-show"}}{{$past := .Past}}{{with .It}}{{$a := .Attrs}}{{$st := printf "%v" $a.event_status}}{{$av := printf "%v" $a.ticket_availability}}
 <li class="kn-show{{if $a.event_status}} kn-show--{{$st}}{{end}}"><a class="kn-show__date" href="{{.URL}}"><time datetime="{{$a.start_at}}">{{formatDate $a.start_at "Mon 2 Jan 2006"}}</time></a>
 <span class="kn-show__where">{{with $a.venue_city}}<strong>{{.}}</strong> {{end}}{{$a.venue_name}}</span>{{with $a.lineup}}<span class="kn-show__lineup">{{join . " · "}}</span>{{end}}

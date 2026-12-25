@@ -75,12 +75,12 @@ kill <PID>
 
 The band layouts and sections run on the `band` site type plus extra dev data:
 
-- `band-events.json`: the event calendar's `calendar-event` schema and twelve shows (upcoming, sold out, rescheduled, cancelled, free, past) with dates relative to today.
-- `band-seed.sh`: merges the site type's seed with the extra data, picks the theme's colour mode (`--light` for light, with a darker brand colour so button text keeps AA) and allows a Spotify player on one release. Prints the output path.
+- `band-events.json`: the event calendar's `calendar-event` schema and thirteen shows (upcoming, sold out, rescheduled, cancelled, free, past, one two days ago) with dates relative to today; `band-seed.sh` adds 110 generated far shows (118 upcoming) for the tour window check.
+- `band-seed.sh`: merges the site type's seed with the extra data, picks the theme's colour mode (`--light` for light; both seeds keep the site type's brand colour, the theme clamps it for AA) and allows a Spotify player on one release. Prints the output path.
 - `band-fixture.html`: one template per plugin state (members sign-up, sign-in, welcome and account, payment button, share buttons, event details with every chip), copied from the plugins with their own inline styles. Re-copy it when a plugin changes. The downloads and social-feeds plugins print no section markup, so they have no template.
-- `shoot-band.mjs`: every band page at 1440 and 390 (console, other-origin requests, overflow, AA contrast, one h1, focus rings), a JavaScript-off pass (More services, lyrics, plain links), the player and pre-save checks and the fixtures injected into `/links` and `/tour`, light and dark. `/links` and `/store` may have no h1 (their seed pages hold only link and plugin sections).
+- `shoot-band.mjs`: every band page at 1440 and 390 (console, other-origin requests, overflow, AA contrast, one h1, focus rings), a JavaScript-off pass (More services, lyrics, plain links), the player and pre-save checks and the fixtures injected into `/links` and `/tour`, light and dark. `/links` and `/store` may have no h1 (their seed pages hold only link and plugin sections). `SKIP_H1=1` leaves the h1 count out; `check.sh` sets it because the band seed's builder pages print no h1 on the pinned core.
 
-Dev note: until the core has a "today" function the lists split on the newest published date among the site's posts, releases and events, not on the clock.
+Dev note: the tour lists split on today's date (read through `ago` until core has a now function) and walk the shows by start date, so a quiet publishing period or more than 100 upcoming shows do not change them.
 Without JavaScript Chrome ignores `loading="lazy"`, so a visitor with scripts off still loads a closed player's frame.
 
 ```sh
@@ -103,6 +103,7 @@ kill <PID>
 | `band-events.json` | the extra shows, merged by `band-seed.sh` |
 | `band-seed.sh` | `bash themes/koi-no-yokan/dev/band-seed.sh [--light]`, then `DEV_SITE_SEED=build/band-seed.json scripts/dev-site.sh band themes/koi-no-yokan --serve` |
 | `band-fixture.html` | the plugins' section markup, read by `shoot-band.mjs` |
+| `check.sh` | run by `scripts/check.sh`; standalone `bash themes/koi-no-yokan/dev/check.sh build/shots/kn-band` (accent guard, two band sites, `shoot-band.mjs`) |
 | `shoot-band.mjs` | `node themes/koi-no-yokan/dev/shoot-band.mjs <base> build/shots/kn-band [<light-base>]` |
 
 Each section above gives the full steps.

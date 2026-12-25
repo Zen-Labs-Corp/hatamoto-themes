@@ -8,17 +8,17 @@
 .kn-body .hm-section { padding-block: var(--kn-section); }
 
 /* ---- focus ---- */
-.kn-body :focus-visible { outline: 2px solid var(--hm-primary); outline-offset: 2px; }
+.kn-body :focus-visible { outline: 2px solid var(--kn-accent); outline-offset: 2px; }
 
 /* ---- buttons ---- */
-.kn-body .hm-btn { display: inline-flex; align-items: center; justify-content: center; min-block-size: 2.75rem; padding: .7rem 1.5rem; background: var(--hm-primary); color: var(--kn-on-primary); border: 1px solid var(--hm-primary); border-radius: var(--hm-radius-sm); font: 500 .8rem/1 var(--hm-font); font-variant-caps: all-small-caps; letter-spacing: .08em; text-decoration: none; cursor: pointer; transition: background-color .2s, color .2s; }
-.kn-body .hm-btn:hover { background: transparent; color: var(--hm-primary); }
+.kn-body .hm-btn { display: inline-flex; align-items: center; justify-content: center; min-block-size: 2.75rem; padding: .7rem 1.5rem; background: var(--kn-accent); color: var(--kn-on-primary); border: 1px solid var(--kn-accent); border-radius: var(--hm-radius-sm); font: 500 .8rem/1 var(--hm-font); font-variant-caps: all-small-caps; letter-spacing: .08em; text-decoration: none; cursor: pointer; transition: background-color .2s, color .2s; }
+.kn-body .hm-btn:hover { background: transparent; color: var(--kn-accent); }
 
 /* ---- prose ---- */
 .kn-body .hm-prose { max-inline-size: 38rem; }
 .kn-body .hm-prose > * + * { margin-block-start: 1.1em; }
 .kn-body .hm-prose h2, .kn-body .hm-prose h3 { margin-block: 1.8em .5em; }
-.kn-body .hm-prose a { color: var(--hm-primary); text-underline-offset: 3px; }
+.kn-body .hm-prose a { color: var(--kn-accent); text-underline-offset: 3px; }
 .kn-body .hm-prose img { max-inline-size: 100%; block-size: auto; }
 
 /* ---- shell ---- */
@@ -30,11 +30,11 @@
 .kn-brand img { block-size: 1.75rem; inline-size: auto; }
 .kn-nav { display: flex; flex-wrap: wrap; gap: .25rem 1.4rem; margin-inline-start: auto; }
 .kn-nav a { color: var(--kn-muted); text-decoration: none; font-size: .9rem; padding-block: .35rem; border-bottom: 1px solid transparent; }
-.kn-nav a:hover, .kn-nav a[aria-current="page"] { color: var(--hm-text); border-bottom-color: var(--hm-primary); }
+.kn-nav a:hover, .kn-nav a[aria-current="page"] { color: var(--hm-text); border-bottom-color: var(--kn-accent); }
 .kn-drop { position: relative; }
 .kn-drop__toggle { list-style: none; cursor: pointer; color: var(--kn-muted); font-size: .9rem; padding-block: .35rem; border-bottom: 1px solid transparent; }
 .kn-drop__toggle::-webkit-details-marker { display: none; }
-.kn-drop[open] > .kn-drop__toggle { color: var(--hm-text); border-bottom-color: var(--hm-primary); }
+.kn-drop[open] > .kn-drop__toggle { color: var(--hm-text); border-bottom-color: var(--kn-accent); }
 .kn-drop__list, .kn-drop__sub { list-style: none; margin: 0; padding: 0; }
 .kn-drop__list { position: absolute; z-index: 30; inset-inline-start: 0; top: calc(100% + .4rem); min-inline-size: 12rem; padding: .4rem 1rem; background: var(--hm-bg); border: 1px solid var(--kn-line); }
 .kn-drop__list a { display: block; padding-block: .45rem; }
@@ -55,7 +55,7 @@
 .kn-menu[open] > .kn-menu__toggle { border-color: var(--hm-text); }
 .kn-menu__panel { position: absolute; inset-inline-end: 0; top: calc(100% + .6rem); inline-size: min(88vw, 22rem); max-block-size: calc(100svh - 6rem); overflow-y: auto; background: var(--hm-bg); border: 1px solid var(--kn-line); padding: .5rem 1.25rem 1.25rem; }
 .kn-menu__panel > a:not(.hm-btn), .kn-menu__sub a:not(.hm-btn) { display: flex; align-items: center; min-block-size: 2.9rem; border-bottom: 1px solid var(--kn-line); color: var(--hm-text); text-decoration: none; font: 350 1.3rem/1.2 var(--hm-font-heading); }
-.kn-menu__panel a[aria-current="page"] { color: var(--hm-primary); }
+.kn-menu__panel a[aria-current="page"] { color: var(--kn-accent); }
 .kn-menu__group { display: flex; align-items: center; min-block-size: 2.9rem; margin: 0; border-bottom: 1px solid var(--kn-line); font: 350 1.3rem/1.2 var(--hm-font-heading); }
 .kn-menu__sub { padding-inline-start: 1rem; }
 .kn-menu__sub a:not(.hm-btn) { font-size: 1.05rem; font-family: var(--hm-font); }
@@ -104,12 +104,12 @@
 .kn-body .hm-form__label, .kn-body .hm-form__group legend { color: var(--kn-muted); font: 500 .85rem/1.3 var(--hm-font); font-variant-caps: all-small-caps; letter-spacing: .1em; }
 .kn-body .hm-form :is(input[type=text], input[type=email], input[type=tel], input[type=date], input[type=number], input[type=url], textarea, select) { inline-size: 100%; min-block-size: 2.75rem; padding: .65rem .85rem; border: 1px solid var(--kn-muted); border-radius: var(--hm-radius-sm); background: var(--hm-bg); color: var(--hm-text); font: 400 1rem/1.4 var(--hm-font); }
 .kn-body .hm-form textarea { min-block-size: 8rem; resize: vertical; }
-.kn-body .hm-form :is(input, textarea, select):focus-visible { outline: 2px solid var(--hm-primary); outline-offset: 2px; border-color: var(--hm-text); }
+.kn-body .hm-form :is(input, textarea, select):focus-visible { outline: 2px solid var(--kn-accent); outline-offset: 2px; border-color: var(--hm-text); }
 .kn-body .hm-form__check, .kn-body .hm-form__consent { display: flex; align-items: center; gap: .65rem; min-block-size: 2.75rem; }
-.kn-body .hm-form input[type=checkbox], .kn-body .hm-form input[type=radio] { inline-size: 1.25rem; block-size: 1.25rem; accent-color: var(--hm-primary); }
+.kn-body .hm-form input[type=checkbox], .kn-body .hm-form input[type=radio] { inline-size: 1.25rem; block-size: 1.25rem; accent-color: var(--kn-accent); }
 .kn-body .hm-form__group { display: grid; gap: .25rem; margin: 0; padding: 0; border: 0; }
 .kn-body .hm-form__help { color: var(--kn-muted); font-size: .85rem; }
-.kn-body .hm-form__error, .kn-body .hm-form__success { margin: 0 0 1rem; padding: .75rem 1rem; border: 1px solid var(--kn-line); border-inline-start: 3px solid var(--hm-primary); }
+.kn-body .hm-form__error, .kn-body .hm-form__success { margin: 0 0 1rem; padding: .75rem 1rem; border: 1px solid var(--kn-line); border-inline-start: 3px solid var(--kn-accent); }
 .kn-body .hm-form__submit { justify-self: start; }
 .kn-body .hm-form__field--textarea, .kn-body .hm-form__field--select, .kn-body .hm-form__field--heading, .kn-body .hm-form__field--paragraph, .kn-body .hm-form__field--consent { grid-column: 1 / -1; }
 @media (min-width: 48rem) {
