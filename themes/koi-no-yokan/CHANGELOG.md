@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.0
+
+- Band pages: releases archive and single release with tracklist, listen buttons and sign-up, shows, videos and press layouts.
+- Release hero section and listen buttons section, styled by the new band stylesheet.
+- Dev seed overlay for a band site with twelve shows.
+
 ## Unreleased
 
 - Band pages: release page with cover, listen buttons, tracklist with lyrics and credits and a sign-up block; release archive; video page.
