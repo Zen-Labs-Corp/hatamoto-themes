@@ -122,12 +122,15 @@ and the setup wizard, name, tagline, header button, business and theme settings
 are left alone, as are the person type's settings and the person fields that exist. A fresh site replaces its default menus and home page as before.
 
 The seeder signs in as the seed's `owner` and creates that user when it is
-missing, so a seed loaded on a set-up site adds that sign-in (use a test site,
-or give the seed the site's own owner). A site type whose kit makes the pages
+missing, so a seed loaded on a set-up site adds that sign-in and sets that user's
+profile name and photo (use a test site). A site type whose kit makes the pages
 may ship a cars-only (entries-only) file next to `seed.json`, as
 `dealer/cars.json`: the `owner`, `site`, the `media` its entries use and the
 `entries`. It needs the kit's content type, so it fails on a site without the
-kit; `seed.json` stays the standalone site type. After changing the cars in
+kit; `seed.json` stays the standalone site type. The seeder uploads every
+`media` item on each run, so load `cars.json` once per site. The stock pages
+show "0 cars" for about a minute after the load, until the listings plugin
+indexes the new entries. After changing the cars in
 `seed.json`, regenerate it from `site-types/dealer` and check `git diff
 site-types/dealer/cars.json`:
 
