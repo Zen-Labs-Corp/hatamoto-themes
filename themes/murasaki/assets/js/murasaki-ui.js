@@ -36,15 +36,29 @@
   mq.addEventListener('change', function () { if (!mq.matches) d.open = false; });
 })();
 
-/* A table that scrolls sideways can be reached by keyboard: it becomes focusable only while it overflows. */
+/* A table that scrolls sideways can be reached by keyboard: it becomes focusable, and named, only while it overflows. role="table" is explicit because display:block on a table can drop its semantics in some browsers. */
 (function () {
   var ts = document.querySelectorAll('.hm-content__body table, .hm-prose table, .hm-entry table, .mu-fees table');
   if (!ts.length) return;
+  ts.forEach(function (t) { t.setAttribute('role', 'table'); });
   function update() {
     ts.forEach(function (t) {
-      if (t.scrollWidth > t.clientWidth) t.tabIndex = 0; else t.removeAttribute('tabindex');
+      if (t.scrollWidth > t.clientWidth) {
+        var c = t.querySelector('caption');
+        t.tabIndex = 0;
+        if (!t.hasAttribute('aria-label') || t.hasAttribute('data-mu-named')) {
+          t.setAttribute('aria-label', (c && c.textContent.trim()) || 'Table');
+          t.setAttribute('data-mu-named', '');
+        }
+      } else {
+        t.removeAttribute('tabindex');
+        if (t.hasAttribute('data-mu-named')) { t.removeAttribute('aria-label'); t.removeAttribute('data-mu-named'); }
+      }
     });
   }
   update();
   window.addEventListener('resize', update);
+  window.addEventListener('load', update);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(update);
+  if (window.ResizeObserver) { var ro = new ResizeObserver(update); ts.forEach(function (t) { ro.observe(t); }); }
 })();
