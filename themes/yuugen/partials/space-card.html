@@ -1,0 +1,6 @@
+{{define "yg-space-card"}}<article class="yg-card yg-card--space">
+<a class="yg-card__link" href="{{.URL}}">
+{{$img := .Image}}{{if not $img}}{{range .Attrs.gallery}}{{if not $img}}{{$img = .}}{{end}}{{end}}{{end}}{{with $img}}{{with imgsrc .}}<img class="yg-card__img" src="{{.}}" alt="" loading="lazy" width="800" height="600">
+{{end}}{{end}}<h3 class="yg-card__title">{{.Title}}</h3></a>
+{{$m := 0}}{{range list .Attrs.ceremony .Attrs.seated .Attrs.standing}}{{$v := atoi .}}{{if gt $v $m}}{{$m = $v}}{{end}}{{end}}{{if $m}}<p class="yg-card__facts yg-space-card__cap">Up to {{$m}} guests</p>
+{{end}}{{with .Attrs.summary}}<p class="yg-space-card__summary">{{.}}</p>{{else}}{{with .Excerpt}}<p class="yg-space-card__summary">{{.}}</p>{{end}}{{end}}</article>{{end}}
