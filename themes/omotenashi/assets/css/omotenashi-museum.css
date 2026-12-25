@@ -125,3 +125,16 @@
 .om-chip:hover { text-decoration: underline; text-underline-offset: 4px; }
 .om-chip[aria-current] { background: var(--hm-text); color: var(--hm-bg); text-decoration: underline; text-underline-offset: 4px; }
 .om-chip small { font: 500 var(--om-t-label)/1 var(--hm-font-mono); }
+
+/* ---- maker ---- */
+.om-mk { padding-block: clamp(32px, 5vw, 64px) 0; }
+.om-mk__grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 32px clamp(24px, 4vw, 56px); align-items: start; }
+.om-mk__text, .om-mk__side { min-width: 0; }
+.om-body .om-mk__title { margin: 8px 0 24px; font-size: clamp(40px, 6vw, var(--om-t-h1)); line-height: 1.05; overflow-wrap: anywhere; }
+.om-mk__bio { max-inline-size: 68ch; }
+.om-mk__img { display: block; inline-size: 100%; block-size: auto; max-block-size: 480px; object-fit: contain; margin-block-end: 24px; background: #EDEBE5; }
+.om-mk__rows > li { grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; }
+.om-mk__rowt { margin: 0; font-size: var(--om-t-h4); overflow-wrap: anywhere; }
+@media (max-width: 860px) {
+  .om-mk__grid { grid-template-columns: minmax(0, 1fr); }
+}
