@@ -1,5 +1,4 @@
-/* Itadakimasu: the event-calendar and event-tickets widgets (.hm-<plugin>_<widget>) and the reviews
-   section. The theme's tokens go into the widgets' own variables, then a few two-class looks win
+/* Itadakimasu: the event-calendar and event-tickets widgets (.hm-<plugin>_<widget>). The theme's tokens go into the widgets' own variables, then a few two-class looks win
    over the widgets' one-class rules (the widget CSS loads after this sheet). The plugins' markup is
    never redefined; a pressed tab, a badge or a chip is always marked by weight or an edge as well as colour. */
 .ita-body :is([class*="hm-event-calendar_"], [class*="hm-event-tickets_"]) {
@@ -35,13 +34,3 @@
 .ita-body .hm-event-tickets_tickets button:hover { filter: brightness(1.08); }
 .ita-body .hm-event-tickets_tickets .field :is(input, textarea, select) { background: var(--hm-bg); color: var(--hm-text); }
 .ita-body .hm-event-tickets_tickets .note { color: var(--hm-muted); font-style: italic; }
-
-/* reviews section */
-.ita-body .hm-section--reviews .hm-reviews { max-inline-size: var(--ita-max); padding-inline: var(--ita-pad); --hm-reviews-border: var(--ita-rule); --hm-reviews-card-bg: var(--hm-surface); --hm-reviews-radius: 0; --hm-reviews-star: var(--hm-primary); }
-.ita-body .hm-section--reviews .reviews-summary { opacity: 1; color: var(--hm-muted); font-style: italic; }
-.ita-body .hm-section--reviews .review { padding: 22px; }
-.ita-body .hm-section--reviews .review-text { font: 400 20px/1.4 var(--hm-font); }
-.ita-body .hm-section--reviews .review-stars { font-size: 20px; }
-.ita-body .hm-section--reviews .review-meta { font: 600 16px/1.3 var(--hm-font); }
-.ita-body .hm-section--reviews :is(.review-source, .reviews-attribution) { opacity: 1; color: var(--hm-muted); font-size: 15px; }
-.ita-body .hm-section--reviews a:focus-visible { outline: 2px solid var(--hm-focus); outline-offset: 2px; }

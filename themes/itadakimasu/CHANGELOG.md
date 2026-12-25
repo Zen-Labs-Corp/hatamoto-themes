@@ -2,7 +2,7 @@
 
 ## 0.3.0
 
-- For wineries, breweries and distilleries (the `winery` site type): the age confirmation form is styled, there are a shop page and product pages with a currency symbol setting, and the cart, club (members), events, tickets and reviews pieces take the theme's look.
+- For wineries, breweries and distilleries (the `winery` site type): the age confirmation form is styled, there are a shop page and product pages with a currency symbol setting, and the cart, club (members), events and tickets pieces take the theme's look.
 - New settings: Dated list style (a compact pouring list), Currency symbol and Footer note.
 - Entry pages link back to their parent page whatever its address is.
 - Fix: with age confirmation on, the page showed no form (the theme printed an empty one). It now shows the styled form.

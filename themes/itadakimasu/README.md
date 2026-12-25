@@ -121,8 +121,7 @@ and a valid date returns to the page that was asked for. The theme adds no field
 - **Club.** The members plugin's pricing, sign-in, welcome and account sections are styled
   (`itadakimasu-club.css`), including the price per three months, the delivery choice, the age
   statement and the perks code.
-- **Events and reviews.** The event-calendar and event-tickets widgets and the `reviews` section
-  take the theme's colours and type (`itadakimasu-events.css`).
+- **Events.** The event-calendar and event-tickets widgets take the theme's colours and type (`itadakimasu-events.css`).
 - **Pouring list.** Set Dated list style to `list` for a compact list on dated list pages and the
   booking plugin's menu board.
 - **Crumbs.** Entry pages link back to their parent page whatever its address is.
@@ -156,7 +155,7 @@ scripts/check.sh themes/itadakimasu                            # the full check:
 ```
 
 `scripts/check.sh` also runs `dev/check.sh`: the winery site type with drinks settings, the plugin
-fixtures (cart, club, events, reviews) in light and dark, and the age form with JavaScript off.
+fixtures (cart, club, events) in light and dark, and the age form with JavaScript off.
 
 `dev/` is not part of the package.
 
