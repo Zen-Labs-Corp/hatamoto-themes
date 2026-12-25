@@ -1,40 +1,73 @@
-<!-- Dev only, never packaged. agenda_* markup is an invented shape following the agenda contract (section agenda_grid, partials session_meta / speaker_sessions, a my-agenda count link); re-copy from the plugin once it prints public output. Widget markup follows the first-party event-calendar and event-tickets widget.html files; content invented. shoot-conference.mjs swaps one template into a seed page. -->
+<!-- Dev only, never packaged. The agenda markup follows the agenda plugin 0.1.1 section agenda_grid (all and mine) and its style partial; session-meta, speaker-sessions and the my-agenda count are invented shapes following the agenda contract. Widget markup follows the first-party event-calendar and event-tickets widget.html files; the event template is the builder output of a calendar event (event card and tickets widget). Content invented. shoot-conference.mjs swaps one template into a seed page. -->
 <template id="agenda-grid">
-<section class="hm-section hm-section--agenda_grid">
-<h2>Agenda</h2>
-<nav aria-label="Days"><a href="/agenda?day=2030-06-03" aria-current="page">Thu 3 June</a> <a href="/agenda?day=2030-06-04">Fri 4 June</a></nav>
-<nav aria-label="Tracks"><a href="/agenda?track=design">Design</a> <a href="/agenda?track=engineering">Engineering</a> <a href="/agenda?track=community">Community</a></nav>
-<table>
-<caption>Thursday 3 June, sessions by room</caption>
-<thead><tr><th scope="col">Time</th><th scope="col">Room 1</th><th scope="col">Room 2</th></tr></thead>
-<tbody>
-<tr><th scope="row">09:30</th><td colspan="2">Doors and coffee</td></tr>
-<tr><th scope="row">10:30</th>
-<td><a href="/sessions/hands-on-accessibility-testing">Hands-on accessibility testing</a><br>Talk · Cleo Varnham
-<form method="post" action="/p/agenda/mine"><input type="hidden" name="id" value="1"><input type="hidden" name="action" value="add"><input type="hidden" name="back" value="/agenda"><button type="submit" aria-pressed="false" aria-label="Star: Hands-on accessibility testing">☆</button></form></td>
-<td><a href="/sessions/design-tokens-in-practice">Design tokens in practice</a><br>Workshop · Ada Example
-<form method="post" action="/p/agenda/mine"><input type="hidden" name="id" value="2"><input type="hidden" name="action" value="add"><input type="hidden" name="back" value="/agenda"><button type="submit" aria-pressed="true" aria-label="Star: Design tokens in practice">★</button></form></td></tr>
-<tr><th scope="row">12:30</th><td colspan="2">Lunch</td></tr>
-</tbody>
-</table>
-</section>
+<section class="hm-section hm-section--agenda_grid"><style>
+.agenda-nav ul{list-style:none;margin:0 0 .75rem;padding:0;display:flex;flex-wrap:wrap;gap:.5rem}
+.agenda-nav a{display:inline-block;padding:.25rem .6rem;border:1px solid currentColor;border-radius:.25rem;border-left:.4rem solid var(--agenda-track,currentColor)}
+.agenda-nav a[aria-current=page],.agenda-nav a[aria-current=true]{font-weight:700;text-decoration:underline}
+.agenda a:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+.agenda-grid{border-collapse:collapse;width:100%}
+.agenda-grid caption{text-align:left;font-weight:700;padding:.25rem 0}
+.agenda-grid th,.agenda-grid td{border:1px solid color-mix(in srgb,currentColor 35%,transparent);padding:.4rem .5rem;vertical-align:top;text-align:left}
+.agenda-grid td span,.agenda-list li span{display:block;font-size:.875em;color:color-mix(in srgb,currentColor 80%,transparent)}
+.agenda-grid td.agenda-break,.agenda-list li.agenda-break{background:color-mix(in srgb,currentColor 10%,transparent)}
+.agenda-list{display:none;list-style:none;margin:0;padding:0}
+.agenda-list li{padding:.5rem 0;border-bottom:1px solid color-mix(in srgb,currentColor 35%,transparent)}
+.agenda-list time{font-weight:700;margin-right:.5rem}
+@media (max-width:719.98px){.agenda-grid{display:none}.agenda-list{display:block}}
+.agenda [hidden]{display:none!important}
+.agenda-star{font:inherit;background:none;border:1px solid currentColor;border-radius:.25rem;padding:0 .4rem;cursor:pointer}
+.agenda-star:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+.agenda-mine-items{list-style:none;margin:0;padding:0}
+.agenda-mine-items li{padding:.5rem 0;border-bottom:1px solid color-mix(in srgb,currentColor 35%,transparent)}
+.agenda-when{display:block;font-weight:700}
+.agenda-clash{display:block;font-weight:700}
+</style><section class="agenda" aria-label="Agenda">
+<nav class="agenda-nav" aria-label="Days"><ul><li><a href="/agenda?day=2030-06-03" aria-current="page">Thu 3 June</a></li><li><a href="/agenda?day=2030-06-04" aria-current="false">Fri 4 June</a></li></ul></nav>
+<nav class="agenda-nav" aria-label="Tracks"><ul><li><a href="/agenda?day=2030-06-03" aria-current="true" style="--agenda-track:">All tracks</a></li><li><a href="/agenda?day=2030-06-03&amp;track=design" aria-current="false" style="--agenda-track:#2e7d32">Design</a></li><li><a href="/agenda?day=2030-06-03&amp;track=engineering" aria-current="false" style="--agenda-track:#8e24aa">Engineering</a></li></ul></nav>
+<table class="agenda-grid"><caption>Agenda for Thu 3 June</caption><thead><tr><th scope="col">Time</th><th scope="col">Room 1</th><th scope="col">Room 2</th></tr></thead><tbody>
+<tr><th scope="row">09:30</th><td colspan="2" rowspan="1" class="agenda-break">Doors and coffee</td></tr>
+<tr><th scope="row">10:30</th><td colspan="1" rowspan="2" class="agenda-session"><a href="/sessions/hands-on-accessibility-testing">Hands-on accessibility testing</a><span>Workshop · Design</span><span>Cleo Varnham</span><button type="button" class="agenda-star" data-agenda-star="1" aria-pressed="false" aria-label="Star Hands-on accessibility testing" hidden><span aria-hidden="true">☆</span></button></td><td colspan="1" rowspan="1" class="agenda-session"><a href="/sessions/design-tokens-in-practice">Design tokens in practice</a><span>Talk · Design</span><span>Ada Example</span><button type="button" class="agenda-star" data-agenda-star="2" aria-pressed="false" aria-label="Star Design tokens in practice" hidden><span aria-hidden="true">☆</span></button></td></tr>
+<tr><th scope="row">11:00</th><td colspan="1" rowspan="1" class="agenda-session"><a href="/sessions/layouts-that-last">Layouts that last</a><span>Talk · Engineering</span><span>Ada Example</span><button type="button" class="agenda-star" data-agenda-star="3" aria-pressed="false" aria-label="Star Layouts that last" hidden><span aria-hidden="true">☆</span></button></td></tr>
+<tr><th scope="row">12:30</th><td colspan="2" rowspan="1" class="agenda-break">Lunch</td></tr></tbody></table>
+<ol class="agenda-list" aria-label="Agenda for Thu 3 June"><li class="agenda-break"><time>09:30</time> Doors and coffee</li><li class="agenda-session"><time>10:30</time> <a href="/sessions/hands-on-accessibility-testing">Hands-on accessibility testing</a><span>Room 1</span><span>Cleo Varnham</span><span>Workshop · Design</span><button type="button" class="agenda-star" data-agenda-star="1" aria-pressed="false" aria-label="Star Hands-on accessibility testing" hidden><span aria-hidden="true">☆</span></button></li><li class="agenda-session"><time>10:30</time> <a href="/sessions/design-tokens-in-practice">Design tokens in practice</a><span>Room 2</span><span>Ada Example</span><span>Talk · Design</span><button type="button" class="agenda-star" data-agenda-star="2" aria-pressed="false" aria-label="Star Design tokens in practice" hidden><span aria-hidden="true">☆</span></button></li><li class="agenda-session"><time>11:00</time> <a href="/sessions/layouts-that-last">Layouts that last</a><span>Room 2</span><span>Ada Example</span><span>Talk · Engineering</span><button type="button" class="agenda-star" data-agenda-star="3" aria-pressed="false" aria-label="Star Layouts that last" hidden><span aria-hidden="true">☆</span></button></li><li class="agenda-break"><time>12:30</time> Lunch</li></ol>
+<p><a href="/p/agenda/agenda.ics">Add the whole agenda to your calendar</a></p>
+</section></section>
 </template>
 
 <template id="agenda-mine">
-<section class="hm-section hm-section--agenda_grid">
-<h2>My agenda</h2>
-<p>mode mine: 2 sessions starred.</p>
-<p>Clash: two starred sessions start at 10:30.</p>
-<table>
-<caption>Your starred sessions</caption>
-<thead><tr><th scope="col">Time</th><th scope="col">Session</th><th scope="col">Room</th></tr></thead>
-<tbody>
-<tr><th scope="row">10:30</th><td><a href="/sessions/hands-on-accessibility-testing">Hands-on accessibility testing</a><br>Talk · Cleo Varnham
-<form method="post" action="/p/agenda/mine"><input type="hidden" name="id" value="1"><input type="hidden" name="action" value="remove"><input type="hidden" name="back" value="/my-agenda"><button type="submit" aria-pressed="true" aria-label="Star: Hands-on accessibility testing">★</button></form></td><td>Room 1</td></tr>
-<tr><th scope="row">10:30</th><td><a href="/sessions/design-tokens-in-practice">Design tokens in practice</a><br>Workshop · Ada Example
-<form method="post" action="/p/agenda/mine"><input type="hidden" name="id" value="2"><input type="hidden" name="action" value="remove"><input type="hidden" name="back" value="/my-agenda"><button type="submit" aria-pressed="true" aria-label="Star: Design tokens in practice">★</button></form></td><td>Room 2</td></tr>
-</tbody>
-</table>
+<section class="hm-section hm-section--agenda_grid"><style>
+.agenda-nav ul{list-style:none;margin:0 0 .75rem;padding:0;display:flex;flex-wrap:wrap;gap:.5rem}
+.agenda-nav a{display:inline-block;padding:.25rem .6rem;border:1px solid currentColor;border-radius:.25rem;border-left:.4rem solid var(--agenda-track,currentColor)}
+.agenda-nav a[aria-current=page],.agenda-nav a[aria-current=true]{font-weight:700;text-decoration:underline}
+.agenda a:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+.agenda-grid{border-collapse:collapse;width:100%}
+.agenda-grid caption{text-align:left;font-weight:700;padding:.25rem 0}
+.agenda-grid th,.agenda-grid td{border:1px solid color-mix(in srgb,currentColor 35%,transparent);padding:.4rem .5rem;vertical-align:top;text-align:left}
+.agenda-grid td span,.agenda-list li span{display:block;font-size:.875em;color:color-mix(in srgb,currentColor 80%,transparent)}
+.agenda-grid td.agenda-break,.agenda-list li.agenda-break{background:color-mix(in srgb,currentColor 10%,transparent)}
+.agenda-list{display:none;list-style:none;margin:0;padding:0}
+.agenda-list li{padding:.5rem 0;border-bottom:1px solid color-mix(in srgb,currentColor 35%,transparent)}
+.agenda-list time{font-weight:700;margin-right:.5rem}
+@media (max-width:719.98px){.agenda-grid{display:none}.agenda-list{display:block}}
+.agenda [hidden]{display:none!important}
+.agenda-star{font:inherit;background:none;border:1px solid currentColor;border-radius:.25rem;padding:0 .4rem;cursor:pointer}
+.agenda-star:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+.agenda-mine-items{list-style:none;margin:0;padding:0}
+.agenda-mine-items li{padding:.5rem 0;border-bottom:1px solid color-mix(in srgb,currentColor 35%,transparent)}
+.agenda-when{display:block;font-weight:700}
+.agenda-clash{display:block;font-weight:700}
+</style><section class="agenda agenda-mine" aria-label="My agenda" data-agenda-mine data-agenda-complete="true">
+<p data-agenda-nojs>Stars are kept in this browser and need JavaScript and browser storage. <a href="/agenda">See the full agenda</a>.</p>
+<p data-agenda-mine-empty hidden>No starred sessions yet. Star sessions on the <a href="/agenda">agenda</a>.</p>
+<div data-agenda-mine-list hidden><div class="agenda-mine-day" data-agenda-day><h2>Thu 3 June</h2><ol class="agenda-mine-items"><li data-agenda-item="1" data-day="2030-06-03" data-start="10:30" data-end="" hidden><span class="agenda-when">10:30 · Room 1</span> <a href="/sessions/x1">Hands-on accessibility testing</a> <button type="button" class="agenda-star" data-agenda-star="1" aria-pressed="false" aria-label="Star Hands-on accessibility testing" hidden><span aria-hidden="true">☆</span></button><span class="agenda-clash" data-agenda-clash hidden></span></li><li data-agenda-item="2" data-day="2030-06-03" data-start="10:30" data-end="" hidden><span class="agenda-when">10:30 · Room 2</span> <a href="/sessions/x2">Design tokens in practice</a> <button type="button" class="agenda-star" data-agenda-star="2" aria-pressed="false" aria-label="Star Design tokens in practice" hidden><span aria-hidden="true">☆</span></button><span class="agenda-clash" data-agenda-clash hidden></span></li></ol></div></div>
+<p data-agenda-mine-ics hidden><a href="/p/agenda/mine.ics" data-agenda-ics>Add my agenda to calendar (sends your starred session ids to this site)</a></p>
+<p class="agenda-privacy">Stars are kept on this device, with no account. Adding your agenda to a calendar sends the starred session ids to this site.</p>
+</section></section>
+</template>
+
+<template id="event">
+<section class="hm-n"><section class="hm-event-calendar_event-card"><h2>Event details</h2><p class="name">Lanternfield Conf 2030 <span class="badge">Scheduled</span></p><dl><dt>When</dt><dd>Thu 3 June 2030, 9:00 am to Fri 4 June 2030, 6:00 pm</dd><dt>Venue</dt><dd>Harbour Hall, 1 Example Quay</dd></dl><p>Add to calendar: <a href="/p/event-calendar/event/lanternfield-conf-2030.ics">Apple/iCal</a></p></section>
+<div class="hm-event-tickets_tickets" data-heading="Tickets" data-api="/p/event-tickets/rsvp" data-token-api="/p/event-tickets/token"><div class="types"><div class="hm-event-tickets_ticket-type" data-type="early" data-event="1" data-sold-out="" data-waitlist=""><span class="name">Early bird</span> <span class="price">120 EUR</span> <span class="left">14 left</span></div><div class="hm-event-tickets_ticket-type" data-type="regular" data-event="1" data-sold-out="" data-waitlist=""><span class="name">Regular</span> <span class="price">180 EUR</span> <span class="left">Sold out</span></div></div><p class="note">Turn on JavaScript to reserve tickets.</p></div>
 </section>
 </template>
 

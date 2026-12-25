@@ -37,19 +37,25 @@ Development files, never packaged.
 
 `shoot-conference.mjs` checks the conference pages and the plugin fixtures in
 `conference-fixture.html` (agenda grid, my-agenda, session meta, speaker sessions,
-star count, venue card, tickets). The agenda markup is an invented shape and the
-event widgets follow the first-party widget files; none of the plugins needs to be
-installed.
+star count, venue card, tickets, event page content). The agenda markup follows the
+agenda plugin 0.1.1 and the event widgets follow the first-party widget files; none
+of the plugins needs to be installed.
 
 - Serve the conference site type with this theme:
 
   ```
-  DEV_SITE_SEED=site-types/conference/seed.json scripts/dev-site.sh conference themes/kyouka-suigetsu --serve
+  jq -f themes/kyouka-suigetsu/dev/conference-event.jq site-types/conference/seed.json > /tmp/ks-conf-event.json
+  DEV_SITE_SEED=/tmp/ks-conf-event.json scripts/dev-site.sh conference themes/kyouka-suigetsu --serve
   ```
+
+  The seed filter adds a `calendar-event` entry, so the dev site has an event page
+  (`/events/lanternfield-conf-2030`) that goes through `single-calendar-event`.
 
 - Shoot every conference page and fixture, light and dark, 1440 and 390 wide
   (console errors, other-origin requests, overflow at 390, one `h1`, text contrast,
-  focus indicators, the my-agenda accessible name):
+  focus indicators, the my-agenda accessible name, the event content inside the title
+  column, the gap from the agenda intro to its tabs, and the day and track tabs: no
+  underline, filled only when current, segmented control look, track colour dot):
 
   ```
   node themes/kyouka-suigetsu/dev/shoot-conference.mjs http://127.0.0.1:<port> build/shots/ks-conf-fx
@@ -97,6 +103,11 @@ installed.
   curl -s http://127.0.0.1:<port>/sponsors | grep -o '<h[1-4][^>]*>' | sort | uniq -c
   ```
 
+- Not covered: on a phone the agenda plugin repeats a session that spans slots once per
+  slot ("Continues"); the theme cannot tell those items apart, so it leaves the plugin's
+  list as it is.
+- Not covered: the ticket payment return page is the ticketing plugin's own page and
+  does not use the theme.
 - Not covered: a session page without the agenda plugin shows no day, time or room.
   The `session_meta` fallback cannot read attributes, and the layout cannot tell
   whether the plugin partial printed anything, so printing them there would double

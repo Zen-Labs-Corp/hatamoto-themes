@@ -4,7 +4,9 @@
 // Run the site first, see dev/README.md. Light and dark, 1440 and 390 wide. Fails on console
 // errors, requests to another origin, horizontal overflow at 390, a missing injected element,
 // more than one h1, a skipped heading level, text printed twice, an indented entity body, a split sessions list, text contrast (header, main, footer) under WCAG AA, a focus stop (all of them) with no visible indicator and a
-// my-agenda link without its accessible name. --no-js shoots the plain pages with scripts off.
+// my-agenda link without its accessible name, a calendar event page whose content leaves the title column,
+// an agenda more than 72 px under its intro, and day or track tabs that are underlined, filled when not
+// current, not the segmented control or without the track colour dot. --no-js shoots the plain pages with scripts off.
 import { createRequire } from 'node:module';
 import { readFileSync, mkdirSync } from 'node:fs';
 
@@ -26,6 +28,7 @@ const hosts = {
   'star-count': ['/', '.ks-header__end', 'prepend', '[data-agenda-count]'],
   'venue-card': ['/venue', 'main', 'append', '.hm-event-calendar_venue-card'],
   tickets: ['/tickets', 'main', 'append', '.hm-event-tickets_tickets'],
+  event: ['/events/lanternfield-conf-2030', '.ks-conf-event', 'append', '.hm-event-tickets_tickets'],
 };
 const slug = (p) => (p === '/' ? 'home' : p.replace(/^\//, '').replaceAll('/', '_'));
 const plain = seed.shots.map((s) => ({ id: slug(s.path), path: s.path }));
@@ -113,6 +116,40 @@ const pageChecks = async (page, path) => {
   return out;
 };
 
+// Layout assertions on the injected fixtures (they need the dev/conference-event.jq seed for the event page).
+const fixtureChecks = (page, id) => page.evaluate((id) => {
+  const out = [];
+  if (id === 'event') {
+    const t = document.querySelector('main h1')?.getBoundingClientRect();
+    const vw = document.documentElement.clientWidth;
+    for (const el of document.querySelectorAll('.ks-conf-event > *')) {
+      const r = el.getBoundingClientRect();
+      if (t && r.left < t.left - 1) out.push(`event content starts at x=${Math.round(r.left)}, left of the title column (${Math.round(t.left)})`);
+      if (t && r.right > vw - t.left + 1) out.push(`event content ends at x=${Math.round(r.right)}, past the column (${Math.round(vw - t.left)})`);
+    }
+  }
+  if (id === 'agenda-grid') {
+    const s = document.querySelector('.hm-section--agenda_grid');
+    const prev = s.previousElementSibling;
+    const nav = s.querySelector('.agenda-nav');
+    if (prev && prev.matches('.hm-section--content')) {
+      const box = (prev.querySelector('.hm-content') || prev).getBoundingClientRect();
+      const gap = nav.getBoundingClientRect().top - box.bottom;
+      if (gap > 72) out.push(`${Math.round(gap)}px between the intro and the day tabs (max 72)`);
+    } else out.push('agenda fixture not placed after a content section');
+    const cur = s.querySelector('.agenda-nav a[aria-current="page"]');
+    for (const a of s.querySelectorAll('.agenda-nav a')) {
+      const cs = getComputedStyle(a);
+      if (cs.textDecorationLine !== 'none') out.push(`tab "${a.textContent}" is underlined`);
+      if (a.getAttribute('aria-current') === 'false' && cs.backgroundColor === getComputedStyle(cur).backgroundColor) out.push(`tab "${a.textContent}" (not current) is filled like the current one`);
+    }
+    for (const ul of s.querySelectorAll('.agenda-nav ul')) if (parseFloat(getComputedStyle(ul).borderTopLeftRadius) < 16) out.push('tab group is not the segmented control (radius)');
+    const dot = s.querySelector('.agenda-nav a[style*="#"]');
+    if (dot && getComputedStyle(dot, '::before').content === 'none') out.push('track colour dot missing');
+  }
+  return out;
+}, id);
+
 const browser = await chromium.launch({ executablePath: process.env.CHROME || '/usr/bin/google-chrome', args: ['--no-sandbox'] });
 const problems = [];
 let shots = 0;
@@ -143,6 +180,7 @@ for (const mode of ['light', 'dark']) {
         }, [fixture, job.id, sel, insert]);
         if (!found) bad(`host ${sel} not found`);
         else if (!(await page.locator(expect).count())) bad(`injected ${expect} missing`);
+        else for (const c of await fixtureChecks(page, job.id)) bad(c);
         if (job.id === 'star-count' && !(await page.getByRole('link', { name: /My agenda, \d+ sessions/ }).count())) bad('my-agenda link has no accessible name "My agenda, N sessions"');
       }
       const h1 = await page.locator('h1').count();
