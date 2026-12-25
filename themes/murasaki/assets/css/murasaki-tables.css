@@ -1,4 +1,4 @@
-/* Tables in rich text (the fees page): mono header row, zebra rows, right-aligned second column, stacked rows on small screens. */
+/* Tables in rich text (the fees page): mono header row, zebra rows, right-aligned second column, a table that scrolls inside itself on small screens. */
 .mu-body :is(.hm-content__body, .hm-prose, .hm-entry, .mu-fees) table { width: 100%; max-width: 100%; border-collapse: collapse; margin-block: var(--mu-space-3); font-size: var(--mu-step-0); }
 .mu-body .hm-content__body:has(table) { max-width: min(100%, 72rem); }
 .mu-body :is(.hm-content__body, .hm-prose, .hm-entry, .mu-fees) caption { caption-side: top; text-align: start; font-family: var(--mu-font-mono); font-size: var(--mu-step--1); color: var(--mu-muted); }
@@ -7,11 +7,7 @@
 .mu-body :is(.hm-content__body, .hm-prose, .hm-entry, .mu-fees) tbody tr:nth-child(even) { background: var(--mu-snow); }
 .mu-body .mu-fees :is(td, th):nth-child(2) { text-align: end; white-space: nowrap; }
 @media (max-width: 40rem) {
-  .mu-body :is(.hm-content__body, .hm-prose, .hm-entry, .mu-fees) table { display: block; }
-  .mu-body :is(.hm-content__body, .hm-prose, .hm-entry, .mu-fees) :is(tbody, tfoot) { display: block; }
-  .mu-body :is(.hm-content__body, .hm-prose, .hm-entry, .mu-fees) thead { display: block; }
-  .mu-body :is(.hm-content__body, .hm-prose, .hm-entry, .mu-fees) thead tr { display: flex; flex-wrap: wrap; column-gap: var(--mu-space-2); }
-  .mu-body :is(.hm-content__body, .hm-prose, .hm-entry, .mu-fees) tr { display: block; padding-block: var(--mu-space-1); border-block-end: 1px solid var(--mu-line); }
-  .mu-body :is(.hm-content__body, .hm-prose, .hm-entry, .mu-fees) :is(td, th), .mu-body :is(.hm-content__body, .hm-prose, .hm-entry, .mu-fees) :is(td, th):nth-child(2) { display: block; border: 0; padding-block: .15rem; text-align: start; white-space: normal; }
-  .mu-body :is(.hm-content__body, .hm-prose, .hm-entry, .mu-fees) td:first-child { font-weight: 600; }
+  /* The header row stays above its columns: the table scrolls sideways inside its own box (thead, tbody and rows keep table display). */
+  .mu-body :is(.hm-content__body, .hm-prose, .hm-entry, .mu-fees) table { display: block; overflow-x: auto; }
+  .mu-body :is(.hm-content__body, .hm-prose, .hm-entry, .mu-fees) :is(td, th) { overflow-wrap: break-word; }
 }
