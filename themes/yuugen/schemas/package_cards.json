@@ -1,0 +1,15 @@
+{
+  "x-hm-section": {"title": "Package cards", "description": "Cards for the published packages with the price per person, minimum note, days and what is included. Shows nothing when the site has no packages", "example": {"heading": "Packages", "currency": "GBP", "linkLabel": "All packages", "linkUrl": "/packages"}},
+  "type": "object",
+  "properties": {
+    "eyebrow": {"type": "string", "title": "Kicker", "x-hm-field": "plaintext"},
+    "heading": {"type": "string", "title": "Heading", "x-hm-field": "plaintext"},
+    "intro": {"type": "string", "title": "Intro", "x-hm-field": "plaintext"},
+    "linkLabel": {"type": "string", "title": "Link text", "x-hm-field": "plaintext"},
+    "linkUrl": {"type": "string", "title": "Link URL", "x-hm-field": "url"},
+    "limit": {"type": "integer", "title": "How many packages", "minimum": 1, "maximum": 12, "default": 6},
+    "eventType": {"type": "string", "title": "Only this event type", "enum": ["", "Wedding", "Celebration", "Meeting or conference", "Other"], "default": ""},
+    "currency": {"type": "string", "title": "Currency code", "description": "For example GBP, EUR or USD", "x-hm-field": "plaintext"},
+    "unitLabel": {"type": "string", "title": "Price unit", "default": "person", "x-hm-field": "plaintext"}
+  }
+}

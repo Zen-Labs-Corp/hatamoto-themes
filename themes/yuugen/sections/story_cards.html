@@ -1,0 +1,11 @@
+{{define "section-story_cards"}}{{$c := .Content}}{{$r := query (dict "schema" "story" "limit" (default 3 $c.limit))}}{{if $r.Items}}{{$sp := query (dict "schema" "space" "limit" 100)}}
+<div class="hm-container yg-cards yg-stories">
+  <header class="yg-cards__head">
+    {{with $c.eyebrow}}<p class="yg-eyebrow" {{hmf "eyebrow"}}>{{.}}</p>{{end}}
+    {{with $c.heading}}<h2 class="yg-cards__heading" {{hmf "heading"}}>{{.}}</h2>{{end}}
+    {{with $c.intro}}<p class="yg-cards__intro" {{hmf "intro"}}>{{.}}</p>{{end}}
+  </header>
+  <div class="yg-grid yg-grid--3">{{range $r.Items}}{{template "yg-story-card" (dict "Item" . "Spaces" $sp.Items)}}
+{{end}}</div>
+  {{with $c.linkUrl}}{{$u := .}}{{with $c.linkLabel}}<p class="yg-cards__more"><a class="hm-btn hm-btn--secondary" href="{{cta $u}}" {{hmf "linkLabel"}}>{{.}}</a></p>{{end}}{{end}}
+</div>{{end}}{{end}}

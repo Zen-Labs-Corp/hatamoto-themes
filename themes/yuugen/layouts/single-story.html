@@ -1,0 +1,17 @@
+{{define "content"}}{{$e := .Entity}}{{$a := .Attrs}}{{$feat := ""}}{{with $e}}{{with .Image}}{{$feat = .}}{{end}}{{end}}
+<article class="yg-wrap yg-room yg-story">
+<p class="yg-eyebrow">Stories</p>
+{{if or $feat $a.gallery}}<div class="yg-room__gallery">
+{{with $feat}}{{with imgsrc .}}<img class="yg-room__photo" src="{{.}}" alt="{{with $e}}{{.Title}}{{end}}" loading="eager">{{end}}{{end}}
+{{with $a.gallery}}<div class="yg-room__thumbs">{{range .}}{{if ne . $feat}}{{with imgsrc .}}<img src="{{.}}" alt="" loading="lazy">{{end}}{{end}}{{end}}</div>
+{{end}}</div>
+{{end}}<div class="yg-room__main">
+<h1>{{if $e}}{{$e.Title}}{{else}}{{.Page.Name}}{{end}}</h1>
+{{$sn := ""}}{{$su := ""}}{{with $a.space}}{{$s := printf "/%v" .}}{{range (query (dict "schema" "space" "limit" 100)).Items}}{{if hasSuffix .URL $s}}{{$sn = .Title}}{{$su = .URL}}{{end}}{{end}}{{end}}
+{{- $g := atoi $a.guests}}{{if or $a.season (gt $g 0) $sn}}<ul class="yg-facts">{{with $a.season}}<li>{{.}}</li>{{end}}{{if gt $g 0}}<li>{{$g}} guests</li>{{end}}{{if $sn}}<li><a href="{{$su}}">{{$sn}}</a></li>{{end}}</ul>
+{{end}}{{with $a.summary}}<p class="yg-story__summary">{{.}}</p>
+{{end}}{{template "page-body" .}}
+{{with $a.suppliers}}<h2 class="yg-room__h">Suppliers</h2>
+<dl class="yg-story__suppliers">{{range .}}{{$nm := printf "%v" .name}}{{if and $nm (ne $nm "<nil>")}}<dt>{{.role}}</dt><dd>{{with .url}}<a href="{{cta .}}" rel="noopener">{{$nm}}</a>{{else}}{{$nm}}{{end}}</dd>{{end}}{{end}}</dl>
+{{end}}</div>
+</article>{{end}}

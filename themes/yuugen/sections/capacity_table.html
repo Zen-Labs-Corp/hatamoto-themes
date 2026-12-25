@@ -1,0 +1,25 @@
+{{define "section-capacity_table"}}{{$c := .Content}}{{$r := query (dict "schema" "space" "order" "published_at" "limit" 24)}}{{if $r.Items}}
+{{$hc := false}}{{$hs := false}}{{$hv := false}}{{$ht := false}}{{$hb := false}}
+{{range $r.Items}}{{if gt (atoi .Attrs.ceremony) 0}}{{$hc = true}}{{end}}{{if gt (atoi .Attrs.seated) 0}}{{$hs = true}}{{end}}{{if gt (atoi .Attrs.standing) 0}}{{$hv = true}}{{end}}{{if gt (atoi .Attrs.theatre) 0}}{{$ht = true}}{{end}}{{if gt (atoi .Attrs.boardroom) 0}}{{$hb = true}}{{end}}{{end}}
+{{if or $hc $hs $hv $ht $hb}}<div class="hm-container yg-captable">
+  <header class="yg-cards__head">
+    {{with $c.eyebrow}}<p class="yg-eyebrow" {{hmf "eyebrow"}}>{{.}}</p>{{end}}
+    {{with $c.heading}}<h2 class="yg-cards__heading" {{hmf "heading"}}>{{.}}</h2>{{end}}
+    {{with $c.intro}}<p class="yg-cards__intro" {{hmf "intro"}}>{{.}}</p>{{end}}
+  </header>
+  <div class="yg-captable__scroll" role="region" tabindex="0" aria-label="{{default "Capacities" $c.heading}}">
+  <table class="yg-captable__table"><thead><tr><th scope="col">{{default "Space" $c.spaceLabel}}</th>
+    {{if $hc}}<th scope="col">{{default "Ceremony" $c.ceremonyLabel}}</th>{{end}}
+    {{if $hs}}<th scope="col">{{default "Dinner" $c.seatedLabel}}</th>{{end}}
+    {{if $hv}}<th scope="col">{{default "Evening" $c.standingLabel}}</th>{{end}}
+    {{if $ht}}<th scope="col">{{default "Theatre" $c.theatreLabel}}</th>{{end}}
+    {{if $hb}}<th scope="col">{{default "Boardroom" $c.boardroomLabel}}</th>{{end}}</tr></thead>
+  <tbody>{{range $r.Items}}<tr><th scope="row"><a href="{{.URL}}">{{.Title}}</a></th>
+    {{if $hc}}<td>{{template "yg-cap-cell" .Attrs.ceremony}}</td>{{end}}
+    {{if $hs}}<td>{{template "yg-cap-cell" .Attrs.seated}}</td>{{end}}
+    {{if $hv}}<td>{{template "yg-cap-cell" .Attrs.standing}}</td>{{end}}
+    {{if $ht}}<td>{{template "yg-cap-cell" .Attrs.theatre}}</td>{{end}}
+    {{if $hb}}<td>{{template "yg-cap-cell" .Attrs.boardroom}}</td>{{end}}</tr>
+{{end}}</tbody></table></div>
+</div>{{end}}{{end}}{{end}}
+{{define "yg-cap-cell"}}{{$v := atoi .}}{{if gt $v 0}}{{$v}}{{else}}<span aria-hidden="true">–</span><span class="hm-visually-hidden">none</span>{{end}}{{end}}

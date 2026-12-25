@@ -1,0 +1,194 @@
+<!-- Copied from the quotes plugin templates (quotes-dates, commit e81a9bc); content invented; re-copy when the plugin changes.
+     Dev only, never packaged. Each template is the markup of one plugin section, inline <style> included
+     (the theme's rules must beat it), wrapped the way the engine wraps a page block. shoot-dates.mjs swaps
+     one template into main of a seed page. -->
+<template id="datecheck">
+<section class="hm-section hm-section--quotes_date_check"><section class="hm-quotes-datecheck">
+<style>
+.hm-quotes-datecheck{max-width:720px;margin:0 auto;padding:16px;box-sizing:border-box}
+.hm-quotes-datecheck form{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end}
+.hm-quotes-datecheck label{display:flex;flex-direction:column;gap:4px;flex:1 1 9em}
+.hm-quotes-datecheck input,.hm-quotes-datecheck select{min-height:44px;padding:10px;font:inherit;color:CanvasText;background:Canvas;border:1px solid rgba(128,128,128,.7);border-radius:6px}
+.hm-quotes-datecheck .hm-quotes-primary{min-height:44px;padding:10px 20px;font:inherit;color:Canvas;background:CanvasText;border:1px solid CanvasText;border-radius:8px;cursor:pointer}
+.hm-quotes-datecheck .hm-quotes-result{margin:12px 0;padding:12px;border:1px solid rgba(128,128,128,.7);border-radius:8px}
+.hm-quotes-datecheck .hm-quotes-result--yes{border-width:2px}
+.hm-quotes-datecheck .hm-quotes-result--no{border-style:dashed}
+.hm-quotes-datecheck .hm-quotes-button{display:inline-block;min-height:44px;padding:10px 20px;font:inherit;color:inherit;text-decoration:none;text-align:center;background:transparent;border:1px solid currentColor;border-radius:8px}
+</style>
+<h2>Check a date</h2>
+<form action="/dates" method="get">
+<label>Date<input type="date" name="date" value="" required></label>
+<label>Guests<input type="number" name="units" min="1" max="10000" value=""></label>
+<label>Choice<select name="resource"><option value="">Any</option><option value="Threshing Barn">Threshing Barn</option><option value="The Hayloft">The Hayloft</option></select></label>
+<button type="submit" class="hm-quotes-button hm-quotes-primary">Check</button>
+</form>
+</section></section>
+</template>
+
+<template id="datecheck-results">
+<section class="hm-section hm-section--quotes_date_check"><section class="hm-quotes-datecheck">
+<style>
+.hm-quotes-datecheck{max-width:720px;margin:0 auto;padding:16px;box-sizing:border-box}
+.hm-quotes-datecheck form{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end}
+.hm-quotes-datecheck label{display:flex;flex-direction:column;gap:4px;flex:1 1 9em}
+.hm-quotes-datecheck input,.hm-quotes-datecheck select{min-height:44px;padding:10px;font:inherit;color:CanvasText;background:Canvas;border:1px solid rgba(128,128,128,.7);border-radius:6px}
+.hm-quotes-datecheck .hm-quotes-primary{min-height:44px;padding:10px 20px;font:inherit;color:Canvas;background:CanvasText;border:1px solid CanvasText;border-radius:8px;cursor:pointer}
+.hm-quotes-datecheck .hm-quotes-result{margin:12px 0;padding:12px;border:1px solid rgba(128,128,128,.7);border-radius:8px}
+.hm-quotes-datecheck .hm-quotes-result--yes{border-width:2px}
+.hm-quotes-datecheck .hm-quotes-result--no{border-style:dashed}
+.hm-quotes-datecheck .hm-quotes-button{display:inline-block;min-height:44px;padding:10px 20px;font:inherit;color:inherit;text-decoration:none;text-align:center;background:transparent;border:1px solid currentColor;border-radius:8px}
+</style>
+<h2>Check a date</h2>
+<form action="/dates" method="get">
+<label>Date<input type="date" name="date" value="2027-06-12" required></label>
+<label>Guests<input type="number" name="units" min="1" max="10000" value="180"></label>
+<label>Choice<select name="resource"><option value="">Any</option><option value="Threshing Barn">Threshing Barn</option><option value="The Hayloft">The Hayloft</option></select></label>
+<button type="submit" class="hm-quotes-button hm-quotes-primary">Check</button>
+</form>
+<h3>Saturday 12 June 2027</h3>
+<div class="hm-quotes-result hm-quotes-result--yes">
+<p><strong>Threshing Barn</strong>: Free. Hire that day: £7,900</p>
+<p><a class="hm-quotes-button" href="/enquire?date=2027-06-12&amp;resource=Threshing%20Barn">Enquire about this date</a></p>
+</div><div class="hm-quotes-result hm-quotes-result--yes">
+<p><strong>The Hayloft</strong>: Held for someone else, ask us to join the queue. Hire that day: £4,200</p>
+<p><a class="hm-quotes-button" href="/enquire?date=2027-06-12&amp;resource=The%20Hayloft">Enquire about this date</a></p>
+</div><div class="hm-quotes-result hm-quotes-result--no">
+<p><strong>The Orchard</strong>: Free</p>
+<p>Too small for 180 guests (holds 120).</p>
+</div>
+</section></section>
+</template>
+
+<template id="calendar">
+<section class="hm-section hm-section--quotes_calendar_month"><section class="hm-quotes-cal">
+<style>
+.hm-quotes-cal{max-width:720px;margin:0 auto;padding:16px;box-sizing:border-box}
+.hm-quotes-cal table{width:100%;border-collapse:collapse;table-layout:fixed}
+.hm-quotes-cal th,.hm-quotes-cal td{padding:4px;border:1px solid rgba(128,128,128,.5);vertical-align:top;font-size:.9em;height:3.4em}
+.hm-quotes-cal small{display:block}
+.hm-quotes-cal-held{background-image:repeating-linear-gradient(45deg,transparent 0 5px,rgba(128,128,128,.3) 5px 6px)}
+.hm-quotes-cal-booked{background-image:repeating-linear-gradient(135deg,rgba(128,128,128,.35) 0 4px,transparent 4px 8px)}
+.hm-quotes-cal-closed{background:rgba(128,128,128,.2);color:GrayText}
+.hm-quotes-cal-nav{display:flex;justify-content:space-between;gap:8px}
+</style>
+<h2>Threshing Barn: June 2027</h2>
+<p class="hm-quotes-cal-nav"><span><a href="/dates?month=2027-05">Earlier month</a></span><span><a href="/dates?month=2027-07">Later month</a></span></p>
+<table>
+<thead><tr><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th><th>Sun</th></tr></thead>
+<tbody><tr><td></td><td class="hm-quotes-cal-free"><a href="/enquire?date=2027-06-01&amp;resource=Threshing%20Barn">1</a><small>Free</small></td><td class="hm-quotes-cal-free"><a href="/enquire?date=2027-06-02&amp;resource=Threshing%20Barn">2</a><small>Free</small></td><td class="hm-quotes-cal-free"><a href="/enquire?date=2027-06-03&amp;resource=Threshing%20Barn">3</a><small>Free</small></td><td class="hm-quotes-cal-free"><a href="/enquire?date=2027-06-04&amp;resource=Threshing%20Barn">4</a><small>Free</small></td><td class="hm-quotes-cal-free"><a href="/enquire?date=2027-06-05&amp;resource=Threshing%20Barn">5</a><small>Free</small><small>£7,900</small></td><td class="hm-quotes-cal-free"><a href="/enquire?date=2027-06-06&amp;resource=Threshing%20Barn">6</a><small>Free</small></td></tr>
+<tr><td class="hm-quotes-cal-closed">7<small>Closed</small></td><td class="hm-quotes-cal-closed">8<small>Closed</small></td><td class="hm-quotes-cal-closed">9<small>Closed</small></td><td class="hm-quotes-cal-free"><a href="/enquire?date=2027-06-10&amp;resource=Threshing%20Barn">10</a><small>Free</small></td><td class="hm-quotes-cal-held">11<small>Held</small></td><td class="hm-quotes-cal-held">12<small>Held</small></td><td class="hm-quotes-cal-free"><a href="/enquire?date=2027-06-13&amp;resource=Threshing%20Barn">13</a><small>Free</small></td></tr>
+<tr><td class="hm-quotes-cal-covered">14<small>Closed</small></td><td class="hm-quotes-cal-free"><a href="/enquire?date=2027-06-15&amp;resource=Threshing%20Barn">15</a><small>Free</small></td><td class="hm-quotes-cal-free"><a href="/enquire?date=2027-06-16&amp;resource=Threshing%20Barn">16</a><small>Free</small></td><td class="hm-quotes-cal-free"><a href="/enquire?date=2027-06-17&amp;resource=Threshing%20Barn">17</a><small>Free</small></td><td class="hm-quotes-cal-booked">18<small>Booked</small></td><td class="hm-quotes-cal-booked">19<small>Booked</small></td><td class="hm-quotes-cal-free"><a href="/enquire?date=2027-06-20&amp;resource=Threshing%20Barn">20</a><small>Free</small></td></tr>
+<tr><td class="hm-quotes-cal-free"><a href="/enquire?date=2027-06-21&amp;resource=Threshing%20Barn">21</a><small>Free</small></td><td class="hm-quotes-cal-free"><a href="/enquire?date=2027-06-22&amp;resource=Threshing%20Barn">22</a><small>Free</small></td><td class="hm-quotes-cal-free"><a href="/enquire?date=2027-06-23&amp;resource=Threshing%20Barn">23</a><small>Free</small></td><td class="hm-quotes-cal-free"><a href="/enquire?date=2027-06-24&amp;resource=Threshing%20Barn">24</a><small>Free</small></td><td class="hm-quotes-cal-free"><a href="/enquire?date=2027-06-25&amp;resource=Threshing%20Barn">25</a><small>Free</small></td><td class="hm-quotes-cal-booked">26<small>Booked</small></td><td class="hm-quotes-cal-free"><a href="/enquire?date=2027-06-27&amp;resource=Threshing%20Barn">27</a><small>Free</small></td></tr>
+<tr><td class="hm-quotes-cal-free"><a href="/enquire?date=2027-06-28&amp;resource=Threshing%20Barn">28</a><small>Free</small></td><td class="hm-quotes-cal-free"><a href="/enquire?date=2027-06-29&amp;resource=Threshing%20Barn">29</a><small>Free</small></td><td class="hm-quotes-cal-free"><a href="/enquire?date=2027-06-30&amp;resource=Threshing%20Barn">30</a><small>Free</small></td><td></td><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+</section></section>
+</template>
+
+<template id="pricegrid">
+<section class="hm-section hm-section--quotes_price_grid"><section class="hm-quotes-pricegrid">
+<style>
+.hm-quotes-pricegrid{max-width:720px;margin:0 auto;padding:16px;box-sizing:border-box;overflow-x:auto}
+.hm-quotes-pricegrid table{width:100%;border-collapse:collapse}
+.hm-quotes-pricegrid th,.hm-quotes-pricegrid td{padding:6px;border:1px solid rgba(128,128,128,.5);text-align:left}
+</style>
+<h2>Threshing Barn</h2>
+<table>
+<thead><tr><th>Season</th><th>Mon to Thu</th><th>Fri</th><th>Sat</th><th>Sun</th></tr></thead>
+<tbody><tr><th>Low season</th><td>£3,500</td><td>£4,200</td><td>£5,400</td><td>£3,900</td></tr><tr><th>Shoulder</th><td>£4,200</td><td>£5,200</td><td>£6,800</td><td>£4,600</td></tr><tr><th>Peak</th><td>£5,400</td><td>£6,600</td><td>£7,900</td><td>Ask us</td></tr></tbody>
+</table>
+<h2>The Hayloft</h2>
+<table>
+<thead><tr><th>Season</th><th>Mon to Thu</th><th>Fri</th><th>Sat</th><th>Sun</th></tr></thead>
+<tbody><tr><th>Low season</th><td>£2,100</td><td>£2,600</td><td>£3,200</td><td>£2,300</td></tr><tr><th>Shoulder</th><td>£2,600</td><td>£3,100</td><td>£4,200</td><td>£2,800</td></tr><tr><th>Peak</th><td>£3,100</td><td>£3,800</td><td>£4,800</td><td>£3,300</td></tr></tbody>
+</table>
+<h2>Special dates</h2>
+<ul><li>24 December 2027 (Christmas Eve), Threshing Barn: Ask us</li><li>31 December 2027 (New Year's Eve), The Hayloft: £6,500</li></ul>
+</section></section>
+</template>
+
+<template id="quote-held">
+<section class="hm-section hm-section--quotes_quote"><section class="hm-quotes-quote">
+<style>
+.hm-quotes-quote{max-width:720px;margin:0 auto;padding:16px;box-sizing:border-box}
+.hm-quotes-quote *{box-sizing:border-box}
+.hm-quotes-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px}
+.hm-quotes-lines{width:100%;border-collapse:collapse;margin:12px 0}
+.hm-quotes-lines td{padding:8px 0;border-bottom:1px solid rgba(128,128,128,.35);vertical-align:top}
+.hm-quotes-lines .hm-quotes-amount{text-align:right;white-space:nowrap;padding-left:16px}
+.hm-quotes-lines .hm-quotes-total td{font-weight:700}
+.hm-quotes-quote label{display:block}
+.hm-quotes-quote input[type=checkbox]{margin-right:8px}
+.hm-quotes-quote input[type=text],.hm-quotes-quote select{display:block;width:100%;margin-top:4px;padding:10px;font:inherit;color:CanvasText;background:Canvas;border:1px solid rgba(128,128,128,.7);border-radius:6px}
+.hm-quotes-quote button,.hm-quotes-button{display:inline-block;min-height:44px;padding:10px 20px;font:inherit;color:inherit;text-decoration:none;text-align:center;background:transparent;border:1px solid currentColor;border-radius:8px;cursor:pointer}
+.hm-quotes-quote .hm-quotes-primary{color:Canvas;background:CanvasText;border-color:CanvasText}
+.hm-quotes-notice{margin:12px 0;padding:10px 12px;border-left:4px solid currentColor;background:rgba(128,128,128,.12)}
+.hm-quotes-hold-banner{margin:12px 0;padding:10px 12px;border:2px solid currentColor;border-radius:8px}
+.hm-quotes-receipt{padding:12px;border:1px solid rgba(128,128,128,.35);border-radius:8px}
+@media (max-width:480px){.hm-quotes-quote .hm-quotes-primary{width:100%}}
+</style>
+<div class="hm-quotes-status">
+<h2>Your proposal for 12 June 2027</h2>
+<p>Here is what we would plan for you. Look it over and accept when you are ready.</p>
+<p>Questions? Call 020 7946 0000.</p>
+</div>
+<div class="hm-quotes-hold-banner"><strong>We are holding 12 June 2027 for you until 26 May 2027.</strong> After that the date is released.</div>
+<div class="hm-quotes-head"><strong>Quote WB-0142</strong><span>Valid to 26 May 2027</span></div>
+<p>For Ellie Example · AB1 2CD</p>
+<h3>Wedding at the Threshing Barn</h3>
+<form method="post" action="/p/quotes/q/accept">
+<input type="hidden" name="t" value="sample">
+<input type="hidden" name="v" value="1">
+<table class="hm-quotes-lines">
+<tbody>
+<tr><td>Threshing Barn hire, Saturday</td><td class="hm-quotes-amount">£7,900.00</td></tr>
+<tr><td>Summer feast for 110 guests</td><td class="hm-quotes-amount">£7,480.00</td></tr>
+<tr><td><label class="hm-quotes-optional"><input type="checkbox" name="tick" value="3" checked>Evening buffet upgrade</label></td><td class="hm-quotes-amount">£880.00</td></tr>
+<tr><td><label class="hm-quotes-optional"><input type="checkbox" name="tick" value="4">Late bar until 1am</label></td><td class="hm-quotes-amount">£450.00</td></tr>
+</tbody>
+<tfoot>
+<tr><td>VAT</td><td class="hm-quotes-amount">£3,252.00</td></tr>
+<tr class="hm-quotes-total"><td>Total</td><td class="hm-quotes-amount">£19,512.00</td></tr>
+</tfoot>
+</table>
+<p>A deposit of £3,000 secures the date.</p>
+<p><button type="submit" name="op" value="update">Update total</button></p>
+<p><button type="submit" class="hm-quotes-primary" name="op" value="review">Accept this quote</button></p>
+</form>
+<p><a href="/q/sample?ask">Ask for a change</a> · <a href="/q/sample?decline">Decline</a></p>
+</section></section>
+</template>
+
+<template id="quote-secured">
+<section class="hm-section hm-section--quotes_quote"><section class="hm-quotes-quote">
+<style>
+.hm-quotes-quote{max-width:720px;margin:0 auto;padding:16px;box-sizing:border-box}
+.hm-quotes-quote *{box-sizing:border-box}
+.hm-quotes-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px}
+.hm-quotes-lines{width:100%;border-collapse:collapse;margin:12px 0}
+.hm-quotes-lines td{padding:8px 0;border-bottom:1px solid rgba(128,128,128,.35);vertical-align:top}
+.hm-quotes-lines .hm-quotes-amount{text-align:right;white-space:nowrap;padding-left:16px}
+.hm-quotes-lines .hm-quotes-total td{font-weight:700}
+.hm-quotes-quote label{display:block}
+.hm-quotes-quote input[type=checkbox]{margin-right:8px}
+.hm-quotes-quote input[type=text],.hm-quotes-quote select{display:block;width:100%;margin-top:4px;padding:10px;font:inherit;color:CanvasText;background:Canvas;border:1px solid rgba(128,128,128,.7);border-radius:6px}
+.hm-quotes-quote button,.hm-quotes-button{display:inline-block;min-height:44px;padding:10px 20px;font:inherit;color:inherit;text-decoration:none;text-align:center;background:transparent;border:1px solid currentColor;border-radius:8px;cursor:pointer}
+.hm-quotes-quote .hm-quotes-primary{color:Canvas;background:CanvasText;border-color:CanvasText}
+.hm-quotes-notice{margin:12px 0;padding:10px 12px;border-left:4px solid currentColor;background:rgba(128,128,128,.12)}
+.hm-quotes-hold-banner{margin:12px 0;padding:10px 12px;border:2px solid currentColor;border-radius:8px}
+.hm-quotes-receipt{padding:12px;border:1px solid rgba(128,128,128,.35);border-radius:8px}
+@media (max-width:480px){.hm-quotes-quote .hm-quotes-primary{width:100%}}
+</style>
+<div class="hm-quotes-status">
+<h2>Thank you, Ellie</h2>
+<p>Your deposit has arrived and your quote is accepted.</p>
+</div>
+<div class="hm-quotes-hold-banner"><strong>Date secured. 12 June 2027 is yours.</strong></div>
+<div class="hm-quotes-receipt">
+<p>Deposit of £3,000.00 received. Receipt sent to ellie@example.com.</p>
+<p>Quote WB-0142, version 2 · Accepted 20 May 2027 · Signed Ellie Example · Balance £16,512.00 on completion</p>
+<p><a class="hm-quotes-button hm-quotes-primary" href="/q/sample/print">Print or save this quote</a></p>
+</div>
+</section></section>
+</template>
+

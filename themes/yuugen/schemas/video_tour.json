@@ -1,0 +1,14 @@
+{
+  "x-hm-section": {"title": "Video tour", "description": "A poster and a link to your video (opens the video site; nothing loads from it until a click). Shows nothing without a video link", "example": {"heading": "Take the tour", "length": "3 min", "videoUrl": "https://video.example/tour"}},
+  "type": "object",
+  "properties": {
+    "eyebrow": {"type": "string", "title": "Kicker", "x-hm-field": "plaintext"},
+    "heading": {"type": "string", "title": "Heading", "x-hm-field": "plaintext"},
+    "intro": {"type": "string", "title": "Intro", "x-hm-field": "plaintext"},
+    "poster": {"type": "string", "title": "Poster image", "x-hm-field": "image"},
+    "posterAlt": {"type": "string", "title": "Poster description", "description": "Leave empty when the poster is decorative", "x-hm-field": "plaintext"},
+    "length": {"type": "string", "title": "Length", "description": "For example 3 min", "x-hm-field": "plaintext"},
+    "videoUrl": {"type": "string", "title": "Video link", "x-hm-field": "url"},
+    "linkLabel": {"type": "string", "title": "Link text", "x-hm-field": "plaintext"}
+  }
+}

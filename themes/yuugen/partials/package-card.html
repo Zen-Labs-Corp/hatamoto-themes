@@ -1,0 +1,10 @@
+{{define "yg-package-card"}}{{$cur := .Cur}}{{$unit := .Unit}}{{with .Item}}<article class="yg-card yg-card--package">
+{{$img := .Attrs.image}}{{if not $img}}{{$img = .Image}}{{end}}{{with $img}}{{with imgsrc .}}<img class="yg-card__img" src="{{.}}" alt="" loading="lazy" width="800" height="600">
+{{end}}{{end}}<div class="yg-card__body">
+{{with .Attrs.event_type}}<p class="yg-eyebrow">{{.}}</p>
+{{end}}<h3 class="yg-card__title"><a href="{{.URL}}">{{.Title}}</a></h3>
+{{with .Attrs.price_per_unit}}<p class="yg-package__from">From <strong>{{template "yg-venue-money" (dict "Minor" . "Cur" $cur)}}</strong> per {{$unit}}</p>
+{{end}}{{with .Attrs.min_note}}<p class="yg-package__note">{{.}}</p>
+{{end}}{{with .Attrs.days}}<p class="yg-package__days">{{.}}</p>
+{{end}}{{with .Attrs.includes}}<div class="yg-package__includes">{{sanitisedHTML .}}</div>
+{{end}}</div></article>{{end}}{{end}}

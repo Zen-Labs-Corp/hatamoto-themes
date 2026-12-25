@@ -1,0 +1,9 @@
+{{define "yg-venue-money"}}{{/* dict "Minor" <minor units|nil> "Major" <decimal string|nil> "Cur" <ISO code|nil> */}}
+{{- $w := -1}}{{$c := 0}}
+{{- with .Minor}}{{$w = div . 100}}{{$c = mod . 100}}{{end}}
+{{- if lt $w 0}}{{with .Major}}{{$p := split (printf "%v" .) "."}}{{$w = atoi (index $p 0)}}{{if gt (len $p) 1}}{{$c = atoi (index $p 1)}}{{end}}{{end}}{{end}}
+{{- if ge $w 0}}{{$s := printf "%d" $w}}{{$n := len $s}}
+{{- if gt $n 6}}{{$s = printf "%s,%s,%s" (slice $s 0 (sub $n 6)) (slice $s (sub $n 6) (sub $n 3)) (slice $s (sub $n 3))}}{{else if gt $n 3}}{{$s = printf "%s,%s" (slice $s 0 (sub $n 3)) (slice $s (sub $n 3))}}{{end}}
+{{- if $c}}{{$s = printf "%s.%02d" $s $c}}{{end}}
+{{- $k := printf "%v" .Cur}}{{if eq $k "GBP"}}£{{$s}}{{else if eq $k "EUR"}}€{{$s}}{{else if eq $k "USD"}}${{$s}}{{else}}{{$s}}{{if and $k (ne $k "<nil>")}} {{$k}}{{end}}{{end}}{{end}}
+{{- end}}

@@ -1,0 +1,12 @@
+{{define "content"}}{{$e := .Entity}}{{$a := .Attrs}}{{$img := $a.image}}{{if not $img}}{{with $e}}{{$img = .Image}}{{end}}{{end}}{{$cur := ""}}{{if .Business}}{{$cur = .Business.Currency}}{{end}}
+<article class="yg-wrap yg-package">
+{{with $a.event_type}}<p class="yg-eyebrow">{{.}}</p>{{else}}<p class="yg-eyebrow">Packages</p>{{end}}
+<h1>{{if $e}}{{$e.Title}}{{else}}{{.Page.Name}}{{end}}</h1>
+{{with $img}}{{with imgsrc .}}<img class="yg-package__img" src="{{.}}" alt="" loading="eager">
+{{end}}{{end}}{{if or $a.price_per_unit $a.min_units $a.days}}<ul class="yg-facts">{{with $a.price_per_unit}}<li>From <strong>{{template "yg-venue-money" (dict "Minor" . "Cur" $cur)}}</strong> per person</li>{{end}}{{with $a.min_units}}<li>Minimum {{.}}</li>{{end}}{{with $a.days}}<li>{{.}}</li>{{end}}</ul>
+{{end}}{{with $a.min_note}}<p class="yg-package__note">{{.}}</p>
+{{end}}{{template "page-body" .}}
+{{with $a.includes}}<h2 class="yg-room__h">Included</h2>
+<div class="yg-package__includes">{{sanitisedHTML .}}</div>
+{{end}}{{with $e}}<p class="yg-package__cta"><a class="hm-btn" href="{{localeURL $ "/enquire"}}?package={{.Title}}">Enquire</a> <a class="hm-btn hm-btn--secondary" href="{{localeURL $ "/dates"}}">Check a date</a></p>
+{{end}}</article>{{end}}

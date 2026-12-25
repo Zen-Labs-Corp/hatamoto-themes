@@ -1,0 +1,10 @@
+{{define "section-date_check_bar"}}{{$c := .Content}}{{$id := "yg-dc"}}{{with .ID}}{{$id = printf "yg-dc-%v" .}}{{end}}
+<div class="hm-container yg-datecheck"><div class="yg-bar yg-bar--dates"><div class="yg-bar__slot">
+<form method="get" action="{{localeURL .Page "/dates"}}" aria-label="{{default "Check a date" $c.heading}}">
+{{with $c.heading}}<h2 class="yg-datecheck__heading" {{hmf "heading"}}>{{.}}</h2>
+{{end}}<div><label for="{{$id}}-date" {{hmf "dateLabel"}}>{{default "Date" $c.dateLabel}}</label><input id="{{$id}}-date" type="date" name="date"></div>
+<div><label for="{{$id}}-units" {{hmf "unitsLabel"}}>{{default "People" $c.unitsLabel}}</label><input id="{{$id}}-units" type="number" name="units" min="1" max="10000" inputmode="numeric"></div>
+<button type="submit" class="hm-btn" {{hmf "buttonLabel"}}>{{default "Check a date" $c.buttonLabel}}</button>
+{{with $c.note}}<p class="yg-datecheck__note" {{hmf "note"}}>{{.}}</p>
+{{end}}</form>
+</div></div></div>{{end}}

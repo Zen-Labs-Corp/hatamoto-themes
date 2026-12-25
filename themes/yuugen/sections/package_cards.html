@@ -1,0 +1,11 @@
+{{define "section-package_cards"}}{{$c := .Content}}{{$r := 0}}{{with $c.eventType}}{{$r = query (dict "schema" "package" "attr" "event_type" "eq" . "order" "published_at" "limit" (default 6 $c.limit))}}{{else}}{{$r = query (dict "schema" "package" "order" "published_at" "limit" (default 6 $c.limit))}}{{end}}{{if $r.Items}}
+<div class="hm-container yg-cards yg-packages">
+  <header class="yg-cards__head">
+    {{with $c.eyebrow}}<p class="yg-eyebrow" {{hmf "eyebrow"}}>{{.}}</p>{{end}}
+    {{with $c.heading}}<h2 class="yg-cards__heading" {{hmf "heading"}}>{{.}}</h2>{{end}}
+    {{with $c.intro}}<p class="yg-cards__intro" {{hmf "intro"}}>{{.}}</p>{{end}}
+  </header>
+  <div class="yg-grid yg-grid--3">{{range $r.Items}}{{template "yg-package-card" (dict "Item" . "Cur" $c.currency "Unit" (default "person" $c.unitLabel))}}
+{{end}}</div>
+  {{with $c.linkUrl}}{{$u := .}}{{with $c.linkLabel}}<p class="yg-cards__more"><a class="hm-btn hm-btn--secondary" href="{{cta $u}}" {{hmf "linkLabel"}}>{{.}}</a></p>{{end}}{{end}}
+</div>{{end}}{{end}}

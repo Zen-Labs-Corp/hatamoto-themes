@@ -1,0 +1,27 @@
+{{define "content"}}{{$e := .Entity}}{{$a := .Attrs}}{{$feat := ""}}{{with $e}}{{with .Image}}{{$feat = .}}{{end}}{{end}}{{$cur := ""}}{{if .Business}}{{$cur = .Business.Currency}}{{end}}
+<article class="yg-wrap yg-room yg-space">
+<p class="yg-eyebrow">Spaces</p>
+{{if or $feat $a.gallery}}<div class="yg-room__gallery">
+{{with $feat}}{{with imgsrc .}}<img class="yg-room__photo" src="{{.}}" alt="{{with $e}}{{.Title}}{{end}}" loading="eager">{{end}}{{end}}
+{{with $a.gallery}}<div class="yg-room__thumbs">{{range .}}{{if ne . $feat}}{{with imgsrc .}}<img src="{{.}}" alt="" loading="lazy">{{end}}{{end}}{{end}}</div>
+{{end}}</div>
+{{end}}<div class="yg-room__main">
+<h1>{{if $e}}{{$e.Title}}{{else}}{{.Page.Name}}{{end}}</h1>
+{{with $a.summary}}<p class="yg-space__summary">{{.}}</p>
+{{end}}{{if or $a.ceremony $a.seated $a.standing $a.theatre $a.boardroom $a.size_sqm}}<ul class="yg-facts yg-space__caps">{{with $a.ceremony}}<li><span class="yg-space__cap">Ceremony</span> {{.}}</li>{{end}}{{with $a.seated}}<li><span class="yg-space__cap">Dinner</span> {{.}}</li>{{end}}{{with $a.standing}}<li><span class="yg-space__cap">Evening</span> {{.}}</li>{{end}}{{with $a.theatre}}<li><span class="yg-space__cap">Theatre</span> {{.}}</li>{{end}}{{with $a.boardroom}}<li><span class="yg-space__cap">Boardroom</span> {{.}}</li>{{end}}{{with $a.size_sqm}}<li>{{.}} m²</li>{{end}}</ul>
+{{end}}{{if $a.licensed}}<p class="yg-space__line">Licensed for ceremonies</p>
+{{end}}{{if $a.exclusive}}<p class="yg-space__line">Exclusive use of the venue</p>
+{{end}}{{with $a.accessible}}<p class="yg-space__line"><strong>Access:</strong> {{.}}</p>
+{{end}}{{template "page-body" .}}
+{{with $a.includes}}<h2 class="yg-room__h">Included</h2>
+<ul class="yg-chips">{{range .}}<li>{{.}}</li>{{end}}</ul>
+{{end}}{{with $a.floorplan}}{{with imgsrc .}}<h2 class="yg-room__h">Floorplan</h2>
+<figure class="yg-space__plan"><img src="{{.}}" alt="Floorplan{{with $e}} of {{.Title}}{{end}}" loading="lazy"></figure>
+{{end}}{{end}}</div>
+<aside class="yg-room__side yg-space__side">
+{{with $e}}<p><a class="hm-btn yg-cta--dates" href="{{localeURL $ "/dates"}}?resource={{.Slug}}">Check this space's dates</a></p>
+<p><a class="hm-btn hm-btn--secondary" href="{{localeURL $ "/enquire"}}?resource={{.Title}}">Enquire</a></p>
+{{end}}{{with $a.minimum_spend}}<p class="yg-space__min">Minimum spend {{template "yg-venue-money" (dict "Major" . "Cur" $cur)}}</p>
+{{end}}{{with $a.video_url}}<p><a href="{{cta .}}" rel="noopener">Watch the video tour</a></p>
+{{end}}</aside>
+</article>{{end}}
