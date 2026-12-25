@@ -4,7 +4,7 @@ A calm, notice-board theme for small charities and nonprofits: causes, appeals, 
 
 ![Omotenashi](assets/screenshot.png)
 
-A theme for [Hatamoto](https://hatamoto.dev), built for charity sites.
+A theme for [Hatamoto](https://hatamoto.dev), built for charity sites and small museums, galleries and heritage sites.
 
 ## Install
 
@@ -18,6 +18,16 @@ hatamoto theme activate omotenashi
 
 Layouts and sections the theme does not ship come from the built-in theme, so every
 page keeps rendering.
+
+## Site types
+
+| Site type | Since | Content types and the layouts the theme ships |
+| --- | --- | --- |
+| charity | 0.1 | causes, campaigns (appeals), impact reports and volunteer roles: a page and a list for each |
+| museum | 0.3 | exhibitions (page and a list by date), objects (page and the collection browse), makers (page and list), appeals, admission (the tickets page with the Book a time widget), products (page and the shop) |
+
+Pages of any other type, and every other site type, use the built-in theme's layouts with this
+theme's look.
 
 ## Settings
 
@@ -37,6 +47,7 @@ page keeps rendering.
 | Registered charity number (`registered_number`) | empty | printed in the footer trust line by the donations plugin |
 | Nonprofit status (`nonprofit_status`) | empty | a schema.org NonprofitType such as `UKTrust`, printed in the same line |
 | Apply page (`apply_url`) | `/get-involved/apply` | role pages link to `<apply page>?role=<slug>` |
+| Book tickets bar link (`book_url`) | empty | the link of the bar that sticks to the bottom of phone screens (860px and narrower). Empty means no bar. It is never shown on the booking page itself. When set, the footer also prints the opening hours from **Settings > Business details** |
 | Show “Powered by Hatamoto CMS” (`show_credit`) | `true` | the link to hatamoto.dev after the copyright in the footer |
 
 Colours, fonts and corners follow **Theme > Colours and fonts**: paper is the background
@@ -94,14 +105,43 @@ Plugin authors can align to these hooks (`assets/css/omotenashi-plugins.css`):
 | `.om-share .share-buttons__list`, `.share-buttons__link` | share-buttons links |
 | `.hm-stats__number`, `.hm-stats__label` | the core stats section |
 
+Museum sites style these plugins' markup too (event-tickets, cart, members and event-calendar are
+optional; every page renders without them):
+
+| Plugin | What the theme does |
+| --- | --- |
+| event-tickets | the Book a time widget on the admission page (`/tickets`), and the weekly-times line |
+| cart | the buy box on product pages (`cart_buy`), the shop's availability badge, and the cart, checkout and order pages |
+| members | the pricing, sign-in, welcome and account sections |
+| event-calendar | style only: the calendar widget and event cards |
+
+**Calendar.** The theme cannot place the calendar by itself: add the **Event calendar** widget to the What's on
+page in the page builder.
+
 The base layout carries the `plugin-head` and `plugin-body` slots (popups and others).
+
+## Museum notes
+
+Some behaviour is reduced on purpose, because a theme cannot do more today:
+
+- **Exhibition groups need JavaScript.** Templates have no "today". The server prints Always on and a dated
+  list; a small script sorts the dated shows into Now, Coming soon and Past by the visitor's date and adds
+  "Opens today" on a show's first day. With JavaScript off, every show is listed with its dates.
+- **Images open full size in the browser.** An object's picture is a link to the full-size file, since the
+  built-in lightbox is only for the page builder.
+- **Opening hours** appear in the footer, from **Business details**, and only when the Book tickets bar link is set.
+  The theme cannot highlight "open today" for the same reason as above.
+- **Objects.** An object with a content note keeps its images closed behind a button; an object with image
+  rights set to "no images" prints no picture anywhere; the Download link shows only for public domain, CC0 and CC BY.
+- **Collection filters.** The collection page offers search, All and On display now. Filters by kind or period are not included.
+- **Admission.** Without the event-tickets plugin the booking panel says how to ask for times.
 
 ## Sections
 
 For `scripts/kit-theme-sections.txt` of the kits:
 
 ```
-# omotenashi 0.1: story_hero: headline,line,image,image_alt,caption,button_label,button_url,button2_label,button2_url; card_grid: heading,intro,schema,limit,link_label,link_url; stats (core): heading,stats[]; donate_form, designation_totals (donations plugin)
+# omotenashi 0.3 (museum adds no section line): story_hero: headline,line,image,image_alt,caption,button_label,button_url,button2_label,button2_url; card_grid: heading,intro,schema,limit,link_label,link_url; stats (core): heading,stats[]; donate_form, designation_totals (donations plugin)
 omotenashi story_hero
 omotenashi card_grid
 omotenashi donate_form
@@ -113,8 +153,10 @@ omotenashi stats
 
 Add `layouts/single-<type>.html` and `archive-<type>.html` for new content types and a
 stylesheet `assets/css/omotenashi-<kit>.css`; do not rewrite the base layout. The `om-card`
-partial takes any entry (`dict "Item" . "H" 2 "Meta" "..." "Action" "..."`), so sermons,
-groups, exhibitions or objects reuse it.
+partial takes any entry (`dict "Item" . "H" 2 "Meta" "..." "Action" "..."`), so sermons
+or groups reuse it. Exhibitions, objects, makers, appeals, tickets and products already have
+layouts of their own (the museum site type); the `om-label` partial shows an object or product
+whole on a mat.
 
 ## Credits
 
@@ -128,6 +170,7 @@ From the root of the `hatamoto-themes` repository:
 ```sh
 scripts/dev-site.sh charity themes/omotenashi --serve   # a seeded local site with this theme, live reload
 scripts/check.sh themes/omotenashi                            # the full check: package, render, browser, screenshot
+scripts/dev-site.sh museum themes/omotenashi --serve    # the museum site type; `dev/site-type` stays charity, so check.sh does not run it
 ```
 
 `dev/` is not part of the package.

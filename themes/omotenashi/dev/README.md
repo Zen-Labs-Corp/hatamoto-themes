@@ -29,3 +29,22 @@ no `dev/seed.json` of its own. Run everything below from the repo root.
   the button in the header, desktop and mobile, relabels and relinks with no template edit.
   A menu item whose link equals the button link is left out of the nav.
 - No other site type: `scripts/dev-site.sh business themes/omotenashi --shots build/shots/omotenashi-business`.
+
+## Museum
+
+`dev/site-type` stays `charity`, so `scripts/check.sh` runs only the charity seed. The museum
+layouts are checked by hand against the museum site type (`site-types/museum`); run from the repo root:
+
+- Light shots and browser checks: `scripts/dev-site.sh museum themes/omotenashi --shots build/shots/omotenashi-museum`.
+  The seed's theme settings include `book_url`; with it empty the phone bar and the footer hours are absent.
+- Dark shots: start the site with `scripts/dev-site.sh museum themes/omotenashi --serve`, then
+  `node themes/omotenashi/dev/shoot-dark.mjs http://127.0.0.1:<port> build/shots/omotenashi-museum-dark`
+  (the script's page list is charity's; edit a local copy for museum paths).
+- Plugin looks: the seeder installs no plugin, so `node themes/omotenashi/dev/shoot-fixtures.mjs http://127.0.0.1:<port> build/shots/omotenashi-fixtures`
+  swaps the templates of `tickets-fixture.html`, `cart-fixture.html` and `members-fixture.html` into seed pages
+  and shoots them at 1440 and 390. Re-copy the fixtures when a plugin's markup changes.
+- Charity must not change (before and after): check out the baseline (the last release, `0.2.0`) in a second
+  worktree, run `scripts/dev-site.sh charity themes/omotenashi --shots build/shots/omo-before` there and
+  `... --shots build/shots/omo-after` here on the same calendar day (the seed's dates are relative), then
+  `node themes/omotenashi/dev/shot-diff.mjs <before-dir> <after-dir>`. Repeat with `shoot-dark.mjs` for dark. To compare
+  the HTML, `curl` each shot path of both running sites, drop the stylesheet hash and the CSRF values, and `diff`.

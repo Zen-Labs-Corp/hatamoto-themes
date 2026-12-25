@@ -2,7 +2,12 @@
 
 ## 0.3.0
 
-- Museum, gallery and heritage layouts.
+- Layouts for small museums, galleries and heritage sites: exhibitions (a page, and a list sorted into Now, Coming soon, Always on and Past), the collection (browse, search, and an object page with a record table, label, story and provenance), makers, appeals, the tickets page and the shop with product pages.
+- Pictures of objects and prints sit whole on a neutral mat and are never cropped.
+- A content note hides an object's images until the visitor opens it. Objects whose rights say "no images" show no picture. The Download link appears only for public domain, CC0 and CC BY objects.
+- New setting **Book tickets bar link** (`book_url`): a sticky Book tickets bar on phones, and the opening hours in the footer. Empty by default, so nothing changes for sites that do not set it.
+- Styling for the tickets, cart, members and event calendar plugins (booking widget, buy box, cart and checkout, pricing, sign-in and account, calendar).
+- Donate, thank-you and manage pages of the museum kit start with the page title as an h1.
 
 ## 0.2.0
 
