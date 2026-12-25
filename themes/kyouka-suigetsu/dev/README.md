@@ -32,3 +32,54 @@ Development files, never packaged.
 
 - `EXPECT_OFFERS=<n>` overrides the Offer count computed from the pricing page;
   `CHROME=<path>` the browser.
+
+### Conference
+
+`shoot-conference.mjs` checks the conference pages and the plugin fixtures in
+`conference-fixture.html` (agenda grid, my-agenda, session meta, speaker sessions,
+star count, venue card, tickets). The agenda markup is an invented shape and the
+event widgets follow the first-party widget files; none of the plugins needs to be
+installed.
+
+- Serve the conference site type with this theme:
+
+  ```
+  DEV_SITE_SEED=site-types/conference/seed.json scripts/dev-site.sh conference themes/kyouka-suigetsu --serve
+  ```
+
+- Shoot every conference page and fixture, light and dark, 1440 and 390 wide
+  (console errors, other-origin requests, overflow at 390, one `h1`, text contrast,
+  focus indicators, the my-agenda accessible name):
+
+  ```
+  node themes/kyouka-suigetsu/dev/shoot-conference.mjs http://127.0.0.1:<port> build/shots/ks-conf-fx
+  ```
+
+- The same pages with JavaScript off (text present, no overflow):
+
+  ```
+  node themes/kyouka-suigetsu/dev/shoot-conference.mjs http://127.0.0.1:<port> build/shots/ks-conf-nojs --no-js
+  ```
+
+- A sponsor wall grouped by tier, and a session with a video link:
+
+  ```
+  jq '(.pages[] | select(.slug == "sponsors") | .sections) |= [.[0], {"id": "logo_wall-2", "type": "logo_wall", "content": {"heading": "Sponsors", "schema": "sponsor", "group_by": "tier", "group_order": "gold,silver,community"}}]
+      | (.entries.session[] | select(.slug == "hands-on-accessibility-testing") | .attributes.video_url) = "https://example.com/talk"' \
+    site-types/conference/seed.json > /tmp/ks-conf-wall.json
+  DEV_SITE_SEED=/tmp/ks-conf-wall.json scripts/dev-site.sh conference themes/kyouka-suigetsu --serve
+  ```
+
+  `/sponsors` lists gold, silver, community, then any other tier A-Z; the session
+  page shows a "Watch the video" link (an embed only for an allowed video host).
+
+- A pricing section and `offer_currency` still print no `SoftwareApplication`
+  JSON-LD outside the saas pricing page:
+
+  ```
+  jq '(.pages[] | select(.slug == "tickets") | .sections) += [{"id": "pricing-9", "type": "pricing", "content": {"heading": "Passes", "variant": "cards", "tiers": [{"name": "Standard", "currency": "£", "price": 240, "features": [{"text": "Both days", "included": true}], "ctaText": "Buy", "ctaLink": "#"}]}}]
+      | .theme_settings = {"kyouka-suigetsu": {"offer_currency": "GBP"}}' \
+    site-types/conference/seed.json > /tmp/ks-conf-price.json
+  DEV_SITE_SEED=/tmp/ks-conf-price.json scripts/dev-site.sh conference themes/kyouka-suigetsu --serve
+  curl -s http://127.0.0.1:<port>/tickets http://127.0.0.1:<port>/ | grep -c SoftwareApplication
+  ```
