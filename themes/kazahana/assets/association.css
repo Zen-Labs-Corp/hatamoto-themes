@@ -139,3 +139,60 @@
 .kz-res-file__type { padding: 2px 8px; border: 1px solid var(--kz-hair-2); border-radius: 4px; background: var(--kz-wash); color: var(--kz-ink-2); font: 500 var(--kz-t13)/1.4 var(--kz-mono); letter-spacing: .04em; }
 .kz-res-file .kz-btn { min-block-size: 44px; padding-inline: 20px; }
 .kz-res-file .kz-btn:focus-visible { outline: 2px solid var(--kz-focus); outline-offset: 2px; }
+
+/* ---- events (event-calendar and event-tickets islands, styled by their hooks) ----
+   The plugins ship a plain widget style of their own; these rules align type, hairlines, radius and chip colours with the
+   theme. A chip always carries its state as text, so none of them leans on colour alone. */
+.hm-ec-details { box-sizing: border-box; max-inline-size: var(--kz-col); margin: 24px auto; padding: 24px; border: 1px solid var(--kz-hair-2); border-radius: var(--hm-radius-lg); background: var(--kz-surface); color: var(--hm-text); font: 400 var(--kz-t16)/1.5 var(--kz-sans); }
+.hm-ec-details h2 { margin: 0 0 16px; font: 500 var(--kz-t20)/1.2 var(--kz-head); letter-spacing: -.02em; }
+.hm-ec-details dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 8px 16px; margin: 0 0 16px; }
+.hm-ec-details dt { color: var(--kz-ink-2); font: 500 var(--kz-t13)/1.6 var(--kz-sans); letter-spacing: .06em; text-transform: uppercase; }
+.hm-ec-details dd { margin: 0; overflow-wrap: anywhere; }
+.hm-ec-details p { margin: 0 0 12px; color: var(--kz-ink-2); }
+.hm-ec-details a { color: var(--kz-link); text-underline-offset: 4px; }
+.hm-ec-details a:focus-visible, .hm-event-calendar_event-card a:focus-visible { outline: 2px solid var(--kz-focus); outline-offset: 2px; }
+.hm-ec-status { color: var(--kz-ink); }
+.hm-ec-chip { display: inline-flex; align-items: center; box-sizing: border-box; padding: 3px 10px; border: 1px solid var(--kz-edge); border-radius: 999px; background: var(--kz-paper); color: var(--kz-ink); font: 600 var(--kz-t13)/1.3 var(--kz-sans); }
+.hm-ec-chip--on-sale, .hm-ec-chip--free { background: var(--kz-wash); border-color: var(--kz-ink); }
+.hm-ec-chip--few-left { background: var(--kz-ink); border-color: var(--kz-ink); color: var(--kz-paper); }
+.hm-ec-chip--sold-out, .hm-ec-chip--not-yet { border-style: dashed; background: var(--kz-wash); color: var(--kz-ink-2); }
+.hm-ec-chip--rescheduled { border-width: 2px; }
+a.hm-ec-ticket { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-block-size: 44px; padding: 0 20px; border: 1px solid var(--kz-primary); border-radius: var(--hm-radius-sm); background: var(--kz-primary); color: var(--kz-primary-ink); font: 500 var(--kz-t15)/1 var(--kz-sans); text-decoration: none; }
+a.hm-ec-ticket:hover { opacity: .88; }
+a.hm-ec-ticket:focus-visible { outline: 2px solid var(--kz-focus); outline-offset: 2px; }
+.hm-event-calendar_event-card { box-sizing: border-box; max-inline-size: var(--kz-col); margin: 24px auto; padding: 24px; border: 1px solid var(--kz-hair-2); border-radius: var(--hm-radius-lg); background: var(--kz-surface); color: var(--hm-text); font: 400 var(--kz-t16)/1.5 var(--kz-sans); }
+.hm-event-calendar_event-card h2 { margin: 0 0 12px; font: 500 var(--kz-t20)/1.2 var(--kz-head); letter-spacing: -.02em; }
+.hm-event-calendar_event-card dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 8px 16px; margin: 0 0 16px; }
+.hm-event-calendar_event-card dt { color: var(--kz-ink-2); font: 500 var(--kz-t13)/1.6 var(--kz-sans); letter-spacing: .06em; text-transform: uppercase; }
+.hm-event-calendar_event-card dd { margin: 0; overflow-wrap: anywhere; }
+.hm-event-calendar_event-card .name { font-weight: 500; }
+.hm-event-calendar_event-card .badge { margin-inline-start: 8px; padding: 2px 8px; border: 1px solid var(--kz-edge); border-radius: 999px; background: var(--kz-wash); color: var(--kz-ink); font: 600 var(--kz-t13)/1.3 var(--kz-sans); }
+.hm-event-calendar_event-card .btn { display: inline-flex; align-items: center; min-block-size: 44px; padding: 0 20px; border-radius: var(--hm-radius-sm); background: var(--kz-primary); color: var(--kz-primary-ink); font: 500 var(--kz-t15)/1 var(--kz-sans); text-decoration: none; }
+.hm-event-calendar_event-card .cal { color: var(--kz-ink-2); font-size: var(--kz-t14); }
+.hm-event-calendar_event-card a:not(.btn) { color: var(--kz-link); text-underline-offset: 4px; }
+.hm-event-calendar_calendar { color: var(--hm-text); font-family: var(--kz-sans); }
+.hm-event-tickets_tickets { box-sizing: border-box; max-inline-size: var(--kz-col); margin: 24px auto; color: var(--hm-text); font: 400 var(--kz-t16)/1.5 var(--kz-sans); }
+.hm-event-tickets_tickets .types { display: grid; gap: 8px; }
+.hm-event-tickets_tickets .note { color: var(--kz-ink-2); font-size: var(--kz-t14); }
+.hm-event-tickets_ticket-type { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; box-sizing: border-box; min-block-size: 44px; padding: 12px 16px; border: 1px solid var(--kz-hair-2); border-radius: var(--hm-radius-md); background: var(--kz-surface); }
+.hm-event-tickets_ticket-type .name { flex: 1 1 8rem; font-weight: 500; }
+.hm-event-tickets_ticket-type .price { font: 500 var(--kz-t16)/1.3 var(--kz-mono); }
+.hm-event-tickets_ticket-type .left { color: var(--kz-ink-2); font-size: var(--kz-t14); }
+.hm-event-tickets_ticket-type[data-sold-out="true"] { border-style: dashed; background: var(--kz-wash); }
+@media (max-width: 479px) {
+  .hm-ec-details, .hm-event-calendar_event-card { padding: 16px; }
+  .hm-ec-details dl, .hm-event-calendar_event-card dl { grid-template-columns: 1fr; gap: 0; }
+  .hm-ec-details dd, .hm-event-calendar_event-card dd { margin-block-end: 8px; }
+}
+
+/* ---- board and about (core team section), only where this sheet loads ---- */
+.hm-section--team .hm-team { color: var(--hm-text); }
+.hm-section--team .hm-team__heading { font-family: var(--kz-head); letter-spacing: -.03em; overflow-wrap: anywhere; }
+.hm-section--team .hm-team__subheading, .hm-section--team .hm-team__bio { color: var(--kz-ink-2); }
+.hm-section--team .hm-team__list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: var(--kz-gap); margin: 0; padding: 0; list-style: none; }
+.hm-section--team .hm-team__member { min-inline-size: 0; }
+.hm-section--team .hm-team__photo { display: block; box-sizing: border-box; inline-size: 100%; max-inline-size: 100%; block-size: auto; aspect-ratio: 1; object-fit: cover; border: 1px solid var(--kz-hair); border-radius: var(--hm-radius-md); background: var(--kz-wash); }
+.hm-section--team .hm-team__name { margin: 12px 0 0; font: 500 var(--kz-t17)/1.3 var(--kz-head); overflow-wrap: anywhere; }
+.hm-section--team .hm-team__title { margin: 2px 0 0; color: var(--kz-ink); font: 500 var(--kz-t14)/1.4 var(--kz-sans); }
+.hm-section--team .hm-team__bio { margin: 8px 0 0; font-size: var(--kz-t14); line-height: 1.5; }
+@media (max-width: 479px) { .hm-section--team .hm-team__list { grid-template-columns: 1fr; } }
