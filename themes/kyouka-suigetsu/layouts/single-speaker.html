@@ -8,7 +8,7 @@
 {{if or $role $company}}<p class="ks-conf-person__role">{{$role}}{{if and $role $company}}, {{end}}{{$company}}</p>
 {{end}}</div>
 </header>
-{{if $bio}}<div class="ks-conf-person__bio">{{range split $bio "\n"}}{{with trim .}}<p>{{.}}</p>{{end}}{{end}}</div>
+{{if and $bio (isBlankHTML .Body)}}<div class="ks-conf-person__bio">{{range split $bio "\n"}}{{with trim .}}<p>{{.}}</p>{{end}}{{end}}</div>
 {{end}}{{if $links}}<ul class="ks-conf-links">{{range $a.links}}{{$l := trim (printf "%v" .)}}{{if $l}}<li><a href="{{safeHref $l}}" rel="me noopener">{{trimPrefix (trimPrefix $l "https://") "http://"}}</a></li>{{end}}{{end}}</ul>
 {{end}}{{template "plugin/agenda/speaker_sessions" (dict "entry" .EntityID)}}
 <div class="ks-conf-person__body">{{template "page-body" .}}</div>
