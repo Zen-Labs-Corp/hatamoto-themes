@@ -86,6 +86,7 @@ func main() {
 		"cta":       ctaStub,
 		"atoi":      atoiAny,
 		"hasPrefix": func(s, p any) bool { return strings.HasPrefix(fmt.Sprint(s), fmt.Sprint(p)) },
+		"contains":  func(s, sub any) bool { return strings.Contains(fmt.Sprint(s), fmt.Sprint(sub)) },
 		"add":       func(a, b any) int { return atoiAny(a) + atoiAny(b) },
 		"sub":       func(a, b any) int { return atoiAny(a) - atoiAny(b) },
 		"split":     func(s, sep any) []string { return strings.Split(fmt.Sprint(s), fmt.Sprint(sep)) },
