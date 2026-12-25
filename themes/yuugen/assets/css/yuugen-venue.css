@@ -104,3 +104,78 @@
 .yg-elist--venue .hm-entry-list__title a { color: inherit; text-decoration: none; }
 .yg-elist--venue .hm-entry-list__title a:hover { text-decoration: underline; text-decoration-color: var(--hm-primary); text-underline-offset: .2em; }
 .yg-elist--venue .hm-entry-list__excerpt { margin: 0; color: var(--yg-muted); }
+
+/* ---- quotes plugin sections ----
+   The plugin prints an inline <style> inside main after this stylesheet; every selector
+   here carries one extra class (.yg-body) so it wins ties. Meaning is never colour alone:
+   each calendar state has a text label, and held and booked also have a pattern or a fill. */
+.yg-body :is(.hm-section--quotes_date_check, .hm-section--quotes_calendar_month, .hm-section--quotes_price_grid, .hm-section--quotes_quote) { padding: clamp(2rem, 5vw, 3rem) var(--yg-gap) clamp(3rem, 7vw, 5rem); }
+.yg-body :is(.hm-quotes-datecheck, .hm-quotes-cal, .hm-quotes-pricegrid, .hm-quotes-quote) { max-inline-size: 60rem; padding: 0; margin-inline: auto; color: var(--hm-text); }
+.yg-body :is(.hm-quotes-datecheck, .hm-quotes-cal, .hm-quotes-pricegrid, .hm-quotes-quote) :is(h2, h3) { font-family: var(--hm-font-heading); font-weight: 500; line-height: 1.15; }
+
+/* date check */
+.yg-body .hm-quotes-datecheck form { display: flex; flex-wrap: wrap; gap: .75rem; align-items: flex-end; margin-block: 1rem 1.5rem; }
+.yg-body .hm-quotes-datecheck label { display: flex; flex-direction: column; flex: 1 1 10rem; gap: .4rem; font: 600 .68rem/1 var(--hm-font); letter-spacing: .14em; text-transform: uppercase; color: var(--yg-muted); }
+.yg-body .hm-quotes-datecheck :is(input, select) { box-sizing: border-box; min-block-size: 44px; padding: .4rem .6rem; border: 1px solid var(--yg-control); border-radius: var(--hm-radius-sm); background: var(--hm-bg); color: var(--hm-text); font: 400 1.05rem/1.2 var(--hm-font-heading); text-transform: none; letter-spacing: 0; }
+.yg-body .hm-quotes-primary, .yg-body .hm-quotes-quote .hm-quotes-primary { min-block-size: 44px; padding: .6rem 1.6rem; border: 1px solid var(--hm-text); border-radius: var(--hm-radius-sm); background: var(--hm-text); color: var(--hm-bg); font: 600 .92rem/1.2 var(--hm-font); }
+.yg-body .hm-quotes-button { display: inline-flex; align-items: center; justify-content: center; min-block-size: 44px; padding: .6rem 1.4rem; border: 1px solid var(--hm-text); border-radius: var(--hm-radius-sm); background: transparent; color: var(--hm-text); font: 600 .92rem/1.2 var(--hm-font); text-decoration: none; }
+.yg-body .hm-quotes-result { margin: 0 0 1rem; padding: 1rem 1.25rem; background: var(--yg-card); border: 1px solid var(--yg-line); border-radius: var(--hm-radius-md); }
+.yg-body .hm-quotes-result--yes { border-inline-start: 2px solid var(--hm-text); }
+.yg-body .hm-quotes-result--no { border: 1px dashed var(--yg-control); color: var(--yg-muted); }
+.yg-body .hm-quotes-result p { margin: 0 0 .6rem; }
+.yg-body .hm-quotes-result p:last-child { margin-bottom: 0; }
+
+/* calendar: fixed seven columns, the state label always printed */
+.yg-body .hm-quotes-cal table { inline-size: 100%; table-layout: fixed; border-collapse: collapse; }
+.yg-body .hm-quotes-cal th { padding: .6rem .3rem; font: 600 .7rem/1 var(--hm-font); letter-spacing: .1em; text-transform: uppercase; color: var(--yg-muted); border: 1px solid var(--yg-line); }
+.yg-body .hm-quotes-cal td { position: relative; block-size: auto; min-block-size: 4.2rem; padding: .35rem .45rem; border: 1px solid var(--yg-line); vertical-align: top; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.yg-body .hm-quotes-cal td a, .yg-body .hm-quotes-cal td > :first-child { font-weight: 700; color: inherit; }
+.yg-body .hm-quotes-cal small { display: block; margin-top: .15rem; font: 600 .7rem/1.25 var(--hm-font); letter-spacing: .06em; text-transform: uppercase; }
+.yg-body .hm-quotes-cal small + small { font-weight: 400; text-transform: none; letter-spacing: 0; }
+.yg-body .hm-quotes-cal-free { background: var(--yg-card); }
+.yg-body .hm-quotes-cal-held { background-color: var(--yg-card); background-image: repeating-linear-gradient(45deg, transparent 0 6px, color-mix(in srgb, var(--hm-text) 22%, transparent) 6px 8px); }
+.yg-body .hm-quotes-cal-booked, .yg-body .hm-quotes-cal-booked a { background-color: var(--hm-text); background-image: none; color: var(--hm-bg); }
+.yg-body .hm-quotes-cal-booked a { background: none; }
+.yg-body .hm-quotes-cal-closed, .yg-body .hm-quotes-cal-covered { background: var(--yg-surface); color: var(--yg-muted); }
+.yg-body :is(.hm-quotes-cal-closed, .hm-quotes-cal-covered) { text-decoration: line-through; }
+.yg-body :is(.hm-quotes-cal-closed, .hm-quotes-cal-covered) small { display: inline-block; inline-size: 100%; text-decoration: none; }
+.yg-body .hm-quotes-cal td a:focus-visible { outline: 3px solid var(--hm-text); outline-offset: -3px; }
+.yg-body .hm-quotes-cal-booked a:focus-visible { outline-color: var(--hm-bg); }
+.yg-body .hm-quotes-cal-nav { display: flex; justify-content: space-between; gap: .75rem; margin: 0 0 1rem; }
+.yg-body .hm-quotes-cal-nav a { display: inline-flex; align-items: center; min-block-size: 44px; padding: .5rem 1.1rem; border: 1px solid var(--hm-text); border-radius: var(--hm-radius-sm); color: var(--hm-text); font: 600 .9rem/1.2 var(--hm-font); text-decoration: none; }
+@media (max-width: 30rem) {
+  .yg-body .hm-quotes-cal td { min-block-size: 3.6rem; padding: .25rem .2rem; font-size: .78rem; }
+  .yg-body .hm-quotes-cal th { font-size: .62rem; letter-spacing: .02em; }
+  .yg-body .hm-quotes-cal small { font-size: .56rem; letter-spacing: 0; }
+}
+@media (forced-colors: active) {
+  .yg-body .hm-quotes-cal-held { forced-color-adjust: none; border: 2px dashed CanvasText; background-image: repeating-linear-gradient(45deg, transparent 0 6px, CanvasText 6px 7px); }
+  .yg-body .hm-quotes-cal-booked { forced-color-adjust: none; border: 2px solid CanvasText; background-color: CanvasText; color: Canvas; }
+  .yg-body .hm-quotes-cal-booked a { color: Canvas; }
+}
+
+/* price grid */
+.yg-body .hm-quotes-pricegrid { overflow-x: auto; }
+.yg-body .hm-quotes-pricegrid h2 { margin: 2rem 0 .75rem; font-size: var(--yg-s3); }
+.yg-body .hm-quotes-pricegrid h2:first-of-type { margin-top: 0; }
+.yg-body .hm-quotes-pricegrid table { inline-size: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.yg-body .hm-quotes-pricegrid :is(th, td) { padding: .7rem .8rem; border: 1px solid var(--yg-line); text-align: end; }
+.yg-body .hm-quotes-pricegrid :is(thead th, tbody th) { text-align: start; }
+.yg-body .hm-quotes-pricegrid thead th { font: 600 .72rem/1.3 var(--hm-font); letter-spacing: .12em; text-transform: uppercase; color: var(--yg-muted); }
+.yg-body .hm-quotes-pricegrid tbody th { font-weight: 600; }
+
+/* proposal */
+.yg-body .hm-quotes-quote h2 { margin: 0 0 .5rem; font-size: var(--yg-s2); }
+.yg-body .hm-quotes-hold-banner { margin: 1rem 0; padding: 1rem 1.25rem; border: 2px solid var(--hm-text); border-radius: var(--hm-radius-md); background: var(--yg-surface); }
+.yg-body .hm-quotes-hold-banner::before { content: "⏱ "; }
+.yg-body .hm-quotes-notice { margin: 1rem 0; padding: .8rem 1rem; border-inline-start: 4px solid var(--hm-text); background: var(--yg-surface); }
+.yg-body .hm-quotes-receipt { padding: 1rem 1.25rem; background: var(--yg-card); border: 1px solid var(--yg-line); border-radius: var(--hm-radius-md); }
+.yg-body .hm-quotes-head { margin-top: 1.5rem; padding-bottom: .6rem; border-bottom: 2px solid var(--hm-text); }
+.yg-body .hm-quotes-lines { inline-size: 100%; border-collapse: collapse; }
+.yg-body .hm-quotes-lines td { padding: .8rem 0; border-bottom: 1px solid var(--yg-line); }
+.yg-body .hm-quotes-lines .hm-quotes-amount { text-align: end; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.yg-body .hm-quotes-lines .hm-quotes-total td { border-bottom: 0; border-top: 2px solid var(--hm-text); font: 500 var(--yg-s3)/1.2 var(--hm-font-heading); }
+.yg-body .hm-quotes-quote :is(input[type="text"], select) { border-color: var(--yg-control); background: var(--hm-bg); color: var(--hm-text); }
+.yg-body .hm-quotes-quote button:not(.hm-quotes-primary) { border-color: var(--hm-text); color: var(--hm-text); }
+.yg-body .hm-quotes-quote a { color: var(--hm-text); text-decoration-color: var(--hm-primary); text-underline-offset: .2em; }
+.yg-body .hm-quotes-quote a.hm-quotes-primary { color: var(--hm-bg); }
