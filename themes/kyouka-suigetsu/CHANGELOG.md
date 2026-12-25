@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1
+
+Calendar event pages keep the event details and the ticket form in the page column, at every width. On the agenda the day and track links look like the theme's switches (only the current one is filled, tracks keep their colour dot), and the agenda sits right under its intro instead of a large gap.
+
 ## 0.2.0
 
 Conference pages for the `conference` site type, without changing how other sites look: session pages (with the video and slides), a session list by day, speaker pages and a speaker photo wall, sponsor pages and a sponsor wall by tier, styles for the agenda grid and the event-calendar and event-tickets widgets, and a header slot for the my-agenda count. The `logo_wall` section gains an optional group order.
