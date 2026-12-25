@@ -1,4 +1,6 @@
 /* shell: header, primary nav, mobile menu, footer */
+:root { --mu-header-h: 73px; } /* 72px bar + 1px border */
+html { scroll-padding-top: calc(var(--mu-header-h, 73px) + 1rem); }
 .mu-wrap { width: min(100% - 2 * var(--mu-gutter), var(--mu-max)); margin-inline: auto; }
 
 .mu-body .mu-header { position: sticky; top: 0; z-index: 20; background: var(--mu-paper); border-bottom: 1px solid var(--mu-line); }
@@ -39,6 +41,7 @@ a.mu-menu__link[aria-current] { color: var(--mu-primary-text); }
 .mu-body .mu-menu__cta { margin-top: var(--mu-space-3); inline-size: 100%; justify-content: space-between; }
 
 @media (max-width: 56rem) {
+  :root { --mu-header-h: 65px; }
   .mu-header__inner { min-height: 64px; gap: 1rem; }
   .mu-nav, .mu-body .mu-header__cta { display: none; }
   .mu-menu { display: block; }
