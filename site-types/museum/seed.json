@@ -1145,8 +1145,548 @@
       }
     }
   ],
-  "pages": [],
-  "posts": [],
+  "pages": [
+    {
+      "home": true,
+      "name": "Home",
+      "sections": [
+        {
+          "id": "hero",
+          "type": "hero",
+          "content": {
+            "eyebrow": "Open today 10:00 to 17:00 · Last entry 16:30 · Closed Mondays",
+            "headline": "Saltmarsh Museum & Gallery",
+            "subheadline": "<p>Paintings, maps, ship models and photographs from the estuary and its harbour.</p>",
+            "primaryCta": "Book tickets",
+            "ctaUrl": "/tickets",
+            "secondaryCta": "Plan your visit",
+            "secondaryCtaUrl": "/visit",
+            "layout": "split",
+            "heroImage": "{{media:home-estuary.png}}",
+            "imageAlt": "A wide estuary at low tide with a harbour wall"
+          }
+        },
+        {
+          "id": "exhibitions",
+          "type": "entry_list",
+          "content": {
+            "heading": "Exhibitions",
+            "schema": "exhibition",
+            "order": "newest",
+            "limit": 3,
+            "display": "cards",
+            "showImage": true,
+            "showExcerpt": true,
+            "moreLabel": "All exhibitions",
+            "moreUrl": "/exhibitions",
+            "emptyText": "No exhibitions yet."
+          }
+        },
+        {
+          "id": "collection",
+          "type": "entry_list",
+          "content": {
+            "heading": "From the collection",
+            "schema": "object",
+            "order": "newest",
+            "limit": 3,
+            "display": "cards",
+            "showImage": true,
+            "showExcerpt": true,
+            "moreLabel": "Explore the collection",
+            "moreUrl": "/collection",
+            "emptyText": "No objects yet."
+          }
+        },
+        {
+          "id": "appeal",
+          "type": "cta",
+          "content": {
+            "headline": "Bring the harbour painting home",
+            "subheadline": "<p>We are raising £30,000 to buy back a lost harbour painting.</p>",
+            "buttonText": "Give to the appeal",
+            "buttonUrl": "/support/appeals/bring-the-harbour-painting-home",
+            "backgroundStyle": "tinted"
+          }
+        },
+        {
+          "id": "shop",
+          "type": "entry_list",
+          "content": {
+            "heading": "Shop",
+            "schema": "product",
+            "order": "newest",
+            "limit": 4,
+            "display": "cards",
+            "showImage": true,
+            "showExcerpt": true,
+            "moreLabel": "Visit the shop",
+            "moreUrl": "/shop",
+            "emptyText": "No products yet."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "visit",
+      "name": "Visit",
+      "description": "Opening hours, prices and how to get here.",
+      "sections": [
+        {
+          "id": "content-1",
+          "type": "content",
+          "content": {
+            "headline": "Visit",
+            "body": "<p>Open Tuesday to Sunday 10:00 to 17:00. Last entry 16:30. Closed Mondays.</p><p>Adult £8 · Concession £6 · Under 18, carers Free · Members Free.</p><p>The museum is step-free, with a lift to the galleries, a quiet room and seating throughout. Details are on the <a href=\"/access\">access page</a>.</p><p><a href=\"/tickets\">Book tickets</a></p>"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "whats-on",
+      "name": "What's on",
+      "description": "Talks, workshops and family days.",
+      "sections": [
+        {
+          "id": "content-1",
+          "type": "content",
+          "content": {
+            "headline": "What's on",
+            "body": "<p>Talks, workshops and family days at the museum. Add the Event calendar list or calendar widget here.</p>"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "learning",
+      "name": "Learning",
+      "description": "School and group visits.",
+      "sections": [
+        {
+          "id": "content-1",
+          "type": "content",
+          "content": {
+            "headline": "Learning",
+            "body": "<p>We welcome schools and groups with hands-on sessions about the estuary, boats and the people who worked on the quay.</p><p>Tell us about your group and we will be in touch.</p><p>[form slug=\"group-visit\"]</p>"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "support",
+      "name": "Support us",
+      "description": "Ways to support the museum.",
+      "sections": [
+        {
+          "id": "content-1",
+          "type": "content",
+          "content": {
+            "headline": "Support us",
+            "body": "<p>The museum is a charity. Members, donors, volunteers and shoppers keep the galleries open.</p><ul><li><a href=\"/subscribe\">Become a member</a></li><li><a href=\"/donate\">Make a donation</a></li><li><a href=\"/support/appeals\">Current appeals</a></li><li><a href=\"/volunteer\">Volunteer</a></li></ul>"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "subscribe",
+      "name": "Membership",
+      "description": "Join for free entry and previews.",
+      "sections": [
+        {
+          "id": "content-1",
+          "type": "content",
+          "content": {
+            "headline": "Membership",
+            "body": "<p>Members get free entry all year, previews of every show and a discount in the shop.</p>"
+          }
+        },
+        {
+          "id": "pricing",
+          "type": "members_pricing",
+          "content": {
+            "payments_ready": true,
+            "email_needed": false,
+            "from": "/",
+            "annual_only": true,
+            "show_free": false,
+            "tiers": [
+              {
+                "slug": "individual",
+                "name": "Individual",
+                "monthly": "Yearly",
+                "annual": "£40 a year",
+                "invoice": false,
+                "benefits": [
+                  "Free entry to every show",
+                  "Previews",
+                  "10% off in the shop"
+                ],
+                "per_year": "£40 per year"
+              },
+              {
+                "slug": "joint",
+                "name": "Joint",
+                "monthly": "Yearly",
+                "annual": "£65 a year",
+                "invoice": false,
+                "benefits": [
+                  "For two adults at one address",
+                  "Children included",
+                  "All Individual benefits"
+                ],
+                "per_year": "£65 per year"
+              },
+              {
+                "slug": "supporter",
+                "name": "Supporter",
+                "monthly": "Yearly",
+                "annual": "£150 a year",
+                "invoice": false,
+                "benefits": [
+                  "All of Joint",
+                  "Your name in our annual review"
+                ],
+                "per_year": "£150 per year"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "signin",
+      "name": "Sign in",
+      "description": "Sign in to your membership.",
+      "sections": [
+        {
+          "id": "content-1",
+          "type": "content",
+          "content": {
+            "headline": "Sign in",
+            "body": "<p>Sign in to see your membership.</p>"
+          }
+        },
+        {
+          "id": "signin",
+          "type": "members_signin",
+          "content": {}
+        }
+      ]
+    },
+    {
+      "slug": "welcome",
+      "name": "Welcome",
+      "description": "Welcome, new member.",
+      "sections": [
+        {
+          "id": "content-1",
+          "type": "content",
+          "content": {
+            "headline": "Welcome",
+            "body": "<p>Thank you for joining. Your membership card is in your account.</p>"
+          }
+        },
+        {
+          "id": "welcome",
+          "type": "members_welcome",
+          "content": {}
+        }
+      ]
+    },
+    {
+      "slug": "account",
+      "name": "Your account",
+      "description": "Your membership and orders.",
+      "sections": [
+        {
+          "id": "account",
+          "type": "members_account",
+          "content": {
+            "anchor": "cart"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "cart",
+      "name": "Cart",
+      "description": "Your shopping cart.",
+      "sections": [
+        {
+          "id": "content-1",
+          "type": "content",
+          "content": {
+            "headline": "Cart",
+            "body": "<p>Online ordering is not available here until the Cart plugin is installed.</p>",
+            "anchor": "cart"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "checkout",
+      "name": "Checkout",
+      "description": "Pay for your order.",
+      "sections": [
+        {
+          "id": "content-1",
+          "type": "content",
+          "content": {
+            "headline": "Checkout",
+            "body": "<p>Online ordering is not available here until the Cart plugin is installed.</p>",
+            "anchor": "cart"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "order",
+      "name": "Your order",
+      "description": "Your order confirmation.",
+      "sections": [
+        {
+          "id": "content-1",
+          "type": "content",
+          "content": {
+            "headline": "Your order",
+            "body": "<p>Online ordering is not available here until the Cart plugin is installed.</p>",
+            "anchor": "cart"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "orders",
+      "name": "Your orders",
+      "description": "Past orders.",
+      "sections": [
+        {
+          "id": "content-1",
+          "type": "content",
+          "content": {
+            "headline": "Your orders",
+            "body": "<p>Online ordering is not available here until the Cart plugin is installed.</p>",
+            "anchor": "cart"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "gift-card",
+      "name": "Gift cards",
+      "description": "Buy a gift card.",
+      "sections": [
+        {
+          "id": "content-1",
+          "type": "content",
+          "content": {
+            "headline": "Gift cards",
+            "body": "<p>Online ordering is not available here until the Cart plugin is installed.</p>",
+            "anchor": "cart"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "unsubscribe",
+      "name": "Unsubscribe",
+      "description": "Stop email from the shop.",
+      "sections": [
+        {
+          "id": "content-1",
+          "type": "content",
+          "content": {
+            "headline": "Unsubscribe",
+            "body": "<p>Online ordering is not available here until the Cart plugin is installed.</p>",
+            "anchor": "cart"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "alert",
+      "name": "Stock alert",
+      "description": "Back in stock alerts.",
+      "sections": [
+        {
+          "id": "content-1",
+          "type": "content",
+          "content": {
+            "headline": "Stock alert",
+            "body": "<p>Online ordering is not available here until the Cart plugin is installed.</p>",
+            "anchor": "cart"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "access",
+      "name": "Access",
+      "description": "Access information for visitors.",
+      "sections": [
+        {
+          "id": "content-1",
+          "type": "content",
+          "content": {
+            "headline": "Access",
+            "body": "<p>The museum has step-free entry by the garden gate, a lift to every gallery, accessible toilets and a quiet room. Assistance dogs are welcome.</p><p>Large-print guides and a sensory map are at the front desk.</p>"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "hire",
+      "name": "Venue hire",
+      "description": "Hire the galleries for an event.",
+      "sections": [
+        {
+          "id": "content-1",
+          "type": "content",
+          "content": {
+            "headline": "Venue hire",
+            "body": "<p>The Harbour Gallery and the garden room can be hired for talks, parties and meetings.</p><p>[form slug=\"venue-hire\"]</p>"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "volunteer",
+      "name": "Volunteer",
+      "description": "Join our volunteers.",
+      "sections": [
+        {
+          "id": "content-1",
+          "type": "content",
+          "content": {
+            "headline": "Volunteer",
+            "body": "<p>Volunteers welcome visitors, help in the archive and run family days.</p><p>[form slug=\"volunteer\"]</p>"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "about",
+      "name": "About",
+      "description": "About the museum.",
+      "sections": [
+        {
+          "id": "content-1",
+          "type": "content",
+          "content": {
+            "headline": "About",
+            "body": "<p>Saltmarsh Museum & Gallery is a small museum on the old quay. It looks after about 1,200 objects about the estuary, the harbour and the people who lived beside them.</p>"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "contact",
+      "name": "Contact",
+      "description": "How to reach us.",
+      "sections": [
+        {
+          "id": "content-1",
+          "type": "content",
+          "content": {
+            "headline": "Contact",
+            "body": "<p>Saltmarsh Museum & Gallery, 1 Quay Street, Saltmarsh SM1 1AA.</p><p>Telephone 01632 960123. Email hello@example.com.</p>"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "faq",
+      "name": "FAQ",
+      "description": "Common questions.",
+      "sections": [
+        {
+          "id": "content-1",
+          "type": "content",
+          "content": {
+            "headline": "FAQ",
+            "body": "<p><strong>Do I need to book?</strong> Walk-ins are welcome when there is room; booking guarantees your time.</p><p><strong>Can I take photographs?</strong> Yes, without flash, unless a sign says otherwise.</p>"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "terms",
+      "name": "Terms",
+      "description": "Terms of use and sale.",
+      "sections": [
+        {
+          "id": "content-1",
+          "type": "content",
+          "content": {
+            "headline": "Terms",
+            "body": "<p><strong>Edit before publishing.</strong> This is starter text, not legal advice. Replace it with your own.</p><p>Terms of use and sale go here.</p>"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "privacy",
+      "name": "Privacy",
+      "description": "How we use your data.",
+      "sections": [
+        {
+          "id": "content-1",
+          "type": "content",
+          "content": {
+            "headline": "Privacy",
+            "body": "<p><strong>Edit before publishing.</strong> This is starter text, not legal advice. Replace it with your own.</p><p>Your privacy policy goes here.</p>"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "accessibility-statement",
+      "name": "Accessibility statement",
+      "description": "How accessible this site is.",
+      "sections": [
+        {
+          "id": "content-1",
+          "type": "content",
+          "content": {
+            "headline": "Accessibility statement",
+            "body": "<p><strong>Edit before publishing.</strong> This is starter text, not legal advice. Replace it with your own.</p><p>Describe how accessible the museum website is and how to report a problem.</p>"
+          }
+        }
+      ]
+    }
+  ],
+  "posts": [
+    {
+      "name": "Conserving the brig model",
+      "slug": "conserving-the-brig-model",
+      "category": "Stories",
+      "category_slug": "stories",
+      "days_ago": 5,
+      "excerpt": "A conservator spent six weeks rigging the Margaret Ann again.",
+      "featured_image": "{{media:story-brig-model.png}}",
+      "content": "<p>The Margaret Ann model arrived in the workshop with slack rigging and a century of dust. Over six weeks our conservator cleaned it, tightened every line and re-set the sails.</p><p>It is back in the Harbour Gallery.</p>"
+    },
+    {
+      "name": "A volunteer's year with the quay photographs",
+      "slug": "a-volunteers-year-with-the-quay-photographs",
+      "category": "Stories",
+      "category_slug": "stories",
+      "days_ago": 20,
+      "excerpt": "Twelve months of cataloguing glass plates.",
+      "featured_image": "{{media:story-quay-photographs.png}}",
+      "content": "<p>Each Thursday our volunteer Sam sorts and cleans glass plates from the Fennick collection. This year she catalogued 140 and found the quay in 1902 under a layer of dust.</p>"
+    },
+    {
+      "name": "Hanging Tide Lines",
+      "slug": "hanging-tide-lines",
+      "category": "Stories",
+      "category_slug": "stories",
+      "days_ago": 45,
+      "excerpt": "How a show of estuary paintings goes on the wall.",
+      "featured_image": "{{media:story-hanging-tide-lines.png}}",
+      "content": "<p>Hanging a painting is slower than it looks. We lay the room out on the floor first, then move each frame until the horizons line up from the doorway.</p>"
+    }
+  ],
   "entries": {
     "maker": [
       {
@@ -1724,9 +2264,310 @@
           }
         }
       }
+    ],
+    "museum-page": [
+      {
+        "name": "Donate",
+        "slug": "donate",
+        "description": "Give once or monthly to the museum.",
+        "sections": [
+          {
+            "id": "content-1",
+            "type": "content",
+            "content": {
+              "anchor": "donations"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Thank you",
+        "slug": "thanks",
+        "description": "Thank you for your gift.",
+        "sections": [
+          {
+            "id": "content-1",
+            "type": "content",
+            "content": {
+              "anchor": "donations"
+            }
+          }
+        ],
+        "parent": "donate"
+      },
+      {
+        "name": "Manage your gift",
+        "slug": "manage",
+        "description": "Change or cancel a regular gift.",
+        "sections": [
+          {
+            "id": "content-1",
+            "type": "content",
+            "content": {
+              "anchor": "donations"
+            }
+          }
+        ],
+        "parent": "donate"
+      }
     ]
   },
-  "menus": {},
+  "menus": {
+    "header": [
+      {
+        "label": "Visit",
+        "page": "visit"
+      },
+      {
+        "label": "Exhibitions",
+        "archive": "exhibition"
+      },
+      {
+        "label": "What's on",
+        "page": "whats-on"
+      },
+      {
+        "label": "Collection",
+        "archive": "object"
+      },
+      {
+        "label": "Shop",
+        "url": "/shop"
+      },
+      {
+        "label": "Membership",
+        "page": "subscribe"
+      },
+      {
+        "label": "Book tickets",
+        "url": "/tickets"
+      }
+    ],
+    "footer": [
+      {
+        "label": "Support us",
+        "page": "support"
+      },
+      {
+        "label": "Donate",
+        "url": "/donate"
+      },
+      {
+        "label": "Learning",
+        "page": "learning"
+      },
+      {
+        "label": "Venue hire",
+        "page": "hire"
+      },
+      {
+        "label": "Volunteer",
+        "page": "volunteer"
+      },
+      {
+        "label": "Access",
+        "page": "access"
+      },
+      {
+        "label": "About",
+        "page": "about"
+      },
+      {
+        "label": "Contact",
+        "page": "contact"
+      },
+      {
+        "label": "FAQ",
+        "page": "faq"
+      },
+      {
+        "label": "Terms",
+        "page": "terms"
+      },
+      {
+        "label": "Privacy",
+        "page": "privacy"
+      },
+      {
+        "label": "Accessibility statement",
+        "page": "accessibility-statement"
+      }
+    ]
+  },
   "screenshot": "/",
-  "shots": []
+  "shots": [
+    {
+      "name": "home",
+      "path": "/"
+    },
+    {
+      "name": "visit",
+      "path": "/visit"
+    },
+    {
+      "name": "tickets",
+      "path": "/tickets"
+    },
+    {
+      "name": "whats-on",
+      "path": "/whats-on"
+    },
+    {
+      "name": "learning",
+      "path": "/learning"
+    },
+    {
+      "name": "support",
+      "path": "/support"
+    },
+    {
+      "name": "subscribe",
+      "path": "/subscribe"
+    },
+    {
+      "name": "signin",
+      "path": "/signin"
+    },
+    {
+      "name": "welcome",
+      "path": "/welcome"
+    },
+    {
+      "name": "account",
+      "path": "/account"
+    },
+    {
+      "name": "cart",
+      "path": "/cart"
+    },
+    {
+      "name": "checkout",
+      "path": "/checkout"
+    },
+    {
+      "name": "order",
+      "path": "/order"
+    },
+    {
+      "name": "orders",
+      "path": "/orders"
+    },
+    {
+      "name": "gift-card",
+      "path": "/gift-card"
+    },
+    {
+      "name": "unsubscribe",
+      "path": "/unsubscribe"
+    },
+    {
+      "name": "alert",
+      "path": "/alert"
+    },
+    {
+      "name": "access",
+      "path": "/access"
+    },
+    {
+      "name": "hire",
+      "path": "/hire"
+    },
+    {
+      "name": "volunteer",
+      "path": "/volunteer"
+    },
+    {
+      "name": "about",
+      "path": "/about"
+    },
+    {
+      "name": "contact",
+      "path": "/contact"
+    },
+    {
+      "name": "faq",
+      "path": "/faq"
+    },
+    {
+      "name": "terms",
+      "path": "/terms"
+    },
+    {
+      "name": "privacy",
+      "path": "/privacy"
+    },
+    {
+      "name": "accessibility-statement",
+      "path": "/accessibility-statement"
+    },
+    {
+      "name": "donate",
+      "path": "/donate"
+    },
+    {
+      "name": "thanks",
+      "path": "/donate/thanks"
+    },
+    {
+      "name": "manage",
+      "path": "/donate/manage"
+    },
+    {
+      "name": "exhibitions",
+      "path": "/exhibitions"
+    },
+    {
+      "name": "collection",
+      "path": "/collection"
+    },
+    {
+      "name": "makers",
+      "path": "/collection/makers"
+    },
+    {
+      "name": "shop",
+      "path": "/shop"
+    },
+    {
+      "name": "appeals",
+      "path": "/support/appeals"
+    },
+    {
+      "name": "exhibition",
+      "path": "/exhibitions/tide-lines"
+    },
+    {
+      "name": "object",
+      "path": "/collection/low-water-at-ferry-point"
+    },
+    {
+      "name": "object-sensitive",
+      "path": "/collection/burial-urn"
+    },
+    {
+      "name": "maker",
+      "path": "/collection/makers/edith-marlowe"
+    },
+    {
+      "name": "appeal",
+      "path": "/support/appeals/bring-the-harbour-painting-home"
+    },
+    {
+      "name": "product",
+      "path": "/products/print-low-water-a3"
+    },
+    {
+      "name": "blog",
+      "path": "/blog"
+    },
+    {
+      "name": "post",
+      "path": "/blog/conserving-the-brig-model"
+    },
+    {
+      "name": "not-found",
+      "path": "/no-such-page",
+      "status": 404
+    }
+  ]
 }
