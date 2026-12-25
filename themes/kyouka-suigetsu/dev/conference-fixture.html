@@ -1,0 +1,59 @@
+<!-- Dev only, never packaged. agenda_* markup is an invented shape following the agenda contract (section agenda_grid, partials session_meta / speaker_sessions, a my-agenda count link); re-copy from the plugin once it prints public output. Widget markup follows the first-party event-calendar and event-tickets widget.html files; content invented. shoot-conference.mjs swaps one template into a seed page. -->
+<template id="agenda-grid">
+<section class="hm-section hm-section--agenda_grid">
+<h2>Agenda</h2>
+<nav aria-label="Days"><a href="/agenda?day=2030-06-03" aria-current="page">Thu 3 June</a> <a href="/agenda?day=2030-06-04">Fri 4 June</a></nav>
+<nav aria-label="Tracks"><a href="/agenda?track=design">Design</a> <a href="/agenda?track=engineering">Engineering</a> <a href="/agenda?track=community">Community</a></nav>
+<table>
+<caption>Thursday 3 June, sessions by room</caption>
+<thead><tr><th scope="col">Time</th><th scope="col">Room 1</th><th scope="col">Room 2</th></tr></thead>
+<tbody>
+<tr><th scope="row">09:30</th><td colspan="2">Doors and coffee</td></tr>
+<tr><th scope="row">10:30</th>
+<td><a href="/sessions/hands-on-accessibility-testing">Hands-on accessibility testing</a><br>Talk · Cleo Varnham
+<form method="post" action="/p/agenda/mine"><input type="hidden" name="id" value="1"><input type="hidden" name="action" value="add"><input type="hidden" name="back" value="/agenda"><button type="submit" aria-pressed="false" aria-label="Star: Hands-on accessibility testing">☆</button></form></td>
+<td><a href="/sessions/design-tokens-in-practice">Design tokens in practice</a><br>Workshop · Ada Example
+<form method="post" action="/p/agenda/mine"><input type="hidden" name="id" value="2"><input type="hidden" name="action" value="add"><input type="hidden" name="back" value="/agenda"><button type="submit" aria-pressed="true" aria-label="Star: Design tokens in practice">★</button></form></td></tr>
+<tr><th scope="row">12:30</th><td colspan="2">Lunch</td></tr>
+</tbody>
+</table>
+</section>
+</template>
+
+<template id="agenda-mine">
+<section class="hm-section hm-section--agenda_grid">
+<h2>My agenda</h2>
+<p>mode mine: 2 sessions starred.</p>
+<p>Clash: two starred sessions start at 10:30.</p>
+<table>
+<caption>Your starred sessions</caption>
+<thead><tr><th scope="col">Time</th><th scope="col">Session</th><th scope="col">Room</th></tr></thead>
+<tbody>
+<tr><th scope="row">10:30</th><td><a href="/sessions/hands-on-accessibility-testing">Hands-on accessibility testing</a><br>Talk · Cleo Varnham
+<form method="post" action="/p/agenda/mine"><input type="hidden" name="id" value="1"><input type="hidden" name="action" value="remove"><input type="hidden" name="back" value="/my-agenda"><button type="submit" aria-pressed="true" aria-label="Star: Hands-on accessibility testing">★</button></form></td><td>Room 1</td></tr>
+<tr><th scope="row">10:30</th><td><a href="/sessions/design-tokens-in-practice">Design tokens in practice</a><br>Workshop · Ada Example
+<form method="post" action="/p/agenda/mine"><input type="hidden" name="id" value="2"><input type="hidden" name="action" value="remove"><input type="hidden" name="back" value="/my-agenda"><button type="submit" aria-pressed="true" aria-label="Star: Design tokens in practice">★</button></form></td><td>Room 2</td></tr>
+</tbody>
+</table>
+</section>
+</template>
+
+<template id="session-meta">
+<div class="agenda-session-meta">Thu 3 June, 10:30-11:00 · Room 2 · Design systems · <a href="/speakers/ada-example">Ada Example</a> <form method="post" action="/p/agenda/mine"><input type="hidden" name="id" value="1"><input type="hidden" name="action" value="add"><input type="hidden" name="back" value="/sessions/x"><button type="submit" aria-pressed="false">☆ Star</button></form> <a href="/p/agenda/session/x.ics">Add to calendar</a></div>
+</template>
+
+<template id="speaker-sessions">
+<section><h2>Sessions</h2><ul><li><a href="/sessions/hands-on-accessibility-testing">Hands-on accessibility testing</a>, Thu 10:30, Room 2</li></ul></section>
+</template>
+
+<template id="star-count">
+<a href="/my-agenda" data-agenda-count aria-label="My agenda, 3 sessions">Agenda ★ <span>3</span></a>
+</template>
+
+<template id="venue-card">
+<div class="hm-event-calendar_venue-card" data-venue="harbour-hall" data-api="/p/event-calendar/api/events"><h3 class="name">Harbour Hall</h3><p class="address">1 Example Quay, Example City</p><p class="next"><span class="when">Next: Thu 3 June, 09:30</span></p></div>
+</template>
+
+<template id="tickets">
+<div class="hm-event-tickets_tickets" data-heading="Tickets" data-api="/p/event-tickets/rsvp" data-token-api="/p/event-tickets/token"><div class="types"><div class="hm-event-tickets_ticket-type" data-type="early" data-event="1" data-sold-out="" data-waitlist=""><span class="name">Early bird</span> <span class="price">120 EUR</span> <span class="left">14 left</span></div><div class="hm-event-tickets_ticket-type" data-type="regular" data-event="1" data-sold-out="" data-waitlist=""><span class="name">Regular</span> <span class="price">180 EUR</span> <span class="left">Sold out</span></div></div><p class="note">Turn on JavaScript to reserve tickets.</p></div>
+</template>

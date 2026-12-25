@@ -1,0 +1,16 @@
+{{define "content"}}{{$a := .Attrs}}{{$title := .Page.Name}}{{with .Entity}}{{$title = .Title}}{{end}}{{$kind := trim (printf "%v" $a.kind)}}{{$brk := eq $kind "break"}}{{$fmt := trim (printf "%v" $a.format)}}{{if eq $fmt "<nil>"}}{{$fmt = ""}}{{end}}{{$lvl := trim (printf "%v" $a.level)}}{{if eq $lvl "<nil>"}}{{$lvl = ""}}{{end}}{{$video := trim (printf "%v" $a.video_url)}}{{if eq $video "<nil>"}}{{$video = ""}}{{end}}{{$slides := trim (printf "%v" $a.slides_url)}}{{if eq $slides "<nil>"}}{{$slides = ""}}{{end}}{{$abs := ""}}{{with $a.abstract}}{{$abs = printf "%v" (sanitisedHTML (printf "%v" .))}}{{end}}
+<article class="hm-container ks-conf-session{{if $brk}} ks-conf-session--break{{end}}">
+<header class="ks-conf-session__head">
+{{if $brk}}<p class="ks-eyebrow">Break</p>
+{{else if $fmt}}<p class="ks-eyebrow">{{$fmt}}</p>
+{{end}}<h1>{{$title}}</h1>
+{{with $lvl}}<p class="ks-conf-session__level">Level: {{.}}</p>
+{{end}}{{template "plugin/agenda/session_meta" (dict "entry" .EntityID)}}
+</header>
+{{if and $abs (not (isBlankHTML $abs)) (isBlankHTML .Body)}}<div class="ks-conf-session__abstract hm-prose">{{sanitisedHTML (printf "%v" $a.abstract)}}</div>
+{{end}}{{if $video}}{{$id := videoID $video}}{{$src := ""}}{{if $id}}{{if contains $video "vimeo"}}{{$src = printf "https://player.vimeo.com/video/%s" $id}}{{else}}{{$src = printf "https://www.youtube-nocookie.com/embed/%s" $id}}{{end}}{{end}}{{if and $src (embedAllowed $src)}}<div class="ks-conf-video"><iframe src="{{$src}}" title="Video: {{$title}}" loading="lazy" referrerpolicy="no-referrer" allowfullscreen></iframe></div>
+{{else}}<p class="ks-conf-session__link"><a href="{{safeHref $video}}" rel="noopener">Watch the video</a></p>
+{{end}}{{end}}{{if $slides}}<p class="ks-conf-session__link"><a href="{{safeHref $slides}}" rel="noopener">Slides</a></p>
+{{end}}<div class="ks-conf-session__body">{{template "page-body" .}}</div>
+<p class="ks-conf-back"><a href="/agenda">Back to the agenda</a></p>
+</article>{{end}}

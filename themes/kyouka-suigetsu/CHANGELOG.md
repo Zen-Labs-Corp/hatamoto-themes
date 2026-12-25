@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.0
+
+Conference pages for the `conference` site type, without changing how other sites look: session pages (with the video and slides), a session list by day, speaker pages and a speaker photo wall, sponsor pages and a sponsor wall by tier, styles for the agenda grid and the event-calendar and event-tickets widgets, and a header slot for the my-agenda count. The `logo_wall` section gains an optional group order.
+
 ## 0.1.1
 
 The pricing compare table no longer widens the page on a phone: the screen-reader text inside its cells is now clipped by the sideways-scrolling table instead of sticking out past the page edge.

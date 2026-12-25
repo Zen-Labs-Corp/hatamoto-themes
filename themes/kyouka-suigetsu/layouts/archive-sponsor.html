@@ -1,0 +1,8 @@
+{{define "content"}}<section class="hm-container ks-listing">
+<header class="ks-listing__head">
+<h1>{{.Page.Name}}</h1>
+{{with .Page.Description}}<p class="ks-listing__lede">{{.}}</p>
+{{end}}</header>
+{{if .Items}}{{template "ks-logo-wall" (dict "Items" (sortBy .Items "order") "Group" "tier" "Order" "gold,silver,community" "Logo" "logo" "Heading" "" "H" 2 "GroupH" 2)}}
+{{else}}<p class="hm-empty">{{t . "nothing_here_yet"}}</p>{{end}}{{template "pagination" .}}
+</section>{{end}}

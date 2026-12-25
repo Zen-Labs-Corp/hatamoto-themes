@@ -1,0 +1,16 @@
+{{define "content"}}{{$a := .Attrs}}{{$title := .Page.Name}}{{with .Entity}}{{$title = .Title}}{{end}}{{$photo := imgsrc $a.photo}}{{if not $photo}}{{with .Entity}}{{$photo = imgsrc .Image}}{{end}}{{end}}{{$role := trim (printf "%v" $a.role)}}{{if eq $role "<nil>"}}{{$role = ""}}{{end}}{{$company := trim (printf "%v" $a.company)}}{{if eq $company "<nil>"}}{{$company = ""}}{{end}}{{$bio := trim (printf "%v" $a.bio)}}{{if eq $bio "<nil>"}}{{$bio = ""}}{{end}}{{$links := false}}{{if eq (printf "%T" $a.links) "[]interface {}"}}{{range $a.links}}{{if ne (trim (printf "%v" .)) ""}}{{$links = true}}{{end}}{{end}}{{end}}
+<article class="hm-container ks-conf-person">
+<header class="ks-conf-person__head">
+{{if $photo}}<img class="ks-conf-person__photo" src="{{$photo}}" alt="" loading="eager">
+{{end}}<div>
+<p class="ks-eyebrow">Speaker</p>
+<h1>{{$title}}</h1>
+{{if or $role $company}}<p class="ks-conf-person__role">{{$role}}{{if and $role $company}}, {{end}}{{$company}}</p>
+{{end}}</div>
+</header>
+{{if and $bio (isBlankHTML .Body)}}<div class="ks-conf-person__bio">{{range split $bio "\n"}}{{with trim .}}<p>{{.}}</p>{{end}}{{end}}</div>
+{{end}}{{if $links}}<ul class="ks-conf-links">{{range $a.links}}{{$l := trim (printf "%v" .)}}{{if $l}}<li><a href="{{safeHref $l}}" rel="me noopener">{{trimPrefix (trimPrefix $l "https://") "http://"}}</a></li>{{end}}{{end}}</ul>
+{{end}}{{template "plugin/agenda/speaker_sessions" (dict "entry" .EntityID)}}
+<div class="ks-conf-person__body">{{template "page-body" .}}</div>
+<p class="ks-conf-back"><a href="/speakers">All speakers</a></p>
+</article>{{end}}

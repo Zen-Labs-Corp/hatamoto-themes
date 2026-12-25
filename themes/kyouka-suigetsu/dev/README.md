@@ -32,3 +32,92 @@ Development files, never packaged.
 
 - `EXPECT_OFFERS=<n>` overrides the Offer count computed from the pricing page;
   `CHROME=<path>` the browser.
+
+### Conference
+
+`shoot-conference.mjs` checks the conference pages and the plugin fixtures in
+`conference-fixture.html` (agenda grid, my-agenda, session meta, speaker sessions,
+star count, venue card, tickets). The agenda markup is an invented shape and the
+event widgets follow the first-party widget files; none of the plugins needs to be
+installed.
+
+- Serve the conference site type with this theme:
+
+  ```
+  DEV_SITE_SEED=site-types/conference/seed.json scripts/dev-site.sh conference themes/kyouka-suigetsu --serve
+  ```
+
+- Shoot every conference page and fixture, light and dark, 1440 and 390 wide
+  (console errors, other-origin requests, overflow at 390, one `h1`, text contrast,
+  focus indicators, the my-agenda accessible name):
+
+  ```
+  node themes/kyouka-suigetsu/dev/shoot-conference.mjs http://127.0.0.1:<port> build/shots/ks-conf-fx
+  ```
+
+- The same pages with JavaScript off (text present, no overflow):
+
+  ```
+  node themes/kyouka-suigetsu/dev/shoot-conference.mjs http://127.0.0.1:<port> build/shots/ks-conf-nojs --no-js
+  ```
+
+- A sponsor wall grouped by tier, and a session with a video link:
+
+  ```
+  jq '(.pages[] | select(.slug == "sponsors") | .sections) |= [.[0], {"id": "logo_wall-2", "type": "logo_wall", "content": {"heading": "Sponsors", "schema": "sponsor", "group_by": "tier", "group_order": "gold,silver,community"}}]
+      | (.entries.session[] | select(.slug == "hands-on-accessibility-testing") | .attributes.video_url) = "https://example.com/talk"' \
+    site-types/conference/seed.json > /tmp/ks-conf-wall.json
+  DEV_SITE_SEED=/tmp/ks-conf-wall.json scripts/dev-site.sh conference themes/kyouka-suigetsu --serve
+  ```
+
+  `/sponsors` lists gold, silver, community, then any other tier A-Z; the session
+  page shows a "Watch the video" link (an embed only for an allowed video host).
+
+- `shoot-conference.mjs` also fails when a session or speaker paragraph is printed
+  twice (abstract or bio next to the entity body), the entity body is indented,
+  `/sessions` shows fewer rows than the seed has sessions, repeats a day heading or
+  paginates, a heading level is skipped on a theme-owned page, and on any text
+  contrast or missing focus indicator in header, main and footer over every tab stop.
+  No axe run is part of it.
+- `group_order` matches trimmed, case-insensitive tiers (spaces inside a name stay)
+  and prints the stored tier name. With a `tier` schema that has no `enum`, set tiers
+  `Gold`, `Media Partner` and `Media Partner ` (trailing space) and
+  `"group_order": "gold, media partner ,silver"` on the sponsors `logo_wall`:
+
+  ```
+  curl -s http://127.0.0.1:<port>/sponsors | grep -o 'group-title">[^<]*'
+  ```
+
+  expect `Gold`, `Media Partner`, `silver`, `community` in that order, `Media Partner`
+  once (the trailing-space tier joins it) and no lower-cased key.
+- On a site without a `/sponsors` page entity the sponsors archive keeps the outline
+  h1, h2 (no h3 for the tier titles):
+
+  ```
+  curl -s http://127.0.0.1:<port>/sponsors | grep -o '<h[1-4][^>]*>' | sort | uniq -c
+  ```
+
+- Not covered: a session page without the agenda plugin shows no day, time or room.
+  The `session_meta` fallback cannot read attributes, and the layout cannot tell
+  whether the plugin partial printed anything, so printing them there would double
+  the text once the plugin is installed.
+- `/sessions` lists up to 100 sessions in one query (the most a query returns); a
+  longer programme needs a paginated list again.
+
+- A pricing section and `offer_currency` still print no `SoftwareApplication`
+  JSON-LD outside the saas pricing page:
+
+  ```
+  jq '(.pages[] | select(.slug == "tickets") | .sections) += [{"id": "pricing-9", "type": "pricing", "content": {"heading": "Passes", "variant": "cards", "tiers": [{"name": "Standard", "currency": "£", "price": 240, "features": [{"text": "Both days", "included": true}], "ctaText": "Buy", "ctaLink": "#"}]}}]
+      | .theme_settings = {"kyouka-suigetsu": {"offer_currency": "GBP"}}' \
+    site-types/conference/seed.json > /tmp/ks-conf-price.json
+  DEV_SITE_SEED=/tmp/ks-conf-price.json scripts/dev-site.sh conference themes/kyouka-suigetsu --serve
+  curl -s http://127.0.0.1:<port>/tickets http://127.0.0.1:<port>/ | grep -c SoftwareApplication
+  ```
+
+- The home page's speaker list, keynote list and sponsor lists are core `entry_list`
+  sections and keep the core look. A rule such as
+  `.hm-entry-list:has(a[href^="/speakers/"])` would restyle them per content type, but
+  Chrome then repaints every `<select>` placeholder on other sites by a few
+  anti-aliased pixels, so the theme ships none. A schema class on `entry_list` in the
+  core would give a safe hook.

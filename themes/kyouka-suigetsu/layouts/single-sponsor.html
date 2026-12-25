@@ -1,0 +1,12 @@
+{{define "content"}}{{$a := .Attrs}}{{$title := .Page.Name}}{{with .Entity}}{{$title = .Title}}{{end}}{{$logo := imgsrc $a.logo}}{{if not $logo}}{{with .Entity}}{{$logo = imgsrc .Image}}{{end}}{{end}}{{$tier := trim (printf "%v" $a.tier)}}{{if eq $tier "<nil>"}}{{$tier = ""}}{{end}}{{$blurb := trim (printf "%v" $a.blurb)}}{{if eq $blurb "<nil>"}}{{$blurb = ""}}{{end}}{{$url := trim (printf "%v" $a.url)}}{{if eq $url "<nil>"}}{{$url = ""}}{{end}}
+<article class="hm-container ks-conf-sponsor">
+<header class="ks-conf-sponsor__head">
+{{if $logo}}<img class="ks-conf-sponsor__logo" src="{{$logo}}" alt="" loading="eager">
+{{end}}{{with $tier}}<p class="ks-eyebrow">{{.}} sponsor</p>
+{{end}}<h1>{{$title}}</h1>
+</header>
+{{with $blurb}}<p class="ks-conf-sponsor__blurb">{{.}}</p>
+{{end}}{{with $url}}<p><a class="hm-btn hm-btn--secondary" href="{{cta .}}" rel="noopener">Visit {{$title}}</a></p>
+{{end}}<div class="ks-conf-sponsor__body">{{template "page-body" .}}</div>
+<p class="ks-conf-back"><a href="/sponsors">All sponsors</a></p>
+</article>{{end}}

@@ -1,5 +1,5 @@
 {{define "section-logo_wall"}}{{$c := .Content}}{{with $c.schema}}{{$lim := 48}}{{if or (eq (printf "%T" $c.limit) "float64") (eq (printf "%T" $c.limit) "int")}}{{$lim = $c.limit}}{{end}}{{$r := query (dict "schema" (printf "%v" .) "order" (default "name" $c.order) "limit" $lim)}}{{if $r.Items}}
 <div class="hm-container ks-logo-wall-section">
   {{with $c.heading}}<h2 class="ks-logo-wall__heading" {{hmf "heading"}}>{{.}}</h2>{{end}}
-  {{template "ks-logo-wall" (dict "Items" $r.Items "Group" (default "" $c.group_by) "Logo" (default "logo" $c.logo_field) "Heading" "" "H" 2)}}
+  {{template "ks-logo-wall" (dict "Items" $r.Items "Group" (default "" $c.group_by) "Order" (default "" $c.group_order) "Logo" (default "logo" $c.logo_field) "Heading" "" "H" 2)}}
 </div>{{end}}{{end}}{{end}}
