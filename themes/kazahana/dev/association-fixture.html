@@ -1,0 +1,458 @@
+<!--
+Dev only, never packaged. Markup of the members plugin's association sections and of the
+event calendar and event tickets widgets, to check the theme's styles without those plugins
+installed. Sample data is invented (Allied Timber Guild, example domains only).
+
+  r-directory, r-directory-empty, r-directory-locked   members_directory
+  r-profile, r-profile-hidden, r-profile-not-listed    members_profile
+  r-dues, r-dues-error                                 members_pricing with the invoice form
+  r-account, r-account-lapsed                          members_account with the directory listing form
+  r-event-card, r-event-details, r-tickets             event card, event details block (three
+                                                       ticket states), tickets widget
+
+Each r-* is the plugin's own output including its inline <style> blocks, wrapped in core's
+<section class="hm-section hm-section--TYPE"> (the widgets are not wrapped). Every <template>
+opens and closes on its own line: the shoot script reads them with a regex.
+Do not edit the rendered markup by hand; regenerate it from the plugins' templates.
+-->
+<template id="r-directory">
+<section class="hm-section hm-section--members_directory"><div class="hm-mb hm-dir">
+<style>
+.hm-dir{max-width:56rem;margin:0 auto;padding:2rem 1rem;line-height:1.5}
+.hm-dir h2{margin:0 0 .5rem}
+.hm-dir form{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:1rem 0}
+.hm-dir input,.hm-dir select{padding:.45rem .6rem;border:1px solid currentColor;border-radius:.4rem;background:transparent;color:inherit;font:inherit}
+.hm-dir button{display:inline-block;padding:.45rem 1rem;border:1px solid currentColor;border-radius:.4rem;background:transparent;color:inherit;font:inherit;cursor:pointer}
+.hm-dir ul{list-style:none;margin:0;padding:0}
+.hm-dir .hm-dir-letters{display:flex;flex-wrap:wrap;gap:.35rem;margin:0 0 1rem}
+.hm-dir .hm-dir-letters a,.hm-dir .hm-dir-pages a,.hm-dir .hm-dir-pages span{padding:.15rem .45rem;border:1px solid currentColor;border-radius:.3rem;text-decoration:none;color:inherit}
+.hm-dir [aria-current]{font-weight:700}
+.hm-dir .hm-dir-results{display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:1rem}
+.hm-dir .hm-dir-card{display:flex;gap:.75rem;align-items:center;padding:.75rem;border:1px solid currentColor;border-radius:.5rem}
+.hm-dir .hm-dir-initials{display:inline-flex;width:2.5rem;height:2.5rem;align-items:center;justify-content:center;border:1px solid currentColor;border-radius:50%}
+.hm-dir .hm-dir-pages{display:flex;flex-wrap:wrap;gap:.35rem;margin:1rem 0}
+.hm-dir small{opacity:.75;display:block}
+</style>
+<h2>Find a member</h2>
+<p>Guild members by sector, region and membership type.</p>
+<form method="get" action="/directory">
+<input type="search" name="q" value="" maxlength="100" aria-label="Search the directory">
+<select name="f1" aria-label="Sector"><option value="">Sector: all</option>
+<option value="Sawmills">Sawmills</option>
+<option value="Merchants">Merchants</option>
+<option value="Joinery">Joinery</option>
+<option value="Forestry">Forestry</option>
+<option value="Haulage">Haulage</option>
+</select>
+<select name="f2" aria-label="Region"><option value="">Region: all</option>
+<option value="North">North</option>
+<option value="Midlands">Midlands</option>
+<option value="South West">South West</option>
+<option value="Scotland">Scotland</option>
+<option value="Wales">Wales</option>
+</select>
+<select name="type" aria-label="Membership type"><option value="">Membership type: all</option>
+<option value="full">full</option>
+<option value="associate">associate</option>
+<option value="affiliate">affiliate</option>
+</select>
+<button type="submit">Search</button> <a href="/directory">Clear</a></form>
+<nav class="hm-dir-letters" aria-label="Names by letter"><a href="/directory?letter=A">A</a><a href="/directory?letter=B">B</a><a href="/directory?letter=C">C</a><a href="/directory?letter=D">D</a><a href="/directory?letter=E">E</a><a href="/directory?letter=F">F</a><a href="/directory?letter=G">G</a><a href="/directory?letter=H" aria-current="true">H</a><a href="/directory?letter=I">I</a><a href="/directory?letter=J">J</a><a href="/directory?letter=K">K</a><a href="/directory?letter=L">L</a><a href="/directory?letter=M">M</a><a href="/directory?letter=N">N</a><a href="/directory?letter=O">O</a><a href="/directory?letter=P">P</a><a href="/directory?letter=Q">Q</a><a href="/directory?letter=R">R</a><a href="/directory?letter=S">S</a><a href="/directory?letter=T">T</a><a href="/directory?letter=U">U</a><a href="/directory?letter=V">V</a><a href="/directory?letter=W">W</a><a href="/directory?letter=X">X</a><a href="/directory?letter=Y">Y</a><a href="/directory?letter=Z">Z</a></nav>
+<p><small>12 members match</small></p>
+<ul class="hm-dir-results">
+<li class="hm-dir-card"><span class="hm-dir-initials" aria-hidden="true">HP</span><span><a href="/directory/harrow-pike-timber"><strong>Harrow Pike Timber</strong></a><small>Sawmill and kiln drying, Yorkshire</small><small>Member since 1994</small></span></li>
+<li class="hm-dir-card"><span class="hm-dir-initials" aria-hidden="true">FD</span><span><a href="/directory/fenwick-and-daughters-joinery"><strong>Fenwick &amp; Daughters Joinery</strong></a><small>Bespoke joinery and staircases, Midlands</small><small>Member since 2003</small></span></li>
+<li class="hm-dir-card"><span class="hm-dir-initials" aria-hidden="true">AT</span><span><a href="/directory/ashgrove-timber-merchants"><strong>Ashgrove Timber Merchants</strong></a><small>Merchant and delivery, South West</small><small>Member since 1989</small></span></li>
+<li class="hm-dir-card"><span class="hm-dir-initials" aria-hidden="true">BF</span><span><a href="/directory/brackenridge-forestry"><strong>Brackenridge Forestry</strong></a><small>Forest management and harvesting, Scotland</small><small>Member since 2008</small></span></li>
+<li class="hm-dir-card"><span class="hm-dir-initials" aria-hidden="true">CV</span><span><a href="/directory/calder-vale-haulage"><strong>Calder Vale Haulage</strong></a><small>Round timber haulage, North</small><small>Member since 2015</small></span></li>
+<li class="hm-dir-card"><span class="hm-dir-initials" aria-hidden="true">DO</span><span><a href="/directory/dunmore-oak-frames"><strong>Dunmore Oak Frames</strong></a><small>Green oak frames, Wales</small><small>Member since 2001</small></span></li>
+</ul>
+<nav class="hm-dir-pages" aria-label="Pages"><a href="/directory?page=1" rel="prev">Previous</a><a href="/directory?page=1">1</a><a href="/directory?page=2" aria-current="page">2</a><a href="/directory?page=3">3</a><a href="/directory?page=3" rel="next">Next</a></nav>
+</div></section>
+</template>
+<template id="r-directory-empty">
+<section class="hm-section hm-section--members_directory"><div class="hm-mb hm-dir">
+<style>
+.hm-dir{max-width:56rem;margin:0 auto;padding:2rem 1rem;line-height:1.5}
+.hm-dir h2{margin:0 0 .5rem}
+.hm-dir form{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:1rem 0}
+.hm-dir input,.hm-dir select{padding:.45rem .6rem;border:1px solid currentColor;border-radius:.4rem;background:transparent;color:inherit;font:inherit}
+.hm-dir button{display:inline-block;padding:.45rem 1rem;border:1px solid currentColor;border-radius:.4rem;background:transparent;color:inherit;font:inherit;cursor:pointer}
+.hm-dir ul{list-style:none;margin:0;padding:0}
+.hm-dir .hm-dir-letters{display:flex;flex-wrap:wrap;gap:.35rem;margin:0 0 1rem}
+.hm-dir .hm-dir-letters a,.hm-dir .hm-dir-pages a,.hm-dir .hm-dir-pages span{padding:.15rem .45rem;border:1px solid currentColor;border-radius:.3rem;text-decoration:none;color:inherit}
+.hm-dir [aria-current]{font-weight:700}
+.hm-dir .hm-dir-results{display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:1rem}
+.hm-dir .hm-dir-card{display:flex;gap:.75rem;align-items:center;padding:.75rem;border:1px solid currentColor;border-radius:.5rem}
+.hm-dir .hm-dir-initials{display:inline-flex;width:2.5rem;height:2.5rem;align-items:center;justify-content:center;border:1px solid currentColor;border-radius:50%}
+.hm-dir .hm-dir-pages{display:flex;flex-wrap:wrap;gap:.35rem;margin:1rem 0}
+.hm-dir small{opacity:.75;display:block}
+</style>
+<h2>Find a member</h2>
+<p>Guild members by sector, region and membership type.</p>
+<form method="get" action="/directory">
+<input type="search" name="q" value="zzz" maxlength="100" aria-label="Search the directory">
+<select name="f1" aria-label="Sector"><option value="">Sector: all</option>
+<option value="Sawmills">Sawmills</option>
+<option value="Merchants">Merchants</option>
+<option value="Joinery">Joinery</option>
+<option value="Forestry">Forestry</option>
+<option value="Haulage">Haulage</option>
+</select>
+<select name="f2" aria-label="Region"><option value="">Region: all</option>
+<option value="North">North</option>
+<option value="Midlands">Midlands</option>
+<option value="South West">South West</option>
+<option value="Scotland">Scotland</option>
+<option value="Wales">Wales</option>
+</select>
+<select name="type" aria-label="Membership type"><option value="">Membership type: all</option>
+<option value="full">full</option>
+<option value="associate">associate</option>
+<option value="affiliate">affiliate</option>
+</select>
+<button type="submit">Search</button> <a href="/directory">Clear</a></form>
+<p>No members match.</p>
+</div></section>
+</template>
+<template id="r-directory-locked">
+<section class="hm-section hm-section--members_directory"><div class="hm-mb hm-dir">
+<style>
+.hm-dir{max-width:56rem;margin:0 auto;padding:2rem 1rem;line-height:1.5}
+.hm-dir h2{margin:0 0 .5rem}
+.hm-dir form{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:1rem 0}
+.hm-dir input,.hm-dir select{padding:.45rem .6rem;border:1px solid currentColor;border-radius:.4rem;background:transparent;color:inherit;font:inherit}
+.hm-dir button{display:inline-block;padding:.45rem 1rem;border:1px solid currentColor;border-radius:.4rem;background:transparent;color:inherit;font:inherit;cursor:pointer}
+.hm-dir ul{list-style:none;margin:0;padding:0}
+.hm-dir .hm-dir-letters{display:flex;flex-wrap:wrap;gap:.35rem;margin:0 0 1rem}
+.hm-dir .hm-dir-letters a,.hm-dir .hm-dir-pages a,.hm-dir .hm-dir-pages span{padding:.15rem .45rem;border:1px solid currentColor;border-radius:.3rem;text-decoration:none;color:inherit}
+.hm-dir [aria-current]{font-weight:700}
+.hm-dir .hm-dir-results{display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:1rem}
+.hm-dir .hm-dir-card{display:flex;gap:.75rem;align-items:center;padding:.75rem;border:1px solid currentColor;border-radius:.5rem}
+.hm-dir .hm-dir-initials{display:inline-flex;width:2.5rem;height:2.5rem;align-items:center;justify-content:center;border:1px solid currentColor;border-radius:50%}
+.hm-dir .hm-dir-pages{display:flex;flex-wrap:wrap;gap:.35rem;margin:1rem 0}
+.hm-dir small{opacity:.75;display:block}
+</style>
+<h2>Find a member</h2>
+<p>Guild members by sector, region and membership type.</p>
+<p>The directory is for members.</p>
+<p><a href="/signin?from=%2Fdirectory">Sign in</a></p>
+</div></section>
+</template>
+<template id="r-profile">
+<section class="hm-section hm-section--members_profile"><div class="hm-mb hm-prof">
+<style>
+.hm-prof{max-width:40rem;margin:0 auto;padding:2rem 1rem;line-height:1.5}
+.hm-prof h2{margin:0 0 .5rem}
+.hm-prof dl{margin:1rem 0}
+.hm-prof dt{font-weight:700;margin-top:.75rem}
+.hm-prof dd{margin:0}
+.hm-prof small{opacity:.75}
+</style>
+<h2>Fenwick &amp; Daughters Joinery</h2>
+<p>Full <small>Member since 2003</small></p>
+<p><small>Current member</small></p>
+<dl>
+<dt>Sector</dt><dd>Joinery</dd>
+<dt>Region</dt><dd>Midlands</dd>
+<dt>About</dt><dd>Staircases, doors and fitted joinery for homes and listed buildings.</dd>
+<dt>Website</dt><dd><a href="https://fenwickjoinery.example" rel="nofollow ugc">https://fenwickjoinery.example</a></dd>
+<dt>Phone</dt><dd>+44 121 496 0137</dd>
+<dt>Email</dt><dd>workshop@fenwickjoinery.example</dd>
+<dt>Contact</dt><dd>Maud Fenwick, managing partner</dd>
+</dl>
+<p><a href="/directory">Back to the directory</a></p>
+</div></section>
+</template>
+<template id="r-profile-hidden">
+<section class="hm-section hm-section--members_profile"><div class="hm-mb hm-prof">
+<style>
+.hm-prof{max-width:40rem;margin:0 auto;padding:2rem 1rem;line-height:1.5}
+.hm-prof h2{margin:0 0 .5rem}
+.hm-prof dl{margin:1rem 0}
+.hm-prof dt{font-weight:700;margin-top:.75rem}
+.hm-prof dd{margin:0}
+.hm-prof small{opacity:.75}
+</style>
+<h2>Harrow Pike Timber</h2>
+<p>Full <small>Member since 1994</small></p>
+<p><small>Current member</small></p>
+<dl>
+<dt>Sector</dt><dd>Sawmills</dd>
+<dt>Region</dt><dd>North</dd>
+<dt>About</dt><dd>Family sawmill with its own kilns, supplying merchants across the north of England.</dd>
+<dt>Website</dt><dd><a href="https://harrowpike.example" rel="nofollow ugc">https://harrowpike.example</a></dd>
+</dl>
+<p><small>Some details are for signed-in members.</small></p>
+<p><a href="/signin?from=%2Fdirectory%2Fharrow-pike-timber">Sign in</a></p>
+<p><a href="/directory">Back to the directory</a></p>
+</div></section>
+</template>
+<template id="r-profile-not-listed">
+<section class="hm-section hm-section--members_profile"><div class="hm-mb hm-prof">
+<style>
+.hm-prof{max-width:40rem;margin:0 auto;padding:2rem 1rem;line-height:1.5}
+.hm-prof h2{margin:0 0 .5rem}
+.hm-prof dl{margin:1rem 0}
+.hm-prof dt{font-weight:700;margin-top:.75rem}
+.hm-prof dd{margin:0}
+.hm-prof small{opacity:.75}
+</style>
+<h2>Not a current member</h2>
+<p>There is no listing here. It may have ended, or it never existed.</p>
+<p><a href="/directory">Back to the directory</a></p>
+</div></section>
+</template>
+<template id="r-dues">
+<section class="hm-section hm-section--members_pricing"><div class="hm-mb hm-pricing">
+<style>
+.hm-pricing{max-width:44rem;margin:0 auto;padding:2rem 1rem;line-height:1.5}
+.hm-pricing h2{margin:0 0 1rem}
+.hm-pricing .hm-fs{border:0;padding:0;margin:0;min-width:0}
+.hm-pricing .hm-vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.hm-pricing .hm-tiers{display:flex;flex-wrap:wrap;gap:1rem;margin:1rem 0}
+.hm-pricing .hm-tier{display:block;flex:1 1 11rem;padding:1rem;border:1px solid currentColor;border-radius:.5rem}
+.hm-pricing .hm-tier ul{margin:.5rem 0 0;padding-left:1.1rem}
+.hm-pricing .hm-y{display:none}
+.hm-pricing #hm-int-y:checked ~ .hm-tiers .hm-m{display:none}
+.hm-pricing #hm-int-y:checked ~ .hm-tiers .hm-y{display:inline}
+.hm-pricing label.hm-int{display:inline-block;margin-right:1rem}
+.hm-pricing input[type=email]{display:block;width:100%;max-width:26rem;padding:.5rem;margin-top:.25rem;font:inherit}
+.hm-pricing button{display:inline-block;padding:.55rem 1.1rem;border:1px solid currentColor;border-radius:.4rem;background:transparent;color:inherit;font:inherit;cursor:pointer}
+.hm-pricing small{opacity:.75}
+</style>
+<style>
+.hm-pricing .hm-inv{margin:1rem 0}
+.hm-pricing .hm-inv summary{cursor:pointer}
+.hm-pricing .hm-inv label{display:block;margin:.5rem 0}
+.hm-pricing .hm-inv input[type=text],.hm-pricing .hm-inv input[type=email],.hm-pricing .hm-inv select{display:block;width:100%;max-width:26rem;padding:.5rem;margin-top:.25rem;font:inherit}
+.hm-pricing .hm-inv label.hm-terms{display:flex;gap:.5rem;align-items:flex-start}
+.hm-pricing .hm-note{margin:1rem 0}
+</style>
+<h2>Choose a plan</h2>
+<form method="post" action="/p/members/checkout"><fieldset class="hm-fs"><legend class="hm-vh">Billing</legend><input type="hidden" name="interval" value="year">
+<fieldset class="hm-fs hm-tiers"><legend class="hm-vh">Plan</legend>
+<label class="hm-tier"><input type="radio" name="tier" value="full" checked> <strong>Full</strong>
+<p>£480 per year</p>
+<p><small>Invoice available</small></p><ul><li>Directory listing</li><li>Every resource</li><li>Vote at the annual meeting</li><li>Policy briefings</li></ul></label>
+<label class="hm-tier"><input type="radio" name="tier" value="associate"> <strong>Associate</strong>
+<p>£320 per year</p>
+<p><small>Invoice available</small></p><ul><li>Directory listing</li><li>Every resource</li><li>Events at member rates</li></ul></label>
+<label class="hm-tier"><input type="radio" name="tier" value="affiliate"> <strong>Affiliate</strong>
+<p>£180 per year</p>
+<ul><li>Directory listing</li><li>Public resources</li><li>Newsletter</li></ul></label>
+</fieldset></fieldset>
+<input type="hidden" name="from" value="/">
+<p><button type="submit" name="pay" value="card">Pay by card</button></p>
+<details class="hm-inv"><summary>Send an invoice</summary>
+<label>Name on the invoice<input type="text" name="company" maxlength="200" autocomplete="organization"></label>
+<label>Billing email<input type="email" name="billing_email" maxlength="254" autocomplete="off"></label>
+<label>Address line 1<input type="text" name="line1" maxlength="200" autocomplete="address-line1"></label>
+<label>Address line 2 (optional)<input type="text" name="line2" maxlength="200" autocomplete="address-line2"></label>
+<label>Town or city<input type="text" name="city" maxlength="100" autocomplete="address-level2"></label>
+<label>Postcode<input type="text" name="postcode" maxlength="30" autocomplete="postal-code"></label>
+<label>Country<select name="country" autocomplete="country"><option value="">Choose a country</option><option value="GB">United Kingdom</option></select></label>
+<label>VAT number (optional)<input type="text" name="tax_number" maxlength="40" autocomplete="off"></label>
+<label class="hm-terms"><input type="checkbox" name="terms" value="1"> <span>I agree that Stripe issues the invoice and that my billing details go to Stripe.</span></label>
+<p><button type="submit" name="pay" value="invoice">Send my invoice</button></p>
+<p><small>Invoice issued by Stripe, payable by card or bank transfer within 30 days.</small></p></details>
+<p><small>Prices in your currency at checkout. Cancel any time from your account.</small></p>
+</form>
+</div></section>
+</template>
+<template id="r-dues-error">
+<section class="hm-section hm-section--members_pricing"><div class="hm-mb hm-pricing">
+<style>
+.hm-pricing{max-width:44rem;margin:0 auto;padding:2rem 1rem;line-height:1.5}
+.hm-pricing h2{margin:0 0 1rem}
+.hm-pricing .hm-fs{border:0;padding:0;margin:0;min-width:0}
+.hm-pricing .hm-vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.hm-pricing .hm-tiers{display:flex;flex-wrap:wrap;gap:1rem;margin:1rem 0}
+.hm-pricing .hm-tier{display:block;flex:1 1 11rem;padding:1rem;border:1px solid currentColor;border-radius:.5rem}
+.hm-pricing .hm-tier ul{margin:.5rem 0 0;padding-left:1.1rem}
+.hm-pricing .hm-y{display:none}
+.hm-pricing #hm-int-y:checked ~ .hm-tiers .hm-m{display:none}
+.hm-pricing #hm-int-y:checked ~ .hm-tiers .hm-y{display:inline}
+.hm-pricing label.hm-int{display:inline-block;margin-right:1rem}
+.hm-pricing input[type=email]{display:block;width:100%;max-width:26rem;padding:.5rem;margin-top:.25rem;font:inherit}
+.hm-pricing button{display:inline-block;padding:.55rem 1.1rem;border:1px solid currentColor;border-radius:.4rem;background:transparent;color:inherit;font:inherit;cursor:pointer}
+.hm-pricing small{opacity:.75}
+</style>
+<style>
+.hm-pricing .hm-inv{margin:1rem 0}
+.hm-pricing .hm-inv summary{cursor:pointer}
+.hm-pricing .hm-inv label{display:block;margin:.5rem 0}
+.hm-pricing .hm-inv input[type=text],.hm-pricing .hm-inv input[type=email],.hm-pricing .hm-inv select{display:block;width:100%;max-width:26rem;padding:.5rem;margin-top:.25rem;font:inherit}
+.hm-pricing .hm-inv label.hm-terms{display:flex;gap:.5rem;align-items:flex-start}
+.hm-pricing .hm-note{margin:1rem 0}
+</style>
+<h2>Choose a plan</h2>
+<form method="post" action="/p/members/checkout"><fieldset class="hm-fs"><legend class="hm-vh">Billing</legend><input type="hidden" name="interval" value="year">
+<fieldset class="hm-fs hm-tiers"><legend class="hm-vh">Plan</legend>
+<label class="hm-tier"><input type="radio" name="tier" value="full" checked> <strong>Full</strong>
+<p>£480 per year</p>
+<p><small>Invoice available</small></p><ul><li>Directory listing</li><li>Every resource</li><li>Vote at the annual meeting</li><li>Policy briefings</li></ul></label>
+<label class="hm-tier"><input type="radio" name="tier" value="associate"> <strong>Associate</strong>
+<p>£320 per year</p>
+<p><small>Invoice available</small></p><ul><li>Directory listing</li><li>Every resource</li><li>Events at member rates</li></ul></label>
+<label class="hm-tier"><input type="radio" name="tier" value="affiliate"> <strong>Affiliate</strong>
+<p>£180 per year</p>
+<ul><li>Directory listing</li><li>Public resources</li><li>Newsletter</li></ul></label>
+</fieldset></fieldset>
+<input type="hidden" name="from" value="/">
+<p><button type="submit" name="pay" value="card">Pay by card</button></p>
+<p class="hm-note" role="alert">Tick the box to agree before we send your invoice.</p>
+<details class="hm-inv" open><summary>Send an invoice</summary>
+<label>Name on the invoice<input type="text" name="company" maxlength="200" autocomplete="organization"></label>
+<label>Billing email<input type="email" name="billing_email" maxlength="254" autocomplete="off"></label>
+<label>Address line 1<input type="text" name="line1" maxlength="200" autocomplete="address-line1"></label>
+<label>Address line 2 (optional)<input type="text" name="line2" maxlength="200" autocomplete="address-line2"></label>
+<label>Town or city<input type="text" name="city" maxlength="100" autocomplete="address-level2"></label>
+<label>Postcode<input type="text" name="postcode" maxlength="30" autocomplete="postal-code"></label>
+<label>Country<select name="country" autocomplete="country"><option value="">Choose a country</option><option value="GB">United Kingdom</option></select></label>
+<label>VAT number (optional)<input type="text" name="tax_number" maxlength="40" autocomplete="off"></label>
+<label class="hm-terms"><input type="checkbox" name="terms" value="1"> <span>I agree that Stripe issues the invoice and that my billing details go to Stripe.</span></label>
+<p><button type="submit" name="pay" value="invoice">Send my invoice</button></p>
+<p><small>Invoice issued by Stripe, payable by card or bank transfer within 30 days.</small></p></details>
+<p><small>Prices in your currency at checkout. Cancel any time from your account.</small></p>
+</form>
+</div></section>
+</template>
+<template id="r-account">
+<section class="hm-section hm-section--members_account"><div class="hm-mb">
+<style>
+.hm-mb{max-width:30rem;margin:0 auto;padding:2rem 1rem;line-height:1.5}
+.hm-mb h2{margin:0 0 .5rem}
+.hm-mb h3{margin:1.5rem 0 .5rem}
+.hm-mb label{display:block;margin:.5rem 0}
+.hm-mb ul{list-style:none;margin:0;padding:0}
+.hm-mb li{display:flex;gap:.75rem;align-items:center;justify-content:space-between;margin:.4rem 0}
+.hm-mb form{margin:0}
+.hm-mb button{display:inline-block;padding:.45rem 1rem;border:1px solid currentColor;border-radius:.4rem;background:transparent;color:inherit;font:inherit;cursor:pointer}
+.hm-mb small{opacity:.75}
+.hm-mb label small{display:block}
+.hm-mb label>span:first-child:not(:last-child){display:block;margin-bottom:.25rem}
+.hm-mb li small{display:block}
+</style>
+<p>owner@example.com</p>
+<h2>Your plan</h2>
+<p><strong>Full</strong></p>
+<p><small>Renews on 12 July 2027, by invoice</small></p>
+<p><a href="/p/members/portal">Manage billing</a></p>
+<h3>Saved (0)</h3>
+<p><small>Nothing saved yet.</small></p>
+<h3>Directory listing</h3>
+<div id="listing">
+<p>You are listed in the member directory.</p>
+<form method="post" action="/p/members/prefs"><input type="hidden" name="csrf" value="x"><input type="hidden" name="directory" value="profile">
+<label><span>Listing name</span> <input type="text" name="listing_name" maxlength="120" value="Fenwick &amp; Daughters Joinery" required></label>
+<label><span>Sector</span> <select name="v_sector"><option value="">Not shown</option><option value="Joinery" selected>Joinery</option><option value="Sawmills">Sawmills</option></select></label>
+<fieldset><legend>Region</legend><label><input type="checkbox" name="v_region" value="North"> North</label><label><input type="checkbox" name="v_region" value="Midlands" checked> Midlands</label><label><input type="checkbox" name="v_region" value="Wales"> Wales</label></fieldset>
+<label><span>Website</span> <input type="url" name="v_website" maxlength="300" value="https://fenwickjoinery.example"></label>
+<label><span>Phone</span> <input type="tel" name="v_phone" maxlength="40" value=""></label>
+<label><span>About</span> <input type="text" name="v_about" maxlength="2000" value="Staircases, doors and fitted joinery."></label>
+<label><input type="checkbox" name="consent" value="1" required> I agree that these details are shown in the member directory.</label>
+<p><button type="submit">Save my listing</button></p></form>
+<form method="post" action="/p/members/prefs"><input type="hidden" name="csrf" value="x"><input type="hidden" name="directory" value="withdraw"><p><button type="submit">Remove my listing</button></p></form>
+</div>
+<h3>Your data</h3>
+<p><a href="/p/members/export">Download my data</a></p>
+<form method="post" action="/p/members/signout"><input type="hidden" name="csrf" value="x"><p><button type="submit">Sign out</button></p></form>
+</div></section>
+</template>
+<template id="r-account-lapsed">
+<section class="hm-section hm-section--members_account"><div class="hm-mb">
+<style>
+.hm-mb{max-width:30rem;margin:0 auto;padding:2rem 1rem;line-height:1.5}
+.hm-mb h2{margin:0 0 .5rem}
+.hm-mb h3{margin:1.5rem 0 .5rem}
+.hm-mb label{display:block;margin:.5rem 0}
+.hm-mb ul{list-style:none;margin:0;padding:0}
+.hm-mb li{display:flex;gap:.75rem;align-items:center;justify-content:space-between;margin:.4rem 0}
+.hm-mb form{margin:0}
+.hm-mb button{display:inline-block;padding:.45rem 1rem;border:1px solid currentColor;border-radius:.4rem;background:transparent;color:inherit;font:inherit;cursor:pointer}
+.hm-mb small{opacity:.75}
+.hm-mb label small{display:block}
+.hm-mb label>span:first-child:not(:last-child){display:block;margin-bottom:.25rem}
+.hm-mb li small{display:block}
+</style>
+<p>owner@example.com</p>
+<h2>Your plan</h2>
+<p><strong>Full</strong></p>
+<p>Your membership ended on 30 June 2026.</p>
+<p><a href="/subscribe?from=/account">Renew now</a></p>
+<p><a href="/p/members/portal">Manage billing</a></p>
+<h3>Saved (0)</h3>
+<p><small>Nothing saved yet.</small></p>
+<h3>Directory listing</h3>
+<div id="listing">
+<p>Your listing is hidden by the office.</p>
+<form method="post" action="/p/members/prefs"><input type="hidden" name="csrf" value="x"><input type="hidden" name="directory" value="profile">
+<label><span>Listing name</span> <input type="text" name="listing_name" maxlength="120" value="Fenwick &amp; Daughters Joinery" required></label>
+<label><span>Sector</span> <select name="v_sector"><option value="">Not shown</option><option value="Joinery" selected>Joinery</option><option value="Sawmills">Sawmills</option></select></label>
+<fieldset><legend>Region</legend><label><input type="checkbox" name="v_region" value="North"> North</label><label><input type="checkbox" name="v_region" value="Midlands" checked> Midlands</label><label><input type="checkbox" name="v_region" value="Wales"> Wales</label></fieldset>
+<label><span>Website</span> <input type="url" name="v_website" maxlength="300" value="https://fenwickjoinery.example"></label>
+<label><span>Phone</span> <input type="tel" name="v_phone" maxlength="40" value=""></label>
+<label><span>About</span> <input type="text" name="v_about" maxlength="2000" value="Staircases, doors and fitted joinery."></label>
+<label><input type="checkbox" name="consent" value="1" required> I agree that these details are shown in the member directory.</label>
+<p><button type="submit">Save my listing</button></p></form>
+<form method="post" action="/p/members/prefs"><input type="hidden" name="csrf" value="x"><input type="hidden" name="directory" value="withdraw"><p><button type="submit">Remove my listing</button></p></form>
+</div>
+<h3>Your data</h3>
+<p><a href="/p/members/export">Download my data</a></p>
+<form method="post" action="/p/members/signout"><input type="hidden" name="csrf" value="x"><p><button type="submit">Sign out</button></p></form>
+</div></section>
+</template>
+<template id="r-event-card">
+<section class="hm-event-calendar_event-card">
+<h2>Event details</h2>
+<p class="name">Annual timber conference <span class="badge">On sale</span></p>
+<dl>
+<dt>When</dt><dd>Thursday 14 October 2027, 09:30 to 17:00</dd>
+<dt>Venue</dt><dd>Quayside Hall <a href="/venues/quayside-hall">View venue</a></dd>
+<dt>Price</dt><dd>£95, members £60</dd>
+<dt>Tickets</dt><dd><span class="hm-ec-chip">On sale</span></dd>
+</dl>
+<p class="tickets"><a class="btn" href="/events/annual-timber-conference#tickets">Get tickets</a></p>
+<p class="cal">Add to calendar: <a href="/p/event-calendar/add/google">Google</a> <a href="/p/event-calendar/add/outlook">Outlook</a> <a href="/p/event-calendar/add/ics">Apple/iCal</a></p>
+</section>
+</template>
+<template id="r-event-details">
+<section class="hm-ec-details" aria-label="Event details">
+<h2>Event details</h2>
+<dl>
+<dt>When</dt><dd>Thursday 14 October 2027, 09:30 to 17:00</dd>
+<dt>Venue</dt><dd>Quayside Hall, Quay Road</dd>
+<dt>Price</dt><dd>£95, members £60</dd>
+<dt>Tickets</dt><dd><span class="hm-ec-chip hm-ec-chip--on-sale">On sale</span></dd>
+</dl>
+<p><a class="hm-ec-ticket" href="/events/annual-timber-conference#tickets">Get tickets</a></p>
+<p>Add to calendar: <a href="/p/event-calendar/add/google">Google</a> | <a href="/p/event-calendar/add/outlook">Outlook</a> | <a href="/p/event-calendar/add/ics">Apple/iCal</a> | <a href="/p/event-calendar/add/yahoo">Yahoo</a></p>
+</section>
+<section class="hm-ec-details" aria-label="Event details">
+<h2>Event details</h2>
+<dl>
+<dt>When</dt><dd>Thursday 14 October 2027, 09:30 to 17:00</dd>
+<dt>Venue</dt><dd>Quayside Hall, Quay Road</dd>
+<dt>Price</dt><dd>£95, members £60</dd>
+<dt>Tickets</dt><dd><span class="hm-ec-chip hm-ec-chip--few-left">Few tickets left</span></dd>
+</dl>
+<p><a class="hm-ec-ticket" href="/events/annual-timber-conference#tickets">Get tickets</a></p>
+<p>Add to calendar: <a href="/p/event-calendar/add/google">Google</a> | <a href="/p/event-calendar/add/outlook">Outlook</a> | <a href="/p/event-calendar/add/ics">Apple/iCal</a> | <a href="/p/event-calendar/add/yahoo">Yahoo</a></p>
+</section>
+<section class="hm-ec-details" aria-label="Event details">
+<h2>Event details</h2>
+<p class="hm-ec-status"><span class="hm-ec-chip hm-ec-chip--rescheduled">Rescheduled</span> from Thursday 7 October 2027</p>
+<dl>
+<dt>When</dt><dd>Thursday 14 October 2027, 09:30 to 17:00</dd>
+<dt>Venue</dt><dd>Quayside Hall, Quay Road</dd>
+<dt>Price</dt><dd>£95, members £60</dd>
+<dt>Tickets</dt><dd><span class="hm-ec-chip hm-ec-chip--sold-out">Sold out</span></dd>
+</dl>
+<p><a class="hm-ec-ticket" href="/events/annual-timber-conference#tickets">Get tickets</a></p>
+<p>Add to calendar: <a href="/p/event-calendar/add/google">Google</a> | <a href="/p/event-calendar/add/outlook">Outlook</a> | <a href="/p/event-calendar/add/ics">Apple/iCal</a> | <a href="/p/event-calendar/add/yahoo">Yahoo</a></p>
+</section>
+</template>
+<template id="r-tickets">
+<div class="hm-event-tickets_tickets" data-heading="Tickets" data-api="/p/event-tickets/rsvp" data-token-api="/p/event-tickets/token"><div class="types"><div class="hm-event-tickets_ticket-type" data-type="t1" data-event="evt-1" data-sold-out="false" data-waitlist="false" data-sale-state="on_sale"><span class="name">Member</span> <span class="price">£60</span> <span class="sale"></span> <span class="left">40 left</span></div><div class="hm-event-tickets_ticket-type" data-type="t2" data-event="evt-1" data-sold-out="false" data-waitlist="false" data-sale-state="on_sale"><span class="name">Guest</span> <span class="price">£95</span> <span class="sale"></span> <span class="left">12 left</span></div><div class="hm-event-tickets_ticket-type" data-type="t3" data-event="evt-1" data-sold-out="true" data-waitlist="false" data-sale-state="on_sale"><span class="name">Student</span> <span class="price">£25</span> <span class="sale"></span> <span class="left">Sold out</span></div></div><p class="note">Turn on JavaScript to reserve tickets.</p></div>
+</template>
