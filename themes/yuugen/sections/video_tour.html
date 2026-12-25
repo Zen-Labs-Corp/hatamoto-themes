@@ -1,0 +1,12 @@
+{{define "section-video_tour"}}{{$c := .Content}}{{with $c.videoUrl}}{{$u := .}}
+<div class="hm-container yg-video">
+  <a class="yg-video__link" href="{{cta $u}}" rel="noopener">
+    {{with $c.poster}}{{with imgsrc .}}<img class="yg-video__poster" src="{{.}}" alt="{{$c.posterAlt}}" loading="lazy" width="1600" height="900">{{end}}{{end}}
+    <span class="yg-video__play"><span aria-hidden="true">▶</span> <span {{hmf "linkLabel"}}>{{default "Watch the video tour" $c.linkLabel}}</span>{{with $c.length}} <span class="yg-video__len" {{hmf "length"}}>({{.}})</span>{{end}}</span>
+  </a>
+  <div class="yg-video__text">
+    {{with $c.eyebrow}}<p class="yg-eyebrow" {{hmf "eyebrow"}}>{{.}}</p>{{end}}
+    {{with $c.heading}}<h2 class="yg-cards__heading" {{hmf "heading"}}>{{.}}</h2>{{end}}
+    {{with $c.intro}}<p class="yg-cards__intro" {{hmf "intro"}}>{{.}}</p>{{end}}
+  </div>
+</div>{{end}}{{end}}
