@@ -1,5 +1,6 @@
 // Dev only. Dark-mode shots of every seed page (scripts/shoot.mjs shoots light only).
-// Usage: node themes/itadakimasu/dev/shoot-dark.mjs <base> <outdir>
+// Usage: node themes/itadakimasu/dev/shoot-dark.mjs <base> <outdir> [seed.json]
+// The seed defaults to dev/seed.json (the restaurant); pass another to shoot its pages.
 // Run the site first: scripts/dev-site.sh restaurant themes/itadakimasu --serve
 // Writes <outdir>/<name>-dark-<width>.png at 1440 and 390 wide. Fails on a
 // console error, a wrong status, a page that is not dark, or horizontal
@@ -11,7 +12,8 @@ const { chromium } = createRequire(new URL('../../../scripts/', import.meta.url)
 const BASE = (process.argv[2] || 'http://127.0.0.1:8080').replace(/\/$/, '');
 const OUT = process.argv[3] || 'build/shots/itadakimasu-dark';
 mkdirSync(OUT, { recursive: true });
-const shots = JSON.parse(readFileSync(new URL('./seed.json', import.meta.url), 'utf8')).shots;
+const seedPath = process.argv[4] ? process.argv[4] : new URL('./seed.json', import.meta.url);
+const shots = JSON.parse(readFileSync(seedPath, 'utf8')).shots;
 const browser = await chromium.launch({ executablePath: process.env.CHROME || '/usr/bin/google-chrome', args: ['--no-sandbox'] });
 const problems = [];
 
