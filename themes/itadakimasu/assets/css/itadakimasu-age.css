@@ -1,0 +1,16 @@
+/* The core age form (partials/age-gate.html). Core puts it first in <body> and wraps the page inert. */
+.hm-age-gate.ita-age { position: fixed; inset: 0; z-index: 2147483000; display: grid; place-items: center; padding: 24px var(--ita-pad); overflow: auto; background: var(--hm-bg); color: var(--hm-text); }
+.ita-age form { inline-size: min(100%, 30rem); }
+.ita-age__mark { margin: 0 0 24px; font: 400 15px/1.2 var(--hm-font-heading); letter-spacing: .12em; text-transform: uppercase; }
+.ita-age h2 { margin: 0 0 12px; font: 400 clamp(28px, 7vw, 40px)/1.1 var(--hm-font-heading); }
+.ita-age fieldset { border: 0; margin: 0 0 16px; padding: 0; }
+.ita-age legend { padding: 0; font-weight: 600; }
+.ita-age label { display: block; }
+.ita-age :is(input, select) { font: inherit; min-block-size: 48px; background: var(--ita-field); color: inherit; border: 1px solid var(--hm-text); border-radius: var(--hm-radius-sm); padding: 8px 12px; }
+.ita-age .hm-age-gate__dob { display: flex; flex-wrap: wrap; gap: 12px; }
+.ita-age .hm-age-gate__dob input { inline-size: 5rem; }
+.ita-age .hm-age-gate__dob input[name=dob_year] { inline-size: 7rem; }
+.ita-age .hm-age-gate__actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.ita-age :is(input, select, button, a):focus-visible { outline: 3px solid var(--hm-primary); outline-offset: 2px; }
+.ita-age [role=alert] { border-inline-start: 4px solid var(--hm-primary); padding-inline-start: 12px; }
+@media print { .ita-age { display: none; } }

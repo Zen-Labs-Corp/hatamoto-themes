@@ -1,1 +1,39 @@
-{{define "age-gate"}}{{end}}
+{{/* age-gate: core's age form, theme-styled (itadakimasu-age.css). Core splices it after <body> and wraps the page inert. */}}
+{{define "age-gate"}}{{with .AgeGate}}<div class="hm-age-gate ita-age" role="dialog" aria-modal="true" aria-labelledby="hm-age-gate-title">
+<form method="post" action="{{.Action}}">
+<p class="ita-age__mark">{{$.Site.Name}}</p>
+<h2 id="hm-age-gate-title">{{if .Heading}}{{.Heading}}{{else}}{{t $ "age_heading"}}{{end}}</h2>
+{{if .Message}}<p>{{.Message}}</p>{{end}}
+{{if .HasError}}<p role="alert">{{if .Error}}{{.Error}}{{else if eq .ErrorKind "young"}}{{t $ "age_too_young" .ErrMin}}{{else}}{{t $ "age_invalid_date"}}{{end}}</p>{{end}}
+{{if eq .Method "dob"}}<fieldset>
+<legend>{{t $ "age_dob"}}</legend>
+<div class="hm-age-gate__dob">
+<p><label for="hm-age-day">{{t $ "age_day"}}</label>
+<input id="hm-age-day" type="text" name="dob_day" inputmode="numeric" pattern="[0-9]{1,2}" maxlength="2" autocomplete="bday-day" required></p>
+<p><label for="hm-age-month">{{t $ "age_month"}}</label>
+<input id="hm-age-month" type="text" name="dob_month" inputmode="numeric" pattern="[0-9]{1,2}" maxlength="2" autocomplete="bday-month" required></p>
+<p><label for="hm-age-year">{{t $ "age_year"}}</label>
+<input id="hm-age-year" type="text" name="dob_year" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="bday-year" required></p>
+</div>
+</fieldset>
+<p><label for="hm-age-country">{{t $ "age_country"}}</label>
+<select id="hm-age-country" name="country" data-hm-age-country required>
+<option value="">{{t $ "age_country_choose"}}</option>
+{{range .Countries}}<option value="{{.Code}}">{{.Name}}</option>
+{{end}}</select></p>
+<input type="hidden" name="next" value="{{.Next}}">
+<div class="hm-age-gate__actions">
+<button class="hm-btn" type="submit">{{t $ "age_enter"}}</button>
+{{if .LeaveURL}}<a href="{{.LeaveURL}}" rel="noopener">{{t $ "age_leave"}}</a>{{end}}
+</div>
+{{else}}<p>{{t $ "age_min" .MinAge}}</p>
+{{if .Overrides}}<ul>{{range .Overrides}}<li>{{.Name}}: {{t $ "age_min_in" .Age}}</li>
+{{end}}</ul>{{end}}
+<input type="hidden" name="next" value="{{.Next}}">
+<div class="hm-age-gate__actions">
+<button class="hm-btn" type="submit" name="answer" value="{{"yes"}}">{{t $ "age_yes"}}</button>
+<button class="hm-btn" type="submit" name="answer" value="{{"no"}}">{{t $ "age_no"}}</button>
+{{if .LeaveURL}}<a href="{{.LeaveURL}}" rel="noopener">{{t $ "age_leave"}}</a>{{end}}
+</div>
+{{end}}</form>
+</div>{{end}}{{end}}
