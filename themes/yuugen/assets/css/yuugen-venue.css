@@ -45,7 +45,7 @@
 
 /* ---- suppliers ---- */
 .yg-suppliers__groups { display: grid; gap: 2rem; }
-.yg-suppliers__role { margin: 0 0 .6rem; padding-bottom: .5rem; border-bottom: 2px solid var(--hm-text); font: 600 .78rem/1.3 var(--hm-font); letter-spacing: .14em; text-transform: uppercase; }
+.yg-body .hm-section .yg-suppliers__role { margin: 0 0 .6rem; padding-bottom: .5rem; border-bottom: 2px solid var(--hm-text); font: 600 .78rem/1.3 var(--hm-font); letter-spacing: .14em; text-transform: uppercase; }
 .yg-suppliers__list { margin: 0; padding: 0; list-style: none; }
 .yg-suppliers__list li { padding: .5rem 0; border-bottom: 1px solid var(--yg-line); }
 .yg-suppliers__list a { color: var(--hm-text); text-decoration-color: var(--hm-primary); text-underline-offset: .2em; }
@@ -53,6 +53,7 @@
 
 /* ---- date check bar ---- */
 .yg-bar--dates .yg-bar__slot form { grid-template-columns: 1.3fr 1fr auto; }
+.yg-body .yg-bar--dates .yg-bar__slot button.hm-btn { border: 0; border-radius: 0; background: var(--hm-text); color: var(--hm-bg); }
 .yg-bar--dates .yg-datecheck__heading { font-size: var(--yg-s4); }
 @container (max-width: 44rem) {
   .yg-bar--dates .yg-bar__slot form { grid-template-columns: 1fr 1fr; }
@@ -88,7 +89,7 @@
 .yg-story__summary { margin: 0 0 1.25rem; font: 400 var(--yg-s4)/1.5 var(--hm-font-heading); }
 .yg-story__suppliers { display: grid; grid-template-columns: 1fr; gap: 0; margin: 0; }
 .yg-story__suppliers dt { padding-top: .6rem; font: 600 .72rem/1.3 var(--hm-font); letter-spacing: .12em; text-transform: uppercase; color: var(--yg-muted); }
-.yg-story__suppliers dd { margin: 0; padding: .1rem 0 .6rem; border-bottom: 1px solid var(--yg-line); }
+.yg-story__suppliers dd { margin: 0; text-align: start; padding: .1rem 0 .6rem; border-bottom: 1px solid var(--yg-line); }
 .yg-story__suppliers a { color: var(--hm-text); text-decoration-color: var(--hm-primary); text-underline-offset: .2em; }
 @media (min-width: 40rem) {
   .yg-story__suppliers { grid-template-columns: minmax(8rem, 1fr) 2fr; }
