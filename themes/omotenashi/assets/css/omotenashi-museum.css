@@ -114,3 +114,14 @@
   .om-obj__grid { grid-template-columns: minmax(0, 1fr); }
   .om-obj__img { padding: 16px; }
 }
+
+/* ---- collection browse ---- */
+.om-coll { padding-bottom: 0; }
+.om-coll__search { display: flex; gap: 8px; margin: 0 0 16px; }
+.om-coll__search input[type="search"] { flex: 1; min-width: 0; min-height: 44px; padding: 0 12px; border: 2px solid var(--hm-text); background: var(--hm-bg); color: var(--hm-text); font: inherit; }
+.om-coll__search .om-btn { min-height: 44px; }
+.om-coll__chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 32px; }
+.om-chip { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 2px solid var(--hm-text); color: var(--hm-text); font: 600 var(--om-t-meta)/1.2 var(--hm-font); text-decoration: none; }
+.om-chip:hover { text-decoration: underline; text-underline-offset: 4px; }
+.om-chip[aria-current] { background: var(--hm-text); color: var(--hm-bg); text-decoration: underline; text-underline-offset: 4px; }
+.om-chip small { font: 500 var(--om-t-label)/1 var(--hm-font-mono); }
