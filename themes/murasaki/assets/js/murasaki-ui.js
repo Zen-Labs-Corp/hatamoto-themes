@@ -15,3 +15,23 @@
     sync();
   });
 })();
+
+/* Mobile menu: Escape closes it and returns focus to the button; Tab stays inside the summary and the panel while it is open. */
+(function () {
+  var d = document.querySelector('details.mu-menu');
+  if (!d) return;
+  var s = d.querySelector('summary'), p = d.querySelector('.mu-menu__panel');
+  if (!s || !p) return;
+  d.addEventListener('keydown', function (e) {
+    if (!d.open) return;
+    if (e.key === 'Escape') { d.open = false; s.focus(); return; }
+    if (e.key !== 'Tab') return;
+    var f = p.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select, textarea, [tabindex]:not([tabindex="-1"])');
+    var last = f[f.length - 1];
+    if (!last) return;
+    if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); s.focus(); }
+    else if (e.shiftKey && document.activeElement === s) { e.preventDefault(); last.focus(); }
+  });
+  var mq = window.matchMedia('(max-width: 56rem)');
+  mq.addEventListener('change', function () { if (!mq.matches) d.open = false; });
+})();
