@@ -1,0 +1,7 @@
+{{/* The shop: product prints on mats. The availability badge comes from the cart plugin's cart_availability section, dispatched by URL (prints nothing without the plugin). */}}
+{{define "om-prod-card"}}{{$i := .Item}}{{$a := $i.Attrs}}<div class="om-prod__card">{{template "om-label" (dict "Item" $i "H" 2 "Kick" $i.Category)}}{{with $a.price}}<p class="om-prod__out">{{t $.V "currency_format" (trimSuffix (printf "%.2f" .) ".00")}}</p>{{end}}{{template "section-dispatch" dict "Type" "cart_availability" "Content" (dict "product" $i.URL)}}</div>{{end}}
+{{define "content"}}<section class="om-wrap om-museum om-listing om-shop">
+{{template "om-page-head" (dict "Title" .Page.Name "Lede" .Page.Description)}}
+{{if .Items}}<div class="om-labels om-shop__grid">{{range .Items}}{{template "om-prod-card" (dict "Item" . "V" $)}}
+{{end}}</div>{{else}}<p class="hm-empty">{{t . "nothing_here_yet"}}</p>{{end}}{{template "pagination" .}}
+</section>{{end}}
