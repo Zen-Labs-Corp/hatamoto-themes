@@ -43,7 +43,24 @@
 .yg-room__main .hm-entry img { max-inline-size: 100%; block-size: auto; max-block-size: 22rem; object-fit: cover; border-radius: var(--hm-radius-md); }
 .yg-room__main .hm-entry figure { margin: 1.5rem 0; }
 .yg-room__side .yg-bar:has(.yg-bar__slot:empty):not(:has(.yg-bar__direct)) { display: none; }
-.yg-room__side:not(:has(.sb-from-price, .yg-bar__direct, .yg-bar__slot:not(:empty))) { display: none; }
+.yg-room__side:not(:has(.sb-from-price, .yg-bar__direct, .yg-bar__slot:not(:empty), .yg-cta--dates)) { display: none; }
+
+/* ---- home (entire place) room single ---- */
+.yg-room--home { grid-template-areas: "eyebrow eyebrow" "gallery gallery" "head side" "main side"; grid-template-rows: auto auto auto 1fr; }
+.yg-room--home > .yg-eyebrow { grid-area: eyebrow; }
+.yg-room--home > .yg-room__gallery { grid-area: gallery; }
+.yg-room--home > .yg-room__head { grid-area: head; }
+.yg-room--home > .yg-room__main { grid-area: main; }
+.yg-room--home > .yg-room__side { grid-area: side; }
+.yg-room__head h1 { font-size: var(--yg-s2); margin: 0 0 .5em; }
+.yg-room__note { margin: -1rem 0 1.5rem; color: var(--yg-muted); font-size: .93rem; }
+.yg-cta--dates { display: flex; justify-content: center; align-items: center; inline-size: 100%; min-block-size: 44px; margin: 0; box-sizing: border-box; text-decoration: none; }
+.yg-map, .yg-reg { margin: .9rem 0 0; font-size: .9rem; color: var(--yg-muted); }
+.yg-map a { color: var(--hm-text); text-decoration-color: var(--hm-primary); text-underline-offset: .2em; }
+@media (max-width: 900px) {
+  .yg-room--home { grid-template-areas: "eyebrow" "gallery" "head" "side" "main"; grid-template-rows: none; }
+  .yg-room--home > .yg-room__side { margin: 0 0 2rem; }
+}
 
 /* ---- listings and cards (rooms and offers) ---- */
 .yg-listing { padding-block: 3rem 2rem; }
@@ -62,5 +79,24 @@
 .yg-card__facts li + li::before { content: "·"; margin-inline: .5em; }
 .yg-card .sb-from-price { padding-top: .6rem; border-top: 1px solid var(--yg-line); font-size: 1.25rem; }
 
+/* homes grid: 6 tracks, 3 per row, the last row always fills (2 per row up to 1000px, 1 up to 640px) */
+.yg-grid--homes { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.yg-grid--homes > * { grid-column: span 3; }
+@media (min-width: 1001px) {
+  .yg-grid--homes > * { grid-column: span 2; }
+  .yg-grid--homes:has(> :last-child:nth-child(3n+2)) > :nth-last-child(-n+2) { grid-column: span 3; }
+  .yg-grid--homes:has(> :last-child:nth-child(3n+1):not(:first-child)) > :nth-last-child(-n+4) { grid-column: span 3; }
+}
+.yg-grid--homes > :only-child { grid-column: 1 / -1; }
+.yg-grid--homes > :only-child .yg-card__img { aspect-ratio: 16 / 7; }
 @media (max-width: 1000px) { .yg-grid--3 { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 640px) { .yg-grid--3, .yg-grid--2 { grid-template-columns: 1fr; } }
+@media (max-width: 1000px) {
+  .yg-grid--homes > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .yg-grid--homes > :last-child:nth-child(odd) .yg-card__img { aspect-ratio: 16 / 7; }
+}
+@media (max-width: 640px) {
+  .yg-grid--3, .yg-grid--2 { grid-template-columns: 1fr; }
+  .yg-grid--homes { grid-template-columns: 1fr; }
+  .yg-grid--homes > *, .yg-grid--homes > :last-child:nth-child(odd) { grid-column: auto; }
+  .yg-grid--homes .yg-card__img, .yg-grid--homes > :last-child:nth-child(odd) .yg-card__img { aspect-ratio: 4 / 3; }
+}

@@ -22,7 +22,7 @@ const hosts = {
   'from-price-rooms': ['/rooms', '.yg-card--room', 'append', 'from-price'],
   'from-price-room': ['/rooms/courtyard-double', '.yg-room__side', 'prepend', 'from-price'],
 };
-const ids = ['bar', 'bar-block', 'bar-room', 'bar-offer', 'search-block', 'search', 'results', 'rates', 'details', 'pay', 'pay-restart', 'confirmed', 'confirmed-pending', 'manage', 'notice', 'check-in', 'check-in-done', 'from-price-home', 'from-price-rooms', 'from-price-room'];
+const ids = ['bar', 'bar-block', 'bar-room', 'bar-offer', 'search-block', 'search', 'results', 'rates', 'details', 'pay', 'pay-restart', 'confirmed', 'confirmed-pending', 'manage', 'notice', 'check-in', 'check-in-done', 'calendar', 'calendar-leave', 'manage-balance', 'stay-guide', 'from-price-home', 'from-price-rooms', 'from-price-room'];
 // a seed photo that loads, for the room cards
 const room = await (await fetch(BASE + '/rooms/courtyard-double')).text();
 const photo = (room.match(/src="(\/media\/[^"]+)"/) || [])[1] || '';

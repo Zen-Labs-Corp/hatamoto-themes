@@ -29,9 +29,21 @@ Field types the templates rely on (from the hotel seed schemas):
 | room | gallery, amenities, highlights | array of strings (gallery: image URLs) |
 | room | size_m2, max_adults, max_children | integer |
 | room | beds, view | string |
+| room | stay_kind, location, registration_number, pets_note | string (`stay_kind: entire_place` makes it a home) |
+| room | bedrooms | integer |
+| room | bathrooms | number |
+| room | pets | boolean |
 | offer | image, summary | string (image URL) |
 | offer | valid_from, valid_to | string, `YYYY-MM-DD` |
 | offer | rate_code | string, links "Book this offer" to `/book?rate=<code>` when set |
+
+## Homes
+
+The home page, cards and grid are shot on the rentals sample site:
+
+```sh
+DEV_SITE_SEED=site-types/rentals/seed.json scripts/dev-site.sh rentals themes/yuugen --shots build/shots/yuugen-rentals
+```
 
 ## Tours
 

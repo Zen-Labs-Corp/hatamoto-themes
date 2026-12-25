@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.0
+
+- Homes: a room entry booked as a whole home (`stay_kind: entire_place`) shows "Homes", a facts row (sleeps, bedrooms, bathrooms, pets), a "See dates and prices" button to the stay-booking calendar, the area with a "View on a map" link (a plain link, nothing loads before a click) and the registration number when set. "In the home" names the amenities.
+- Home cards show sleeps, bedrooms and pets and the plugin's from price; a list of homes fills every row (no empty places at the end of the grid).
+- Styles for the stay-booking calendar (free, taken and no-arrival days are told apart by shape and text, not colour alone), the balance payment on My booking, the registration line and the house guide on /my-stay, light and dark.
+- Hotel rooms and every other list are unchanged.
+
 ## 0.3.2
 
 - The booking widget of the event-tickets plugin now uses the theme colours in light and dark mode. Secondary text, error text, field borders and the focus ring meet WCAG AA contrast on the tour panel.

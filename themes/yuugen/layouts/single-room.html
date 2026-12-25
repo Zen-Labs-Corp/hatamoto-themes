@@ -1,5 +1,27 @@
 {{define "content"}}{{$e := .Entity}}{{$a := .Attrs}}{{$feat := ""}}{{with $e}}{{with .Image}}{{$feat = .}}{{end}}{{end}}
-<article class="yg-wrap yg-room">
+{{if eq (printf "%v" $a.stay_kind) "entire_place"}}<article class="yg-wrap yg-room yg-room--home">
+<p class="yg-eyebrow">Homes</p>
+{{if or $feat $a.gallery}}<div class="yg-room__gallery">
+{{with $feat}}{{with imgsrc .}}<img class="yg-room__photo" src="{{.}}" alt="{{with $e}}{{.Title}}{{end}}" loading="eager">{{end}}{{end}}
+{{with $a.gallery}}<div class="yg-room__thumbs">{{range .}}{{if ne . $feat}}{{with imgsrc .}}<img src="{{.}}" alt="" loading="lazy">{{end}}{{end}}{{end}}</div>
+{{end}}</div>
+{{end}}<div class="yg-room__head">
+<h1>{{if $e}}{{$e.Title}}{{else}}{{.Page.Name}}{{end}}</h1>
+{{with $a.highlights}}<ul class="yg-room__highlights">{{range .}}<li>{{.}}</li>{{end}}</ul>
+{{end}}{{if or $a.max_adults $a.max_children $a.bedrooms $a.bathrooms $a.pets $a.size_m2 $a.beds}}<ul class="yg-facts yg-facts--home">{{if or $a.max_adults $a.max_children}}<li>Sleeps {{add $a.max_adults $a.max_children}}</li>{{end}}{{with $a.bedrooms}}<li>{{.}} {{if eq (printf "%v" .) "1"}}bedroom{{else}}bedrooms{{end}}</li>{{end}}{{with $a.bathrooms}}<li>{{.}} {{if eq (printf "%v" .) "1"}}bathroom{{else}}bathrooms{{end}}</li>{{end}}{{if $a.pets}}<li>Pets welcome</li>{{end}}{{with $a.size_m2}}<li>{{.}} m²</li>{{end}}{{with $a.beds}}<li>{{.}}</li>{{end}}</ul>
+{{end}}{{if $a.pets}}{{with $a.pets_note}}<p class="yg-room__note">{{.}}</p>
+{{end}}{{end}}</div>
+<aside class="yg-room__side">
+{{with $e}}{{template "section-dispatch" dict "Type" "room_from_price" "Content" (dict "room" .ID)}}
+<p><a class="hm-btn yg-cta--dates" href="/book?room={{.ID}}">See dates and prices</a></p>{{end}}
+{{with $a.location}}<p class="yg-map">{{.}} · <a href="{{printf "%s%s" "https://www.openstreetmap.org/search?query=" (urlquery .)}}" rel="nofollow noopener">View on a map</a></p>
+{{end}}{{with $a.registration_number}}<p class="yg-reg">Registration no. {{.}}</p>
+{{end}}</aside>
+<div class="yg-room__main">{{template "page-body" .}}
+{{with $a.amenities}}<h2 class="yg-room__h">In the home</h2>
+<ul class="yg-chips">{{range .}}<li>{{.}}</li>{{end}}</ul>
+{{end}}</div>
+</article>{{else}}<article class="yg-wrap yg-room">
 <p class="yg-eyebrow">Rooms</p>
 {{if or $feat $a.gallery}}<div class="yg-room__gallery">
 {{with $feat}}{{with imgsrc .}}<img class="yg-room__photo" src="{{.}}" alt="{{with $e}}{{.Title}}{{end}}" loading="eager">{{end}}{{end}}
@@ -15,4 +37,4 @@
 {{end}}</div>
 <aside class="yg-room__side">
 {{with $e}}{{template "section-dispatch" dict "Type" "room_from_price" "Content" (dict "room" .ID)}}{{end}}{{template "yg-booking-bar" $}}</aside>
-</article>{{end}}
+</article>{{end}}{{end}}
