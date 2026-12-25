@@ -1,0 +1,8 @@
+{{define "content"}}{{$e := .Entity}}{{$a := .Attrs}}{{$mp := dict}}{{with $a.meeting_point}}{{if eq (printf "%T" .) "map[string]interface {}"}}{{$mp = .}}{{end}}{{end}}
+<article class="om-wrap om-museum om-adm">
+<div class="om-adm__grid"><div class="om-adm__main"><h1 class="om-adm__title">{{if $e}}{{$e.Title}}{{else}}{{.Page.Name}}{{end}}</h1>{{with $a.summary}}<p class="om-phead__lede">{{.}}</p>{{end}}
+<section class="om-adm__panel" id="om-adm-book" aria-labelledby="om-adm-book-h" tabindex="-1"><h2 id="om-adm-book-h" class="om-vh">{{t . "book_a_time"}}</h2>
+{{if .Blocks}}{{template "page-body" .}}{{else}}{{$ph := .Site.Phone}}{{$em := ""}}{{with .Business}}{{with .Phone}}{{$ph = .}}{{end}}{{with .Email}}{{$em = .}}{{end}}{{end}}<p class="om-adm__ask">{{t . "ask_for_times"}}{{if or $ph $em}}: {{end}}{{if $ph}}<a href="{{cta (printf "%s" (telHref $ph))}}">{{$ph}}</a>{{end}}{{if and $ph $em}} · {{end}}{{if $em}}<a href="{{cta (printf "mailto:%s" $em)}}">{{$em}}</a>{{end}}.</p>{{end}}</section></div>
+<aside class="om-adm__side">{{with $a.price_note}}<div class="om-note"><p class="om-cap">{{t $ "price"}}</p><p>{{.}}</p></div>{{end}}
+{{if or $mp.name $mp.address $mp.directions}}<div class="om-note"><p class="om-cap">{{t $ "where"}}</p>{{with $mp.name}}<p><strong>{{.}}</strong></p>{{end}}{{with $mp.address}}<p>{{.}}</p>{{end}}{{with $mp.directions}}<p>{{.}}</p>{{end}}</div>{{end}}</aside></div>
+</article>{{end}}

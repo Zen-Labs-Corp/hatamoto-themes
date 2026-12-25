@@ -156,3 +156,38 @@
 .om-hours__list dt, .om-hours__list dd { margin: 0; }
 .om-hours__list dt { font-family: var(--hm-font-mono); }
 .om-hours__special { margin: 0 0 12px; padding: 0; list-style: none; }
+
+/* ---- admission page and the Book a time widget (plugin markup, two-class selectors) ---- */
+.om-adm { padding-block: clamp(32px, 5vw, 64px) 0; }
+.om-adm__grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 32px clamp(24px, 4vw, 56px); align-items: start; }
+.om-adm__main, .om-adm__side { min-width: 0; }
+.om-body .om-adm__title { margin: 0 0 16px; font-size: clamp(40px, 6vw, var(--om-t-h1)); line-height: 1.05; overflow-wrap: anywhere; }
+.om-adm__panel { margin-top: 24px; padding: 20px; border: 2px solid var(--hm-text); scroll-margin-top: 6rem; }
+.om-adm__panel .hm-container { max-width: none; padding-inline: 0; }
+.om-adm__ask { margin: 0; }
+.om-adm__side .om-note:first-child { margin-top: 0; }
+.om-adm .hm-event-tickets_book-time { margin-block: 12px; color: var(--hm-text); }
+.om-adm .hm-event-tickets_book-time .days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.om-adm .hm-event-tickets_book-time .day { min-height: 52px; border: 2px solid var(--om-line); background: var(--hm-bg); color: var(--hm-text); font: inherit; }
+.om-adm .hm-event-tickets_book-time .day .state { display: block; font: 500 var(--om-t-label)/1.2 var(--hm-font-mono); }
+.om-adm .hm-event-tickets_book-time .day[aria-pressed="true"] { background: var(--hm-text); border-color: var(--hm-text); color: var(--hm-bg); }
+.om-adm .hm-event-tickets_book-time .day[disabled] { color: var(--om-mute); text-decoration: line-through; }
+.om-adm .hm-event-tickets_book-time .times { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.om-adm .hm-event-tickets_book-time button.time-button { min-height: 44px; border: 2px solid var(--om-line); background: var(--hm-bg); color: var(--hm-text); font: inherit; }
+.om-adm .hm-event-tickets_book-time button.time-button[aria-pressed="true"] { background: var(--hm-text); border-color: var(--hm-text); color: var(--hm-bg); }
+.om-adm .hm-event-tickets_book-time button.time-button[disabled] { color: var(--om-mute); text-decoration: line-through; }
+.om-adm .hm-event-tickets_book-time .field input, .om-adm .hm-event-tickets_book-time .field select { min-height: 44px; border: 2px solid var(--om-line); }
+.om-adm .hm-event-tickets_book-time .field .invalid { border-color: var(--hm-primary); }
+.om-adm .hm-event-tickets_book-time .count button, .om-adm .hm-event-tickets_book-time .row button { min-width: 44px; min-height: 44px; }
+.om-adm .hm-event-tickets_book-time .status { min-height: 1.4em; }
+.om-adm .hm-event-tickets_book-time button:focus-visible, .om-adm .hm-event-tickets_book-time input:focus-visible, .om-adm .hm-event-tickets_book-time select:focus-visible { outline: 3px solid var(--hm-text); outline-offset: 2px; }
+.om-adm .hm-event-tickets_weekly-times .label { font: 500 var(--om-t-label)/1.4 var(--hm-font-mono); letter-spacing: .06em; text-transform: uppercase; }
+@media (min-width: 861px) {
+  .om-adm__side { position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow-y: auto; }
+}
+@media (max-width: 860px) {
+  .om-adm__grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 420px) {
+  .om-adm .hm-event-tickets_book-time .times { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
