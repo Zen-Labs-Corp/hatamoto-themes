@@ -79,5 +79,24 @@
 .yg-card__facts li + li::before { content: "·"; margin-inline: .5em; }
 .yg-card .sb-from-price { padding-top: .6rem; border-top: 1px solid var(--yg-line); font-size: 1.25rem; }
 
+/* homes grid: 6 tracks, 3 per row, the last row always fills (2 per row up to 1000px, 1 up to 640px) */
+.yg-grid--homes { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.yg-grid--homes > * { grid-column: span 3; }
+@media (min-width: 1001px) {
+  .yg-grid--homes > * { grid-column: span 2; }
+  .yg-grid--homes:has(> :last-child:nth-child(3n+2)) > :nth-last-child(-n+2) { grid-column: span 3; }
+  .yg-grid--homes:has(> :last-child:nth-child(3n+1):not(:first-child)) > :nth-last-child(-n+4) { grid-column: span 3; }
+}
+.yg-grid--homes > :only-child { grid-column: 1 / -1; }
+.yg-grid--homes > :only-child .yg-card__img { aspect-ratio: 16 / 7; }
 @media (max-width: 1000px) { .yg-grid--3 { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 640px) { .yg-grid--3, .yg-grid--2 { grid-template-columns: 1fr; } }
+@media (max-width: 1000px) {
+  .yg-grid--homes > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .yg-grid--homes > :last-child:nth-child(odd) .yg-card__img { aspect-ratio: 16 / 7; }
+}
+@media (max-width: 640px) {
+  .yg-grid--3, .yg-grid--2 { grid-template-columns: 1fr; }
+  .yg-grid--homes { grid-template-columns: 1fr; }
+  .yg-grid--homes > *, .yg-grid--homes > :last-child:nth-child(odd) { grid-column: auto; }
+  .yg-grid--homes .yg-card__img, .yg-grid--homes > :last-child:nth-child(odd) .yg-card__img { aspect-ratio: 4 / 3; }
+}
