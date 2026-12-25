@@ -45,7 +45,7 @@ page keeps rendering.
 | Sign in and account links (`members_links`) | on/off | off | Sign in next to Subscribe, and Sign in and Account in the menu and footer. Subscribe then goes to `/subscribe`. Turn on when a members plugin serves `/signin`, `/account` and `/subscribe`. |
 | Signed-in reader in the header (`members_session`) | on/off | on | With Sign in and account links on, a signed-in reader sees their name and Account, Saved posts and Sign out. Needs a members plugin that answers `/p/members/session`. |
 | Price line under the sign-up field (`rail_price_line`) | text | empty | A short line under the email field of the masthead, for example "Free. Pro is 90 EUR a year:", followed by a link to `/subscribe`. Shown only with Sign in and account links on. Empty hides it. |
-| Colour mode (`color_mode`) | `light`, `dark`, `auto` | `auto` | What a first visit shows; `auto` follows the system. Visitors can still switch with the header toggle. |
+| Colour mode (`color_mode`) | `light`, `dark`, `auto`, `institutional` | `auto` | What a first visit shows; `auto` follows the system; `institutional` is a high-contrast light palette for associations (dark through the toggle keeps high contrast). Visitors can still switch with the header toggle. |
 | Spacing (`density`) | `comfortable`, `compact` | `comfortable` | `compact` tightens the space between sections. |
 | Show “Powered by Hatamoto CMS” (`show_credit`) | boolean | `true` | the link to hatamoto.dev after the copyright in the footer |
 

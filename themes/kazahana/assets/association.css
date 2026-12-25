@@ -1,0 +1,38 @@
+/* Kazahana association. Not part of the bundle (it lives outside assets/css/), so publisher, podcast and course pages never pay for it.
+   Linked by kz-assoc-css in the <head> when the site uses the institutional colour mode, on resource pages and on pages with
+   the members directory, a member profile, dues with the invoice form, or an account with a listing or renewal.
+   Specificity rule: the members plugin prints its own <style> inside each section with one or two class selectors, after
+   this sheet. Every rule for plugin markup therefore starts with the section's wrapper class (.hm-section--members_*) plus the
+   plugin's root class (.hm-dir, .hm-prof, .hm-pricing), which beats it. Colour, type and radius come from the --kz-* / --hm-*
+   tokens only, so dark mode and Theme > Colours and fonts apply without blocks of their own.
+   This sheet loads after the owner's Theme > Colours style, so it never sets an --hm-* property: only --kz-* below. */
+
+/* ---- institutional colour mode (theme setting color_mode = institutional) ----
+   A calm, high-contrast palette: body text 7:1 or more, every other text and the focus ring 4.5:1 or more on paper and wash.
+   The light block needs :not([data-theme="dark"]): it has the same specificity as kazahana's dark block and loads later. */
+:root[data-kz-mode="institutional"]:not([data-theme="dark"]) {
+  --kz-paper: #fff;
+  --kz-surface: #fff;
+  --kz-wash: #f3f3f1;
+  --kz-ink: #0b0b0b;
+  --kz-ink-2: #3a3a3a;
+  --kz-ink-3: #565656;
+  --kz-hair: rgba(0, 0, 0, .2);
+  --kz-hair-2: rgba(0, 0, 0, .32);
+  --kz-edge: #6b6b6b;
+  --kz-focus: #0b0b0b;
+  --kz-link: #0b0b0b;
+}
+:root[data-kz-mode="institutional"][data-theme="dark"] {
+  --kz-paper: #000;
+  --kz-surface: #0d0d0d;
+  --kz-wash: #161616;
+  --kz-ink: #fff;
+  --kz-ink-2: #d6d6d6;
+  --kz-ink-3: #b8b8b8;
+  --kz-hair: rgba(255, 255, 255, .24);
+  --kz-hair-2: rgba(255, 255, 255, .38);
+  --kz-edge: #8c8c8c;
+  --kz-focus: #fff;
+  --kz-link: #fff;
+}
