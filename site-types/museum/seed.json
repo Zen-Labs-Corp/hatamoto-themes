@@ -1,0 +1,2595 @@
+{
+  "owner": {
+    "email": "owner@example.com",
+    "name": "Rowan Ellery",
+    "password": "theme-dev-password"
+  },
+  "site": {
+    "name": "Saltmarsh Museum",
+    "tagline": "An estuary museum and gallery on the old quay",
+    "colour": "#2c4a5e"
+  },
+  "business": {
+    "name": "Saltmarsh Museum & Gallery",
+    "type": "Museum",
+    "phone": "+44 1632 960123",
+    "email": "hello@example.com",
+    "currency": "GBP",
+    "address": {
+      "street": "1 Quay Street",
+      "city": "Saltmarsh",
+      "postal_code": "KB9 1QS",
+      "country": "GB"
+    },
+    "hours": "Tuesday to Sunday 10:00 to 17:00, closed Mondays"
+  },
+  "media": [
+    {
+      "name": "appeal-harbour-painting.png",
+      "file": "media/appeal-harbour-painting.png"
+    },
+    {
+      "name": "exh-harbour-gallery.png",
+      "file": "media/exh-harbour-gallery.png"
+    },
+    {
+      "name": "exh-low-tide-light.png",
+      "file": "media/exh-low-tide-light.png"
+    },
+    {
+      "name": "exh-ropes-and-nets.png",
+      "file": "media/exh-ropes-and-nets.png"
+    },
+    {
+      "name": "exh-tide-lines.png",
+      "file": "media/exh-tide-lines.png"
+    },
+    {
+      "name": "home-estuary.png",
+      "file": "media/home-estuary.png"
+    },
+    {
+      "name": "maker-ada-fennick.png",
+      "file": "media/maker-ada-fennick.png"
+    },
+    {
+      "name": "maker-edith-marlowe.png",
+      "file": "media/maker-edith-marlowe.png"
+    },
+    {
+      "name": "maker-nadia-orme.png",
+      "file": "media/maker-nadia-orme.png"
+    },
+    {
+      "name": "obj-brig-model-margaret-ann.png",
+      "file": "media/obj-brig-model-margaret-ann.png"
+    },
+    {
+      "name": "obj-estuary-chart-1792.png",
+      "file": "media/obj-estuary-chart-1792.png"
+    },
+    {
+      "name": "obj-ferry-point-1951.png",
+      "file": "media/obj-ferry-point-1951.png"
+    },
+    {
+      "name": "obj-harbour-plan-1864.png",
+      "file": "media/obj-harbour-plan-1864.png"
+    },
+    {
+      "name": "obj-lifeboat-crew-photograph.png",
+      "file": "media/obj-lifeboat-crew-photograph.png"
+    },
+    {
+      "name": "obj-low-water-at-ferry-point.png",
+      "file": "media/obj-low-water-at-ferry-point.png"
+    },
+    {
+      "name": "obj-mudflat-study-3.png",
+      "file": "media/obj-mudflat-study-3.png"
+    },
+    {
+      "name": "obj-oyster-fleet-photograph.png",
+      "file": "media/obj-oyster-fleet-photograph.png"
+    },
+    {
+      "name": "obj-oyster-smack-model.png",
+      "file": "media/obj-oyster-smack-model.png"
+    },
+    {
+      "name": "obj-quay-photograph-1902.png",
+      "file": "media/obj-quay-photograph-1902.png"
+    },
+    {
+      "name": "obj-saltings-at-dusk.png",
+      "file": "media/obj-saltings-at-dusk.png"
+    },
+    {
+      "name": "product-estuary-tea-towel.png",
+      "file": "media/product-estuary-tea-towel.png"
+    },
+    {
+      "name": "product-harbour-notebook.png",
+      "file": "media/product-harbour-notebook.png"
+    },
+    {
+      "name": "product-print-low-water-a3.png",
+      "file": "media/product-print-low-water-a3.png"
+    },
+    {
+      "name": "product-tide-lines-catalogue.png",
+      "file": "media/product-tide-lines-catalogue.png"
+    },
+    {
+      "name": "story-brig-model.png",
+      "file": "media/story-brig-model.png"
+    },
+    {
+      "name": "story-hanging-tide-lines.png",
+      "file": "media/story-hanging-tide-lines.png"
+    },
+    {
+      "name": "story-quay-photographs.png",
+      "file": "media/story-quay-photographs.png"
+    },
+    {
+      "name": "visit-entrance.png",
+      "file": "media/visit-entrance.png"
+    }
+  ],
+  "schemas": [
+    {
+      "slug": "maker",
+      "name": "Makers",
+      "description": null,
+      "like": "post",
+      "settings": {
+        "url_pattern": "/collection/makers/{slug}",
+        "archive_path": "/collection/makers"
+      },
+      "schema": {
+        "type": "object",
+        "title": "Maker",
+        "description": "An artist, maker or collector in the collection.",
+        "x-schema-org-type": "Person",
+        "properties": {
+          "life_dates": {
+            "type": "string",
+            "title": "Life dates",
+            "x-hm-field": "plaintext"
+          },
+          "birth_year": {
+            "type": "integer",
+            "title": "Birth year",
+            "x-schema-org-property": "birthDate"
+          },
+          "death_year": {
+            "type": "integer",
+            "title": "Death year",
+            "x-schema-org-property": "deathDate"
+          },
+          "nationality": {
+            "type": "string",
+            "title": "Nationality",
+            "x-hm-field": "plaintext",
+            "x-schema-org-property": "nationality"
+          },
+          "bio": {
+            "type": "string",
+            "title": "Biography",
+            "x-hm-field": "richtext",
+            "x-schema-org-property": "description"
+          },
+          "portrait": {
+            "type": "string",
+            "title": "Portrait",
+            "x-hm-field": "image",
+            "x-schema-org-property": "image"
+          }
+        },
+        "x-hm-order": [
+          "life_dates",
+          "birth_year",
+          "death_year",
+          "nationality",
+          "bio",
+          "portrait"
+        ]
+      }
+    },
+    {
+      "slug": "object",
+      "name": "Collection objects",
+      "description": null,
+      "like": "post",
+      "settings": {
+        "url_pattern": "/collection/{slug}",
+        "archive_path": "/collection"
+      },
+      "schema": {
+        "type": "object",
+        "title": "Collection object",
+        "description": "One object in the collection, with its record.",
+        "x-schema-org-type": "VisualArtwork",
+        "properties": {
+          "images": {
+            "type": "array",
+            "title": "Images",
+            "items": {
+              "type": "string",
+              "x-hm-field": "image"
+            },
+            "maxItems": 12,
+            "x-schema-org-property": "image"
+          },
+          "object_number": {
+            "type": "string",
+            "title": "Object number",
+            "x-hm-field": "plaintext",
+            "x-schema-org-property": "identifier"
+          },
+          "maker": {
+            "type": "array",
+            "title": "Maker",
+            "items": {
+              "type": "string"
+            },
+            "x-entity-schema": "maker",
+            "x-multiple": false,
+            "maxItems": 1
+          },
+          "maker_text": {
+            "type": "string",
+            "title": "Maker as written",
+            "x-hm-field": "plaintext",
+            "description": "Used when there is no maker entry.",
+            "x-schema-org-property": "creator"
+          },
+          "date_made": {
+            "type": "string",
+            "title": "Date made",
+            "x-hm-field": "plaintext",
+            "description": "For example about 1500 BC.",
+            "x-schema-org-property": "dateCreated"
+          },
+          "year": {
+            "type": "integer",
+            "title": "Year",
+            "description": "Used to sort and filter."
+          },
+          "medium": {
+            "type": "string",
+            "title": "Medium",
+            "x-hm-field": "plaintext",
+            "x-schema-org-property": "artMedium"
+          },
+          "dimensions": {
+            "type": "string",
+            "title": "Dimensions",
+            "x-hm-field": "plaintext"
+          },
+          "place_made": {
+            "type": "string",
+            "title": "Place made",
+            "x-hm-field": "plaintext",
+            "x-schema-org-property": "locationCreated"
+          },
+          "credit_line": {
+            "type": "string",
+            "title": "Credit line",
+            "x-hm-field": "plaintext",
+            "x-schema-org-property": "creditText"
+          },
+          "acquired": {
+            "type": "string",
+            "title": "How it was acquired",
+            "x-hm-field": "plaintext"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label",
+            "x-hm-field": "richtext"
+          },
+          "story": {
+            "type": "string",
+            "title": "Story",
+            "x-hm-field": "richtext"
+          },
+          "provenance": {
+            "type": "string",
+            "title": "Provenance",
+            "x-hm-field": "richtext"
+          },
+          "rights": {
+            "type": "string",
+            "title": "Image rights",
+            "enum": [
+              "public_domain",
+              "cc0",
+              "cc_by",
+              "cc_by_nc",
+              "in_copyright",
+              "unknown",
+              "no_images"
+            ],
+            "description": "Downloads are offered only for public_domain, cc0 and cc_by. no_images shows no image at all."
+          },
+          "display": {
+            "type": "string",
+            "title": "On display",
+            "enum": [
+              "on_display",
+              "in_store",
+              "on_loan"
+            ]
+          },
+          "location": {
+            "type": "string",
+            "title": "Gallery",
+            "x-hm-field": "plaintext",
+            "description": "The public gallery name only, never a storage location."
+          },
+          "content_note": {
+            "type": "string",
+            "title": "Content note",
+            "x-hm-field": "plaintext",
+            "description": "When set, the images stay behind a note the visitor opens."
+          },
+          "print": {
+            "type": "array",
+            "title": "Print for sale",
+            "items": {
+              "type": "string"
+            },
+            "x-entity-schema": "product",
+            "x-multiple": false,
+            "maxItems": 1
+          }
+        },
+        "x-hm-order": [
+          "images",
+          "object_number",
+          "maker",
+          "maker_text",
+          "date_made",
+          "year",
+          "medium",
+          "dimensions",
+          "place_made",
+          "credit_line",
+          "acquired",
+          "label",
+          "story",
+          "provenance",
+          "rights",
+          "display",
+          "location",
+          "content_note",
+          "print"
+        ]
+      }
+    },
+    {
+      "slug": "exhibition",
+      "name": "Exhibitions",
+      "description": null,
+      "like": "post",
+      "settings": {
+        "url_pattern": "/exhibitions/{slug}",
+        "archive_path": "/exhibitions"
+      },
+      "schema": {
+        "type": "object",
+        "title": "Exhibition",
+        "description": "A show in the galleries: now, coming soon, always on or past.",
+        "x-schema-org-type": "ExhibitionEvent",
+        "properties": {
+          "hero": {
+            "type": "string",
+            "title": "Hero image",
+            "x-hm-field": "image",
+            "x-schema-org-property": "image"
+          },
+          "starts_on": {
+            "type": "string",
+            "title": "Opens on",
+            "format": "date",
+            "x-schema-org-property": "startDate"
+          },
+          "ends_on": {
+            "type": "string",
+            "title": "Closes on",
+            "format": "date",
+            "description": "Leave empty for an open-ended show.",
+            "x-schema-org-property": "endDate"
+          },
+          "permanent": {
+            "type": "boolean",
+            "title": "Always on",
+            "description": "A permanent display. It is always shown as on now."
+          },
+          "ticketed": {
+            "type": "boolean",
+            "title": "Ticketed",
+            "description": "Visitors book a time for this show."
+          },
+          "price_note": {
+            "type": "string",
+            "title": "Price note",
+            "x-hm-field": "plaintext"
+          },
+          "where": {
+            "type": "string",
+            "title": "Where",
+            "x-hm-field": "plaintext",
+            "description": "The gallery name.",
+            "x-schema-org-property": "location"
+          },
+          "curators": {
+            "type": "string",
+            "title": "Curators",
+            "x-hm-field": "plaintext"
+          },
+          "objects": {
+            "type": "array",
+            "title": "Objects in the show",
+            "items": {
+              "type": "string"
+            },
+            "x-entity-schema": "object"
+          },
+          "access_notes": {
+            "type": "string",
+            "title": "Access notes",
+            "x-hm-field": "plaintext",
+            "format": "textarea"
+          },
+          "credit": {
+            "type": "string",
+            "title": "Credit",
+            "x-hm-field": "plaintext"
+          }
+        },
+        "x-hm-order": [
+          "hero",
+          "starts_on",
+          "ends_on",
+          "permanent",
+          "ticketed",
+          "price_note",
+          "where",
+          "curators",
+          "objects",
+          "access_notes",
+          "credit"
+        ]
+      }
+    },
+    {
+      "slug": "appeal",
+      "name": "Appeals",
+      "description": null,
+      "like": "post",
+      "settings": {
+        "url_pattern": "/support/appeals/{slug}",
+        "archive_path": "/support/appeals"
+      },
+      "schema": {
+        "type": "object",
+        "title": "Appeal",
+        "description": "A time-boxed appeal with a goal.",
+        "properties": {
+          "hero": {
+            "type": "string",
+            "title": "Hero image",
+            "x-hm-field": "image"
+          },
+          "summary": {
+            "type": "string",
+            "title": "Summary",
+            "x-hm-field": "plaintext"
+          },
+          "goal_amount": {
+            "type": "integer",
+            "title": "Goal amount",
+            "description": "Whole currency units.",
+            "minimum": 1
+          },
+          "goal_ends_on": {
+            "type": "string",
+            "title": "Ends on",
+            "format": "date"
+          },
+          "gift_examples": {
+            "type": "array",
+            "title": "Gift examples",
+            "description": "Amounts in whole currency units with what each one does.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "amount": {
+                  "type": "integer",
+                  "title": "Amount",
+                  "minimum": 1
+                },
+                "label": {
+                  "type": "string",
+                  "title": "What it does",
+                  "x-hm-field": "plaintext"
+                }
+              }
+            }
+          }
+        },
+        "x-hm-order": [
+          "hero",
+          "summary",
+          "goal_amount",
+          "goal_ends_on",
+          "gift_examples"
+        ]
+      }
+    },
+    {
+      "slug": "admission",
+      "name": "Admission",
+      "description": null,
+      "like": "post",
+      "settings": {
+        "url_pattern": "/{slug}"
+      },
+      "schema": {
+        "type": "object",
+        "title": "Admission",
+        "description": "The one entry visitors book general admission on.",
+        "properties": {
+          "summary": {
+            "type": "string",
+            "title": "Summary",
+            "x-hm-field": "plaintext"
+          },
+          "price_note": {
+            "type": "string",
+            "title": "Price note",
+            "x-hm-field": "plaintext"
+          },
+          "meeting_point": {
+            "type": "object",
+            "title": "Meeting point",
+            "properties": {
+              "name": {
+                "type": "string",
+                "title": "Name",
+                "maxLength": 120
+              },
+              "address": {
+                "type": "string",
+                "title": "Address",
+                "maxLength": 200
+              },
+              "directions": {
+                "type": "string",
+                "title": "How to find it",
+                "maxLength": 600,
+                "format": "textarea",
+                "x-hm-field": "plaintext"
+              },
+              "map_query": {
+                "type": "string",
+                "title": "Map search text",
+                "maxLength": 200
+              }
+            }
+          }
+        },
+        "x-hm-order": [
+          "summary",
+          "price_note",
+          "meeting_point"
+        ]
+      }
+    },
+    {
+      "slug": "product",
+      "name": "Products",
+      "description": "A product buyers can add to the cart.",
+      "like": "post",
+      "settings": {
+        "url_pattern": "/products/{slug}",
+        "archive_path": "/shop"
+      },
+      "schema": {
+        "type": "object",
+        "title": "Product",
+        "description": "A product buyers can add to the cart.",
+        "properties": {
+          "gallery": {
+            "type": "array",
+            "title": "Gallery",
+            "items": {
+              "type": "string",
+              "x-hm-field": "image"
+            },
+            "maxItems": 12
+          },
+          "price": {
+            "type": "number",
+            "title": "Price",
+            "description": "Price in the site currency, at most 2 decimals.",
+            "minimum": 0
+          },
+          "compare_at_price": {
+            "type": "number",
+            "title": "Compare-at price",
+            "minimum": 0
+          },
+          "summary": {
+            "type": "string",
+            "title": "Summary",
+            "format": "textarea",
+            "x-hm-field": "plaintext"
+          },
+          "details": {
+            "type": "string",
+            "title": "Details",
+            "x-hm-field": "richtext"
+          },
+          "option_label": {
+            "type": "string",
+            "title": "Option label",
+            "x-hm-field": "plaintext",
+            "maxLength": 40
+          },
+          "variants": {
+            "type": "array",
+            "title": "Variants",
+            "maxItems": 100,
+            "items": {
+              "type": "object",
+              "properties": {
+                "key": {
+                  "type": "string",
+                  "title": "Key",
+                  "pattern": "^[a-z0-9][a-z0-9-]{0,39}$"
+                },
+                "label": {
+                  "type": "string",
+                  "title": "Label",
+                  "x-hm-field": "plaintext",
+                  "maxLength": 60
+                },
+                "sku": {
+                  "type": "string",
+                  "title": "SKU",
+                  "x-hm-field": "plaintext",
+                  "maxLength": 64
+                },
+                "price": {
+                  "type": "number",
+                  "title": "Price",
+                  "minimum": 0
+                },
+                "image": {
+                  "type": "string",
+                  "title": "Image",
+                  "x-hm-field": "image"
+                },
+                "weight_g": {
+                  "type": "integer",
+                  "title": "Weight (g)",
+                  "minimum": 0
+                },
+                "gtin": {
+                  "type": "string",
+                  "title": "GTIN",
+                  "pattern": "^([0-9]{8}|[0-9]{12,14})$"
+                }
+              },
+              "required": [
+                "key",
+                "label"
+              ],
+              "x-hm-order": [
+                "key",
+                "label",
+                "sku",
+                "price",
+                "image",
+                "weight_g",
+                "gtin"
+              ]
+            }
+          },
+          "sku": {
+            "type": "string",
+            "title": "SKU",
+            "x-hm-field": "plaintext",
+            "maxLength": 64
+          },
+          "weight_g": {
+            "type": "integer",
+            "title": "Weight (g)",
+            "minimum": 0
+          },
+          "brand": {
+            "type": "string",
+            "title": "Brand",
+            "x-hm-field": "plaintext",
+            "maxLength": 120
+          },
+          "gtin": {
+            "type": "string",
+            "title": "GTIN",
+            "pattern": "^([0-9]{8}|[0-9]{12,14})$"
+          },
+          "tax_code": {
+            "type": "string",
+            "title": "Tax code",
+            "x-hm-field": "plaintext",
+            "maxLength": 64
+          },
+          "confirm_text": {
+            "type": "string",
+            "title": "Buyer must confirm",
+            "x-hm-field": "plaintext",
+            "maxLength": 200
+          },
+          "pickup_only": {
+            "type": "boolean",
+            "title": "Collection only",
+            "default": false
+          },
+          "max_per_order": {
+            "type": "integer",
+            "title": "Max per order",
+            "minimum": 0,
+            "default": 0
+          },
+          "no_withdrawal": {
+            "type": "boolean",
+            "title": "No right of withdrawal",
+            "default": false
+          },
+          "specs": {
+            "type": "array",
+            "title": "Facts",
+            "maxItems": 20,
+            "items": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "type": "string",
+                  "title": "Label",
+                  "x-hm-field": "plaintext",
+                  "maxLength": 40
+                },
+                "value": {
+                  "type": "string",
+                  "title": "Value",
+                  "x-hm-field": "plaintext",
+                  "maxLength": 120
+                }
+              },
+              "required": [
+                "label",
+                "value"
+              ],
+              "x-hm-order": [
+                "label",
+                "value"
+              ]
+            }
+          },
+          "quantity_step": {
+            "type": "integer",
+            "title": "Sold in steps of",
+            "minimum": 1,
+            "maximum": 48,
+            "default": 1
+          },
+          "min_per_order": {
+            "type": "integer",
+            "title": "Minimum per order",
+            "minimum": 0,
+            "maximum": 480,
+            "default": 0
+          }
+        },
+        "required": [
+          "price"
+        ],
+        "x-hm-order": [
+          "gallery",
+          "price",
+          "compare_at_price",
+          "summary",
+          "details",
+          "option_label",
+          "variants",
+          "sku",
+          "weight_g",
+          "brand",
+          "gtin",
+          "tax_code",
+          "confirm_text",
+          "pickup_only",
+          "max_per_order",
+          "no_withdrawal",
+          "specs",
+          "quantity_step",
+          "min_per_order"
+        ]
+      }
+    },
+    {
+      "slug": "museum-page",
+      "name": "Museum pages",
+      "description": "Pages with nested paths: donate, thanks, manage.",
+      "like": "page",
+      "settings": {
+        "url_pattern": "/{path}"
+      }
+    }
+  ],
+  "categories": [
+    {
+      "slug": "stories",
+      "name": "Stories"
+    }
+  ],
+  "forms": [
+    {
+      "slug": "group-visit",
+      "name": "School and group visit enquiry",
+      "fields": [
+        {
+          "id": "f_org",
+          "type": "text",
+          "label": "School or group",
+          "name": "organisation",
+          "required": true
+        },
+        {
+          "id": "f_name",
+          "type": "text",
+          "label": "Contact name",
+          "name": "name",
+          "required": true
+        },
+        {
+          "id": "f_email",
+          "type": "email",
+          "label": "Email",
+          "name": "email",
+          "required": true
+        },
+        {
+          "id": "f_phone",
+          "type": "phone",
+          "label": "Phone",
+          "name": "phone",
+          "required": false
+        },
+        {
+          "id": "f_dates",
+          "type": "textarea",
+          "label": "Preferred dates",
+          "name": "preferred_dates",
+          "required": false
+        },
+        {
+          "id": "f_size",
+          "type": "number",
+          "label": "Group size",
+          "name": "group_size",
+          "required": true,
+          "validation": {
+            "min": 1,
+            "message": "Enter a group size of 1 or more"
+          }
+        },
+        {
+          "id": "f_ages",
+          "type": "select",
+          "label": "Age band",
+          "name": "age_band",
+          "required": false,
+          "options": [
+            {
+              "label": "Under 5",
+              "value": "under_5"
+            },
+            {
+              "label": "5 to 7",
+              "value": "5_to_7"
+            },
+            {
+              "label": "8 to 11",
+              "value": "8_to_11"
+            },
+            {
+              "label": "12 to 15",
+              "value": "12_to_15"
+            },
+            {
+              "label": "16 to 18",
+              "value": "16_to_18"
+            },
+            {
+              "label": "Adults",
+              "value": "adults"
+            }
+          ]
+        },
+        {
+          "id": "f_needs",
+          "type": "textarea",
+          "label": "Access or learning needs",
+          "name": "needs",
+          "required": false
+        },
+        {
+          "id": "f_consent",
+          "type": "consent",
+          "label": "I agree you may store these details to reply to my enquiry",
+          "name": "consent",
+          "required": true,
+          "link": "/privacy"
+        }
+      ],
+      "settings": {
+        "submit_button_text": "Send enquiry",
+        "success_message": "Thank you. We will reply soon.",
+        "store_submissions": true,
+        "retention_days": 365,
+        "no_ip": true
+      }
+    },
+    {
+      "slug": "venue-hire",
+      "name": "Venue hire enquiry",
+      "fields": [
+        {
+          "id": "f_name",
+          "type": "text",
+          "label": "Your name",
+          "name": "name",
+          "required": true
+        },
+        {
+          "id": "f_email",
+          "type": "email",
+          "label": "Email",
+          "name": "email",
+          "required": true
+        },
+        {
+          "id": "f_phone",
+          "type": "phone",
+          "label": "Phone",
+          "name": "phone",
+          "required": false
+        },
+        {
+          "id": "f_date",
+          "type": "date",
+          "label": "Preferred date",
+          "name": "date",
+          "required": false
+        },
+        {
+          "id": "f_guests",
+          "type": "number",
+          "label": "Number of guests",
+          "name": "guests",
+          "required": true,
+          "validation": {
+            "min": 1,
+            "message": "Enter 1 or more guests"
+          }
+        },
+        {
+          "id": "f_type",
+          "type": "select",
+          "label": "Type of event",
+          "name": "event_type",
+          "required": false,
+          "options": [
+            {
+              "label": "Wedding",
+              "value": "wedding"
+            },
+            {
+              "label": "Dinner",
+              "value": "dinner"
+            },
+            {
+              "label": "Meeting",
+              "value": "meeting"
+            },
+            {
+              "label": "Private view",
+              "value": "private_view"
+            },
+            {
+              "label": "Filming",
+              "value": "filming"
+            },
+            {
+              "label": "Other",
+              "value": "other"
+            }
+          ]
+        },
+        {
+          "id": "f_message",
+          "type": "textarea",
+          "label": "Tell us about your event",
+          "name": "message",
+          "required": false
+        },
+        {
+          "id": "f_consent",
+          "type": "consent",
+          "label": "I agree you may store these details to reply to my enquiry",
+          "name": "consent",
+          "required": true,
+          "link": "/privacy"
+        }
+      ],
+      "settings": {
+        "submit_button_text": "Send enquiry",
+        "success_message": "Thank you. We will reply soon.",
+        "store_submissions": true,
+        "retention_days": 365,
+        "no_ip": true
+      }
+    },
+    {
+      "slug": "volunteer",
+      "name": "Volunteer application",
+      "fields": [
+        {
+          "id": "f_name",
+          "type": "text",
+          "label": "Your name",
+          "name": "name",
+          "required": true
+        },
+        {
+          "id": "f_email",
+          "type": "email",
+          "label": "Email",
+          "name": "email",
+          "required": true
+        },
+        {
+          "id": "f_phone",
+          "type": "phone",
+          "label": "Phone",
+          "name": "phone",
+          "required": false
+        },
+        {
+          "id": "f_avail",
+          "type": "checkbox",
+          "label": "When can you help?",
+          "name": "availability",
+          "required": false,
+          "options": [
+            {
+              "label": "Weekday daytime",
+              "value": "weekday_day"
+            },
+            {
+              "label": "Weekday evenings",
+              "value": "weekday_evening"
+            },
+            {
+              "label": "Weekends",
+              "value": "weekend"
+            }
+          ]
+        },
+        {
+          "id": "f_interests",
+          "type": "checkbox",
+          "label": "What would you like to do?",
+          "name": "interests",
+          "required": false,
+          "options": [
+            {
+              "label": "Welcome visitors",
+              "value": "welcome"
+            },
+            {
+              "label": "Guided tours",
+              "value": "tours"
+            },
+            {
+              "label": "Collections care",
+              "value": "collections"
+            },
+            {
+              "label": "Events",
+              "value": "events"
+            },
+            {
+              "label": "Learning sessions",
+              "value": "learning"
+            }
+          ]
+        },
+        {
+          "id": "f_over18",
+          "type": "consent",
+          "label": "I am 18 or over",
+          "name": "over_18",
+          "required": true
+        },
+        {
+          "id": "f_consent",
+          "type": "consent",
+          "label": "I agree you may store these details to contact me about volunteering",
+          "name": "consent",
+          "required": true,
+          "link": "/privacy"
+        }
+      ],
+      "settings": {
+        "submit_button_text": "Send application",
+        "success_message": "Thank you. We will be in touch soon.",
+        "store_submissions": true,
+        "retention_days": 365,
+        "no_ip": true
+      }
+    }
+  ],
+  "pages": [
+    {
+      "home": true,
+      "name": "Home",
+      "sections": [
+        {
+          "id": "hero",
+          "type": "hero",
+          "content": {
+            "eyebrow": "Open today 10:00 to 17:00 · Last entry 16:30 · Closed Mondays",
+            "headline": "Saltmarsh Museum & Gallery",
+            "subheadline": "<p>Paintings, maps, ship models and photographs from the estuary and its harbour.</p>",
+            "primaryCta": "Book tickets",
+            "ctaUrl": "/tickets",
+            "secondaryCta": "Plan your visit",
+            "secondaryCtaUrl": "/visit",
+            "layout": "split",
+            "heroImage": "{{media:home-estuary.png}}",
+            "imageAlt": "A wide estuary at low tide with a harbour wall"
+          }
+        },
+        {
+          "id": "exhibitions",
+          "type": "entry_list",
+          "content": {
+            "heading": "Exhibitions",
+            "schema": "exhibition",
+            "order": "newest",
+            "limit": 3,
+            "display": "cards",
+            "showImage": true,
+            "showExcerpt": true,
+            "moreLabel": "All exhibitions",
+            "moreUrl": "/exhibitions",
+            "emptyText": "No exhibitions yet."
+          }
+        },
+        {
+          "id": "collection",
+          "type": "entry_list",
+          "content": {
+            "heading": "From the collection",
+            "schema": "object",
+            "filterAttr": "display",
+            "filterValue": "on_display",
+            "order": "newest",
+            "limit": 3,
+            "display": "cards",
+            "showImage": true,
+            "showExcerpt": true,
+            "moreLabel": "Explore the collection",
+            "moreUrl": "/collection",
+            "emptyText": "No objects yet."
+          }
+        },
+        {
+          "id": "appeal",
+          "type": "cta",
+          "content": {
+            "headline": "Bring the harbour painting home",
+            "subheadline": "<p>We are raising £30,000 to buy back a lost harbour painting.</p>",
+            "buttonText": "Give to the appeal",
+            "buttonUrl": "/support/appeals/bring-the-harbour-painting-home",
+            "backgroundStyle": "tinted"
+          }
+        },
+        {
+          "id": "shop",
+          "type": "entry_list",
+          "content": {
+            "heading": "Shop",
+            "schema": "product",
+            "order": "newest",
+            "limit": 4,
+            "display": "cards",
+            "showImage": true,
+            "showExcerpt": true,
+            "moreLabel": "Visit the shop",
+            "moreUrl": "/shop",
+            "emptyText": "No products yet."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "visit",
+      "name": "Visit",
+      "description": "Opening hours, prices and how to get here.",
+      "sections": [
+        {
+          "id": "content-1",
+          "type": "content",
+          "content": {
+            "headline": "Visit",
+            "body": "<figure><img src=\"{{media:visit-entrance.png}}\" alt=\"The museum entrance on the quay\" width=\"1200\" height=\"800\"></figure><p>Open Tuesday to Sunday 10:00 to 17:00. Last entry 16:30. Closed Mondays.</p><p>Adult £8 · Concession £6 · Under 18, carers Free · Members Free.</p><p>The museum is step-free, with a lift to the galleries, a quiet room and seating throughout. Details are on the <a href=\"/access\">access page</a>.</p><p><a href=\"/tickets\">Book tickets</a></p>"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "whats-on",
+      "name": "What's on",
+      "description": "Talks, workshops and family days.",
+      "sections": [
+        {
+          "id": "content-1",
+          "type": "content",
+          "content": {
+            "headline": "What's on",
+            "body": "<p>Talks, workshops and family days at the museum. Add the Event calendar list or calendar widget here.</p>"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "learning",
+      "name": "Learning",
+      "description": "School and group visits.",
+      "sections": [
+        {
+          "id": "content-1",
+          "type": "content",
+          "content": {
+            "headline": "Learning",
+            "body": "<p>We welcome schools and groups with hands-on sessions about the estuary, boats and the people who worked on the quay.</p><p>Tell us about your group and we will be in touch.</p><p>[form slug=\"group-visit\"]</p>"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "support",
+      "name": "Support us",
+      "description": "Ways to support the museum.",
+      "sections": [
+        {
+          "id": "content-1",
+          "type": "content",
+          "content": {
+            "headline": "Support us",
+            "body": "<p>The museum is a charity. Members, donors, volunteers and shoppers keep the galleries open.</p><ul><li><a href=\"/subscribe\">Become a member</a></li><li><a href=\"/donate\">Make a donation</a></li><li><a href=\"/support/appeals\">Current appeals</a></li><li><a href=\"/volunteer\">Volunteer</a></li></ul>"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "subscribe",
+      "name": "Membership",
+      "description": "Join for free entry and previews.",
+      "sections": [
+        {
+          "id": "content-1",
+          "type": "content",
+          "content": {
+            "headline": "Membership",
+            "body": "<p>Members get free entry all year, previews of every show and a discount in the shop.</p>"
+          }
+        },
+        {
+          "id": "pricing",
+          "type": "members_pricing",
+          "content": {
+            "payments_ready": true,
+            "email_needed": false,
+            "from": "/",
+            "annual_only": true,
+            "show_free": false,
+            "tiers": [
+              {
+                "slug": "individual",
+                "name": "Individual",
+                "monthly": "Yearly",
+                "annual": "£40 a year",
+                "invoice": false,
+                "benefits": [
+                  "Free entry to every show",
+                  "Previews",
+                  "10% off in the shop"
+                ],
+                "per_year": "£40 per year"
+              },
+              {
+                "slug": "joint",
+                "name": "Joint",
+                "monthly": "Yearly",
+                "annual": "£65 a year",
+                "invoice": false,
+                "benefits": [
+                  "For two adults at one address",
+                  "Children included",
+                  "All Individual benefits"
+                ],
+                "per_year": "£65 per year"
+              },
+              {
+                "slug": "supporter",
+                "name": "Supporter",
+                "monthly": "Yearly",
+                "annual": "£150 a year",
+                "invoice": false,
+                "benefits": [
+                  "All of Joint",
+                  "Your name in our annual review"
+                ],
+                "per_year": "£150 per year"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "signin",
+      "name": "Sign in",
+      "description": "Sign in to your membership.",
+      "sections": [
+        {
+          "id": "content-1",
+          "type": "content",
+          "content": {
+            "headline": "Sign in",
+            "body": "<p>Sign in to see your membership.</p>"
+          }
+        },
+        {
+          "id": "signin",
+          "type": "members_signin",
+          "content": {}
+        }
+      ]
+    },
+    {
+      "slug": "welcome",
+      "name": "Welcome",
+      "description": "Welcome, new member.",
+      "sections": [
+        {
+          "id": "content-1",
+          "type": "content",
+          "content": {
+            "headline": "Welcome",
+            "body": "<p>Thank you for joining. Your membership card is in your account.</p>"
+          }
+        },
+        {
+          "id": "welcome",
+          "type": "members_welcome",
+          "content": {}
+        }
+      ]
+    },
+    {
+      "slug": "account",
+      "name": "Your account",
+      "description": "Your membership and orders.",
+      "sections": [
+        {
+          "id": "account",
+          "type": "members_account",
+          "content": {
+            "anchor": "cart"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "cart",
+      "name": "Cart",
+      "description": "Your shopping cart.",
+      "sections": [
+        {
+          "id": "content-1",
+          "type": "content",
+          "content": {
+            "headline": "Cart",
+            "body": "<p>Online ordering is not available here until the Cart plugin is installed.</p>",
+            "anchor": "cart"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "checkout",
+      "name": "Checkout",
+      "description": "Pay for your order.",
+      "sections": [
+        {
+          "id": "content-1",
+          "type": "content",
+          "content": {
+            "headline": "Checkout",
+            "body": "<p>Online ordering is not available here until the Cart plugin is installed.</p>",
+            "anchor": "cart"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "order",
+      "name": "Your order",
+      "description": "Your order confirmation.",
+      "sections": [
+        {
+          "id": "content-1",
+          "type": "content",
+          "content": {
+            "headline": "Your order",
+            "body": "<p>Online ordering is not available here until the Cart plugin is installed.</p>",
+            "anchor": "cart"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "orders",
+      "name": "Your orders",
+      "description": "Past orders.",
+      "sections": [
+        {
+          "id": "content-1",
+          "type": "content",
+          "content": {
+            "headline": "Your orders",
+            "body": "<p>Online ordering is not available here until the Cart plugin is installed.</p>",
+            "anchor": "cart"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "gift-card",
+      "name": "Gift cards",
+      "description": "Buy a gift card.",
+      "sections": [
+        {
+          "id": "content-1",
+          "type": "content",
+          "content": {
+            "headline": "Gift cards",
+            "body": "<p>Online ordering is not available here until the Cart plugin is installed.</p>",
+            "anchor": "cart"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "unsubscribe",
+      "name": "Unsubscribe",
+      "description": "Stop email from the shop.",
+      "sections": [
+        {
+          "id": "content-1",
+          "type": "content",
+          "content": {
+            "headline": "Unsubscribe",
+            "body": "<p>Online ordering is not available here until the Cart plugin is installed.</p>",
+            "anchor": "cart"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "alert",
+      "name": "Stock alert",
+      "description": "Back in stock alerts.",
+      "sections": [
+        {
+          "id": "content-1",
+          "type": "content",
+          "content": {
+            "headline": "Stock alert",
+            "body": "<p>Online ordering is not available here until the Cart plugin is installed.</p>",
+            "anchor": "cart"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "access",
+      "name": "Access",
+      "description": "Access information for visitors.",
+      "sections": [
+        {
+          "id": "content-1",
+          "type": "content",
+          "content": {
+            "headline": "Access",
+            "body": "<p>The museum has step-free entry by the garden gate, a lift to every gallery, accessible toilets and a quiet room. Assistance dogs are welcome.</p><p>Large-print guides and a sensory map are at the front desk.</p>"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "hire",
+      "name": "Venue hire",
+      "description": "Hire the galleries for an event.",
+      "sections": [
+        {
+          "id": "content-1",
+          "type": "content",
+          "content": {
+            "headline": "Venue hire",
+            "body": "<p>The Harbour Gallery and the garden room can be hired for talks, parties and meetings.</p><p>[form slug=\"venue-hire\"]</p>"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "volunteer",
+      "name": "Volunteer",
+      "description": "Join our volunteers.",
+      "sections": [
+        {
+          "id": "content-1",
+          "type": "content",
+          "content": {
+            "headline": "Volunteer",
+            "body": "<p>Volunteers welcome visitors, help in the archive and run family days.</p><p>[form slug=\"volunteer\"]</p>"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "about",
+      "name": "About",
+      "description": "About the museum.",
+      "sections": [
+        {
+          "id": "content-1",
+          "type": "content",
+          "content": {
+            "headline": "About",
+            "body": "<p>Saltmarsh Museum & Gallery is a small museum on the old quay. It looks after about 1,200 objects about the estuary, the harbour and the people who lived beside them.</p>"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "contact",
+      "name": "Contact",
+      "description": "How to reach us.",
+      "sections": [
+        {
+          "id": "content-1",
+          "type": "content",
+          "content": {
+            "headline": "Contact",
+            "body": "<p>Saltmarsh Museum & Gallery, 1 Quay Street, Saltmarsh KB9 1QS.</p><p>Telephone 01632 960123. Email hello@example.com.</p>"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "faq",
+      "name": "FAQ",
+      "description": "Common questions.",
+      "sections": [
+        {
+          "id": "content-1",
+          "type": "content",
+          "content": {
+            "headline": "FAQ",
+            "body": "<p><strong>Do I need to book?</strong> Walk-ins are welcome when there is room; booking guarantees your time.</p><p><strong>Can I take photographs?</strong> Yes, without flash, unless a sign says otherwise.</p>"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "terms",
+      "name": "Terms",
+      "description": "Terms of use and sale.",
+      "sections": [
+        {
+          "id": "content-1",
+          "type": "content",
+          "content": {
+            "headline": "Terms",
+            "body": "<p><strong>Edit before publishing.</strong> This is starter text, not legal advice. Replace it with your own.</p><p>Terms of use and sale go here.</p>"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "privacy",
+      "name": "Privacy",
+      "description": "How we use your data.",
+      "sections": [
+        {
+          "id": "content-1",
+          "type": "content",
+          "content": {
+            "headline": "Privacy",
+            "body": "<p><strong>Edit before publishing.</strong> This is starter text, not legal advice. Replace it with your own.</p><p>Your privacy policy goes here.</p>"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "accessibility-statement",
+      "name": "Accessibility statement",
+      "description": "How accessible this site is.",
+      "sections": [
+        {
+          "id": "content-1",
+          "type": "content",
+          "content": {
+            "headline": "Accessibility statement",
+            "body": "<p><strong>Edit before publishing.</strong> This is starter text, not legal advice. Replace it with your own.</p><p>Describe how accessible the museum website is and how to report a problem.</p>"
+          }
+        }
+      ]
+    }
+  ],
+  "posts": [
+    {
+      "name": "Conserving the brig model",
+      "slug": "conserving-the-brig-model",
+      "category": "Stories",
+      "category_slug": "stories",
+      "days_ago": 5,
+      "excerpt": "A conservator spent six weeks rigging the Margaret Ann again.",
+      "featured_image": "{{media:story-brig-model.png}}",
+      "content": "<p>The Margaret Ann model arrived in the workshop with slack rigging and a century of dust. Over six weeks our conservator cleaned it, tightened every line and re-set the sails.</p><p>It is back in the Harbour Gallery.</p>"
+    },
+    {
+      "name": "A volunteer's year with the quay photographs",
+      "slug": "a-volunteers-year-with-the-quay-photographs",
+      "category": "Stories",
+      "category_slug": "stories",
+      "days_ago": 20,
+      "excerpt": "Twelve months of cataloguing glass plates.",
+      "featured_image": "{{media:story-quay-photographs.png}}",
+      "content": "<p>Each Thursday our volunteer Sam sorts and cleans glass plates from the Fennick collection. This year she catalogued 140 and found the quay in 1902 under a layer of dust.</p>"
+    },
+    {
+      "name": "Hanging Tide Lines",
+      "slug": "hanging-tide-lines",
+      "category": "Stories",
+      "category_slug": "stories",
+      "days_ago": 45,
+      "excerpt": "How a show of estuary paintings goes on the wall.",
+      "featured_image": "{{media:story-hanging-tide-lines.png}}",
+      "content": "<p>Hanging a painting is slower than it looks. We lay the room out on the floor first, then move each frame until the horizons line up from the doorway.</p>"
+    }
+  ],
+  "entries": {
+    "maker": [
+      {
+        "name": "Edith Marlowe",
+        "slug": "edith-marlowe",
+        "days_ago": 300,
+        "description": "Painter of the estuary and its saltings, 1850 to 1927.",
+        "featured_image": "{{media:maker-edith-marlowe.png}}",
+        "attributes": {
+          "life_dates": "1850 to 1927",
+          "birth_year": 1850,
+          "death_year": 1927,
+          "nationality": "British",
+          "portrait": "{{media:maker-edith-marlowe.png}}",
+          "bio": "<p>Edith Marlowe painted the estuary from a rowing boat and a rented hut on the quay for almost fifty years. Her small, quiet canvases of low water and salt marsh were shown locally and left to the town by her family.</p>"
+        }
+      },
+      {
+        "name": "Josiah Crane",
+        "slug": "josiah-crane",
+        "days_ago": 299,
+        "description": "Surveyor who charted the estuary in the late eighteenth century.",
+        "attributes": {
+          "life_dates": "active about 1780 to 1800",
+          "bio": "<p>Josiah Crane surveyed the channels and sandbanks of the estuary for the harbour trustees. Little else is known about him; his chart is the earliest in the collection.</p>"
+        }
+      },
+      {
+        "name": "Ada Fennick",
+        "slug": "ada-fennick",
+        "days_ago": 298,
+        "description": "Quayside photographer working from 1895 to 1925.",
+        "featured_image": "{{media:maker-ada-fennick.png}}",
+        "attributes": {
+          "life_dates": "1868 to 1941",
+          "birth_year": 1868,
+          "death_year": 1941,
+          "nationality": "British",
+          "portrait": "{{media:maker-ada-fennick.png}}",
+          "bio": "<p>Ada Fennick ran a portrait studio above the chandler's and photographed the quay, the oyster fleet and the people who worked there. Her glass plates came to the museum in 1949.</p>"
+        }
+      },
+      {
+        "name": "Nadia Orme",
+        "slug": "nadia-orme",
+        "days_ago": 297,
+        "description": "Contemporary photographer of tidal landscapes.",
+        "featured_image": "{{media:maker-nadia-orme.png}}",
+        "attributes": {
+          "life_dates": "born 1984",
+          "birth_year": 1984,
+          "nationality": "British",
+          "portrait": "{{media:maker-nadia-orme.png}}",
+          "bio": "<p>Nadia Orme photographs mudflats and tide lines at first light. Her series Low Tide Light was made over one winter on the Saltmarsh estuary.</p>"
+        }
+      }
+    ],
+    "product": [
+      {
+        "name": "Tide Lines catalogue",
+        "slug": "tide-lines-catalogue",
+        "days_ago": 250,
+        "description": "The illustrated catalogue of the Tide Lines exhibition.",
+        "featured_image": "{{media:product-tide-lines-catalogue.png}}",
+        "attributes": {
+          "price": 18,
+          "summary": "The illustrated catalogue of the Tide Lines exhibition.",
+          "details": "<p>64 pages, softback, with an essay on painting the estuary and a plate for every work in the show.</p>",
+          "gallery": [
+            "{{media:product-tide-lines-catalogue.png}}"
+          ],
+          "sku": "SM-CAT-01"
+        }
+      },
+      {
+        "name": "Print: Low Water, A3",
+        "slug": "print-low-water-a3",
+        "days_ago": 249,
+        "description": "An A3 print of Low Water at Ferry Point.",
+        "featured_image": "{{media:product-print-low-water-a3.png}}",
+        "attributes": {
+          "price": 25,
+          "summary": "An A3 print of Low Water at Ferry Point.",
+          "details": "<p>Printed on heavy uncoated paper from the museum's own photograph of the painting. A3, unframed.</p>",
+          "gallery": [
+            "{{media:product-print-low-water-a3.png}}"
+          ],
+          "sku": "SM-PRT-01"
+        }
+      },
+      {
+        "name": "Estuary tea towel",
+        "slug": "estuary-tea-towel",
+        "days_ago": 248,
+        "description": "A cotton tea towel printed with the estuary chart.",
+        "featured_image": "{{media:product-estuary-tea-towel.png}}",
+        "attributes": {
+          "price": 12,
+          "summary": "A cotton tea towel printed with the estuary chart.",
+          "details": "<p>Pure cotton, 50 x 70 cm, printed with a map of the estuary channels.</p>",
+          "gallery": [
+            "{{media:product-estuary-tea-towel.png}}"
+          ],
+          "sku": "SM-TTL-01"
+        }
+      },
+      {
+        "name": "Harbour notebook",
+        "slug": "harbour-notebook",
+        "days_ago": 247,
+        "description": "A stitched A5 notebook with a harbour cover.",
+        "featured_image": "{{media:product-harbour-notebook.png}}",
+        "attributes": {
+          "price": 8,
+          "summary": "A stitched A5 notebook with a harbour cover.",
+          "details": "<p>A5, 96 plain pages, sewn binding, recycled paper.</p>",
+          "gallery": [
+            "{{media:product-harbour-notebook.png}}"
+          ],
+          "sku": "SM-NTB-01"
+        }
+      }
+    ],
+    "object": [
+      {
+        "name": "Low Water at Ferry Point",
+        "slug": "low-water-at-ferry-point",
+        "days_ago": 189,
+        "description": "An oil painting of the estuary at low water, 1888.",
+        "attributes": {
+          "object_number": "SM.1952.14",
+          "date_made": "1888",
+          "year": 1888,
+          "medium": "Oil on canvas",
+          "dimensions": "61 x 92 cm",
+          "rights": "public_domain",
+          "display": "on_display",
+          "location": "Gallery 2",
+          "label": "<p>The tide has left the channel and the ferry boat lies on the mud, waiting for the water to come back.</p>",
+          "story": "<p>Marlowe painted this view from the ferry steps. The boat, the posts and the pale sky appear in several of her studies.</p>",
+          "credit_line": "Given by the artist's niece, 1952",
+          "place_made": "Saltmarsh",
+          "maker": [
+            "{{entity:edith-marlowe}}"
+          ],
+          "print": [
+            "{{entity:print-low-water-a3}}"
+          ],
+          "images": [
+            "{{media:obj-low-water-at-ferry-point.png}}"
+          ]
+        },
+        "featured_image": "{{media:obj-low-water-at-ferry-point.png}}"
+      },
+      {
+        "name": "Saltings at Dusk",
+        "slug": "saltings-at-dusk",
+        "days_ago": 190,
+        "description": "A small oil of the salt marsh at dusk.",
+        "attributes": {
+          "object_number": "SM.1952.15",
+          "date_made": "1891",
+          "year": 1891,
+          "medium": "Oil on board",
+          "dimensions": "30 x 45 cm",
+          "rights": "public_domain",
+          "display": "on_display",
+          "location": "Gallery 2",
+          "label": "<p>Samphire and creeks in the last light, painted in a single sitting.</p>",
+          "story": "<p>The thin paint and quick strokes suggest the picture was finished before the light went.</p>",
+          "credit_line": "Given by the artist's niece, 1952",
+          "place_made": "Saltmarsh",
+          "maker": [
+            "{{entity:edith-marlowe}}"
+          ],
+          "images": [
+            "{{media:obj-saltings-at-dusk.png}}"
+          ]
+        },
+        "featured_image": "{{media:obj-saltings-at-dusk.png}}"
+      },
+      {
+        "name": "Chart of the Saltmarsh Estuary",
+        "slug": "estuary-chart-1792",
+        "days_ago": 191,
+        "description": "A hand-coloured survey chart of the estuary, 1792.",
+        "attributes": {
+          "object_number": "SM.1920.3",
+          "date_made": "1792",
+          "year": 1792,
+          "medium": "Ink and watercolour on paper",
+          "dimensions": "52 x 78 cm",
+          "rights": "cc0",
+          "display": "on_display",
+          "location": "Gallery 1",
+          "label": "<p>Channels, sandbanks and soundings, with the old ferry crossing marked in red.</p>",
+          "story": "<p>The chart was drawn for the harbour trustees and shows the estuary before the quay was extended.</p>",
+          "credit_line": "Transferred from the harbour trustees, 1920",
+          "place_made": "Saltmarsh",
+          "maker": [
+            "{{entity:josiah-crane}}"
+          ],
+          "images": [
+            "{{media:obj-estuary-chart-1792.png}}"
+          ]
+        },
+        "featured_image": "{{media:obj-estuary-chart-1792.png}}"
+      },
+      {
+        "name": "Plan of the Harbour Extension",
+        "slug": "harbour-plan-1864",
+        "days_ago": 192,
+        "description": "An engineer's plan for the 1864 extension of the quay.",
+        "attributes": {
+          "object_number": "SM.1938.9",
+          "date_made": "1864",
+          "year": 1864,
+          "medium": "Ink on linen",
+          "dimensions": "40 x 96 cm",
+          "rights": "cc_by",
+          "display": "in_store",
+          "location": "",
+          "label": "<p>A working plan showing the new quay wall, the slipway and the position of the crane.</p>",
+          "story": "<p>The plan is folded and fragile, so it is kept in store and shown on request.</p>",
+          "credit_line": "Bought with help from a local trust, 1938",
+          "place_made": "Saltmarsh",
+          "maker_text": "Harbour engineer, name not recorded",
+          "images": [
+            "{{media:obj-harbour-plan-1864.png}}"
+          ]
+        },
+        "featured_image": "{{media:obj-harbour-plan-1864.png}}"
+      },
+      {
+        "name": "Model of the brig Margaret Ann",
+        "slug": "brig-model-margaret-ann",
+        "days_ago": 193,
+        "description": "A fully rigged builder's model of a trading brig.",
+        "attributes": {
+          "object_number": "SM.1947.21",
+          "date_made": "about 1840",
+          "year": 1840,
+          "medium": "Wood, cotton thread and brass",
+          "dimensions": "70 x 85 x 24 cm",
+          "rights": "cc_by",
+          "display": "on_display",
+          "location": "Harbour Gallery",
+          "label": "<p>A builder's model with every sheet and halyard rigged, made before the brig was launched.</p>",
+          "story": "<p>The model was conserved in the year Tide Lines opened; the story of that work is on the Stories page.</p>",
+          "credit_line": "Given by a descendant of the owners, 1947",
+          "place_made": "Saltmarsh",
+          "maker_text": "Shipyard model maker",
+          "images": [
+            "{{media:obj-brig-model-margaret-ann.png}}"
+          ]
+        },
+        "featured_image": "{{media:obj-brig-model-margaret-ann.png}}"
+      },
+      {
+        "name": "Oyster smack model",
+        "slug": "oyster-smack-model",
+        "days_ago": 194,
+        "description": "A model of a local oyster smack under sail.",
+        "attributes": {
+          "object_number": "SM.1966.40",
+          "date_made": "about 1900",
+          "year": 1900,
+          "medium": "Painted wood and cloth",
+          "dimensions": "45 x 52 cm",
+          "rights": "cc_by_nc",
+          "display": "on_loan",
+          "location": "On loan to the Library",
+          "label": "<p>A small smack with a tan mainsail, the kind that worked the estuary beds.</p>",
+          "story": "<p>Made by a fisherman for his son and later lent to the town library.</p>",
+          "credit_line": "Lent by a local family, since 1966",
+          "place_made": "Saltmarsh",
+          "maker_text": "Unknown fisherman",
+          "images": [
+            "{{media:obj-oyster-smack-model.png}}"
+          ]
+        },
+        "featured_image": "{{media:obj-oyster-smack-model.png}}"
+      },
+      {
+        "name": "The quay in 1902",
+        "slug": "quay-photograph-1902",
+        "days_ago": 195,
+        "description": "A glass-plate photograph of the quay at high summer.",
+        "attributes": {
+          "object_number": "SM.1949.112",
+          "date_made": "1902",
+          "year": 1902,
+          "medium": "Gelatin dry plate, printed",
+          "dimensions": "18 x 24 cm",
+          "rights": "unknown",
+          "display": "in_store",
+          "location": "",
+          "label": "<p>Barrels, carts and a crowd of onlookers on the quay on regatta day.</p>",
+          "story": "<p>One of 300 plates from the Fennick studio; the rights status of many is still being researched.</p>",
+          "credit_line": "Bought from the Fennick estate, 1949",
+          "place_made": "Saltmarsh",
+          "maker": [
+            "{{entity:ada-fennick}}"
+          ],
+          "images": [
+            "{{media:obj-quay-photograph-1902.png}}"
+          ]
+        },
+        "featured_image": "{{media:obj-quay-photograph-1902.png}}"
+      },
+      {
+        "name": "The oyster fleet under sail",
+        "slug": "oyster-fleet-photograph",
+        "days_ago": 196,
+        "description": "A photograph of the oyster fleet leaving harbour.",
+        "attributes": {
+          "object_number": "SM.1949.140",
+          "date_made": "1906",
+          "year": 1906,
+          "medium": "Gelatin dry plate, printed",
+          "dimensions": "18 x 24 cm",
+          "rights": "public_domain",
+          "display": "on_display",
+          "location": "Harbour Gallery",
+          "label": "<p>Twelve smacks leave on the morning ebb, their sails all set the same way.</p>",
+          "story": "<p>Fennick took this from the end of the quay, standing on a crate.</p>",
+          "credit_line": "Bought from the Fennick estate, 1949",
+          "place_made": "Saltmarsh",
+          "maker": [
+            "{{entity:ada-fennick}}"
+          ],
+          "images": [
+            "{{media:obj-oyster-fleet-photograph.png}}"
+          ]
+        },
+        "featured_image": "{{media:obj-oyster-fleet-photograph.png}}"
+      },
+      {
+        "name": "The lifeboat crew",
+        "slug": "lifeboat-crew-photograph",
+        "days_ago": 197,
+        "description": "A group photograph of the lifeboat crew in oilskins.",
+        "attributes": {
+          "object_number": "SM.1972.5",
+          "date_made": "about 1925",
+          "year": 1925,
+          "medium": "Silver gelatin print",
+          "dimensions": "20 x 25 cm",
+          "rights": "unknown",
+          "display": "on_loan",
+          "location": "On loan to the Lifeboat Station",
+          "label": "<p>Thirteen men and one dog in front of the boathouse.</p>",
+          "story": "<p>The photographer is not recorded. Descendants of the crew helped to name most of the faces.</p>",
+          "credit_line": "Lent by the lifeboat station, since 1972",
+          "place_made": "Saltmarsh",
+          "maker_text": "Photographer not recorded",
+          "images": [
+            "{{media:obj-lifeboat-crew-photograph.png}}"
+          ]
+        },
+        "featured_image": "{{media:obj-lifeboat-crew-photograph.png}}"
+      },
+      {
+        "name": "Mudflat Study 3",
+        "slug": "mudflat-study-3",
+        "days_ago": 198,
+        "description": "A contemporary photograph of the mudflats at first light.",
+        "attributes": {
+          "object_number": "SM.2026.1",
+          "date_made": "2025",
+          "year": 2025,
+          "medium": "Archival pigment print",
+          "dimensions": "60 x 90 cm",
+          "rights": "in_copyright",
+          "display": "in_store",
+          "location": "",
+          "label": "<p>Tide lines in the mud, shot in the hour before sunrise.</p>",
+          "story": "<p>One of a series of studies for the coming show Low Tide Light. Images are used with the artist's permission and may not be downloaded.</p>",
+          "credit_line": "Purchased with museum funds, 2026",
+          "place_made": "Saltmarsh",
+          "maker": [
+            "{{entity:nadia-orme}}"
+          ],
+          "images": [
+            "{{media:obj-mudflat-study-3.png}}"
+          ]
+        },
+        "featured_image": "{{media:obj-mudflat-study-3.png}}"
+      },
+      {
+        "name": "Ferry Point, 1951",
+        "slug": "ferry-point-1951",
+        "days_ago": 199,
+        "description": "A mid-century painting of the ferry point in bright colour.",
+        "attributes": {
+          "object_number": "SM.1998.30",
+          "date_made": "1951",
+          "year": 1951,
+          "medium": "Oil on hardboard",
+          "dimensions": "50 x 76 cm",
+          "rights": "in_copyright",
+          "display": "on_display",
+          "location": "Gallery 3",
+          "label": "<p>The ferry, now motorised, crosses a bright blue channel.</p>",
+          "story": "<p>A reminder that the estuary kept being painted after the age of sail.</p>",
+          "credit_line": "Bequeathed, 1998",
+          "place_made": "Saltmarsh",
+          "maker_text": "Artist not recorded",
+          "images": [
+            "{{media:obj-ferry-point-1951.png}}"
+          ]
+        },
+        "featured_image": "{{media:obj-ferry-point-1951.png}}"
+      },
+      {
+        "name": "Burial urn",
+        "slug": "burial-urn",
+        "days_ago": 200,
+        "description": "A Bronze Age burial urn found on the saltings.",
+        "attributes": {
+          "object_number": "SM.1931.207",
+          "date_made": "about 1500 BC",
+          "year": -1500,
+          "medium": "Fired clay",
+          "dimensions": "height 34 cm",
+          "rights": "no_images",
+          "display": "in_store",
+          "location": "",
+          "label": "<p>A large urn found with cremated remains in a mound on the saltings. No images are shown for this object.</p>",
+          "story": "<p>This record concerns human remains. The museum cares for them with respect and consults the local community about how they are shown. The urn is not on display.</p>",
+          "credit_line": "Found during drainage work, 1931",
+          "place_made": "Saltmarsh",
+          "maker_text": "Unknown",
+          "content_note": "This record is about human remains. No images are shown."
+        }
+      }
+    ],
+    "exhibition": [
+      {
+        "name": "Tide Lines",
+        "slug": "tide-lines",
+        "days_ago": 80,
+        "description": "Paintings of the estuary, 1850 to 1950.",
+        "featured_image": "{{media:exh-tide-lines.png}}",
+        "content": "<p>For a hundred years painters came to the Saltmarsh estuary to watch the tide go out. Tide Lines brings together their paintings of mud, water and sky.</p><p>The show is built around Low Water at Ferry Point and the museum's other works by Edith Marlowe.</p>",
+        "attributes": {
+          "hero": "{{media:exh-tide-lines.png}}",
+          "where": "Gallery 2",
+          "credit": "Photographs: Saltmarsh Museum & Gallery",
+          "access_notes": "Step-free. Seating in every room.",
+          "curators": "The Saltmarsh curatorial team",
+          "starts_on": "{{date:-75}}",
+          "ends_on": "{{date:+110}}",
+          "ticketed": false,
+          "price_note": "Included in admission",
+          "objects": [
+            "{{entity:low-water-at-ferry-point}}",
+            "{{entity:saltings-at-dusk}}",
+            "{{entity:ferry-point-1951}}"
+          ]
+        }
+      },
+      {
+        "name": "Low Tide Light",
+        "slug": "low-tide-light",
+        "days_ago": 20,
+        "description": "New photographs of the mudflats by Nadia Orme.",
+        "featured_image": "{{media:exh-low-tide-light.png}}",
+        "content": "<p>Nadia Orme spent a winter on the estuary at first light. Low Tide Light shows the series for the first time.</p><p>Places are limited, so we ask you to book a time.</p>",
+        "attributes": {
+          "hero": "{{media:exh-low-tide-light.png}}",
+          "where": "Gallery 3",
+          "credit": "Photographs: Saltmarsh Museum & Gallery",
+          "access_notes": "Step-free. Seating in every room.",
+          "curators": "The Saltmarsh curatorial team",
+          "starts_on": "{{date:+28}}",
+          "ends_on": "{{date:+150}}",
+          "ticketed": true,
+          "price_note": "Free with admission; book a time",
+          "objects": [
+            "{{entity:mudflat-study-3}}"
+          ]
+        }
+      },
+      {
+        "name": "The Harbour Gallery",
+        "slug": "the-harbour-gallery",
+        "days_ago": 150,
+        "description": "Ship models, charts and photographs of the working harbour.",
+        "featured_image": "{{media:exh-harbour-gallery.png}}",
+        "content": "<p>The Harbour Gallery tells the story of the quay, from the first chart of the channels to the last working oyster smack.</p><p>It is always on and always included in your ticket.</p>",
+        "attributes": {
+          "hero": "{{media:exh-harbour-gallery.png}}",
+          "where": "Harbour Gallery",
+          "credit": "Photographs: Saltmarsh Museum & Gallery",
+          "access_notes": "Step-free. Seating in every room.",
+          "curators": "The Saltmarsh curatorial team",
+          "permanent": true,
+          "starts_on": "{{date:-3650}}",
+          "ticketed": false,
+          "price_note": "Included in admission",
+          "objects": [
+            "{{entity:estuary-chart-1792}}",
+            "{{entity:brig-model-margaret-ann}}",
+            "{{entity:oyster-fleet-photograph}}"
+          ]
+        }
+      },
+      {
+        "name": "Ropes and Nets",
+        "slug": "ropes-and-nets",
+        "days_ago": 320,
+        "description": "Tools and textiles of the estuary fishery.",
+        "featured_image": "{{media:exh-ropes-and-nets.png}}",
+        "content": "<p>Ropes and Nets looked at the knots, needles and nets used by the estuary fishers, with demonstrations by local volunteers.</p><p>The show has closed; some objects now appear in the Harbour Gallery.</p>",
+        "attributes": {
+          "hero": "{{media:exh-ropes-and-nets.png}}",
+          "where": "Gallery 1",
+          "credit": "Photographs: Saltmarsh Museum & Gallery",
+          "access_notes": "Step-free. Seating in every room.",
+          "curators": "The Saltmarsh curatorial team",
+          "starts_on": "{{date:-300}}",
+          "ends_on": "{{date:-120}}",
+          "ticketed": false,
+          "price_note": "Included in admission",
+          "objects": []
+        }
+      }
+    ],
+    "appeal": [
+      {
+        "name": "Bring the harbour painting home",
+        "slug": "bring-the-harbour-painting-home",
+        "days_ago": 30,
+        "description": "Help the museum buy back a lost harbour painting.",
+        "featured_image": "{{media:appeal-harbour-painting.png}}",
+        "content": "<p>A painting of the old harbour by a local artist has come up for sale after a century in private hands. We would like it to hang in the Harbour Gallery.</p><p>Every gift, large or small, goes towards the purchase and its conservation.</p>",
+        "attributes": {
+          "summary": "Help us raise £30,000 to buy back a lost harbour painting.",
+          "hero": "{{media:appeal-harbour-painting.png}}",
+          "goal_amount": 30000,
+          "goal_ends_on": "{{date:+41}}",
+          "gift_examples": [
+            {
+              "amount": 10,
+              "label": "Pays for a day of conservation materials"
+            },
+            {
+              "amount": 25,
+              "label": "Helps frame the painting for display"
+            },
+            {
+              "amount": 50,
+              "label": "Covers a schools workshop about the harbour"
+            }
+          ]
+        }
+      }
+    ],
+    "admission": [
+      {
+        "name": "Tickets",
+        "slug": "tickets",
+        "days_ago": 100,
+        "description": "Admission prices and how to book a time.",
+        "content": "<p>Walk-ins are welcome when there is room. Booking guarantees your time. Last entry is at 16:30.</p><p>Children under 18 and carers come free; members come free with their card.</p>",
+        "attributes": {
+          "summary": "Book a timed visit to the museum and galleries.",
+          "price_note": "Adult £8 · Concession £6 · Under 18, carers Free · Members Free",
+          "meeting_point": {
+            "name": "Main entrance",
+            "address": "1 Quay Street, Saltmarsh, KB9 1QS",
+            "directions": "The entrance is on Quay Street. Step-free entry is by the garden gate to the left of the steps.",
+            "map_query": "1 Quay Street Saltmarsh"
+          }
+        }
+      }
+    ],
+    "museum-page": [
+      {
+        "name": "Donate",
+        "slug": "donate",
+        "description": "Give once or monthly to the museum.",
+        "sections": [
+          {
+            "id": "content-1",
+            "type": "content",
+            "content": {
+              "anchor": "donations"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Thank you",
+        "slug": "thanks",
+        "description": "Thank you for your gift.",
+        "sections": [
+          {
+            "id": "content-1",
+            "type": "content",
+            "content": {
+              "anchor": "donations"
+            }
+          }
+        ],
+        "parent": "donate"
+      },
+      {
+        "name": "Manage your gift",
+        "slug": "manage",
+        "description": "Change or cancel a regular gift.",
+        "sections": [
+          {
+            "id": "content-1",
+            "type": "content",
+            "content": {
+              "anchor": "donations"
+            }
+          }
+        ],
+        "parent": "donate"
+      }
+    ]
+  },
+  "menus": {
+    "header": [
+      {
+        "label": "Visit",
+        "page": "visit"
+      },
+      {
+        "label": "Exhibitions",
+        "archive": "exhibition"
+      },
+      {
+        "label": "What's on",
+        "page": "whats-on"
+      },
+      {
+        "label": "Collection",
+        "archive": "object"
+      },
+      {
+        "label": "Shop",
+        "url": "/shop"
+      },
+      {
+        "label": "Membership",
+        "page": "subscribe"
+      },
+      {
+        "label": "Book tickets",
+        "url": "/tickets"
+      }
+    ],
+    "footer": [
+      {
+        "label": "Support us",
+        "page": "support"
+      },
+      {
+        "label": "Donate",
+        "url": "/donate"
+      },
+      {
+        "label": "Learning",
+        "page": "learning"
+      },
+      {
+        "label": "Venue hire",
+        "page": "hire"
+      },
+      {
+        "label": "Volunteer",
+        "page": "volunteer"
+      },
+      {
+        "label": "Access",
+        "page": "access"
+      },
+      {
+        "label": "About",
+        "page": "about"
+      },
+      {
+        "label": "Contact",
+        "page": "contact"
+      },
+      {
+        "label": "FAQ",
+        "page": "faq"
+      },
+      {
+        "label": "Terms",
+        "page": "terms"
+      },
+      {
+        "label": "Privacy",
+        "page": "privacy"
+      },
+      {
+        "label": "Accessibility statement",
+        "page": "accessibility-statement"
+      }
+    ]
+  },
+  "screenshot": "/",
+  "shots": [
+    {
+      "name": "home",
+      "path": "/"
+    },
+    {
+      "name": "visit",
+      "path": "/visit"
+    },
+    {
+      "name": "tickets",
+      "path": "/tickets"
+    },
+    {
+      "name": "whats-on",
+      "path": "/whats-on"
+    },
+    {
+      "name": "learning",
+      "path": "/learning"
+    },
+    {
+      "name": "support",
+      "path": "/support"
+    },
+    {
+      "name": "subscribe",
+      "path": "/subscribe"
+    },
+    {
+      "name": "signin",
+      "path": "/signin"
+    },
+    {
+      "name": "welcome",
+      "path": "/welcome"
+    },
+    {
+      "name": "account",
+      "path": "/account"
+    },
+    {
+      "name": "cart",
+      "path": "/cart"
+    },
+    {
+      "name": "checkout",
+      "path": "/checkout"
+    },
+    {
+      "name": "order",
+      "path": "/order"
+    },
+    {
+      "name": "orders",
+      "path": "/orders"
+    },
+    {
+      "name": "gift-card",
+      "path": "/gift-card"
+    },
+    {
+      "name": "unsubscribe",
+      "path": "/unsubscribe"
+    },
+    {
+      "name": "alert",
+      "path": "/alert"
+    },
+    {
+      "name": "access",
+      "path": "/access"
+    },
+    {
+      "name": "hire",
+      "path": "/hire"
+    },
+    {
+      "name": "volunteer",
+      "path": "/volunteer"
+    },
+    {
+      "name": "about",
+      "path": "/about"
+    },
+    {
+      "name": "contact",
+      "path": "/contact"
+    },
+    {
+      "name": "faq",
+      "path": "/faq"
+    },
+    {
+      "name": "terms",
+      "path": "/terms"
+    },
+    {
+      "name": "privacy",
+      "path": "/privacy"
+    },
+    {
+      "name": "accessibility-statement",
+      "path": "/accessibility-statement"
+    },
+    {
+      "name": "donate",
+      "path": "/donate"
+    },
+    {
+      "name": "thanks",
+      "path": "/donate/thanks"
+    },
+    {
+      "name": "manage",
+      "path": "/donate/manage"
+    },
+    {
+      "name": "exhibitions",
+      "path": "/exhibitions"
+    },
+    {
+      "name": "collection",
+      "path": "/collection"
+    },
+    {
+      "name": "makers",
+      "path": "/collection/makers"
+    },
+    {
+      "name": "shop",
+      "path": "/shop"
+    },
+    {
+      "name": "appeals",
+      "path": "/support/appeals"
+    },
+    {
+      "name": "exhibition",
+      "path": "/exhibitions/tide-lines"
+    },
+    {
+      "name": "object",
+      "path": "/collection/low-water-at-ferry-point"
+    },
+    {
+      "name": "object-sensitive",
+      "path": "/collection/burial-urn"
+    },
+    {
+      "name": "maker",
+      "path": "/collection/makers/edith-marlowe"
+    },
+    {
+      "name": "appeal",
+      "path": "/support/appeals/bring-the-harbour-painting-home"
+    },
+    {
+      "name": "product",
+      "path": "/products/print-low-water-a3"
+    },
+    {
+      "name": "blog",
+      "path": "/blog"
+    },
+    {
+      "name": "post",
+      "path": "/blog/conserving-the-brig-model"
+    },
+    {
+      "name": "not-found",
+      "path": "/no-such-page",
+      "status": 404
+    },
+    {
+      "name": "harbour-gallery-permanent",
+      "path": "/exhibitions/the-harbour-gallery"
+    },
+    {
+      "name": "ropes-and-nets-past",
+      "path": "/exhibitions/ropes-and-nets"
+    },
+    {
+      "name": "low-tide-light-ticketed",
+      "path": "/exhibitions/low-tide-light"
+    },
+    {
+      "name": "maker-no-portrait",
+      "path": "/collection/makers/josiah-crane"
+    },
+    {
+      "name": "object-maker-text",
+      "path": "/collection/harbour-plan-1864"
+    }
+  ]
+}
