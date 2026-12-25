@@ -1,0 +1,20 @@
+{{define "section-supplier_list"}}{{$c := .Content}}{{$st := ""}}{{if not $c.items}}{{$st = query (dict "schema" "story" "limit" 24)}}{{end}}
+{{- $roles := "|"}}
+{{- if $c.items}}{{range $c.items}}{{$ro := trim (printf "%v" .role)}}{{$nm := trim (printf "%v" .name)}}{{if and $ro $nm (ne $ro "<nil>") (ne $nm "<nil>") (not (contains $roles (printf "|%s|" $ro)))}}{{$roles = printf "%s%s|" $roles $ro}}{{end}}{{end}}
+{{- else}}{{range $st.Items}}{{range .Attrs.suppliers}}{{$ro := trim (printf "%v" .role)}}{{$nm := trim (printf "%v" .name)}}{{if and $ro $nm (ne $ro "<nil>") (ne $nm "<nil>") (not (contains $roles (printf "|%s|" $ro)))}}{{$roles = printf "%s%s|" $roles $ro}}{{end}}{{end}}{{end}}{{end}}
+{{- if ne $roles "|"}}{{$seen := "|"}}
+<div class="hm-container yg-suppliers">
+  <header class="yg-cards__head">
+    {{with $c.eyebrow}}<p class="yg-eyebrow" {{hmf "eyebrow"}}>{{.}}</p>{{end}}
+    {{with $c.heading}}<h2 class="yg-cards__heading" {{hmf "heading"}}>{{.}}</h2>{{end}}
+    {{with $c.intro}}<p class="yg-cards__intro" {{hmf "intro"}}>{{.}}</p>{{end}}
+  </header>
+  <div class="yg-suppliers__groups">{{range split (trimSuffix (trimPrefix $roles "|") "|") "|"}}{{$role := .}}
+    <section class="yg-suppliers__group"><h3 class="yg-suppliers__role">{{$role}}</h3><ul class="yg-suppliers__list">
+{{- if $c.items}}{{range $c.items}}{{$ro := trim (printf "%v" .role)}}{{$nm := trim (printf "%v" .name)}}{{if and (eq $ro $role) $nm (ne $nm "<nil>") (not (contains $seen (printf "|%s/%s|" $ro $nm)))}}{{$seen = printf "%s%s/%s|" $seen $ro $nm}}
+      <li>{{with .url}}{{if ne (printf "%v" .) "<nil>"}}<a href="{{cta .}}" rel="noopener">{{$nm}}</a>{{else}}{{$nm}}{{end}}{{else}}{{$nm}}{{end}}</li>{{end}}{{end}}
+{{- else}}{{range $st.Items}}{{range .Attrs.suppliers}}{{$ro := trim (printf "%v" .role)}}{{$nm := trim (printf "%v" .name)}}{{if and (eq $ro $role) $nm (ne $nm "<nil>") (not (contains $seen (printf "|%s/%s|" $ro $nm)))}}{{$seen = printf "%s%s/%s|" $seen $ro $nm}}
+      <li>{{with .url}}{{if ne (printf "%v" .) "<nil>"}}<a href="{{cta .}}" rel="noopener">{{$nm}}</a>{{else}}{{$nm}}{{end}}{{else}}{{$nm}}{{end}}</li>{{end}}{{end}}{{end}}{{end}}
+    </ul></section>{{end}}
+  </div>
+</div>{{end}}{{end}}

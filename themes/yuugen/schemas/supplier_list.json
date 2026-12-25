@@ -1,0 +1,14 @@
+{
+  "x-hm-section": {"title": "Supplier list", "description": "Suppliers grouped by role: your own list, or, when it is empty, the suppliers named in your published stories", "example": {"heading": "Suppliers we love"}},
+  "type": "object",
+  "properties": {
+    "eyebrow": {"type": "string", "title": "Kicker", "x-hm-field": "plaintext"},
+    "heading": {"type": "string", "title": "Heading", "x-hm-field": "plaintext"},
+    "intro": {"type": "string", "title": "Intro", "x-hm-field": "plaintext"},
+    "items": {"type": "array", "title": "Suppliers", "description": "Leave empty to list the suppliers named in your stories", "x-hm-item-label": "name", "items": {"type": "object", "properties": {
+      "role": {"type": "string", "title": "Role", "x-hm-field": "plaintext"},
+      "name": {"type": "string", "title": "Name", "x-hm-field": "plaintext"},
+      "url": {"type": "string", "title": "Link", "x-hm-field": "url"}
+    }}}
+  }
+}
