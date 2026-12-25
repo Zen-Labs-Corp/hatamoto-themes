@@ -73,6 +73,37 @@ installed.
   `/sponsors` lists gold, silver, community, then any other tier A-Z; the session
   page shows a "Watch the video" link (an embed only for an allowed video host).
 
+- `shoot-conference.mjs` also fails when a session or speaker paragraph is printed
+  twice (abstract or bio next to the entity body), the entity body is indented,
+  `/sessions` shows fewer rows than the seed has sessions, repeats a day heading or
+  paginates, a heading level is skipped on a theme-owned page, and on any text
+  contrast or missing focus indicator in header, main and footer over every tab stop.
+  No axe run is part of it.
+- `group_order` matches trimmed, case-insensitive tiers (spaces inside a name stay)
+  and prints the stored tier name. With a `tier` schema that has no `enum`, set tiers
+  `Gold`, `Media Partner` and `Media Partner ` (trailing space) and
+  `"group_order": "gold, media partner ,silver"` on the sponsors `logo_wall`:
+
+  ```
+  curl -s http://127.0.0.1:<port>/sponsors | grep -o 'group-title">[^<]*'
+  ```
+
+  expect `Gold`, `Media Partner`, `silver`, `community` in that order, `Media Partner`
+  once (the trailing-space tier joins it) and no lower-cased key.
+- On a site without a `/sponsors` page entity the sponsors archive keeps the outline
+  h1, h2 (no h3 for the tier titles):
+
+  ```
+  curl -s http://127.0.0.1:<port>/sponsors | grep -o '<h[1-4][^>]*>' | sort | uniq -c
+  ```
+
+- Not covered: a session page without the agenda plugin shows no day, time or room.
+  The `session_meta` fallback cannot read attributes, and the layout cannot tell
+  whether the plugin partial printed anything, so printing them there would double
+  the text once the plugin is installed.
+- `/sessions` lists up to 100 sessions in one query (the most a query returns); a
+  longer programme needs a paginated list again.
+
 - A pricing section and `offer_currency` still print no `SoftwareApplication`
   JSON-LD outside the saas pricing page:
 

@@ -3,7 +3,7 @@
 // Usage: node themes/kyouka-suigetsu/dev/shoot-conference.mjs <base> <outdir> [--no-js]
 // Run the site first, see dev/README.md. Light and dark, 1440 and 390 wide. Fails on console
 // errors, requests to another origin, horizontal overflow at 390, a missing injected element,
-// more than one h1, text contrast under WCAG AA, a focus stop with no visible indicator and a
+// more than one h1, a skipped heading level, text printed twice, an indented entity body, a split sessions list, text contrast (header, main, footer) under WCAG AA, a focus stop (all of them) with no visible indicator and a
 // my-agenda link without its accessible name. --no-js shoots the plain pages with scripts off.
 import { createRequire } from 'node:module';
 import { readFileSync, mkdirSync } from 'node:fs';
@@ -31,7 +31,7 @@ const slug = (p) => (p === '/' ? 'home' : p.replace(/^\//, '').replaceAll('/', '
 const plain = seed.shots.map((s) => ({ id: slug(s.path), path: s.path }));
 const jobs = NO_JS ? plain : [...Object.entries(hosts).map(([id, h]) => ({ id, path: h[0], inject: h })), ...plain];
 
-// WCAG contrast over the visible text of header and main. Runs in the page.
+// WCAG contrast over the visible text of header, main and footer. Runs in the page.
 const contrast = () => {
   const cv = document.createElement('canvas'); cv.width = cv.height = 1;
   const cx = cv.getContext('2d', { willReadFrequently: true });
@@ -46,7 +46,7 @@ const contrast = () => {
   };
   const out = [];
   const seen = new Set();
-  for (const root of document.querySelectorAll('header, main')) {
+  for (const root of document.querySelectorAll('header, main, footer')) {
     const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
     for (let n; (n = w.nextNode());) {
       const el = n.parentElement;
@@ -66,10 +66,10 @@ const contrast = () => {
   }
   return out;
 };
-// Tab through the first 15 focusable stops; report any with no outline and no box-shadow.
+// Tab through every focusable stop (at most 120); report any with no outline and no box-shadow.
 const focusStops = async (page) => {
   const bad = [];
-  for (let i = 0; i < 15; i++) {
+  for (let i = 0; i < 120; i++) {
     await page.keyboard.press('Tab');
     const s = await page.evaluate(() => {
       const e = document.activeElement; if (!e || e === document.body) return null;
@@ -77,9 +77,40 @@ const focusStops = async (page) => {
       const outline = cs.outlineStyle !== 'none' && parseFloat(cs.outlineWidth) > 0;
       return { name: `${e.tagName.toLowerCase()} ${(e.textContent || e.getAttribute('aria-label') || '').trim().slice(0, 24)}`, ok: outline || cs.boxShadow !== 'none' };
     });
-    if (s && !s.ok) bad.push(s.name);
+    if (!s) break;
+    if (!s.ok) bad.push(s.name);
   }
   return bad;
+};
+
+// Regressions seen in review: text printed twice, a split session list, an indented body, a skipped heading level.
+const pageChecks = async (page, path) => {
+  const out = [];
+  const r = await page.evaluate(() => {
+    const txt = (sel) => [...document.querySelectorAll(sel)].map((e) => e.textContent.replace(/\s+/g, ' ').trim()).filter(Boolean);
+    const levels = [...document.querySelectorAll('main h1, main h2, main h3, main h4, main h5, main h6')].map((h) => Number(h.tagName[1]));
+    const ours = !!document.querySelector('[class*="ks-conf-"], .ks-listing'); // the core entry_list sections have their own levels
+    const skip = ours && levels.some((l, i) => i > 0 && l > levels[i - 1] + 1);
+    const body = document.querySelector('[class$="__body"] .hm-page-body');
+    const first = (sel) => document.querySelector(sel);
+    return {
+      levels, skip,
+      paras: txt('.ks-conf-session__abstract p, .ks-conf-person__bio p, .ks-conf-session__body p, .ks-conf-person__body p'),
+      indent: body ? getComputedStyle(body).paddingInlineStart : '0px',
+      dayTitles: txt('.ks-conf-day__title'), rows: document.querySelectorAll('.ks-conf-row').length,
+      pager: !!first('.hm-pagination, nav[aria-label*="agination"]'),
+    };
+  });
+  if (r.skip) out.push(`heading levels skip: ${r.levels.join(',')}`);
+  if (new Set(r.paras).size !== r.paras.length) out.push('a paragraph of the session or speaker text is printed twice');
+  if (r.indent !== '0px') out.push(`entity body is indented (${r.indent})`);
+  if (path === '/sessions') {
+    const want = seed.entries.session.length;
+    if (r.rows !== Math.min(want, 100)) out.push(`${r.rows} session rows, seed has ${want}`);
+    if (new Set(r.dayTitles).size !== r.dayTitles.length) out.push('a day heading repeats (list split across pages)');
+    if (r.pager) out.push('the sessions list is paginated');
+  }
+  return out;
 };
 
 const browser = await chromium.launch({ executablePath: process.env.CHROME || '/usr/bin/google-chrome', args: ['--no-sandbox'] });
@@ -122,6 +153,7 @@ for (const mode of ['light', 'dark']) {
       } else {
         for (const c of await page.evaluate(contrast)) bad(`contrast ${c}`);
         for (const f of await focusStops(page)) bad(`no visible focus on ${f}`);
+        if (!job.inject) for (const c of await pageChecks(page, job.path)) bad(c);
       }
       await page.screenshot({ path: `${OUT}/${job.inject ? 'fx-' : ''}${job.id}-${mode}-${w}.png`, fullPage: true });
       shots++;
