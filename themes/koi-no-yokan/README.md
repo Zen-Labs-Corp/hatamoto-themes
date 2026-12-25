@@ -68,7 +68,7 @@ For a band or musician site. Three layouts: `single-release` (cover, listen butt
 - `link_list`: stacked buttons for a links page, with the next show under them.
 - `social_row`: the site's social profiles as a row of links (prints nothing until the core exposes site data to sections).
 
-Set Colour mode to Dark for a band site. Players (audio and video) load on click, and only for the providers switched on in Settings > Embeds; every release and video also has a plain link to the service. Band styles are in one extra stylesheet that loads only on band pages, so photo pages are unchanged; members-only pages and event pages use the plugins' own styles. Tour lists come from the event calendar's events (a recurring event shows its first date). A release with a pre-save link shows it until the release date.
+Set Colour mode to Dark for a band site. Players (audio and video) sit in a closed block and load when opened (with scripts off the browser loads them with the page), and only for the providers switched on in Settings > Embeds; every release and video also has a plain link to the service. Band styles are in one extra stylesheet that loads only on band pages, so photo pages are unchanged; members-only pages and event pages use the plugins' own styles. Tour lists come from the event calendar's events (a recurring event shows its first date). A release with a pre-save link shows it until the release date.
 
 ## Building on it
 
