@@ -17,6 +17,7 @@
   --kn-line: #e4dfd8;
   --kn-surface: #f2eee8;
   --kn-on-primary: #ffffff;
+  --kn-accent: var(--hm-primary); /* text and fills; clamped below */
   --kn-night: #121110;            /* fixed in both modes: hero, photo captions */
   --kn-bone: #f1eee9;
   /* the default theme's names, so its sections follow this palette */
@@ -26,7 +27,7 @@
   --hm-hair: var(--kn-line);
   --hm-shiro: var(--kn-surface);
   --hm-kasumi: var(--kn-surface);
-  --hm-shu: var(--hm-primary);
+  --hm-shu: var(--kn-accent);
 
   /* ---- type ---- */
   --hm-font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
@@ -51,6 +52,13 @@
   --kn-row-h: 18rem;              /* grid_row_height: comfortable */
 }
 
+/* The owner's primary, darkened only as far as AA needs: OKLCH lightness <= .52 keeps
+   white or #faf8f5 text >= 4.5:1 on it and it >= 4.5:1 as text on the light page, for any hue.
+   Darker colours (the default #8a5a3c, L .513) pass through unchanged. */
+@supports (color: oklch(from red l c h)) {
+  :root { --kn-accent: oklch(from var(--hm-primary) min(l, .52) c h); }
+}
+
 :root[data-kn-rows="compact"] { --kn-row-h: 13rem; }
 :root[data-kn-density="compact"] { --kn-space: 1rem; }
 
@@ -61,6 +69,7 @@
 :root[data-theme="dark"],
 :root[data-kn-mode="dark"]:not([data-kn-js]) {
   --hm-primary: #d9a07a;
+  --kn-accent: var(--hm-primary);
   --hm-bg: #121110;
   --hm-text: #f1eee9;
   --kn-muted: #a39e96;
@@ -72,6 +81,7 @@
 @media (prefers-color-scheme: dark) {
   :root[data-kn-mode="auto"]:not([data-kn-js]) {
     --hm-primary: #d9a07a;
+    --kn-accent: var(--hm-primary);
     --hm-bg: #121110;
     --hm-text: #f1eee9;
     --kn-muted: #a39e96;
