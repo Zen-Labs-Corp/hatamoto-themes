@@ -18,7 +18,7 @@ media resolve next to it and in `site-types/<type>`.
 | `hotel` | a 22-room courtyard hotel | room and offer types at `/rooms` and `/offers`, photo-led home, good-to-know facts, reviews, location, FAQ, policies; photos from Pexels (free to use, see `hotel/media/CREDITS.md`); the seeded room and offer schemas are the kit's contract fields merged over `like: post`, so they also carry post's fields and the archive path |
 | `publisher` | an independent publication on coffee roasting | 12 posts in 3 categories over four months, with free, members-only and paid posts (one cut each), a lead post with footnotes, a pull quote and a wide table, an `episode` type at `/podcast` (the contract's schema merged over `like: post`, no audio), three on-team authors with monograms, the `start` menu with six picks, about, start here, authors, subscribe, sign in, account and recommendations, the kazahana settings and a header button; photos with credits in `publisher/media/CREDITS.md` |
 | `realty` | an independent estate and letting agency | `listing`, `agent` and `area` types at `/properties` (detail `/property/{slug}`), `/team` and `/areas` (the contract's schemas merged over `like: post`): 14 homes for sale and to rent (available, reduced, under offer, sold STC, let agreed, sold, let) with galleries, floorplans and agent and area links, 3 agents, 3 area guides; synthetic images generated for this repository (see `realty/media/CREDITS.md`) |
-| `dealer` | an independent used car dealer | a `listing` type at `/used-cars/{slug}` (the dealer contract's car schema merged over `like: post`, no archive: the `used-cars` page owns `/used-cars`), 18 cars (14 available incl. one reduced and two featured, 1 reserved, 3 sold) with galleries, the kit's 19 pages with sample text (stock pages list cars with `entry_list` until the listings plugin is installed), 6 reviews as testimonials, a business block with phone, hours, address and a WhatsApp contact point; generated images (see `dealer/media/CREDITS.md`) |
+| `dealer` | an independent used car dealer | a `listing` type at `/used-cars/{slug}` (the dealer contract's car schema merged over `like: post`, no archive: the `used-cars` page owns `/used-cars`), 18 cars (14 available incl. one reduced and two featured, 1 reserved, 3 sold) with galleries, the kit's 19 pages with sample text (stock pages list cars with `entry_list` until the listings plugin is installed), 6 reviews as testimonials, a business block with phone, hours, address and a WhatsApp contact point; generated images (see `dealer/media/CREDITS.md`); `dealer/cars.json` is the cars part alone (the 18 cars and the 42 images they use, no pages, types or menus) for a site that already has the dealer kit: `scripts/seed-site.py site-types/dealer/cars.json` |
 | `studio` | a two-room reformer pilates and yoga studio | `class` and `instructor` types at `/classes` and `/team` (the contract's schemas merged over `like: post`, plus the `class-booking-page` type), pages at the kit's 17 slugs incl. schedule, pricing, new here, book, sign in, account (plain pages: the plugin's sections appear once it is installed), waiver and policies; generated images (see `studio/media/CREDITS.md`) |
 | `retail` | a small homeware and larder shop with one street shop | a `product` content type at `/products` with its archive at `/shop` (the cart contract's fields merged over `like: page`), 16 products in 4 categories with variants, a pickup-only and an age-confirm product, category archive, cart, checkout and order pages with the fallback text the plugin replaces, visit us, delivery, legal templates |
 | `salon` | a hair and beauty salon with a small spa | `service` and `team-member` types at `/services` and `/team` (the contract's schemas merged over `like: post`), 8 services in 4 categories with time and from price, 6 team members, gift vouchers, new clients, visit, policies, FAQ, careers and the other plain pages (booking pages come with the plugin); photos from Pexels, free to use (see `salon/media/CREDITS.md`) |
@@ -120,6 +120,22 @@ missing: types, forms, pages and entries that already exist (by slug; an entry
 without a slug, by name) and menus that already have items are kept as they are,
 and the setup wizard, name, tagline, header button, business and theme settings
 are left alone, as are the person type's settings and the person fields that exist. A fresh site replaces its default menus and home page as before.
+
+The seeder signs in as the seed's `owner` and creates that user when it is
+missing, so a seed loaded on a set-up site adds that sign-in (use a test site,
+or give the seed the site's own owner). A site type whose kit makes the pages
+may ship a cars-only (entries-only) file next to `seed.json`, as
+`dealer/cars.json`: the `owner`, `site`, the `media` its entries use and the
+`entries`. It needs the kit's content type, so it fails on a site without the
+kit; `seed.json` stays the standalone site type. After changing the cars in
+`seed.json`, regenerate it from `site-types/dealer` and check `git diff
+site-types/dealer/cars.json`:
+
+```sh
+jq --indent 1 '([.entries | .. | strings | scan("\\{\\{media:([^}]+)\\}\\}")[0]] | unique) as $used
+  | {owner, site: {name: .site.name, colour: .site.colour},
+     media: [.media[] | select(.name as $n | $used | index($n))], entries}' seed.json > cars.json
+```
 
 Checking a seed against a plugin contract: the seeded kit types copy the
 plugin's `contract/<slug>.json` fields (properties, required, `x-hm-order`,
