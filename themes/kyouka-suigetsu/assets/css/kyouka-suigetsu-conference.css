@@ -62,3 +62,8 @@
 .hm-event-tickets_tickets button { border: 1px solid var(--hm-primary); border-radius: var(--hm-radius-md); background: var(--hm-primary); color: var(--ks-on-primary); }
 .hm-event-tickets_tickets button:focus-visible { outline: 2px solid var(--hm-primary); outline-offset: 2px; }
 .hm-event-tickets_tickets .field input, .hm-event-tickets_tickets .field select, .hm-event-tickets_tickets .field textarea { background: var(--ks-surface); color: var(--hm-text); }
+
+/* The core page-body wraps the body in .hm-container.hm-page-body: cancel the nested container, as the saas layouts do. */
+.ks-conf-session__body .hm-page-body, .ks-conf-session__body .hm-entry,
+.ks-conf-person__body .hm-page-body, .ks-conf-person__body .hm-entry,
+.ks-conf-sponsor__body .hm-page-body, .ks-conf-sponsor__body .hm-entry { padding-inline: 0; margin-inline: 0; max-inline-size: none; }
