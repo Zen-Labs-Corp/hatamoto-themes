@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.5.1
+
+- Multi-step forms: the field that needs attention is scrolled into view below the sticky header instead of behind it, on desktop and phone.
+- Mobile menu: Escape closes it and returns focus to the Menu button; Tab and Shift+Tab stay inside it while it is open.
+- Call to action: the sub-headline is full strength, so its text clears 4.5:1 contrast in light and dark mode.
+- Tables in page content (the fees page): on phones the header row stays above its columns and a wide table scrolls inside itself, reachable by keyboard.
+- The light/dark toggle keeps the label "Dark mode" and reports its state with aria-pressed.
+- The large footer site name is drawn as decoration, not as text, so accessibility audits no longer flag its low contrast.
+
 ## 0.5.0
 
 - Person pages: photo, job title and office, focus, qualifications, education and languages, the full biography and the person's articles. A "Book with <first name>" button appears when the Appointments plugin is installed and the person has a booking link or firm details. People with only a name, photo and short biography get a plain profile.
