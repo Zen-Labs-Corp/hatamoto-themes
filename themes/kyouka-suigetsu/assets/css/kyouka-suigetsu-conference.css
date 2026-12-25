@@ -1,0 +1,68 @@
+/* Conference surfaces: session, speaker and sponsor layouts, the agenda grid,
+   the my-agenda count and the event widgets. Every rule starts from a ks-conf-*
+   class or a plugin/section hook, so other sites are untouched. Colours come
+   from the --ks-* / --hm-* variables, which carry the dark palette too. */
+
+/* ---- session, speaker, sponsor pages ---- */
+.ks-conf-session, .ks-conf-person, .ks-conf-sponsor { display: grid; gap: 1.5rem; padding-block: clamp(2rem, 5vw, 4rem); max-inline-size: 60rem; }
+.ks-conf-session > *, .ks-conf-person > *, .ks-conf-sponsor > * { min-inline-size: 0; }
+.ks-conf-session h1, .ks-conf-person h1, .ks-conf-sponsor h1 { margin: 0 0 .5rem; font-size: clamp(2rem, 5vw, 3rem); line-height: 1.08; letter-spacing: -.03em; overflow-wrap: anywhere; }
+.ks-conf-session__level, .ks-conf-person__role { margin: 0; color: var(--ks-muted); font-size: 1.1rem; }
+.ks-conf-session__abstract, .ks-conf-person__bio, .ks-conf-sponsor__blurb { max-inline-size: 44rem; font-size: 1.1rem; }
+.ks-conf-person__bio p { margin: 0 0 1rem; }
+.ks-conf-session__link, .ks-conf-back { margin: 0; }
+.ks-conf-session--break .ks-conf-session__head { color: var(--ks-muted); }
+.ks-conf-person__head { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem; }
+.ks-conf-person__photo { inline-size: 8rem; block-size: 8rem; aspect-ratio: 1; object-fit: cover; border: 1px solid var(--ks-line); border-radius: 50%; }
+.ks-conf-sponsor__head { display: grid; gap: 1rem; justify-items: start; }
+.ks-conf-sponsor__logo { max-inline-size: 14rem; max-block-size: 6rem; object-fit: contain; object-position: left center; }
+.ks-conf-links { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; margin: 0; padding: 0; list-style: none; }
+.ks-conf-links a { overflow-wrap: anywhere; }
+.ks-conf-video { inline-size: 100%; max-inline-size: 48rem; aspect-ratio: 16 / 9; }
+.ks-conf-video iframe { inline-size: 100%; block-size: 100%; border: 0; border-radius: var(--hm-radius-md); }
+
+/* ---- session list by day ---- */
+.ks-conf-day { margin-block-end: 2.5rem; }
+.ks-conf-day__title { margin: 0 0 .5rem; font-size: 1.5rem; }
+.ks-conf-sessions__list { margin: 0; padding: 0; list-style: none; }
+.ks-conf-row { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: .25rem 1rem; padding: .9rem 0; border-block-end: 1px solid var(--ks-line); }
+.ks-conf-row__time { color: var(--ks-muted); font-variant-numeric: tabular-nums; }
+.ks-conf-row__title { color: var(--hm-text); font-weight: 600; overflow-wrap: anywhere; }
+.ks-conf-row__meta { grid-column: 2; color: var(--ks-muted); font-size: .9rem; }
+.ks-conf-row--break .ks-conf-row__title { color: var(--ks-muted); font-weight: 400; }
+@media (max-width: 719px) {
+  .ks-conf-row { grid-template-columns: minmax(0, 1fr); }
+  .ks-conf-row__meta { grid-column: 1; }
+}
+
+/* ---- speaker photo wall ---- */
+.ks-conf-card--photo .ks-card__image { inline-size: 100%; max-inline-size: 100%; max-block-size: none; aspect-ratio: 1; object-fit: cover; object-position: center; border-radius: var(--hm-radius-md); }
+
+/* ---- my-agenda count in the header ---- */
+.ks-header [data-agenda-count] { display: inline-flex; align-items: center; gap: .35rem; min-block-size: 44px; padding-inline: .9rem; border: 1px solid var(--ks-line); border-radius: 999px; color: var(--hm-text); font-weight: 600; text-decoration: none; white-space: nowrap; }
+.ks-header [data-agenda-count]:hover { border-color: color-mix(in srgb, var(--hm-primary) 45%, var(--ks-line)); }
+.ks-header [data-agenda-count]:focus-visible { outline: 2px solid var(--hm-primary); outline-offset: 2px; }
+
+/* ---- agenda grid (section hook) ---- */
+.hm-section--agenda_grid { overflow-x: auto; max-inline-size: 100%; }
+.hm-section--agenda_grid table { border-collapse: collapse; inline-size: 100%; min-inline-size: 36rem; }
+.hm-section--agenda_grid caption { padding-block: .5rem; color: var(--ks-muted); text-align: start; }
+.hm-section--agenda_grid th, .hm-section--agenda_grid td { padding: .6rem .75rem; border: 1px solid var(--ks-line); text-align: start; vertical-align: top; }
+.hm-section--agenda_grid th { background: var(--ks-surface); color: var(--hm-text); }
+.hm-section--agenda_grid a { color: var(--hm-primary); }
+.hm-section--agenda_grid [aria-current] { background: var(--hm-primary); color: var(--ks-on-primary); }
+.hm-section--agenda_grid [aria-pressed] { min-inline-size: 44px; min-block-size: 44px; border: 1px solid var(--ks-line); border-radius: var(--hm-radius-md); background: var(--ks-surface); color: var(--hm-text); font: inherit; cursor: pointer; }
+.hm-section--agenda_grid [aria-pressed="true"] { background: var(--hm-primary); color: var(--ks-on-primary); }
+.hm-section--agenda_grid [aria-pressed]:focus-visible, .hm-section--agenda_grid a:focus-visible { outline: 2px solid var(--hm-primary); outline-offset: 2px; }
+
+/* ---- entry_list on conference pages (route prefixes of the conference site type) ---- */
+.hm-entry-list:has(.hm-entry-list__title a[href^="/speakers/"]) .hm-entry-list__image { inline-size: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 50%; }
+.hm-entry-list--rows:has(.hm-entry-list__title a[href^="/sessions/"]) .hm-entry-list__item { padding-block: 1rem; border-block-end: 1px solid var(--ks-line); }
+.hm-entry-list:has(.hm-entry-list__title a[href^="/sponsors/"]) .hm-entry-list__image { inline-size: auto; max-inline-size: 100%; max-block-size: 4rem; object-fit: contain; border-radius: 0; }
+
+/* ---- event widgets: bridge the palette into the plugin fallbacks, no layout changes ---- */
+.hm-event-calendar_venue-card, .hm-event-tickets_tickets, .hm-event-tickets_ticket-type { --hm-color-border: var(--ks-line); --hm-color-muted: var(--ks-muted); --hm-radius: var(--hm-radius-md); color: var(--hm-text); }
+.hm-event-calendar_venue-card, .hm-event-tickets_tickets { background: var(--ks-surface); }
+.hm-event-tickets_tickets button { border: 1px solid var(--hm-primary); border-radius: var(--hm-radius-md); background: var(--hm-primary); color: var(--ks-on-primary); }
+.hm-event-tickets_tickets button:focus-visible { outline: 2px solid var(--hm-primary); outline-offset: 2px; }
+.hm-event-tickets_tickets .field input, .hm-event-tickets_tickets .field select, .hm-event-tickets_tickets .field textarea { background: var(--ks-surface); color: var(--hm-text); }
