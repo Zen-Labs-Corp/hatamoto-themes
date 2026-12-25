@@ -1,10 +1,10 @@
 # Kyouka Suigetsu
 
-A product-marketing theme for software sites: app buttons in the header, pricing cards with a no-JS period switch and compare table, a date-first changelog, feature and customer pages.
+A product-marketing theme for software sites: app buttons in the header, pricing cards with a no-JS period switch and compare table, a date-first changelog, feature and customer pages. Conference sites get session, speaker and sponsor pages too.
 
 ![Kyouka Suigetsu](assets/screenshot.png)
 
-A theme for [Hatamoto](https://hatamoto.dev), built for the `saas` site type, in a light and a dark mode.
+A theme for [Hatamoto](https://hatamoto.dev), built for the `saas` site type (and the `conference` site type), in a light and a dark mode.
 
 ## Install
 
@@ -25,8 +25,10 @@ page keeps rendering.
 - **Home** (`layouts/home.html`): the built-in sections restyled for a product page: hero with a framed product shot, logo strip, feature cards, stats, testimonials, call to action, the waitlist form.
 - **Pricing** (the `pricing` section): cards with a period switch that works without JavaScript (radio buttons and labels, arrow keys included), a compare table with proper header scopes, a text-only tier ("Custom") that keeps the card height, and the FAQ.
 - **Content types**: `feature` (`single-feature`, `archive-feature`), `customer` (`single-customer`, `archive-customer`) and `update` (`single-update`, `archive-update`, a date-first changelog with New, Improved and Fixed kinds).
+- **Conference content types**: `session` (`single-session` with video and slides, `archive-session` grouped by day), `speaker` (`single-speaker`, `archive-speaker` as a photo wall) and `sponsor` (`single-sponsor`, `archive-sponsor`, tiers in the order gold, silver, community, then A-Z).
+- **Agenda plugin hosts**: the partials `plugin/agenda/session_meta`, `plugin/agenda/speaker_sessions` and `plugin/agenda/star_count` (the my-agenda count in the header). They print nothing until the agenda plugin is installed. The agenda grid, the event-calendar and event-tickets widgets are styled.
 - **Pages** (`layouts/page.html`): the page title is the single `<h1>` when the page's sections print none; a hero (or a contact form heading set to level 1) keeps the page's own.
-- **Section** `logo_wall`: logos of the entries of one content type, optionally in groups by a field.
+- **Section** `logo_wall`: logos of the entries of one content type, optionally in groups by a field and, with `group_order`, in a chosen group order (for example `gold,silver,community`; other groups follow A-Z).
 - **404**, and forms, prose and legal pages restyled.
 - **Partials for extensions**: `ks-logo-wall`, `ks-card-grid` and `ks-setting-link` can be called from a child theme or a section.
 
