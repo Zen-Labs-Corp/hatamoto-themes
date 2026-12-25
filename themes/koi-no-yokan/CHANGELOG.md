@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.2
+
+- A section with an anchor (the Book the band section on Contact) prints it as an in-page address, so the footer link to `/contact#booking` lands on the form.
+
 ## 0.2.1
 
 - Show page: a `single-calendar-event` layout prints the event details card (date, venue, lineup, ticket status as text, tickets, add to calendar) instead of the plain post layout with the day it was created.

@@ -1,1 +1,1 @@
-{{define "section"}}{{if .Comment}}{{.CommentHTML}}{{else}}<section {{hmsec .}} class="hm-section hm-section--{{.Type}}"{{with .Content.schema}} data-kn-schema="{{.}}"{{end}}>{{template "section-dispatch" .}}</section>{{end}}{{end}}
+{{define "section"}}{{if .Comment}}{{.CommentHTML}}{{else}}{{with .Content.anchor}}<span id="{{.}}"></span>{{end}}<section {{hmsec .}} class="hm-section hm-section--{{.Type}}"{{with .Content.schema}} data-kn-schema="{{.}}"{{end}}>{{template "section-dispatch" .}}</section>{{end}}{{end}}
