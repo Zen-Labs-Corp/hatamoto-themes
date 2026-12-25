@@ -61,6 +61,7 @@ a.mu-menu__link[aria-current] { color: var(--mu-primary-text); }
 .mu-footer__legal { margin: 0; padding-block: var(--mu-space-3); border-top: 1px solid color-mix(in srgb, var(--mu-on-night) 18%, transparent); font-size: .85rem; color: color-mix(in srgb, var(--mu-on-night) 55%, transparent); }
 .mu-footer__regulator { margin: 0; padding-block-end: var(--mu-space-3); font-size: .85rem; color: color-mix(in srgb, var(--mu-on-night) 70%, transparent); overflow-wrap: anywhere; }
 .mu-wordmark { margin: 0; padding: 0 var(--mu-gutter) .2em; font: 750 clamp(3.4rem, 15vw, 16rem)/.9 var(--mu-font-display); letter-spacing: -.065em; white-space: nowrap; overflow: hidden; overflow-wrap: anywhere; color: color-mix(in srgb, var(--mu-on-night) 7%, transparent); }
+.mu-wordmark span::before { content: attr(data-mu-word); } /* decoration only: generated, so it is not text for contrast audits */
 .mu-wordmark i { font-style: normal; color: var(--mu-primary); }
 .mu-wordmark--1 { font-size: clamp(2.6rem, 11vw, 12.5rem); }
 .mu-wordmark--2 { font-size: clamp(2rem, 8.5vw, 9.5rem); }

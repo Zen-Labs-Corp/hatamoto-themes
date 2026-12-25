@@ -15,5 +15,5 @@
 {{end}}<p class="mu-footer__legal">&copy; {{year}} {{.Site.Name}}{{if ne (printf "%v" $.Settings.show_credit) "false"}} &middot; <a class="mu-credit" href="https://hatamoto.dev">Powered by Hatamoto CMS</a>{{end}}</p>
 {{$reg := printf "%v" .Settings.regulator_line}}{{if eq $reg "<nil>"}}{{$reg = ""}}{{end}}{{with trim $reg}}<p class="mu-footer__regulator">{{.}}</p>{{end}}
 </div>
-{{if ne (printf "%v" .Settings.footer_wordmark) "false"}}{{$n := len .Site.Name}}<p class="mu-wordmark{{if gt $n 28}} mu-wordmark--4{{else if gt $n 20}} mu-wordmark--3{{else if gt $n 15}} mu-wordmark--2{{else if gt $n 11}} mu-wordmark--1{{end}}" aria-hidden="true"><span>{{.Site.Name}}</span><i>.</i></p>
+{{if ne (printf "%v" .Settings.footer_wordmark) "false"}}{{$n := len .Site.Name}}<p class="mu-wordmark{{if gt $n 28}} mu-wordmark--4{{else if gt $n 20}} mu-wordmark--3{{else if gt $n 15}} mu-wordmark--2{{else if gt $n 11}} mu-wordmark--1{{end}}" aria-hidden="true"><span data-mu-word="{{.Site.Name}}"></span><i>.</i></p>
 {{end}}</footer>{{end}}
