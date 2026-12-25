@@ -1,4 +1,4 @@
 {{define "section-release_grid"}}{{template "kn-band-css"}}{{$c := .Content}}{{$n := atoi (printf "%v" (default 12 $c.limit))}}{{$t := printf "%v" $c.type}}
 {{$items := ""}}{{if and $c.type (ne $t "all")}}{{$items = (query (dict "schema" "release" "order" "-attr:release_date" "limit" $n "attr" "release_type" "eq" $t)).Items}}{{else}}{{$items = (query (dict "schema" "release" "order" "-attr:release_date" "limit" $n)).Items}}{{end}}
-<section class="kn-band kn-relgrid kn-wrap">{{if ne .Page.Path "/"}}{{with $c.heading}}<h1 class="kn-band__h" {{hmf "heading"}}>{{.}}</h1>{{end}}{{else}}{{with $c.heading}}<h2 class="kn-band__h" {{hmf "heading"}}>{{.}}</h2>{{end}}{{end}}
+<section class="kn-band kn-relgrid kn-wrap">{{with $c.heading}}<h2 class="kn-band__h" {{hmf "heading"}}>{{.}}</h2>{{end}}
 {{if $items}}{{template "kn-covers" (dict "Items" $items "Label" (default "Releases" $c.heading) "Kind" "release")}}{{else}}<p class="hm-empty">No releases yet.</p>{{end}}</section>{{end}}

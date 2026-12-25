@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.1
+
+- Show page: a `single-calendar-event` layout prints the event details card (date, venue, lineup, ticket status as text, tickets, add to calendar) instead of the plain post layout with the day it was created.
+- One `h1` per band page: the release, video, show and press sections use `h2` under the page heading; the links page gets a heading (set or "Links").
+
 ## 0.2.0
 
 - Band pages: releases archive and single release with tracklist, listen buttons and sign-up, shows, videos and press layouts.

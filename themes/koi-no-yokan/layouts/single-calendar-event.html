@@ -1,0 +1,8 @@
+{{define "content"}}{{$a := .Attrs}}{{$e := .Entity}}{{template "kn-band-css"}}
+<article class="kn-band kn-show kn-wrap"><header class="kn-pagehead"><h1 class="kn-pagehead__title">{{$e.Title}}</h1></header>
+{{with $a.image}}{{with imgsrc .}}<figure class="kn-vid__thumb"><img src="{{.}}" alt="" width="1280" height="720" loading="eager" decoding="async"></figure>{{end}}{{end}}
+{{template "plugin/event_calendar/event_details" .}}
+{{with $a.description}}<p class="kn-show__desc">{{.}}</p>{{end}}
+{{if or .Blocks (not (isBlankHTML .Body))}}<div class="kn-show__desc hm-prose">{{template "page-body" .}}</div>{{end}}
+<p class="kn-show__back"><a href="/tour">All tour dates</a></p>
+</article>{{end}}

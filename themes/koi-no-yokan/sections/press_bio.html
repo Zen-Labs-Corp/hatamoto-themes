@@ -1,4 +1,4 @@
 {{define "section-press_bio"}}{{template "kn-band-css"}}{{$c := .Content}}
-<section class="kn-band kn-press kn-press--bio kn-wrap">{{with $c.heading}}{{if ne $.Page.Path "/"}}<h1 class="kn-band__h" {{hmf "heading"}}>{{.}}</h1>{{else}}<h2 class="kn-band__h" {{hmf "heading"}}>{{.}}</h2>{{end}}{{end}}
+<section class="kn-band kn-press kn-press--bio kn-wrap">{{with $c.heading}}<h2 class="kn-band__h" {{hmf "heading"}}>{{.}}</h2>{{end}}
 {{with $c.short}}<p class="kn-press__short" {{hmf "short"}}>{{.}}</p>{{end}}
 {{with $c.long}}<details class="kn-press__long"><summary>Long bio and fact sheet</summary><div class="hm-prose" {{hmf "long"}} data-hm-kind="richtext">{{sanitisedHTML .}}</div></details>{{end}}</section>{{end}}
