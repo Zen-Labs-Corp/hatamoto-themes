@@ -26,9 +26,9 @@
 /* the section wrappers: same side gutter as the header; an entity page with a body
    renders blocks inside .hm-container, which has its own */
 .yg-body :is(.hm-section--stay_search, .hm-section--stay_results, .hm-section--stay_rates, .hm-section--stay_details,
-  .hm-section--stay_pay, .hm-section--stay_confirmed, .hm-section--stay_manage, .hm-section--stay_notice) { padding: clamp(2rem, 5vw, 3rem) var(--yg-gap) clamp(3rem, 7vw, 5rem); }
+  .hm-section--stay_pay, .hm-section--stay_confirmed, .hm-section--stay_manage, .hm-section--stay_notice, .hm-section--stay_calendar, .hm-section--stay_guide) { padding: clamp(2rem, 5vw, 3rem) var(--yg-gap) clamp(3rem, 7vw, 5rem); }
 .yg-body .hm-container :is(.hm-section--stay_search, .hm-section--stay_results, .hm-section--stay_rates, .hm-section--stay_details,
-  .hm-section--stay_pay, .hm-section--stay_confirmed, .hm-section--stay_manage, .hm-section--stay_notice) { padding-inline: 0; }
+  .hm-section--stay_pay, .hm-section--stay_confirmed, .hm-section--stay_manage, .hm-section--stay_notice, .hm-section--stay_calendar, .hm-section--stay_guide) { padding-inline: 0; }
 /* a booking_search page block (bar off): a card in the container; in the bar slot it is the bar */
 .yg-body main > .hm-section--booking_search { container-type: inline-size; padding: clamp(1.5rem, 4vw, 2.5rem) var(--yg-gap); }
 .yg-body main > .hm-section--booking_search > .sb-search { max-inline-size: var(--hm-container); margin-inline: auto; background: var(--yg-card); border: 1px solid var(--yg-line); border-radius: var(--hm-radius-md); padding: clamp(1.25rem, 3vw, 2rem); display: grid; grid-template-columns: repeat(4, 1fr) auto; gap: 0 1rem; align-items: end; }
@@ -94,6 +94,42 @@ main section.sb .sb-room p:has(> strong) + p > a { color: var(--hm-bg); }
 .sb-manage form label { display: grid; gap: .4rem; flex: 1 1 16rem; margin: 0; }
 .sb-notice { padding: clamp(1.5rem, 4vw, 2.5rem); background: var(--yg-surface); border-radius: var(--hm-radius-md); }
 
+/* calendar (stay_calendar): the state is told by shape and text, not colour alone */
+.sb-cal__month { flex: 1 1 17rem; inline-size: auto; max-inline-size: 26rem; table-layout: fixed; border-collapse: separate; border-spacing: 3px; margin: 0; }
+.sb-cal__month caption { text-align: start; font: 500 var(--yg-s4)/1.3 var(--hm-font-heading); padding-bottom: .5rem; }
+.sb-cal__month :is(th, td) { padding: 0; border: 0; text-align: center; background: none; }
+.sb-cal__month th { font-size: .78rem; font-weight: 600; color: var(--yg-muted); padding-bottom: .3rem; }
+.sb-cal__day > label, .sb-cal__day > span[aria-hidden] { display: grid; place-items: center; min-block-size: 44px; margin: 0; border: 1px solid transparent; border-radius: var(--hm-radius-sm); font-size: .95rem; }
+.sb-cal__day > label { position: relative; cursor: pointer; }
+.sb-cal__day input[type=radio] { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.sb-cal__day--free > :is(label, span[aria-hidden]) { border-color: var(--yg-control); background: var(--yg-card); font-weight: 600; }
+.sb-cal__day--taken > span[aria-hidden] { background: var(--yg-surface); color: var(--yg-muted); text-decoration: line-through; }
+.sb-cal__day--noarrive > :is(label, span[aria-hidden]) { border: 1px dashed var(--yg-control); background: repeating-linear-gradient(135deg, transparent 0 5px, var(--yg-line) 5px 6px); color: var(--yg-muted); }
+.sb-cal__day > label:has(:checked) { background: var(--hm-text); color: var(--hm-bg); border-color: var(--hm-text); }
+.sb-cal__day > label:has(:focus-visible) { outline: 2px solid var(--hm-primary); outline-offset: 2px; }
+.sb-cal__key { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; margin: 1.25rem 0; font-size: .88rem; color: var(--yg-muted); }
+.sb-cal__key > span { display: inline-flex; align-items: center; gap: .45rem; }
+.sb-cal__key > span::before { content: ""; inline-size: 1.1rem; block-size: 1.1rem; border-radius: 3px; border: 1px solid var(--yg-control); }
+.sb-cal__key > .sb-cal__day--free::before { background: var(--yg-card); }
+.sb-cal__key > .sb-cal__day--taken::before { background: linear-gradient(to top right, var(--yg-surface) 46%, var(--yg-muted) 47% 53%, var(--yg-surface) 54%); border-color: var(--yg-line); }
+.sb-cal__key > .sb-cal__day--noarrive::before { border-style: dashed; background: repeating-linear-gradient(135deg, transparent 0 3px, var(--yg-line) 3px 4px); }
+.sb-cal form { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; }
+.sb-cal form > :not(label:has(select)) { grid-column: 1 / -1; }
+.sb-cal form > button { justify-self: start; }
+/* balance step and registration line on /my-booking */
+.sb-balance { margin: 1.25rem 0; padding: 1rem 1.25rem; background: var(--yg-surface); border-inline-start: 3px solid var(--hm-primary); border-radius: var(--hm-radius-sm); }
+.sb-balance > p:first-child { margin-top: 0; font-weight: 600; }
+.sb-balance > p:last-child { margin-bottom: 0; }
+.sb-balance > p:not(:first-child):not(:has(a)) { color: var(--yg-muted); font-size: .9rem; }
+.sb-manage .sb-balance form { margin-top: .5rem; }
+.sb-reg { color: var(--yg-muted); font-size: .85rem; }
+/* house guide (/my-stay) */
+.sb-stay > :is(h2, h3):not(:first-child) { margin-top: 2rem; }
+.sb-stay :is(code, kbd, samp) { display: inline-block; padding: .5rem .8rem; background: var(--yg-surface); border: 1px dashed var(--yg-control); border-radius: var(--hm-radius-sm); font: 600 1rem/1.4 ui-monospace, monospace; letter-spacing: .06em; overflow-wrap: anywhere; }
+.sb-stay img { max-inline-size: 100%; block-size: auto; border-radius: var(--hm-radius-md); }
+.sb-stay dl { display: grid; grid-template-columns: minmax(0, 10rem) 1fr; gap: .4rem 1rem; }
+.sb-stay dd { margin: 0; text-align: start; }
+
 /* check-in pages (an invented shape until that plugin part ships) */
 [class*="stay-"] h1 { font-size: var(--yg-s2); margin-block: 0 .6em; }
 [class*="stay-"][class*="done"] { max-inline-size: 640px; margin-inline: auto; text-align: center; }
@@ -107,6 +143,7 @@ main section.sb .sb-room p:has(> strong) + p > a { color: var(--hm-bg); }
   .yg-body main > .hm-section--booking_search > .sb-search > button { grid-column: 1 / -1; }
 }
 @media (max-width: 560px) {
+  .sb-cal form, .sb-stay dl { grid-template-columns: 1fr; }
   section.sb-search form, .sb-details form, .yg-body main > .hm-section--booking_search > .sb-search { grid-template-columns: 1fr; }
   .sb-room { grid-template-columns: 1fr; }
   .sb-room > :not(img) { grid-column: 1; }
