@@ -613,6 +613,160 @@
           }
         }
       ]
+    },
+    {
+      "slug": "about",
+      "name": "About the Guild",
+      "description": "Who the Allied Timber Guild is and what it does.",
+      "content": "<h2>Who we are</h2><p>The Allied Timber Guild is the trade association for British timber businesses. Founded in 1921 (invented for this sample), it is run by its members through a board elected each year.</p><h2>What we do</h2><p>We publish technical guidance, lobby on policy, run training and keep a public directory of members who have agreed to our code of practice.</p>"
+    },
+    {
+      "slug": "board",
+      "name": "Board and committees",
+      "description": "The Guild board and its committees.",
+      "sections": [
+        {
+          "id": "board",
+          "type": "team",
+          "content": {
+            "heading": "The board",
+            "subheading": "Elected by members at the annual meeting.",
+            "variant": "cards",
+            "columns": 3,
+            "showBios": true,
+            "members": [
+              {
+                "name": "Ruth Calloway",
+                "title": "Director",
+                "bio": "Runs the secretariat and speaks for the Guild.",
+                "photo": "{{media:board-1.png}}"
+              },
+              {
+                "name": "Edmund Harrow",
+                "title": "Chair",
+                "bio": "Third-generation sawmiller in the north.",
+                "photo": "{{media:board-2.png}}"
+              },
+              {
+                "name": "Maud Fenwick",
+                "title": "Vice chair",
+                "bio": "Joiner and chair of the technical committee.",
+                "photo": "{{media:board-3.png}}"
+              },
+              {
+                "name": "Iona Brackenridge",
+                "title": "Treasurer",
+                "bio": "Forester and finance lead.",
+                "photo": "{{media:board-4.png}}"
+              },
+              {
+                "name": "Tobias Kestle",
+                "title": "Policy lead",
+                "bio": "Hardwood miller and spokesman on trade.",
+                "photo": "{{media:board-5.png}}"
+              },
+              {
+                "name": "Priya Larchfield",
+                "title": "Training lead",
+                "bio": "Engineer who runs the apprenticeship fund.",
+                "photo": "{{media:board-6.png}}"
+              }
+            ]
+          }
+        },
+        {
+          "id": "committees",
+          "type": "content",
+          "content": {
+            "headline": "Committees",
+            "body": "<ul><li>Technical: standards and guidance</li><li>Policy: regulation and trade</li><li>Training: apprenticeships and events</li></ul>"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "governance",
+      "name": "Governance",
+      "description": "How the Guild is run, funded and held to account.",
+      "content": "<h2>Constitution</h2><p>The Guild is a company limited by guarantee. Its articles set out membership, voting and the duties of the board.</p><h2>Annual meeting</h2><p>Full members vote on the accounts, the board and any motion tabled 28 days ahead.</p><h2>Accounts</h2><p>Audited accounts are published each spring (sample text).</p>"
+    },
+    {
+      "slug": "partners",
+      "name": "Partners",
+      "description": "Organisations the Guild works with.",
+      "sections": [
+        {
+          "id": "hero",
+          "type": "hero",
+          "content": {
+            "headline": "Partners",
+            "subheadline": "<p>Bodies we work with on standards, training and policy.</p>"
+          }
+        },
+        {
+          "id": "logos",
+          "type": "logo_strip",
+          "content": {
+            "heading": "Working with",
+            "logos": [
+              {
+                "name": "Harrow Pike",
+                "image": "{{media:logo-1.png}}",
+                "link": "https://harrow.example",
+                "size": "md"
+              },
+              {
+                "name": "Fenwick",
+                "image": "{{media:logo-2.png}}",
+                "link": "https://fenwick.example",
+                "size": "md"
+              },
+              {
+                "name": "Ashgrove",
+                "image": "{{media:logo-3.png}}",
+                "link": "https://ashgrove.example",
+                "size": "md"
+              },
+              {
+                "name": "Dunmore",
+                "image": "{{media:logo-4.png}}",
+                "link": "https://dunmore.example",
+                "size": "md"
+              },
+              {
+                "name": "Larchfield",
+                "image": "{{media:logo-5.png}}",
+                "link": "https://larchfield.example",
+                "size": "md"
+              },
+              {
+                "name": "Westbeck",
+                "image": "{{media:logo-6.png}}",
+                "link": "https://westbeck.example",
+                "size": "md"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "contact",
+      "name": "Contact",
+      "description": "How to reach the Guild secretariat.",
+      "content": "<p>Allied Timber Guild, 4 Kiln Yard, Leeds LS1 9ZZ.</p><p>Telephone +44 113 496 0420.</p><p>Email <a href=\"mailto:office@alliedtimber.example\">office@alliedtimber.example</a>.</p><p>The office is open Monday to Friday, 9:00 to 17:00.</p>"
+    },
+    {
+      "slug": "privacy",
+      "name": "Privacy",
+      "description": "How the Guild handles personal data.",
+      "content": "<p>This is a sample privacy notice with invented text. It explains what the Guild keeps about members, why, and for how long.</p><h2>Directory</h2><p>Only fields a member chooses to show appear in the public directory.</p>"
+    },
+    {
+      "slug": "membership-terms",
+      "name": "Membership terms",
+      "description": "Terms of membership of the Allied Timber Guild.",
+      "content": "<p>Sample terms with invented text.</p><h2>Subscription</h2><p>Membership runs for a year from the day it starts and renews by invoice or card.</p><h2>Code of practice</h2><p>Members agree to the Guild code of practice and can lose a listing if they break it.</p>"
     }
   ],
   "posts": [
@@ -1088,7 +1242,60 @@
       }
     ]
   },
-  "menus": {},
+  "menus": {
+    "header": [
+      {
+        "label": "Membership",
+        "page": "subscribe"
+      },
+      {
+        "label": "Find a member",
+        "page": "directory"
+      },
+      {
+        "label": "Events",
+        "page": "events"
+      },
+      {
+        "label": "Resources",
+        "archive": "resource"
+      },
+      {
+        "label": "News",
+        "page": "news"
+      },
+      {
+        "label": "About",
+        "page": "about"
+      },
+      {
+        "label": "Sign in",
+        "page": "signin"
+      }
+    ],
+    "footer": [
+      {
+        "label": "Contact",
+        "page": "contact"
+      },
+      {
+        "label": "Partners",
+        "page": "partners"
+      },
+      {
+        "label": "Governance",
+        "page": "governance"
+      },
+      {
+        "label": "Privacy",
+        "page": "privacy"
+      },
+      {
+        "label": "Membership terms",
+        "page": "membership-terms"
+      }
+    ]
+  },
   "screenshot": "/",
   "shots": [
     {
@@ -1155,6 +1362,34 @@
     {
       "name": "events",
       "path": "/events"
+    },
+    {
+      "name": "about",
+      "path": "/about"
+    },
+    {
+      "name": "board",
+      "path": "/board"
+    },
+    {
+      "name": "governance",
+      "path": "/governance"
+    },
+    {
+      "name": "partners",
+      "path": "/partners"
+    },
+    {
+      "name": "contact",
+      "path": "/contact"
+    },
+    {
+      "name": "privacy",
+      "path": "/privacy"
+    },
+    {
+      "name": "membership-terms",
+      "path": "/membership-terms"
     }
   ]
 }
