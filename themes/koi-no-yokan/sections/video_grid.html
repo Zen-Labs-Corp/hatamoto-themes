@@ -1,0 +1,3 @@
+{{define "section-video_grid"}}{{template "kn-band-css"}}{{$c := .Content}}{{$n := atoi (printf "%v" (default 6 $c.limit))}}{{$items := (query (dict "schema" "video" "order" "-attr:video_date" "limit" $n)).Items}}
+<section class="kn-band kn-vidgrid kn-wrap">{{if ne .Page.Path "/"}}{{with $c.heading}}<h1 class="kn-band__h" {{hmf "heading"}}>{{.}}</h1>{{end}}{{else}}{{with $c.heading}}<h2 class="kn-band__h" {{hmf "heading"}}>{{.}}</h2>{{end}}{{end}}
+{{if $items}}{{template "kn-covers" (dict "Items" $items "Label" (default "Videos" $c.heading) "Kind" "video")}}{{else}}<p class="hm-empty">No videos yet.</p>{{end}}</section>{{end}}

@@ -1,0 +1,4 @@
+{{define "section-listen_buttons"}}{{template "kn-band-css"}}{{$slug := .Content.release}}{{if and (not $slug) (hasPrefix .Page.Path "/music/")}}{{$slug = trimPrefix .Page.Path "/music/"}}{{end}}
+{{$it := ""}}{{range (query (dict "schema" "release" "order" "-attr:release_date" "limit" 100)).Items}}{{if and (not $it) $slug (hasSuffix .URL (printf "/%s" $slug))}}{{$it = .}}{{end}}{{end}}
+{{if not $it}}{{range (query (dict "schema" "release" "order" "-attr:release_date" "limit" 1)).Items}}{{$it = .}}{{end}}{{end}}
+{{with $it}}<div class="kn-band kn-wrap">{{template "kn-listen" (dict "Attrs" .Attrs "Title" .Title "Services" $.Content.services)}}</div>{{end}}{{end}}

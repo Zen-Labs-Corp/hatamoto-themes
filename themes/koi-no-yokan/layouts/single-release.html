@@ -1,0 +1,15 @@
+{{define "content"}}{{$a := .Attrs}}{{$e := .Entity}}{{template "kn-band-css"}}{{/* kn-today: interim lower bound of today until core has a today func (plan D2) */}}{{$today := ""}}{{range (list (recent "post" 1) (recent "release" 1) (recent "calendar-event" 1))}}{{range .}}{{$d := formatDate .PublishedAt "2006-01-02"}}{{if gt $d $today}}{{$today = $d}}{{end}}{{end}}{{end}}
+<article class="kn-band kn-rel kn-wrap">
+<div class="kn-rel__top">{{with $a.cover}}{{with imgsrc .}}<figure class="kn-rel__cover"><img src="{{.}}" alt="{{$e.Title}} cover" width="640" height="640" loading="eager" fetchpriority="high" decoding="async"></figure>{{end}}{{end}}
+<header class="kn-rel__head"><h1 class="kn-rel__title">{{$e.Title}}</h1>
+<p class="kn-meta">{{with $a.release_type}}<span>{{if eq . "ep"}}EP{{else if eq . "single"}}Single{{else}}Album{{end}}</span>{{end}}{{with $a.release_date}}<time datetime="{{.}}">{{formatDate . "2 Jan 2006"}}</time>{{end}}{{with $a.tracks}}<span>{{len .}} track{{if ne (len .) 1}}s{{end}}</span>{{end}}</p>
+{{with $a.presave_url}}{{if gt (printf "%v" $a.release_date) $today}}<p class="kn-rel__presave"><a class="hm-btn" href="{{safeHref .}}" rel="noopener">Pre-save</a> <span>Out {{formatDate $a.release_date "2 January"}}</span></p>{{end}}{{end}}
+{{template "kn-listen" (dict "Attrs" $a "Title" $e.Title "Services" (list))}}
+{{with $a.player_url}}{{$pu := .}}{{if embedAllowed .}}<details class="kn-player kn-player--audio"><summary>Play {{$e.Title}}</summary><iframe src="{{.}}" title="{{$e.Title}} player" loading="lazy" allow="encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe></details>{{end}}{{with safeHref .}}<p class="kn-player__link"><a href="{{.}}" rel="noopener">Listen on {{index (split (trimPrefix (trimPrefix $pu "https://") "http://") "/") 0}}</a></p>{{end}}{{end}}
+{{with $a.buy_url}}<p class="kn-rel__buy"><a class="hm-btn" href="{{safeHref .}}" rel="noopener">{{default "Buy" $a.buy_label}}</a></p>{{end}}
+</header></div>
+{{with $a.tracks}}<section class="kn-rel__tracks" aria-labelledby="kn-tracks-h"><h2 id="kn-tracks-h">Tracklist</h2><ol class="kn-tracks">{{range $i, $t := .}}<li class="kn-track"><span class="kn-track__n">{{add $i 1}}</span><span class="kn-track__title">{{$t.title}}</span>{{with $t.length}}<span class="kn-track__len">{{.}}</span>{{end}}
+{{if or $t.lyrics $t.credits}}<details class="kn-track__more"><summary>{{if $t.lyrics}}Lyrics{{else}}Credits{{end}}<span class="hm-visually-hidden">: {{$t.title}}</span></summary>{{with $t.lyrics}}<p class="kn-track__lyrics">{{.}}</p>{{end}}{{with $t.credits}}<p class="kn-track__credits">{{.}}</p>{{end}}</details>{{end}}</li>{{end}}</ol></section>{{end}}
+{{if or .Blocks (not (isBlankHTML .Body))}}<div class="kn-rel__body hm-prose">{{template "page-body" .}}</div>{{end}}
+<aside class="kn-rel__join" aria-labelledby="kn-join-h"><h2 id="kn-join-h">Tour dates and new music, first</h2><p>One or two emails a month. Leave any time.</p><p><a class="hm-btn" href="/subscribe">Join</a></p></aside>
+</article>{{end}}

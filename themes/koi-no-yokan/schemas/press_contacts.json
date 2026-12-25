@@ -1,0 +1,16 @@
+{
+  "x-hm-section": {
+    "title": "Press contacts",
+    "description": "Who to write to, by role",
+    "example": {"heading": "Contact", "contacts": [{"role": "Management", "name": "Sam Example", "email": "management@example.com"}, {"role": "Booking", "name": "Jo Example", "email": "booking@example.com"}]}
+  },
+  "type": "object",
+  "properties": {
+    "heading": {"type": "string", "title": "Heading", "x-hm-field": "plaintext"},
+    "contacts": {"type": "array", "title": "Contacts", "x-hm-item-label": "role", "items": {"type": "object", "properties": {
+      "role": {"type": "string", "title": "Role", "x-hm-field": "plaintext"},
+      "name": {"type": "string", "title": "Name", "x-hm-field": "plaintext"},
+      "email": {"type": "string", "title": "Email", "format": "email"}
+    }}}
+  }
+}

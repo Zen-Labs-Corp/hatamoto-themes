@@ -1,0 +1,5 @@
+{{define "section-show_list"}}{{template "kn-band-css"}}{{$c := .Content}}{{$scope := default "upcoming" $c.scope}}{{$home := eq .Page.Path "/"}}
+<div class="kn-band kn-showlist kn-wrap" id="kn-shows-{{$scope}}">{{with $c.heading}}{{if and (eq $scope "upcoming") (not $home)}}<h1 class="kn-band__h" {{hmf "heading"}}>{{.}}</h1>{{else}}<h2 class="kn-band__h" {{hmf "heading"}}>{{.}}</h2>{{end}}{{end}}
+{{template "kn-shows" (dict "Scope" $scope "Limit" (atoi (printf "%v" (default 10 $c.limit))) "Compact" false)}}<p class="kn-shows__empty" {{hmf "emptyText"}}>{{default "No shows announced yet." $c.emptyText}}</p>
+{{with $c.moreUrl}}<p class="kn-band__more"><a href="{{cta .}}" {{hmf "moreLabel"}}>{{default "All dates" $c.moreLabel}}</a></p>{{end}}
+{{if and (eq $scope "upcoming") (not $home)}}<p class="kn-shows__nav"><a href="#kn-shows-past">Past shows</a> · <a href="/p/event-calendar/events.ics">Subscribe to the tour calendar</a></p>{{end}}</div>{{end}}

@@ -71,6 +71,26 @@ node themes/koi-no-yokan/dev/shoot-gallery.mjs <base> build/shots/koi-no-yokan-g
 kill <PID>
 ```
 
+## Band pages (`band-events.json`, `band-seed.sh`, `band-fixture.html`, `shoot-band.mjs`)
+
+The band layouts and sections run on the `band` site type plus extra dev data:
+
+- `band-events.json`: the event calendar's `calendar-event` schema and twelve shows (upcoming, sold out, rescheduled, cancelled, free, past) with dates relative to today.
+- `band-seed.sh`: merges the site type's seed with the extra data, picks the theme's colour mode (`--light` for light, with a darker brand colour so button text keeps AA) and allows a Spotify player on one release. Prints the output path.
+- `band-fixture.html`: one template per plugin state (members sign-up, sign-in, welcome and account, payment button, share buttons, event details with every chip), copied from the plugins with their own inline styles. Re-copy it when a plugin changes. The downloads and social-feeds plugins print no section markup, so they have no template.
+- `shoot-band.mjs`: every band page at 1440 and 390 (console, other-origin requests, overflow, AA contrast, one h1, focus rings), a JavaScript-off pass (More services, lyrics, plain links), the player and pre-save checks and the fixtures injected into `/links` and `/tour`, light and dark. `/links` and `/store` may have no h1 (their seed pages hold only link and plugin sections).
+
+Dev note: until the core has a "today" function the lists split on the newest published date among the site's posts, releases and events, not on the clock.
+Without JavaScript Chrome ignores `loading="lazy"`, so a visitor with scripts off still loads a closed player's frame.
+
+```sh
+bash themes/koi-no-yokan/dev/band-seed.sh
+DEV_SITE_SEED=build/band-seed.json scripts/dev-site.sh band themes/koi-no-yokan --serve &    # note the PID and the printed base
+OUT=build/band-seed-light.json bash themes/koi-no-yokan/dev/band-seed.sh --light               # optional: a second site on the light seed
+node themes/koi-no-yokan/dev/shoot-band.mjs <base> build/shots/kn-band [<light-base>]
+kill <PID>
+```
+
 ## Scripts at a glance
 
 | File | Usage |
@@ -80,5 +100,9 @@ kill <PID>
 | `shoot-dark.mjs` | `node themes/koi-no-yokan/dev/shoot-dark.mjs <base> build/shots/koi-no-yokan-dark [<dark-base>]` |
 | `gallery-fixture.html` | the plugin's section markup, read by `shoot-gallery.mjs` |
 | `shoot-gallery.mjs` | `node themes/koi-no-yokan/dev/shoot-gallery.mjs <base> build/shots/koi-no-yokan-gallery` |
+| `band-events.json` | the extra shows, merged by `band-seed.sh` |
+| `band-seed.sh` | `bash themes/koi-no-yokan/dev/band-seed.sh [--light]`, then `DEV_SITE_SEED=build/band-seed.json scripts/dev-site.sh band themes/koi-no-yokan --serve` |
+| `band-fixture.html` | the plugins' section markup, read by `shoot-band.mjs` |
+| `shoot-band.mjs` | `node themes/koi-no-yokan/dev/shoot-band.mjs <base> build/shots/kn-band [<light-base>]` |
 
 Each section above gives the full steps.

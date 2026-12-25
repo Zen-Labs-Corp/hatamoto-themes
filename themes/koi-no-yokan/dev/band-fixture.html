@@ -1,0 +1,149 @@
+<!-- Dev only, never packaged. Plugin markup as the first-party plugins print it,
+     rendered by hand with invented values and wrapped the way the engine wraps a page
+     block (partials/section.html): the members sections (sign-up idle, sign-in error
+     and sent, welcome, account), the payment button, the share buttons and the event
+     calendar's event details with every chip. Copied from members 0.1.12,
+     payment-links 0.1.0, share-buttons 0.1.0 and event-calendar 0.9.0; re-copy when a
+     plugin changes. Each plugin's own inline <style> is kept, so specificity is tested.
+     The share links point to #fragments instead of the networks (no remote host in the
+     repo); the markup around them is unchanged. The downloads and social-feeds plugins
+     ship no section or partial markup (they feed the page builder's data loops), so
+     there is nothing to copy for them. shoot-band.mjs injects one template at a time
+     after the last .hm-section of /links or /tour. The plugin-css template holds the
+     plugin stylesheets (payment-links, share-buttons) the engine loads after the
+     theme's CSS. -->
+<template id="plugin-css"><style>
+.pl-button-wrap { max-width: 720px; margin: 0 auto; padding: 24px 16px; text-align: center; }
+.pl-button { display: inline-block; padding: 12px 28px; border-radius: 8px; background: #635bff; color: #fff; font-weight: 600; line-height: 1.2; text-decoration: none; }
+a.pl-button:hover { filter: brightness(0.92); }
+a.pl-button:focus-visible { outline: 3px solid #635bff; outline-offset: 2px; }
+.pl-button-off { background: #e4e4e7; color: #6b6b6b; cursor: not-allowed; }
+.share-buttons{margin:1.5rem 0}
+.share-buttons__list{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;margin:0;padding:0}
+.share-buttons__link{display:inline-flex;align-items:center;gap:.4rem;padding:.4rem .75rem;border:1px solid currentColor;border-radius:999px;color:inherit;text-decoration:none;line-height:1}
+.share-buttons__link:hover,.share-buttons__link:focus-visible{text-decoration:underline}
+.share-buttons__icon{flex:none;width:1.1em;height:1.1em;background:currentColor}
+.share-buttons--icons .share-buttons__label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+.share-buttons--labels .share-buttons__icon{display:none}
+</style></template>
+<template id="members_signup">
+<section class="hm-section hm-section--members_signup"><div class="hm-mb">
+<style>
+.hm-mb{max-width:30rem;margin:0 auto;padding:2rem 1rem;line-height:1.5}
+.hm-mb h2{margin:0 0 .5rem}
+.hm-mb label{display:block;margin:.75rem 0}
+.hm-mb input[type=email]{display:block;width:100%;max-width:26rem;padding:.5rem;margin-top:.25rem;font:inherit}
+.hm-mb button{display:inline-block;padding:.55rem 1.1rem;border:1px solid currentColor;border-radius:.4rem;background:transparent;color:inherit;font:inherit;cursor:pointer}
+.hm-mb small{opacity:.75}
+</style>
+<h2>Tour dates and new music, first</h2>
+<p>One or two emails a month. Leave any time.</p>
+<form method="post" action="/p/members/signup" data-hm-attr><input type="hidden" name="source" value="/links"><input type="hidden" name="page" value="/links"><label>Email<input type="email" name="email" required autocomplete="email" placeholder="Your email"></label><p><button type="submit">Join</button></p></form>
+<p><small>We'll email you a link to confirm. No password. You can leave at any time.</small></p>
+</div></section>
+</template>
+<template id="members_signin_error">
+<section class="hm-section hm-section--members_signin"><div class="hm-mb">
+<style>
+.hm-mb{max-width:30rem;margin:0 auto;padding:2rem 1rem;line-height:1.5}
+.hm-mb h2{margin:0 0 .5rem}
+.hm-mb label{display:block;margin:.75rem 0}
+.hm-mb input[type=email]{display:block;width:100%;max-width:26rem;padding:.5rem;margin-top:.25rem;font:inherit}
+.hm-mb button{display:inline-block;padding:.55rem 1.1rem;border:1px solid currentColor;border-radius:.4rem;background:transparent;color:inherit;font:inherit;cursor:pointer}
+.hm-mb-flash{padding:.6rem .8rem;border:1px solid currentColor;border-radius:.4rem}
+.hm-mb small{opacity:.75}
+</style>
+<p class="hm-mb-flash" role="alert">That does not look like an email address.</p>
+<p>We'll email you a link. No password.</p>
+<form method="post" action="/p/members/signin"><input type="hidden" name="from" value="/account"><label>Email<input type="email" name="email" required autocomplete="email"></label><p><button type="submit">Email me a link</button></p></form>
+<p><small>The link works once, for 15 minutes.</small></p>
+<p><small>Not a member yet? <a href="/signin?join=1&from=/account">Join free</a></small></p>
+</div></section>
+</template>
+<template id="members_signin_sent">
+<section class="hm-section hm-section--members_signin"><div class="hm-mb">
+<style>
+.hm-mb{max-width:30rem;margin:0 auto;padding:2rem 1rem;line-height:1.5}
+.hm-mb h2{margin:0 0 .5rem}
+.hm-mb small{opacity:.75}
+</style>
+<h2>Check your email</h2>
+<p>We sent a link to <strong>fan@example.com</strong> to confirm it. It works once, for 15 minutes. Already a member? The link signs you in.</p>
+<p><small>Nothing there after a minute? Look in spam, or <a href="/signin?join=1">send it again</a>.</small></p>
+</div></section>
+</template>
+<template id="members_welcome">
+<section class="hm-section hm-section--members_welcome"><div class="hm-mb">
+<style>
+.hm-mb{max-width:30rem;margin:0 auto;padding:2rem 1rem;line-height:1.5}
+.hm-mb h2{margin:0 0 .5rem}
+.hm-mb label{display:block;margin:.5rem 0}
+.hm-mb button{display:inline-block;padding:.55rem 1.1rem;border:1px solid currentColor;border-radius:.4rem;background:transparent;color:inherit;font:inherit;cursor:pointer}
+.hm-mb small{opacity:.75}
+.hm-mb label small{display:block}
+</style>
+<h2>You're in.</h2>
+<p>Signed in as fan@example.com</p>
+<p>We signed you in on this device.</p>
+<h3>What should we send you?</h3>
+<form method="post" action="/p/members/prefs"><input type="hidden" name="csrf" value="x"><input type="hidden" name="return_to" value="/welcome">
+<label><input type="checkbox" name="list" value="tour" aria-labelledby="hm-ln-tour" aria-describedby="hm-ld-tour" checked> <span><span id="hm-ln-tour">Tour dates</span> <small id="hm-ld-tour">New shows near you</small></span></label>
+<label><input type="checkbox" name="list" value="music" aria-labelledby="hm-ln-music" aria-describedby="hm-ld-music"> <span><span id="hm-ln-music">New music</span> <small id="hm-ld-music">Releases and videos</small></span></label>
+<p><button type="submit">Save</button></p></form>
+<p><a href="/account">Your account</a></p>
+</div></section>
+</template>
+<template id="members_account">
+<section class="hm-section hm-section--members_account"><div class="hm-mb">
+<style>
+.hm-mb{max-width:30rem;margin:0 auto;padding:2rem 1rem;line-height:1.5}
+.hm-mb h2{margin:0 0 .5rem}
+.hm-mb h3{margin:1.5rem 0 .5rem}
+.hm-mb label{display:block;margin:.5rem 0}
+.hm-mb ul{list-style:none;margin:0;padding:0}
+.hm-mb li{display:flex;gap:.75rem;align-items:center;justify-content:space-between;margin:.4rem 0}
+.hm-mb form{margin:0}
+.hm-mb button{display:inline-block;padding:.45rem 1rem;border:1px solid currentColor;border-radius:.4rem;background:transparent;color:inherit;font:inherit;cursor:pointer}
+.hm-mb small{opacity:.75}
+.hm-mb label small{display:block}
+.hm-mb li small{display:block}
+</style>
+<p>fan@example.com</p>
+<h2>Your plan</h2>
+<p><strong>Free</strong></p>
+<h3>Emails</h3>
+<form method="post" action="/p/members/prefs"><input type="hidden" name="csrf" value="x"><input type="hidden" name="return_to" value="/account">
+<label><input type="checkbox" name="list" value="tour" aria-labelledby="hm-ln-tour" aria-describedby="hm-ld-tour" checked> <span><span id="hm-ln-tour">Tour dates</span> <small id="hm-ld-tour">New shows near you</small></span></label>
+<p><button type="submit">Save</button></p></form>
+<h3>Saved (1)</h3>
+<ul>
+<li><span><a href="/music/salt-year">Salt Year</a><small>The debut album</small></span><form method="post" action="/p/members/unsave"><input type="hidden" name="csrf" value="x"><input type="hidden" name="entity_id" value="1"><input type="hidden" name="return_to" value="/account"><button type="submit">Remove</button></form></li>
+</ul>
+<h3>Your data</h3>
+<p><a href="/p/members/export">Download my data</a></p>
+<form method="post" action="/p/members/signout"><input type="hidden" name="csrf" value="x"><p><button type="submit">Sign out</button></p></form>
+</div></section>
+</template>
+<template id="payment_button">
+<section class="hm-section hm-section--payment_button"><div class="pl-button-wrap"><a class="pl-button" href="/checkout/vinyl" rel="noopener">Buy the vinyl</a></div></section>
+<section class="hm-section hm-section--payment_button"><div class="pl-button-wrap"><span class="pl-button pl-button-off">Buy the vinyl</span></div></section>
+</template>
+<template id="share_buttons">
+<section class="hm-section hm-section--share_buttons"><div class="hm-container share-buttons-section"><nav class="share-buttons share-buttons--both" aria-label="Share"><ul class="share-buttons__list"><li class="share-buttons__item share-buttons__item--linkedin"><a class="share-buttons__link" href="#share-linkedin" target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn"><span class="share-buttons__icon" aria-hidden="true"></span><span class="share-buttons__label">LinkedIn</span></a></li><li class="share-buttons__item share-buttons__item--x"><a class="share-buttons__link" href="#share-x" target="_blank" rel="noopener noreferrer" aria-label="Share on X"><span class="share-buttons__icon" aria-hidden="true"></span><span class="share-buttons__label">X</span></a></li><li class="share-buttons__item share-buttons__item--facebook"><a class="share-buttons__link" href="#share-facebook" target="_blank" rel="noopener noreferrer" aria-label="Share on Facebook"><span class="share-buttons__icon" aria-hidden="true"></span><span class="share-buttons__label">Facebook</span></a></li><li class="share-buttons__item share-buttons__item--email"><a class="share-buttons__link" href="mailto:?subject=Salt%20Year&body=https%3A%2F%2Fexample.com%2Fmusic%2Fsalt-year" aria-label="Share by email"><span class="share-buttons__icon" aria-hidden="true"></span><span class="share-buttons__label">Email</span></a></li></ul></nav></div></section>
+</template>
+<template id="event_details">
+<section class="hm-section hm-section--event_details"><section class="hm-ec-details" aria-label="Event details">
+<h2>Event details</h2>
+<p class="hm-ec-status">Cancelled</p>
+<p class="hm-ec-status"><span class="hm-ec-chip hm-ec-chip--rescheduled">Rescheduled</span> from Sat 12 Dec</p>
+<dl>
+<dt>When</dt><dd>Sun 27 Dec 2026, 19:30</dd>
+<dt>Venue</dt><dd>Harbour Rooms, 1 Quay Street</dd>
+<dt>Price</dt><dd>From 18</dd>
+<dt>Lineup</dt><dd>Pale Harbour Club · Tin Moth</dd>
+<dt>Tickets</dt><dd><span class="hm-ec-chip hm-ec-chip--on-sale">On sale</span> <span class="hm-ec-chip hm-ec-chip--few-left">Few left</span> <span class="hm-ec-chip hm-ec-chip--sold-out">Sold out</span> <span class="hm-ec-chip hm-ec-chip--not-yet">On sale 3 Jan, 10:00</span> <span class="hm-ec-chip hm-ec-chip--free">Free</span></dd>
+</dl>
+<p><a class="hm-ec-ticket" href="https://tickets.example.com/harbour-rooms">Get tickets</a></p>
+<p>Add to calendar: <a href="/p/event-calendar/add?c=google">Google</a> | <a href="/p/event-calendar/add?c=outlook">Outlook</a> | <a href="/p/event-calendar/add?c=ics">Apple/iCal</a> | <a href="/p/event-calendar/add?c=yahoo">Yahoo</a></p>
+</section></section>
+</template>

@@ -1,0 +1,12 @@
+{
+  "x-hm-section": {
+    "title": "Listen buttons",
+    "description": "Streaming buttons for a release: Spotify, Apple Music, YouTube Music and Bandcamp, then more services",
+    "example": {"release": "", "services": []}
+  },
+  "type": "object",
+  "properties": {
+    "release": {"type": "string", "title": "Release (slug, empty = this release)", "x-hm-field": "plaintext"},
+    "services": {"type": "array", "title": "Only these services (empty = all that are filled)", "items": {"type": "string", "enum": ["spotify", "apple_music", "youtube_music", "bandcamp", "tidal", "deezer", "amazon", "soundcloud"]}}
+  }
+}
