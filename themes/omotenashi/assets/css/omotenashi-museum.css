@@ -1,0 +1,42 @@
+/* Museum, gallery and heritage layouts (0.3.0). Every rule is scoped to classes only museum layouts print. */
+
+/* ---- primitives ---- */
+.om-cap { margin: 0; color: var(--om-mute); font: 500 var(--om-t-label)/1.4 var(--hm-font-mono); letter-spacing: .06em; text-transform: uppercase; }
+.om-museum { min-width: 0; }
+
+/* spec table (definition list) */
+.om-spec { display: grid; grid-template-columns: minmax(7rem, max-content) 1fr; gap: 0 24px; margin: 0; border-top: 2px solid var(--hm-text); }
+.om-spec > div { display: contents; }
+.om-spec dt, .om-spec dd { margin: 0; padding: 10px 0; border-bottom: 1px solid var(--om-line); }
+.om-spec dt { color: var(--om-mute); font: 500 var(--om-t-label)/1.6 var(--hm-font-mono); text-transform: uppercase; letter-spacing: .06em; }
+.om-spec dd { min-width: 0; overflow-wrap: anywhere; }
+
+/* note box */
+.om-note { margin: 24px 0; padding: 16px 20px; border-inline-start: 5px solid var(--hm-primary); background: var(--om-tint); }
+
+/* labels: object, product and show cards. The photo sits whole on a neutral mat. */
+.om-labels { display: grid; grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); gap: 32px 24px; }
+.om-label { position: relative; min-width: 0; }
+.om-label__mat { display: grid; place-items: center; aspect-ratio: 1; padding: 8%; background: #EDEBE5; }
+.om-label__img { max-inline-size: 100%; max-block-size: 100%; object-fit: contain; }
+.om-label__t { margin: 8px 0 4px; font-size: var(--om-t-h4); line-height: 1.2; overflow-wrap: anywhere; }
+.om-label__link { text-decoration: none; }
+.om-label__link::after { content: ""; position: absolute; inset: 0; }
+.om-label:focus-within { outline: 3px solid var(--hm-text); outline-offset: 4px; }
+.om-label__link:focus-visible { outline: none; }
+.om-label__meta { margin: 0; color: var(--om-mute); font-size: var(--om-t-meta); }
+
+/* ruled rows */
+.om-rows { display: grid; margin: 0; padding: 0; list-style: none; border-top: 2px solid var(--hm-text); }
+.om-rows > li { display: grid; grid-template-columns: var(--rc, 170px) minmax(0, 1fr) auto; gap: 8px 24px; padding: 16px 0; border-bottom: 1px solid var(--om-line); }
+
+/* section head */
+.om-sh { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 24px; margin: clamp(40px, 6vw, 72px) 0 24px; border-top: 2px solid var(--hm-text); padding-top: 12px; }
+
+@media (max-width: 860px) {
+  .om-labels { --cols: 2 !important; }
+  .om-rows > li { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .om-museum * { scroll-behavior: auto; }
+}
