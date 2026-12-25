@@ -25,6 +25,7 @@ page keeps rendering.
   installed the bar carries its search form; without it the bar shows your phone and
   email on one plain line. A `booking_search` block on the home page moves into the bar.
 - Room cards, the room page (gallery, facts, amenities, the price from the stay-booking plugin) and the rooms list.
+- Homes: a room with `stay_kind` set to `entire_place` gets the home page (facts row from `max_adults`, `max_children`, `bedrooms`, `bathrooms`, `pets` and `pets_note`, a dates button, `location` as a map link, `registration_number`), home cards, and a homes grid that fills every row. Rooms without it look as before. The `entry_list` section is the built-in one plus a branch for lists of homes; copy it again when the built-in section changes.
 - Offers: list, cards and the offer page (image, summary, validity, and a Book this offer
   button when the offer has a rate code).
 - The pages of the stay-booking plugin (search, rooms, rates and extras, guest details,

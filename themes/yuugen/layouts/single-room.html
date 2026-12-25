@@ -14,7 +14,7 @@
 <aside class="yg-room__side">
 {{with $e}}{{template "section-dispatch" dict "Type" "room_from_price" "Content" (dict "room" .ID)}}
 <p><a class="hm-btn yg-cta--dates" href="/book?room={{.ID}}">See dates and prices</a></p>{{end}}
-{{with $a.location}}<p class="yg-map">{{.}} · <a href="https://www.openstreetmap.org/search?query={{urlquery .}}" rel="nofollow noopener">View on a map</a></p>
+{{with $a.location}}<p class="yg-map">{{.}} · <a href="{{printf "%s%s" "https://www.openstreetmap.org/search?query=" (urlquery .)}}" rel="nofollow noopener">View on a map</a></p>
 {{end}}{{with $a.registration_number}}<p class="yg-reg">Registration no. {{.}}</p>
 {{end}}</aside>
 <div class="yg-room__main">{{template "page-body" .}}
