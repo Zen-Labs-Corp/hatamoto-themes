@@ -57,8 +57,8 @@
 .hm-section--agenda_grid [aria-pressed]:focus-visible, .hm-section--agenda_grid a:focus-visible { outline: 2px solid var(--hm-primary); outline-offset: 2px; }
 
 /* ---- event widgets: bridge the palette into the plugin fallbacks, no layout changes ---- */
-.hm-event-calendar_venue-card, .hm-event-tickets_tickets, .hm-event-tickets_ticket-type { --hm-color-border: var(--ks-line); --hm-color-muted: var(--ks-muted); --hm-radius: var(--hm-radius-md); color: var(--hm-text); }
-.hm-event-calendar_venue-card, .hm-event-tickets_tickets { background: var(--ks-surface); }
+.hm-event-calendar_venue-card, .hm-event-calendar_event-card, .hm-event-tickets_tickets, .hm-event-tickets_ticket-type { --hm-color-border: var(--ks-line); --hm-color-muted: var(--ks-muted); --hm-radius: var(--hm-radius-md); color: var(--hm-text); }
+.hm-event-calendar_venue-card, .hm-event-calendar_event-card, .hm-event-tickets_tickets { background: var(--ks-surface); }
 .hm-event-tickets_tickets button { border: 1px solid var(--hm-primary); border-radius: var(--hm-radius-md); background: var(--hm-primary); color: var(--ks-on-primary); }
 .hm-event-tickets_tickets button:focus-visible { outline: 2px solid var(--hm-primary); outline-offset: 2px; }
 .hm-event-tickets_tickets .field input, .hm-event-tickets_tickets .field select, .hm-event-tickets_tickets .field textarea { background: var(--ks-surface); color: var(--hm-text); }
@@ -67,3 +67,9 @@
 .ks-conf-session__body .hm-page-body, .ks-conf-session__body .hm-entry,
 .ks-conf-person__body .hm-page-body, .ks-conf-person__body .hm-entry,
 .ks-conf-sponsor__body .hm-page-body, .ks-conf-sponsor__body .hm-entry { padding-inline: 0; margin-inline: 0; max-inline-size: none; }
+
+/* ---- calendar event page ---- */
+/* layouts/single-calendar-event.html puts the event blocks in the page-title column (the core page-body prints them bare). */
+.ks-conf-event { display: grid; gap: 1.5rem; padding-block: 1.5rem var(--ks-section); }
+.ks-conf-event > * { min-inline-size: 0; margin-inline: 0; }
+.ks-conf-event .hm-container, .ks-conf-event .hm-page-body { padding-inline: 0; max-inline-size: none; }
