@@ -1,0 +1,2 @@
+{{/* exhibition-dates, the dates of an exhibition as plain text. dot: dict "A" attrs "V" root view (for t). Whether a show is on now needs today's date, which templates do not have; see the exhibitions archive. */}}
+{{define "exhibition-dates"}}{{$v := .V}}{{with .A}}{{if .permanent}}{{t $v "always_on"}}{{else}}{{$s := formatDate .starts_on "2 January 2006"}}{{$e := formatDate .ends_on "2 January 2006"}}{{if and $s $e}}{{$s}} to {{$e}}{{else if $s}}{{t $v "from_date" $s}}{{end}}{{end}}{{end}}{{end}}

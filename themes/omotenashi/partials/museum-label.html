@@ -1,0 +1,10 @@
+{{/* om-label, a label for an object or other entry whose picture must stay whole (on a neutral mat). dot: dict "Item" (an entry or query item: .URL .Title .Image .Attrs) "H" 2|3 (heading level, default 2) "Kick" string (optional mono line above the title). No image when the object has rights "no_images" or a content note. */}}
+{{define "om-label"}}{{$h := default 2 .H}}{{$d := .}}{{with .Item}}{{$a := .Attrs}}{{$img := .Image}}{{if not $img}}{{with $a.images}}{{if eq (printf "%T" .) "[]interface {}"}}{{if .}}{{$img = index . 0}}{{end}}{{end}}{{end}}{{end}}{{$cn := ""}}{{with $a.content_note}}{{$cn = trim (printf "%v" .)}}{{end}}{{if or (eq (printf "%v" $a.rights) "no_images") $cn}}{{$img = ""}}{{end}}<article class="om-label">
+{{with $img}}{{with imgsrc .}}<div class="om-label__mat"><img class="om-label__img" src="{{.}}" alt="" loading="lazy"></div>
+{{end}}{{end}}{{with $d.Kick}}<p class="om-cap">{{.}}</p>
+{{end}}{{if eq $h 3}}<h3 class="om-label__t"><a class="om-label__link" href="{{.URL}}">{{.Title}}</a></h3>{{else}}<h2 class="om-label__t"><a class="om-label__link" href="{{.URL}}">{{.Title}}</a></h2>{{end}}
+{{with $a.maker_text}}<p class="om-label__meta">{{.}}{{with $a.date_made}}, {{.}}{{end}}</p>
+{{end}}</article>{{end}}{{end}}
+
+{{/* om-obj-kick, the mono line above an object title: "number · display". dot: dict "A" attrs "V" root view. */}}
+{{define "om-obj-kick"}}{{$v := .V}}{{with .A}}{{with .object_number}}{{.}}{{end}}{{$s := printf "%v" .display}}{{if or (eq $s "on_display") (eq $s "in_store") (eq $s "on_loan")}}{{if .object_number}} · {{end}}{{t $v (printf "display_%s" $s)}}{{end}}{{end}}{{end}}
