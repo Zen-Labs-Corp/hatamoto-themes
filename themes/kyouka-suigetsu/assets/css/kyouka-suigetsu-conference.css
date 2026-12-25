@@ -45,16 +45,22 @@
 
 /* ---- agenda grid (section hook) ---- */
 .hm-section--agenda_grid { inline-size: min(100% - 2 * var(--ks-gap), var(--hm-container)); margin-inline: auto; padding-block: clamp(1.5rem, 4vw, 3rem); overflow-x: auto; }
-.hm-section--agenda_grid nav { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; margin-block: .75rem; }
+/* the kit puts a content intro right before the agenda: no double section padding (no :has, see dev/README) */
+.hm-section--content + .hm-section--agenda_grid { margin-block-start: calc(1.5rem - var(--ks-section)); padding-block-start: 0; }
+/* day and track tabs: the segmented control of the pricing switch; the plugin prints its own rules inside the section, after this file */
+.hm-section--agenda_grid .agenda-nav ul { display: flex; flex-wrap: wrap; gap: .25rem; inline-size: fit-content; max-inline-size: 100%; margin: 0 0 .75rem; padding: .25rem; background: var(--ks-surface); border: 1px solid var(--ks-line); border-radius: 999px; }
+.hm-section--agenda_grid .agenda-nav a { display: inline-flex; align-items: center; gap: .4rem; min-block-size: 2.5rem; padding: .45rem 1.1rem; border: 0; border-radius: 999px; color: var(--hm-text); font-weight: 600; text-decoration: none; }
+.hm-section--agenda_grid .agenda-nav a[style*="--agenda-track"]::before { content: ""; flex: none; inline-size: .55rem; block-size: .55rem; border-radius: 50%; background: var(--agenda-track, transparent); box-shadow: 0 0 0 1px var(--ks-line); }
 .hm-section--agenda_grid table { border-collapse: collapse; inline-size: 100%; min-inline-size: 36rem; }
 .hm-section--agenda_grid caption { padding-block: .5rem; color: var(--ks-muted); text-align: start; }
 .hm-section--agenda_grid th, .hm-section--agenda_grid td { padding: .6rem .75rem; border: 1px solid var(--ks-line); text-align: start; vertical-align: top; }
 .hm-section--agenda_grid th { background: var(--ks-surface); color: var(--hm-text); }
 .hm-section--agenda_grid a { color: var(--hm-primary); }
-.hm-section--agenda_grid [aria-current] { background: var(--hm-primary); color: var(--ks-on-primary); }
+.hm-section--agenda_grid .agenda-nav a:is([aria-current="page"], [aria-current="true"]) { background: var(--hm-primary); color: var(--ks-on-primary); text-decoration: none; }
+.hm-section--agenda_grid .agenda-nav a:is([aria-current="page"], [aria-current="true"])::before { box-shadow: 0 0 0 1px var(--ks-on-primary); }
 .hm-section--agenda_grid [aria-pressed] { min-inline-size: 44px; min-block-size: 44px; border: 1px solid var(--ks-line); border-radius: var(--hm-radius-md); background: var(--ks-surface); color: var(--hm-text); font: inherit; cursor: pointer; }
 .hm-section--agenda_grid [aria-pressed="true"] { background: var(--hm-primary); color: var(--ks-on-primary); }
-.hm-section--agenda_grid [aria-pressed]:focus-visible, .hm-section--agenda_grid a:focus-visible { outline: 2px solid var(--hm-primary); outline-offset: 2px; }
+.hm-section--agenda_grid [aria-pressed]:focus-visible, .hm-section--agenda_grid a:focus-visible, .hm-section--agenda_grid .agenda-nav a:focus-visible { outline: 2px solid var(--hm-primary); outline-offset: 2px; }
 
 /* ---- event widgets: bridge the palette into the plugin fallbacks, no layout changes ---- */
 .hm-event-calendar_venue-card, .hm-event-calendar_event-card, .hm-event-tickets_tickets, .hm-event-tickets_ticket-type { --hm-color-border: var(--ks-line); --hm-color-muted: var(--ks-muted); --hm-radius: var(--hm-radius-md); color: var(--hm-text); }
