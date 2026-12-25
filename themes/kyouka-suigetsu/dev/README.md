@@ -83,3 +83,10 @@ installed.
   DEV_SITE_SEED=/tmp/ks-conf-price.json scripts/dev-site.sh conference themes/kyouka-suigetsu --serve
   curl -s http://127.0.0.1:<port>/tickets http://127.0.0.1:<port>/ | grep -c SoftwareApplication
   ```
+
+- The home page's speaker list, keynote list and sponsor lists are core `entry_list`
+  sections and keep the core look. A rule such as
+  `.hm-entry-list:has(a[href^="/speakers/"])` would restyle them per content type, but
+  Chrome then repaints every `<select>` placeholder on other sites by a few
+  anti-aliased pixels, so the theme ships none. A schema class on `entry_list` in the
+  core would give a safe hook.

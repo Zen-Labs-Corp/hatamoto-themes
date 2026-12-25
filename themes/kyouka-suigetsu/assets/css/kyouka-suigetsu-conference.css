@@ -55,11 +55,6 @@
 .hm-section--agenda_grid [aria-pressed="true"] { background: var(--hm-primary); color: var(--ks-on-primary); }
 .hm-section--agenda_grid [aria-pressed]:focus-visible, .hm-section--agenda_grid a:focus-visible { outline: 2px solid var(--hm-primary); outline-offset: 2px; }
 
-/* ---- entry_list on conference pages (route prefixes of the conference site type) ---- */
-.hm-entry-list:has(.hm-entry-list__title a[href^="/speakers/"]) .hm-entry-list__image { inline-size: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 50%; }
-.hm-entry-list--rows:has(.hm-entry-list__title a[href^="/sessions/"]) .hm-entry-list__item { padding-block: 1rem; border-block-end: 1px solid var(--ks-line); }
-.hm-entry-list:has(.hm-entry-list__title a[href^="/sponsors/"]) .hm-entry-list__image { inline-size: auto; max-inline-size: 100%; max-block-size: 4rem; object-fit: contain; border-radius: 0; }
-
 /* ---- event widgets: bridge the palette into the plugin fallbacks, no layout changes ---- */
 .hm-event-calendar_venue-card, .hm-event-tickets_tickets, .hm-event-tickets_ticket-type { --hm-color-border: var(--ks-line); --hm-color-muted: var(--ks-muted); --hm-radius: var(--hm-radius-md); color: var(--hm-text); }
 .hm-event-calendar_venue-card, .hm-event-tickets_tickets { background: var(--ks-surface); }
