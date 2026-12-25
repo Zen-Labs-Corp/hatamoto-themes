@@ -104,9 +104,10 @@
 .om-obj__in { margin: 16px 0 0; }
 .om-obj__prose { max-inline-size: 68ch; }
 .om-cn { position: relative; scroll-margin-top: 6rem; }
-.om-cn__veil { display: grid; gap: 12px; justify-items: start; padding: 32px; border: 2px solid var(--hm-text); background: var(--om-tint); }
-.om-cn--open > .om-cap { margin-block-end: 12px; }
-.om-cn__text { max-inline-size: 46ch; }
+.om-cn > .om-cap { max-inline-size: 46ch; margin-block-end: 12px; }
+.om-cn__d > summary { display: inline-block; cursor: pointer; list-style: none; }
+.om-cn__d > summary::-webkit-details-marker { display: none; }
+.om-cn__d[open] > summary { margin-block-end: 16px; }
 @media (max-width: 860px) {
   .om-obj__grid { grid-template-columns: minmax(0, 1fr); }
   .om-obj__img { padding: 16px; }

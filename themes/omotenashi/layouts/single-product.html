@@ -4,7 +4,7 @@
 <article class="om-wrap om-museum om-prod">
 <div class="om-prod__grid">
 <div class="om-prod__media">{{with $feat}}{{with imgsrc .}}<figure class="om-label__mat om-prod__mat"><a href="{{.}}"><img class="om-label__img" src="{{.}}" alt="{{$title}}" fetchpriority="high"></a></figure>{{end}}{{end}}
-{{if $n}}<ul class="om-prod__thumbs">{{range $gal}}{{if ne . $feat}}{{with imgsrc .}}<li><a href="{{.}}"><img src="{{.}}" alt="" loading="lazy"></a></li>{{end}}{{end}}{{end}}</ul>{{end}}</div>
+{{if $n}}<ul class="om-prod__thumbs">{{$i := 1}}{{range $gal}}{{if ne . $feat}}{{with imgsrc .}}{{$i = add $i 1}}<li><a href="{{.}}"><img src="{{.}}" alt="{{$title}} ({{$i}})" loading="lazy"></a></li>{{end}}{{end}}{{end}}</ul>{{end}}</div>
 <div class="om-prod__text">{{with $cat}}<p class="om-cap">{{.Name}}</p>{{end}}<h1 class="om-prod__title">{{$title}}</h1>
 {{with $a.price}}<p class="om-prod__price">{{t $ "currency_format" (trimSuffix (printf "%.2f" .) ".00")}}</p>{{end}}
 {{with $a.summary}}<p class="om-prod__summary">{{.}}</p>{{end}}
