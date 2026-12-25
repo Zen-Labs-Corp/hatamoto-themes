@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.3
+
+- Buttons, ticket links and brand-coloured text in light mode darken the site colour just enough for readable contrast (WCAG AA), whatever colour the owner picks; darker colours and dark mode are unchanged.
+- Tour lists use today's date: Upcoming starts with the nearest show and Past with the latest one, also after a quiet spell without new posts and with more than 100 shows announced.
+
 ## 0.2.2
 
 - A section with an anchor (the Book the band section on Contact) prints it as an in-page address, so the footer link to `/contact#booking` lands on the form.
