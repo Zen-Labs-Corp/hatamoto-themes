@@ -357,6 +357,262 @@
           }
         }
       ]
+    },
+    {
+      "home": true,
+      "name": "Home",
+      "sections": [
+        {
+          "id": "hero",
+          "type": "hero",
+          "content": {
+            "headline": "Timber businesses, stronger together",
+            "subheadline": "<p>The Allied Timber Guild represents sawmills, merchants, joiners and foresters: standards, advice and a voice in policy.</p>",
+            "primaryCta": "Join the Guild",
+            "ctaUrl": "/subscribe",
+            "secondaryCta": "Find a member",
+            "secondaryCtaUrl": "/directory",
+            "heroImage": "{{media:hero.png}}",
+            "imageAlt": "Abstract green arcs"
+          }
+        },
+        {
+          "id": "types",
+          "type": "card_columns",
+          "content": {
+            "heading": "Three ways to belong",
+            "columnCount": 3,
+            "columns": [
+              {
+                "label": "Full",
+                "title": "Full member",
+                "description": "For businesses that grow, saw, sell or build with timber.",
+                "items": [
+                  "Directory listing",
+                  "All resources",
+                  "Vote at the annual meeting"
+                ]
+              },
+              {
+                "label": "Associate",
+                "title": "Associate member",
+                "description": "For suppliers and service firms around the trade.",
+                "items": [
+                  "Directory listing",
+                  "All resources",
+                  "Events at member rates"
+                ]
+              },
+              {
+                "label": "Affiliate",
+                "title": "Affiliate member",
+                "description": "For sole traders and very small firms.",
+                "items": [
+                  "Directory listing",
+                  "Public resources",
+                  "Newsletter"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "news",
+          "type": "entry_list",
+          "content": {
+            "heading": "Latest news",
+            "schema": "post",
+            "order": "newest",
+            "limit": 3,
+            "display": "cards",
+            "showImage": true,
+            "showExcerpt": true,
+            "showDate": true,
+            "moreLabel": "All news",
+            "moreUrl": "/news"
+          }
+        },
+        {
+          "id": "events",
+          "type": "content",
+          "content": {
+            "headline": "Upcoming events",
+            "body": "<ul><li><strong>{{date:+21}}</strong> Regional meeting, Leeds</li><li><strong>{{date:+45}}</strong> Grading workshop, Shrewsbury</li><li><a href=\"/events\">All events</a></li></ul>"
+          }
+        },
+        {
+          "id": "partners",
+          "type": "logo_strip",
+          "content": {
+            "heading": "Our partners",
+            "logos": [
+              {
+                "name": "Harrow Pike",
+                "image": "{{media:logo-1.png}}",
+                "link": "/partners",
+                "size": "md"
+              },
+              {
+                "name": "Fenwick",
+                "image": "{{media:logo-2.png}}",
+                "link": "/partners",
+                "size": "md"
+              },
+              {
+                "name": "Ashgrove",
+                "image": "{{media:logo-3.png}}",
+                "link": "/partners",
+                "size": "md"
+              },
+              {
+                "name": "Dunmore",
+                "image": "{{media:logo-4.png}}",
+                "link": "/partners",
+                "size": "md"
+              },
+              {
+                "name": "Larchfield",
+                "image": "{{media:logo-5.png}}",
+                "link": "/partners",
+                "size": "md"
+              },
+              {
+                "name": "Westbeck",
+                "image": "{{media:logo-6.png}}",
+                "link": "/partners",
+                "size": "md"
+              }
+            ]
+          }
+        },
+        {
+          "id": "join",
+          "type": "cta",
+          "content": {
+            "headline": "Join the Guild",
+            "subheadline": "<p>Annual membership, invoiced or by card.</p>",
+            "buttonText": "See membership",
+            "buttonUrl": "/subscribe"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "subscribe",
+      "name": "Membership",
+      "description": "Annual membership of the Allied Timber Guild.",
+      "sections": [
+        {
+          "id": "pricing",
+          "type": "members_pricing",
+          "content": {
+            "payments_ready": true,
+            "email_needed": false,
+            "from": "£180",
+            "then": "per year",
+            "annual_only": true,
+            "show_free": false,
+            "tiers": [
+              {
+                "slug": "full",
+                "name": "Full",
+                "monthly": "",
+                "annual": "£480",
+                "trial": 0,
+                "invoice": true,
+                "benefits": [
+                  "Directory listing",
+                  "Every resource",
+                  "Vote at the annual meeting",
+                  "Policy briefings"
+                ]
+              },
+              {
+                "slug": "associate",
+                "name": "Associate",
+                "monthly": "",
+                "annual": "£320",
+                "trial": 0,
+                "invoice": true,
+                "benefits": [
+                  "Directory listing",
+                  "Every resource",
+                  "Events at member rates"
+                ]
+              },
+              {
+                "slug": "affiliate",
+                "name": "Affiliate",
+                "monthly": "",
+                "annual": "£180",
+                "trial": 0,
+                "invoice": false,
+                "benefits": [
+                  "Directory listing",
+                  "Public resources",
+                  "Newsletter"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "signin",
+      "name": "Sign in",
+      "description": "Sign in to the member area.",
+      "sections": [
+        {
+          "id": "signin",
+          "type": "members_signin",
+          "content": {}
+        }
+      ]
+    },
+    {
+      "slug": "account",
+      "name": "Your account",
+      "description": "Your membership and directory listing.",
+      "sections": [
+        {
+          "id": "account",
+          "type": "members_account",
+          "content": {
+            "listing": {
+              "state": "listed",
+              "edit_url": "/account/listing"
+            },
+            "renews": {
+              "date": "{{date:+200}}",
+              "by": "invoice"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "events",
+      "name": "Events",
+      "description": "Meetings, workshops and the annual conference.",
+      "sections": [
+        {
+          "id": "hero",
+          "type": "hero",
+          "content": {
+            "headline": "Events",
+            "subheadline": "<p>Meet other members and the people who set the rules.</p>"
+          }
+        },
+        {
+          "id": "list",
+          "type": "content",
+          "content": {
+            "headline": "Coming up",
+            "body": "<h3>Regional meeting, Leeds</h3><p><strong>{{date:+21}}</strong></p><p>An evening for northern members: kiln schedules, haulage costs and a short talk on the new softwood grading guidance.</p><h3>Grading workshop, Shrewsbury</h3><p><strong>{{date:+45}}</strong></p><p>A hands-on day with a certified grader. Bring a sample board from your own yard.</p><h3>Policy briefing webinar</h3><p><strong>{{date:+80}}</strong></p><p>The Guild policy team explains the new due diligence rules and takes questions.</p><h3>Annual conference, Harrogate</h3><p><strong>{{date:+130}}</strong></p><p>Two days on homegrown timber in construction, with the annual meeting on the second afternoon.</p>"
+          }
+        }
+      ]
     }
   ],
   "posts": [
@@ -883,6 +1139,22 @@
     {
       "name": "post-gated",
       "path": "/blog/members-notice-annual-meeting-changes"
+    },
+    {
+      "name": "subscribe",
+      "path": "/subscribe"
+    },
+    {
+      "name": "signin",
+      "path": "/signin"
+    },
+    {
+      "name": "account",
+      "path": "/account"
+    },
+    {
+      "name": "events",
+      "path": "/events"
     }
   ]
 }
