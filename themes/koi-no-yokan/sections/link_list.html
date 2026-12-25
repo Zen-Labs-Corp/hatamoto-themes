@@ -1,4 +1,5 @@
 {{define "section-link_list"}}{{template "kn-band-css"}}
 <div class="kn-band kn-links kn-wrap">
+<h1 class="kn-links__name" {{hmf "heading"}}>{{default "Links" .Content.heading}}</h1>
 <ul class="kn-btnrow">{{range $i, $l := .Content.links}}{{with $l.url}}<li><a class="hm-btn{{if $i}} kn-btn--ghost{{end}}" href="{{cta .}}" {{hmf "links" $i "label"}}>{{$l.label}}</a></li>{{end}}{{end}}</ul>
 <div class="kn-links__next"><p class="kn-links__label">Next show</p>{{template "kn-shows" (dict "Scope" "upcoming" "Limit" 1 "Compact" true)}}</div></div>{{end}}

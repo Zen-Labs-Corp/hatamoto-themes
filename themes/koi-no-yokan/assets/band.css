@@ -191,19 +191,23 @@
 .hm-section--downloads a { display: inline-flex; align-items: center; min-block-size: 2.75rem; color: var(--hm-text); }
 .hm-section--social_feeds .hm-loop, .hm-section--social_feeds ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--kn-gap); grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr)); }
 .hm-section--social_feeds img { display: block; inline-size: 100%; block-size: auto; aspect-ratio: 1; object-fit: cover; border-radius: var(--hm-radius-md); }
-.hm-section--event_details .hm-ec-details { max-inline-size: 40rem; margin-inline: auto; padding: var(--kn-space); background: var(--kn-surface); border: 1px solid var(--kn-line); border-radius: var(--hm-radius-md); color: var(--hm-text); }
-.hm-section--event_details .hm-ec-details h2 { margin: 0 0 1rem; font-family: var(--hm-font-heading); font-size: var(--kn-step-2); font-weight: 500; }
-.hm-section--event_details .hm-ec-details dl { display: grid; grid-template-columns: max-content 1fr; gap: .5rem 1rem; margin: 0 0 1rem; }
-.hm-section--event_details .hm-ec-details dt { color: var(--kn-muted); }
-.hm-section--event_details .hm-ec-details dd { margin: 0; overflow-wrap: anywhere; }
-.hm-section--event_details .hm-ec-details .hm-ec-ticket { display: inline-flex; align-items: center; min-block-size: 2.75rem; padding-inline: 1.25rem; border-radius: var(--hm-radius-sm); background: var(--hm-primary); color: var(--hm-bg); text-decoration: none; }
-.hm-section--event_details .hm-ec-details a:focus-visible { outline: 2px solid var(--hm-primary); outline-offset: 3px; }
-.hm-section--event_details .hm-ec-details p a { color: var(--hm-text); }
-.hm-section--event_details .hm-ec-details .hm-ec-ticket:hover { filter: brightness(.92); }
-.hm-section--event_details .hm-ec-details .hm-ec-chip { display: inline-block; padding: .1rem .55rem; border: 1px solid currentColor; border-radius: var(--hm-radius-sm); color: var(--hm-text); background: var(--kn-surface); font: 500 .8rem/1.6 var(--hm-font); font-variant-caps: all-small-caps; letter-spacing: .1em; }
-.hm-section--event_details .hm-ec-details .hm-ec-chip--few-left { color: var(--hm-bg); background: var(--hm-text); border-color: var(--hm-text); }
-.hm-section--event_details .hm-ec-details .hm-ec-chip--sold-out { color: var(--kn-muted); border-color: var(--kn-line); text-decoration: line-through; }
-.hm-section--event_details .hm-ec-details .hm-ec-chip--not-yet { color: var(--kn-muted); background: transparent; border-style: dashed; }
-.hm-section--event_details .hm-ec-details .hm-ec-chip--rescheduled { border-style: double; }
-.hm-section--event_details .hm-ec-details .hm-ec-status { margin: 0 0 1rem; padding: .4rem .75rem; border: 1px solid var(--hm-text); border-radius: var(--hm-radius-sm); }
+.hm-section--event_details .hm-ec-details, .kn-show .hm-ec-details { max-inline-size: 40rem; margin-inline: auto; padding: var(--kn-space); background: var(--kn-surface); border: 1px solid var(--kn-line); border-radius: var(--hm-radius-md); color: var(--hm-text); }
+.hm-section--event_details .hm-ec-details h2, .kn-show .hm-ec-details h2 { margin: 0 0 1rem; font-family: var(--hm-font-heading); font-size: var(--kn-step-2); font-weight: 500; }
+.hm-section--event_details .hm-ec-details dl, .kn-show .hm-ec-details dl { display: grid; grid-template-columns: max-content 1fr; gap: .5rem 1rem; margin: 0 0 1rem; }
+.hm-section--event_details .hm-ec-details dt, .kn-show .hm-ec-details dt { color: var(--kn-muted); }
+.hm-section--event_details .hm-ec-details dd, .kn-show .hm-ec-details dd { margin: 0; overflow-wrap: anywhere; }
+.hm-section--event_details .hm-ec-details .hm-ec-ticket, .kn-show .hm-ec-details .hm-ec-ticket { display: inline-flex; align-items: center; min-block-size: 2.75rem; padding-inline: 1.25rem; border-radius: var(--hm-radius-sm); background: var(--hm-primary); color: var(--hm-bg); text-decoration: none; }
+.hm-section--event_details .hm-ec-details a:focus-visible, .kn-show .hm-ec-details a:focus-visible { outline: 2px solid var(--hm-primary); outline-offset: 3px; }
+.hm-section--event_details .hm-ec-details p a, .kn-show .hm-ec-details p a { color: var(--hm-text); }
+.hm-section--event_details .hm-ec-details .hm-ec-ticket:hover, .kn-show .hm-ec-details .hm-ec-ticket:hover { filter: brightness(.92); }
+.hm-section--event_details .hm-ec-details .hm-ec-chip, .kn-show .hm-ec-details .hm-ec-chip { display: inline-block; padding: .1rem .55rem; border: 1px solid currentColor; border-radius: var(--hm-radius-sm); color: var(--hm-text); background: var(--kn-surface); font: 500 .8rem/1.6 var(--hm-font); font-variant-caps: all-small-caps; letter-spacing: .1em; }
+.hm-section--event_details .hm-ec-details .hm-ec-chip--few-left, .kn-show .hm-ec-details .hm-ec-chip--few-left { color: var(--hm-bg); background: var(--hm-text); border-color: var(--hm-text); }
+.hm-section--event_details .hm-ec-details .hm-ec-chip--sold-out, .kn-show .hm-ec-details .hm-ec-chip--sold-out { color: var(--kn-muted); border-color: var(--kn-line); text-decoration: line-through; }
+.hm-section--event_details .hm-ec-details .hm-ec-chip--not-yet, .kn-show .hm-ec-details .hm-ec-chip--not-yet { color: var(--kn-muted); background: transparent; border-style: dashed; }
+.hm-section--event_details .hm-ec-details .hm-ec-chip--rescheduled, .kn-show .hm-ec-details .hm-ec-chip--rescheduled { border-style: double; }
+.hm-section--event_details .hm-ec-details .hm-ec-status, .kn-show .hm-ec-details .hm-ec-status { margin: 0 0 1rem; padding: .4rem .75rem; border: 1px solid var(--hm-text); border-radius: var(--hm-radius-sm); }
 .kn-shows .kn-show .kn-chip { justify-self: start; }
+.kn-show__desc { max-inline-size: 40rem; margin: 0 auto var(--kn-space); }
+.kn-show .hm-ec-details { margin-block-end: var(--kn-space); }
+.kn-show__back { max-inline-size: 40rem; margin: 0 auto; }
+.kn-links__name { margin: 0 0 var(--kn-space); font-family: var(--hm-font-heading); font-size: var(--kn-step-3); font-weight: 500; text-align: center; }
