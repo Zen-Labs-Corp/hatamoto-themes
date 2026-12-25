@@ -37,6 +37,9 @@
   --kz-link: #fff;
 }
 
+/* core section labels take --hm-label, which is grey on black (6:1); the preset keeps them at 7:1 */
+:root[data-kz-mode="institutional"] :is(.hm-card-columns__label, .hm-section-head__eyebrow) { color: var(--kz-ink-2); }
+
 /* ---- members directory ---- */
 .hm-section--members_directory .hm-mb.hm-dir { max-inline-size: var(--kz-wrap); margin-inline: auto; padding: 32px 0 var(--kz-section); color: var(--hm-text); line-height: 1.5; }
 .hm-section--members_directory .hm-dir h2 { margin: 0 0 8px; font-size: var(--kz-t32); line-height: 1.15; }
@@ -120,7 +123,7 @@
 .hm-section--members_account .hm-mb #listing fieldset { margin: 16px 0 0; padding: 0; border: 0; min-inline-size: 0; }
 .hm-section--members_account .hm-mb #listing legend { padding: 0; color: var(--hm-text); font: 500 var(--kz-t14)/1.4 var(--kz-sans); }
 .hm-section--members_account .hm-mb #listing fieldset label,
-.hm-section--members_account .hm-mb #listing label:has(> input[type="checkbox"]) { display: flex; align-items: flex-start; gap: 12px; margin: 8px 0 0; font-weight: 400; cursor: pointer; }
+.hm-section--members_account .hm-mb #listing label:has(> input[type="checkbox"]) { display: flex; align-items: center; gap: 12px; margin: 8px 0 0; font-weight: 400; cursor: pointer; }
 .hm-section--members_account .hm-mb #listing label:has(> input[type="checkbox"]) { min-block-size: 44px; }
 .hm-section--members_account .hm-mb #listing input[type="checkbox"] { appearance: auto; flex: none; position: static; inline-size: 24px; block-size: 24px; margin: 0; border-radius: 4px; background: none; accent-color: var(--kz-ink); }
 .hm-section--members_account .hm-mb #listing input[type="checkbox"]::before { content: none; }

@@ -51,6 +51,11 @@ and the gate card on those pages.
   `courses-cases.json` and checks when the course stylesheet is linked.
   `node themes/kazahana/dev/test-courses.mjs` (needs Go).
 - `shoot-courses.mjs`: browser checks of the course pages, see Courses below.
+- `test-association.mjs`: renders `kz-assoc-css` through `gate-render` with
+  `association-cases.json` (when the association stylesheet is linked and when it
+  prints nothing) and guards the resource layouts and `association.css`.
+  `node themes/kazahana/dev/test-association.mjs` (needs Go).
+- `shoot-association.mjs`: browser checks of the association pages, see Association below.
 
 ## Courses
 
@@ -81,6 +86,29 @@ not install, so they are checked in two ways.
 
 `scripts/check.sh` only runs the publisher site type; the courses checks are
 run by hand with the commands above.
+
+## Association
+
+The association pages (member directory and profile, dues with the invoice form, the account listing and renewal,
+event blocks, resources) need the members and event plugins, which the dev site does not install. They are checked
+with `association-fixture.html`: each `r-*` template is the plugins' own markup with invented data.
+
+- `association-site.sh [--plain | --institutional] [--serve | --shots DIR]`: the association site type with kazahana,
+  members links on and the session probe off. `--institutional` also sets `color_mode` to `institutional`; `--plain`
+  uses the seed as committed. Other arguments go to `scripts/dev-site.sh`.
+- Fixture ids: `directory`, `directory-empty`, `directory-locked`, `profile`, `profile-hidden`, `profile-not-listed`,
+  `dues`, `dues-error`, `account`, `account-lapsed`, `event-card`, `event-details`, `tickets`.
+- `shoot-association.mjs <base> <outdir>`: every fixture inside a seed page and every seed page plain, light and dark
+  (through the header toggle), 1440 and 390 wide. Fails on console errors, overflow at 390, a focus outline under 2px,
+  text under AA contrast (body text under 7:1 in the institutional mode), a form control under 44px, and a directory or
+  invoice form that needs JavaScript. Run it twice: against `association-site.sh --serve` and against
+  `association-site.sh --institutional --serve`. `ONLY=directory,dues` re-shoots some fixtures; `AXE_JS` adds axe.
+- `test-association.mjs`: the stylesheet hook cases and source guards.
+- Regression (publisher, podcast and courses pages must not change): run `snapshot-html.mjs` over the publisher dev
+  site and over `courses-site.sh --serve` on the base commit and on the branch, and `diff -r` the two folders (run base
+  against base first as a control); render `gate-cases.json` through `gate-render` before and after and diff.
+- The resource file row is shown only when the page is public or the body carries the granted-reader wrapper, so a
+  gated resource without a cut never shows Download, even to members.
 
 ## Gate render harness
 
