@@ -1,0 +1,20 @@
+{{define "content"}}{{$r := query (dict "schema" "exhibition" "order" "-attr:starts_on" "limit" 100)}}{{$always := 0}}{{$dated := 0}}{{range $r.Items}}{{if .Attrs.permanent}}{{$always = add $always 1}}{{else}}{{$dated = add $dated 1}}{{end}}{{end}}<section class="om-wrap om-museum om-exl" data-om-opens-today="{{t . "opens_today"}}">
+{{template "om-page-head" (dict "Title" .Page.Name "Lede" .Page.Description)}}
+{{if $r.Items}}<nav class="om-exl__nav" aria-label="{{t . "exhibitions_by_date"}}"><ul>
+<li data-om-bucket-link="now" hidden><a href="#now">{{t . "now_on"}} <small></small></a></li>
+<li data-om-bucket-link="soon" hidden><a href="#soon">{{t . "coming_soon"}} <small></small></a></li>
+{{if $always}}<li><a href="#always">{{t . "always_on"}}</a></li>
+{{end}}{{if $dated}}<li data-om-bucket-link="dated"><a href="#dated">{{t . "dated"}}</a></li>
+{{end}}<li data-om-bucket-link="past" hidden><a href="#past">{{t . "past"}} <small></small></a></li></ul></nav>
+<section id="now" class="om-exl__b" hidden aria-labelledby="om-exl-now"><h2 id="om-exl-now">{{t . "now_on"}}</h2><ul class="om-exl__list"></ul></section>
+<section id="soon" class="om-exl__b" hidden aria-labelledby="om-exl-soon"><h2 id="om-exl-soon">{{t . "coming_soon"}}</h2><ul class="om-exl__list"></ul></section>
+{{if $always}}<section id="always" class="om-exl__b" aria-labelledby="om-exl-always"><h2 id="om-exl-always">{{t . "always_on"}}</h2><ul class="om-exl__list">{{range $r.Items}}{{if .Attrs.permanent}}{{template "om-exl-item" (dict "I" . "V" $)}}{{end}}{{end}}</ul></section>
+{{end}}{{if $dated}}<section id="dated" class="om-exl__b" aria-labelledby="om-exl-dated"><h2 id="om-exl-dated">{{t . "dated"}}</h2><ul class="om-exl__list">{{range $r.Items}}{{if not .Attrs.permanent}}{{template "om-exl-item" (dict "I" . "V" $)}}{{end}}{{end}}</ul></section>
+{{end}}<section id="past" class="om-exl__b" hidden aria-labelledby="om-exl-past"><h2 id="om-exl-past">{{t . "past"}}</h2><ul class="om-rows om-exl__list"></ul></section>
+{{else}}<p class="hm-empty">{{t . "nothing_here_yet"}}</p>{{end}}
+</section>
+<script src="/theme/assets/js/omotenashi-museum.js" defer></script>{{end}}
+{{define "om-exl-item"}}{{with .I}}{{$a := .Attrs}}{{$img := .Image}}{{if not $img}}{{with $a.hero}}{{$img = .}}{{end}}{{end}}<li class="om-exl__item"{{with $a.starts_on}} data-om-starts="{{.}}"{{end}}{{with $a.ends_on}} data-om-ends="{{.}}"{{end}}>
+{{with $img}}{{with imgsrc .}}<img class="om-exl__img" src="{{.}}" alt="" loading="lazy" width="800" height="600">
+{{end}}{{end}}<div><p class="om-cap"><span class="om-exl__flag"></span>{{template "exhibition-dates" (dict "A" $a "V" $.V)}}{{with $a.where}} · {{.}}{{end}}</p>
+<h3 class="om-exl__t"><a href="{{.URL}}">{{.Title}}</a></h3>{{with $a.summary}}<p>{{.}}</p>{{else}}{{with .Excerpt}}<p>{{.}}</p>{{end}}{{end}}{{with $a.price_note}}<p class="om-exl__out">{{.}}</p>{{end}}</div></li>{{end}}{{end}}
