@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.7.0
+
+- Association pages for the members plugin: the member directory (search, filters, A to Z, pages; no JavaScript needed) and member profiles, annual dues with "Pay by card" or an invoice, and the directory listing and renewal on the account page.
+- A resource library: a list with type and year, and a resource page with the gate at the cut for members-only guides and a Download row for readers who may open it.
+- Event and ticket blocks from the events plugins match the theme.
+- A new colour mode, Institutional: a calm high-contrast palette (light, and dark through the toggle). The default stays as before.
+- These styles load only on pages that show association content, or on every page when Institutional is chosen.
+- Publisher, podcast and courses pages are unchanged.
+
 ## 1.6.0
 
 - Course pages for the members plugin's courses: a course list, a course page with the facts and the price card beside the course's own blocks, and a lesson page with the course outline as a side rail (in place on phones, height-limited), Mark complete and previous / next.
