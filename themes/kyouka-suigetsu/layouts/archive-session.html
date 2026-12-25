@@ -1,0 +1,14 @@
+{{define "content"}}<section class="hm-container ks-listing ks-conf-sessions">
+<header class="ks-listing__head">
+<h1>{{.Page.Name}}</h1>
+{{with .Page.Description}}<p class="ks-listing__lede">{{.}}</p>
+{{end}}</header>
+{{if .Items}}{{range groupBy (sortBy .Items "day" "start") "day"}}<section class="ks-conf-day">
+{{with .Key}}<h2 class="ks-conf-day__title"><time datetime="{{.}}">{{or (formatDate . "Monday 2 January") .}}</time></h2>
+{{end}}<ul class="ks-conf-sessions__list">{{range .Items}}{{$a := .Attrs}}{{$st := trim (printf "%v" $a.start)}}{{if eq $st "<nil>"}}{{$st = ""}}{{end}}{{$en := trim (printf "%v" $a.end)}}{{if eq $en "<nil>"}}{{$en = ""}}{{end}}{{$room := trim (printf "%v" $a.room)}}{{if eq $room "<nil>"}}{{$room = ""}}{{end}}{{$fmt := trim (printf "%v" $a.format)}}{{if eq $fmt "<nil>"}}{{$fmt = ""}}{{end}}
+<li class="ks-conf-row{{if eq (trim (printf "%v" $a.kind)) "break"}} ks-conf-row--break{{end}}">{{if $st}}<span class="ks-conf-row__time">{{$st}}{{if $en}}–{{$en}}{{end}}</span>
+{{end}}<a class="ks-conf-row__title" href="{{.URL}}">{{.Title}}</a>
+{{if or $room $fmt}}<span class="ks-conf-row__meta">{{$room}}{{if and $room $fmt}} · {{end}}{{$fmt}}</span>{{end}}</li>{{end}}</ul>
+</section>
+{{end}}{{else}}<p class="hm-empty">{{t . "nothing_here_yet"}}</p>{{end}}{{template "pagination" .}}
+</section>{{end}}
