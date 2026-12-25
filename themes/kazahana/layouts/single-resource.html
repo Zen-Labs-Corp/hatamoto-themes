@@ -1,0 +1,14 @@
+{{/* One resource: type and year, title, summary, the body (the gate shows at the cut for a reader who may not open it) and the file row. The file row is printed only when the page is public or the body carries core's granted-reader wrapper, so a gated resource without a cut never shows it. */}}
+{{define "content"}}{{with .Entity}}{{$e := .}}{{$a := $.Attrs}}{{$b := docBody $.Body}}
+{{$l := ""}}{{$x := $a.access}}{{$t := printf "%T" $x}}{{if eq $t "map[string]interface {}"}}{{$l = "?"}}{{with $x.level}}{{$l = printf "%v" .}}{{end}}{{else if eq $t "string"}}{{$l = or $x "?"}}{{else if ne $t "<nil>"}}{{$l = "?"}}{{end}}
+{{$gated := and $l (ne $l "public")}}{{$open := or (not $gated) (contains (printf "%v" $.Body) "hm-gated")}}
+<article class="kz-article kz-res"><div class="kz-wrap"><header class="kz-post-hd kz-col">
+<p class="kz-eyebrow">{{with $a.resource_type}}<b>{{.}}</b>{{end}}{{if and $a.resource_type $a.year}}<span class="kz-sep"></span>{{end}}{{with $a.year}}{{.}}{{end}}{{template "kz-access" dict "A" $a}}</p>
+<h1>{{$e.Title}}</h1>{{with default $e.Excerpt $a.summary}}<p class="kz-dek">{{.}}</p>{{end}}</header>
+<div class="kz-post"><div class="kz-post__main kz-col">
+{{if $.Body}}<div class="kz-prose hm-prose">{{$b.HTML}}</div>{{end}}
+{{with $.Blocks}}{{range .}}{{template "section" .}}{{end}}{{end}}
+{{if $open}}{{with $a.file}}{{$f := printf "%v" .}}{{$f = index (split $f "?") 0}}{{$parts := split $f "/"}}{{$name := index $parts (sub (len $parts) 1)}}{{$ext := ""}}{{$dot := split $name "."}}{{if gt (len $dot) 1}}{{$ext = upper (index $dot (sub (len $dot) 1))}}{{end}}
+<p class="kz-res-file"><span class="kz-res-file__name">{{$name}}</span>{{with $ext}}<span class="kz-res-file__type">{{.}}</span>{{end}}<a class="kz-btn kz-btn--accent" href="{{cta $f}}" download>Download<span class="kz-sr"> {{$name}}</span></a></p>{{end}}{{end}}
+</div></div></div></article>
+{{else}}{{template "page-body" .}}{{end}}{{end}}
