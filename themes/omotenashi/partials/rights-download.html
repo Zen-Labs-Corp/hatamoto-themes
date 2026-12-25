@@ -1,0 +1,2 @@
+{{/* rights-download, the Download link of an object: only for rights public_domain, cc0 and cc_by, and only with a picture. dot: dict "A" .Attrs "V" root view (for t). */}}
+{{define "rights-download"}}{{$r := printf "%v" .A.rights}}{{if or (eq $r "public_domain") (eq $r "cc0") (eq $r "cc_by")}}{{with .A.images}}{{if eq (printf "%T" .) "[]interface {}"}}{{if .}}{{with imgsrc (index . 0)}}<a class="om-btn" href="{{.}}" download>{{t $.V "download"}} ({{t $.V (printf "rights_%s" $r)}})</a>{{end}}{{end}}{{end}}{{end}}{{end}}{{end}}
