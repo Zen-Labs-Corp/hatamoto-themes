@@ -1,0 +1,103 @@
+/* Kazahana podcast. Not part of the bundle (it lives outside assets/css/), so publisher pages never pay for it.
+   Linked by kz-pod-css in the <head> only on podcast pages (episodes with a type or guests, guest pages, the podcast
+   sections, the team section and the account feed). Colour, type and radius come from the --kz-* / --hm-* tokens only,
+   so dark mode and Theme > Colours and fonts apply without blocks of their own. */
+
+/* ---- player ---- */
+.kz-player--pod { flex-wrap: wrap; align-items: flex-start; }
+.kz-player--pod > div { flex: 1 1 240px; }
+.kz-pl { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-block-start: 8px; }
+.kz-pl[hidden] { display: none; }
+.kz-pl__btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; box-sizing: border-box; min-inline-size: 44px; min-block-size: 44px; padding: 0 12px; border: 1px solid var(--kz-hair); border-radius: var(--hm-radius-md); background: var(--hm-bg); color: var(--hm-text); font: 500 var(--kz-t14)/1 var(--kz-mono); cursor: pointer; }
+.kz-pl__btn:hover { border-color: var(--kz-hair-2); }
+.kz-pl__btn:focus-visible, .kz-pl__seek:focus-visible { outline: 2px solid var(--kz-focus); outline-offset: 2px; }
+.kz-pl__play { background: var(--hm-text); color: var(--hm-bg); }
+.kz-pl__play svg { inline-size: 18px; block-size: 18px; fill: currentColor; }
+.kz-pl__i-pause { display: none; }
+.kz-pl__play.is-playing .kz-pl__i-play { display: none; }
+.kz-pl__play.is-playing .kz-pl__i-pause { display: inline; }
+.kz-pl__bar { display: flex; align-items: center; gap: 12px; flex: 1 1 100%; min-inline-size: 0; }
+.kz-pl__seek { flex: 1 1 auto; inline-size: 100%; min-inline-size: 0; min-block-size: 44px; margin: 0; accent-color: var(--hm-text); }
+.kz-pl__t { color: var(--kz-ink-2); font: 400 var(--kz-t13)/1 var(--kz-mono); font-variant-numeric: tabular-nums; }
+
+/* ---- guests ---- */
+.kz-guests { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 16px 0 0; padding: 0; list-style: none; }
+.kz-guests__item { display: inline-flex; align-items: center; gap: 8px; min-inline-size: 0; }
+.kz-guests__ava { display: inline-grid; place-items: center; flex: none; inline-size: 32px; block-size: 32px; border-radius: 50%; object-fit: cover; background: var(--kz-wash); color: var(--hm-text); font: 500 var(--kz-t13)/1 var(--kz-sans); }
+.kz-guests__role { color: var(--kz-ink-2); font: 400 var(--kz-t14)/1.3 var(--kz-sans); }
+
+/* ---- transcript, season filter, rows ---- */
+#transcript { scroll-margin-block-start: 80px; }
+.kz-seasons { align-items: center; }
+.kz-seasons__label { color: var(--kz-ink-2); font: 500 var(--kz-t14)/1 var(--kz-sans); margin-inline-end: 4px; }
+.kz-eprow__type { display: block; margin-block-start: 4px; color: var(--kz-ink-3); font: 500 var(--kz-t13)/1.2 var(--kz-mono); text-transform: uppercase; letter-spacing: .04em; }
+.kz-eprow__guests { color: var(--kz-ink-2); overflow-wrap: anywhere; }
+
+/* ---- sections: latest episode, episode list ---- */
+.kz-hero-ep { padding-block: var(--kz-section); }
+.kz-hero-ep__title { margin: 0 0 12px; font: 500 var(--kz-t28)/1.15 var(--kz-head); letter-spacing: -.03em; overflow-wrap: anywhere; }
+.kz-eplist { padding-block: var(--kz-section); }
+.kz-eplist__h { margin: 0 0 16px; font: 500 var(--kz-t24)/1.25 var(--kz-head); letter-spacing: -.03em; }
+.kz-eplist__more { margin: 24px 0 0; }
+
+/* ---- listen links ---- */
+.kz-listen { padding-block: var(--kz-section); display: grid; gap: var(--kz-gap); }
+.kz-listen__intro { margin: 0; }
+.kz-listen__apps { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.kz-listen__app { display: flex; align-items: center; justify-content: center; box-sizing: border-box; min-block-size: 48px; padding: 0 16px; border: 1px solid var(--kz-hair); border-radius: var(--hm-radius-md); background: var(--hm-bg); color: var(--hm-text); font: 500 var(--kz-t14)/1.2 var(--kz-sans); text-decoration: none; text-align: center; }
+.kz-listen__app:hover { border-color: var(--kz-hair-2); background: var(--kz-wash); }
+.kz-listen__app:focus-visible { outline: 2px solid var(--kz-focus); outline-offset: 2px; }
+.kz-listen__feed p { margin: 0 0 8px; }
+.kz-listen__url { overflow-wrap: anywhere; word-break: break-all; font-family: var(--kz-mono); font-size: var(--kz-t14); }
+.kz-listen__copy[hidden] { display: none; }
+.kz-listen__copy { margin-block-start: 12px; }
+.kz-listen__ok { display: block; margin-block-start: 8px; color: var(--kz-ink-2); font: 400 var(--kz-t14)/1.4 var(--kz-sans); overflow-wrap: anywhere; }
+
+/* ---- guest page and guest archive ---- */
+.kz-guest__hd { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 8px 24px; align-items: center; }
+.kz-guest__hd > :not(.kz-guest__photo) { grid-column: 2; }
+.kz-guest__photo { grid-row: 1 / span 3; inline-size: 96px; block-size: 96px; border-radius: 50%; object-fit: cover; background: var(--kz-wash); }
+.kz-guest__role { margin: 0; color: var(--kz-ink-2); }
+.kz-guest__links { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 0; padding: 0; list-style: none; }
+.kz-guest__links a { display: inline-flex; align-items: center; min-block-size: 44px; padding: 0 14px; border: 1px solid var(--kz-hair); border-radius: var(--hm-radius-md); text-decoration: none; font: 500 var(--kz-t14)/1 var(--kz-sans); }
+.kz-guest__eps { margin-block-start: 32px; }
+.kz-ggrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: var(--kz-gap); margin: 0; padding: 0; list-style: none; }
+.kz-gcard { min-inline-size: 0; }
+.kz-gcard__img, .kz-gcard__ini { display: block; box-sizing: border-box; inline-size: 100%; aspect-ratio: 1; border: 1px solid var(--kz-hair); border-radius: var(--hm-radius-md); background: var(--kz-wash); }
+.kz-gcard__img { object-fit: cover; }
+.kz-gcard__ini { display: grid; place-items: center; color: var(--hm-text); font: 500 var(--kz-t28)/1 var(--kz-head); }
+.kz-gcard__name { margin: 12px 0 0; font: 500 var(--kz-t17)/1.3 var(--kz-head); overflow-wrap: anywhere; }
+.kz-gcard__role { margin: 2px 0 0; color: var(--kz-ink-2); font: 500 var(--kz-t14)/1.4 var(--kz-sans); }
+
+/* ---- core team section (hosts on About) ---- */
+.hm-section--team .hm-team { color: var(--hm-text); }
+.hm-section--team .hm-team__heading { font-family: var(--kz-head); letter-spacing: -.03em; overflow-wrap: anywhere; }
+.hm-section--team .hm-team__subheading, .hm-section--team .hm-team__bio { color: var(--kz-ink-2); }
+.hm-section--team .hm-team__list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: var(--kz-gap); margin: 0; padding: 0; list-style: none; }
+.hm-section--team .hm-team__member { min-inline-size: 0; }
+.hm-section--team .hm-team__photo { display: block; box-sizing: border-box; inline-size: 100%; max-inline-size: 100%; block-size: auto; aspect-ratio: 1; object-fit: cover; border: 1px solid var(--kz-hair); border-radius: var(--hm-radius-md); background: var(--kz-wash); }
+.hm-section--team .hm-team__name { margin: 12px 0 0; font: 500 var(--kz-t17)/1.3 var(--kz-head); overflow-wrap: anywhere; }
+.hm-section--team .hm-team__title { margin: 2px 0 0; color: var(--kz-ink); font: 500 var(--kz-t14)/1.4 var(--kz-sans); }
+.hm-section--team .hm-team__bio { margin: 8px 0 0; font-size: var(--kz-t14); line-height: 1.5; }
+
+/* ---- members account: private feed ---- */
+.hm-section--members_account .hm-mb-feed { box-sizing: border-box; padding: 16px; border: 1px solid var(--kz-hair); border-radius: var(--hm-radius-md); background: var(--kz-surface); color: var(--hm-text); }
+.hm-section--members_account .hm-mb-feed__apps { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.hm-section--members_account .hm-mb-feed__apps a { display: inline-flex; align-items: center; min-block-size: 44px; padding: 0 14px; border: 1px solid var(--kz-hair); border-radius: var(--hm-radius-md); color: var(--hm-text); text-decoration: none; }
+.hm-section--members_account .hm-mb-feed__copy { box-sizing: border-box; inline-size: 100%; min-block-size: 44px; font: 400 var(--kz-t14)/1.3 var(--kz-mono); overflow-wrap: anywhere; }
+
+/* ---- small screens ---- */
+@media (max-width: 479px) {
+  .kz-player--pod .kz-player__art { inline-size: 56px; block-size: 56px; }
+  .kz-hero-ep__title { font-size: var(--kz-t24); }
+  .kz-guest__hd { grid-template-columns: 64px minmax(0, 1fr); gap: 8px 16px; }
+  .kz-guest__photo { inline-size: 64px; block-size: 64px; }
+  .hm-section--team .hm-team__list { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kz-pl__btn, .kz-listen__app, .kz-guest__links a { transition: none; }
+}
+@media (forced-colors: active) {
+  .kz-pl__btn, .kz-listen__app, .kz-guest__links a { border: 1px solid ButtonText; }
+  .kz-pl__play { forced-color-adjust: auto; }
+}
