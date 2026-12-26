@@ -52,6 +52,7 @@ await facts('/cider-pressing', (d, check) => {
   check(d.h1.length === 1, `expected one h1, got ${d.h1.length}`);
   check(d.when.join().includes('all day'), `date line without "all day": ${d.when}`);
   check(d.status.join().startsWith('Rescheduled from'), `status: ${d.status}`);
+  check(d.when.join() === `${long(23)}, all day`, `all-day date line: ${d.when}, want "${long(23)}, all day"`);
   check(d.tickets.join() === '/events', `Get tickets link: ${d.tickets}`);
   check(d.facts.includes('Free'), `facts: ${d.facts}`);
   check(d.where.length === 0, `venue line without a venue: ${d.where}`);
@@ -61,6 +62,11 @@ await facts('/cider-pressing', (d, check) => {
 // venue as a reference to a Venue entry (no typed venue fields), and an all-day event over three days
 await facts('/blending-evening', (d, check) => {
   check(d.where.join() === 'The Cellar Door, 1 Press Lane, Wealdbridge', `venue line from the venue entry: ${d.where}`);
+});
+await facts('/harvest-weekend', (d, check) => {
+  check(d.iso.join() === day(30), `all-day datetime ${JSON.stringify(d.iso)}, want ${day(30)}`);
+  check(d.when.join() === `${long(30)} to ${long(32)}`, `all-day date line "${d.when}", want "${long(30)} to ${long(32)}"`);
+  check(!d.when.join().includes('all day') || d.when.join().includes(' to '), `multi-day event shows one day: ${d.when}`);
 });
 
 // 3: the plugin widgets where the event's blocks render
