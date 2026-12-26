@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # dev/check.sh [SHOTS_DIR] - itadakimasu's own checks, run by scripts/check.sh after the restaurant run:
 #   1. dev/check-sections.sh; no theme `section-*` define and no plugin_* name in layouts/partials
-#   2. the winery site type with drinks settings: every seed page (shoot.mjs) plus two events from dev/winery-event.jq, then dark shots, the plugin fixtures and the age form with JavaScript off
+#   2. the winery site type with drinks settings: every seed page (shoot.mjs) plus two events from dev/winery-event.jq, then dark shots, the plugin fixtures, the event pages and the age form with JavaScript off
 set -euo pipefail
 root=$(git rev-parse --show-toplevel); cd "$root"
 t=themes/itadakimasu out=${1:-build/shots/itadakimasu-dev}
@@ -21,6 +21,7 @@ base=$(timeout 600 tail -n +1 -f "$w/log" --pid=$pid 2>/dev/null | grep -m1 -o '
 [ -n "$base" ] || { cat "$w/log" >&2; exit 1; }
 node $t/dev/shoot-dark.mjs "$base" "$out/winery-dark" "$w/winery.json"
 node $t/dev/shoot-winery.mjs "$base" "$out/winery-fixtures"
+node $t/dev/event-page.mjs "$base" "$out/winery-event"
 # last: it leaves the age gate on
 node $t/dev/age-gate.mjs "$base" "$w/winery.json" "$out/age"
 echo "ok   winery site and age form"
