@@ -1,12 +1,12 @@
 // Dev only. Shoots the dealer fixture (dev/dealer-fixture.html) inside the dealer seed pages
 // and checks the dealer journeys.
-// Usage: node themes/hinata/dev/shoot-dealer.mjs <base> <outdir> [--no-phone]
+// Usage: node themes/hinata/dev/shoot-dealer.mjs <base> <outdir> [--no-phone | --wa-only]
 // Run the site first, from the generated seed (see dev/README.md):
-//   node themes/hinata/dev/dealer-seed.mjs [--no-phone]
+//   node themes/hinata/dev/dealer-seed.mjs [--no-phone | --wa-only]
 //   DEV_SITE_SEED=build/dev/hinata-dealer-seed.json scripts/dev-site.sh dealer themes/hinata --serve
 // Light and dark, 1440 and 390 wide. Fails on console errors and on horizontal overflow at 390.
 // Also checks: the test drive fields and the home search with scripts off, no VIN or hidden
-// registration in any page, the phone bar (absent with --no-phone), and one font size and
+// registration in any page, the action bar (absent with --no-phone), and one font size and
 // weight inside the credit block. Also: in-page links point at filled elements and no test drive
 // link without the form, no mortgage estimate on a car, one h1 per page (the kit-shaped /terms
 // gets its h1 from the first content headline), empty bands hidden, the stock count equals the
@@ -17,13 +17,14 @@ import { readFileSync, mkdirSync } from 'node:fs';
 const { chromium } = createRequire(new URL('../../../scripts/', import.meta.url))('playwright-core');
 const args = process.argv.slice(2).filter((a) => !a.startsWith('--'));
 const noPhone = process.argv.includes('--no-phone');
+const waOnly = process.argv.includes('--wa-only');
 const BASE = (args[0] || 'http://127.0.0.1:8080').replace(/\/$/, '');
 const OUT = args[1] || 'build/shots/hinata-dealer-fixture';
 mkdirSync(OUT, { recursive: true });
 const fixture = readFileSync(new URL('./dealer-fixture.html', import.meta.url), 'utf8');
 const seedFile = process.env.DEALER_SEED
   ? new URL(process.env.DEALER_SEED, `file://${process.cwd()}/`)
-  : new URL(noPhone ? '../../../build/dev/hinata-dealer-nophone-seed.json' : '../../../build/dev/hinata-dealer-seed.json', import.meta.url);
+  : new URL(`../../../build/dev/hinata-dealer-${noPhone ? 'nophone-' : waOnly ? 'waonly-' : ''}seed.json`, import.meta.url);
 const seed = JSON.parse(readFileSync(seedFile, 'utf8'));
 const shotPath = (name) => seed.shots.find((s) => s.name === name).path;
 const CAR = shotPath('car-available');
@@ -84,7 +85,7 @@ for (const mode of ['light', 'dark']) {
       if (mode === 'dark') await ctx.addInitScript(() => localStorage.setItem('hm-theme', 'dark'));
       const page = await open(ctx, where, id);
       if (w === 390 && (await page.evaluate(() => document.documentElement.scrollWidth)) > 391) problems.push(`${where}: horizontal overflow`);
-      if (mode === 'light' && w === 1440 && id.startsWith('pay-full')) {
+      if (id.startsWith('pay-full')) {
         // CONC 3.5.5R: every piece of text in the credit block has one size and one weight
         const styles = await page.evaluate(() => {
           const out = new Set();
@@ -96,6 +97,30 @@ for (const mode of ['light', 'dark']) {
           return [...out];
         });
         if (styles.length !== 1) problems.push(`${where}: credit block styles ${styles.join(' | ')}`);
+        // rows: label and figure on one line, figure at the right edge; controls in the theme font; statement last
+        const lay = await page.evaluate(() => {
+          const box = document.querySelector('.lst-pay.lst-credit');
+          const r = (el) => el.getBoundingClientRect();
+          const rows = [...box.querySelectorAll('.lst-credit-list > div')].map((row) => {
+            const dt = r(row.querySelector('dt')), dd = r(row.querySelector('dd')), rr = r(row);
+            return { top: Math.abs(dd.top - dt.top), right: Math.abs(rr.right - dd.right) };
+          });
+          const font = getComputedStyle(document.body).fontFamily;
+          const ctl = [...box.querySelectorAll('.lst-pay-field input, .lst-pay-field select, .lst-pay-go')].map((el) => ({
+            font: getComputedStyle(el).fontFamily === font,
+            h: r(el).height,
+          }));
+          const last = box.lastElementChild;
+          const list = box.querySelector('.lst-credit-list');
+          return { rows, ctl, statement: last.classList.contains('lst-credit-statement') && r(last).top >= r(list).bottom };
+        });
+        if (!lay.rows.length) problems.push(`${where}: credit block has no rows`);
+        if (lay.rows.some((x) => x.top > 2)) problems.push(`${where}: credit row label and figure not on one line`);
+        if (lay.rows.some((x) => x.right > 2)) problems.push(`${where}: credit figure not at the row's right edge`);
+        if (lay.ctl.length !== 3) problems.push(`${where}: credit block has ${lay.ctl.length} controls, want 3`);
+        if (lay.ctl.some((x) => !x.font)) problems.push(`${where}: credit control not in the theme font`);
+        if (lay.ctl.some((x) => x.h < 44)) problems.push(`${where}: credit control under 44px tall`);
+        if (!lay.statement) problems.push(`${where}: credit statement is not last, below the list`);
       }
       await page.screenshot({ path: `${OUT}/${id}-${mode}-${w}.png`, fullPage: true });
       console.log('ok  ', where);
@@ -148,7 +173,7 @@ for (const mode of ['light', 'dark']) {
   }
 }
 
-// The phone bar: Call and WhatsApp with a phone, nothing without one.
+// The action bar: Call and WhatsApp with a phone, WhatsApp alone with only that, nothing without an action.
 {
   const ctx = await browser.newContext({ viewport: { width: 390, height: 900 } });
   const page = await ctx.newPage();
@@ -156,11 +181,12 @@ for (const mode of ['light', 'dark']) {
   const bar = await page.locator('.hin-cbar').count();
   const tel = await page.locator('.hin-cbar a[href^="tel:"]').count();
   const wa = await page.locator('.hin-cbar a[href^="https://wa.me/"]').count();
-  if (noPhone && bar) problems.push('phone bar: present with no phone');
-  if (!noPhone && !(tel && wa)) problems.push(`phone bar: tel ${tel}, WhatsApp ${wa}`);
+  if (noPhone && bar) problems.push('action bar: present with no phone, no WhatsApp and no form');
+  if (!noPhone && !waOnly && !(tel && wa)) problems.push(`action bar: tel ${tel}, WhatsApp ${wa}`);
+  if (waOnly && (tel || !wa)) problems.push(`action bar: WhatsApp-only site has tel ${tel}, WhatsApp ${wa}`);
   if (!noPhone && wa) {
     const href = await page.locator('.hin-cbar a[href^="https://wa.me/"]').first().getAttribute('href');
-    if (href !== 'https://wa.me/441134960123') problems.push(`phone bar: WhatsApp link ${href}`);
+    if (href !== 'https://wa.me/441134960123') problems.push(`action bar: WhatsApp link ${href}`);
   }
   if (bar) {
     // the page ends clear of the fixed bar, and anchors clear of the sticky header
@@ -171,9 +197,9 @@ for (const mode of ['light', 'dark']) {
       st: parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0,
       head: document.querySelector('.hin-header').offsetHeight,
     }));
-    if (m.pad < m.bar) problems.push(`phone bar: body padding ${m.pad} is below the bar height ${m.bar}`);
-    if (m.sb < m.bar) problems.push(`phone bar: scroll-padding-bottom ${m.sb} is below the bar height ${m.bar}`);
-    if (m.st < m.head) problems.push(`phone bar: scroll-padding-top ${m.st} is below the header height ${m.head}`);
+    if (m.pad < m.bar) problems.push(`action bar: body padding ${m.pad} is below the bar height ${m.bar}`);
+    if (m.sb < m.bar) problems.push(`action bar: scroll-padding-bottom ${m.sb} is below the bar height ${m.bar}`);
+    if (m.st < m.head) problems.push(`action bar: scroll-padding-top ${m.st} is below the header height ${m.head}`);
   }
   await ctx.close();
 }
