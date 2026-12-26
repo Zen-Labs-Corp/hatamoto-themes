@@ -28,6 +28,7 @@
   --om-edge: color-mix(in srgb, var(--hm-text) 55%, var(--hm-bg));  /* control borders, >= 3:1 */
   --om-mute: color-mix(in srgb, var(--hm-text) 68%, var(--hm-bg));  /* secondary text, >= 4.5:1 */
   --om-on-accent: #ffffff;
+  --hm-color-muted: var(--om-mute);  /* first-party widgets read this; without it their grey fallback fails in dark mode */
   /* the default theme's names, so its sections follow this palette */
   --hm-sumi: var(--hm-text);
   --hm-hai: var(--om-mute);
@@ -92,6 +93,7 @@
 .om-body a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .2em; }
 .om-body :is(.hm-prose, .page-body) p { max-width: 66ch; }
 .om-mono, .om-notice__k { font-family: var(--hm-font-mono); font-size: var(--om-t-label); letter-spacing: .06em; text-transform: uppercase; }
+.om-body .hm-skip:focus, .om-body .hm-skip:focus-visible { background: var(--hm-text); color: var(--hm-bg); outline-color: var(--hm-bg); }
 .om-vh { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .hm-section { padding-block: var(--om-section); }
 

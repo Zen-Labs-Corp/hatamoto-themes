@@ -104,7 +104,14 @@
 .om-obj__in { margin: 16px 0 0; }
 .om-obj__prose { max-inline-size: 68ch; }
 .om-cn { position: relative; scroll-margin-top: 6rem; }
-.om-cn > .om-cap { max-inline-size: 46ch; margin-block-end: 12px; }
+.om-cn { max-inline-size: 46rem; margin-block: 24px; padding: 16px 20px; border: 2px solid var(--om-edge); border-inline-start: 5px solid var(--hm-primary); background: var(--om-tint); }
+.om-cn > .om-cn__t { margin: 0 0 12px; max-inline-size: 60ch; }
+.om-wrap.om-visit { inline-size: min(100% - 48px, 720px); }
+.om-visit { margin: 0 0 clamp(24px, 4vw, 40px); }
+.om-visit .om-hours { margin-block: 0 16px; }
+.om-visit__price { margin: 0 0 16px; max-inline-size: 36rem; }
+.om-visit__price .om-cap { margin-block-end: 4px; }
+.om-visit__price p:last-child { margin: 0; }
 .om-cn__d > summary { display: inline-block; cursor: pointer; list-style: none; }
 .om-cn__d > summary::-webkit-details-marker { display: none; }
 .om-cn__d[open] > summary { margin-block-end: 16px; }
@@ -166,12 +173,12 @@
 .om-adm__side .om-note:first-child { margin-top: 0; }
 .om-adm .hm-event-tickets_book-time { margin-block: 12px; color: var(--hm-text); }
 .om-adm .hm-event-tickets_book-time .days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
-.om-adm .hm-event-tickets_book-time .day { min-height: 52px; border: 2px solid var(--om-line); background: var(--hm-bg); color: var(--hm-text); font: inherit; }
+.om-adm .hm-event-tickets_book-time .day { min-height: 52px; border: 2px solid var(--om-edge); background: var(--hm-bg); color: var(--hm-text); font: inherit; }
 .om-adm .hm-event-tickets_book-time .day .state { display: block; font: 500 var(--om-t-label)/1.2 var(--hm-font-mono); }
 .om-adm .hm-event-tickets_book-time .day[aria-pressed="true"] { background: var(--hm-text); border-color: var(--hm-text); color: var(--hm-bg); }
 .om-adm .hm-event-tickets_book-time .day[disabled] { color: var(--om-mute); text-decoration: line-through; }
 .om-adm .hm-event-tickets_book-time .times { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
-.om-adm .hm-event-tickets_book-time button.time-button { min-height: 44px; border: 2px solid var(--om-line); background: var(--hm-bg); color: var(--hm-text); font: inherit; }
+.om-adm .hm-event-tickets_book-time button.time-button { min-height: 44px; border: 2px solid var(--om-edge); background: var(--hm-bg); color: var(--hm-text); font: inherit; }
 .om-adm .hm-event-tickets_book-time button.time-button[aria-pressed="true"] { background: var(--hm-text); border-color: var(--hm-text); color: var(--hm-bg); }
 .om-adm .hm-event-tickets_book-time button.time-button[disabled] { color: var(--om-mute); text-decoration: line-through; }
 .om-adm .hm-event-tickets_book-time button.time-button { display: grid; justify-items: center; gap: 2px; padding: 6px 8px; }
@@ -186,7 +193,7 @@
 .om-adm .hm-event-tickets_book-time :is(button.continue, button.back, button.private) { min-height: 48px; padding: 0 20px; border: 2px solid var(--hm-text); background: var(--hm-bg); color: var(--hm-text); font: 600 var(--om-t-meta)/1 var(--hm-font); cursor: pointer; }
 .om-adm .hm-event-tickets_book-time button.continue { background: var(--hm-text); color: var(--hm-bg); }
 .om-adm .hm-event-tickets_book-time button[disabled]:not(.day, .time-button) { opacity: .5; cursor: not-allowed; }
-.om-adm .hm-event-tickets_book-time .field input, .om-adm .hm-event-tickets_book-time .field select { min-height: 44px; border: 2px solid var(--om-line); }
+.om-adm .hm-event-tickets_book-time .field input, .om-adm .hm-event-tickets_book-time .field select { min-height: 44px; border: 2px solid var(--om-edge); }
 .om-adm .hm-event-tickets_book-time .field .invalid { border-color: var(--hm-primary); }
 .om-adm .hm-event-tickets_book-time .count button, .om-adm .hm-event-tickets_book-time .row button { min-width: 44px; min-height: 44px; }
 .om-adm .hm-event-tickets_book-time .status { min-height: 1.4em; }

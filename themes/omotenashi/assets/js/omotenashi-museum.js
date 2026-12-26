@@ -42,3 +42,13 @@
   const dl = document.querySelector('[data-om-bucket-link="dated"]');
   if (dl) dl.hidden = true;
 })();
+
+// Escape closes the open mobile menu and puts focus back on its button.
+document.addEventListener("keydown", (ev) => {
+  if (ev.key !== "Escape") return;
+  const menu = document.querySelector("details.om-menu[open]");
+  if (!menu) return;
+  menu.removeAttribute("open");
+  const b = menu.querySelector("summary");
+  if (b) b.focus();
+});

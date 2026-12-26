@@ -3,4 +3,8 @@
 
 {{/* dot: the layout root. A builder page (a single of the page, charity-page or museum-page type; the charity kit's get-involved and apply are charity-page, the museum kit's donate, thanks and manage are museum-page) whose blocks bring no h1 of their own (donate, thank-you, manage, apply, kit content pages) gets the page title as its h1, so no page starts at an h2. Not in the builder preview. */}}
 {{define "om-pagetitle"}}{{if and (eq .Kind "single") (or (eq .SchemaSlug "page") (eq .SchemaSlug "charity-page") (eq .SchemaSlug "museum-page")) (not .Preview) .Blocks}}{{$own := false}}{{range .Blocks}}{{if or (eq .Type "hero") (eq .Type "story_hero") (eq .Type "search_hero") (eq .Type "donate_form") (and (eq .Type "contact_form") (eq (printf "%v" .Content.heading_level) "1")) (and .Native (contains .Native "<h1"))}}{{$own = true}}{{end}}{{end}}{{if not $own}}{{$t := .Page.Name}}{{with .Entity}}{{$t = .Title}}{{end}}{{with $t}}<header class="om-wrap om-phead om-phead--page"><h1 class="om-phead__title">{{.}}</h1></header>
-{{end}}{{end}}{{end}}{{end}}
+{{template "om-visit" $}}{{end}}{{end}}{{end}}{{end}}
+
+{{/* Visit page extras: ticket prices (from the admission entry), opening hours and a Book tickets button. Only on /visit and only when the book_url setting is set, so sites that do not set it see no change. dot: the layout root. */}}
+{{define "om-visit"}}{{if eq .Path "/visit"}}{{$u := trim (printf "%v" (default "" .Settings.book_url))}}{{if $u}}<div class="om-wrap om-visit">{{$r := query (dict "schema" "admission" "limit" 1)}}{{with $r.Items}}{{with index . 0}}{{with .Attrs.price_note}}<div class="om-visit__price"><p class="om-cap">{{t $ "price"}}</p><p>{{.}}</p></div>{{end}}{{end}}{{end}}{{template "om-hours" .}}<p><a class="om-btn om-btn--accent" href="{{localeURL . $u}}">{{t . "book_tickets"}}</a></p></div>
+{{end}}{{end}}{{end}}
