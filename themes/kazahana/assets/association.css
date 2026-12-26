@@ -1,0 +1,201 @@
+/* Kazahana association. Not part of the bundle (it lives outside assets/css/), so publisher, podcast and course pages never pay for it.
+   Linked by kz-assoc-css in the <head> when the site uses the institutional colour mode, on resource pages and on pages with
+   the members directory, a member profile, dues with the invoice form, or an account with a listing or renewal.
+   Specificity rule: the members plugin prints its own <style> inside each section with one or two class selectors, after
+   this sheet. Every rule for plugin markup therefore starts with the section's wrapper class (.hm-section--members_*) plus the
+   plugin's root class (.hm-dir, .hm-prof, .hm-pricing), which beats it. Colour, type and radius come from the --kz-* / --hm-*
+   tokens only, so dark mode and Theme > Colours and fonts apply without blocks of their own.
+   This sheet loads after the owner's Theme > Colours style, so it never sets an --hm-* property: only --kz-* below. */
+
+/* ---- institutional colour mode (theme setting color_mode = institutional) ----
+   A calm, high-contrast palette: body text 7:1 or more, every other text and the focus ring 4.5:1 or more on paper and wash.
+   The light block needs :not([data-theme="dark"]): it has the same specificity as kazahana's dark block and loads later. */
+:root[data-kz-mode="institutional"]:not([data-theme="dark"]) {
+  --kz-paper: #fff;
+  --kz-surface: #fff;
+  --kz-wash: #f3f3f1;
+  --kz-ink: #0b0b0b;
+  --kz-ink-2: #3a3a3a;
+  --kz-ink-3: #565656;
+  --kz-hair: rgba(0, 0, 0, .2);
+  --kz-hair-2: rgba(0, 0, 0, .32);
+  --kz-edge: #6b6b6b;
+  --kz-focus: #0b0b0b;
+  --kz-link: #0b0b0b;
+}
+:root[data-kz-mode="institutional"][data-theme="dark"] {
+  --kz-paper: #000;
+  --kz-surface: #0d0d0d;
+  --kz-wash: #161616;
+  --kz-ink: #fff;
+  --kz-ink-2: #d6d6d6;
+  --kz-ink-3: #b8b8b8;
+  --kz-hair: rgba(255, 255, 255, .24);
+  --kz-hair-2: rgba(255, 255, 255, .38);
+  --kz-edge: #8c8c8c;
+  --kz-focus: #fff;
+  --kz-link: #fff;
+}
+
+/* core section labels take --hm-label, which is grey on black (6:1); the preset keeps them at 7:1 */
+:root[data-kz-mode="institutional"] :is(.hm-card-columns__label, .hm-section-head__eyebrow) { color: var(--kz-ink-2); }
+
+/* ---- members directory ---- */
+.hm-section--members_directory .hm-mb.hm-dir { max-inline-size: var(--kz-wrap); margin-inline: auto; padding: 32px 0 var(--kz-section); color: var(--hm-text); line-height: 1.5; }
+.hm-section--members_directory .hm-dir h2 { margin: 0 0 8px; font-size: var(--kz-t32); line-height: 1.15; }
+.hm-section--members_directory .hm-dir > p:not(:has(> small)) { max-inline-size: var(--kz-measure); color: var(--kz-ink-2); }
+.hm-section--members_directory .hm-dir form { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1.4fr auto; gap: 8px; align-items: center; margin: 24px 0 16px; }
+.hm-section--members_directory .hm-dir input[type="search"],
+.hm-section--members_directory .hm-dir select { box-sizing: border-box; inline-size: 100%; min-block-size: 44px; padding: 0 12px; border: 1px solid var(--kz-edge); border-radius: var(--hm-radius-md); background-color: var(--kz-paper); color: var(--kz-ink); font: 400 var(--kz-t16)/1.3 var(--kz-sans); }
+.hm-section--members_directory .hm-dir button { min-block-size: 44px; padding: 0 20px; }
+.hm-section--members_directory .hm-dir form > a { display: inline-flex; align-items: center; min-block-size: 44px; padding: 0 8px; font: 500 var(--kz-t14)/1 var(--kz-sans); }
+.hm-section--members_directory .hm-dir :is(input, select, button, a):focus-visible { outline: 2px solid var(--kz-focus); outline-offset: 2px; }
+@media (max-width: 719px) { .hm-section--members_directory .hm-dir form { grid-template-columns: 1fr; } }
+@media (min-width: 720px) and (max-width: 1023px) { .hm-section--members_directory .hm-dir form { grid-template-columns: 1fr 1fr; } .hm-section--members_directory .hm-dir input[type="search"] { grid-column: 1 / -1; } }
+
+.hm-section--members_directory .hm-dir .hm-dir-letters { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 16px; }
+.hm-section--members_directory .hm-dir .hm-dir-letters a,
+.hm-section--members_directory .hm-dir .hm-dir-pages a,
+.hm-section--members_directory .hm-dir .hm-dir-pages span { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-inline-size: 44px; min-block-size: 44px; padding: 0 8px; border: 1px solid var(--kz-hair-2); border-radius: var(--hm-radius-md); color: var(--hm-text); font: 500 var(--kz-t14)/1 var(--kz-sans); text-decoration: none; }
+.hm-section--members_directory .hm-dir .hm-dir-letters a:hover,
+.hm-section--members_directory .hm-dir .hm-dir-pages a:hover { border-color: var(--kz-edge); background: var(--kz-wash); }
+.hm-section--members_directory .hm-dir .hm-dir-letters a[aria-current],
+.hm-section--members_directory .hm-dir .hm-dir-pages a[aria-current] { border-color: var(--hm-text); background: var(--hm-text); color: var(--hm-bg); font-weight: 600; }
+.hm-section--members_directory .hm-dir > p > small { color: var(--kz-ink-2); font-size: var(--kz-t14); opacity: 1; }
+
+.hm-section--members_directory .hm-dir .hm-dir-results { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: var(--kz-gap); margin: 0; padding: 0; list-style: none; }
+.hm-section--members_directory .hm-dir .hm-dir-card { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 12px; align-items: start; box-sizing: border-box; padding: 16px; border: 1px solid var(--kz-hair-2); border-radius: var(--hm-radius-lg); background: var(--kz-surface); }
+.hm-section--members_directory .hm-dir .hm-dir-card:hover { border-color: var(--kz-edge); }
+.hm-section--members_directory .hm-dir .hm-dir-initials { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; inline-size: 48px; block-size: 48px; border: 0; border-radius: 50%; background: var(--kz-wash); color: var(--kz-ink); font: 500 var(--kz-t15)/1 var(--kz-sans); letter-spacing: .02em; }
+.hm-section--members_directory .hm-dir .hm-dir-card a { display: inline-block; color: var(--hm-text); font: 500 var(--kz-t17)/1.3 var(--kz-sans); overflow-wrap: anywhere; text-decoration-color: var(--kz-hair-2); text-underline-offset: 4px; }
+.hm-section--members_directory .hm-dir .hm-dir-card strong { font-weight: 500; }
+.hm-section--members_directory .hm-dir .hm-dir-card small { display: block; margin-block-start: 4px; color: var(--kz-ink-2); font: 400 var(--kz-t14)/1.4 var(--kz-sans); opacity: 1; }
+.hm-section--members_directory .hm-dir .hm-dir-pages { display: flex; flex-wrap: wrap; gap: 4px; margin: 24px 0 0; }
+.hm-section--members_directory .hm-dir .hm-dir-pages a[rel] { padding: 0 16px; }
+
+/* ---- member profile ---- */
+.hm-section--members_profile .hm-mb.hm-prof { max-inline-size: var(--kz-wide); margin-inline: auto; padding: 32px 0 var(--kz-section); color: var(--hm-text); line-height: 1.5; }
+.hm-section--members_profile .hm-prof h2 { margin: 0 0 8px; font-size: var(--kz-t32); line-height: 1.15; overflow-wrap: anywhere; }
+.hm-section--members_profile .hm-prof p { color: var(--kz-ink-2); }
+.hm-section--members_profile .hm-prof p small { display: inline-block; color: var(--kz-ink-2); font-size: var(--kz-t14); opacity: 1; }
+.hm-section--members_profile .hm-prof p:has(> small:only-child) small { padding: 2px 10px; border: 1px solid var(--kz-hair-2); border-radius: 999px; background: var(--kz-wash); color: var(--kz-ink); font-weight: 500; }
+.hm-section--members_profile .hm-prof dl { display: grid; grid-template-columns: 1fr; gap: 0; margin: 24px 0; border-block-start: 1px solid var(--kz-hair-2); }
+.hm-section--members_profile .hm-prof dt { margin: 0; padding-block-start: 16px; color: var(--kz-ink-2); font: 500 var(--kz-t13)/1.4 var(--kz-sans); letter-spacing: .06em; text-transform: uppercase; }
+.hm-section--members_profile .hm-prof dd { margin: 0; padding-block: 4px 16px; border-block-end: 1px solid var(--kz-hair); color: var(--hm-text); font-size: var(--kz-t17); overflow-wrap: anywhere; }
+.hm-section--members_profile .hm-prof a { color: var(--kz-link); overflow-wrap: anywhere; text-underline-offset: 4px; }
+.hm-section--members_profile .hm-prof a:focus-visible { outline: 2px solid var(--kz-focus); outline-offset: 2px; }
+@media (min-width: 720px) {
+  .hm-section--members_profile .hm-prof dl { grid-template-columns: 12rem minmax(0, 1fr); }
+  .hm-section--members_profile .hm-prof dt { padding-block: 16px; border-block-end: 1px solid var(--kz-hair); }
+  .hm-section--members_profile .hm-prof dd { padding-block: 16px; }
+}
+
+/* ---- dues (members_pricing with the invoice form) ---- */
+.hm-section--members_pricing .hm-mb.hm-pricing label.hm-tier { min-block-size: 44px; }
+.hm-section--members_pricing .hm-mb.hm-pricing label.hm-tier:hover { border-color: var(--kz-edge); }
+.hm-section--members_pricing .hm-mb.hm-pricing label.hm-tier:has(input:focus-visible) { outline: 2px solid var(--kz-focus); outline-offset: 2px; }
+.hm-section--members_pricing .hm-mb.hm-pricing .hm-tier input[type="radio"] { inline-size: 20px; block-size: 20px; }
+.hm-section--members_pricing .hm-mb.hm-pricing .hm-tier input[type="radio"]:checked { border-width: 6px; }
+.hm-section--members_pricing .hm-mb.hm-pricing .hm-tier small { color: var(--kz-ink); }
+.hm-section--members_pricing .hm-mb.hm-pricing .hm-tier li,
+.hm-section--members_pricing .hm-mb.hm-pricing .hm-tier li::before { color: var(--kz-ink-2); }
+.hm-section--members_pricing .hm-mb.hm-pricing button[type="submit"] { min-block-size: 44px; }
+.hm-section--members_pricing .hm-mb.hm-pricing details.hm-inv { margin: 16px 0; border: 1px solid var(--kz-hair-2); border-radius: var(--hm-radius-md); background: var(--kz-surface); }
+.hm-section--members_pricing .hm-mb.hm-pricing details.hm-inv > summary { display: flex; align-items: center; box-sizing: border-box; min-block-size: 44px; padding: 0 16px; border-radius: var(--hm-radius-md); color: var(--hm-text); font: 500 var(--kz-t14)/1.3 var(--kz-sans); cursor: pointer; }
+.hm-section--members_pricing .hm-mb.hm-pricing details.hm-inv > summary:hover { background: var(--kz-wash); }
+.hm-section--members_pricing .hm-mb.hm-pricing details.hm-inv[open] > summary { border-block-end: 1px solid var(--kz-hair); border-end-start-radius: 0; border-end-end-radius: 0; }
+.hm-section--members_pricing .hm-mb.hm-pricing details.hm-inv > summary:focus-visible { outline: 2px solid var(--kz-focus); outline-offset: 2px; }
+.hm-section--members_pricing .hm-mb.hm-pricing details.hm-inv > :not(summary) { margin-inline: 16px; }
+.hm-section--members_pricing .hm-mb.hm-pricing details.hm-inv > p:last-child { margin-block-end: 16px; }
+.hm-section--members_pricing .hm-mb.hm-pricing .hm-inv label { display: block; margin: 12px 16px 0; color: var(--hm-text); font: 500 var(--kz-t14)/1.4 var(--kz-sans); }
+.hm-section--members_pricing .hm-mb.hm-pricing .hm-inv :is(input[type="text"], input[type="email"], select) { display: block; box-sizing: border-box; inline-size: 100%; max-inline-size: none; min-block-size: 44px; margin-block-start: 4px; padding: 0 12px; border: 1px solid var(--kz-edge); border-radius: var(--hm-radius-md); background-color: var(--kz-paper); color: var(--kz-ink); font: 400 var(--kz-t16)/1.3 var(--kz-sans); }
+.hm-section--members_pricing .hm-mb.hm-pricing .hm-inv label.hm-terms { display: flex; align-items: flex-start; gap: 12px; font-weight: 400; }
+.hm-section--members_pricing .hm-mb.hm-pricing .hm-inv label.hm-terms input { flex: none; inline-size: 24px; block-size: 24px; margin: 0; accent-color: var(--kz-ink); }
+.hm-section--members_pricing .hm-mb.hm-pricing .hm-inv :is(input, select, button):focus-visible { outline: 2px solid var(--kz-focus); outline-offset: 2px; }
+.hm-section--members_pricing .hm-mb.hm-pricing .hm-note[role="alert"] { margin: 16px 0; padding: 12px 16px; border: 1px solid var(--kz-hair-2); border-inline-start: 4px solid var(--kz-ink); border-radius: var(--hm-radius-sm); background: var(--kz-wash); color: var(--kz-ink); font: 500 var(--kz-t14)/1.45 var(--kz-sans); }
+
+/* ---- account: directory listing and renewal ---- */
+.hm-section--members_account .hm-mb:has(#listing) { max-inline-size: 36rem; }
+.hm-section--members_account .hm-mb #listing { margin-block-end: 8px; }
+.hm-section--members_account .hm-mb #listing > p { max-inline-size: var(--kz-measure); }
+.hm-section--members_account .hm-mb #listing form label { display: grid; gap: 4px; min-block-size: 0; margin: 16px 0 0; cursor: auto; font: 500 var(--kz-t14)/1.4 var(--kz-sans); }
+.hm-section--members_account .hm-mb #listing :is(input[type="text"], input[type="url"], input[type="email"], input[type="tel"], select) { box-sizing: border-box; inline-size: 100%; max-inline-size: none; min-block-size: 44px; margin: 0; padding: 0 12px; border: 1px solid var(--kz-edge); border-radius: var(--hm-radius-md); background-color: var(--kz-paper); color: var(--kz-ink); font: 400 var(--kz-t16)/1.3 var(--kz-sans); }
+.hm-section--members_account .hm-mb #listing fieldset { margin: 16px 0 0; padding: 0; border: 0; min-inline-size: 0; }
+.hm-section--members_account .hm-mb #listing legend { padding: 0; color: var(--hm-text); font: 500 var(--kz-t14)/1.4 var(--kz-sans); }
+.hm-section--members_account .hm-mb #listing fieldset label,
+.hm-section--members_account .hm-mb #listing label:has(> input[type="checkbox"]) { display: flex; align-items: center; gap: 12px; margin: 8px 0 0; font-weight: 400; cursor: pointer; }
+.hm-section--members_account .hm-mb #listing label:has(> input[type="checkbox"]) { min-block-size: 44px; }
+.hm-section--members_account .hm-mb #listing input[type="checkbox"] { appearance: auto; flex: none; position: static; inline-size: 24px; block-size: 24px; margin: 0; border-radius: 4px; background: none; accent-color: var(--kz-ink); }
+.hm-section--members_account .hm-mb #listing input[type="checkbox"]::before { content: none; }
+.hm-section--members_account .hm-mb #listing :is(input, select, button):focus-visible { outline: 2px solid var(--kz-focus); outline-offset: 2px; }
+.hm-section--members_account .hm-mb #listing button { min-block-size: 44px; }
+.hm-section--members_account .hm-mb #listing form:first-of-type button { border-color: var(--kz-primary); background: var(--kz-primary); color: var(--kz-primary-ink); }
+.hm-section--members_account .hm-mb:has(#listing) h2 + p + p small,
+.hm-section--members_account .hm-mb:has(#listing) h2 ~ p small { color: var(--kz-ink-2); }
+.hm-section--members_account .hm-mb:has(#listing) a[href^="/subscribe"] { display: inline-flex; align-items: center; min-block-size: 44px; font-weight: 500; }
+
+/* ---- resources (archive-resource and single-resource layouts) ---- */
+.kz-res-row .kz-eyebrow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.kz-res .kz-eyebrow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.kz-res-file { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; box-sizing: border-box; margin: 32px 0 0; padding: 16px; border: 1px solid var(--kz-hair-2); border-radius: var(--hm-radius-md); background: var(--kz-surface); }
+.kz-res-file__name { flex: 1 1 12rem; min-inline-size: 0; color: var(--kz-ink); font: 500 var(--kz-t16)/1.3 var(--kz-sans); overflow-wrap: anywhere; }
+.kz-res-file__type { padding: 2px 8px; border: 1px solid var(--kz-hair-2); border-radius: 4px; background: var(--kz-wash); color: var(--kz-ink-2); font: 500 var(--kz-t13)/1.4 var(--kz-mono); letter-spacing: .04em; }
+.kz-res-file .kz-btn { min-block-size: 44px; padding-inline: 20px; }
+.kz-res-file .kz-btn:focus-visible { outline: 2px solid var(--kz-focus); outline-offset: 2px; }
+
+/* ---- events (event-calendar and event-tickets islands, styled by their hooks) ----
+   The plugins ship a plain widget style of their own; these rules align type, hairlines, radius and chip colours with the
+   theme. A chip always carries its state as text, so none of them leans on colour alone. */
+.hm-ec-details { box-sizing: border-box; max-inline-size: var(--kz-col); margin: 24px auto; padding: 24px; border: 1px solid var(--kz-hair-2); border-radius: var(--hm-radius-lg); background: var(--kz-surface); color: var(--hm-text); font: 400 var(--kz-t16)/1.5 var(--kz-sans); }
+.hm-ec-details h2 { margin: 0 0 16px; font: 500 var(--kz-t20)/1.2 var(--kz-head); letter-spacing: -.02em; }
+.hm-ec-details dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 8px 16px; margin: 0 0 16px; }
+.hm-ec-details dt { color: var(--kz-ink-2); font: 500 var(--kz-t13)/1.6 var(--kz-sans); letter-spacing: .06em; text-transform: uppercase; }
+.hm-ec-details dd { margin: 0; overflow-wrap: anywhere; }
+.hm-ec-details p { margin: 0 0 12px; color: var(--kz-ink-2); }
+.hm-ec-details a { color: var(--kz-link); text-underline-offset: 4px; }
+.hm-ec-details a:focus-visible, .hm-event-calendar_event-card a:focus-visible { outline: 2px solid var(--kz-focus); outline-offset: 2px; }
+.hm-ec-status { color: var(--kz-ink); }
+.hm-ec-chip { display: inline-flex; align-items: center; box-sizing: border-box; padding: 3px 10px; border: 1px solid var(--kz-edge); border-radius: 999px; background: var(--kz-paper); color: var(--kz-ink); font: 600 var(--kz-t13)/1.3 var(--kz-sans); }
+.hm-ec-chip--on-sale, .hm-ec-chip--free { background: var(--kz-wash); border-color: var(--kz-ink); }
+.hm-ec-chip--few-left { background: var(--kz-ink); border-color: var(--kz-ink); color: var(--kz-paper); }
+.hm-ec-chip--sold-out, .hm-ec-chip--not-yet { border-style: dashed; background: var(--kz-wash); color: var(--kz-ink-2); }
+.hm-ec-chip--rescheduled { border-width: 2px; }
+a.hm-ec-ticket { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-block-size: 44px; padding: 0 20px; border: 1px solid var(--kz-primary); border-radius: var(--hm-radius-sm); background: var(--kz-primary); color: var(--kz-primary-ink); font: 500 var(--kz-t15)/1 var(--kz-sans); text-decoration: none; }
+a.hm-ec-ticket:hover { opacity: .88; }
+a.hm-ec-ticket:focus-visible { outline: 2px solid var(--kz-focus); outline-offset: 2px; }
+.hm-event-calendar_event-card { box-sizing: border-box; max-inline-size: var(--kz-col); margin: 24px auto; padding: 24px; border: 1px solid var(--kz-hair-2); border-radius: var(--hm-radius-lg); background: var(--kz-surface); color: var(--hm-text); font: 400 var(--kz-t16)/1.5 var(--kz-sans); }
+.hm-event-calendar_event-card h2 { margin: 0 0 12px; font: 500 var(--kz-t20)/1.2 var(--kz-head); letter-spacing: -.02em; }
+.hm-event-calendar_event-card dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 8px 16px; margin: 0 0 16px; }
+.hm-event-calendar_event-card dt { color: var(--kz-ink-2); font: 500 var(--kz-t13)/1.6 var(--kz-sans); letter-spacing: .06em; text-transform: uppercase; }
+.hm-event-calendar_event-card dd { margin: 0; overflow-wrap: anywhere; }
+.hm-event-calendar_event-card .name { font-weight: 500; }
+.hm-event-calendar_event-card .badge { margin-inline-start: 8px; padding: 2px 8px; border: 1px solid var(--kz-edge); border-radius: 999px; background: var(--kz-wash); color: var(--kz-ink); font: 600 var(--kz-t13)/1.3 var(--kz-sans); }
+.hm-event-calendar_event-card .btn { display: inline-flex; align-items: center; min-block-size: 44px; padding: 0 20px; border-radius: var(--hm-radius-sm); background: var(--kz-primary); color: var(--kz-primary-ink); font: 500 var(--kz-t15)/1 var(--kz-sans); text-decoration: none; }
+.hm-event-calendar_event-card .cal { color: var(--kz-ink-2); font-size: var(--kz-t14); }
+.hm-event-calendar_event-card a:not(.btn) { color: var(--kz-link); text-underline-offset: 4px; }
+.hm-event-calendar_calendar { color: var(--hm-text); font-family: var(--kz-sans); }
+.hm-event-tickets_tickets { box-sizing: border-box; max-inline-size: var(--kz-col); margin: 24px auto; color: var(--hm-text); font: 400 var(--kz-t16)/1.5 var(--kz-sans); }
+.hm-event-tickets_tickets .types { display: grid; gap: 8px; }
+.hm-event-tickets_tickets .note { color: var(--kz-ink-2); font-size: var(--kz-t14); }
+.hm-event-tickets_ticket-type { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; box-sizing: border-box; min-block-size: 44px; padding: 12px 16px; border: 1px solid var(--kz-hair-2); border-radius: var(--hm-radius-md); background: var(--kz-surface); }
+.hm-event-tickets_ticket-type .name { flex: 1 1 8rem; font-weight: 500; }
+.hm-event-tickets_ticket-type .price { font: 500 var(--kz-t16)/1.3 var(--kz-mono); }
+.hm-event-tickets_ticket-type .left { color: var(--kz-ink-2); font-size: var(--kz-t14); }
+.hm-event-tickets_ticket-type[data-sold-out="true"] { border-style: dashed; background: var(--kz-wash); }
+@media (max-width: 479px) {
+  .hm-ec-details, .hm-event-calendar_event-card { padding: 16px; }
+  .hm-ec-details dl, .hm-event-calendar_event-card dl { grid-template-columns: 1fr; gap: 0; }
+  .hm-ec-details dd, .hm-event-calendar_event-card dd { margin-block-end: 8px; }
+}
+
+/* ---- board and about (core team section), only where this sheet loads ---- */
+.hm-section--team .hm-team { color: var(--hm-text); }
+.hm-section--team .hm-team__heading { font-family: var(--kz-head); letter-spacing: -.03em; overflow-wrap: anywhere; }
+.hm-section--team .hm-team__subheading, .hm-section--team .hm-team__bio { color: var(--kz-ink-2); }
+.hm-section--team .hm-team__list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: var(--kz-gap); margin: 0; padding: 0; list-style: none; }
+.hm-section--team .hm-team__member { min-inline-size: 0; }
+.hm-section--team .hm-team__photo { display: block; box-sizing: border-box; inline-size: 100%; max-inline-size: 100%; block-size: auto; aspect-ratio: 1; object-fit: cover; border: 1px solid var(--kz-hair); border-radius: var(--hm-radius-md); background: var(--kz-wash); }
+.hm-section--team .hm-team__name { margin: 12px 0 0; font: 500 var(--kz-t17)/1.3 var(--kz-head); overflow-wrap: anywhere; }
+.hm-section--team .hm-team__title { margin: 2px 0 0; color: var(--kz-ink); font: 500 var(--kz-t14)/1.4 var(--kz-sans); }
+.hm-section--team .hm-team__bio { margin: 8px 0 0; font-size: var(--kz-t14); line-height: 1.5; }
+@media (max-width: 479px) { .hm-section--team .hm-team__list { grid-template-columns: 1fr; } }

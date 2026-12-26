@@ -1,0 +1,7 @@
+{{/* The resource library: newest first, each with its type and year, title, summary and a Members tag when gated. */}}
+{{define "content"}}<div class="kz-wrap kz-listing kz-res-list">
+{{template "kz-pagehead" dict "Eyebrow" "Resources" "Title" .Page.Name "Lede" .Page.Description "Total" .Pagination "One" "resource" "Many" "resources"}}
+{{if .Items}}<div class="kz-rows">{{range .Items}}{{$a := .Attrs}}<article class="kz-row kz-res-row"><div>{{if or $a.resource_type $a.year}}<p class="kz-eyebrow">{{with $a.resource_type}}<b>{{.}}</b>{{end}}{{if and $a.resource_type $a.year}}<span class="kz-sep"></span>{{end}}{{with $a.year}}{{.}}{{end}}</p>{{end}}
+<h2><a href="{{.URL}}">{{.Title}}</a></h2>{{with default .Excerpt $a.summary}}<p class="kz-dek">{{.}}</p>{{end}}<p class="kz-meta">{{template "kz-access" dict "A" $a}}</p></div></article>{{end}}</div>
+{{template "kz-pager" dict "Pg" .Pagination}}{{else}}<p class="kz-empty">No resources yet.</p>{{end}}
+</div>{{end}}

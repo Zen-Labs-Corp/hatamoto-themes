@@ -45,7 +45,7 @@ page keeps rendering.
 | Sign in and account links (`members_links`) | on/off | off | Sign in next to Subscribe, and Sign in and Account in the menu and footer. Subscribe then goes to `/subscribe`. Turn on when a members plugin serves `/signin`, `/account` and `/subscribe`. |
 | Signed-in reader in the header (`members_session`) | on/off | on | With Sign in and account links on, a signed-in reader sees their name and Account, Saved posts and Sign out. Needs a members plugin that answers `/p/members/session`. |
 | Price line under the sign-up field (`rail_price_line`) | text | empty | A short line under the email field of the masthead, for example "Free. Pro is 90 EUR a year:", followed by a link to `/subscribe`. Shown only with Sign in and account links on. Empty hides it. |
-| Colour mode (`color_mode`) | `light`, `dark`, `auto` | `auto` | What a first visit shows; `auto` follows the system. Visitors can still switch with the header toggle. |
+| Colour mode (`color_mode`) | `light`, `dark`, `auto`, `institutional` | `auto` | What a first visit shows; `auto` follows the system; `institutional` is a high-contrast light palette for associations (dark through the toggle keeps high contrast). Visitors can still switch with the header toggle. |
 | Spacing (`density`) | `comfortable`, `compact` | `comfortable` | `compact` tightens the space between sections. |
 | Show “Powered by Hatamoto CMS” (`show_credit`) | boolean | `true` | the link to hatamoto.dev after the copyright in the footer |
 
@@ -75,6 +75,17 @@ With the members plugin's courses the theme styles:
 - My courses on the account page, the enrol page and a printable certificate.
 
 A home page with no posts shows a featured course band. There is no new setting.
+
+## Association pages
+
+With the members plugin's directory, profiles, dues and account listing, the theme styles:
+
+- the member directory (search, filters, A to Z, pages; it works without JavaScript) and the member profile;
+- dues: the plans, "Pay by card" and the invoice form that opens from "Send an invoice";
+- the account page: the directory listing form and the renewal line;
+- the resource library: `archive-resource` and `single-resource`, with a type and year line, the gate at the cut, and a Download row for readers who may open the file;
+
+These styles load only on pages that show association content. The Institutional colour mode (Colour mode setting) is a calm high-contrast palette, light and dark through the toggle; it loads them on every page, and only with it the event details, event card and ticket blocks and the core team section for a board page are styled. There is no new setting.
 
 ## Develop
 
