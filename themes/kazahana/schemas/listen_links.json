@@ -1,0 +1,14 @@
+{
+  "x-hm-section": {"title": "Listen links", "description": "Buttons to the show in podcast apps and the feed address to copy.", "example": {"intro": "Follow the show in the app you already use.", "apple_url": "https://podcasts.example.com/show", "feed_url": "/p/members/podcast.xml", "copy_label": "Copy feed link"}},
+  "type": "object",
+  "properties": {
+    "intro": {"type": "string", "title": "Intro", "x-hm-field": "plaintext"},
+    "apple_url": {"type": "string", "title": "Apple Podcasts", "x-hm-field": "url"},
+    "spotify_url": {"type": "string", "title": "Spotify", "x-hm-field": "url"},
+    "youtube_url": {"type": "string", "title": "YouTube", "x-hm-field": "url"},
+    "pocketcasts_url": {"type": "string", "title": "Pocket Casts", "x-hm-field": "url"},
+    "overcast_url": {"type": "string", "title": "Overcast", "x-hm-field": "url"},
+    "feed_url": {"type": "string", "title": "Feed address", "description": "The RSS feed apps subscribe to.", "default": "/p/members/podcast.xml", "x-hm-field": "url"},
+    "copy_label": {"type": "string", "title": "Copy button", "default": "Copy feed link", "x-hm-field": "plaintext"}
+  }
+}
