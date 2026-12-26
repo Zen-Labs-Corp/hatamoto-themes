@@ -27,13 +27,15 @@ site type, not on `realty`. The plugin and form markup a bare dev site cannot pr
   (home hero replaced by the car `search_hero`, featured cars, yellow accent, `accent_text: dark`,
   a kit-shaped `/terms` page whose first block is a content headline, an empty reviews band on the home).
   `--no-phone` writes `build/dev/hinata-dealer-nophone-seed.json` without a business phone.
+  `--wa-only` writes `build/dev/hinata-dealer-waonly-seed.json` with the WhatsApp contact point but no phone.
 - `dealer-fixture.html`: the structure of the listings search and results, the credit block, the
   credit statement and the core contact forms, with invented content. It is copied in shape:
   re-copy it whenever the plugin or core markup changes.
 - `shoot-dealer.mjs`: light and dark shots at 1440 and 390 of every fixture and car page; fails on
   console errors and overflow, and checks the test drive fields and the home search with scripts
-  off, no VIN or hidden registration in any page, the phone bar, and one font size and weight in
-  the credit block. It also checks the in-page links (each target exists and is filled, no test drive
+  off, no VIN or hidden registration in any page, the action bar, and one font size and weight in
+  the credit block, plus its layout (one row per figure, figures right-aligned, controls in the theme
+  font and 44px tall, statement last), at 390 and 1440. It also checks the in-page links (each target exists and is filled, no test drive
   link without the form), no mortgage estimate on a car, one h1 per page (`/terms` gets it from its
   first content headline), empty bands hidden, the stock count equal to the grid, and the 404 copy.
 
@@ -43,7 +45,8 @@ DEV_SITE_SEED=build/dev/hinata-dealer-seed.json scripts/dev-site.sh dealer theme
 node themes/hinata/dev/shoot-dealer.mjs http://127.0.0.1:<port> build/shots/hinata-dealer-fixture
 ```
 
-Repeat with `--no-phone` on both the seed and the shoot script to check that the phone bar is absent.
+Repeat with `--no-phone` on both the seed and the shoot script to check that the action bar is absent
+(the dev site cannot load the enquiry form), and with `--wa-only` to check a bar with WhatsApp and no Call.
 
 ## Place variant
 

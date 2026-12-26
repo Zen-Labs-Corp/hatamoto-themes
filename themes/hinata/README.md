@@ -102,7 +102,8 @@ provides them shows them, and without one the space stays empty:
 - `listing_map` with `mode: entry` (the map on a listing) and `mode: results` (the map next to
   the search results; the List and Map switch only appears when it is there)
 - `payment_estimate` (a monthly cost box under the facts); the theme styles it so every item of
-  the credit example has one size and weight
+  the credit example has one size and weight, one row per figure with the amount on the right and
+  the statement last
 - `credit_statement` in the footer, above the copyright line; it prints when the listings plugin
   provides the section and nothing otherwise
 
@@ -116,7 +117,8 @@ For a used car dealer:
 - set the colours in **Theme > Colours and fonts** (for example paper `#f1f1ee`, text `#121314`,
   accent `#f2c200`) and **Text on the accent colour** to `dark`;
 - keep the core floating contact button off: on phones the car page has its own bar with Book a
-  test drive, Call and WhatsApp;
+  test drive, Call and WhatsApp (each only when it exists: the form, a phone, a WhatsApp number;
+  no bar when there is none);
 - WhatsApp comes from a business contact point named WhatsApp, else from the business phone, and
   only when that number is international (starts with `+`).
 

@@ -57,19 +57,29 @@
 </template>
 
 <template id="pay-full">
-<section class="hm-section hm-section--payment_estimate"><section class="lst-pay" id="lst-pay" data-lst-pay="sample">
-<h2 class="lst-pay-title">Finance example</h2>
-<dl class="lst-pay-example">
-<div><dt>Cash price</dt><dd>£12,995</dd></div>
-<div><dt>Deposit</dt><dd>£1,300</dd></div>
-<div><dt>Amount of credit</dt><dd>£11,695</dd></div>
-<div><dt>Monthly payments</dt><dd>48 payments of £265.08</dd></div>
-<div><dt>Representative APR</dt><dd>9.9% APR</dd></div>
-<div><dt>Interest rate (fixed)</dt><dd>5.3%</dd></div>
-<div><dt>Total amount payable</dt><dd>£14,023.84</dd></div>
-<div><dt>Credit fees</dt><dd>£0</dd></div>
+<section class="hm-section hm-section--payment_estimate"><section class="lst-pay lst-credit" id="lst-pay" data-lst-pay="sample">
+<h2 class="lst-pay-title">Representative example</h2>
+<form class="lst-pay-form" method="get" action="/p/listings/payment">
+<input type="hidden" name="disclosure" value="full">
+<input type="hidden" name="entry" value="sample">
+<label class="lst-pay-field">Deposit <input type="number" name="deposit" min="0" max="12995" step="1" value="1300"></label>
+<label class="lst-pay-field">Term <select name="term"><option value="12">12 months</option><option value="24">24 months</option><option value="36">36 months</option><option value="48" selected>48 months</option><option value="60">60 months</option></select></label>
+<button type="submit" class="lst-pay-go">Calculate</button>
+</form>
+<p class="lst-credit-item">48 monthly payments of £265.08, then £265.12</p>
+<dl class="lst-credit-list">
+<div class="lst-credit-item"><dt>Cash price</dt><dd>£12,995</dd></div>
+<div class="lst-credit-item"><dt>Deposit</dt><dd>£1,300</dd></div>
+<div class="lst-credit-item"><dt>Total amount of credit</dt><dd>£11,695</dd></div>
+<div class="lst-credit-item"><dt>Duration</dt><dd>48 months</dd></div>
+<div class="lst-credit-item"><dt>48 monthly payments of</dt><dd>£265.08</dd></div>
+<div class="lst-credit-item"><dt>Last monthly payment</dt><dd>£265.12</dd></div>
+<div class="lst-credit-item"><dt>Other charges</dt><dd>£0</dd></div>
+<div class="lst-credit-item"><dt>Total amount payable</dt><dd>£14,023.84</dd></div>
+<div class="lst-credit-item"><dt>Fixed rate of interest</dt><dd>5.3% a year</dd></div>
+<div class="lst-credit-item"><dt>Representative APR</dt><dd>9.9% APR</dd></div>
 </dl>
-<p class="lst-pay-statement">Sample Motors Ltd is a credit broker, not a lender. Finance is subject to status, over 18s only. Example for illustration.</p>
+<p class="lst-credit-item lst-credit-statement">Sample Motors Ltd is a credit broker, not a lender. Firm reference number 000000 (sample). Finance is subject to status, over 18s only. Example for illustration.</p>
 </section></section>
 </template>
 
