@@ -8,7 +8,7 @@
 <div class="kz-post"><div class="kz-post__main kz-col">
 {{if $.Body}}<div class="kz-prose hm-prose">{{$b.HTML}}</div>{{end}}
 {{with $.Blocks}}{{range .}}{{template "section" .}}{{end}}{{end}}
-{{if $open}}{{with $a.file}}{{$f := printf "%v" .}}{{$f = index (split $f "?") 0}}{{$parts := split $f "/"}}{{$name := index $parts (sub (len $parts) 1)}}{{$ext := ""}}{{$dot := split $name "."}}{{if gt (len $dot) 1}}{{$ext = upper (index $dot (sub (len $dot) 1))}}{{end}}
-<p class="kz-res-file"><span class="kz-res-file__name">{{$name}}</span>{{with $ext}}<span class="kz-res-file__type">{{.}}</span>{{end}}<a class="kz-btn kz-btn--accent" href="{{cta $f}}" download>Download<span class="kz-sr"> {{$name}}</span></a></p>{{end}}{{end}}
+{{if $open}}{{with $a.file}}{{$full := printf "%v" .}}{{$f := index (split $full "?") 0}}{{$parts := split $f "/"}}{{$name := index $parts (sub (len $parts) 1)}}{{$ext := ""}}{{$dot := split $name "."}}{{if gt (len $dot) 1}}{{$ext = upper (index $dot (sub (len $dot) 1))}}{{end}}
+<p class="kz-res-file"><span class="kz-res-file__name">{{$name}}</span>{{with $ext}}<span class="kz-res-file__type">{{.}}</span>{{end}}<a class="kz-btn kz-btn--accent" href="{{cta $full}}" download>Download<span class="kz-sr"> {{$name}}</span></a></p>{{end}}{{end}}
 </div></div></div></article>
 {{else}}{{template "page-body" .}}{{end}}{{end}}
