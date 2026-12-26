@@ -78,15 +78,14 @@ A home page with no posts shows a featured course band. There is no new setting.
 
 ## Association pages
 
-With the members plugin's directory, profiles, dues and account listing, and with the events plugins, the theme styles:
+With the members plugin's directory, profiles, dues and account listing, the theme styles:
 
 - the member directory (search, filters, A to Z, pages; it works without JavaScript) and the member profile;
 - dues: the plans, "Pay by card" and the invoice form that opens from "Send an invoice";
 - the account page: the directory listing form and the renewal line;
 - the resource library: `archive-resource` and `single-resource`, with a type and year line, the gate at the cut, and a Download row for readers who may open the file;
-- the event details, event card and ticket blocks, and the core team section for a board page.
 
-These styles load only on pages that show association content. The Institutional colour mode (Colour mode setting) is a calm high-contrast palette, light and dark through the toggle; it loads them on every page. There is no new setting.
+These styles load only on pages that show association content. The Institutional colour mode (Colour mode setting) is a calm high-contrast palette, light and dark through the toggle; it loads them on every page, and only with it the event details, event card and ticket blocks and the core team section for a board page are styled. There is no new setting.
 
 ## Develop
 

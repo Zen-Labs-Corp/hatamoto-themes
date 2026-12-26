@@ -4,7 +4,7 @@
 
 - Association pages for the members plugin: the member directory (search, filters, A to Z, pages; no JavaScript needed) and member profiles, annual dues with "Pay by card" or an invoice, and the directory listing and renewal on the account page.
 - A resource library: a list with type and year, and a resource page with the gate at the cut for members-only guides and a Download row for readers who may open it.
-- Event and ticket blocks from the events plugins match the theme.
+- With the Institutional mode, event details, event card, ticket blocks and the core team section for a board page match the theme.
 - A new colour mode, Institutional: a calm high-contrast palette (light, and dark through the toggle). The default stays as before.
 - These styles load only on pages that show association content, or on every page when Institutional is chosen.
 - Publisher, podcast and courses pages are unchanged.
