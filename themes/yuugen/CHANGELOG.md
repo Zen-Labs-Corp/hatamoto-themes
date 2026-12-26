@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.2
+
+- Venue price tables on phones: the table fits a narrow screen where it can; when it is wider, an edge shadow and a "Scroll sideways" line show that it scrolls, and the table can be reached and scrolled with the keyboard. Season dates no longer break in the middle of a date.
+- New setting "Page title as the main heading" (`page_title_h1`, off by default): pages built from blocks without a hero get one main heading, the first text block's headline or the page name. Event venue sites should turn it on.
+- Date calendar: larger state and price labels on phones, a whole-width day link, and space between months.
+- Hotel, holiday home and tour pages are unchanged.
+
 ## 0.4.1
 
 - Venue sections for an event venue site: space grid, capacity table, package cards, story cards, supplier list, video tour and a date check bar. Each shows only what the site has.
