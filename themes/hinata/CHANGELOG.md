@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.7.0
 
 - The representative example on a car page and on the finance page is styled as a table: one row per figure with the amount on the right, the monthly payment the same size as the other rows, the Deposit, Term and Calculate controls in the theme font and at least 44px tall, and the credit statement last. It works at 390px.
 - The car page action bar on phones (Book a test drive, Call, WhatsApp) also shows when the site has no phone: it prints with any one of the enquiry form, a phone or a WhatsApp number.
