@@ -1,0 +1,34 @@
+{{/* single-calendar-event: an event of the event calendar. Date, time and venue come from the event's own fields (never the publish date), then its blocks or body (where the Event details and Tickets widgets go), then a list of facts. Every field is optional and guarded. */}}
+{{define "content"}}{{$e := .Entity}}{{$a := .Attrs}}{{$tz := printf "%v" (or $a.time_zone "")}}{{$st := printf "%v" (or $a.event_status "")}}{{$av := printf "%v" (or $a.ticket_availability "")}}{{$am := printf "%v" (or $a.attendance_mode "")}}{{$s := printf "%v" (or $a.start_at "")}}{{$en := printf "%v" (or $a.end_at "")}}{{$title := .Page.Name}}{{with $e}}{{$title = .Title}}{{end}}
+{{$day := ""}}{{$t1 := ""}}{{$t2 := ""}}{{$d2 := ""}}{{$iso := ""}}
+{{if $s}}{{if $tz}}{{$day = formatDate $s "Monday 2 January 2006" $tz}}{{$t1 = formatDate $s "15:04" $tz}}{{$iso = formatDate $s "2006-01-02T15:04" $tz}}{{if $en}}{{$t2 = formatDate $en "15:04" $tz}}{{$d2 = formatDate $en "Monday 2 January 2006" $tz}}{{end}}
+{{else}}{{$day = formatDate $s "Monday 2 January 2006"}}{{$t1 = formatDate $s "15:04"}}{{$iso = formatDate $s "2006-01-02T15:04"}}{{if $en}}{{$t2 = formatDate $en "15:04"}}{{$d2 = formatDate $en "Monday 2 January 2006"}}{{end}}{{end}}{{end}}
+{{$pre := ""}}{{with $.Segment}}{{$pre = printf "/%s" .}}{{end}}{{$parent := printf "%s/events" $pre}}{{$label := ""}}{{range $.Site.Nav}}{{if and (not $label) (eq .Href $parent)}}{{$label = .Label}}{{end}}{{range .Children}}{{if and (not $label) (eq .Href $parent)}}{{$label = .Label}}{{end}}{{end}}{{end}}{{range $.Site.FooterNav}}{{if and (not $label) (eq .Href $parent)}}{{$label = .Label}}{{end}}{{range .Children}}{{if and (not $label) (eq .Href $parent)}}{{$label = .Label}}{{end}}{{end}}{{end}}
+{{$img := ""}}{{with $e}}{{with .Image}}{{$img = imgsrc .}}{{end}}{{end}}{{if not $img}}{{with $a.image}}{{$img = imgsrc (printf "%v" .)}}{{end}}{{end}}
+<article class="ita-entry ita-entry--calendar-event ita-event">
+<div class="ita-wrap">
+{{if $label}}<p class="ita-crumb"><a href="{{$parent}}">{{$label}}</a></p>
+{{end}}<div class="ita-entry__top">
+<div class="ita-entry__intro">
+{{if eq $st "cancelled"}}<p class="ita-event__status">Cancelled</p>
+{{else if eq $st "postponed"}}<p class="ita-event__status">Postponed</p>
+{{else if eq $st "rescheduled"}}<p class="ita-event__status">Rescheduled{{with $a.previous_start_at}} from {{formatDate (printf "%v" .) "Monday 2 January"}}{{end}}</p>
+{{end}}<h1>{{$title}}</h1>
+{{if $day}}<p class="ita-event__when"><time datetime="{{$iso}}">{{$day}}</time>{{if $a.all_day}}, all day{{else}}, {{$t1}}{{if $t2}} to {{if and $d2 (ne $d2 $day)}}{{$d2}}, {{end}}{{$t2}}{{end}}{{end}}</p>
+{{end}}{{if or $a.venue_name $a.venue_address $a.venue_city}}<p class="ita-event__where">{{with $a.venue_name}}{{.}}{{end}}{{with $a.venue_address}}{{if $a.venue_name}}, {{end}}{{.}}{{end}}{{with $a.venue_city}}{{if or $a.venue_name $a.venue_address}}, {{end}}{{.}}{{end}}</p>
+{{end}}{{with $e}}{{with .Excerpt}}<p class="ita-lede">{{.}}</p>
+{{end}}{{end}}<div class="ita-entry__actions">{{if and $a.ticket_url (ne $av "sold_out") (ne $st "cancelled") (ne $st "postponed")}}<a class="hm-btn" href="{{safeHref (printf "%v" $a.ticket_url)}}">Get tickets<span class="hm-visually-hidden"> for {{$title}}</span></a>{{end}}</div>
+</div>
+{{if $img}}<figure class="ita-r32"><img src="{{$img}}" alt="" loading="eager"></figure>
+{{end}}</div>
+{{with $a.description}}<p class="ita-event__desc">{{.}}</p>
+{{end}}{{if or .Blocks (not (isBlankHTML .Body))}}<div class="ita-event__body">{{template "page-body" .}}</div>
+{{end}}{{if or $a.price $av $a.lineup (eq $am "online") (eq $am "hybrid")}}<dl class="ita-facts ita-event__facts">
+{{with $a.price}}<div><dt>Price</dt><dd class="ita-num">{{.}}</dd></div>
+{{end}}{{if and $av (ne $st "cancelled")}}<div><dt>Tickets</dt><dd>{{if eq $av "on_sale"}}On sale{{else if eq $av "few_left"}}Few left{{else if eq $av "sold_out"}}Sold out{{else if eq $av "free"}}Free{{else if eq $av "not_yet"}}{{with $a.on_sale_at}}On sale from {{formatDate (printf "%v" .) "Monday 2 January, 15:04"}}{{else}}Not on sale yet{{end}}{{else}}{{replace $av "_" " "}}{{end}}</dd></div>
+{{end}}{{with $a.lineup}}<div><dt>Lineup</dt><dd>{{range $i, $l := .}}{{if $i}}, {{end}}{{$l}}{{end}}</dd></div>
+{{end}}{{if eq $am "online"}}<div><dt>Attendance</dt><dd>Online</dd></div>
+{{else if eq $am "hybrid"}}<div><dt>Attendance</dt><dd>In person and online</dd></div>
+{{end}}</dl>
+{{end}}</div>
+</article>{{end}}
