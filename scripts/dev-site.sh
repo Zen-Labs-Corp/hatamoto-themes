@@ -6,7 +6,7 @@
 #   scripts/dev-site.sh <type> [themes/<name>] [--serve] [--shots DIR] [--screenshot]
 #
 #   <type>           a folder under site-types/ (business, blog, portfolio, docs,
-#                    landing, restaurant, hotel, publisher, realty, dealer, studio, retail, salon, charity, directory, jobs, tours, trades, clinic, photo, courses, agency, saas, firm, band, conference, rentals, association, winery, venue); themes/<name>/dev/seed.json,
+#                    landing, restaurant, hotel, publisher, realty, dealer, studio, retail, salon, charity, directory, jobs, tours, trades, clinic, photo, courses, agency, saas, firm, band, conference, rentals, association, winery, venue, podcast); themes/<name>/dev/seed.json,
 #                    when it exists, replaces site-types/<type>/seed.json
 #   themes/<name>    the theme to push with `hatamoto theme dev` (live reload);
 #                    without it the site runs the built-in default theme

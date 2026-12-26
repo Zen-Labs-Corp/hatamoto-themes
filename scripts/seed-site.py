@@ -32,7 +32,7 @@ if len(sys.argv) != 2:
 S = json.load(open(sys.argv[1]))
 SEED_DIR = os.path.dirname(os.path.abspath(sys.argv[1]))
 MIMES = {".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png", ".webp": "image/webp",
-         ".pdf": "application/pdf"}
+         ".pdf": "application/pdf", ".mp3": "audio/mpeg"}
 OWNER = S["owner"]
 
 
