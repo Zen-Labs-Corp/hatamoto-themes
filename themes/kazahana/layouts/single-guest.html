@@ -1,0 +1,12 @@
+{{/* One guest: photo, name, role, links, bio, and every episode with them. */}}
+{{define "content"}}{{if .Entity}}{{$e := .Entity}}{{$a := .Attrs}}{{$arch := ""}}{{if hasSuffix $e.URL (printf "/%s" $e.Slug)}}{{$arch = trimSuffix $e.URL (printf "/%s" $e.Slug)}}{{end}}
+<article class="kz-article kz-guest"><div class="kz-wrap"><header class="kz-post-hd kz-col kz-guest__hd">
+{{with $arch}}<p class="kz-eyebrow"><a href="{{.}}"><b>Guests</b></a></p>{{end}}
+{{with $e.Image}}<img class="kz-guest__photo" src="{{imgsrc .}}" alt="" width="96" height="96">{{end}}
+<h1>{{$e.Title}}</h1>{{with $a}}{{with .role}}<p class="kz-dek kz-guest__role">{{.}}</p>{{end}}
+{{with .links}}<ul class="kz-guest__links">{{range .}}{{with cta .}}<li><a href="{{.}}" rel="me noopener">{{trimPrefix (trimPrefix (trimPrefix (printf "%v" .) "https://") "http://") "www."}}</a></li>{{end}}{{end}}</ul>{{end}}{{end}}
+</header></div>
+<div class="kz-wrap"><div class="kz-col kz-guest__body">{{if .Body}}<div class="kz-prose hm-prose">{{(docBody .Body).HTML}}</div>{{end}}
+{{with .EntityID}}{{$eps := query (dict "schema" "episode" "ref" "guests" "ref_to" . "order" "-published_at" "limit" 50)}}{{if $eps.Items}}<section class="kz-guest__eps" aria-labelledby="hm-kz-guest-eps"><h2 class="kz-label" id="hm-kz-guest-eps">Episodes with {{$e.Title}} <span>({{$eps.Total}})</span></h2><ol class="kz-eps">{{range $eps.Items}}{{template "kz-eprow" dict "Item" . "Level" 3}}{{end}}</ol></section>{{end}}{{end}}
+{{with .Blocks}}{{range .}}{{template "section" .}}{{end}}{{end}}
+</div></div></article>{{else}}{{template "page-body" .}}{{end}}{{end}}

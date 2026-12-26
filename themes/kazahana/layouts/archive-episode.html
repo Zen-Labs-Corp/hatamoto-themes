@@ -1,6 +1,18 @@
 {{/* The episode list: numbered rows with season, date, length, title, dek and square art. No app links. */}}
-{{define "content"}}<div class="kz-wrap kz-listing">
+{{define "content"}}{{$pod := false}}{{range .Items}}{{with .Attrs}}{{if or .episode_type .guests}}{{$pod = true}}{{end}}{{end}}{{end}}{{if not $pod}}<div class="kz-wrap kz-listing">
 {{template "kz-pagehead" dict "Eyebrow" "Podcast" "Title" .Page.Name "Lede" .Page.Description "Total" .Pagination "One" "episode" "Many" "episodes"}}
 {{if .Items}}<ol class="kz-eps">{{range .Items}}{{template "kz-eprow" dict "Item" . "Level" 2}}{{end}}</ol>
 {{template "kz-pager" dict "Pg" .Pagination}}{{else}}<p class="kz-empty">No episodes yet.</p>{{end}}
-</div>{{end}}
+</div>{{else}}{{$mx := 0}}{{with (query (dict "schema" "episode" "order" "-attr:season" "limit" 1)).Items}}{{with index . 0}}{{with .Attrs}}{{with .season}}{{$mx = atoi (printf "%v" .)}}{{end}}{{end}}{{end}}{{end}}{{$cur := atoi (queryParam . "season")}}{{if or (lt $cur 1) (gt $cur $mx)}}{{$cur = 0}}{{end}}
+<div class="kz-wrap kz-listing">
+{{if $cur}}{{$q := query (dict "schema" "episode" "attr" "season" "eq" (printf "%d" $cur) "order" "-published_at" "limit" 20 "page" (pageNum .))}}
+{{template "kz-pagehead" dict "Eyebrow" "Podcast" "Title" .Page.Name "Lede" .Page.Description "Total" $q "One" "episode" "Many" "episodes"}}
+{{template "kz-seasons" dict "Max" $mx "Cur" $cur "Path" .Path}}
+{{if $q.Items}}<ol class="kz-eps">{{range $q.Items}}{{template "kz-eprow" dict "Item" . "Level" 2}}{{end}}</ol>
+{{if gt $q.Pages 1}}<nav class="kz-pager" aria-label="Pagination">{{if gt $q.Page 1}}<a class="kz-more" rel="prev" href="{{$.Path}}?season={{$cur}}&amp;page={{sub $q.Page 1}}"><span aria-hidden="true">&larr;</span> Newer</a>{{else}}<span></span>{{end}}<span class="kz-pager__of">Page {{$q.Page}} of {{$q.Pages}}</span>{{if lt $q.Page $q.Pages}}<a class="kz-more" rel="next" href="{{$.Path}}?season={{$cur}}&amp;page={{add $q.Page 1}}">Older <span aria-hidden="true">&rarr;</span></a>{{else}}<span></span>{{end}}</nav>{{end}}
+{{else}}<p class="kz-empty">No episodes in season {{$cur}} yet.</p>{{end}}
+{{else}}{{template "kz-pagehead" dict "Eyebrow" "Podcast" "Title" .Page.Name "Lede" .Page.Description "Total" .Pagination "One" "episode" "Many" "episodes"}}
+{{template "kz-seasons" dict "Max" $mx "Cur" 0 "Path" .Path}}
+{{if .Items}}<ol class="kz-eps">{{range .Items}}{{template "kz-eprow" dict "Item" . "Level" 2}}{{end}}</ol>
+{{template "kz-pager" dict "Pg" .Pagination}}{{else}}<p class="kz-empty">No episodes yet.</p>{{end}}{{end}}
+</div>{{end}}{{end}}

@@ -1,0 +1,8 @@
+{{/* listen_links: one link per filled app address, the feed address and a copy button the script reveals. Fields: intro, apple_url, spotify_url, youtube_url, pocketcasts_url, overcast_url, feed_url, copy_label. Addresses go through cta. */}}
+{{define "section-listen_links"}}{{$c := .Content}}<div class="kz-wrap kz-col kz-listen">
+{{with $c.intro}}<p class="kz-listen__intro" {{hmf "intro"}}>{{.}}</p>{{end}}
+{{$apps := list (list "apple_url" "Apple Podcasts") (list "spotify_url" "Spotify") (list "youtube_url" "YouTube") (list "pocketcasts_url" "Pocket Casts") (list "overcast_url" "Overcast")}}
+{{$any := false}}{{range $apps}}{{with index $c (index . 0)}}{{if cta .}}{{$any = true}}{{end}}{{end}}{{end}}
+{{if $any}}<ul class="kz-listen__apps">{{range $apps}}{{$k := index . 0}}{{$label := index . 1}}{{with index $c $k}}{{with cta .}}<li><a class="kz-listen__app" href="{{.}}" {{hmf $k}}>{{$label}} <span aria-hidden="true">&rsaquo;</span></a></li>{{end}}{{end}}{{end}}</ul>{{end}}
+{{$feed := default "/p/members/podcast.xml" $c.feed_url}}{{with cta $feed}}<div class="kz-listen__feed"><p>Any other app: copy the feed address.</p><a class="kz-listen__url" href="{{.}}">{{.}}</a> <button class="kz-btn kz-listen__copy" type="button" data-kz-copy="{{.}}" hidden>{{default "Copy feed link" $c.copy_label}}</button><span class="kz-listen__ok" role="status" aria-live="polite"></span></div>{{end}}
+</div>{{template "kz-pod-js"}}{{end}}

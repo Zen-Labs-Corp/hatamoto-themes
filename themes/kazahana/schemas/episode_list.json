@@ -1,0 +1,10 @@
+{
+  "x-hm-section": {"title": "Episode list", "description": "The newest episodes as numbered rows, with a link to all of them.", "example": {"heading": "Recent episodes", "schema": "episode", "limit": 6, "more_label": "All episodes"}},
+  "type": "object",
+  "properties": {
+    "heading": {"type": "string", "title": "Heading", "x-hm-field": "plaintext"},
+    "schema": {"type": "string", "title": "Content type", "description": "The episode content type, by its slug.", "default": "episode"},
+    "limit": {"type": "integer", "title": "Show", "minimum": 1, "maximum": 24, "default": 6},
+    "more_label": {"type": "string", "title": "Link to all episodes", "x-hm-field": "plaintext"}
+  }
+}

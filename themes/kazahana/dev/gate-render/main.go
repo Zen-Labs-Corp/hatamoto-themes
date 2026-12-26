@@ -101,16 +101,47 @@ func main() {
 			}
 			return strings.ToUpper(string(r[0]))
 		},
-		"t":          noop,
-		"terms":      noop,
-		"year":       noop,
-		"query":      noop,
+		"t":     noop,
+		"terms": noop,
+		"year":  noop,
+		"query": func(...any) map[string]any {
+			return map[string]any{"Items": []any{}, "Total": 0, "Pages": 0, "Page": 1}
+		},
 		"formatDate": noop,
 		"imgsrc":     noop,
 		"srcset":     noop,
-		"div":        noop,
-		"mod":        noop,
-		"upper":      func(s any) string { return strings.ToUpper(fmt.Sprint(s)) },
+		"div": func(a, b any) int {
+			if atoiAny(b) == 0 {
+				return 0
+			}
+			return atoiAny(a) / atoiAny(b)
+		},
+		"mod": func(a, b any) int {
+			if atoiAny(b) == 0 {
+				return 0
+			}
+			return atoiAny(a) % atoiAny(b)
+		},
+		"refs":       func(any) []map[string]any { return nil },
+		"ref":        func(any) any { return nil },
+		"queryParam": func(...any) string { return "" },
+		"pageNum":    func(...any) int { return 1 },
+		"seq": func(n any) []int {
+			m := min(max(atoiAny(n), 0), 200)
+			s := make([]int, m)
+			for i := range s {
+				s[i] = i
+			}
+			return s
+		},
+		"trim":          func(s any) string { return strings.TrimSpace(fmt.Sprint(s)) },
+		"trimPrefix":    func(s, p any) string { return strings.TrimPrefix(fmt.Sprint(s), fmt.Sprint(p)) },
+		"lower":         func(s any) string { return strings.ToLower(fmt.Sprint(s)) },
+		"join":          func(v any, sep any) string { return fmt.Sprint(v) },
+		"hmf":           func(...any) template.HTMLAttr { return "" },
+		"sanitisedHTML": func(s any) template.HTML { return template.HTML(fmt.Sprint(s)) },
+		"docBody":       func(s any) map[string]any { return map[string]any{"HTML": template.HTML(fmt.Sprint(s))} },
+		"upper":         func(s any) string { return strings.ToUpper(fmt.Sprint(s)) },
 	}
 	t := template.New("root").Funcs(funcs)
 	for _, g := range []string{"partials/*.html", "sections/*.html"} {

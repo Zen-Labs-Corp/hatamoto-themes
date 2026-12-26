@@ -56,6 +56,11 @@ and the gate card on those pages.
   prints nothing) and guards the resource layouts and `association.css`.
   `node themes/kazahana/dev/test-association.mjs` (needs Go).
 - `shoot-association.mjs`: browser checks of the association pages, see Association below.
+- `podcast-site.sh [--serve | --shots DIR]`: the podcast site type with this theme.
+- `test-podcast.mjs`: renders the podcast helpers (stylesheet hook, player, season chips, listen links) through
+  `gate-render` with `podcast-cases.json` and guards the episode layout source and the bundle.
+  `node themes/kazahana/dev/test-podcast.mjs` (needs Go).
+- `shoot-podcast.mjs`: browser checks of the podcast pages, see Podcast below.
 
 ## Courses
 
@@ -86,6 +91,14 @@ not install, so they are checked in two ways.
 
 `scripts/check.sh` only runs the publisher site type; the courses checks are
 run by hand with the commands above.
+
+## Podcast
+
+Run `themes/kazahana/dev/podcast-site.sh --serve`, then
+`node themes/kazahana/dev/shoot-podcast.mjs http://127.0.0.1:PORT build/shots/kazahana-podcast-dark`. It shoots every seed
+page in dark at 1440 and 390 and checks the CSP header, the keyboard order and speed cycle of the player, the page
+without JavaScript, the `#transcript` hash, the paid episode without access, guest and season pages, the home sections
+and the copy button. Light shots: `podcast-site.sh --shots DIR`.
 
 ## Association
 

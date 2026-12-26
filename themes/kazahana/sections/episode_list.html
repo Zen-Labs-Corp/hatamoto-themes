@@ -1,0 +1,6 @@
+{{/* episode_list: the newest episodes as numbered rows and a link to the archive. Fields: heading, schema, limit (1-24), more_label. */}}
+{{define "section-episode_list"}}{{$c := .Content}}{{$s := trim (printf "%v" (default "episode" $c.schema))}}{{$n := atoi (printf "%v" $c.limit)}}{{if lt $n 1}}{{$n = 6}}{{end}}{{if gt $n 24}}{{$n = 24}}{{end}}{{$q := query (dict "schema" $s "order" "-published_at" "limit" $n)}}{{$lv := 2}}{{if $c.heading}}{{$lv = 3}}{{end}}
+<div class="kz-wrap kz-col kz-eplist">{{with $c.heading}}<h2 class="kz-eplist__h" {{hmf "heading"}}>{{.}}</h2>{{end}}
+{{if $q.Items}}<ol class="kz-eps">{{range $q.Items}}{{template "kz-eprow" dict "Item" . "Level" $lv}}{{end}}</ol>
+{{with index $q.Items 0}}{{$p := split .URL "/"}}{{$last := index $p (sub (len $p) 1)}}{{$arch := trimSuffix .URL (printf "/%s" $last)}}{{if and $arch $c.more_label}}<p class="kz-eplist__more"><a class="kz-more" href="{{$arch}}" {{hmf "more_label"}}>{{$c.more_label}} <span aria-hidden="true">&rarr;</span></a></p>{{end}}{{end}}{{else}}<p class="kz-empty">No episodes yet.</p>{{end}}
+</div>{{end}}

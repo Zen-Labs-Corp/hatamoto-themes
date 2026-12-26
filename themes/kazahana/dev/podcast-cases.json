@@ -1,0 +1,173 @@
+[
+ {
+  "name": "css-guest",
+  "template": "kz-pod-css",
+  "data": {
+   "SchemaSlug": "guest"
+  }
+ },
+ {
+  "name": "css-episode-pod",
+  "template": "kz-pod-css",
+  "data": {
+   "SchemaSlug": "episode",
+   "Attrs": {
+    "episode_type": "full"
+   }
+  }
+ },
+ {
+  "name": "css-episode-pub",
+  "template": "kz-pod-css",
+  "data": {
+   "SchemaSlug": "episode",
+   "Attrs": {
+    "season": 1,
+    "transcript": "x"
+   }
+  }
+ },
+ {
+  "name": "css-archive-pod",
+  "template": "kz-pod-css",
+  "data": {
+   "SchemaSlug": "episode",
+   "Items": [
+    {
+     "Schema": "episode",
+     "Attrs": {
+      "episode_type": "bonus"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "name": "css-archive-pub",
+  "template": "kz-pod-css",
+  "data": {
+   "SchemaSlug": "episode",
+   "Items": [
+    {
+     "Schema": "episode",
+     "Attrs": {
+      "season": 1
+     }
+    }
+   ]
+  }
+ },
+ {
+  "name": "css-block-hero",
+  "template": "kz-pod-css",
+  "data": {
+   "SchemaSlug": "page",
+   "Blocks": [
+    {
+     "Type": "episode_hero",
+     "Content": {}
+    }
+   ]
+  }
+ },
+ {
+  "name": "css-block-listen",
+  "template": "kz-pod-css",
+  "data": {
+   "SchemaSlug": "page",
+   "Blocks": [
+    {
+     "Type": "listen_links",
+     "Content": {}
+    }
+   ]
+  }
+ },
+ {
+  "name": "css-block-team",
+  "template": "kz-pod-css",
+  "data": {
+   "SchemaSlug": "page",
+   "Blocks": [
+    {
+     "Type": "team",
+     "Content": {}
+    }
+   ]
+  }
+ },
+ {
+  "name": "css-account-feed",
+  "template": "kz-pod-css",
+  "data": {
+   "SchemaSlug": "page",
+   "Blocks": [
+    {
+     "Type": "members_account",
+     "Content": {
+      "feed": {
+       "url": "x"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "name": "css-account-plain",
+  "template": "kz-pod-css",
+  "data": {
+   "SchemaSlug": "page",
+   "Blocks": [
+    {
+     "Type": "members_account",
+     "Content": {}
+    }
+   ]
+  }
+ },
+ {
+  "name": "css-post",
+  "template": "kz-pod-css",
+  "data": {
+   "SchemaSlug": "post"
+  }
+ },
+ {
+  "name": "player",
+  "template": "kz-pod-player",
+  "data": {
+   "Src": "/media/a.mp3",
+   "Art": "",
+   "Dur": 3064
+  }
+ },
+ {
+  "name": "seasons-3",
+  "template": "kz-seasons",
+  "data": {
+   "Max": 3,
+   "Cur": 2,
+   "Path": "/episodes"
+  }
+ },
+ {
+  "name": "seasons-1",
+  "template": "kz-seasons",
+  "data": {
+   "Max": 1,
+   "Cur": 0,
+   "Path": "/episodes"
+  }
+ },
+ {
+  "name": "listen",
+  "template": "section-listen_links",
+  "data": {
+   "Content": {
+    "apple_url": "https://podcasts.example.com/x",
+    "spotify_url": "javascript:alert(1)"
+   }
+  }
+ }
+]

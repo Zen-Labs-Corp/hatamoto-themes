@@ -1,0 +1,9 @@
+{{/* episode_hero: the newest public episode with its guests and player. A gated episode is skipped, so the hero never plays paid audio. Fields: heading, schema. */}}
+{{define "section-episode_hero"}}{{$c := .Content}}{{$s := trim (printf "%v" (default "episode" $c.schema))}}{{$q := query (dict "schema" $s "order" "-published_at" "limit" 12)}}{{$it := false}}{{range $q.Items}}{{if not $it}}{{$pub := true}}{{with .Attrs}}{{with .access}}{{$t := printf "%T" .}}{{if eq $t "string"}}{{if and (ne . "") (ne . "public")}}{{$pub = false}}{{end}}{{else if eq $t "map[string]interface {}"}}{{$l := printf "%v" (default "" .level)}}{{if and (ne $l "") (ne $l "public")}}{{$pub = false}}{{end}}{{else}}{{$pub = false}}{{end}}{{end}}{{end}}{{if $pub}}{{$it = .}}{{end}}{{end}}{{end}}
+{{with $it}}<div class="kz-wrap kz-col kz-hero-ep">{{with $c.heading}}<h2 class="kz-label" {{hmf "heading"}}>{{.}}</h2>{{end}}
+{{with .Attrs}}{{if or .episode_number .season}}<p class="kz-eyebrow">{{with .episode_number}}Episode {{.}}{{end}}{{with .season}}{{if $it.Attrs.episode_number}}<span class="kz-sep"></span>{{end}}Season {{.}}{{end}}</p>{{end}}{{end}}
+{{if $c.heading}}<h3 class="kz-hero-ep__title">{{else}}<h2 class="kz-hero-ep__title">{{end}}<a href="{{.URL}}">{{.Title}}</a>{{if $c.heading}}</h3>{{else}}</h2>{{end}}
+{{with .Excerpt}}<p class="kz-dek">{{.}}</p>{{end}}
+{{with .Attrs}}{{with .guests}}{{template "kz-guests" dict "Items" (refs .) "Roles" false}}{{end}}{{end}}
+{{with .Attrs}}{{with .audio}}{{with cta .}}{{template "kz-pod-player" dict "Src" . "Art" $it.Image "Dur" $it.Attrs.duration}}{{template "kz-pod-js"}}{{end}}{{end}}{{end}}
+</div>{{end}}{{end}}

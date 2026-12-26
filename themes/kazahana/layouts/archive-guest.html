@@ -1,0 +1,6 @@
+{{/* The guest list: photo, name and role cards. */}}
+{{define "content"}}<div class="kz-wrap kz-listing">
+{{template "kz-pagehead" dict "Eyebrow" "Podcast" "Title" .Page.Name "Lede" .Page.Description "Total" .Pagination "One" "guest" "Many" "guests"}}
+{{if .Items}}<ul class="kz-ggrid">{{range .Items}}<li class="kz-gcard">{{with .Image}}<img class="kz-gcard__img" src="{{imgsrc .}}" alt="" width="240" height="240" loading="lazy" decoding="async">{{else}}<span class="kz-gcard__ini" aria-hidden="true">{{initial .Title}}</span>{{end}}<h2 class="kz-gcard__name"><a href="{{.URL}}">{{.Title}}</a></h2>{{with .Attrs}}{{with .role}}<p class="kz-gcard__role">{{.}}</p>{{end}}{{end}}</li>{{end}}</ul>
+{{template "kz-pager" dict "Pg" .Pagination}}{{else}}<p class="kz-empty">No guests yet.</p>{{end}}
+</div>{{end}}

@@ -6,6 +6,8 @@ Newsletter publication theme in a plain Geist style: white, grey and black, one 
 
 A theme for [Hatamoto](https://hatamoto.dev), built for reading-first publications.
 
+Requires Hatamoto 1.5.6 or newer.
+
 ## Install
 
 From the registry: **Theme > Themes > Available themes**, then **Install**, **Preview**
@@ -87,6 +89,22 @@ With the members plugin's directory, profiles, dues and account listing, the the
 
 These styles load only on pages that show association content. The Institutional colour mode (Colour mode setting) is a calm high-contrast palette, light and dark through the toggle; it loads them on every page, and only with it the event details, event card and ticket blocks and the core team section for a board page are styled. There is no new setting.
 
+## Podcast
+
+An episode page plays its audio with -15 s, +30 s, play/pause, a speed button (1x, 1.5x, 2x) and a seek bar; without JavaScript it shows the browser's own player. It lists the episode's guests (links to `/guests/<name>`) and folds the transcript under `#transcript`; opening the page with that hash unfolds it. Paid episodes show the gate instead of the player and the transcript to readers without access.
+
+- Guests: `single-guest` and `archive-guest` for a content type `guest`; episodes reference guests in a `guests` list. The guest page lists every episode with that guest.
+- Seasons: `/episodes?season=2` lists one season, with season chips above the list when there are two or more.
+- Trailers and bonus episodes carry a label in the list.
+
+| Section | Fields |
+|---|---|
+| `episode_hero` | heading, schema (default `episode`) |
+| `episode_list` | heading, schema, limit (1-24, default 6), more_label |
+| `listen_links` | intro, apple_url, spotify_url, youtube_url, pocketcasts_url, overcast_url, feed_url (default `/p/members/podcast.xml`), copy_label |
+
+There is no new setting. The new parts appear when an episode has a Type or Guests; episodes without them look as before. The podcast styles and the player script load only on pages that need them.
+
 ## Develop
 
 From the root of the `hatamoto-themes` repository:
@@ -94,6 +112,7 @@ From the root of the `hatamoto-themes` repository:
 ```sh
 scripts/dev-site.sh publisher themes/kazahana --serve   # a seeded local site with this theme, live reload
 scripts/check.sh themes/kazahana --screenshot         # the full check, and rewrites the registry screenshot
+themes/kazahana/dev/podcast-site.sh --serve           # the podcast site type with this theme
 ```
 
 `dev/` is not part of the package.

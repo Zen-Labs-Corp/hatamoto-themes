@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.8.0
+
+- Podcast pages: an episode page plays its audio with -15 s, +30 s and 1x / 1.5x / 2x controls (the browser's own player without JavaScript), lists its guests and folds the transcript at `#transcript`.
+- Guest pages (`/guests/<name>`) with the role, links and every episode with that guest, and a guest list.
+- The episode list filters by season (`?season=2`); trailers and bonus episodes are labelled.
+- Three new sections: Latest episode (`episode_hero`), Episode list (`episode_list`) and Listen links (`listen_links`: app buttons and "Copy feed link").
+- Styles for the members plugin's "Your private feed" block on the account page and for the core team section.
+- Paid episodes no longer show the player or the transcript to readers without access (the gate shows instead), on every site.
+- These styles and the player script load only on pages that show podcast content. Publisher, courses and association pages are unchanged.
+- Needs Hatamoto 1.5.6 or newer (guest links use content references); an older Hatamoto refuses to install this version and keeps the previous one.
+
 ## 1.7.0
 
 - Association pages for the members plugin: the member directory (search, filters, A to Z, pages; no JavaScript needed) and member profiles, annual dues with "Pay by card" or an invoice, and the directory listing and renewal on the account page.
