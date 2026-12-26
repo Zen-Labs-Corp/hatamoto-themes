@@ -15,6 +15,7 @@ mkdirSync(OUT, { recursive: true });
 const fixture = readFileSync(new URL('./winery-fixture.html', import.meta.url), 'utf8');
 const problems = [];
 const day = (n) => new Date(Date.now() + n * 864e5).toISOString().slice(0, 10);
+const long = (n) => new Date(Date.now() + n * 864e5).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).replace(/,/g, '');
 const browser = await chromium.launch({ executablePath: process.env.CHROME || '/usr/bin/google-chrome', args: ['--no-sandbox'] });
 
 // 1 and 2: the two seeded events, read as text and structure
@@ -55,6 +56,11 @@ await facts('/cider-pressing', (d, check) => {
   check(d.facts.includes('Free'), `facts: ${d.facts}`);
   check(d.where.length === 0, `venue line without a venue: ${d.where}`);
   check(d.emptyFacts === 0, 'empty <dl>');
+});
+
+// venue as a reference to a Venue entry (no typed venue fields), and an all-day event over three days
+await facts('/blending-evening', (d, check) => {
+  check(d.where.join() === 'The Cellar Door, 1 Press Lane, Wealdbridge', `venue line from the venue entry: ${d.where}`);
 });
 
 // 3: the plugin widgets where the event's blocks render

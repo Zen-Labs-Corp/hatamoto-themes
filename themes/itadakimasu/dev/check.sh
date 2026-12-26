@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # dev/check.sh [SHOTS_DIR] - itadakimasu's own checks, run by scripts/check.sh after the restaurant run:
 #   1. dev/check-sections.sh; no theme `section-*` define and no plugin_* name in layouts/partials
-#   2. the winery site type with drinks settings: every seed page (shoot.mjs) plus two events from dev/winery-event.jq, then dark shots, the plugin fixtures, the event pages and the age form with JavaScript off
+#   2. the winery site type with drinks settings: every seed page (shoot.mjs) plus four events from dev/winery-event.jq, then dark shots, the plugin fixtures, the event pages and the age form with JavaScript off
 set -euo pipefail
 root=$(git rev-parse --show-toplevel); cd "$root"
 t=themes/itadakimasu out=${1:-build/shots/itadakimasu-dev}

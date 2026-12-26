@@ -1,8 +1,14 @@
 # Dev only. Adds a calendar-event content type (the event-calendar plugin's field names, no plugin
-# needed) and two events to the winery seed, so the winery run has event pages that go through
+# needed) and three events to the winery seed, so the winery run has event pages that go through
 # layouts/single-calendar-event.html. Used by dev/check.sh.
 # jq -f themes/itadakimasu/dev/winery-event.jq site-types/winery/seed.json > /tmp/winery-event.json
-.schemas += [{"slug": "calendar-event", "name": "Events", "like": "post", "settings": {"url_pattern": "/{slug}"}}]
+.schemas += [
+  {"slug": "calendar-venue", "name": "Venues", "like": "post", "settings": {"url_pattern": "/venue/{slug}"}},
+  {"slug": "calendar-event", "name": "Events", "like": "post", "settings": {"url_pattern": "/{slug}"},
+   "schema": {"type": "object", "title": "Event", "properties": {"venue": {"type": "array", "title": "Venue", "items": {"type": "string"},
+     "x-entity-schema": "calendar-venue", "x-multiple": false, "maxItems": 1}}}}]
+| .entries["calendar-venue"] = [
+  {"name": "The Cellar Door", "slug": "cellar-door", "days_ago": 30, "attributes": {"address": "1 Press Lane", "city": "Wealdbridge"}}]
 | .entries["calendar-event"] = [
   {"name": "Harvest supper", "slug": "harvest-supper", "days_ago": 30,
    "excerpt": "A long-table supper in the barn, four courses cooked over fire.",
@@ -15,6 +21,9 @@
   {"name": "Cider pressing day", "slug": "cider-pressing", "days_ago": 30,
    "content": "<p>Help bring in the first apples and take home a bottle of the new juice.</p>",
    "attributes": {"start_at": "{{date:+23}}T00:00:00Z", "all_day": true, "event_status": "rescheduled",
-     "previous_start_at": "{{date:+16}}T00:00:00Z", "ticket_url": "/events", "ticket_availability": "free"}}
+     "previous_start_at": "{{date:+16}}T00:00:00Z", "ticket_url": "/events", "ticket_availability": "free"}},
+  {"name": "Blending evening", "slug": "blending-evening", "days_ago": 30,
+   "content": "<p>Blend your own bottle with the maker.</p>",
+   "attributes": {"start_at": "{{date:+12}}T19:00:00Z", "event_status": "scheduled", "venue": ["{{entity:cellar-door}}"]}}
 ]
-| .shots += [{"name": "event", "path": "/harvest-supper"}, {"name": "event-allday", "path": "/cider-pressing"}]
+| .shots += [{"name": "event", "path": "/harvest-supper"}, {"name": "event-allday", "path": "/cider-pressing"}, {"name": "event-venue-ref", "path": "/blending-evening"}]
