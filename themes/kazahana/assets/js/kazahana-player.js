@@ -19,19 +19,26 @@
     if (!play || !rate || !rv || !seek || !cur || !len) return;
     a.removeAttribute('controls');
     bar.hidden = false;
+    var dragging = false;
+
+    function native() {
+      a.controls = true;
+      bar.hidden = true;
+    }
 
     function sync() {
       var p = !a.paused, name = play.querySelector('.kz-sr');
       if (name) name.textContent = p ? 'Pause' : 'Play';
       play.classList.toggle('is-playing', p);
       cur.textContent = clock(a.currentTime);
-      seek.value = Math.floor(a.currentTime);
+      if (!dragging) seek.value = Math.floor(a.currentTime);
       seek.setAttribute('aria-valuetext', clock(a.currentTime) + ' of ' + len.textContent);
     }
 
     a.addEventListener('loadedmetadata', function () {
       if (isFinite(a.duration) && a.duration > 0) {
         seek.max = Math.floor(a.duration);
+        seek.disabled = false;
         len.textContent = clock(a.duration);
         sync();
       }
@@ -40,7 +47,7 @@
     play.addEventListener('click', function () {
       if (a.paused) {
         var r = a.play();
-        if (r && r.catch) r.catch(function () {});
+        if (r && r.catch) r.catch(native);
       } else {
         a.pause();
       }
@@ -58,6 +65,9 @@
       a.playbackRate = RATES[i];
       rv.textContent = RATES[i] + '\u00d7';
     });
+    a.addEventListener('error', native);
+    ['pointerdown', 'keydown'].forEach(function (e) { seek.addEventListener(e, function () { dragging = true; }); });
+    ['pointerup', 'keyup', 'blur', 'change'].forEach(function (e) { seek.addEventListener(e, function () { dragging = false; }); });
     seek.addEventListener('input', function () { a.currentTime = Number(seek.value) || 0; });
     sync();
   }

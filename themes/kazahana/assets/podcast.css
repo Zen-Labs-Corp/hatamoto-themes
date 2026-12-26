@@ -22,6 +22,7 @@
 
 /* ---- guests ---- */
 .kz-guests { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 16px 0 0; padding: 0; list-style: none; }
+.kz-guests__item a { overflow-wrap: anywhere; }
 .kz-guests__item { display: inline-flex; align-items: center; gap: 8px; min-inline-size: 0; }
 .kz-guests__ava { display: inline-grid; place-items: center; flex: none; inline-size: 32px; block-size: 32px; border-radius: 50%; object-fit: cover; background: var(--kz-wash); color: var(--hm-text); font: 500 var(--kz-t13)/1 var(--kz-sans); }
 .kz-guests__role { color: var(--kz-ink-2); font: 400 var(--kz-t14)/1.3 var(--kz-sans); }
@@ -54,12 +55,13 @@
 .kz-listen__ok { display: block; margin-block-start: 8px; color: var(--kz-ink-2); font: 400 var(--kz-t14)/1.4 var(--kz-sans); overflow-wrap: anywhere; }
 
 /* ---- guest page and guest archive ---- */
-.kz-guest__hd { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 8px 24px; align-items: center; }
-.kz-guest__hd > :not(.kz-guest__photo) { grid-column: 2; }
+.kz-guest__hd:has(> .kz-guest__photo) { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 8px 24px; align-items: center; }
+.kz-guest__hd:has(> .kz-guest__photo) > :not(.kz-guest__photo) { grid-column: 2; }
 .kz-guest__photo { grid-row: 1 / span 3; inline-size: 96px; block-size: 96px; border-radius: 50%; object-fit: cover; background: var(--kz-wash); }
 .kz-guest__role { margin: 0; color: var(--kz-ink-2); }
 .kz-guest__links { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 0; padding: 0; list-style: none; }
-.kz-guest__links a { display: inline-flex; align-items: center; min-block-size: 44px; padding: 0 14px; border: 1px solid var(--kz-hair); border-radius: var(--hm-radius-md); text-decoration: none; font: 500 var(--kz-t14)/1 var(--kz-sans); }
+.kz-guest__links li { min-inline-size: 0; max-inline-size: 100%; }
+.kz-guest__links a { min-inline-size: 0; max-inline-size: 100%; overflow-wrap: anywhere; display: inline-flex; align-items: center; min-block-size: 44px; padding: 0 14px; border: 1px solid var(--kz-hair); border-radius: var(--hm-radius-md); text-decoration: none; font: 500 var(--kz-t14)/1 var(--kz-sans); }
 .kz-guest__eps { margin-block-start: 32px; }
 .kz-ggrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: var(--kz-gap); margin: 0; padding: 0; list-style: none; }
 .kz-gcard { min-inline-size: 0; }
