@@ -74,6 +74,7 @@ archives, search, 404) comes from the built-in theme, skinned by the stylesheets
 | --- | --- |
 | `single-table-booking-page` | the booking plugin's flow pages (reserve, details, confirmation, enquiry, gift cards): a title unless the first block is a hero, then the blocks; no date or author |
 | `single-product`, `archive-product` | a product page (photos, price with the currency symbol, facts, the cart plugin's buy box when installed, more from the shop) and the `/shop` page (category links, product grid, pager) |
+| `single-calendar-event` | an event of the event calendar: date and time, venue, description, the event's blocks and facts (price, tickets, lineup, attendance); no publish date |
 | `single-menu`, `single-experience`, `single-space` | entries with dated lines, experiences and private rooms: title, lede, picture, facts, lines, body, and the plugin's Book and Enquire buttons |
 
 `single-menu.html` keeps the content type's name because the file name is dictated by
@@ -121,7 +122,7 @@ and a valid date returns to the page that was asked for. The theme adds no field
 - **Club.** The members plugin's pricing, sign-in, welcome and account sections are styled
   (`itadakimasu-club.css`), including the price per three months, the delivery choice, the age
   statement and the perks code.
-- **Events.** The event-calendar and event-tickets widgets take the theme's colours and type (`itadakimasu-events.css`).
+- **Events.** The event-calendar and event-tickets widgets take the theme's colours and type (`itadakimasu-events.css`). Event pages use `single-calendar-event`. To sell tickets, open the event in the page builder and add the **Event details** and **Tickets** widgets (or add them once to a Single layout part); the theme shows them under the description in its own colours. A Ticket link set on the event shows as a Get tickets button.
 - **Pouring list.** Set Dated list style to `list` for a compact list on dated list pages and the
   booking plugin's menu board.
 - **Crumbs.** Entry pages link back to their parent page whatever its address is.

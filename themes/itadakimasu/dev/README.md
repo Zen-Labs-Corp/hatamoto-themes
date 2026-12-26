@@ -16,7 +16,8 @@ Development files, never packaged.
   runs in `scripts/check.sh`; run them by hand after touching a dispatch.
 - `winery-fixture.html`: the cart, members, event and reviews pieces, one `<template id>` each (the plugins' markup as their goldens and templates print it, text invented).
 - `check.sh`: the winery run `scripts/check.sh` starts after the restaurant run (below).
-- `age-gate.mjs`, `shoot-winery.mjs`, `shoot-tb.mjs`, `shoot-dark.mjs`, `business-hours.mjs`: the dev scripts below.
+- `winery-event.jq`: adds a calendar-event type and two invented events (`/harvest-supper`, `/cider-pressing`) to the winery seed.
+- `age-gate.mjs`, `event-page.mjs`, `shoot-winery.mjs`, `shoot-tb.mjs`, `shoot-dark.mjs`, `business-hours.mjs`: the dev scripts below.
 
 ## Dev seed
 
@@ -61,6 +62,7 @@ scripts/dev-site.sh restaurant themes/itadakimasu --serve
 | `node themes/itadakimasu/dev/shoot-dark.mjs <base> build/shots/itadakimasu-dark [seed]` | dark shots of every seed page at 1440 and 390; fails on a console error, a wrong status, a page that is not dark, or horizontal overflow at 390 |
 | `node themes/itadakimasu/dev/shoot-tb.mjs <base> build/shots/itadakimasu-tb` | puts each piece of `tb-fixture.html` into `main` of a seed page and shoots it light and dark at 1440 and 390; fails on a console error, overflow at 390, a missing focus outline, or an empty plugin section that takes room |
 | `bash themes/itadakimasu/dev/check.sh [shots dir]` | the whole winery run: `check-sections.sh`, a temporary winery seed with drinks settings, every seed page, dark shots, the fixtures and the age form; `scripts/check.sh` runs it |
+| `node themes/itadakimasu/dev/event-page.mjs <base> build/shots/itadakimasu-event` | asserts the date, time, venue, status and ticket link of the two events, then shoots the event page with the `event-card` and `tickets` fixtures in the slot of the event's blocks (light and dark, 1440 and 390); the fixture, not the live plugin, proves the Tickets widget fits the page |
 | `node themes/itadakimasu/dev/shoot-winery.mjs <base> build/shots/itadakimasu-winery` | the same as `shoot-tb.mjs` for `winery-fixture.html`, inside the `/shop` page |
 | `node themes/itadakimasu/dev/age-gate.mjs <base> <seed> <outdir>` | turns the age confirmation on through the admin form and, with JavaScript off, checks the labels, the inert page, the first Tab, a valid date returning to the deep link and the under-age message |
 | `node themes/itadakimasu/dev/business-hours.mjs <base> site-types/restaurant/seed.json` | sets a business profile through the API and checks that the footer and `/visit` print its hours and closures |
@@ -76,7 +78,7 @@ sections, copy their markup into the fixture and adjust
 theme on the winery site type with the drinks settings, as `dev/check.sh` does:
 
 ```sh
-jq '.theme_settings = {"itadakimasu": {"booking_url": "/tastings", "book_label": "Book a tasting", "lines_style": "list", "footer_note": "Please enjoy responsibly. 18+"}}' \
-  site-types/winery/seed.json > /tmp/winery.json
+jq -f themes/itadakimasu/dev/winery-event.jq site-types/winery/seed.json \
+  | jq '.theme_settings = {"itadakimasu": {"booking_url": "/tastings", "book_label": "Book a tasting", "lines_style": "list", "footer_note": "Please enjoy responsibly. 18+"}}' > /tmp/winery.json
 DEV_SITE_SEED=/tmp/winery.json scripts/dev-site.sh winery themes/itadakimasu --serve
 ```

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.1
+
+- Event pages of the event calendar now use the theme's own page: the event's date and time (not the day it was published), the venue, the description, then the event's blocks (where the Event details and Tickets widgets go) and a short list of facts: price, tickets, lineup, online or in person. Cancelled, postponed and rescheduled events say so in words, and the Get tickets link is left out when an event is cancelled, postponed or sold out.
+
 ## 0.3.0
 
 - For wineries, breweries and distilleries (the `winery` site type): the age confirmation form is styled, there are a shop page and product pages with a currency symbol setting, and the cart, club (members), events and tickets pieces take the theme's look.
