@@ -65,7 +65,7 @@ for (const shot of seed.shots) {
   const script = (h.match(/script-src[^;]*/) || [''])[0];
   check('csp', script && !script.includes("'unsafe-inline'"), `script-src missing or unsafe-inline: ${h}`);
   const html = await resp.text();
-  check('csp', !/<script(?![^>]*\ssrc=)/i.test(html), 'inline <script>');
+  check('csp', !/<script(?![^>]*(?:\ssrc=|type="(?:speculationrules|application\/ld\+json)"))/i.test(html), 'inline executable <script>');
   check('csp', !/\son[a-z]+=/i.test(html), 'on*= attribute');
   await ctx.close();
 }
@@ -96,7 +96,7 @@ for (const shot of seed.shots) {
   await page.locator('[data-kz-skip="-15"]').focus();
   await page.keyboard.press('Enter');
   const t2 = await page.evaluate(() => document.querySelector('audio').currentTime);
-  check(where, t2 === 0, '-15 did not return to 0 (' + t2 + ')');
+  check(where, Math.abs(t2 - Math.max(0, t1 - 15)) < 0.5, `-15 from ${t1} gave ${t2}`);
   await page.locator('[data-kz-rate]').focus();
   const rates = [];
   for (let i = 0; i < 3; i++) {
@@ -137,6 +137,7 @@ for (const shot of seed.shots) {
   const tr = await page.locator('#transcript').count();
   const gate = await page.locator('.kz-gate, .hm-section--members_gate').count();
   if (audio) fail(where, 'gated path not proven on dev site (audio present: EntryAccess not set without the members plugin)');
+  if (!(await page.locator('main').count())) fail(where, 'no main landmark');
   check(where, tr === 0, 'transcript present');
   console.log(`info bonus: audio=${audio} transcript=${tr} gate=${gate}`);
   await ctx.close();
