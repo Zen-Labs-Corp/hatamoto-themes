@@ -155,8 +155,21 @@
   .yg-body .hm-quotes-cal-booked a { color: Canvas; }
 }
 
-/* price grid */
-.yg-body .hm-quotes-pricegrid { overflow-x: auto; }
+/* price grid: the plugin's section is the scroll box (overflow-x:auto inline).
+   Scrolling shadows: the two "local" covers move with the content and hide the "scroll" shadows at each end,
+   so a shadow shows only on the side that has more to see. Works without JavaScript. */
+.yg-body .hm-quotes-pricegrid {
+  overflow-x: auto;
+  scrollbar-width: thin; scrollbar-color: var(--yg-muted) transparent;
+  background:
+    linear-gradient(to right, var(--hm-bg) 30%, transparent) left center / 2.5rem 100% no-repeat local,
+    linear-gradient(to left, var(--hm-bg) 30%, transparent) right center / 2.5rem 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%, color-mix(in srgb, var(--hm-text) 28%, transparent), transparent) left center / .9rem 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%, color-mix(in srgb, var(--hm-text) 28%, transparent), transparent) right center / .9rem 100% no-repeat scroll;
+}
+.yg-body .hm-quotes-pricegrid:focus-visible { outline: 2px solid var(--hm-text); outline-offset: 4px; }
+.yg-body .hm-quotes-pricegrid tbody th small { display: block; margin-top: .2rem; font: 400 .78rem/1.3 var(--hm-font); color: var(--yg-muted); overflow-wrap: normal; word-break: normal; hyphens: none; }
+.yg-body .yg-scroll-hint { max-inline-size: 60rem; margin: 0 auto .5rem; font: 600 .72rem/1.3 var(--hm-font); letter-spacing: .08em; text-transform: uppercase; color: var(--yg-muted); }
 .yg-body .hm-quotes-pricegrid h2 { margin: 2rem 0 .75rem; font-size: var(--yg-s3); }
 .yg-body .hm-quotes-pricegrid h2:first-of-type { margin-top: 0; }
 .yg-body .hm-quotes-pricegrid table { inline-size: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
@@ -164,6 +177,11 @@
 .yg-body .hm-quotes-pricegrid :is(thead th, tbody th) { text-align: start; }
 .yg-body .hm-quotes-pricegrid thead th { font: 600 .72rem/1.3 var(--hm-font); letter-spacing: .12em; text-transform: uppercase; color: var(--yg-muted); }
 .yg-body .hm-quotes-pricegrid tbody th { font-weight: 600; }
+@media (max-width: 30rem) {
+  .yg-body .hm-quotes-pricegrid :is(th, td) { padding: .5rem .45rem; font-size: .9rem; }
+  .yg-body .hm-quotes-pricegrid thead th { font-size: .64rem; letter-spacing: .04em; }
+}
+@media (forced-colors: active) { .yg-body .hm-quotes-pricegrid { background: none; } }
 
 /* proposal */
 .yg-body .hm-quotes-quote h2 { margin: 0 0 .5rem; font-size: var(--yg-s2); }
