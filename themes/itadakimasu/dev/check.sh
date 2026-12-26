@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # dev/check.sh [SHOTS_DIR] - itadakimasu's own checks, run by scripts/check.sh after the restaurant run:
 #   1. dev/check-sections.sh; no theme `section-*` define and no plugin_* name in layouts/partials
-#   2. the winery site type with drinks settings: every seed page (shoot.mjs), then dark shots, the plugin fixtures and the age form with JavaScript off
+#   2. the winery site type with drinks settings: every seed page (shoot.mjs) plus two events from dev/winery-event.jq, then dark shots, the plugin fixtures and the age form with JavaScript off
 set -euo pipefail
 root=$(git rev-parse --show-toplevel); cd "$root"
 t=themes/itadakimasu out=${1:-build/shots/itadakimasu-dev}
@@ -14,8 +14,7 @@ export HATAMOTO_BIN=${HATAMOTO_BIN:-$(scripts/hatamoto-bin.sh)}
 w=$(mktemp -d); pid=""
 stop() { [ -n "$pid" ] && kill "$pid" 2>/dev/null; wait 2>/dev/null || true; rm -rf "$w"; }
 trap stop EXIT
-jq '.theme_settings = {"itadakimasu": {"booking_url": "/tastings", "book_label": "Book a tasting", "lines_style": "list", "footer_note": "Please enjoy responsibly. 18+"}}' \
-  site-types/winery/seed.json >"$w/winery.json"
+jq -f $t/dev/winery-event.jq site-types/winery/seed.json | jq '.theme_settings = {"itadakimasu": {"booking_url": "/tastings", "book_label": "Book a tasting", "lines_style": "list", "footer_note": "Please enjoy responsibly. 18+"}}' >"$w/winery.json"
 DEV_SITE_SEED=$w/winery.json scripts/dev-site.sh winery $t --shots "$out/winery" --serve >"$w/log" 2>&1 & pid=$!
 # dev-site prints the base URL once shoot.mjs has passed
 base=$(timeout 600 tail -n +1 -f "$w/log" --pid=$pid 2>/dev/null | grep -m1 -o 'dev-site: http://127\.0\.0\.1:[0-9]*' | cut -d' ' -f2) || true
