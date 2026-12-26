@@ -16,6 +16,6 @@
 </main>
 {{template "footer" .}}
 {{template "contact-float" .}}
-{{template "scripts" .}}
+{{template "scripts" .}}{{$pg := false}}{{range .Blocks}}{{if eq .Type "quotes_price_grid"}}{{$pg = true}}{{end}}{{end}}{{if $pg}}<script src="/theme/assets/js/yuugen-scroll.js" defer></script>{{end}}
 {{template "plugin-body" .}}</body>
 </html>
