@@ -1,0 +1,9 @@
+{{define "page-body"}}{{$h := ""}}{{if and (eq (printf "%v" .Settings.page_title_h1) "true") (ne .Kind "home") (or (eq .Kind "page") (eq .SchemaSlug "page")) .Blocks}}{{$own := false}}{{range .Blocks}}{{if eq .Type "hero"}}{{$own = true}}{{end}}{{if and (eq .Type "contact_form") (not .Comment)}}{{if eq (printf "%v" .Content.heading_level) "1"}}{{$own = true}}{{end}}{{end}}{{end}}{{if not $own}}{{$b := index .Blocks 0}}{{$h = "name"}}{{if and (not $b.Comment) (eq $b.Type "content")}}{{if and $b.Content.headline (ne (printf "%v" $b.Content.layout) "essay")}}{{$h = "first"}}{{end}}{{end}}{{end}}{{end}}
+{{- if eq $h "first"}}{{$b := index .Blocks 0}}<section {{hmsec $b}} class="hm-section hm-section--content"><div class="hm-container hm-content">
+  <h1 class="hm-content__headline" {{hmf "headline"}}>{{$b.Content.headline}}</h1>
+  <div class="hm-content__body hm-prose" {{hmf "body"}} data-hm-kind="richtext">{{$b.Content.body}}</div>
+</div></section>
+{{range $i, $s := .Blocks}}{{if $i}}{{template "section" $s}}
+{{end}}{{end}}{{else}}{{if eq $h "name"}}<div class="hm-container yg-pagehead"><h1 class="yg-pagehead__title">{{.Page.Name}}</h1></div>
+{{end}}{{range .Blocks}}{{template "section" .}}
+{{end}}{{if and .Body (not .Blocks)}}<div class="hm-container hm-page-body"><div class="hm-prose hm-entry">{{.Body}}</div></div>{{end}}{{end}}{{end}}

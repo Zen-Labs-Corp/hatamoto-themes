@@ -79,6 +79,7 @@ when the site has no rooms or offers, so it is safe to leave on any page.
 | `show_booking_bar` | `true`, `false` | `true` | the booking bar on the home, room and offer pages |
 | `show_credit` | `true`, `false` | `true` | the “Powered by Hatamoto CMS” link to hatamoto.dev after the copyright in the footer |
 | `licence_line` | text | empty | one line under the copyright in the footer, for example a licence number |
+| `page_title_h1` | `true`, `false` | `false` | pages without a hero: the first text block's headline (or the page name) becomes the page's one `<h1>` |
 
 Colours, fonts and corners follow **Theme > Colours and fonts**.
 

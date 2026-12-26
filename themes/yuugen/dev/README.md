@@ -97,7 +97,10 @@ DEV_SITE_SEED=/tmp/yg-venue.json scripts/dev-site.sh venue themes/yuugen --shots
 
 Add `--serve` instead of `--shots` for a live site. The filter puts `date_check_bar` in the home hero, then
 `space_grid`, `package_cards`, `story_cards` and `video_tour`, `capacity_table` on `/spaces`, `supplier_list` on
-`/suppliers`, adds a video link to one space and four extra shots.
+`/suppliers`, adds a video link to one space and extra shots. It also turns the `page_title_h1` setting on (a site opts in
+through `theme_settings`) and adds two kit-shaped pages: `/yg-kit-prices` (starts with a `content` block, so its
+headline becomes the `<h1>`) and `/yg-kit-faq` (starts with `faq`, so the page name is printed as a compact
+`<h1>` band). Every shot must show exactly one `<h1>`.
 
 Entry fields the venue templates read:
 
@@ -114,3 +117,20 @@ and checks the state cues, forced colours, focus and overflow (site running as a
 ```sh
 node themes/yuugen/dev/shoot-dates.mjs http://127.0.0.1:<port> /tmp/yg-dates
 ```
+
+The `pricegrid` fixture is the usual one-plus-four column grid (it must fit 390 px); `pricegrid-wide` has six day
+groups so the box must overflow at 390 px and exercises the scroll hint, the focusable region and the edge shadow.
+
+To prove a theme change leaves other site types alone, save the normalised HTML of every shot path before (a
+checkout of the base branch in `<base-dir>`, run with its own scripts) and after, then diff. Only the CSS bundle
+name is normalised away:
+
+```sh
+# before: (cd <base-dir> && DEV_SITE_SEED=<seed> scripts/dev-site.sh <type> themes/yuugen --serve)
+node themes/yuugen/dev/html-snap.mjs http://127.0.0.1:<port> <seed> /tmp/snap/<type>-before
+# after: the same command in this checkout
+node themes/yuugen/dev/html-snap.mjs http://127.0.0.1:<port> <seed> /tmp/snap/<type>-after
+diff -r /tmp/snap/<type>-before /tmp/snap/<type>-after
+```
+
+`shot-diff.mjs` is the pixel version (`--shots` directories before and after).

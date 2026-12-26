@@ -13,7 +13,7 @@ const BASE = (process.argv[2] || 'http://127.0.0.1:8080').replace(/\/$/, '');
 const OUT = process.argv[3] || 'build/shots/yuugen-dates';
 mkdirSync(OUT, { recursive: true });
 const fixture = readFileSync(new URL('./dates-fixture.html', import.meta.url), 'utf8');
-const fixtureIds = ['datecheck', 'datecheck-results', 'calendar', 'pricegrid', 'quote-held', 'quote-secured'];
+const fixtureIds = ['datecheck', 'datecheck-results', 'calendar', 'pricegrid', 'pricegrid-wide', 'quote-held', 'quote-secured'];
 const pages = { home: '/', spaces: '/spaces', barn: '/spaces/threshing-barn', orchard: '/spaces/the-orchard', package: '/packages/summer-feast', story: '/stories/ellie-and-sam', suppliers: '/suppliers' };
 const ids = [...fixtureIds, ...Object.keys(pages)];
 const modes = ['light', 'dark', 'nojs', 'forced'];
@@ -72,6 +72,25 @@ for (const mode of modes) {
           if (k === 'booked' && c.bg === cells.free.bg) problems.push(`${where}: booked background equals free`);
           if (k === 'closed' && !c.line.includes('line-through')) problems.push(`${where}: closed day is not struck through`);
         }
+      }
+      if (id.startsWith('pricegrid') && w === 390) {
+        const r = await page.evaluate(() => {
+          const box = document.querySelector('.hm-quotes-pricegrid');
+          const over = box.scrollWidth > box.clientWidth + 1;
+          const split = [...box.querySelectorAll('tbody th small')].some((s) => {
+            const t = s.firstChild; if (!t) return false;
+            return [...t.textContent.matchAll(/\d{4}-\d{2}-\d{2}/g)].some((m) => { const rg = document.createRange(); rg.setStart(t, m.index); rg.setEnd(t, m.index + 10); return rg.getClientRects().length > 1; });
+          });
+          const sat = [...box.querySelectorAll('thead th')].find((th) => /^sat/i.test(th.textContent.trim()));
+          const satIn = sat && sat.getBoundingClientRect().right <= box.getBoundingClientRect().right + 1;
+          const hint = box.previousElementSibling;
+          return { over, split, satIn, tab: box.getAttribute('tabindex'), role: box.getAttribute('role'), label: box.getAttribute('aria-label') || '', hint: !!(hint && hint.classList.contains('yg-scroll-hint') && !hint.hidden), bg: getComputedStyle(box).backgroundImage };
+        });
+        if (r.split) problems.push(`${where}: a season date is split across lines`);
+        if (!r.over && !r.satIn) problems.push(`${where}: Saturday column clipped without scrolling`);
+        if (r.over && mode !== 'nojs' && (r.tab !== '0' || r.role !== 'region' || !r.label)) problems.push(`${where}: overflowing price box not focusable/labelled`);
+        if (r.over && mode !== 'nojs' && !r.hint) problems.push(`${where}: no scroll hint`);
+        if (r.over && mode !== 'forced' && !/gradient/.test(r.bg)) problems.push(`${where}: no scroll cue`);
       }
       if (id === 'home' && mode === 'nojs') {
         for (const sel of ['input[name=date]', 'input[name=units]']) {

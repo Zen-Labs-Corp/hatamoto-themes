@@ -10,4 +10,8 @@
 | (.pages[] | select(.slug == "spaces") | .sections) += [{"id":"yg-ct","type":"capacity_table","content":{"heading":"Capacities"}}]
 | (.pages[] | select(.slug == "suppliers") | .sections) += [{"id":"yg-sl","type":"supplier_list","content":{"heading":"Suppliers our couples used"}}]
 | .entries.space |= map(if .slug == "threshing-barn" then .attributes.video_url = "https://video.example/threshing-barn" else . end)
-| .shots += [{"name":"suppliers","path":"/suppliers"},{"name":"stories","path":"/stories"},{"name":"space-the-orchard","path":"/spaces/the-orchard"},{"name":"package-summer-feast","path":"/packages/summer-feast"}]
+| .theme_settings.yuugen.page_title_h1 = true
+| .pages += [
+    {"slug":"yg-kit-prices","name":"Prices","sections":[{"id":"ykp","type":"content","content":{"headline":"Prices","body":"<p>Hire is priced by season and day.</p>"}},{"id":"ykc","type":"cta","content":{"headline":"Ready to talk numbers?","buttonText":"Enquire","buttonUrl":"/enquire"}}]},
+    {"slug":"yg-kit-faq","name":"FAQ","sections":[{"id":"ykf","type":"faq","content":{"heading":"Questions","variant":"accordion","faqs":[{"question":"Can we have the venue to ourselves?","answer":"<p>Yes, with exclusive use.</p>"}]}}]}]
+| .shots += [{"name":"suppliers","path":"/suppliers"},{"name":"stories","path":"/stories"},{"name":"space-the-orchard","path":"/spaces/the-orchard"},{"name":"package-summer-feast","path":"/packages/summer-feast"},{"name":"thank-you","path":"/thank-you"},{"name":"kit-prices","path":"/yg-kit-prices"},{"name":"kit-faq","path":"/yg-kit-faq"}]
