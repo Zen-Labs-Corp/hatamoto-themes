@@ -1,7 +1,7 @@
 {{/* One resource: type and year, title, summary, the body (the gate shows at the cut for a reader who may not open it) and the file row. The file row is printed only when the page is public or the body carries core's granted-reader wrapper, so a gated resource without a cut never shows it. */}}
 {{define "content"}}{{with .Entity}}{{$e := .}}{{$a := $.Attrs}}{{$b := docBody $.Body}}
 {{$l := ""}}{{$x := $a.access}}{{$t := printf "%T" $x}}{{if eq $t "map[string]interface {}"}}{{$l = "?"}}{{with $x.level}}{{$l = printf "%v" .}}{{end}}{{else if eq $t "string"}}{{$l = or $x "?"}}{{else if ne $t "<nil>"}}{{$l = "?"}}{{end}}
-{{$gated := and $l (ne $l "public")}}{{$open := or (not $gated) (contains (printf "%v" $.Body) "hm-gated")}}
+{{$gated := and $l (ne $l "public")}}{{$open := or (not $gated) (contains (printf "%v" $.Body) `<div class="hm-gated">`)}}
 <article class="kz-article kz-res"><div class="kz-wrap"><header class="kz-post-hd kz-col">
 <p class="kz-eyebrow">{{with $a.resource_type}}<b>{{.}}</b>{{end}}{{if and $a.resource_type $a.year}}<span class="kz-sep"></span>{{end}}{{with $a.year}}{{.}}{{end}}{{template "kz-access" dict "A" $a}}</p>
 <h1>{{$e.Title}}</h1>{{with default $e.Excerpt $a.summary}}<p class="kz-dek">{{.}}</p>{{end}}</header>

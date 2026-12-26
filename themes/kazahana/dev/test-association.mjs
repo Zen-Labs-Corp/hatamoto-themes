@@ -23,7 +23,7 @@ for (const n of ['css-pricing-plain', 'css-account-plain', 'css-post', 'css-none
 // layouts cannot run without core: guard their source (files that land later are checked once present)
 const src = (f) => readFileSync(join(THEME, f), 'utf8');
 const has = (f) => existsSync(join(THEME, f));
-if (has('layouts/single-resource.html')) ok(src('layouts/single-resource.html').includes('contains (printf "%v" $.Body) hm-gated"'), 'single-resource: the file row is shown only to a reader who got the gated body');
+if (has('layouts/single-resource.html')) ok(src('layouts/single-resource.html').includes('contains (printf "%v" $.Body) `<div class="hm-gated">`'), 'single-resource: the file row is shown only to a reader who got the gated body');
 if (has('layouts/archive-resource.html')) ok(src('layouts/archive-resource.html').includes('{{define "content"}}'), 'archive-resource: defines content');
 if (has('layouts/single-resource.html')) {
   const r = src('layouts/single-resource.html');
