@@ -4,7 +4,7 @@
 <div class="om-mk__text"><p class="om-cap">{{t $ "maker"}}{{with $a.nationality}} · {{.}}{{end}}{{with $a.life_dates}} · {{.}}{{end}}</p>
 <h1 class="om-mk__title">{{$title}}</h1>
 {{with $a.bio}}<div class="hm-prose om-mk__bio">{{sanitisedHTML .}}</div>{{end}}</div>
-<div class="om-mk__side">{{with $a.portrait}}{{with imgsrc .}}<img class="om-mk__img" src="{{.}}" alt="" loading="eager" decoding="async" width="600" height="750">{{end}}{{end}}
+<div class="om-mk__side">{{with $a.portrait}}{{with imgsrc .}}<img class="om-mk__img" src="{{.}}" alt="{{$title}}" loading="eager" decoding="async" width="600" height="750">{{end}}{{end}}
 {{if or $a.life_dates $objs.Total}}<dl class="om-spec">{{with $a.life_dates}}<div><dt>{{t $ "born_died"}}</dt><dd>{{.}}</dd></div>{{end}}{{if $objs.Total}}<div><dt>{{t $ "in_the_collection"}}</dt><dd>{{$objs.Total}}</dd></div>{{end}}</dl>{{end}}</div>
 </div>
 {{template "page-body" .}}

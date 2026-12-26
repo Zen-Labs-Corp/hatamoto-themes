@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.3.1
+
+- The focused Skip to content link is readable again (its text colour matched its background).
+- Day and time buttons in the booking widget use the control border colour (3:1 or better).
+- Dark mode: muted text in first-party widgets (booking widget, event calendar) now follows the theme's muted colour and passes 4.5:1.
+- Plain pages: the title sits below the header and lines up with the page text.
+- A content note is a boxed note with an accent bar, with "Show images" inside it.
+- Visit page: ticket prices (from the admission entry), opening hours and a Book tickets button when the **Book tickets bar link** setting is set.
+- Exhibition pages show Book a time for ticketed shows when the setting is empty, linking to the header button (or /tickets).
+- Exhibition hero and maker portrait images carry alt text. Escape closes the mobile menu.
+
 ## 0.3.0
 
 - Layouts for small museums, galleries and heritage sites: exhibitions (a page, and a list sorted into Now, Coming soon, Always on and Past), the collection (browse, search, and an object page with a record table, label, story and provenance), makers, appeals, the tickets page and the shop with product pages.
