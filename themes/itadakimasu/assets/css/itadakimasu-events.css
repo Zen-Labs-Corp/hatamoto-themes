@@ -1,4 +1,4 @@
-/* Itadakimasu: the event-calendar and event-tickets widgets (.hm-<plugin>_<widget>). The theme's tokens go into the widgets' own variables, then a few two-class looks win
+/* Itadakimasu: the event page (layouts/single-calendar-event.html) and the event-calendar and event-tickets widgets (.hm-<plugin>_<widget>). The theme's tokens go into the widgets' own variables, then a few two-class looks win
    over the widgets' one-class rules (the widget CSS loads after this sheet). The plugins' markup is
    never redefined; a pressed tab, a badge or a chip is always marked by weight or an edge as well as colour. */
 .ita-body :is([class*="hm-event-calendar_"], [class*="hm-event-tickets_"]) {
@@ -34,3 +34,14 @@
 .ita-body .hm-event-tickets_tickets button:hover { filter: brightness(1.08); }
 .ita-body .hm-event-tickets_tickets .field :is(input, textarea, select) { background: var(--hm-bg); color: var(--hm-text); }
 .ita-body .hm-event-tickets_tickets .note { color: var(--hm-muted); font-style: italic; }
+
+/* event page (layouts/single-calendar-event.html) */
+.ita-event__status { display: inline-block; margin: 0 0 16px; padding: 2px 10px; border: 1px solid var(--hm-text); border-radius: var(--hm-radius-sm); background: var(--ita-tint); font: 600 14px/1.5 var(--hm-font); letter-spacing: .09em; text-transform: uppercase; color: var(--hm-text); }
+.ita-event__when { margin: 20px 0 0; font: 400 26px/1.25 var(--hm-font-heading); color: var(--hm-text); }
+.ita-event__when time { font-variant-numeric: lining-nums; }
+.ita-event__where { margin: 8px 0 0; font-size: 19px; color: var(--hm-muted); }
+.ita-event__desc { max-width: 62ch; margin: 40px 0 0; font-size: 19px; }
+.ita-event__body { margin-top: 40px; }
+.ita-event__body > .hm-container { padding-inline: 0; }
+.ita-event__facts dd { overflow-wrap: anywhere; }
+@media (max-width: 760px) { .ita-event__when { font-size: 22px; } .ita-event__desc { margin-top: 28px; } }
