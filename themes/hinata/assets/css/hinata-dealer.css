@@ -187,10 +187,15 @@
 [data-hin-cars] .hin-body .lst-pay.lst-pay, [data-hin-cars] .hin-body .lst-pay.lst-pay :is(h2, h3, h4, p, dl, dt, dd, th, td, li, strong, b, em, span, small, label, legend, a, output, button, input, select, div) { font-size: 16px; font-weight: 600; line-height: 1.4; }
 [data-hin-cars] .lst-pay :is(h2, h3, h4, p, dl, dd) { margin: 0; }
 [data-hin-cars] .lst-pay .lst-pay-title { margin-bottom: 12px; letter-spacing: .04em; text-transform: uppercase; }
-[data-hin-cars] .lst-pay .lst-pay-example { border-top: 2px solid var(--hin-ink); font-variant-numeric: tabular-nums; }
-[data-hin-cars] .lst-pay .lst-pay-example > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--hin-rule); }
-[data-hin-cars] .lst-pay .lst-pay-example dd { text-align: end; overflow-wrap: anywhere; }
-[data-hin-cars] .lst-pay .lst-pay-statement { margin-top: 14px; color: var(--hin-ink-2); }
+[data-hin-cars] .lst-pay .lst-pay-form { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: end; margin-bottom: 16px; }
+[data-hin-cars] .lst-pay .lst-pay-field { display: grid; gap: 6px; flex: 1 1 140px; }
+[data-hin-cars] .lst-pay .lst-pay-field :is(input, select) { box-sizing: border-box; width: 100%; min-height: 44px; padding: 10px 12px; border: 1px solid var(--hin-rule-2); border-radius: var(--hin-radius); background: var(--hin-paper); color: var(--hin-ink); font-family: var(--hin-font); }
+[data-hin-cars] .lst-pay .lst-pay-go { flex: 0 0 auto; min-height: 44px; padding: 0 24px; border: 1px solid var(--hin-accent); border-radius: var(--hin-radius); background: var(--hin-accent); color: var(--hin-on-accent); font-family: var(--hin-font); cursor: pointer; }
+[data-hin-cars] .lst-pay p.lst-credit-item:not(.lst-credit-statement) { margin-bottom: 16px; padding: 12px 14px; background: var(--hin-paper); }
+[data-hin-cars] .lst-pay .lst-credit-list { border-top: 2px solid var(--hin-ink); font-variant-numeric: tabular-nums; }
+[data-hin-cars] .lst-pay .lst-credit-list > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--hin-rule); }
+[data-hin-cars] .lst-pay .lst-credit-list dd { text-align: end; overflow-wrap: anywhere; }
+[data-hin-cars] .lst-pay .lst-credit-statement { margin-top: 14px; color: var(--hin-ink-2); }
 [data-hin-cars] .lst-pay :focus-visible { outline: 2px solid var(--hin-ink); outline-offset: 2px; }
 [data-hin-cars] .hm-section--payment_estimate { padding-block: 24px; }
 
