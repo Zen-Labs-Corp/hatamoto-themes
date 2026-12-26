@@ -14,7 +14,7 @@
 <div class="ita-entry__intro">
 {{if eq $st "cancelled"}}<p class="ita-event__status">Cancelled</p>
 {{else if eq $st "postponed"}}<p class="ita-event__status">Postponed</p>
-{{else if eq $st "rescheduled"}}<p class="ita-event__status">Rescheduled{{with $a.previous_start_at}} from {{formatDate (printf "%v" .) "Monday 2 January"}}{{end}}{{end}}</p>
+{{else if eq $st "rescheduled"}}<p class="ita-event__status">Rescheduled{{with $a.previous_start_at}}{{$prev := ""}}{{if $tz}}{{$prev = formatDate (printf "%v" .) "Monday 2 January 2006" $tz}}{{else}}{{$prev = formatDate (printf "%v" .) "Monday 2 January 2006"}}{{end}}{{with $prev}} from {{.}}{{end}}{{end}}</p>
 {{end}}<h1>{{$title}}</h1>
 {{if $day}}<p class="ita-event__when"><time datetime="{{$iso}}">{{$day}}</time>{{if $a.all_day}}{{if and $d2 (ne $d2 $day)}} to {{$d2}}{{else}}, all day{{end}}{{else}}, {{$t1}}{{if $t2}} to {{if and $d2 (ne $d2 $day)}}{{$d2}}, {{end}}{{$t2}}{{end}}{{end}}</p>
 {{end}}{{if or $vn $va $vc}}<p class="ita-event__where">{{with $vn}}{{.}}{{end}}{{with $va}}{{if $vn}}, {{end}}{{.}}{{end}}{{with $vc}}{{if or $vn $va}}, {{end}}{{.}}{{end}}</p>

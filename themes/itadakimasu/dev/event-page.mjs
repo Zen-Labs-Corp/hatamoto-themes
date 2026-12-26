@@ -51,7 +51,7 @@ await facts('/harvest-supper', (d, check) => {
 await facts('/cider-pressing', (d, check) => {
   check(d.h1.length === 1, `expected one h1, got ${d.h1.length}`);
   check(d.when.join().includes('all day'), `date line without "all day": ${d.when}`);
-  check(d.status.join().startsWith('Rescheduled from'), `status: ${d.status}`);
+  check(d.status.join() === `Rescheduled from ${long(16)}`, `status: ${d.status}, want "Rescheduled from ${long(16)}"`);
   check(d.when.join() === `${long(23)}, all day`, `all-day date line: ${d.when}, want "${long(23)}, all day"`);
   check(d.tickets.join() === '/events', `Get tickets link: ${d.tickets}`);
   check(d.facts.includes('Free'), `facts: ${d.facts}`);
