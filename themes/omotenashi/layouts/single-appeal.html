@@ -1,0 +1,23 @@
+{{define "content"}}{{$e := .Entity}}{{$a := .Attrs}}{{$img := ""}}{{with $a.hero}}{{$img = .}}{{else}}{{with $e}}{{with .Image}}{{$img = .}}{{end}}{{end}}{{end}}
+<article class="om-wrap om-entry">
+<header class="om-phead">{{with $a.goal_ends_on}}{{with formatDate . "2 January 2006"}}<p class="om-cap">{{t $ "until" .}}</p>{{end}}{{end}}<h1 class="om-phead__title">{{if $e}}{{$e.Title}}{{else}}{{.Page.Name}}{{end}}</h1>{{with $a.summary}}<p class="om-phead__lede">{{.}}</p>{{end}}</header>
+<div class="om-entry__grid">
+<div class="om-entry__main">
+{{with $img}}{{with imgsrc .}}<figure class="om-entry__fig"><img class="om-entry__img om-entry__img--tall" src="{{.}}" alt="" loading="eager" decoding="async" width="900" height="600"></figure>{{end}}{{end}}
+{{template "page-body" .}}
+{{template "om-receipt" (dict "Heading" (t . "gift_examples") "Items" $a.gift_examples "Strings" .Strings)}}
+<div class="om-share">{{template "plugin/share_buttons/links" .}}</div>
+</div>
+<div class="om-entry__side">
+<section class="om-appeal" aria-labelledby="om-appeal-h"><h2 id="om-appeal-h" class="om-vh">{{if $e}}{{$e.Title}}{{end}}</h2>
+{{template "plugin/donations/progress" (dict "entry" .EntityID)}}
+{{if $a.goal_amount}}<p class="om-appeal__lag">{{t . "totals_lag"}}</p>{{end}}
+{{template "plugin/donations/donate_button" (dict "entry" .EntityID "label" (t . "give_to_this_appeal"))}}</section>
+</div>
+</div>
+{{with .Comments}}<section id="hm-comments" class="om-comments">
+<h2>{{t $ "comments_title"}}</h2>
+{{template "comments/form" $}}
+{{template "comments/list" $}}
+</section>{{end}}
+</article>{{end}}

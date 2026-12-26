@@ -1,0 +1,6 @@
+{{define "content"}}<section class="om-wrap om-museum om-listing">
+{{template "om-page-head" (dict "Title" .Page.Name "Lede" .Page.Description)}}
+{{if .Items}}<ul class="om-rows om-mk__rows">{{range .Items}}<li><h2 class="om-mk__rowt"><a href="{{.URL}}">{{.Title}}</a></h2>{{with .Attrs.life_dates}}<p class="om-cap">{{.}}</p>{{end}}</li>
+{{end}}</ul>
+{{else}}<p class="hm-empty">{{t . "nothing_here_yet"}}</p>{{end}}{{template "pagination" .}}
+</section>{{end}}

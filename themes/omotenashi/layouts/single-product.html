@@ -1,0 +1,16 @@
+{{/* A product print: the whole picture on a neutral mat (never cropped), gallery thumbs link to the full-size files, the cart plugin's buy box in .om-prod__buy when the cart is installed. */}}
+{{define "content"}}{{$e := .Entity}}{{$a := .Attrs}}{{$title := .Page.Name}}{{with $e}}{{$title = .Title}}{{end}}{{$cat := ""}}{{with $e}}{{range .Categories}}{{if not $cat}}{{$cat = .}}{{end}}{{end}}{{end}}
+{{$feat := ""}}{{with $e}}{{with .Image}}{{$feat = .}}{{end}}{{end}}{{$gal := list}}{{if eq (printf "%T" $a.gallery) "[]interface {}"}}{{$gal = $a.gallery}}{{end}}{{if not $feat}}{{range $gal}}{{if not $feat}}{{$feat = .}}{{end}}{{end}}{{end}}{{$n := 0}}{{range $gal}}{{if ne . $feat}}{{$n = add $n 1}}{{end}}{{end}}
+<article class="om-wrap om-museum om-prod">
+<div class="om-prod__grid">
+<div class="om-prod__media">{{with $feat}}{{with imgsrc .}}<figure class="om-label__mat om-prod__mat"><a href="{{.}}"><img class="om-label__img" src="{{.}}" alt="{{$title}}" fetchpriority="high"></a></figure>{{end}}{{end}}
+{{if $n}}<ul class="om-prod__thumbs">{{$i := 1}}{{range $gal}}{{if ne . $feat}}{{with imgsrc .}}{{$i = add $i 1}}<li><a href="{{.}}"><img src="{{.}}" alt="{{$title}} ({{$i}})" loading="lazy"></a></li>{{end}}{{end}}{{end}}</ul>{{end}}</div>
+<div class="om-prod__text">{{with $cat}}<p class="om-cap">{{.Name}}</p>{{end}}<h1 class="om-prod__title">{{$title}}</h1>
+{{with $a.price}}<p class="om-prod__price">{{t $ "currency_format" (trimSuffix (printf "%.2f" .) ".00")}}</p>{{end}}
+{{with $a.summary}}<p class="om-prod__summary">{{.}}</p>{{end}}
+{{$buy := false}}{{range .Blocks}}{{if eq .Type "cart_buy"}}{{$buy = true}}{{end}}{{end}}{{if $buy}}<div class="om-prod__buy">{{range .Blocks}}{{if eq .Type "cart_buy"}}{{template "section" .}}{{end}}{{end}}</div>{{end}}
+</div></div>
+{{if .Body}}<div class="hm-prose om-prod__prose">{{.Body}}</div>{{else}}{{with $a.details}}<div class="hm-prose om-prod__prose">{{sanitisedHTML .}}</div>{{end}}{{end}}
+{{range .Blocks}}{{if ne .Type "cart_buy"}}{{template "section" .}}
+{{end}}{{end}}
+</article>{{end}}

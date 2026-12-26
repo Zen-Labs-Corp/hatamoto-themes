@@ -1,0 +1,18 @@
+{{define "content"}}{{$e := .Entity}}{{$a := .Attrs}}{{$title := .Page.Name}}{{with $e}}{{$title = .Title}}{{end}}{{$img := ""}}{{with $a.hero}}{{$img = .}}{{else}}{{with $e}}{{with .Image}}{{$img = .}}{{end}}{{end}}{{end}}
+<article class="om-wrap om-museum om-ex">
+<header class="om-ex__head"><p class="om-cap">{{template "exhibition-dates" (dict "A" $a "V" .)}}{{with $a.where}} · {{.}}{{end}}</p>
+<h1 class="om-ex__title">{{$title}}</h1>{{with $a.summary}}<p class="om-ex__lede">{{.}}</p>{{else}}{{with .Page.Description}}<p class="om-ex__lede">{{.}}</p>{{end}}{{end}}</header>
+{{if or $a.where $a.price_note $a.access_notes $a.curators}}<dl class="om-spec om-ex__spec">{{with $a.where}}<div><dt>{{t $ "where"}}</dt><dd>{{.}}</dd></div>{{end}}{{with $a.price_note}}<div><dt>{{t $ "price"}}</dt><dd>{{.}}</dd></div>{{end}}{{with $a.access_notes}}<div><dt>{{t $ "access"}}</dt><dd>{{.}}</dd></div>{{end}}{{with $a.curators}}<div><dt>{{t $ "curators"}}</dt><dd>{{.}}</dd></div>{{end}}</dl>{{end}}
+{{if $a.ticketed}}{{with $.Settings.book_url}}<p class="om-ex__book"><a class="om-btn om-btn--accent" href="{{localeURL $ .}}">{{t $ "book_a_time"}}</a></p>{{end}}{{end}}
+{{with $img}}{{with imgsrc .}}<figure class="om-ex__fig"><img src="{{.}}" alt="" loading="eager" decoding="async" width="1600" height="686">{{with $a.credit}}<figcaption>{{.}}</figcaption>{{end}}</figure>{{end}}{{end}}
+<div class="om-ex__body">{{template "page-body" .}}</div>
+{{with $a.objects}}{{$objs := refs .}}{{if $objs}}<section aria-labelledby="om-ex-objs"><header class="om-sh"><h2 id="om-ex-objs">{{t $ "in_the_show"}}</h2></header>
+<div class="om-labels">{{range $i, $o := $objs}}{{if lt $i 8}}{{template "om-label" (dict "Item" $o "H" 3 "V" $)}}
+{{end}}{{end}}</div>
+{{if gt (len $objs) 8}}<p><a href="{{localeURL $ "/collection"}}">{{t $ "see_all"}}</a></p>{{end}}</section>{{end}}{{end}}
+{{with .Comments}}<section id="hm-comments" class="om-comments">
+<h2>{{t $ "comments_title"}}</h2>
+{{template "comments/form" $}}
+{{template "comments/list" $}}
+</section>{{end}}
+</article>{{end}}

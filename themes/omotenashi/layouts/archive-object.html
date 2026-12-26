@@ -1,0 +1,11 @@
+{{define "content"}}{{$disp := eq (queryParam . "display") "on_display"}}{{$items := .Items}}{{$r := dict}}
+{{if $disp}}{{$r = query (dict "schema" "object" "attr" "display" "eq" "on_display" "page" (pageNum .) "limit" 24)}}{{$items = $r.Items}}{{end}}
+<section class="om-wrap om-museum om-coll">
+{{template "om-page-head" (dict "Title" .Page.Name "Lede" .Page.Description)}}
+<form class="om-coll__search" role="search" action="{{localeURL . "/search"}}" method="get"><input type="hidden" name="type" value="object"><label class="om-vh" for="om-coll-q">{{t . "search_collection"}}</label><input id="om-coll-q" type="search" name="q" autocomplete="off"><button class="om-btn" type="submit">{{t . "search"}}</button></form>
+<nav class="om-coll__chips" aria-label="{{t . "browse_by"}}"><a class="om-chip" href="{{localeURL . "/collection"}}"{{if not $disp}} aria-current="page"{{end}}>{{t . "all"}}</a>
+{{$n := 0}}{{range attrValues "object" "display" 5}}{{if eq .Value "on_display"}}{{$n = .Count}}{{end}}{{end}}{{if $n}}<a class="om-chip" href="?display=on_display"{{if $disp}} aria-current="page"{{end}}>{{t . "on_display_now"}} <small>{{$n}}</small></a>{{end}}</nav>
+{{if $items}}<div class="om-labels">{{range $items}}{{template "om-label" (dict "Item" . "H" 2 "V" $)}}
+{{end}}</div>{{else}}<p class="hm-empty">{{t . "nothing_here_yet"}}</p>{{end}}
+{{if $disp}}{{if gt $r.Pages 1}}<nav class="hm-pagination" aria-label="{{t . "pager_label"}}"><ul>{{if gt $r.Page 1}}<li><a rel="prev" href="?display=on_display&amp;page={{sub $r.Page 1}}">{{t . "pager_previous"}}</a></li>{{end}}{{if lt $r.Page $r.Pages}}<li><a rel="next" href="?display=on_display&amp;page={{add $r.Page 1}}">{{t . "pager_next"}}</a></li>{{end}}</ul></nav>{{end}}{{else}}{{template "pagination" .}}{{end}}
+</section>{{end}}

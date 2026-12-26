@@ -1,0 +1,14 @@
+{{/* object-record, the record of a collection object as a spec list. dot: dict "A" .Attrs "V" root view (for t) "Title" string. Every row prints only when its field is set. */}}
+{{define "object-record"}}{{$v := .V}}{{with .A}}{{$mk := ""}}{{with .maker}}{{$mk = ref .}}{{end}}{{$disp := printf "%v" .display}}{{$rights := printf "%v" .rights}}<dl class="om-spec om-obj__spec">
+{{with $mk}}<div><dt>{{t $v "maker"}}</dt><dd><a href="{{.URL}}">{{.Title}}</a></dd></div>
+{{else}}{{with .maker_text}}<div><dt>{{t $v "maker"}}</dt><dd>{{.}}</dd></div>
+{{end}}{{end}}{{with .date_made}}<div><dt>{{t $v "date"}}</dt><dd>{{.}}</dd></div>
+{{end}}{{with .medium}}<div><dt>{{t $v "medium"}}</dt><dd>{{.}}</dd></div>
+{{end}}{{with .dimensions}}<div><dt>{{t $v "size"}}</dt><dd>{{.}}</dd></div>
+{{end}}{{with .object_number}}<div><dt>{{t $v "number"}}</dt><dd>{{.}}</dd></div>
+{{end}}{{with .place_made}}<div><dt>{{t $v "place_made"}}</dt><dd>{{.}}</dd></div>
+{{end}}{{if or (eq $disp "on_display") (eq $disp "in_store") (eq $disp "on_loan")}}<div><dt>{{t $v "where"}}</dt><dd>{{t $v (printf "display_%s" $disp)}}{{with .location}}, {{.}}{{end}}</dd></div>
+{{end}}{{with .credit_line}}<div><dt>{{t $v "credit"}}</dt><dd>{{.}}</dd></div>
+{{end}}{{with .acquired}}<div><dt>{{t $v "acquired"}}</dt><dd>{{.}}</dd></div>
+{{end}}{{if or (eq $rights "public_domain") (eq $rights "cc0") (eq $rights "cc_by") (eq $rights "cc_by_nc") (eq $rights "in_copyright") (eq $rights "unknown") (eq $rights "no_images")}}<div><dt>{{t $v "rights"}}</dt><dd>{{t $v (printf "rights_%s" $rights)}}</dd></div>
+{{end}}</dl>{{end}}{{end}}

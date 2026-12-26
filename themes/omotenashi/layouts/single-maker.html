@@ -1,0 +1,14 @@
+{{define "content"}}{{$e := .Entity}}{{$a := .Attrs}}{{$title := .Page.Name}}{{with $e}}{{$title = .Title}}{{end}}{{$objs := dict}}{{with .EntityID}}{{$objs = query (dict "schema" "object" "ref" "maker" "ref_to" . "limit" 24 "order" "attr:year")}}{{end}}
+<article class="om-wrap om-museum om-mk">
+<div class="om-mk__grid">
+<div class="om-mk__text"><p class="om-cap">{{t $ "maker"}}{{with $a.nationality}} · {{.}}{{end}}{{with $a.life_dates}} · {{.}}{{end}}</p>
+<h1 class="om-mk__title">{{$title}}</h1>
+{{with $a.bio}}<div class="hm-prose om-mk__bio">{{sanitisedHTML .}}</div>{{end}}</div>
+<div class="om-mk__side">{{with $a.portrait}}{{with imgsrc .}}<img class="om-mk__img" src="{{.}}" alt="" loading="eager" decoding="async" width="600" height="750">{{end}}{{end}}
+{{if or $a.life_dates $objs.Total}}<dl class="om-spec">{{with $a.life_dates}}<div><dt>{{t $ "born_died"}}</dt><dd>{{.}}</dd></div>{{end}}{{if $objs.Total}}<div><dt>{{t $ "in_the_collection"}}</dt><dd>{{$objs.Total}}</dd></div>{{end}}</dl>{{end}}</div>
+</div>
+{{template "page-body" .}}
+{{if $objs.Items}}<section aria-labelledby="om-mk-objs"><header class="om-sh"><h2 id="om-mk-objs">{{t $ "in_the_collection"}}</h2></header>
+<div class="om-labels">{{range $objs.Items}}{{template "om-label" (dict "Item" . "H" 3 "V" $)}}
+{{end}}</div></section>{{end}}
+</article>{{end}}

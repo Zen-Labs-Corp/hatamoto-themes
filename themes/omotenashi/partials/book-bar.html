@@ -1,0 +1,10 @@
+{{/* Sticky Book tickets bar on phones (<=860px). Only when the book_url setting is set; never on that page, its children, or an admission entry. */}}
+{{define "book-bar"}}{{with trim (printf "%v" (default "" .Settings.book_url))}}{{$u := .}}{{if and (ne $.Path $u) (not (hasPrefix $.Path (printf "%s/" $u))) (ne $.SchemaSlug "admission") (not $.Access)}}<div class="om-bookbar">{{with $.Business}}{{with .Hours}}<p class="om-bookbar__t">{{.}}</p>{{end}}{{end}}<a class="om-btn om-btn--accent om-bookbar__go" href="{{localeURL $ $u}}">{{t $ "book_tickets"}}</a></div>
+{{end}}{{end}}{{end}}
+
+{{/* om-hours, the opening hours box of the footer. Only when the book_url setting is set and the business has hours. dot: the layout root. */}}
+{{define "om-hours"}}{{if trim (printf "%v" (default "" .Settings.book_url))}}{{with .Business}}{{if or .OpeningHours .Hours}}<div class="om-hours"><p class="om-hours__h">{{t $ "opening_hours"}}</p>
+{{if .OpeningHours}}<dl class="om-hours__list">{{range .OpeningHours}}<div><dt>{{range $i, $d := .Days}}{{if $i}}, {{end}}{{$d}}{{end}}</dt><dd>{{.Opens}} to {{.Closes}}</dd></div>
+{{end}}</dl>{{end}}{{with .SpecialHours}}<p class="om-hours__h">{{t $ "special_hours"}}</p><ul class="om-hours__special">{{range .}}<li>{{formatDate .From "2 January 2006"}}{{if and .To (ne .To .From)}} to {{formatDate .To "2 January 2006"}}{{end}}: {{if .Closed}}{{t $ "closed"}}{{else}}{{.Opens}} to {{.Closes}}{{end}}</li>
+{{end}}</ul>{{end}}{{with .Hours}}<p class="om-hours__note">{{.}}</p>{{end}}</div>
+{{end}}{{end}}{{end}}{{end}}
