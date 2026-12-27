@@ -22,3 +22,8 @@
 .km-space__photos:has(.km-frame:only-child) .km-frame { max-inline-size: 40rem; }
 .km-entity--space .km-chips, .km-entity--space .km-cap { margin-block-start: 0; }
 .km-entity--space .km-wrap > h2.km-cap { padding-block-start: var(--km-s2); }
+.km-loc-card { padding-block: var(--km-section); }
+.km-loc-card__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: var(--km-s3); align-items: start; }
+.km-loc-card__title { margin: 0 0 8px; font-size: var(--km-fs-lede); }
+.km-loc-card .km-frame { margin: 0; }
+@media (max-width: 900px) { .km-loc-card__grid { grid-template-columns: minmax(0, 1fr); } }
