@@ -6,7 +6,7 @@
 // Fails on a console or page error, a wrong status, horizontal overflow at 390, a page without exactly one h1,
 // the phone book bar missing on home / space / location or showing elsewhere (or covering the last content),
 // a state class (.is-full, .is-shut, ...) without words, an injected section whose first control draws no focus ring,
-// a date strip that is not 7 columns at 1440 and 1 at 390, a room row that is not a grid at 1440, a hidden equipment chip, an empty equipment or photo block, a location facts list outside a container, the preset
+// a date strip that is not 7 columns at 1440 and 1 at 390, a room row that is not a grid at 1440, a hidden equipment chip, a .cb-notice styled outside the day pass, an empty equipment or photo block, a location facts list outside a container, the preset
 // not reaching the page, a text pair under 4.5:1 or a focus ring under 3:1, also on a ticked day cell (light mode),
 // or, in dark mode with the studio preset, a ticked day cell, the Book this room link or a hovered slot that blends
 // into the page (under 3:1) or has text under 4.5:1.
@@ -157,6 +157,10 @@ for (const mode of ['light', 'dark', 'dark-studio']) {
           return s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) >= 2;
         });
         if (ring === false) problems.push(`${where}: no focus ring`);
+      }
+      if (id === 'home') { // the studio booking sheet prints .cb-notice too: only the day pass styles it
+        const band = await page.evaluate(() => { const p = document.createElement('p'); p.className = 'cb-notice'; document.querySelector('main').append(p); const c = getComputedStyle(p).backgroundColor; p.remove(); return c; });
+        if (!/rgba\(.*, 0\)|transparent/.test(band)) problems.push(`${where}: .cb-notice outside the day pass has a background (${band})`);
       }
       if (id === 'day-pass') {
         const cols = await page.evaluate(() => getComputedStyle(document.querySelector('.cb-days ul')).gridTemplateColumns.split(' ').length);
