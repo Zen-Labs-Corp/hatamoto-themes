@@ -17,6 +17,11 @@
 .km-entity--team .km-team__sponsor .km-sponsor { display: inline-flex; align-items: center; min-block-size: 44px; margin: 0; padding: var(--km-s1) var(--km-s2); border: var(--km-rule-w) solid var(--km-rule); color: var(--hm-text); font-weight: 700; text-decoration: none; }
 .km-entity--team .km-team__sponsor .km-sponsor img { display: block; block-size: auto; max-block-size: 64px; inline-size: auto; max-inline-size: 100%; }
 .km-entity--team .km-team__sponsor a.km-sponsor:hover { background: var(--km-surface); }
+@media (max-width: 600px) {
+  .km-entity--team .km-spec { grid-template-columns: minmax(0, 1fr); }
+  .km-entity--team .km-spec > div + div { padding-inline-start: 0; border-inline-start: 0; border-block-start: 1px solid var(--km-line); }
+  .km-entity--team .km-spec dd { font-size: var(--km-fs-md); overflow-wrap: anywhere; }
+}
 @media (max-width: 900px) {
   .km-entity--team .km-cbody:has(.km-team__fx .fx) { grid-template-columns: minmax(0, 1fr); }
 }
