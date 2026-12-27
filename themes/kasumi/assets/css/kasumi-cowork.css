@@ -8,6 +8,8 @@
 .km-space__photos .km-frame:first-child:not(:last-child) { grid-column: 1 / -1; }
 .km-chips { margin-block-start: 8px; }
 .km-chips li { font-size: .75rem; }
+/* kasumi-cards.css hides every tag past the second on phones; an equipment list needs all of them */
+.km-entity--space .km-chips li:nth-child(n+3) { display: revert; }
 .km-space__book, .km-space__loc, .km-loc__spaces { padding-block: var(--km-s2); }
 .km-space__loch { margin: 0 0 8px; font-size: var(--km-fs-md); }
 .km-hours { margin: 0; padding: 0; list-style: none; font-size: var(--km-fs-md); font-weight: 500; }

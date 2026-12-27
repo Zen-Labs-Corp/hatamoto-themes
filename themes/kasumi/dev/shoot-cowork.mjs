@@ -6,7 +6,7 @@
 // Fails on a console or page error, a wrong status, horizontal overflow at 390, a page without exactly one h1,
 // the phone book bar missing on home / space / location or showing elsewhere (or covering the last content),
 // a state class (.is-full, .is-shut, ...) without words, an injected section whose first control draws no focus ring,
-// a date strip that is not 7 columns at 1440 and 1 at 390, a room row that is not a grid at 1440, the preset
+// a date strip that is not 7 columns at 1440 and 1 at 390, a room row that is not a grid at 1440, a hidden equipment chip, the preset
 // not reaching the page, a text pair under 4.5:1 or a focus ring under 3:1 (light mode).
 import { createRequire } from 'node:module';
 import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
@@ -111,6 +111,8 @@ for (const mode of ['light', 'dark']) {
       }
       const states = await page.evaluate(() => [...document.querySelectorAll('.cb :is(.is-full, .is-shut, .is-booked, .is-past, .is-free, .is-picked)')].filter((e) => !e.textContent.trim()).length);
       if (states) problems.push(`${where}: ${states} state element(s) without words`);
+      const chips = await page.evaluate(() => [...document.querySelectorAll('.km-chips li')].filter((e) => getComputedStyle(e).display === 'none').length);
+      if (chips) problems.push(`${where}: ${chips} equipment chip(s) hidden`);
       if (tid) {
         await page.keyboard.press('Tab'); // so focus() below draws the :focus-visible ring
         const ring = await page.evaluate(() => {
