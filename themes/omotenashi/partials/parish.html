@@ -11,7 +11,7 @@
 {{define "om-sermon-row"}}{{$v := .V}}{{$sr := .Series}}{{$cur := .Current}}{{with .Item}}<li class="om-row"{{if $cur}} aria-current="page"{{end}}>
 <p class="om-row__when">{{with .Attrs.preached_on}}<time datetime="{{formatDate . "2006-01-02"}}">{{formatDate . "2 Jan"}}</time>{{end}}{{with .Attrs.scripture}} · {{.}}{{end}}</p>
 <div class="om-row__main"><h3>{{if .URL}}<a href="{{.URL}}">{{.Title}}</a>{{else}}{{.Title}}{{end}}</h3>
-<p class="om-row__sub">{{with .Attrs.speaker}}{{.}}{{end}}{{with $sr}}{{with index . (printf "%v" $.Item.Attrs.series)}} · {{.}}{{end}}{{end}}</p></div>
+<p class="om-row__sub">{{with .Attrs.speaker}}{{.}}{{end}}{{$sid := printf "%v" .Attrs.series}}{{if $sid}}{{range $sr}}{{if eq .ID $sid}} · {{.Title}}{{end}}{{end}}{{end}}</p></div>
 <p class="om-row__side">{{if .URL}}{{template "om-dur" (dict "S" .Attrs.duration "V" $v)}}{{else}}{{t $v "coming"}}{{end}}</p>
 </li>{{end}}{{end}}
 
