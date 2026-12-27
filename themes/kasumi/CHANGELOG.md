@@ -3,11 +3,11 @@
 ## 0.3.0
 
 - Club pages: team page (section and level, training, coach contact, fixtures and results from the Fixtures plugin, team sponsor) and teams grouped Senior, Junior, Masters, Social, Other; venue page with address, map link, parking, surfaces and access notes, and a venues list.
-- Home: `results_strip` section (last played matches with W, D or L); styles for the Fixtures plugin's next match, fixtures, results and league table (readable on phones: P W D L GD Pts, W/D/L as letters) and for the sponsor logo strip.
+- Home: `results_strip` section (last played matches with W, D or L); styles for the Fixtures plugin's next match, fixtures, results and league table (readable on phones: P W D L GD Pts, W/D/L as letters) and for the sponsor logo strip (ruled cells, full-colour logos; this applies to any site that adds a logo strip).
 - Members join, account and household sections in kasumi's look.
 - Team pages print one `SportsTeam` JSON-LD node.
 - Post pages: the featured image no longer overflows a 390 px screen by 4 px.
-- New settings: `sport_name` (for team JSON-LD) and `status_bar` (paints the Popups announcement bar in the club colour; off by default). Studio pages are unchanged.
+- New settings: `sport_name` (for team JSON-LD) and `status_bar` (paints the Popups announcement bar in the club colour; off by default). Studio pages are unchanged, except that a logo strip block now gets the ruled cells.
 
 ## 0.2.1
 

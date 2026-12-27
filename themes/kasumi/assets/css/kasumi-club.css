@@ -2,7 +2,9 @@
    strip, the sponsor strip and the announcement bar of the Popups plugin.
    Every selector starts from a class or attribute that only club pages print
    (km-entity--team, km-entity--venue, km-team*, km-venue*, km-result*,
-   hm-section--logo_strip, [data-km-bar]), so a studio site renders as before.
+   [data-km-bar]), so a studio site renders as before. The exception is the sponsor
+   strip below: logo_strip is a core section with no club-only marker on the page, so
+   a studio site that adds one gets the ruled cells too (studio seed pages print none).
    One exception, a phone fix: a post's featured image bled 1.5rem past the page padding
    (20px here), 4px wider than a 390px screen; studio seed pages print no post image.
    Tokens only; square corners and 1.5px rules like the rest of the theme. */
