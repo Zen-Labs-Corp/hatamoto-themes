@@ -109,6 +109,32 @@ template change.
 The dev server reads the theme at start: after a CSS or template change, stop it
 and start it again before shooting.
 
+## Club
+
+`dev/site-type` stays `studio` and `dev/seed.json` is the studio seed, so a club run names the
+club seed explicitly (otherwise the theme's own seed wins):
+
+```sh
+DEV_SITE_SEED=site-types/club/seed.json scripts/dev-site.sh club themes/kasumi --serve
+node themes/kasumi/dev/shoot-club.mjs <base> site-types/club/seed.json <outdir>
+```
+
+`shoot-club.mjs` shoots the team and venue pages and their archives, and injects the Fixtures
+plugin markup (`fixtures-fixture.html`: next match, fixtures, results, standings, team aside)
+and the Members markup (`members-fixture.html`: pricing, account with household, welcome,
+sign in, sign up) into seed pages, light and dark at 1440 and 390. It fails on console errors,
+horizontal overflow, an outcome cell without W, D or L, standings at 390 without the W, D, L
+columns, a wrong h1 count, a team page without exactly one `SportsTeam` node of its own, and a
+missing focus ring. The fixture files are hand-rendered copies of the plugins' markup with
+invented content: re-copy them when a plugin changes its sections.
+
+Studio regression (the studio pages must not change): serve the studio seed from a checkout of
+the tag `kasumi/v0.2.1` and from this branch, run
+`node themes/kasumi/dev/html-snap.mjs <base> themes/kasumi/dev/seed.json <outdir>` against each,
+and `diff -r` the two folders (only the CSS bundle hash is normalised away). Then
+`node themes/kasumi/dev/check-club-scope.mjs <base> themes/kasumi/dev/seed.json` on the studio
+site: no selector of the club stylesheets may match a studio page.
+
 ## Colour settings (primary, secondary, crest, paper, ink)
 
 `shoot-settings.mjs` logs in as the owner, saves each case through the theme settings form
