@@ -31,7 +31,8 @@
 .km-entity--venue .km-venue__addr { margin: 0; white-space: pre-line; overflow-wrap: anywhere; font-size: var(--km-fs-md); }
 .km-entity--venue .km-phead__grid .km-actions { grid-column: 1 / -1; }
 .km-entity--venue .km-venue__facts { overflow-wrap: anywhere; }
-.km-entity--venue .km-venue__facts dd { white-space: pre-line; }
+.km-entity--venue .km-venue__facts dd { white-space: pre-line; font-size: var(--km-fs-md); font-weight: 500; line-height: 1.4; }
+@media (max-width: 600px) { .km-entity--venue .km-venue__facts { grid-template-columns: minmax(0, 1fr); } }
 
 /* ---- results strip (home) ---- */
 .km-results { padding-block: var(--km-section); }
