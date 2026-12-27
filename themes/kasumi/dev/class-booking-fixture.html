@@ -1,0 +1,188 @@
+<!-- Dev only, never packaged. The markup of the class-booking plugin's cowork sections (day_picker,
+     room_availability, room_booking, class_pricing, class_account), every class and element kept, content invented
+     (Larchwood Workrooms). Each template is wrapped the way the engine wraps a page block. shoot-cowork.mjs swaps one
+     template into a seed page. These are copies of the plugin's sections at its current main. The .cb-allowance cards
+     follow the cowork contract's CSS hooks until the plugin ships them: re-copy when the plugin changes. -->
+<template id="day-pass">
+<section class="hm-section hm-section--day_picker"><section class="cb cb-daypass" aria-label="Desk days">
+<h2>Day pass</h2>
+<p>Hot desk area <small>Mon-Fri 08:00-19:00</small></p>
+<p>EUR 25 a day, or 10 days for EUR 210.</p>
+<p class="cb-notice">Day passes are for visitors and members without a desk plan.</p>
+<form class="cb-days" method="post" action="/p/class-booking/days/hold">
+<input type="hidden" name="ft" value="x">
+<input type="hidden" name="csrf" value="x">
+<fieldset><legend>Pick your days</legend>
+<ul><li><label class="cb-dayx is-past"><input type="checkbox" name="dates" value="2030-06-10" disabled> Mon 10 <span>Past</span></label></li>
+<li><label class="cb-dayx is-past"><input type="checkbox" name="dates" value="2030-06-11" disabled> Tue 11 <span>Past</span></label></li>
+<li><label class="cb-dayx is-free"><input type="checkbox" name="dates" value="2030-06-12"> Wed 12 <span>6 left</span></label></li>
+<li><label class="cb-dayx is-picked is-free"><input type="checkbox" name="dates" value="2030-06-13" checked> Thu 13 <span>2 left</span></label></li>
+<li><label class="cb-dayx is-free"><input type="checkbox" name="dates" value="2030-06-14"> Fri 14 <span>11 left</span></label></li>
+<li><label class="cb-dayx is-shut"><input type="checkbox" name="dates" value="2030-06-15" disabled> Sat 15 <span>Shut</span></label></li>
+<li><label class="cb-dayx is-shut"><input type="checkbox" name="dates" value="2030-06-16" disabled> Sun 16 <span>Shut</span></label></li>
+<li><label class="cb-dayx is-free"><input type="checkbox" name="dates" value="2030-06-17"> Mon 17 <span>9 left</span></label></li>
+<li><label class="cb-dayx is-full"><input type="checkbox" name="dates" value="2030-06-18" disabled> Tue 18 <span>Full</span></label> <a href="/day-pass?waitlist=2030-06-18">Tell me if a desk frees up</a></li>
+<li><label class="cb-dayx is-picked is-free"><input type="checkbox" name="dates" value="2030-06-19" checked> Wed 19 <span>4 left</span></label></li>
+<li><label class="cb-dayx is-free"><input type="checkbox" name="dates" value="2030-06-20"> Thu 20 <span>12 left</span></label></li>
+<li><label class="cb-dayx is-free"><input type="checkbox" name="dates" value="2030-06-21"> Fri 21 <span>1 left</span></label></li>
+<li><label class="cb-dayx is-shut"><input type="checkbox" name="dates" value="2030-06-22" disabled> Sat 22 <span>Shut</span></label></li>
+<li><label class="cb-dayx is-shut"><input type="checkbox" name="dates" value="2030-06-23" disabled> Sun 23 <span>Shut</span></label></li>
+</ul>
+</fieldset>
+<p class="cb-summary">2 days: EUR 50 in total.</p>
+<p>Free cancellation until 09:00 on the day.</p>
+<label>Email <input type="email" name="email" placeholder="you@example.com" autocomplete="email"></label>
+<button type="submit" name="action" value="update">Update total</button>
+<button type="submit" name="action" value="hold">Continue</button>
+</form>
+</section></section>
+</template>
+
+<template id="day-pass-empty">
+<section class="hm-section hm-section--day_picker"><section class="cb cb-daypass" aria-label="Desk days">
+<p>No day passes are on sale right now.</p>
+</section></section>
+</template>
+
+<template id="rooms">
+<section class="hm-section hm-section--room_availability"><section class="cb cb-rooms" aria-label="Rooms">
+<form class="cb-rooms-form" method="get" action="">
+<label>Day <input type="date" name="day" value="2030-06-12" min="2030-06-10"></label>
+<label>Length <select name="length"><option value="1" selected>1 hour</option><option value="2">2 hours</option><option value="4">Half day (4 hours)</option></select></label>
+<button type="submit">Show times</button>
+</form>
+<p class="cb-roomsday"><a href="/meeting-rooms?day=2030-06-11">Earlier day</a> <strong>Wednesday 12 June</strong> <a href="/meeting-rooms?day=2030-06-13">Later day</a></p>
+<ul class="cb-roomlist"><li class="cb-room-row">
+<h3><a href="/meeting-rooms?room=boardroom">Boardroom</a></h3>
+<p>Seats 10 · 28 m² · from EUR 25 an hour</p>
+<p>Free to cancel until 24 hours before.</p>
+<p class="cb-slots"><span class="cb-slot is-past">08:00 <span>Past</span></span>
+<span class="cb-slot is-past">09:00 <span>Past</span></span>
+<span class="cb-slot is-booked">10:00 <span>Booked</span></span>
+<span class="cb-slot is-booked">11:00 <span>Booked</span></span>
+<a class="cb-slot is-free" href="/meeting-rooms/hold?room=boardroom&amp;start=12:00">12:00 <span>Free</span></a>
+<a class="cb-slot is-free" href="/meeting-rooms/hold?room=boardroom&amp;start=13:00">13:00 <span>Free</span></a>
+<a class="cb-slot is-free" href="/meeting-rooms/hold?room=boardroom&amp;start=14:00">14:00 <span>Free</span></a>
+<span class="cb-slot is-booked">15:00 <span>Booked</span></span>
+<a class="cb-slot is-free" href="/meeting-rooms/hold?room=boardroom&amp;start=16:00">16:00 <span>Free</span></a>
+<span class="cb-slot is-shut">17:00 <span>Shut</span></span>
+</p>
+</li>
+<li class="cb-room-row">
+<h3><a href="/meeting-rooms?room=canal-room">Canal Room</a></h3>
+<p>Seats 6 · 16 m² · from EUR 18 an hour</p>
+<p>Free to cancel until 24 hours before.</p>
+<p class="cb-slots"><span class="cb-slot is-past">08:00 <span>Past</span></span>
+<span class="cb-slot is-past">09:00 <span>Past</span></span>
+<a class="cb-slot is-free" href="/meeting-rooms/hold?room=canal-room&amp;start=10:00">10:00 <span>Free</span></a>
+<a class="cb-slot is-free" href="/meeting-rooms/hold?room=canal-room&amp;start=11:00">11:00 <span>Free</span></a>
+<span class="cb-slot is-booked">12:00 <span>Booked</span></span>
+<a class="cb-slot is-free" href="/meeting-rooms/hold?room=canal-room&amp;start=13:00">13:00 <span>Free</span></a>
+<a class="cb-slot is-free" href="/meeting-rooms/hold?room=canal-room&amp;start=14:00">14:00 <span>Free</span></a>
+<a class="cb-slot is-free" href="/meeting-rooms/hold?room=canal-room&amp;start=15:00">15:00 <span>Free</span></a>
+<a class="cb-slot is-free" href="/meeting-rooms/hold?room=canal-room&amp;start=16:00">16:00 <span>Free</span></a>
+<a class="cb-slot is-free" href="/meeting-rooms/hold?room=canal-room&amp;start=17:00">17:00 <span>Free</span></a>
+</p>
+</li>
+<li class="cb-room-row">
+<h3><a href="/meeting-rooms?room=workshop-room">Workshop Room</a></h3>
+<p>Seats 20 · 45 m² · from EUR 40 an hour</p>
+<p>Free to cancel until 24 hours before.</p>
+<p class="cb-slots"><span class="cb-slot is-past">08:00 <span>Past</span></span>
+<span class="cb-slot is-past">09:00 <span>Past</span></span>
+<a class="cb-slot is-free" href="/meeting-rooms/hold?room=workshop-room&amp;start=10:00">10:00 <span>Free</span></a>
+<span class="cb-slot is-booked">11:00 <span>Booked</span></span>
+<span class="cb-slot is-booked">12:00 <span>Booked</span></span>
+<span class="cb-slot is-booked">13:00 <span>Booked</span></span>
+<a class="cb-slot is-free" href="/meeting-rooms/hold?room=workshop-room&amp;start=14:00">14:00 <span>Free</span></a>
+<a class="cb-slot is-free" href="/meeting-rooms/hold?room=workshop-room&amp;start=15:00">15:00 <span>Free</span></a>
+<span class="cb-slot is-shut">16:00 <span>Shut</span></span>
+<span class="cb-slot is-shut">17:00 <span>Shut</span></span>
+</p>
+</li>
+</ul>
+</section></section>
+</template>
+
+<template id="rooms-one">
+<section class="hm-section hm-section--room_availability"><section class="cb cb-rooms" aria-label="Rooms">
+<form class="cb-rooms-form" method="get" action="">
+<input type="hidden" name="room" value="boardroom">
+<label>Day <input type="date" name="day" value="2030-06-12" min="2030-06-10"></label>
+<label>Length <select name="length"><option value="1" selected>1 hour</option><option value="2">2 hours</option><option value="4">Half day (4 hours)</option></select></label>
+<button type="submit">Show times</button>
+</form>
+<p class="cb-roomsday"><a href="/meeting-rooms?day=2030-06-11">Earlier day</a> <strong>Wednesday 12 June</strong> <a href="/meeting-rooms?day=2030-06-13">Later day</a></p>
+<ul class="cb-roomlist"><li class="cb-room-row">
+<h3><a href="/meeting-rooms?room=boardroom">Boardroom</a></h3>
+<p>Seats 10 · 28 m² · from EUR 25 an hour</p>
+<p>Free to cancel until 24 hours before.</p>
+<p class="cb-slots"><span class="cb-slot is-past">08:00 <span>Past</span></span>
+<span class="cb-slot is-past">09:00 <span>Past</span></span>
+<span class="cb-slot is-booked">10:00 <span>Booked</span></span>
+<span class="cb-slot is-booked">11:00 <span>Booked</span></span>
+<a class="cb-slot is-free" href="/meeting-rooms/hold?room=boardroom&amp;start=12:00">12:00 <span>Free</span></a>
+<a class="cb-slot is-free" href="/meeting-rooms/hold?room=boardroom&amp;start=13:00">13:00 <span>Free</span></a>
+<a class="cb-slot is-free" href="/meeting-rooms/hold?room=boardroom&amp;start=14:00">14:00 <span>Free</span></a>
+<span class="cb-slot is-booked">15:00 <span>Booked</span></span>
+<a class="cb-slot is-free" href="/meeting-rooms/hold?room=boardroom&amp;start=16:00">16:00 <span>Free</span></a>
+<span class="cb-slot is-shut">17:00 <span>Shut</span></span>
+</p>
+</li>
+</ul>
+</section></section>
+</template>
+
+<template id="room-booking">
+<p class="cb cb-room-book">from EUR 25 an hour <a href="/meeting-rooms?room=boardroom">Book this room</a></p>
+</template>
+
+<!-- The member discount and included lines are pending in the plugin (no class names yet): they are plain list lines in the product. -->
+<template id="pricing">
+<section class="hm-section hm-section--class_pricing"><section class="cb cb-pricing" aria-label="Pricing">
+<ul class="cb-products"><li class="cb-product"><article>
+<h3>Flex</h3>
+<p><strong class="cb-price">EUR 120</strong> <span class="cb-terms">a month</span></p>
+<p class="cb-renewal">Renews on the 1st. Cancel any time.</p>
+<ul><li>5 day passes a month</li><li>2 meeting-room hours</li><li>Member discount: 10% on extra hours</li></ul>
+<p><a href="/signin">Sign in to buy</a></p>
+</article></li><li class="cb-product"><article>
+<h3>Hot desk</h3>
+<p><strong class="cb-price">EUR 220</strong> <span class="cb-terms">a month</span></p>
+<p class="cb-renewal">Renews on the 1st. Cancel any time.</p>
+<ul><li>Any free desk, 24/7</li><li>6 meeting-room hours</li><li>Member discount: 20% on extra hours</li></ul>
+<p><a href="/signin">Sign in to buy</a></p>
+</article></li><li class="cb-product"><article>
+<h3>Dedicated desk</h3>
+<p><strong class="cb-price">EUR 340</strong> <span class="cb-terms">a month</span></p>
+<p class="cb-renewal">Renews on the 1st. Cancel any time.</p>
+<ul><li>Your own desk and a locker</li><li>10 meeting-room hours</li><li>Member discount: 25% on extra hours</li></ul>
+<form method="post" action="/p/class-booking/checkout"><input type="hidden" name="csrf" value="x"><input type="hidden" name="product" value="dedicated"><button type="submit">Buy with Stripe</button></form>
+</article></li></ul>
+<p class="cb-note">Prices include VAT.</p>
+</section></section>
+</template>
+
+<template id="account">
+<section class="hm-section hm-section--class_account"><section class="cb cb-account" aria-label="My account">
+<h2>My account <span>Asha Rao</span></h2>
+<p>Hot desk</p>
+<p>Active, renews on 1 July 2030.</p>
+<p><a href="/account/membership">Manage membership</a></p>
+<div>
+<article class="cb-allowance"><h3>Meeting-room hours left</h3><p>4 hours of 6 this month</p></article>
+<article class="cb-allowance"><h3>Day passes left</h3><p>0 day passes</p></article>
+<article class="cb-allowance"><h3>Renewal date</h3><p>1 July 2030</p></article>
+<article class="cb-allowance"><h3>Member discount</h3><p>20% on extra room hours</p></article>
+</div>
+<h3>Upcoming</h3>
+<ul><li><strong>Boardroom</strong> <small>Wed 12 June, 10:00-12:00</small> <form method="post" action="/p/class-booking/cancel"><input type="hidden" name="csrf" value="x"><button type="submit">Cancel booking</button></form></li></ul>
+<div class="cb-arrival"><h3>Arrival info</h3>
+<h4>Canal Street</h4>
+<p>Use the towpath entrance. The lift is on your left.</p>
+<p>Your door code is in the email we sent you.</p>
+</div>
+<p><a href="/account/data">Download my data</a></p>
+<form method="post" action="/p/class-booking/signout"><input type="hidden" name="csrf" value="x"><button type="submit">Sign out</button></form>
+</section></section>
+</template>
