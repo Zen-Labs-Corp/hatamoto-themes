@@ -29,7 +29,7 @@ page keeps rendering.
 - Single posts with a byline, a full-width cover, a narrow reading column, an optional drop cap, an author card, related posts and an older/newer pair. Footnotes stay as the numbered list at the end of the post.
 - Styles for the editor's footnotes, pull quotes, galleries, tables, audio and file blocks, and Paid and Members marks. A post with no credited person is signed with the site name.
 - For a members plugin: the cut and the gate card, and the sign-up, sign-in, welcome, account and pricing sections in the theme's type and colours. When the plugin sends its plans, the gate card is a plan picker (Monthly or Yearly, one row per plan, the email field and one button) that works without JavaScript; without plan data it is the plain card with See plans or Join free.
-- Episodes: a numbered episode list and an episode page with season, number, length, a native audio player (only when the episode has audio) and the transcript in a disclosure.
+- Episodes: a numbered episode list and an episode page with season, number, length, an audio player with -15 s, +30 s and speed buttons (only when the episode has audio) and the transcript in a disclosure.
 - Author pages with a photo or an initial, and the post archive grouped by month with a jump list.
 - Light and dark. JavaScript is used for the colour toggle and the signed-in header; everything works without it.
 
@@ -91,7 +91,7 @@ These styles load only on pages that show association content. The Institutional
 
 ## Podcast
 
-An episode page plays its audio with -15 s, +30 s, play/pause, a speed button (1x, 1.5x, 2x) and a seek bar; without JavaScript it shows the browser's own player. It lists the episode's guests (links to `/guests/<name>`) and folds the transcript under `#transcript`; opening the page with that hash unfolds it. Paid episodes show the gate instead of the player and the transcript to readers without access.
+Every episode page with audio, whether or not it has a type or guests, plays it with -15 s, +30 s, play/pause, a speed button (1x, 1.25x, 1.5x, 2x) and a seek bar; without JavaScript it shows the browser's own player. It lists the episode's guests (links to `/guests/<name>`) and folds the transcript under `#transcript`; opening the page with that hash unfolds it. Paid episodes show the gate instead of the player and the transcript to readers without access.
 
 - Guests: `single-guest` and `archive-guest` for a content type `guest`; episodes reference guests in a `guests` list. The guest page lists every episode with that guest.
 - Seasons: `/episodes?season=2` lists one season, with season chips above the list when there are two or more.

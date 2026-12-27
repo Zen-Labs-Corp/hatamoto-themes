@@ -57,8 +57,9 @@ and the gate card on those pages.
   `node themes/kazahana/dev/test-association.mjs` (needs Go).
 - `shoot-association.mjs`: browser checks of the association pages, see Association below.
 - `podcast-site.sh [--serve | --shots DIR]`: the podcast site type with this theme.
-- `test-podcast.mjs`: renders the podcast helpers (stylesheet hook, player, season chips, listen links) through
-  `gate-render` with `podcast-cases.json` and guards the episode layout source and the bundle.
+- `test-podcast.mjs`: renders the podcast helpers (stylesheet hook, player, episode media for episodes with and without a type, season chips,
+  listen links) through `gate-render` with `podcast-cases.json` and guards the episode layout source, the player speeds,
+  the form contrast rules and the bundle.
   `node themes/kazahana/dev/test-podcast.mjs` (needs Go).
 - `shoot-podcast.mjs`: browser checks of the podcast pages, see Podcast below.
 
@@ -96,9 +97,10 @@ run by hand with the commands above.
 
 Run `themes/kazahana/dev/podcast-site.sh --serve`, then
 `node themes/kazahana/dev/shoot-podcast.mjs http://127.0.0.1:PORT build/shots/kazahana-podcast-dark`. It shoots every seed
-page in dark at 1440 and 390 and checks the CSP header, the keyboard order and speed cycle of the player, the page
+page in dark at 1440 and 390 and checks the CSP header, the keyboard order and speed cycle of the player, the audio name, the page
 without JavaScript, the `#transcript` hash, the paid episode without access, guest and season pages, the home sections
-and the copy button. Light shots: `podcast-site.sh --shots DIR`.
+the copy button, and the form field, help text and invalid state contrast on `/be-a-guest` in light and dark at 1440
+and 390. Light shots: `podcast-site.sh --shots DIR`.
 
 ## Association
 
