@@ -6,7 +6,7 @@
 // Fails on a console or page error, a wrong status, horizontal overflow at 390, a page without exactly one h1,
 // the phone book bar missing on home / space / location or showing elsewhere (or covering the last content),
 // a state class (.is-full, .is-shut, ...) without words, an injected section whose first control draws no focus ring,
-// a date strip that is not 7 columns at 1440 and 1 at 390, a room row that is not a grid at 1440, a hidden equipment chip, a location facts list outside a container, the preset
+// a date strip that is not 7 columns at 1440 and 1 at 390, a room row that is not a grid at 1440, a hidden equipment chip, an empty equipment or photo block, a location facts list outside a container, the preset
 // not reaching the page, a text pair under 4.5:1 or a focus ring under 3:1, also on a ticked day cell (light mode).
 import { createRequire } from 'node:module';
 import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
@@ -29,6 +29,7 @@ const hosts = {
   'meeting-rooms': { at: ['/meeting-rooms', 'rooms', BODY, 'outer'] },
   'rooms-one': { at: ['/meeting-rooms', 'rooms-one', BODY, 'outer'] },
   space: { at: [`/spaces/${space}`, 'room-booking', '.km-space__book', 'inner'], bar: true },
+  'space-bare': { at: ['/spaces/booth-1'], bar: true }, // equipment: [] (a seed space with no list)
   spaces: { at: ['/spaces', 'room-booking', '.km-space-card__buy', 'prepend-all'] },
   pricing: { at: ['/pricing', 'pricing', BODY, 'outer'] },
   account: { at: ['/account', 'account', BODY, 'outer'] },
@@ -122,6 +123,8 @@ for (const mode of ['light', 'dark']) {
       if (chips) problems.push(`${where}: ${chips} equipment chip(s) hidden`);
       const loose = await page.evaluate(() => [...document.querySelectorAll('.km-loc__facts')].filter((e) => !e.closest('.km-wrap, .hm-container') && e.getBoundingClientRect().left < 8).length);
       if (loose) problems.push(`${where}: ${loose} location facts list(s) outside a container`);
+      const empty = await page.evaluate(() => [...document.querySelectorAll('.km-space__photos, .km-chips')].filter((e) => !e.children.length).length + [...document.querySelectorAll('h2.km-cap')].filter((h) => h.nextElementSibling?.matches('.km-chips') && !h.nextElementSibling.children.length).length);
+      if (empty) problems.push(`${where}: ${empty} empty equipment or photo block(s)`);
       if (tid) {
         await page.keyboard.press('Tab'); // so focus() below draws the :focus-visible ring
         const ring = await page.evaluate(() => {
