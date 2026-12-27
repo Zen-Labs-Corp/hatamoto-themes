@@ -186,7 +186,7 @@ Parish sections (0.3.2), props:
 | `give_cta` | `heading`, `line`, `button_label`, `button_url` (default `/donate`) |
 | `visit_cta` | `heading`, `address`, `note`, `button_label`, `button_url` |
 | `sermon_latest` | `heading`, `link_label`, `link_url`; the newest sermon, nothing when there is none |
-| `event_upcoming` | `heading`, `limit` (1 to 12, default 3), `link_label`, `link_url`; calendar events from today, nothing when none are due |
+| `event_upcoming` | `heading`, `limit` (1 to 12, default 3), `link_label`, `link_url`; calendar events from today, nothing when none are due; a repeating event is not listed date by date |
 | `page_cards` | `heading`, `parent` (a path such as `life-events`), `link_param` (cards link to the child page with `?<link_param>=<child slug>`) |
 | `live_player` | `heading`, `video_url`, `note` |
 

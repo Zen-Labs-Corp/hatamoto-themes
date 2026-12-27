@@ -1,20 +1,20 @@
-{{/* The next events from the event calendar's calendar-event entries, soonest first: when, title and venue. Prints nothing (no heading) when none are due.
+{{/* The next events from the event calendar's calendar-event entries, soonest first (the query reads the newest 100, so the list stays right however many past events exist). A repeating event is one entry that starts at its first date, so it is not listed again for each date: when, title and venue. Prints nothing (no heading) when none are due.
 today: core has no clock func, so this is the kn-today idiom of the koi-no-yokan theme: `ago` is the only clock, so step the first row's published date forward 30 days at a time until `ago` reaches the day count, then use the hour count to cross midnight. */}}
 {{define "section-event_upcoming"}}{{$c := .Content}}{{$lim := atoi (printf "%v" (default 3 $c.limit))}}{{if lt $lim 1}}{{$lim = 1}}{{end}}{{if gt $lim 12}}{{$lim = 12}}{{end}}
-{{- $r := query (dict "schema" "calendar-event" "order" "attr:start_at" "limit" 100)}}
+{{- $r := query (dict "schema" "calendar-event" "order" "-attr:start_at" "limit" 100)}}
 {{- $today := ""}}{{with $r.Items}}{{$t := (index . 0).PublishedAt}}
   {{- range seq 600}}{{if ne (ago $t).Unit "date"}}{{break}}{{end}}{{$t = $t.AddDate 0 0 30}}{{end}}
   {{- with ago $t}}{{if eq .Unit "day"}}{{$t = $t.AddDate 0 0 .N}}{{end}}{{end}}
   {{- $h := 0}}{{with ago $t}}{{if eq .Unit "hour"}}{{$h = .N}}{{end}}{{end}}
   {{- $today = formatDate $t "2006-01-02"}}{{if ge (add (atoi (formatDate $t "15")) $h) 24}}{{$today = formatDate ($t.AddDate 0 0 1) "2006-01-02"}}{{end}}
 {{- end}}
-{{- $n := 0}}{{range $r.Items}}{{$d := formatDate (printf "%v" .Attrs.start_at) "2006-01-02"}}{{if and $d (ge $d $today) (lt $n $lim)}}{{$n = add $n 1}}{{end}}{{end}}
+{{- $len := len $r.Items}}{{$n := 0}}{{range $i := seq $len}}{{with index $r.Items (sub $len (add $i 1))}}{{$d := formatDate (printf "%v" .Attrs.start_at) "2006-01-02"}}{{if and $d (ge $d $today) (lt $n $lim)}}{{$n = add $n 1}}{{end}}{{end}}{{end}}
 {{- if $n}}
 <section class="om-wrap om-eventup">
   {{with $c.heading}}<h2 class="om-eventup__h" {{hmf "heading"}}>{{.}}</h2>{{end}}
-  <ol class="om-rows">{{$k := 0}}{{range $r.Items}}{{$d := formatDate (printf "%v" .Attrs.start_at) "2006-01-02"}}{{if and $d (ge $d $today) (lt $k $lim)}}{{$k = add $k 1}}
+  <ol class="om-rows">{{$k := 0}}{{range $i := seq $len}}{{with index $r.Items (sub $len (add $i 1))}}{{$d := formatDate (printf "%v" .Attrs.start_at) "2006-01-02"}}{{if and $d (ge $d $today) (lt $k $lim)}}{{$k = add $k 1}}
     <li class="om-row"><p class="om-row__when"><time datetime="{{$d}}">{{formatDate (printf "%v" .Attrs.start_at) "2 Jan"}}</time></p>
-    <div class="om-row__main"><h3>{{if .URL}}<a href="{{.URL}}">{{.Title}}</a>{{else}}{{.Title}}{{end}}</h3>{{with .Attrs.venue_name}}<p class="om-row__sub">{{.}}</p>{{end}}</div></li>{{end}}{{end}}
+    <div class="om-row__main"><h3>{{if .URL}}<a href="{{.URL}}">{{.Title}}</a>{{else}}{{.Title}}{{end}}</h3>{{with .Attrs.venue_name}}<p class="om-row__sub">{{.}}</p>{{end}}</div></li>{{end}}{{end}}{{end}}
   </ol>
   {{with $c.link_url}}{{$u := .}}{{with $c.link_label}}<p class="om-eventup__more"><a class="om-btn" href="{{cta $u}}" {{hmf "link_label"}}>{{.}}</a></p>{{end}}{{end}}
 </section>{{end}}{{end}}
