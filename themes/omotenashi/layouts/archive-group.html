@@ -1,0 +1,28 @@
+{{define "content"}}{{$root := .}}{{$day := queryParam . "day"}}{{$kind := queryParam . "kind"}}{{$aud := queryParam . "audience"}}
+{{$q := dict "schema" "group" "order" "name" "limit" 24 "page" (pageNum .)}}
+{{if $day}}{{$q = dict "schema" "group" "attr" "day" "eq" $day "order" "name" "limit" 24 "page" (pageNum .)}}{{else if $kind}}{{$q = dict "schema" "group" "attr" "kind" "eq" $kind "order" "name" "limit" 24 "page" (pageNum .)}}{{else if $aud}}{{$q = dict "schema" "group" "attr" "audience" "eq" $aud "order" "name" "limit" 24 "page" (pageNum .)}}{{end}}
+{{$r := query $q}}
+{{$qs := ""}}{{if $day}}{{$qs = printf "%sday=%s&" $qs (urlquery $day)}}{{end}}{{if $kind}}{{$qs = printf "%skind=%s&" $qs (urlquery $kind)}}{{end}}{{if $aud}}{{$qs = printf "%saudience=%s&" $qs (urlquery $aud)}}{{end}}
+<section class="om-wrap om-groups">
+{{template "om-page-head" (dict "Title" .Page.Name "Lede" .Page.Description)}}
+<form class="om-filters" method="get" action="{{localeURL . "/groups"}}" aria-label="{{t . "groups_filter"}}">
+<label>{{t . "day"}} <select name="day"><option value="">{{t . "any"}}</option>{{range attrValues "group" "day" 50}}<option value="{{.Value}}"{{if eq $day .Value}} selected{{end}}>{{template "om-enum" (dict "P" "day" "V" $root "Val" .Value)}}</option>{{end}}</select></label>
+<label>{{t . "kind"}} <select name="kind"><option value="">{{t . "any"}}</option>{{range attrValues "group" "kind" 50}}<option value="{{.Value}}"{{if eq $kind .Value}} selected{{end}}>{{template "om-enum" (dict "P" "kind" "V" $root "Val" .Value)}}</option>{{end}}</select></label>
+<label>{{t . "who_for"}} <select name="audience"><option value="">{{t . "any"}}</option>{{range attrValues "group" "audience" 50}}<option value="{{.Value}}"{{if eq $aud .Value}} selected{{end}}>{{template "om-enum" (dict "P" "aud" "V" $root "Val" .Value)}}</option>{{end}}</select></label>
+<button class="om-btn" type="submit">{{t . "filter"}}</button>
+<a class="om-chip" href="{{localeURL . "/groups"}}"{{if not $qs}} aria-current="page"{{end}}>{{t . "all"}}</a>
+</form>
+{{$n := 0}}
+<ol class="om-rows">{{range $r.Items}}{{$a := .Attrs}}{{$ok := true}}
+{{if and $day (or $kind $aud)}}{{if and $kind (ne (printf "%v" $a.kind) $kind)}}{{$ok = false}}{{end}}{{if and $aud (ne (printf "%v" $a.audience) $aud)}}{{$ok = false}}{{end}}
+{{else if and $kind $aud}}{{if ne (printf "%v" $a.audience) $aud}}{{$ok = false}}{{end}}{{end}}
+{{if $ok}}{{$n = add $n 1}}{{$slug := trimPrefix .URL "/groups/"}}<li class="om-row">
+<p class="om-row__when">{{with $a.day}}{{template "om-enum" (dict "P" "day" "V" $root "Val" .)}}{{end}}{{with $a.time}} <time>{{.}}</time>{{end}}{{with $a.frequency}}<br>{{template "om-enum" (dict "P" "freq" "V" $root "Val" .)}}{{end}}</p>
+<div class="om-row__main"><h3><a href="{{.URL}}">{{.Title}}</a></h3>
+<p class="om-row__sub">{{with $a.area}}{{.}}{{end}}{{with $a.audience}} · {{template "om-enum" (dict "P" "aud" "V" $root "Val" .)}}{{end}}{{if eq (printf "%v" $a.childcare) "true"}} · {{t $root "childcare"}}{{end}}</p></div>
+<p class="om-row__side">{{if ne (printf "%v" $a.open) "false"}}<a href="{{.URL}}?group={{urlquery $slug}}#join">{{t $root "ask_to_join"}}</a>{{end}}</p>
+</li>{{end}}
+{{end}}</ol>
+{{if not $n}}<p class="hm-empty">{{t . "nothing_here_yet"}}</p>{{end}}
+{{template "om-pager" (dict "R" $r "Q" $qs "V" .)}}
+</section>{{end}}
