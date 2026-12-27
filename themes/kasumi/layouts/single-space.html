@@ -9,8 +9,8 @@
 {{end}}{{if eq (printf "%T" $a.equipment) "[]interface {}"}}{{with $a.equipment}}<div class="km-wrap"><h2 class="km-cap">Equipment</h2><ul class="km-tags km-mono km-chips">{{range .}}<li>{{.}}</li>{{end}}</ul></div>
 {{end}}{{end}}{{if or $a.kind $a.capacity $a.size_m2}}<section class="km-wrap km-space__book" aria-label="Book this room">{{with $e}}{{template "section-dispatch" dict "Type" "room_booking" "Content" (dict "space" .ID)}}{{end}}</section>
 {{end}}
-{{$locs := query (dict "schema" "location" "limit" 50)}}{{range $locs.Items}}{{if eq (printf "%v" .ID) (printf "%v" $a.location)}}<section class="km-wrap km-space__loc"><h2 class="km-space__loch"><a href="{{.URL}}">{{.Title}}</a></h2>
+{{with ref $a.location}}<section class="km-wrap km-space__loc"><h2 class="km-space__loch"><a href="{{.URL}}">{{.Title}}</a></h2>
 {{with .Attrs.address}}<p class="km-venue__addr">{{.}}</p>
 {{end}}{{template "km-location-facts" .Attrs}}</section>
-{{end}}{{end}}<div class="km-wrap km-cbody"><div class="km-entity__main">{{template "page-body" .}}</div></div>
+{{end}}<div class="km-wrap km-cbody"><div class="km-entity__main">{{template "page-body" .}}</div></div>
 </article>{{end}}
