@@ -27,6 +27,7 @@
   --kz-hair-2: rgba(0, 0, 0, .14);
   --kz-accent-ink: #fff;
   --kz-tint: color-mix(in srgb, var(--kz-primary) 4%, var(--kz-paper));
+  --kz-danger: #b3261e;                    /* errors: text 6.5:1 on white, borders 3:1 */
   --kz-edge: #8f8f8f;                      /* borders of controls only (3.2:1, WCAG 1.4.11); never text */
   --kz-focus: var(--hm-text);
   --kz-link: var(--hm-text);               /* inline body links: ink with an accent underline */
@@ -89,6 +90,7 @@
   --kz-hair: rgba(255, 255, 255, .14);
   --kz-hair-2: rgba(255, 255, 255, .22);
   --kz-edge: #6b6b6b;
+  --kz-danger: #ff8a80;
   --kz-accent-ink: #000;
   --kz-primary: color-mix(in srgb, var(--hm-primary) 8%, #ededed);
   --kz-primary-text: var(--kz-ink);
@@ -108,6 +110,7 @@
     --kz-hair: rgba(255, 255, 255, .14);
     --kz-hair-2: rgba(255, 255, 255, .22);
     --kz-edge: #6b6b6b;
+    --kz-danger: #ff8a80;
     --kz-accent-ink: #000;
     --kz-primary: color-mix(in srgb, var(--hm-primary) 8%, #ededed);
     --kz-primary-text: var(--kz-ink);
@@ -376,6 +379,15 @@ mark { padding: 0 .15em; border-radius: 3px; background: color-mix(in srgb, var(
 .kz-morefrom h2 { margin: 0; color: var(--kz-ink-2); font: 500 var(--kz-t14)/20px var(--kz-head); letter-spacing: 0; }
 .kz-mbar { display: none; }
 
+/* ---- forms (the default theme's .hm-form: contact and Be a guest) ----
+   The default's contact_form.css loads after this file and draws fields with var(--ht-line) (a hairline, 1.3:1).
+   Re-point its variables inside forms only: control borders 3:1 (WCAG 1.4.11), errors in --kz-danger. */
+.hm-form { --ht-line: var(--kz-edge); --hm-danger: var(--kz-danger); }
+.hm-form .hm-form__help { display: block; color: var(--kz-ink-2); font-size: var(--kz-t13); line-height: 1.45; }
+.hm-form .hm-form__error { border-color: var(--kz-danger); border-inline-start-width: 3px; color: var(--hm-text); }
+.hm-form [data-hm-error-for] { color: var(--kz-danger); }
+.hm-form :is(input, textarea, select)[aria-invalid="true"], .hm-form :is(input, textarea, select):user-invalid { border-color: var(--kz-danger); }
+.hm-form :is(input[type="checkbox"], input[type="radio"]) { inline-size: 1.25rem; block-size: 1.25rem; accent-color: var(--hm-text); }
 /* ---- responsive ---- */
 @media (max-width: 899px) {
   .kz-hd__nav { display: none; }
@@ -390,7 +402,7 @@ mark { padding: 0 .15em; border-radius: 3px; background: color-mix(in srgb, var(
   .kz-hd__name { font-size: 1.0625rem; }
   .kz-hd__act { gap: 4px; }
   .kz-hd .kz-act__sub { padding-inline: 12px; }
-  .kz-mode { inline-size: 32px; block-size: 44px; }
+  .kz-mode { inline-size: 44px; block-size: 44px; }
   .kz-menu summary { inline-size: 44px; block-size: 44px; }
   .kz-post-hd { padding-block-start: 32px; }
   .kz-post-hd h1 { font-size: var(--kz-t32); line-height: 36px; }
@@ -428,6 +440,7 @@ mark { padding: 0 .15em; border-radius: 3px; background: color-mix(in srgb, var(
   .kz-hd__nav a[aria-current], .kz-menu__list a[aria-current], .kz-footer a[aria-current], .kz-chip[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
   .kz-chip[aria-current] { border-width: 3px; font-weight: 700; }
   .kz-btn, .kz-btn--accent { border: 1px solid ButtonText; }
+  .hm-form :is(input, textarea, select) { border-color: CanvasText; }
   .kz-field, .kz-gate, .kz-end, .kz-plan, [class*="hm-section--members_"] .hm-mb { border-color: CanvasText; }
   .kz-plan:has(input:checked) { outline: 3px solid Highlight; outline-offset: 2px; }
   .kz-picker .kz-bill { border-color: CanvasText; }
