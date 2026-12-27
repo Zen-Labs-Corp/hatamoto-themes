@@ -1,0 +1,16 @@
+{
+  "x-hm-section": {"title": "Welcome hero", "description": "The lead block of a parish home page: a big headline with a short line and up to two buttons beside it, and a photo with a caption underneath", "example": {"headline": "A welcome for everyone, whoever you are", "line": "Sundays at 10:00, with tea and coffee afterwards.", "button_label": "Plan your visit", "button_url": "/visit", "button2_label": "Service times", "button2_url": "/times"}},
+  "type": "object",
+  "required": ["headline"],
+  "properties": {
+    "headline": {"type": "string", "title": "Headline", "x-hm-field": "plaintext"},
+    "line": {"type": "string", "title": "Line beside the headline", "x-hm-field": "plaintext"},
+    "image": {"type": "string", "title": "Photo", "x-hm-field": "image"},
+    "image_alt": {"type": "string", "title": "Photo description", "x-hm-field": "plaintext"},
+    "caption": {"type": "string", "title": "Caption", "x-hm-field": "plaintext"},
+    "button_label": {"type": "string", "title": "Button text", "x-hm-field": "plaintext"},
+    "button_url": {"type": "string", "title": "Button link", "x-hm-field": "url"},
+    "button2_label": {"type": "string", "title": "Second button text", "x-hm-field": "plaintext"},
+    "button2_url": {"type": "string", "title": "Second button link", "x-hm-field": "url"}
+  }
+}

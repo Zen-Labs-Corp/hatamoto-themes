@@ -1,0 +1,8 @@
+{{/* Plan your visit: heading, address, a note and one button, all from the props (nothing is read from the site's business details). */}}
+{{define "section-visit_cta"}}{{$c := .Content}}{{if or $c.heading $c.address $c.note $c.button_label}}
+<section class="om-wrap om-visitcta">
+  {{with $c.heading}}<h2 class="om-visitcta__h" {{hmf "heading"}}>{{.}}</h2>{{end}}
+  {{with $c.address}}<p class="om-visitcta__addr" {{hmf "address"}}>{{.}}</p>{{end}}
+  {{with $c.note}}<p class="om-visitcta__note" {{hmf "note"}}>{{.}}</p>{{end}}
+  {{with $c.button_label}}<p class="om-visitcta__act"><a class="om-btn om-btn--accent" href="{{cta $c.button_url}}" {{hmf "button_label"}}>{{.}}</a></p>{{end}}
+</section>{{end}}{{end}}

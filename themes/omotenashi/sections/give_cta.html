@@ -1,0 +1,7 @@
+{{/* A short invitation to give: heading, line and one button (default link /donate). No totals; the donations plugin owns those. */}}
+{{define "section-give_cta"}}{{$c := .Content}}{{if or $c.heading $c.line $c.button_label}}
+<div class="om-wrap om-givecta">
+  {{with $c.heading}}<h2 class="om-givecta__h" {{hmf "heading"}}>{{.}}</h2>{{end}}
+  {{with $c.line}}<p class="om-givecta__line" {{hmf "line"}}>{{.}}</p>{{end}}
+  {{with $c.button_label}}<p class="om-givecta__act"><a class="om-btn om-btn--accent" href="{{cta (default "/donate" $c.button_url)}}" {{hmf "button_label"}}>{{.}}</a></p>{{end}}
+</div>{{end}}{{end}}
