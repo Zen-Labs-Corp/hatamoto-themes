@@ -1,6 +1,8 @@
 {{define "content"}}{{$root := .}}{{$day := queryParam . "day"}}{{$kind := queryParam . "kind"}}{{$aud := queryParam . "audience"}}
-{{$q := dict "schema" "group" "order" "name" "limit" 24 "page" (pageNum .)}}
-{{if $day}}{{$q = dict "schema" "group" "attr" "day" "eq" $day "order" "name" "limit" 24 "page" (pageNum .)}}{{else if $kind}}{{$q = dict "schema" "group" "attr" "kind" "eq" $kind "order" "name" "limit" 24 "page" (pageNum .)}}{{else if $aud}}{{$q = dict "schema" "group" "attr" "audience" "eq" $aud "order" "name" "limit" 24 "page" (pageNum .)}}{{end}}
+{{/* With two filters the second is applied here, so read up to 100 rows of the first; one filter or none pages by 24. */}}
+{{$lim := 24}}{{if and $day (or $kind $aud)}}{{$lim = 100}}{{else if and $kind $aud}}{{$lim = 100}}{{end}}
+{{$q := dict "schema" "group" "order" "name" "limit" $lim "page" (pageNum .)}}
+{{if $day}}{{$q = dict "schema" "group" "attr" "day" "eq" $day "order" "name" "limit" $lim "page" (pageNum .)}}{{else if $kind}}{{$q = dict "schema" "group" "attr" "kind" "eq" $kind "order" "name" "limit" $lim "page" (pageNum .)}}{{else if $aud}}{{$q = dict "schema" "group" "attr" "audience" "eq" $aud "order" "name" "limit" $lim "page" (pageNum .)}}{{end}}
 {{$r := query $q}}
 {{$qs := ""}}{{if $day}}{{$qs = printf "%sday=%s&" $qs (urlquery $day)}}{{end}}{{if $kind}}{{$qs = printf "%skind=%s&" $qs (urlquery $kind)}}{{end}}{{if $aud}}{{$qs = printf "%saudience=%s&" $qs (urlquery $aud)}}{{end}}
 <section class="om-wrap om-groups">

@@ -2,8 +2,10 @@
 {{$sr := query (dict "schema" "sermon-series" "limit" 100)}}
 {{/* A series is accepted by its address slug or by its id. */}}
 {{$sid := ""}}{{if $se}}{{range $sr.Items}}{{if or (eq .ID $se) (eq (trimPrefix .URL "/series/") $se)}}{{$sid = .ID}}{{end}}{{end}}{{end}}
-{{$q := dict "schema" "sermon" "order" "-attr:preached_on" "limit" 24 "page" (pageNum .)}}
-{{if $se}}{{$q = dict "schema" "sermon" "attr" "series" "eq" (default "no-such-series" $sid) "order" "-attr:preached_on" "limit" 24 "page" (pageNum .)}}{{else if $sp}}{{$q = dict "schema" "sermon" "attr" "speaker" "eq" $sp "order" "-attr:preached_on" "limit" 24 "page" (pageNum .)}}{{else if $bk}}{{$q = dict "schema" "sermon" "attr" "book" "eq" $bk "order" "-attr:preached_on" "limit" 24 "page" (pageNum .)}}{{end}}
+{{/* With two filters the second is applied here, so read up to 100 rows of the first; one filter or none pages by 24. */}}
+{{$lim := 24}}{{if and $se (or $sp $bk)}}{{$lim = 100}}{{else if and $sp $bk}}{{$lim = 100}}{{end}}
+{{$q := dict "schema" "sermon" "order" "-attr:preached_on" "limit" $lim "page" (pageNum .)}}
+{{if $se}}{{$q = dict "schema" "sermon" "attr" "series" "eq" (default "no-such-series" $sid) "order" "-attr:preached_on" "limit" $lim "page" (pageNum .)}}{{else if $sp}}{{$q = dict "schema" "sermon" "attr" "speaker" "eq" $sp "order" "-attr:preached_on" "limit" $lim "page" (pageNum .)}}{{else if $bk}}{{$q = dict "schema" "sermon" "attr" "book" "eq" $bk "order" "-attr:preached_on" "limit" $lim "page" (pageNum .)}}{{end}}
 {{$r := query $q}}
 {{$qs := ""}}{{if $se}}{{$qs = printf "%sseries=%s&" $qs (urlquery $se)}}{{end}}{{if $sp}}{{$qs = printf "%sspeaker=%s&" $qs (urlquery $sp)}}{{end}}{{if $bk}}{{$qs = printf "%sbook=%s&" $qs (urlquery $bk)}}{{end}}
 <section class="om-wrap om-sermons">
