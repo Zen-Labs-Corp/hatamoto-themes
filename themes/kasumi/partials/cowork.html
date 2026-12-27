@@ -5,7 +5,7 @@
 {{define "km-space-card"}}{{$a := .Item.Attrs}}{{$img := .Item.Image}}{{if eq (printf "%T" $a.photos) "[]interface {}"}}{{with $a.photos}}{{$img = index . 0}}{{end}}{{end}}<article class="km-card km-card--wide km-space-card">
 <a class="km-card__link" href="{{.Item.URL}}">{{with $img}}{{with imgsrc .}}<img class="km-card__img" src="{{.}}" alt="" loading="lazy" width="800" height="600">{{end}}{{end}}
 {{with $a.kind}}<p class="km-card__kicker">{{.}}</p>{{end}}{{if eq (printf "%v" .H) "3"}}<h3 class="km-card__title">{{.Item.Title}}</h3>{{else}}<h2 class="km-card__title">{{.Item.Title}}</h2>{{end}}</a>
-<ul class="km-card__meta">{{with $a.capacity}}<li>{{.}} people</li>{{end}}{{with $a.size_m2}}<li>{{.}} m²</li>{{end}}</ul>
+<ul class="km-card__meta">{{with $a.capacity}}<li>{{.}} {{if eq (printf "%v" .) "1"}}person{{else}}people{{end}}</li>{{end}}{{with $a.size_m2}}<li>{{.}} m²</li>{{end}}</ul>
 <div class="km-space-card__buy">{{template "section-dispatch" dict "Type" "room_booking" "Content" (dict "space" .Item.ID)}}{{if or $a.kind $a.capacity $a.size_m2}}<a class="km-space-card__book hm-btn" href="/meeting-rooms?room={{template "km-slug" .Item.URL}}">Book<span class="km-sr"> {{.Item.Title}}</span></a>{{end}}</div>
 </article>{{end}}
 {{/* Opening hours list. Arg: public_hours (a list of days, opens, closes). Prints nothing for anything else. */}}

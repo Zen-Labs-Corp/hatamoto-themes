@@ -5,7 +5,7 @@
 {{end}}{{with $a.summary}}<p class="km-phead__lede">{{.}}</p>
 {{end}}</div>{{end}}</div></header>
 {{if eq (printf "%T" $a.photos) "[]interface {}"}}{{with $a.photos}}<div class="km-wrap km-space__photos">{{range $i, $p := .}}{{template "km-frame" dict "Image" $p "Ratio" "32" "Eager" (eq $i 0)}}{{end}}</div>
-{{end}}{{end}}{{if or $a.capacity $a.size_m2 $a.kind}}<dl class="km-spec km-wrap">{{with $a.capacity}}<div><dt class="km-cap">Capacity</dt><dd>{{.}} people</dd></div>{{end}}{{with $a.size_m2}}<div><dt class="km-cap">Size</dt><dd>{{.}} m²</dd></div>{{end}}{{with $a.kind}}<div><dt class="km-cap">Kind</dt><dd>{{.}}</dd></div>{{end}}</dl>
+{{end}}{{end}}{{if or $a.capacity $a.size_m2 $a.kind}}<dl class="km-spec km-wrap">{{with $a.capacity}}<div><dt class="km-cap">Capacity</dt><dd>{{.}} {{if eq (printf "%v" .) "1"}}person{{else}}people{{end}}</dd></div>{{end}}{{with $a.size_m2}}<div><dt class="km-cap">Size</dt><dd>{{.}} m²</dd></div>{{end}}{{with $a.kind}}<div><dt class="km-cap">Kind</dt><dd>{{.}}</dd></div>{{end}}</dl>
 {{end}}{{if eq (printf "%T" $a.equipment) "[]interface {}"}}{{with $a.equipment}}<div class="km-wrap"><h2 class="km-cap">Equipment</h2><ul class="km-tags km-mono km-chips">{{range .}}<li>{{.}}</li>{{end}}</ul></div>
 {{end}}{{end}}{{if or $a.kind $a.capacity $a.size_m2}}<section class="km-wrap km-space__book">{{with $e}}{{template "section-dispatch" dict "Type" "room_booking" "Content" (dict "space" .ID)}}{{end}}</section>
 {{end}}

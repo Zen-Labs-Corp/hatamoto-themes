@@ -168,6 +168,7 @@ for (const mode of ['light', 'dark', 'dark-studio']) {
       if (bareDl) problems.push(`${where}: ${bareDl} empty facts list(s)`);
       const named = await page.evaluate(() => [...document.querySelectorAll('section[aria-label]')].filter((e) => !e.textContent.trim() && !e.querySelector('img, input, a')).length);
       if (named) problems.push(`${where}: ${named} empty named region(s)`);
+      if (await page.evaluate(() => /\b1 people\b/.test(document.body.innerText))) problems.push(`${where}: "1 people"`);
       if (id === 'home') { // the studio booking sheet prints .cb-notice too: only the day pass styles it
         const band = await page.evaluate(() => { const p = document.createElement('p'); p.className = 'cb-notice'; document.querySelector('main').append(p); const c = getComputedStyle(p).backgroundColor; p.remove(); return c; });
         if (!/rgba\(.*, 0\)|transparent/.test(band)) problems.push(`${where}: .cb-notice outside the day pass has a background (${band})`);
