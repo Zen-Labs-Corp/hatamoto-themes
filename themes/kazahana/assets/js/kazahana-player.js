@@ -90,7 +90,16 @@
     });
   }
 
+  function absolute(a) {
+    try {
+      var u = new URL(a.getAttribute('href'), location.href).href;
+      a.setAttribute('href', u);
+      a.textContent = u;
+    } catch (e) { /* unparseable address: leave the link as is */ }
+  }
+
   function init() {
+    document.querySelectorAll('[data-kz-abs]').forEach(absolute);
     document.querySelectorAll('[data-kz-player]').forEach(player);
     document.querySelectorAll('[data-kz-copy]').forEach(copy);
     transcript();

@@ -150,7 +150,7 @@ for (const shot of seed.shots) {
   await page.goto(BASE + '/episodes?season=2');
   const metas = await page.locator('.kz-eprow .kz-meta').allTextContents();
   check('season', metas.length > 0 && metas.every((m) => /Season 2/.test(m)), 'rows not all Season 2: ' + JSON.stringify(metas));
-  check('season', (await page.locator('.kz-seasons .kz-chip[aria-current="page"]').textContent()).trim() === '2', 'chip 2 not current');
+  check('season', (await page.locator('.kz-seasons .kz-chip[aria-current="page"]').textContent()).trim().replace(/^Season\s*/, '') === '2', 'chip 2 not current');
   await page.goto(BASE + '/');
   check('home', (await page.locator('.kz-hero-ep [data-kz-player]').count()) === 1, 'hero without player');
   check('home', !/behind the oven door/i.test(await page.locator('.kz-hero-ep__title').textContent()), 'hero is the paid bonus');
@@ -161,6 +161,7 @@ for (const shot of seed.shots) {
 {
   const { ctx, page } = await open('/listen', 'listen', { permissions: ['clipboard-read', 'clipboard-write'] });
   check('listen', (await page.locator('.kz-listen__app').count()) === 5, 'not 5 app links');
+  check('listen', (await page.locator('.kz-listen__url').textContent()) === origin + '/p/members/podcast.xml', 'shown feed address is not the full address');
   await page.locator('.kz-listen__copy').click();
   const clip = await page.evaluate(() => navigator.clipboard.readText()).catch(() => '');
   const note = await page.locator('.kz-listen__ok').textContent();

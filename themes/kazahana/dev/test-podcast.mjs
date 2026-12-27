@@ -36,6 +36,8 @@ const ls = R('listen');
 ok(count(ls, /class="kz-listen__app"/g) === 1, 'listen: one app link');
 ok(!ls.includes('javascript:'), 'listen: no javascript: url');
 ok(/data-kz-copy="\/p\/members\/podcast\.xml" hidden/.test(ls), 'listen: hidden copy button with the feed');
+ok(/<a class="kz-listen__url" data-kz-abs href="\/p\/members\/podcast\.xml">/.test(ls), 'listen: the feed link is marked for the full address');
+ok(/querySelectorAll\('\[data-kz-abs\]'\)\.forEach\(absolute\)/.test(readFileSync(join(THEME, 'assets/js/kazahana-player.js'), 'utf8')), 'listen: the script resolves the shown feed address');
 ok(ls.includes('<script src="/theme/assets/js/kazahana-player.js" defer></script>'), 'listen: player script');
 ok(!/<script(?![^>]*\ssrc=)/.test(ls), 'listen: no inline script');
 
