@@ -1,6 +1,6 @@
 {{define "content"}}{{$e := .Entity}}{{$a := .Attrs}}{{$root := .}}{{$title := .Page.Name}}{{with $e}}{{$title = .Title}}{{end}}
-{{$sid := printf "%v" (default "" $a.series)}}{{$sTitle := ""}}{{$sURL := ""}}{{$list := dict}}{{$part := 0}}{{$total := 0}}{{$names := dict}}
-{{if $sid}}{{with ref $sid}}{{$sTitle = .Title}}{{$sURL = .URL}}{{$names = dict $sid .Title}}{{end}}{{$list = query (dict "schema" "sermon" "attr" "series" "eq" $sid "order" "attr:preached_on" "limit" 100)}}{{$total = len $list.Items}}{{range $i, $it := $list.Items}}{{if eq $it.ID $root.EntityID}}{{$part = add $i 1}}{{end}}{{end}}{{end}}
+{{$sid := printf "%v" (default "" $a.series)}}{{$sTitle := ""}}{{$sURL := ""}}{{$list := dict}}{{$part := 0}}{{$total := 0}}{{$sr := query (dict "schema" "sermon-series" "limit" 100)}}
+{{if $sid}}{{range $sr.Items}}{{if eq .ID $sid}}{{$sTitle = .Title}}{{$sURL = .URL}}{{end}}{{end}}{{$list = query (dict "schema" "sermon" "attr" "series" "eq" $sid "order" "attr:preached_on" "limit" 100)}}{{$total = len $list.Items}}{{range $i, $it := $list.Items}}{{if eq $it.ID $root.EntityID}}{{$part = add $i 1}}{{end}}{{end}}{{end}}
 <article class="om-wrap om-entry om-sermon">
 <p class="om-crumb"><a href="{{localeURL . "/sermons"}}">{{t . "sermons"}}</a></p>
 <header class="om-phead">{{if $sTitle}}<p class="om-cap">{{if $sURL}}<a href="{{$sURL}}">{{$sTitle}}</a>{{else}}{{$sTitle}}{{end}}{{if $part}} · {{t . "part_of" $part}}{{end}}</p>{{end}}
@@ -15,7 +15,7 @@
 </div>
 <div class="om-entry__side">
 {{if gt $total 1}}<section class="om-more" aria-labelledby="om-series-h"><h2 id="om-series-h" class="om-more__h">{{t . "more_in_series"}}</h2>
-<ol class="om-rows">{{range $list.Items}}{{template "om-sermon-row" (dict "Item" . "V" $root "Series" $names "Current" (eq .ID $root.EntityID))}}
+<ol class="om-rows">{{range $list.Items}}{{template "om-sermon-row" (dict "Item" . "V" $root "Series" $sr.Items "Current" (eq .ID $root.EntityID))}}
 {{end}}</ol></section>{{end}}
 <div class="om-share">{{template "plugin/share_buttons/links" .}}</div>
 </div>
