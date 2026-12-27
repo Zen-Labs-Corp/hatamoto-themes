@@ -1,0 +1,10 @@
+{
+  "x-hm-section": {"title": "Results strip", "description": "The last played matches with the score and W, D or L. Shows nothing until results are in (needs the Fixtures plugin).", "example": {"heading": "Results", "limit": 3, "more_label": "All results", "more_url": "/results"}},
+  "type": "object",
+  "properties": {
+    "heading": {"type": "string", "title": "Heading", "x-hm-field": "plaintext", "maxLength": 60, "default": "Results"},
+    "limit": {"type": "integer", "title": "How many matches", "minimum": 2, "maximum": 6, "default": 3},
+    "more_label": {"type": "string", "title": "Link text", "x-hm-field": "plaintext", "default": "All results"},
+    "more_url": {"type": "string", "title": "Link URL", "x-hm-field": "url", "default": "/results"}
+  }
+}
