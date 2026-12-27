@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.9.0
+
+- Listen links: the feed address is shown, linked and copied as the full address (with the site address in front) when the feed is set as a path such as `/p/members/podcast.xml`.
+
 ## 1.8.0
 
 - Podcast pages: an episode page plays its audio with -15 s, +30 s and 1x / 1.5x / 2x controls (the browser's own player without JavaScript), lists its guests and folds the transcript at `#transcript`.

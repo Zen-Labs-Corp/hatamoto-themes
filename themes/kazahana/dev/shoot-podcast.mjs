@@ -161,6 +161,7 @@ for (const shot of seed.shots) {
 {
   const { ctx, page } = await open('/listen', 'listen', { permissions: ['clipboard-read', 'clipboard-write'] });
   check('listen', (await page.locator('.kz-listen__app').count()) === 5, 'not 5 app links');
+  check('listen', (await page.locator('.kz-listen__url').textContent()) === origin + '/p/members/podcast.xml', 'shown feed address is not the full address');
   await page.locator('.kz-listen__copy').click();
   const clip = await page.evaluate(() => navigator.clipboard.readText()).catch(() => '');
   const note = await page.locator('.kz-listen__ok').textContent();
