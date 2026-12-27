@@ -7,7 +7,7 @@
 {{$qs := ""}}{{if $day}}{{$qs = printf "%sday=%s&" $qs (urlquery $day)}}{{end}}{{if $kind}}{{$qs = printf "%skind=%s&" $qs (urlquery $kind)}}{{end}}{{if $aud}}{{$qs = printf "%saudience=%s&" $qs (urlquery $aud)}}{{end}}
 <section class="om-wrap om-groups">
 {{template "om-page-head" (dict "Title" .Page.Name "Lede" .Page.Description)}}
-<form class="om-filters" method="get" action="{{localeURL . "/groups"}}" aria-label="{{t . "groups_filter"}}">
+<form class="om-filters" method="get" action="" aria-label="{{t . "groups_filter"}}">
 <label>{{t . "day"}} <select name="day"><option value="">{{t . "any"}}</option>{{range attrValues "group" "day" 50}}<option value="{{.Value}}"{{if eq $day .Value}} selected{{end}}>{{template "om-enum" (dict "P" "day" "V" $root "Val" .Value)}}</option>{{end}}</select></label>
 <label>{{t . "kind"}} <select name="kind"><option value="">{{t . "any"}}</option>{{range attrValues "group" "kind" 50}}<option value="{{.Value}}"{{if eq $kind .Value}} selected{{end}}>{{template "om-enum" (dict "P" "kind" "V" $root "Val" .Value)}}</option>{{end}}</select></label>
 <label>{{t . "who_for"}} <select name="audience"><option value="">{{t . "any"}}</option>{{range attrValues "group" "audience" 50}}<option value="{{.Value}}"{{if eq $aud .Value}} selected{{end}}>{{template "om-enum" (dict "P" "aud" "V" $root "Val" .Value)}}</option>{{end}}</select></label>

@@ -10,7 +10,7 @@
 {{$qs := ""}}{{if $se}}{{$qs = printf "%sseries=%s&" $qs (urlquery $se)}}{{end}}{{if $sp}}{{$qs = printf "%sspeaker=%s&" $qs (urlquery $sp)}}{{end}}{{if $bk}}{{$qs = printf "%sbook=%s&" $qs (urlquery $bk)}}{{end}}
 <section class="om-wrap om-sermons">
 {{template "om-page-head" (dict "Title" .Page.Name "Lede" .Page.Description)}}
-<form class="om-filters" method="get" action="{{localeURL . "/sermons"}}" aria-label="{{t . "sermons_filter"}}">
+<form class="om-filters" method="get" action="" aria-label="{{t . "sermons_filter"}}">
 <label>{{t . "series"}} <select name="series"><option value="">{{t . "any"}}</option>{{range $sr.Items}}{{$slug := trimPrefix .URL "/series/"}}<option value="{{$slug}}"{{if or (eq $se $slug) (eq $se .ID)}} selected{{end}}>{{.Title}}</option>{{end}}</select></label>
 <label>{{t . "speaker"}} <select name="speaker"><option value="">{{t . "any"}}</option>{{range attrValues "sermon" "speaker" 100}}<option value="{{.Value}}"{{if eq $sp .Value}} selected{{end}}>{{.Value}}</option>{{end}}</select></label>
 <label>{{t . "book"}} <select name="book"><option value="">{{t . "any"}}</option>{{range attrValues "sermon" "book" 100}}<option value="{{.Value}}"{{if eq $bk .Value}} selected{{end}}>{{.Value}}</option>{{end}}</select></label>

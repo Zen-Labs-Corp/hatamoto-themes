@@ -44,7 +44,7 @@ for e in seed["entries"]["sermon"]:
         a["audio"] = "{{media:sermon-joseph-waits.wav}}"
         a["duration"] = 1440
     if e["slug"] == "through-the-roof" and "--video" in sys.argv:
-        a["video_url"] = "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+        a["video_url"] = "https://www.youtube.com/watch?v=aB3dE5fG7hJ"
 
 (out / "seed.json").write_text(json.dumps(seed, indent=1))
 print(out / "seed.json")
