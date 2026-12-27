@@ -51,6 +51,10 @@
 .cb-notice { padding: .6rem .8rem; background: var(--km-band); font-size: var(--km-fs-sm); }
 @media (max-width: 900px) { .cb-days ul { grid-template-columns: minmax(0, 1fr); border-inline-start: 0; } .cb-days li { border-inline-end: 0; } }
 
+/* dark: the studio primary is the page colour itself, so primary fills use the ink like .hm-btn does */
+:root[data-theme="dark"] .cb-dayx:has(input:checked), :root[data-theme="dark"] .cb-dayx.is-picked { background: var(--km-primary-ink); color: var(--hm-bg); }
+:root[data-theme="dark"] .cb-dayx:has(input:checked):has(:focus-visible), :root[data-theme="dark"] .cb-dayx.is-picked:has(:focus-visible) { outline-color: var(--hm-bg); }
+
 /* meeting rooms: a rows x hours grid from 900px, a list of start times below */
 .cb-roomlist { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; border-block-start: var(--km-rule-w) solid var(--km-rule); }
 .cb-room-row { display: grid; gap: .4rem; min-inline-size: 0; padding-block: var(--km-s2); border-block-end: 1px solid var(--km-line); }
@@ -78,6 +82,10 @@
 .cb-room-book { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1rem; font-weight: 600; }
 .cb-room-book a { display: inline-flex; align-items: center; min-block-size: 44px; padding: 0 1.1rem; background: var(--hm-primary); color: var(--km-on-primary); text-decoration: none; font-weight: 600; }
 .cb-room-book a:hover { background: var(--km-secondary); color: var(--km-on-secondary); }
+
+:root[data-theme="dark"] .cb-slot.is-free:hover { background: var(--km-primary-ink); border-color: var(--km-primary-ink); color: var(--hm-bg); }
+:root[data-theme="dark"] .cb-room-book a { background: var(--km-primary-ink); color: var(--hm-bg); }
+:root[data-theme="dark"] .cb-room-book a:hover { background: var(--km-secondary); color: var(--km-on-secondary); }
 
 /* plan cards (class_pricing): included and discount lines */
 .cb-product > article > ul { display: grid; gap: .35rem; margin: 0; padding: 0; list-style: none; font-size: var(--km-fs-sm); }

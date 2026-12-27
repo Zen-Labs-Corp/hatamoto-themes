@@ -7,7 +7,9 @@
 // the phone book bar missing on home / space / location or showing elsewhere (or covering the last content),
 // a state class (.is-full, .is-shut, ...) without words, an injected section whose first control draws no focus ring,
 // a date strip that is not 7 columns at 1440 and 1 at 390, a room row that is not a grid at 1440, a hidden equipment chip, an empty equipment or photo block, a location facts list outside a container, the preset
-// not reaching the page, a text pair under 4.5:1 or a focus ring under 3:1, also on a ticked day cell (light mode).
+// not reaching the page, a text pair under 4.5:1 or a focus ring under 3:1, also on a ticked day cell (light mode),
+// or, in dark mode with the studio preset, a ticked day cell, the Book this room link or a hovered slot that blends
+// into the page (under 3:1) or has text under 4.5:1.
 import { createRequire } from 'node:module';
 import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
 
@@ -38,7 +40,7 @@ const hosts = {
 };
 
 // runs in the page: the contrast of the pairs the preset reaches, resolved through a canvas so oklch() works
-function measure() {
+function measure(mode) {
   const cv = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
   const rgba = (css) => { cv.clearRect(0, 0, 1, 1); cv.fillStyle = '#000'; cv.fillStyle = css; cv.fillRect(0, 0, 1, 1); const d = cv.getImageData(0, 0, 1, 1).data; return [d[0], d[1], d[2]]; };
   const lum = ([r, g, b]) => { const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); };
@@ -68,24 +70,43 @@ function measure() {
     const s = getComputedStyle(cell);
     rows.push({ name: 'focus ring / ticked day cell', need: 3, ratio: s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) >= 2 ? ratio(rgba(s.outlineColor), rgba(s.backgroundColor)) : 0 });
   }
-  return { rows, preset: document.documentElement.dataset.kmPreset || '' };
+  // the room booking link and a hovered free slot: label against fill, fill against the page
+  const paper = rgba(getComputedStyle(document.body).backgroundColor);
+  for (const [name, el] of [['Book this room', document.querySelector('.cb-room-book a')], ['hovered slot', document.querySelector('.cb-slot.is-free:hover')]]) {
+    if (!el) continue;
+    const s = getComputedStyle(el);
+    rows.push({ name: `${name} text / fill`, need: 4.5, ratio: ratio(rgba(s.color), rgba(s.backgroundColor)) });
+    rows.push({ name: `${name} fill / paper`, need: 3, ratio: ratio(rgba(s.backgroundColor), paper) });
+  }
+  const cellFill = cell && rgba(getComputedStyle(cell).backgroundColor);
+  if (cellFill) rows.push({ name: 'ticked day cell / paper', need: 3, ratio: ratio(cellFill, paper) });
+  // dark mode runs on the studio preset (the plugin pages keep the default colours): only the pairs that changed
+  return { rows: mode === 'light' ? rows : rows.filter((r) => /ticked|Book this|hovered/.test(r.name)), preset: document.documentElement.dataset.kmPreset || '' };
 }
 
 const browser = await chromium.launch({ executablePath: process.env.CHROME || '/usr/bin/google-chrome', args: ['--no-sandbox'] });
 const problems = [];
 const md = ['# Kasumi cowork: measured contrast (light mode)', '', 'Text needs 4.5:1, focus rings 3:1; computed in the page with the seed colours applied.', '', '| page | width | pair | ratio | need | |', '|---|---|---|---|---|---|'];
 
-for (const mode of ['light', 'dark']) {
-  for (const w of [1440, 390]) {
+// dark-studio: dark mode with the default studio preset and none of the seed's colours (the default primary is
+// the dark page colour, which is where the primary-filled controls vanished)
+const STUDIO_DARK = ['day-pass', 'meeting-rooms', 'space'];
+for (const mode of ['light', 'dark', 'dark-studio']) {
+  for (const w of mode === 'dark-studio' ? [1440] : [1440, 390]) {
     for (const [id, { at: [path, tid, sel, insert], bar }] of Object.entries(hosts)) {
+      if (mode === 'dark-studio' && !STUDIO_DARK.includes(id)) continue;
       const where = `${id} ${mode} ${w}`;
-      const ctx = await browser.newContext({ viewport: { width: w, height: 900 }, colorScheme: mode });
-      if (mode === 'dark') await ctx.addInitScript(() => localStorage.setItem('hm-theme', 'dark'));
+      const ctx = await browser.newContext({ viewport: { width: w, height: 900 }, colorScheme: mode === 'light' ? 'light' : 'dark' });
+      if (mode !== 'light') await ctx.addInitScript(() => localStorage.setItem('hm-theme', 'dark'));
       const page = await ctx.newPage();
       page.on('console', (m) => { if (m.type() === 'error') problems.push(`${where}: console: ${m.text()}`); });
       page.on('pageerror', (e) => problems.push(`${where}: ${e.message}`));
       const resp = await page.goto(BASE + path, { waitUntil: 'networkidle' });
       if (!resp || resp.status() !== 200) problems.push(`${where}: status ${resp && resp.status()}`);
+      if (mode === 'dark-studio') await page.evaluate(() => {
+        document.querySelectorAll('style').forEach((e) => { if (/^\s*:root\s*\{\s*--hm-primary/.test(e.textContent)) e.remove(); });
+        document.documentElement.dataset.kmPreset = 'studio';
+      });
       if (tid) {
         const done = await page.evaluate(([html, tid, host, insert]) => {
           const t = new DOMParser().parseFromString(html, 'text/html').getElementById(tid);
@@ -105,7 +126,8 @@ for (const mode of ['light', 'dark']) {
       const h1 = await page.evaluate(() => document.querySelectorAll('h1').length);
       if (h1 !== 1) problems.push(`${where}: ${h1} h1`);
       if (w === 390 && (await page.evaluate(() => document.documentElement.scrollWidth)) > 391) problems.push(`${where}: horizontal overflow`);
-      if (!(await page.evaluate(() => document.documentElement.dataset.kmPreset === 'bright'))) problems.push(`${where}: data-km-preset is not "bright"`);
+      const want = mode === 'dark-studio' ? 'studio' : 'bright';
+      if (!(await page.evaluate((w) => document.documentElement.dataset.kmPreset === w, want))) problems.push(`${where}: data-km-preset is not "${want}"`);
 
       if (w === 390) {
         const b = await page.evaluate(() => {
@@ -144,14 +166,15 @@ for (const mode of ['light', 'dark']) {
         const d = await page.evaluate(() => getComputedStyle(document.querySelector('.cb-room-row')).display);
         if (d !== 'grid') problems.push(`${where}: room row is display:${d}`);
       }
-      if (mode === 'light' && ['home', 'day-pass', 'meeting-rooms', 'account'].includes(id)) {
+      if ((mode === 'light' && ['home', 'day-pass', 'meeting-rooms', 'account'].includes(id)) || mode === 'dark-studio') {
         await page.keyboard.press('Tab');
-        const r = await page.evaluate(measure);
-        if (r.preset !== 'bright') problems.push(`${where}: preset ${r.preset}`);
+        if (mode === 'dark-studio' && id === 'meeting-rooms') await page.hover('.cb-slot.is-free');
+        const r = await page.evaluate(measure, mode);
+        if (r.preset !== want) problems.push(`${where}: preset ${r.preset}`);
         for (const x of r.rows) {
           const ok = x.ratio >= x.need;
           if (!ok) problems.push(`${where}: ${x.name} ${x.ratio.toFixed(2)} < ${x.need}`);
-          if (id === 'home' || id === 'day-pass') md.push(`| ${id} | ${w} | ${x.name} | ${x.ratio.toFixed(2)} | ${x.need} | ${ok ? 'ok' : 'FAIL'} |`);
+          if (mode === 'light' && (id === 'home' || id === 'day-pass')) md.push(`| ${id} | ${w} | ${x.name} | ${x.ratio.toFixed(2)} | ${x.need} | ${ok ? 'ok' : 'FAIL'} |`);
         }
       }
       await page.screenshot({ path: `${OUT}/${id}-${w}-${mode}.png`, fullPage: true });
