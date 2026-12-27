@@ -79,6 +79,16 @@ for (const mode of ['light', 'dark']) {
         for (const k of ['W', 'D', 'L']) if (!vis[k]) problems.push(`${where}: standings column ${k} hidden`);
         console.log(`${where}: standings columns shown`, JSON.stringify(vis));
       }
+      if (id === 'fixtures' || id === 'results') {
+        // a loss letter reads like a win or draw letter, and (phone) a date takes at most two lines
+        const m = await page.evaluate(() => {
+          const col = (sel) => [...new Set([...document.querySelectorAll(sel)].map((e) => getComputedStyle(e).color + getComputedStyle(e).fontWeight))];
+          const lines = [...document.querySelectorAll('.fx-table td time')].map((t) => Math.round(t.getBoundingClientRect().height / parseFloat(getComputedStyle(t).lineHeight || 0) || 1));
+          return { win: col('.fx-outcome.is-win'), loss: col('.fx-outcome.is-loss'), maxLines: Math.max(0, ...lines) };
+        });
+        if (m.loss.length && m.win.length && m.loss[0] !== m.win[0]) problems.push(`${where}: loss letter style ${m.loss} differs from win ${m.win}`);
+        if (w === 390 && m.maxLines > 2) problems.push(`${where}: a date wraps over ${m.maxLines} lines`);
+      }
       if (id === 'team-empty') {
         // the plugin prints an empty .fx-team wrapper on a team with no matches: no aside, no extra column
         const aside = await page.evaluate(() => { const a = document.querySelector('.km-team__fx'); return { shown: !!a && getComputedStyle(a).display !== 'none', cols: getComputedStyle(document.querySelector('.km-cbody')).gridTemplateColumns.split(' ').length }; });
