@@ -5,5 +5,5 @@
 {{if $c.heading}}<h3 class="kz-hero-ep__title">{{else}}<h2 class="kz-hero-ep__title">{{end}}<a href="{{.URL}}">{{.Title}}</a>{{if $c.heading}}</h3>{{else}}</h2>{{end}}
 {{with .Excerpt}}<p class="kz-dek">{{.}}</p>{{end}}
 {{with .Attrs}}{{with .guests}}{{template "kz-guests" dict "Items" (refs .) "Roles" false}}{{end}}{{end}}
-{{with .Attrs}}{{with .audio}}{{with cta .}}{{template "kz-pod-player" dict "Src" . "Art" $it.Image "Dur" $it.Attrs.duration}}{{template "kz-pod-js"}}{{end}}{{end}}{{end}}
+{{with .Attrs}}{{with .audio}}{{with cta .}}{{template "kz-pod-player" dict "Src" . "Art" $it.Image "Dur" $it.Attrs.duration "Title" $it.Title}}{{template "kz-pod-js"}}{{end}}{{end}}{{end}}
 </div>{{end}}{{end}}
