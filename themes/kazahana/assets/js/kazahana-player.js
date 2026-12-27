@@ -1,7 +1,7 @@
 (function () {
   if (window.kzPlayer) return;
   window.kzPlayer = 1;
-  var RATES = [1, 1.5, 2];
+  var RATES = [1, 1.25, 1.5, 2];
 
   function clock(s) {
     s = Math.max(0, Math.floor(s || 0));

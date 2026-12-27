@@ -30,17 +30,17 @@ func atoiAny(v any) int {
 }
 
 // ctaStub mirrors core's cta: relative paths, http, https, mailto, tel and sms
-// pass; "//host", javascript: and everything else give "".
+// pass; "//host", javascript:, an empty value and everything else give "#".
 func ctaStub(v any) template.URL {
 	s := strings.TrimSpace(fmt.Sprint(v))
 	switch {
 	case strings.HasPrefix(s, "//"):
-		return ""
+		return "#"
 	case strings.HasPrefix(s, "/"), strings.HasPrefix(s, "http://"), strings.HasPrefix(s, "https://"),
 		strings.HasPrefix(s, "mailto:"), strings.HasPrefix(s, "tel:"), strings.HasPrefix(s, "sms:"):
 		return template.URL(s)
 	}
-	return ""
+	return "#"
 }
 
 // ints turns every whole float64 into int: core passes int/int64, never float64.
