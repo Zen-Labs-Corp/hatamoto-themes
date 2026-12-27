@@ -1,0 +1,28 @@
+{{define "content"}}{{$root := .}}{{$se := queryParam . "series"}}{{$sp := queryParam . "speaker"}}{{$bk := queryParam . "book"}}
+{{$sr := query (dict "schema" "sermon-series" "limit" 100)}}
+{{/* A series is accepted by its address slug or by its id. */}}
+{{$sid := ""}}{{if $se}}{{range $sr.Items}}{{if or (eq .ID $se) (eq (trimPrefix .URL "/series/") $se)}}{{$sid = .ID}}{{end}}{{end}}{{end}}
+{{/* With two filters the second is applied here, so read up to 100 rows of the first; one filter or none pages by 24. */}}
+{{$lim := 24}}{{if and $se (or $sp $bk)}}{{$lim = 100}}{{else if and $sp $bk}}{{$lim = 100}}{{end}}
+{{$q := dict "schema" "sermon" "order" "-attr:preached_on" "limit" $lim "page" (pageNum .)}}
+{{if $se}}{{$q = dict "schema" "sermon" "attr" "series" "eq" (default "no-such-series" $sid) "order" "-attr:preached_on" "limit" $lim "page" (pageNum .)}}{{else if $sp}}{{$q = dict "schema" "sermon" "attr" "speaker" "eq" $sp "order" "-attr:preached_on" "limit" $lim "page" (pageNum .)}}{{else if $bk}}{{$q = dict "schema" "sermon" "attr" "book" "eq" $bk "order" "-attr:preached_on" "limit" $lim "page" (pageNum .)}}{{end}}
+{{$r := query $q}}
+{{$qs := ""}}{{if $se}}{{$qs = printf "%sseries=%s&" $qs (urlquery $se)}}{{end}}{{if $sp}}{{$qs = printf "%sspeaker=%s&" $qs (urlquery $sp)}}{{end}}{{if $bk}}{{$qs = printf "%sbook=%s&" $qs (urlquery $bk)}}{{end}}
+<section class="om-wrap om-sermons">
+{{template "om-page-head" (dict "Title" .Page.Name "Lede" .Page.Description)}}
+<form class="om-filters" method="get" action="" aria-label="{{t . "sermons_filter"}}">
+<label>{{t . "series"}} <select name="series"><option value="">{{t . "any"}}</option>{{range $sr.Items}}{{$slug := trimPrefix .URL "/series/"}}<option value="{{$slug}}"{{if or (eq $se $slug) (eq $se .ID)}} selected{{end}}>{{.Title}}</option>{{end}}</select></label>
+<label>{{t . "speaker"}} <select name="speaker"><option value="">{{t . "any"}}</option>{{range attrValues "sermon" "speaker" 100}}<option value="{{.Value}}"{{if eq $sp .Value}} selected{{end}}>{{.Value}}</option>{{end}}</select></label>
+<label>{{t . "book"}} <select name="book"><option value="">{{t . "any"}}</option>{{range attrValues "sermon" "book" 100}}<option value="{{.Value}}"{{if eq $bk .Value}} selected{{end}}>{{.Value}}</option>{{end}}</select></label>
+<button class="om-btn" type="submit">{{t . "filter"}}</button>
+<a class="om-chip" href="{{localeURL . "/sermons"}}"{{if not $qs}} aria-current="page"{{end}}>{{t . "all"}}</a>
+</form>
+{{$n := 0}}
+<ol class="om-rows">{{range $r.Items}}{{$ok := true}}
+{{if and $se (or $sp $bk)}}{{if and $sp (ne (printf "%v" .Attrs.speaker) $sp)}}{{$ok = false}}{{end}}{{if and $bk (ne (printf "%v" .Attrs.book) $bk)}}{{$ok = false}}{{end}}
+{{else if and $sp $bk}}{{if ne (printf "%v" .Attrs.book) $bk}}{{$ok = false}}{{end}}{{end}}
+{{if $ok}}{{$n = add $n 1}}{{template "om-sermon-row" (dict "Item" . "V" $root "Series" $sr.Items)}}{{end}}
+{{end}}</ol>
+{{if not $n}}<p class="hm-empty">{{t . "nothing_here_yet"}}</p>{{end}}
+{{template "om-pager" (dict "R" $r "Q" $qs "V" .)}}
+</section>{{end}}

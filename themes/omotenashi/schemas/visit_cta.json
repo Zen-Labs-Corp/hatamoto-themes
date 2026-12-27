@@ -1,0 +1,11 @@
+{
+  "x-hm-section": {"title": "Visit call to action", "description": "A plan-your-visit block: heading, address, a note (parking, access) and one button", "example": {"heading": "Plan your visit", "address": "12 Mill Lane, Millbrook", "note": "Step-free entrance and a quiet room for families.", "button_label": "What to expect", "button_url": "/visit"}},
+  "type": "object",
+  "properties": {
+    "heading": {"type": "string", "title": "Heading", "x-hm-field": "plaintext"},
+    "address": {"type": "string", "title": "Address", "x-hm-field": "plaintext"},
+    "note": {"type": "string", "title": "Note", "x-hm-field": "plaintext"},
+    "button_label": {"type": "string", "title": "Button text", "x-hm-field": "plaintext"},
+    "button_url": {"type": "string", "title": "Button link", "x-hm-field": "url"}
+  }
+}

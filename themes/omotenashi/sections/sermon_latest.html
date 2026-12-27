@@ -1,0 +1,12 @@
+{{/* The newest sermon: date, reading and series, title, speaker and length, a player when it has audio, and an optional link. Prints nothing when there is no sermon. */}}
+{{define "section-sermon_latest"}}{{$c := .Content}}{{$root := .}}{{$r := query (dict "schema" "sermon" "order" "-attr:preached_on" "limit" 1)}}{{with $r.Items}}{{with index . 0}}{{$a := .Attrs}}{{$name := .Title}}
+<section class="om-wrap om-sermonlatest">
+  {{with $c.heading}}<h2 class="om-sermonlatest__h" {{hmf "heading"}}>{{.}}</h2>{{end}}
+  <article class="om-sermonlatest__item">
+    <p class="om-cap">{{with $a.preached_on}}<time datetime="{{formatDate . "2006-01-02"}}">{{formatDate . "2 January 2006"}}</time>{{end}}{{with $a.scripture}} · {{.}}{{end}}{{with $a.series}}{{with ref .}} · {{.Title}}{{end}}{{end}}</p>
+    <h3 class="om-sermonlatest__title"><a href="{{.URL}}">{{.Title}}</a></h3>
+    <p class="om-sermonlatest__by">{{with $a.speaker}}{{.}}{{end}}{{with $a.duration}} · {{template "om-dur" (dict "S" . "V" $root)}}{{end}}</p>
+    {{with $a.audio}}{{$u := printf "%v" (cta .)}}{{if ne $u "#"}}{{template "om-player" (dict "Src" $u "Title" $name "V" $root)}}{{end}}{{end}}
+    {{with $c.link_url}}{{$u := .}}{{with $c.link_label}}<p class="om-sermonlatest__more"><a class="om-btn" href="{{cta $u}}" {{hmf "link_label"}}>{{.}}</a></p>{{end}}{{end}}
+  </article>
+</section>{{end}}{{end}}{{end}}

@@ -1,0 +1,16 @@
+{{define "content"}}{{$e := .Entity}}{{$a := .Attrs}}{{$root := .}}{{$title := .Page.Name}}{{$slug := ""}}{{with $e}}{{$title = .Title}}{{$slug = .Slug}}{{end}}
+<article class="om-wrap om-entry om-group">
+<div class="om-entry__grid">
+<div class="om-entry__main">
+<header class="om-phead"><p class="om-cap">{{with $a.kind}}{{template "om-enum" (dict "P" "kind" "V" $root "Val" .)}}{{end}}{{with $a.frequency}} · {{template "om-enum" (dict "P" "freq" "V" $root "Val" .)}}{{end}}</p>
+<h1 class="om-phead__title">{{$title}}</h1>{{with $e}}{{with .Excerpt}}<p class="om-phead__lede">{{.}}</p>{{end}}{{end}}</header>
+{{with $e}}{{with .Image}}{{with imgsrc .}}<figure class="om-entry__fig"><img class="om-entry__img" src="{{.}}" alt="" loading="eager" decoding="async" width="800" height="600"></figure>{{end}}{{end}}{{end}}
+<dl class="om-spec">{{if or $a.day $a.time}}<div><dt>{{t $ "when"}}</dt><dd>{{with $a.day}}{{template "om-enum" (dict "P" "day" "V" $root "Val" .)}}{{end}}{{with $a.time}} <time>{{.}}</time>{{end}}</dd></div>{{end}}{{with $a.area}}<div><dt>{{t $ "where"}}</dt><dd>{{.}}</dd></div>{{end}}{{with $a.audience}}<div><dt>{{t $ "who_for"}}</dt><dd>{{template "om-enum" (dict "P" "aud" "V" $root "Val" .)}}</dd></div>{{end}}{{with $a.childcare}}<div><dt>{{t $ "childcare"}}</dt><dd>{{if eq (printf "%v" .) "true"}}{{t $ "yes"}}{{else}}{{t $ "no"}}{{end}}</dd></div>{{end}}{{with $a.leader_first_name}}<div><dt>{{t $ "leader"}}</dt><dd>{{.}}</dd></div>{{end}}</dl>
+{{template "page-body" .}}
+</div>
+<aside id="join" class="om-entry__side om-join">
+{{$hasForm := (index .Forms "group-join").Slug}}{{if ne (printf "%v" $a.open) "false"}}{{if $hasForm}}{{if or (queryParam . "group") .Submitted .FormError}}{{template "section-dispatch" (dict "Type" "contact_form" "Content" (dict "form_slug" "group-join" "heading" (t $root "ask_to_join") "heading_level" "2") "Page" (dict "Forms" $root.Forms "Path" $root.Path "Submitted" $root.Submitted "FormError" $root.FormError))}}
+<p class="om-join__note">{{t . "no_address_note"}}</p>{{else}}<a class="om-btn om-btn--accent" href="?group={{urlquery $slug}}#join">{{t . "ask_to_join"}}</a>{{end}}{{end}}{{else}}<p>{{t . "group_closed"}}</p>{{end}}
+</aside>
+</div>
+</article>{{end}}

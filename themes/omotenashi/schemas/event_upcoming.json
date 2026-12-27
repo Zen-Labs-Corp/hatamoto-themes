@@ -1,0 +1,10 @@
+{
+  "x-hm-section": {"title": "Upcoming events", "description": "The next events from the event calendar, soonest first. A repeating event is listed once, at its first date, not once per date. Shows nothing when none are coming up or the calendar plugin is not used", "example": {"heading": "Coming up", "limit": 3, "link_label": "Full calendar", "link_url": "/calendar"}},
+  "type": "object",
+  "properties": {
+    "heading": {"type": "string", "title": "Heading", "x-hm-field": "plaintext"},
+    "limit": {"type": "integer", "title": "How many events", "minimum": 1, "maximum": 12, "default": 3},
+    "link_label": {"type": "string", "title": "Link text", "x-hm-field": "plaintext"},
+    "link_url": {"type": "string", "title": "Link", "x-hm-field": "url"}
+  }
+}

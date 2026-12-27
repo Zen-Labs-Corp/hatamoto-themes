@@ -1,0 +1,10 @@
+{
+  "x-hm-section": {"title": "Page cards", "description": "Cards for the pages one level below a parent page, for example the pages under /life-events. Shows nothing when there are none", "example": {"heading": "Life events", "parent": "life-events", "link_param": "event"}},
+  "type": "object",
+  "required": ["parent"],
+  "properties": {
+    "heading": {"type": "string", "title": "Heading", "x-hm-field": "plaintext"},
+    "parent": {"type": "string", "title": "Parent page path", "description": "The path of the parent page without slashes at the ends, for example life-events", "x-hm-field": "plaintext"},
+    "link_param": {"type": "string", "title": "Link parameter", "description": "When set, each card links to its page with ?<this name>=<page slug>, so a form there can know which card was chosen", "x-hm-field": "plaintext"}
+  }
+}

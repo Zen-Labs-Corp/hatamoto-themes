@@ -1,0 +1,140 @@
+/* Parish pages: sermons, series, groups, notices and the parish sections (welcome,
+   give, visit, latest sermon, coming up, page cards, live). Loaded by the engine's
+   assets/css/*.css bundle like the other files. Tokens only (--hm-*, --om-*), so
+   Theme > Colours repaints it and dark mode follows. Existing rules (.om-card,
+   .om-phead, .om-rows, .om-spec) are reused, not restyled; the week board and the
+   footer box are in the second half of this file. */
+
+/* ---- rows: a sermon, group, event or notice as one ruled line ---- */
+.om-rows > li.om-row { align-items: baseline; padding-block: 18px; }
+.om-row__when { margin: 0; font: 600 16px/1.35 var(--hm-font-mono); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.om-row__main { min-width: 0; }
+.om-body .om-row__main h3 { margin: 0; font-size: 24px; line-height: 1.2; overflow-wrap: anywhere; }
+.om-row__main h3 a { color: inherit; text-decoration: none; }
+.om-row__main h3 a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.om-row__sub { margin: 4px 0 0; color: var(--om-mute); font-size: 16px; }
+.om-row__side { margin: 0; color: var(--om-mute); font: 500 14px/1.4 var(--hm-font-mono); text-align: end; }
+.om-body .om-row__side a { display: inline-flex; align-items: center; min-height: 44px; color: var(--hm-text); font-family: var(--hm-font); font-size: var(--om-t-meta); font-weight: 600; }
+.om-rows > li.om-row[aria-current] { padding-inline: 12px; background: var(--om-tint); box-shadow: inset 5px 0 0 var(--hm-primary); }
+.om-sermons, .om-groups, .om-notices, .om-series-archive { padding-block: clamp(32px, 5vw, 64px) 0; }
+.om-sermons .om-rows, .om-groups .om-rows { --rc: 190px; }
+.om-more .om-rows > li { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+.om-more .om-row__side { text-align: start; }
+.om-eventup .om-rows { --rc: 120px; }
+.om-eventup .om-rows > li { grid-template-columns: var(--rc) minmax(0, 1fr); }
+.om-notices .om-rows { --rc: 150px; }
+
+/* ---- filters: selects as chips, wrapping, never wider than the screen ---- */
+.om-filters { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: end; margin-block-end: 28px; }
+.om-filters label { display: grid; gap: 4px; min-width: 0; max-inline-size: 100%; color: var(--om-mute); font: 600 var(--om-t-label)/1.4 var(--hm-font-mono); letter-spacing: .06em; text-transform: uppercase; }
+.om-filters select { min-height: 44px; max-inline-size: 100%; padding: 0 36px 0 14px; border: 2px solid var(--hm-text); border-radius: var(--hm-radius-sm); background: var(--hm-bg); color: var(--hm-text); font: 600 16px/1.2 var(--hm-font); letter-spacing: 0; text-transform: none; }
+.om-filters select:focus-visible, .om-filters .om-btn:focus-visible, .om-filters .om-chip:focus-visible { outline: 3px solid var(--hm-text); outline-offset: 2px; }
+.om-filters .om-chip { background: var(--hm-bg); }
+.om-filters .om-chip[aria-current] { background: var(--hm-text); color: var(--hm-bg); }
+
+/* ---- listen and watch ---- */
+.om-player { display: grid; gap: 8px; margin-block: 0 24px; padding: 14px 16px; border: 2px solid var(--hm-text); }
+.om-player .om-cap { margin: 0; }
+.om-player audio { display: block; inline-size: 100%; }
+.om-video { aspect-ratio: 16 / 9; margin-block: 0 24px; background: var(--om-tint); border: 1px solid var(--om-line); }
+.om-video iframe { display: block; inline-size: 100%; block-size: 100%; border: 0; }
+
+/* ---- spec lists with a wrapper div per pair (sermon, group) ---- */
+.om-sermon .om-spec, .om-group .om-spec { grid-template-columns: minmax(6rem, max-content) minmax(0, 1fr); margin-block-end: 32px; }
+.om-sermon .om-spec dt, .om-group .om-spec dt { padding-block-start: 16px; }
+.om-sermon .om-spec dd, .om-group .om-spec dd { padding-inline-start: 24px; }
+.om-sermon .om-spec > div, .om-group .om-spec > div { display: contents; }
+.om-sermon .om-spec dd, .om-group .om-spec dd { overflow-wrap: anywhere; }
+.om-sermon > .om-spec { max-inline-size: 900px; }
+.om-crumb { margin: 0 0 16px; font-size: var(--om-t-meta); }
+.om-crumb a { color: var(--hm-text); }
+.om-cap a { color: inherit; }
+.om-sermon .om-phead .om-cap, .om-group .om-phead .om-cap { margin: 0 0 8px; }
+.om-series .om-phead__lede + .om-cap { margin-block-start: 16px; }
+
+/* ---- join a group ---- */
+.om-join { align-content: start; padding-block-start: 16px; border-top: 2px solid var(--hm-text); }
+.om-join__note { margin: 0; color: var(--om-mute); font-size: var(--om-t-meta); }
+@media (min-width: 1101px) { .om-join { top: 24px; } }
+
+/* ---- notices ---- */
+.om-notices__lead { margin-block-end: clamp(32px, 5vw, 56px); padding: clamp(20px, 3vw, 32px); border: 2px solid var(--hm-text); }
+.om-notices__lead .om-cap { margin: 0 0 8px; }
+.om-body .om-notices__lead h2 { margin: 0 0 12px; font-size: var(--om-t-h2); line-height: 1.05; overflow-wrap: anywhere; }
+.om-notices__lead h2 a { color: inherit; text-decoration: none; }
+.om-notices__lead h2 a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.om-notices__lead p { max-inline-size: 60ch; }
+.om-notice-page > .om-btn, .om-notice-page > p { max-inline-size: 66ch; }
+
+/* ---- sections ---- */
+.om-givecta, .om-visitcta, .om-sermonlatest, .om-eventup, .om-pagecards, .om-live { margin-block: clamp(24px, 4vw, 48px) 0; }
+.om-givecta { display: grid; gap: 12px; padding: clamp(28px, 5vw, 56px); background: var(--hm-text); color: var(--hm-bg); }
+.om-body .om-givecta__h { margin: 0; font-size: var(--om-t-h2); line-height: 1.05; }
+.om-givecta__line { margin: 0; max-inline-size: 60ch; font-size: var(--om-t-lede); line-height: 1.45; }
+.om-givecta__act { margin: 12px 0 0; }
+.om-visitcta { display: grid; gap: 12px; padding-block-start: 20px; border-top: 2px solid var(--hm-text); }
+.om-body .om-visitcta__h { margin: 0; font-size: var(--om-t-h2); line-height: 1.05; }
+.om-visitcta__addr { margin: 0; font: 600 var(--om-t-body)/1.4 var(--hm-font-mono); }
+.om-visitcta__note { margin: 0; max-inline-size: 60ch; font-size: var(--om-t-lede); line-height: 1.45; }
+.om-visitcta__act { margin: 12px 0 0; }
+.om-sermonlatest { padding-block-start: 20px; border-top: 2px solid var(--hm-text); }
+.om-body .om-sermonlatest__h, .om-body .om-eventup__h, .om-body .om-pagecards__h, .om-body .om-live__h { margin: 0 0 20px; font-size: var(--om-t-h2); line-height: 1.05; }
+.om-body .om-sermonlatest__title { margin: 8px 0 0; font-size: var(--om-t-h3); line-height: 1.1; overflow-wrap: anywhere; }
+.om-sermonlatest__title a { color: inherit; text-decoration: none; }
+.om-sermonlatest__title a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.om-sermonlatest__by { margin: 8px 0 20px; color: var(--om-mute); }
+.om-sermonlatest .om-cap { margin: 0; }
+.om-sermonlatest__more, .om-eventup__more { margin: 20px 0 0; }
+.om-live__note { max-inline-size: 60ch; color: var(--om-mute); }
+.om-live .om-video { max-inline-size: 960px; }
+.om-pagecards .om-card__sum { overflow-wrap: anywhere; }
+
+/* ---- narrow screens ---- */
+@media (max-width: 860px) {
+  .om-row__side { text-align: start; }
+  .om-body .om-row__main h3 { font-size: 22px; }
+  .om-sermon .om-spec, .om-group .om-spec { grid-template-columns: minmax(5rem, max-content) minmax(0, 1fr); }
+  .om-sermon .om-spec dd, .om-group .om-spec dd { padding-inline-start: 16px; }
+  .om-eventup .om-rows > li { grid-template-columns: minmax(0, 1fr); }
+  .om-filters label, .om-filters select { inline-size: 100%; }
+  .om-body .om-notices__lead h2, .om-body .om-givecta__h, .om-body .om-visitcta__h, .om-body .om-sermonlatest__h, .om-body .om-eventup__h, .om-body .om-pagecards__h, .om-body .om-live__h { font-size: var(--om-t-h3); }
+}
+@media (max-width: 420px) {
+  .om-player { padding: 10px; }
+  .om-givecta { padding: 24px 20px; }
+  .om-body .om-sermonlatest__title { font-size: var(--om-t-h4); }
+}
+
+/* ---- week board (event-calendar's week_times) and the footer box ---- */
+/* The footer box shows only when the plugin printed a week; on sites without the
+   plugin, or without services, nothing changes. */
+.om-times:not(:has(.hm-ec-week)) { display: none; }
+.om-body .hm-ec-week { display: grid; border-top: 2px solid var(--hm-text); }
+.om-body .hm-ec-week > h2 { margin: 0; padding-block: 16px 12px; font-size: var(--om-t-h3); }
+.om-body .hm-ec-week__day { display: grid; grid-template-columns: minmax(0, 150px) minmax(0, 1fr); gap: 8px 20px; align-items: baseline; padding-block: 14px; border-bottom: 1px solid var(--om-line); }
+.om-body .hm-ec-week__day h3 { margin: 0; font: 600 15px/1.3 var(--hm-font-mono); letter-spacing: .03em; text-transform: uppercase; }
+.om-body .hm-ec-week__day ul { display: flex; flex-wrap: wrap; gap: 8px 26px; margin: 0; padding: 0; list-style: none; }
+.om-body .hm-ec-week__row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; min-width: 0; font-size: var(--om-t-body); }
+.om-body .hm-ec-week__time { font: var(--om-hw) 28px/1 var(--hm-font-heading); font-variant-numeric: lining-nums; }
+.om-body .hm-ec-week__title { color: var(--hm-text); }
+.om-body .hm-ec-week__badge { display: inline-block; padding: 1px 8px; border: 1px solid var(--hm-text); border-radius: var(--hm-radius-sm); font: 600 var(--om-t-label)/1.5 var(--hm-font-mono); letter-spacing: .04em; text-transform: uppercase; }
+.om-body .hm-ec-week__venue, .om-body .hm-ec-week__status { color: var(--om-mute); font-size: var(--om-t-meta); }
+.om-body .hm-ec-week__changed { color: var(--hm-text); font-weight: 700; text-decoration: underline; text-decoration-color: var(--hm-primary); text-decoration-thickness: 3px; text-underline-offset: 4px; }
+.om-body .hm-ec-week__more { display: inline-flex; align-items: center; min-height: 44px; margin-block-start: 12px; color: var(--hm-text); font-weight: 600; }
+
+.om-times { margin-block-start: 32px; padding: 18px; border: 2px solid var(--om-edge); }
+.om-footer .om-times__h { margin: 0 0 10px; color: var(--hm-text); font: 600 var(--om-t-label)/1.4 var(--hm-font-mono); letter-spacing: .06em; text-transform: uppercase; }
+.om-times .hm-ec-week { display: grid; border-top: 2px solid var(--hm-text); }
+.om-times .hm-ec-week > h2 { display: none; }
+.om-times .hm-ec-week__day { display: grid; grid-template-columns: minmax(0, 7rem) minmax(0, 1fr); gap: 4px 12px; align-items: baseline; padding-block: 6px; border-bottom: 1px solid var(--om-line); font: 500 var(--om-t-meta)/1.6 var(--hm-font-mono); font-variant-numeric: tabular-nums; }
+.om-times .hm-ec-week__day h3 { margin: 0; color: var(--hm-text); font: 600 var(--om-t-label)/1.6 var(--hm-font-mono); letter-spacing: .03em; text-transform: uppercase; }
+.om-times .hm-ec-week__day ul { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.om-times .hm-ec-week__row { display: flex; flex-wrap: wrap; gap: 0 8px; min-width: 0; }
+.om-times .hm-ec-week__time { color: var(--hm-text); font: 700 var(--om-t-meta)/1.6 var(--hm-font-mono); }
+.om-times .hm-ec-week__badge { font-size: var(--om-t-label); text-transform: uppercase; }
+.om-times .hm-ec-week__changed { color: var(--hm-text); font-weight: 700; text-decoration: underline; text-decoration-color: var(--hm-primary); text-decoration-thickness: 3px; text-underline-offset: 3px; }
+.om-times .hm-ec-week__more { display: inline-flex; align-items: center; min-height: 44px; }
+@media (max-width: 860px) {
+  .om-body .hm-ec-week__day { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .om-times { margin-block-start: 24px; }
+}

@@ -1,0 +1,6 @@
+{{define "content"}}{{$e := .Entity}}{{$a := .Attrs}}{{$title := .Page.Name}}{{with $e}}{{$title = .Title}}{{end}}
+<article class="om-wrap om-entry om-notice-page">
+<header class="om-phead"><h1 class="om-phead__title">{{$title}}</h1>{{with $a.week_of}}<p class="om-cap"><time datetime="{{formatDate . "2006-01-02"}}">{{t $ "week_of" (formatDate . "2 January 2006")}}</time></p>{{end}}</header>
+{{with $a.pdf}}{{$u := printf "%v" (cta .)}}{{if ne $u "#"}}<p><a class="om-btn" href="{{$u}}">{{t $ "download_pdf"}}</a></p>{{end}}{{end}}
+{{template "page-body" .}}
+</article>{{end}}

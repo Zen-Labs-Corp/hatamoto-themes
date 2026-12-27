@@ -1,0 +1,14 @@
+{{/* Cards for the nested pages under one parent path (parent "life-events" lists /life-events/<child>). query has no parent key, so it takes the nested-page entries (100 at most) and keeps those whose URL is exactly one level below the parent. With link_param each card links to the child page with ?<link_param>=<child slug>. Markup as om-card, with the computed address. */}}
+{{define "section-page_cards"}}{{$c := .Content}}{{with trim (printf "%v" (default "" $c.parent))}}{{$pre := printf "/%s/" (trim .)}}{{$pre = replace $pre "//" "/"}}{{$param := trim (printf "%v" (default "" $c.link_param))}}{{$r := query (dict "schema" "nested-page" "order" "name" "limit" 100)}}{{$n := 0}}{{range $r.Items}}{{if and (hasPrefix .URL $pre) (not (contains (trimPrefix .URL $pre) "/")) (trimPrefix .URL $pre)}}{{$n = add $n 1}}{{end}}{{end}}{{if $n}}
+<section class="om-wrap om-pagecards">
+  {{with $c.heading}}<h2 class="om-pagecards__h" {{hmf "heading"}}>{{.}}</h2>{{end}}
+  <div class="om-grid">{{range $r.Items}}{{$slug := trimPrefix .URL $pre}}{{if and (hasPrefix .URL $pre) (not (contains $slug "/")) $slug}}{{$href := .URL}}{{if $param}}{{$href = printf "%s?%s=%s" .URL (urlquery $param) (urlquery $slug)}}{{end}}
+    <article class="om-card">
+      {{with .Image}}{{with imgsrc .}}<img class="om-card__img" src="{{.}}" alt="" loading="lazy" width="800" height="533">{{end}}{{end}}
+      <div class="om-card__body">
+        <h3 class="om-card__title"><a class="om-card__link" href="{{$href}}">{{.Title}}</a></h3>
+        {{with .Excerpt}}<p class="om-card__sum">{{.}}</p>{{end}}
+      </div>
+    </article>{{end}}{{end}}
+  </div>
+</section>{{end}}{{end}}{{end}}

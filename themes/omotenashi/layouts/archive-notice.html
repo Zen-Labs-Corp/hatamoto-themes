@@ -1,0 +1,19 @@
+{{define "content"}}{{$root := .}}{{$r := query (dict "schema" "notice" "order" "-attr:week_of" "limit" 12 "page" (pageNum .))}}
+<section class="om-wrap om-notices">
+{{template "om-page-head" (dict "Title" .Page.Name "Lede" .Page.Description)}}
+{{if $r.Items}}{{with index $r.Items 0}}<article class="om-notices__lead">
+{{with .Attrs.week_of}}<p class="om-cap"><time datetime="{{formatDate . "2006-01-02"}}">{{t $root "week_of" (formatDate . "2 January 2006")}}</time></p>{{end}}
+<h2><a href="{{.URL}}">{{.Title}}</a></h2>
+{{with .Excerpt}}<p>{{.}}</p>{{end}}
+{{with .Attrs.pdf}}{{$u := printf "%v" (cta .)}}{{if ne $u "#"}}<p><a class="om-btn" href="{{$u}}">{{t $root "download_pdf"}}</a></p>{{end}}{{end}}
+</article>{{end}}
+{{if gt (len $r.Items) 1}}<h2 class="om-more__h">{{t . "earlier_weeks"}}</h2>
+<ol class="om-rows">{{range $i, $it := $r.Items}}{{if $i}}<li class="om-row">
+<p class="om-row__when">{{with $it.Attrs.week_of}}<time datetime="{{formatDate . "2006-01-02"}}">{{formatDate . "2 Jan 2006"}}</time>{{end}}</p>
+<div class="om-row__main"><h3><a href="{{$it.URL}}">{{$it.Title}}</a></h3></div>
+<p class="om-row__side">{{with $it.Attrs.pdf}}{{$u := printf "%v" (cta .)}}{{if ne $u "#"}}<a href="{{$u}}">{{t $root "download_pdf"}}</a>{{end}}{{end}}</p>
+</li>{{end}}
+{{end}}</ol>{{end}}
+{{else}}<p class="hm-empty">{{t . "nothing_here_yet"}}</p>{{end}}
+{{template "om-pager" (dict "R" $r "Q" "" "V" .)}}
+</section>{{end}}

@@ -48,3 +48,18 @@ layouts are checked by hand against the museum site type (`site-types/museum`); 
   `... --shots build/shots/omo-after` here on the same calendar day (the seed's dates are relative), then
   `node themes/omotenashi/dev/shot-diff.mjs <before-dir> <after-dir>`. Repeat with `shoot-dark.mjs` for dark. To compare
   the HTML, `curl` each shot path of both running sites, drop the stylesheet hash and the CSRF values, and `diff`.
+
+## Parish
+
+`dev/site-type` stays `charity`; the parish layouts and sections are checked against the parish site
+type (`site-types/parish`) with a derived seed (green accent, header button "Give", notice off, a
+sermon with audio and one with a video link). Run from the repo root:
+
+- `python3 themes/omotenashi/dev/parish-seed.py /tmp/omo-parish && DEV_SITE_SEED=/tmp/omo-parish/seed.json scripts/dev-site.sh parish themes/omotenashi --shots build/shots/omotenashi-parish`
+  (every shot path of the site type must answer; `/nope` is the 404).
+- Light and dark, 1440 and 390, plus the week board: start the site with the same seed and `--serve`, then
+  `node themes/omotenashi/dev/shoot-parish.mjs http://127.0.0.1:<port> build/shots/omotenashi-parish-x`.
+  The seeder installs no plugin, so `parish-fixture.html` (the event calendar's week markup) is swapped into the
+  footer box and into `/times`. Re-copy it when the plugin's markup changes.
+- Charity and museum must not change: same before/after procedure as above (`shot-diff.mjs`), light and with
+  `shoot-dark.mjs` (it also shoots the two cause pages without a photo).

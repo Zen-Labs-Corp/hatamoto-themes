@@ -1,0 +1,10 @@
+{
+  "x-hm-section": {"title": "Give call to action", "description": "A short band inviting a gift: heading, a line and one button. The button goes to /donate unless you set another link", "example": {"heading": "Keep the doors open", "line": "Everything here is paid for by gifts from the congregation and neighbours.", "button_label": "Give", "button_url": "/donate"}},
+  "type": "object",
+  "properties": {
+    "heading": {"type": "string", "title": "Heading", "x-hm-field": "plaintext"},
+    "line": {"type": "string", "title": "Line", "x-hm-field": "plaintext"},
+    "button_label": {"type": "string", "title": "Button text", "x-hm-field": "plaintext"},
+    "button_url": {"type": "string", "title": "Button link", "description": "Defaults to /donate", "default": "/donate", "x-hm-field": "url"}
+  }
+}
