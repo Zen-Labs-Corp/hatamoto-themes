@@ -3,6 +3,8 @@
    Every selector starts from a class or attribute that only club pages print
    (km-entity--team, km-entity--venue, km-team*, km-venue*, km-result*,
    hm-section--logo_strip, [data-km-bar]), so a studio site renders as before.
+   One exception, a phone fix: a post's featured image bled 1.5rem past the page padding
+   (20px here), 4px wider than a 390px screen; studio seed pages print no post image.
    Tokens only; square corners and 1.5px rules like the rest of the theme. */
 
 /* ---- team page ---- */
@@ -71,3 +73,6 @@
 :root[data-km-bar] .hm-popups-bar.hm-popups-top a { color: inherit; }
 :root[data-km-bar] .hm-popups-bar.hm-popups-top :focus-visible { outline-color: currentColor; }
 :root[data-km-bar] body:has(.km-menu[open]) .hm-popups-bar { visibility: hidden; }
+
+/* ---- post page: the featured image bleeds by the page padding, not the built-in 1.5rem ---- */
+@media (max-width: 600px) { .km-body .hm-article__image { margin-inline: calc(var(--km-pad) * -1); } }

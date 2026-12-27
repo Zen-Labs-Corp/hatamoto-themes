@@ -6,6 +6,7 @@
 - Home: `results_strip` section (last played matches with W, D or L); styles for the Fixtures plugin's next match, fixtures, results and league table (readable on phones: P W D L GD Pts, W/D/L as letters) and for the sponsor logo strip.
 - Members join, account and household sections in kasumi's look.
 - Team pages print one `SportsTeam` JSON-LD node.
+- Post pages: the featured image no longer overflows a 390 px screen by 4 px.
 - New settings: `sport_name` (for team JSON-LD) and `status_bar` (paints the Popups announcement bar in the club colour; off by default). Studio pages are unchanged.
 
 ## 0.2.1
