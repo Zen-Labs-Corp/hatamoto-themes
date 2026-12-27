@@ -161,8 +161,7 @@ are generated, or committed: photos for `hotel` (credits in
 `hotel/media/CREDITS.md`), photos for `blog` (`blog/media/CREDITS.md`), synthetic illustrations for `realty`
 (`realty/media/CREDITS.md`), `dealer` (`dealer/media/CREDITS.md`) and `directory`
 (`directory/media/CREDITS.md`), generated images for `studio`
-(`studio/media/CREDITS.md`), generated images for `cowork`
-(`cowork/media/CREDITS.md`), `restaurant`, `jobs`, `agency`, `saas`, `firm`, `band`, `conference`, `venue` and `club` (no files), photos for `salon`
+(`studio/media/CREDITS.md`) and `cowork` (`cowork/media/CREDITS.md`), `restaurant`, `jobs`, `agency`, `saas`, `firm`, `band`, `conference`, `venue` and `club` (no files), photos for `salon`
 (`salon/media/CREDITS.md`), photos for `charity`
 (`charity/media/CREDITS.md`) and photos for `publisher`
 (`publisher/media/CREDITS.md`) and photos for `tours`
