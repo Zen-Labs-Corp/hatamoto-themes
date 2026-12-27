@@ -9,8 +9,8 @@
 {{template "page-body" .}}
 </div>
 <aside id="join" class="om-entry__side om-join">
-{{if ne (printf "%v" $a.open) "false"}}{{if or (queryParam . "group") .Submitted .FormError}}{{with index .Forms "group-join"}}{{template "section-dispatch" (dict "Type" "contact_form" "Content" (dict "form_slug" "group-join" "heading" (t $root "ask_to_join") "heading_level" "2") "Page" (dict "Forms" $root.Forms "Path" $root.Path "Submitted" $root.Submitted "FormError" $root.FormError))}}{{end}}
-<p class="om-join__note">{{t . "no_address_note"}}</p>{{else}}<a class="om-btn om-btn--accent" href="?group={{urlquery $slug}}#join">{{t . "ask_to_join"}}</a>{{end}}{{else}}<p>{{t . "group_closed"}}</p>{{end}}
+{{$hasForm := (index .Forms "group-join").Slug}}{{if ne (printf "%v" $a.open) "false"}}{{if $hasForm}}{{if or (queryParam . "group") .Submitted .FormError}}{{template "section-dispatch" (dict "Type" "contact_form" "Content" (dict "form_slug" "group-join" "heading" (t $root "ask_to_join") "heading_level" "2") "Page" (dict "Forms" $root.Forms "Path" $root.Path "Submitted" $root.Submitted "FormError" $root.FormError))}}
+<p class="om-join__note">{{t . "no_address_note"}}</p>{{else}}<a class="om-btn om-btn--accent" href="?group={{urlquery $slug}}#join">{{t . "ask_to_join"}}</a>{{end}}{{end}}{{else}}<p>{{t . "group_closed"}}</p>{{end}}
 </aside>
 </div>
 </article>{{end}}
