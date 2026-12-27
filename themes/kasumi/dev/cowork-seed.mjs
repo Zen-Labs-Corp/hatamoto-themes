@@ -17,6 +17,8 @@ home.sections = home.sections.flatMap((b) => {
 });
 // one space names its location by slug (the field is free text): the page must still find it
 s.entries.space.find((e) => e.slug === 'desk-area').attributes.location = 'canal-street';
+// a location with an address and nothing else: no empty facts list
+s.entries.location.push({ name: 'Westside', slug: 'westside', days_ago: 10, content: '<p>Opening soon.</p>', attributes: { address: '2 Mill Lane, Fennick FN1 2AB' } });
 s.theme_settings = { ...(s.theme_settings || {}), kasumi: { ...(s.theme_settings?.kasumi || {}), preset: 'bright' } };
 mkdirSync(dirname(out), { recursive: true });
 writeFileSync(out, JSON.stringify(s, null, 2) + '\n');

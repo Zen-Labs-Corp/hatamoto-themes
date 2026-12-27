@@ -11,7 +11,7 @@
 {{/* Opening hours list. Arg: public_hours (a list of days, opens, closes). Prints nothing for anything else. */}}
 {{define "km-hours"}}{{if eq (printf "%T" .) "[]interface {}"}}<ul class="km-hours">{{range .}}<li><span class="km-mono">{{.days}}</span> {{.opens}}&ndash;{{.closes}}</li>{{end}}</ul>{{end}}{{end}}
 {{/* Facts of a location as a spec list. Arg: the location's Attrs. */}}
-{{define "km-location-facts"}}{{$a := .}}<dl class="km-spec km-loc__facts">{{if $a.public_hours}}<div><dt class="km-cap">Open to visitors</dt><dd>{{template "km-hours" $a.public_hours}}</dd></div>{{end}}
+{{define "km-location-facts"}}{{$a := .}}{{if or $a.public_hours $a.member_hours $a.transit $a.parking $a.access_notes $a.phone}}<dl class="km-spec km-loc__facts">{{if $a.public_hours}}<div><dt class="km-cap">Open to visitors</dt><dd>{{template "km-hours" $a.public_hours}}</dd></div>{{end}}
 {{with $a.member_hours}}<div><dt class="km-cap">Members</dt><dd>{{.}}</dd></div>{{end}}{{with $a.transit}}<div><dt class="km-cap">Getting here</dt><dd>{{.}}</dd></div>{{end}}
 {{with $a.parking}}<div><dt class="km-cap">Parking</dt><dd>{{.}}</dd></div>{{end}}{{with $a.access_notes}}<div><dt class="km-cap">Access</dt><dd>{{.}}</dd></div>{{end}}
-{{with $a.phone}}<div><dt class="km-cap">Phone</dt><dd><a href="{{telHref .}}">{{.}}</a></dd></div>{{end}}</dl>{{end}}
+{{with $a.phone}}<div><dt class="km-cap">Phone</dt><dd><a href="{{telHref .}}">{{.}}</a></dd></div>{{end}}</dl>{{end}}{{end}}
