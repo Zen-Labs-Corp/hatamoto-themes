@@ -1,0 +1,31 @@
+<!-- Dev only, never packaged. The markup of the members plugin's sections, every class and element kept, content invented. Each template is wrapped the way the engine wraps a page block. shoot-club.mjs swaps one template into a seed page. Re-copy when the plugin changes. -->
+<template id="pricing">
+<section class="hm-section hm-section--members_pricing"><div class="hm-mb hm-pricing"><h2>Choose a plan</h2><form method="post" action="/p/members/checkout"><fieldset class="hm-fs"><legend class="hm-vh">Billing</legend><input type="radio" name="interval" value="month" id="hm-int-m"><label class="hm-int" for="hm-int-m">Monthly</label><input type="radio" name="interval" value="year" id="hm-int-y" checked><label class="hm-int" for="hm-int-y">Yearly</label>
+<fieldset class="hm-fs hm-tiers"><legend class="hm-vh">Plan</legend>
+<label class="hm-tier"><input type="radio" name="tier" value="playing" checked> <strong>Playing member</strong>
+<p><span class="hm-m">£12 / month</span><span class="hm-y">£120 / year</span></p>
+<ul><li>Matches and training</li><li>Club insurance</li><li>Kit discount</li></ul></label>
+<label class="hm-tier"><input type="radio" name="tier" value="social"> <strong>Social member</strong>
+<p><span class="hm-m">£4 / month</span><span class="hm-y">£40 / year</span></p>
+<ul><li>Clubhouse and events</li></ul></label>
+<div class="hm-tier"><strong>Family household</strong>
+<p><span class="hm-m">£30 / month</span><span class="hm-y">£300 / year</span></p>
+<p><small>Up to 2 adults</small></p><ul><li>Everyone on one account</li><li>Junior training</li></ul><p><a href="/account?household=family#people">Choose people and join</a></p></div>
+</fieldset></fieldset>
+<input type="hidden" name="from" value="/subscribe">
+<p><button type="submit">Continue to checkout</button></p>
+<p><small>Prices in your currency at checkout. Cancel any time from your account.</small></p>
+</form></div></section>
+</template>
+<template id="account">
+<section class="hm-section hm-section--members_account"><div class="hm-mb"><p>alex@example.org</p><h2>Your plan</h2><p><strong>Family household</strong></p><p><small>Renews 1 Aug 2027</small></p><p><a href="/p/members/portal">Manage billing</a></p><div id="people"><h3>Who is on it?</h3><p>Family household: 2 of 5, up to 2 adults. Ages up to 18.</p><ul class="hm-people"><li><span class="hm-person"><strong>Alex Reid</strong> (you, payer) · Adult</span><small>emergency contact on file</small></li><li><span class="hm-person"><strong>Sam Reid</strong> · Under 12s · 2016-04-02</span><small>medical note on file · <em>parental consent needed</em></small><form method="post" action="/p/members/prefs"><input type="hidden" name="person" value="remove"><button type="submit">Remove</button></form></li></ul><h3>Add a person</h3><div class="hm-person-form"><form method="post" action="/p/members/prefs"><label><span>Name</span> <input type="text" name="name" maxlength="80" required></label><label><span>Date of birth</span> <input type="date" name="dob"></label><label><span>Emergency contact phone</span> <input type="tel" name="emergency_phone" maxlength="40"></label><label><input type="checkbox" name="payer" value="1"> This is me, the person who pays</label><p><button type="submit">Add</button></p></form></div></div><h3>What should we send you?</h3><form method="post" action="/p/members/prefs"><label><input type="checkbox" name="list" value="news" checked> <span><span>Club news</span> <small>Match reports and events</small></span></label><label><input type="checkbox" name="list" value="fixtures"> <span><span>Fixture changes</span> <small>Postponements and kick-off times</small></span></label><p><button type="submit">Save</button></p></form><form method="post" action="/p/members/signout"><button type="submit">Sign out</button></form></div></section>
+</template>
+<template id="welcome">
+<section class="hm-section hm-section--members_welcome"><div class="hm-mb"><h2>You're in. Paid for 2026/27</h2><p>Receipt sent to alex@example.org</p><p>We signed you in on this device.</p><h3>What should we send you?</h3><form method="post" action="/p/members/prefs"><label><input type="checkbox" name="list" value="news" checked> <span><span>Club news</span> <small>Match reports and events</small></span></label><label><input type="checkbox" name="list" value="fixtures"> <span><span>Fixture changes</span></span></label><p><button type="submit">Save</button></p></form><p><a href="/account">Your account</a></p></div></section>
+</template>
+<template id="signin">
+<section class="hm-section hm-section--members_signin"><div class="hm-mb"><p class="hm-mb-flash" role="alert">That link has expired or was already used. Ask for a new one below.</p><p>We'll email you a link. No password.</p><form method="post" action="/p/members/signin"><input type="hidden" name="from" value="/account"><label>Email<input type="email" name="email" required autocomplete="email"></label><p><button type="submit">Email me a link</button></p></form><p><small>The link works once, for 15 minutes.</small></p><p><small>Not a member yet? <a href="/signin?join=1">Join free</a></small></p></div></section>
+</template>
+<template id="signup">
+<section class="hm-section hm-section--members_signup"><div class="hm-mb"><h2>Get club news by email</h2><p>Match reports and events, once a week.</p><form method="post" action="/p/members/signup"><input type="hidden" name="page" value="/"><label>Email<input type="email" name="email" required autocomplete="email" placeholder="Your email"></label><p><button type="submit">Sign up</button></p></form><p><small>We'll email you a link to confirm. No password. You can leave at any time.</small></p></div></section>
+</template>
