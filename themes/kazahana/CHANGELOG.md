@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.10.0
+## 1.9.1
 
 - Episode pages show the -15 s, +30 s, play and speed controls for every episode with audio, also when the episode has no type or guests set. The speed button now steps through 1x, 1.25x, 1.5x and 2x.
 - The player is named after the episode for screen readers, and every episode's transcript can be linked with `#transcript` (it opens by itself on episodes with audio).
