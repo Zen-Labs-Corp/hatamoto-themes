@@ -1,0 +1,19 @@
+{{define "content"}}<div class="km-page">
+<div class="km-wrap">{{template "km-crumbs" dict "Root" . "Title" .Page.Name}}</div>
+<header class="km-phead"><div class="km-wrap km-phead__grid"><h1 class="km-phead__title">{{.Page.Name}}</h1>
+{{with .Page.Description}}<p class="km-phead__lede">{{.}}</p>
+{{end}}</div></header>
+<section class="km-wrap km-listing km-teams">{{if .Items}}
+{{$labels := dict "senior" "Senior" "junior" "Junior" "masters" "Masters" "social" "Social" "other" "Other"}}{{$order := list "senior" "junior" "masters" "social" "other"}}{{$groups := groupBy .Items "section"}}
+{{range $k := $order}}{{range $groups}}{{if eq (printf "%v" .Key) $k}}<div class="km-group" id="km-section-{{$k}}"><h2 class="km-group__name km-cond">{{index $labels $k}}</h2>
+<div class="km-team-grid">{{range .Items}}{{template "km-team-card" dict "Item" . "H" 3}}
+{{end}}</div></div>
+{{end}}{{end}}{{end}}
+{{/* a section value outside the enum, or none: listed last under the raw key (no heading when empty) */}}
+{{range $groups}}{{$key := printf "%v" .Key}}{{if not (contains "|senior|junior|masters|social|other|" (printf "|%s|" $key))}}{{$h := 2}}{{if $key}}{{$h = 3}}{{end}}<div class="km-group">{{if .Key}}<h2 class="km-group__name km-cond">{{.Key}}</h2>{{end}}
+<div class="km-team-grid">{{range .Items}}{{template "km-team-card" dict "Item" . "H" $h}}
+{{end}}</div></div>
+{{end}}{{end}}
+{{else}}<p class="hm-empty">{{t . "nothing_here_yet"}}</p>
+{{end}}{{template "pagination" .}}
+</section></div>{{end}}
