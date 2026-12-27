@@ -1,0 +1,22 @@
+{{define "content"}}{{$e := .Entity}}{{$a := .Attrs}}{{$title := .Page.Name}}{{$img := ""}}{{with $e}}{{$title = .Title}}{{$img = default .Image $a.squad_photo}}{{end}}
+{{$labels := dict "senior" "Senior" "junior" "Junior" "masters" "Masters" "social" "Social" "other" "Other"}}{{$sec := ""}}{{with $a.section}}{{$sec = default (printf "%v" .) (index $labels (printf "%v" .))}}{{end}}
+<article class="km-entity km-entity--team">
+<header class="km-chero km-team__head"><div class="km-wrap">
+{{template "km-crumbs" dict "Root" . "Title" $title}}
+<div class="km-chero__grid"><div class="km-chero__text">{{if or $sec $a.level}}<p class="km-cap km-team__kicker">{{$sec}}{{if and $sec $a.level}} · {{end}}{{with $a.level}}{{.}}{{end}}</p>
+{{end}}<h1 class="km-chero__title">{{$title}}</h1>
+{{if or $a.age_group $a.gender}}<p class="km-lede km-team__group">{{$a.age_group}}{{if and $a.age_group $a.gender}} · {{end}}{{$a.gender}}</p>
+{{end}}</div>
+{{template "km-frame" dict "Image" $img "Alt" "" "Ratio" "32" "Eager" true}}</div></div></header>
+{{if or $a.training_summary $a.coach_email $a.league_url}}<dl class="km-spec km-wrap">
+{{with $a.training_summary}}<div><dt class="km-cap">Training</dt><dd>{{.}}</dd></div>{{end}}
+{{with $a.coach_email}}<div><dt class="km-cap">Coach contact</dt><dd><a href="{{safeHref (printf "mailto:%s" .)}}">{{.}}</a></dd></div>{{end}}
+{{with $a.league_url}}<div><dt class="km-cap">League</dt><dd><a href="{{safeHref .}}" rel="noopener">League table</a></dd></div>{{end}}
+</dl>
+{{end}}<div class="km-wrap km-cbody"><div class="km-entity__main">{{template "page-body" .}}</div>
+<aside class="km-next km-team__fx" aria-label="Fixtures and results">{{template "plugin/fixtures/team" .}}</aside></div>
+{{with $a.sponsor_name}}<section class="km-band-sec km-team__sponsor"><div class="km-wrap"><h2 class="km-sh km-cond">Team sponsor</h2>
+{{$name := .}}{{$logo := ""}}{{with $a.sponsor_logo}}{{with imgsrc .}}{{$logo = .}}{{end}}{{end}}
+{{with $a.sponsor_url}}<a class="km-sponsor" href="{{safeHref .}}" rel="noopener sponsored">{{if $logo}}<img src="{{$logo}}" alt="{{$name}}" loading="lazy">{{else}}<span>{{$name}}</span>{{end}}</a>{{else}}<p class="km-sponsor">{{if $logo}}<img src="{{$logo}}" alt="{{$name}}" loading="lazy">{{else}}<span>{{$name}}</span>{{end}}</p>{{end}}
+</div></section>
+{{end}}</article>{{template "km-team-ld" .}}{{end}}
