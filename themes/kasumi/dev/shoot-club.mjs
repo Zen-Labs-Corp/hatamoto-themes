@@ -79,6 +79,11 @@ for (const mode of ['light', 'dark']) {
         for (const k of ['W', 'D', 'L']) if (!vis[k]) problems.push(`${where}: standings column ${k} hidden`);
         console.log(`${where}: standings columns shown`, JSON.stringify(vis));
       }
+      if (id === 'team-empty') {
+        // the plugin prints an empty .fx-team wrapper on a team with no matches: no aside, no extra column
+        const aside = await page.evaluate(() => { const a = document.querySelector('.km-team__fx'); return { shown: !!a && getComputedStyle(a).display !== 'none', cols: getComputedStyle(document.querySelector('.km-cbody')).gridTemplateColumns.split(' ').length }; });
+        if (aside.shown || aside.cols !== 1) problems.push(`${where}: empty fixtures wrapper still shows an aside (${JSON.stringify(aside)})`);
+      }
       if (id.startsWith('team') && id !== 'teams') {
         const ld = await page.evaluate(() => [...document.querySelectorAll('script[type="application/ld+json"]')].flatMap((s) => {
           let j; try { j = JSON.parse(s.textContent); } catch { return [{ bad: true, head: !!s.closest('head') }]; }
