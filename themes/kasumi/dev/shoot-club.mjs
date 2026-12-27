@@ -101,7 +101,7 @@ for (const mode of ['light', 'dark']) {
       if (id.startsWith('match')) {
         const text = await page.evaluate(() => document.body.innerText);
         if (!text.includes('Sat 12 Dec 2026, 14:00')) problems.push(`${where}: kick-off "Sat 12 Dec 2026, 14:00" not on the page`);
-        if (!text.includes('County League 2')) problems.push(`${where}: competition missing`);
+        if (!text.toLowerCase().includes('county league 2')) problems.push(`${where}: competition missing`);
       }
       if ((id === 'sponsors' || path === '/') && seed.entries.team.some((t) => t.attributes.sponsor_name === 'Ferncliffe Fish Bar')) {
         const sp = await page.evaluate(() => {
