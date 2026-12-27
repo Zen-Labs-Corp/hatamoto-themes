@@ -83,7 +83,9 @@ port() { python3 -c 'import socket;s=socket.socket();s.bind(("127.0.0.1",0));pri
 
 # Postgres: a fresh cluster, trust auth, loopback only. A port can be taken
 # between the probe and the bind, so retry on "already in use".
-"$PG_BIN/initdb" -D "$W/pg" -U hatamoto --auth=trust >/dev/null
+# UTF8 is needed whatever the shell locale: seeds hold non-ASCII (m²).
+"$PG_BIN/initdb" -D "$W/pg" -U hatamoto --auth=trust -E UTF8 --locale=C.UTF-8 >/dev/null 2>&1 ||
+  { rm -rf "$W/pg"; "$PG_BIN/initdb" -D "$W/pg" -U hatamoto --auth=trust -E UTF8 --locale=C >/dev/null; }
 for _ in 1 2 3 4 5; do
   PGPORT=$(port)
   if "$PG_BIN/pg_ctl" -D "$W/pg" -o "-p $PGPORT -k $W -c listen_addresses=127.0.0.1" -l "$W/pg.log" -w start >/dev/null; then PG=1; break; fi
