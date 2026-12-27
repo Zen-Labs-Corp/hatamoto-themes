@@ -181,7 +181,7 @@ for (const scheme of ['light', 'dark']) {
     const normal = await page.locator(sel).first().evaluate((el) => { const c = getComputedStyle(el).borderTopColor; el.setAttribute('aria-invalid', 'true'); return c; });
     await page.waitForTimeout(400); // the default theme eases border colours
     const r = await page.evaluate((normal) => {
-      const parse = (c) => { const m = c.match(/[\d.]+/g).map(Number); return { r: m[0], g: m[1], b: m[2], a: m.length > 3 ? m[3] : 1 }; };
+      const parse = (c) => { const m = c.match(/[\d.]+/g).map(Number); if (c.startsWith('color(')) { if (!c.startsWith('color(srgb')) throw new Error('unparsed colour ' + c); return { r: m[0] * 255, g: m[1] * 255, b: m[2] * 255, a: m.length > 3 ? m[3] : 1 }; } return { r: m[0], g: m[1], b: m[2], a: m.length > 3 ? m[3] : 1 }; };
       const over = (f, b) => ({ r: f.r * f.a + b.r * (1 - f.a), g: f.g * f.a + b.g * (1 - f.a), b: f.b * f.a + b.b * (1 - f.a), a: 1 });
       const lum = (c) => { const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(c.r) + 0.7152 * f(c.g) + 0.0722 * f(c.b); };
       const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
