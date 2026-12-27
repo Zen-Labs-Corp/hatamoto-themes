@@ -170,6 +170,20 @@
         "description": "Optional page the status line links to.",
         "x-hm-field": "url",
         "default": ""
+      },
+      "sport_name": {
+        "type": "string",
+        "title": "Sport",
+        "description": "The sport your teams play, for search engines (for example Football, Netball). Used on team pages only. Leave empty to leave it out.",
+        "maxLength": 60,
+        "x-hm-field": "plaintext",
+        "default": ""
+      },
+      "status_bar": {
+        "type": "boolean",
+        "title": "Club colours for the announcement bar",
+        "description": "Paints the Popups plugin's top announcement bar in your secondary colour. Off keeps the plugin's own look. Needs the Popups plugin.",
+        "default": false
       }
     }
   }
