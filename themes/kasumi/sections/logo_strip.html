@@ -1,0 +1,14 @@
+{{/* core's logo_strip plus the club's team sponsors (team entries with sponsor_name); a site without a team type gets core's markup unchanged */}}
+{{define "section-logo_strip"}}{{$c := .Content}}{{$t := query (dict "schema" "team" "attr" "sponsor_name" "order" "name" "limit" 50)}}{{$seen := "|"}}{{range $c.logos}}{{if .name}}{{$seen = printf "%s%s|" $seen (lower (trim .name))}}{{end}}{{end}}{{$extra := 0}}{{range $t.Items}}{{with .Attrs.sponsor_name}}{{if not (contains $seen (printf "|%s|" (lower (trim (printf "%v" .)))))}}{{$extra = add $extra 1}}{{end}}{{end}}{{end}}<div class="hm-container hm-logo-strip hm-logo-strip--{{default "static" $c.variant}}">
+  {{if $c.heading}}<h2 class="hm-logo-strip__heading" {{hmf "heading"}}>{{$c.heading}}</h2>{{end}}
+  {{if or $c.logos $extra}}<div class="hm-logo-strip__viewport">
+    <ul class="hm-logo-strip__track">
+      {{range $i, $l := $c.logos}}{{with imgsrc $l.image}}<li class="hm-logo-strip__item hm-logo-strip__item--{{default "md" $l.size}}">{{if $l.link}}<a href="{{cta $l.link}}" rel="noopener">{{end}}<img src="{{.}}" alt="{{$l.name}}" loading="lazy" {{hmf "logos" $i "image"}}>{{if $l.link}}</a>{{end}}</li>{{end}}{{end}}
+      {{- range $t.Items}}{{$a := .Attrs}}{{with $a.sponsor_name}}{{$n := trim (printf "%v" .)}}{{if and $n (not (contains $seen (printf "|%s|" (lower $n))))}}{{$img := ""}}{{with $a.sponsor_logo}}{{with imgsrc .}}{{$img = .}}{{end}}{{end}}{{if $img}}<li class="hm-logo-strip__item hm-logo-strip__item--md">{{with $a.sponsor_url}}<a href="{{safeHref .}}" rel="noopener sponsored">{{end}}<img src="{{$img}}" alt="{{$n}}" loading="lazy">{{if $a.sponsor_url}}</a>{{end}}</li>{{else}}<li class="hm-logo-strip__item hm-logo-strip__item--text">{{with $a.sponsor_url}}<a href="{{safeHref .}}" rel="noopener sponsored">{{$n}}</a>{{else}}<span>{{$n}}</span>{{end}}</li>{{end}}{{end}}{{end}}{{end}}
+    </ul>
+    {{if eq (default "static" $c.variant) "marquee"}}<ul class="hm-logo-strip__track hm-logo-strip__track--clone" aria-hidden="true">
+      {{range $i, $l := $c.logos}}{{with imgsrc $l.image}}<li class="hm-logo-strip__item hm-logo-strip__item--{{default "md" $l.size}}"><img src="{{.}}" alt="" loading="lazy"></li>{{end}}{{end}}
+      {{- range $t.Items}}{{$a := .Attrs}}{{with $a.sponsor_name}}{{$n := trim (printf "%v" .)}}{{if and $n (not (contains $seen (printf "|%s|" (lower $n))))}}{{$img := ""}}{{with $a.sponsor_logo}}{{with imgsrc .}}{{$img = .}}{{end}}{{end}}{{if $img}}<li class="hm-logo-strip__item hm-logo-strip__item--md"><img src="{{$img}}" alt="" loading="lazy"></li>{{else}}<li class="hm-logo-strip__item hm-logo-strip__item--text"><span>{{$n}}</span></li>{{end}}{{end}}{{end}}{{end}}
+    </ul>{{end}}
+  </div>{{end}}
+</div>{{end}}
