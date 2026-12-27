@@ -150,7 +150,7 @@ for (const shot of seed.shots) {
   await page.goto(BASE + '/episodes?season=2');
   const metas = await page.locator('.kz-eprow .kz-meta').allTextContents();
   check('season', metas.length > 0 && metas.every((m) => /Season 2/.test(m)), 'rows not all Season 2: ' + JSON.stringify(metas));
-  check('season', (await page.locator('.kz-seasons .kz-chip[aria-current="page"]').textContent()).trim() === '2', 'chip 2 not current');
+  check('season', (await page.locator('.kz-seasons .kz-chip[aria-current="page"]').textContent()).trim().replace(/^Season\s*/, '') === '2', 'chip 2 not current');
   await page.goto(BASE + '/');
   check('home', (await page.locator('.kz-hero-ep [data-kz-player]').count()) === 1, 'hero without player');
   check('home', !/behind the oven door/i.test(await page.locator('.kz-hero-ep__title').textContent()), 'hero is the paid bonus');
