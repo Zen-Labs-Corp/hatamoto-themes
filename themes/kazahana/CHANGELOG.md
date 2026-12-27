@@ -3,7 +3,7 @@
 ## 1.10.0
 
 - Episode pages show the -15 s, +30 s, play and speed controls for every episode with audio, also when the episode has no type or guests set. The speed button now steps through 1x, 1.25x, 1.5x and 2x.
-- The player is named after the episode for screen readers, and every episode's transcript can be opened with a link to `#transcript`.
+- The player is named after the episode for screen readers, and every episode's transcript can be linked with `#transcript` (it opens by itself on episodes with audio).
 - Form fields, for example on a Be a guest page, have borders that stand out in light and dark mode. Help text, the error message and fields marked as invalid are styled to match.
 - The colour mode button is wider on phones.
 

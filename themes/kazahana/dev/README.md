@@ -98,8 +98,7 @@ run by hand with the commands above.
 Run `themes/kazahana/dev/podcast-site.sh --serve`, then
 `node themes/kazahana/dev/shoot-podcast.mjs http://127.0.0.1:PORT build/shots/kazahana-podcast-dark`. It shoots every seed
 page in dark at 1440 and 390 and checks the CSP header, the keyboard order and speed cycle of the player, the audio name, the page
-without JavaScript, the `#transcript` hash, the paid episode without access, guest and season pages, the home sections
-the copy button, and the form field, help text and invalid state contrast on `/be-a-guest` in light and dark at 1440
+without JavaScript, the `#transcript` hash, the paid episode without access, guest and season pages, the home sections, the copy button, and the form field, help text and invalid state contrast on `/be-a-guest` in light and dark at 1440
 and 390. Light shots: `podcast-site.sh --shots DIR`.
 
 ## Association
