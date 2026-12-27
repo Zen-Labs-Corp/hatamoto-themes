@@ -6,7 +6,7 @@
 - Seven sections: welcome hero, give call to action, plan your visit, latest sermon, coming up (from the event calendar), page cards and live player.
 - A "This week" box in the footer when the event calendar plugin prints a week of services, and styling for the plugin's week board. Sites without the plugin or without a `services` category see no change.
 - Pages of the parish kit's nested-page type get their title as the h1.
-- New stylesheet `omotenashi-parish.css`. Charity and museum pages are unchanged.
+- New stylesheet `omotenashi-parish.css`. Charity and museum pages are unchanged, except that a charity site using the event calendar's week board now gets the theme's styling for it.
 
 ## 0.3.1
 
