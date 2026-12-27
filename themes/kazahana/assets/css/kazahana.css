@@ -384,9 +384,9 @@ mark { padding: 0 .15em; border-radius: 3px; background: color-mix(in srgb, var(
    Re-point its variables inside forms only: control borders 3:1 (WCAG 1.4.11), errors in --kz-danger. */
 .hm-form { --ht-line: var(--kz-edge); --hm-danger: var(--kz-danger); }
 .hm-form .hm-form__help { display: block; color: var(--kz-ink-2); font-size: var(--kz-t13); line-height: 1.45; }
-.hm-form .hm-form__error { border-color: var(--kz-danger); border-inline-start-width: 3px; color: var(--hm-text); }
+.hm-contact-form > .hm-form__error { border-color: var(--kz-danger); border-inline-start-width: 3px; color: var(--hm-text); }
 .hm-form [data-hm-error-for] { color: var(--kz-danger); }
-.hm-form .hm-form__field :is(input, textarea, select)[aria-invalid="true"], .hm-form .hm-form__field :is(input, textarea, select):user-invalid { border-color: var(--kz-danger); }
+.hm-form .hm-form__field :is(input, textarea, select):is([aria-invalid="true"], :user-invalid) { border-color: var(--kz-danger); }
 .hm-form :is(input[type="checkbox"], input[type="radio"]) { inline-size: 1.25rem; block-size: 1.25rem; accent-color: var(--hm-text); }
 /* ---- responsive ---- */
 @media (max-width: 899px) {
