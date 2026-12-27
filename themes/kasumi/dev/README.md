@@ -120,7 +120,7 @@ node themes/kasumi/dev/shoot-club.mjs <base> themes/kasumi/dev/club-seed.json <o
 ```
 
 `dev/club-seed.json` is the club seed plus the Fixtures plugin's `match` schema, one match entry
-and a team sponsor without a logo (the site type itself seeds no match). Regenerate it from the
+and a team sponsor without a logo shared by two teams (u14, u8; the site type itself seeds no match). Regenerate it from the
 repository root, with `<plugin>/schemas/match.json` standing for the Fixtures plugin's
 `schemas/match.json`:
 
@@ -128,7 +128,7 @@ repository root, with `<plugin>/schemas/match.json` standing for the Fixtures pl
 jq --slurpfile m <plugin>/schemas/match.json '
   .schemas += [{"slug":"match","name":"Matches","settings":{"url_pattern":"/matches/{slug}"},"schema":$m[0]}]
   | .entries.match = [{"name":"Kestrel Park v Hollins United","slug":"kestrel-park-v-hollins-united-2026-12-12","days_ago":1,"attributes":{"kickoff":"2026-12-12T14:00:00+00:00","competition":"County League 2","round":11,"home_name":"Kestrel Park","away_name":"Hollins United","home_team":"mens-1st","venue_text":"Millfield","match_state":"scheduled"}}]
-  | (.entries.team[] | select(.slug=="u14") | .attributes) += {"sponsor_name":"Ferncliffe Fish Bar","sponsor_url":"https://example.org/sponsors/ferncliffe-fish-bar"}
+  | (.entries.team[] | select(.slug=="u14" or .slug=="u8") | .attributes) += {"sponsor_name":"Ferncliffe Fish Bar","sponsor_url":"https://example.org/sponsors/ferncliffe-fish-bar"}
   | .shots += [{"name":"match","path":"/matches/kestrel-park-v-hollins-united-2026-12-12"}]
 ' site-types/club/seed.json > themes/kasumi/dev/club-seed.json
 ```
