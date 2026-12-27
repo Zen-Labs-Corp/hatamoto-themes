@@ -14,6 +14,8 @@
 .km-space__loch { margin: 0 0 8px; font-size: var(--km-fs-md); }
 .km-hours { margin: 0; padding: 0; list-style: none; font-size: var(--km-fs-md); font-weight: 500; }
 .km-hours li { display: flex; gap: .6em; flex-wrap: wrap; }
+/* a long location name ("Workrooms, Canal Street") overflowed the 1.2fr head column at the page-head size, so the comma wrapped alone */
+@media (min-width: 901px) { .km-entity--location .km-phead__title { font-size: clamp(3.5rem, 8vw, 7.5rem); } }
 .km-loc__facts { overflow-wrap: anywhere; }
 .km-loc__facts dd { font-size: var(--km-fs-md); font-weight: 500; line-height: 1.4; }
 @media (max-width: 640px) {
