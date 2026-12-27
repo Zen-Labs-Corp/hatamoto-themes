@@ -386,7 +386,7 @@ mark { padding: 0 .15em; border-radius: 3px; background: color-mix(in srgb, var(
 .hm-form .hm-form__help { display: block; color: var(--kz-ink-2); font-size: var(--kz-t13); line-height: 1.45; }
 .hm-form .hm-form__error { border-color: var(--kz-danger); border-inline-start-width: 3px; color: var(--hm-text); }
 .hm-form [data-hm-error-for] { color: var(--kz-danger); }
-.hm-form :is(input, textarea, select)[aria-invalid="true"], .hm-form :is(input, textarea, select):user-invalid { border-color: var(--kz-danger); }
+.hm-form .hm-form__field :is(input, textarea, select)[aria-invalid="true"], .hm-form .hm-form__field :is(input, textarea, select):user-invalid { border-color: var(--kz-danger); }
 .hm-form :is(input[type="checkbox"], input[type="radio"]) { inline-size: 1.25rem; block-size: 1.25rem; accent-color: var(--hm-text); }
 /* ---- responsive ---- */
 @media (max-width: 899px) {
@@ -440,7 +440,6 @@ mark { padding: 0 .15em; border-radius: 3px; background: color-mix(in srgb, var(
   .kz-hd__nav a[aria-current], .kz-menu__list a[aria-current], .kz-footer a[aria-current], .kz-chip[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
   .kz-chip[aria-current] { border-width: 3px; font-weight: 700; }
   .kz-btn, .kz-btn--accent { border: 1px solid ButtonText; }
-  .hm-form :is(input, textarea, select) { border-color: CanvasText; }
   .kz-field, .kz-gate, .kz-end, .kz-plan, [class*="hm-section--members_"] .hm-mb { border-color: CanvasText; }
   .kz-plan:has(input:checked) { outline: 3px solid Highlight; outline-offset: 2px; }
   .kz-picker .kz-bill { border-color: CanvasText; }
