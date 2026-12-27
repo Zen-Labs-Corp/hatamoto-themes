@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.4
+
+- Coworking pages: a space page (photos, capacity, size, equipment, booking line, location), a spaces list and a location page (address, visitor and member hours, getting here, parking, step-free access, map link, the spaces there).
+- Sections `space_cards` and `location_card`; styles for the class-booking day-pass date strip, meeting-room grid, room booking line, plan card lines and allowance cards.
+- A phone bar "Day pass / Book a room" on the home, space and location pages of sites with spaces.
+- The colour preset gains `bright`. No new settings; `studio` stays the default.
+- Studio and club pages are unchanged.
+
 ## 0.2.3
 
 - Match pages (`/matches/<slug>` from the Fixtures plugin): competition and round, the two sides, kick-off date and time, the result once played, and the plugin's venue with directions, last meeting and Add to calendar. Before, a match page showed the entry's creation date and no match details.
