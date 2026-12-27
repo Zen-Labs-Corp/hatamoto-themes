@@ -1,0 +1,28 @@
+{{define "content"}}{{$e := .Entity}}{{$a := .Attrs}}{{$root := .}}{{$title := .Page.Name}}{{with $e}}{{$title = .Title}}{{end}}
+{{$sid := printf "%v" (default "" $a.series)}}{{$sTitle := ""}}{{$sURL := ""}}{{$list := dict}}{{$part := 0}}{{$total := 0}}{{$names := dict}}
+{{if $sid}}{{with ref $sid}}{{$sTitle = .Title}}{{$sURL = .URL}}{{$names = dict $sid .Title}}{{end}}{{$list = query (dict "schema" "sermon" "attr" "series" "eq" $sid "order" "attr:preached_on" "limit" 100)}}{{$total = len $list.Items}}{{range $i, $it := $list.Items}}{{if eq $it.ID $root.EntityID}}{{$part = add $i 1}}{{end}}{{end}}{{end}}
+<article class="om-wrap om-entry om-sermon">
+<p class="om-crumb"><a href="{{localeURL . "/sermons"}}">{{t . "sermons"}}</a></p>
+<header class="om-phead">{{if $sTitle}}<p class="om-cap">{{if $sURL}}<a href="{{$sURL}}">{{$sTitle}}</a>{{else}}{{$sTitle}}{{end}}{{if $part}} · {{t . "part_of" $part}}{{end}}</p>{{end}}
+<h1 class="om-phead__title">{{$title}}</h1></header>
+<dl class="om-spec">{{with $a.speaker}}<div><dt>{{t $ "speaker"}}</dt><dd>{{.}}</dd></div>{{end}}{{with $a.preached_on}}<div><dt>{{t $ "date"}}</dt><dd><time datetime="{{formatDate . "2006-01-02"}}">{{formatDate . "2 January 2006"}}</time></dd></div>{{end}}{{with $a.scripture}}<div><dt>{{t $ "reading"}}</dt><dd>{{.}}</dd></div>{{end}}</dl>
+<div class="om-entry__grid">
+<div class="om-entry__main">
+{{with $a.video_url}}{{template "om-video" (dict "URL" . "Title" $title "V" $root)}}{{end}}
+{{with $a.audio}}{{$u := printf "%v" (cta .)}}{{if ne $u "#"}}{{template "om-player" (dict "Src" $u "Title" $title "V" $root)}}{{end}}{{end}}
+{{with $a.notes_pdf}}{{$u := printf "%v" (cta .)}}{{if ne $u "#"}}<p><a class="om-btn" href="{{$u}}">{{t $root "notes_pdf"}}</a></p>{{end}}{{end}}
+{{template "page-body" .}}
+</div>
+<div class="om-entry__side">
+{{if gt $total 1}}<section class="om-more" aria-labelledby="om-series-h"><h2 id="om-series-h" class="om-more__h">{{t . "more_in_series"}}</h2>
+<ol class="om-rows">{{range $list.Items}}{{template "om-sermon-row" (dict "Item" . "V" $root "Series" $names "Current" (eq .ID $root.EntityID))}}
+{{end}}</ol></section>{{end}}
+<div class="om-share">{{template "plugin/share_buttons/links" .}}</div>
+</div>
+</div>
+{{with .Comments}}<section id="hm-comments" class="om-comments">
+<h2>{{t $ "comments_title"}}</h2>
+{{template "comments/form" $}}
+{{template "comments/list" $}}
+</section>{{end}}
+</article>{{end}}
