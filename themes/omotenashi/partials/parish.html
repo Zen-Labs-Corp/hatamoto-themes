@@ -1,0 +1,22 @@
+{{/* om-dur: a length from integer seconds, as "24 min" (at least 1). dot: dict "S" seconds (any number or numeric string) "V" the layout root. Prints nothing for 0 or empty. */}}
+{{define "om-dur"}}{{$s := atoi (printf "%v" (default 0 .S))}}{{if gt $s 0}}{{$m := div $s 60}}{{if lt $m 1}}{{$m = 1}}{{end}}<time datetime="PT{{$s}}S">{{t .V "minutes" $m}}</time>{{end}}{{end}}
+
+{{/* om-player: native audio, no script. dot: dict "Src" a checked address (the caller tests `cta` against "#") "Title" string "V" the layout root. */}}
+{{define "om-player"}}<div class="om-player"><p class="om-cap">{{t .V "listen"}}</p><audio controls preload="none" src="{{.Src}}"{{with .Title}} aria-label="{{.}}"{{end}}></audio></div>{{end}}
+
+{{/* om-video: a 16:9 embed when the host is allowed (YouTube without cookies, Vimeo), else a plain link. dot: dict "URL" string "Title" string "V" the layout root. */}}
+{{define "om-video"}}{{with videoID .URL}}{{$src := printf "https://www.youtube-nocookie.com/embed/%s" .}}{{if contains $.URL "vimeo"}}{{$src = printf "https://player.vimeo.com/video/%s" .}}{{end}}{{if embedAllowed $src}}<div class="om-video"><iframe src="{{$src}}" title="{{$.Title}}" loading="lazy" referrerpolicy="no-referrer" allowfullscreen></iframe></div>{{else}}<p><a class="om-btn" href="{{cta $.URL}}">{{t $.V "watch_video"}}</a></p>{{end}}{{else}}{{with .URL}}<p><a class="om-btn" href="{{cta .}}">{{t $.V "watch_video"}}</a></p>{{end}}{{end}}{{end}}
+
+{{/* om-sermon-row: one sermon as a list row (date and reading | title, speaker and series | length). An entry with no URL (a scheduled sermon) is not linked and says "Coming". dot: dict "Item" (an entry or query item) "V" the layout root "Series" (optional map of series id to series title) "Current" bool (optional, marks the row aria-current). */}}
+{{define "om-sermon-row"}}{{$v := .V}}{{$sr := .Series}}{{$cur := .Current}}{{with .Item}}<li class="om-row"{{if $cur}} aria-current="page"{{end}}>
+<p class="om-row__when">{{with .Attrs.preached_on}}<time datetime="{{formatDate . "2006-01-02"}}">{{formatDate . "2 Jan"}}</time>{{end}}{{with .Attrs.scripture}} · {{.}}{{end}}</p>
+<div class="om-row__main"><h3>{{if .URL}}<a href="{{.URL}}">{{.Title}}</a>{{else}}{{.Title}}{{end}}</h3>
+<p class="om-row__sub">{{with .Attrs.speaker}}{{.}}{{end}}{{with $sr}}{{with index . (printf "%v" $.Item.Attrs.series)}} · {{.}}{{end}}{{end}}</p></div>
+<p class="om-row__side">{{if .URL}}{{template "om-dur" (dict "S" .Attrs.duration "V" $v)}}{{else}}{{t $v "coming"}}{{end}}</p>
+</li>{{end}}{{end}}
+
+{{/* om-enum: the label of an enum value. dot: dict "P" key prefix (day, kind, aud, freq) "V" the layout root "Val" the stored value (hyphens become underscores in the key, e.g. kind_small_group). */}}
+{{define "om-enum"}}{{t .V (printf "%s_%v" .P (replace .Val "-" "_"))}}{{end}}
+
+{{/* om-pager: previous / next links that keep the active filters. dot: dict "R" a query result "Q" the active params as already escaped "k=v&" pairs (may be empty) "V" the layout root. */}}
+{{define "om-pager"}}{{$q := .Q}}{{with .R}}{{if gt .Pages 1}}<nav class="hm-pagination" aria-label="{{t $.V "pager_label"}}"><ul>{{if gt .Page 1}}<li><a rel="prev" href="?{{$q}}page={{sub .Page 1}}">{{t $.V "pager_previous"}}</a></li>{{end}}{{if lt .Page .Pages}}<li><a rel="next" href="?{{$q}}page={{add .Page 1}}">{{t $.V "pager_next"}}</a></li>{{end}}</ul></nav>{{end}}{{end}}{{end}}
