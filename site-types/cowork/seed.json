@@ -448,7 +448,123 @@
    }
   }
  ],
- "pages": [],
+ "pages": [
+  {
+   "home": true,
+   "name": "Home",
+   "sections": [
+    {
+     "id": "hero",
+     "type": "hero",
+     "content": {
+      "eyebrow": "Larchwood Workrooms",
+      "headline": "A desk, a room, a team office. On Canal Street.",
+      "subheadline": "<p>24 hot desks, 4 rooms by the hour and offices for 2 to 8, in a bright building by the canal.</p>",
+      "layout": "split",
+      "heroImage": "{{media:hero.png}}",
+      "imageAlt": "An abstract pattern in blue and sand",
+      "primaryCta": "Buy a day pass",
+      "ctaUrl": "/day-pass",
+      "secondaryCta": "Book a tour",
+      "secondaryCtaUrl": "/tour"
+     }
+    },
+    {
+     "id": "entry_list-1",
+     "type": "entry_list",
+     "content": {
+      "heading": "Spaces",
+      "subheading": "Pick a desk for the day or a room for the hour.",
+      "schema": "space",
+      "order": "menu_order",
+      "limit": 6,
+      "display": "cards",
+      "showImage": true,
+      "showExcerpt": true,
+      "moreLabel": "All spaces",
+      "moreUrl": "/spaces",
+      "emptyText": "No spaces yet."
+     }
+    },
+    {
+     "id": "content-plans",
+     "type": "content",
+     "content": {
+      "layout": "stack",
+      "eyebrow": "Plans",
+      "headline": "Simple monthly plans",
+      "body": "<p>Day pass 25 (10 for 210) &middot; Flex 120 &middot; Hot desk 220 &middot; Dedicated desk 340 &middot; Private office from 950.</p><p><a href=\"/pricing\">See what each plan includes</a></p>"
+     }
+    },
+    {
+     "id": "testimonials-1",
+     "type": "testimonials",
+     "content": {
+      "heading": "Members say",
+      "variant": "grid",
+      "testimonials": [
+       {
+        "quote": "I came for a day pass and stayed for the Friday social. Working next to other people finally got me out of the spare room.",
+        "name": "Asha",
+        "title": "illustrator",
+        "rating": 5
+       },
+       {
+        "quote": "The Boardroom makes a three-person agency look bigger than it is, and booking it takes a minute.",
+        "name": "Tomas",
+        "title": "web developer",
+        "rating": 5
+       },
+       {
+        "quote": "We moved into the private office in spring. Quiet when we need it, and the kitchen is where the good ideas happen.",
+        "name": "Priya",
+        "title": "bookkeeper",
+        "rating": 5
+       }
+      ]
+     }
+    },
+    {
+     "id": "content-events",
+     "type": "content",
+     "content": {
+      "layout": "stack",
+      "eyebrow": "Events",
+      "headline": "This month at Larchwood",
+      "body": "<p>Members' breakfast on {{date:+14}}, a lunch and learn and the Friday social. <a href=\"/events\">See all events</a></p>"
+     }
+    },
+    {
+     "id": "contact_info-1",
+     "type": "contact_info",
+     "content": {
+      "heading": "Visit us",
+      "variant": "card",
+      "address": {
+       "street": "14 Canal Street",
+       "city": "Fennick",
+       "postal_code": "FN1 4CS",
+       "country": "GB"
+      },
+      "phone": "01632 960410",
+      "email": "hello@example.com",
+      "hours": [
+       {
+        "day": "Monday to Friday",
+        "open": "08:00",
+        "close": "19:00"
+       },
+       {
+        "day": "Saturday",
+        "open": "10:00",
+        "close": "16:00"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ],
  "entries": {
   "location": [
    {
@@ -613,7 +729,44 @@
     }
    }
   ],
-  "class-booking-page": []
+  "class-booking-page": [
+   {
+    "name": "Pricing",
+    "slug": "pricing",
+    "days_ago": 60,
+    "content": "<p>Pick a plan by the month, or buy a day pass when you need one. Prices are in pounds and the sample plans below are text only.</p><table><thead><tr><th>Plan</th><th>Price</th><th>Included</th><th>Extra</th></tr></thead><tbody><tr><td>Day pass</td><td>25 a day (10 for 210)</td><td>A desk for the day, wifi, tea and coffee</td><td>Meeting rooms by the hour</td></tr><tr><td>Flex</td><td>120 a month</td><td>4 desk days and 2 room hours</td><td>More days at 20, rooms at the member rate</td></tr><tr><td>Hot desk</td><td>220 a month</td><td>Any free desk, 24/7 access and 5 room hours</td><td>Rooms at the member rate</td></tr><tr><td>Dedicated desk</td><td>340 a month</td><td>Your own desk, 24/7 access and 8 room hours</td><td>Rooms at the member rate</td></tr><tr><td>Private office</td><td>from 950 a month</td><td>A lockable office for 2 to 8, 24/7 access and 15 room hours</td><td>Extra desks, rooms at the member rate</td></tr><tr><td>Virtual office</td><td>35 a month</td><td>Business address and mail handling</td><td>Day passes at the member rate</td></tr></tbody></table><h2>Extra, every plan</h2><p>Room hours beyond your plan at the member rate, guest day passes and printing are charged as you use them.</p><p>Included hours reset on your renewal date.</p><p>Live plans and checkout appear here once class booking is installed.</p>"
+   },
+   {
+    "name": "Day pass",
+    "slug": "day-pass",
+    "days_ago": 59,
+    "content": "<p>A desk for the day in the main room, with fast wifi, tea and coffee. 25 for one day, or 10 for 210.</p><p>No account needed: we email you a link.</p><p>The day picker appears here once class booking is installed.</p><p>Questions? Write to <a href=\"mailto:hello@example.com\">hello@example.com</a> or call 01632 960410.</p>"
+   },
+   {
+    "name": "Meeting rooms",
+    "slug": "meeting-rooms",
+    "days_ago": 58,
+    "content": "<p>Four rooms to book by the hour:</p><ul><li><a href=\"/spaces/boardroom\">Boardroom</a>, seats 10</li><li><a href=\"/spaces/canal-room\">Canal Room</a>, seats 6</li><li><a href=\"/spaces/booth-1\">Booth 1</a>, a phone booth</li><li><a href=\"/spaces/workshop-room\">Workshop Room</a>, seats 20</li></ul><p>No account needed: we email you a link.</p><p>Room availability appears here once class booking is installed.</p><p>Questions? Write to <a href=\"mailto:hello@example.com\">hello@example.com</a> or call 01632 960410.</p>"
+   },
+   {
+    "name": "Book",
+    "slug": "book",
+    "days_ago": 57,
+    "content": "<p>Choose a day pass or a room, then pay and receive a confirmation by email.</p><p>The booking steps appear here once class booking is installed.</p><p>Questions? Write to <a href=\"mailto:hello@example.com\">hello@example.com</a> or call 01632 960410.</p>"
+   },
+   {
+    "name": "Sign in",
+    "slug": "signin",
+    "days_ago": 56,
+    "content": "<p>Members and customers sign in with their email address. We send a link, so there is no password to remember.</p><p>The sign-in form appears here once class booking is installed.</p><p>Questions? Write to <a href=\"mailto:hello@example.com\">hello@example.com</a> or call 01632 960410.</p>"
+   },
+   {
+    "name": "My account",
+    "slug": "account",
+    "days_ago": 55,
+    "content": "<p>See your bookings, plan and invoices.</p><p>Your account appears here once class booking is installed.</p><p>Questions? Write to <a href=\"mailto:hello@example.com\">hello@example.com</a> or call 01632 960410.</p>"
+   }
+  ]
  },
  "menus": {},
  "shots": [],
