@@ -91,9 +91,11 @@
   }
 
   function absolute(a) {
-    var u = new URL(a.getAttribute('href'), location.href).href;
-    a.setAttribute('href', u);
-    a.textContent = u;
+    try {
+      var u = new URL(a.getAttribute('href'), location.href).href;
+      a.setAttribute('href', u);
+      a.textContent = u;
+    } catch (e) { /* unparseable address: leave the link as is */ }
   }
 
   function init() {
