@@ -1,5 +1,6 @@
 // Dev only. Podcast checks against the podcast site type: every seed page in dark at 1440 and 390, then the CSP,
-// keyboard, no-JS, transcript, gate, guest, season, home and listen checks.
+// keyboard (speed cycle), audio name, no-JS, transcript, gate, guest, season, home, listen and form contrast checks
+// (/be-a-guest fields, help text and invalid state, light and dark, 1440 and 390).
 // Usage: node themes/kazahana/dev/shoot-podcast.mjs <base> <outdir>
 // Run the site first: themes/kazahana/dev/podcast-site.sh --serve
 // Fails (exit 1, with a list) on console errors, CSP violations, remote requests, horizontal overflow at 390 and any
@@ -99,11 +100,13 @@ for (const shot of seed.shots) {
   check(where, Math.abs(t2 - Math.max(0, t1 - 15)) < 0.5, `-15 from ${t1} gave ${t2}`);
   await page.locator('[data-kz-rate]').focus();
   const rates = [];
-  for (let i = 0; i < 3; i++) {
+  for (let i = 0; i < 4; i++) {
     await page.keyboard.press('Enter');
     rates.push(await page.evaluate(() => [document.querySelector('audio').playbackRate, document.querySelector('[data-kz-rate-v]').textContent]));
   }
-  check(where, JSON.stringify(rates) === JSON.stringify([[1.5, '1.5\u00d7'], [2, '2\u00d7'], [1, '1\u00d7']]), 'speed cycle: ' + JSON.stringify(rates));
+  check(where, JSON.stringify(rates) === JSON.stringify([[1.25, '1.25\u00d7'], [1.5, '1.5\u00d7'], [2, '2\u00d7'], [1, '1\u00d7']]), 'speed cycle: ' + JSON.stringify(rates));
+  const title = ((await page.locator('h1').first().textContent()) || '').trim();
+  check(where, title && (await page.locator('audio').getAttribute('aria-label')) === title, 'audio has no name or not the episode title');
   await ctx.close();
 }
 
@@ -167,6 +170,43 @@ for (const shot of seed.shots) {
   const note = await page.locator('.kz-listen__ok').textContent();
   check('listen', clip === origin + '/p/members/podcast.xml' || /podcast\.xml/.test(note), `clipboard "${clip}", note "${note}"`);
   await ctx.close();
+}
+
+// 8. form fields: border 3:1, help text 4.5:1, invalid state, light and dark, 1440 and 390
+for (const scheme of ['light', 'dark']) {
+  for (const w of [1440, 390]) {
+    const where = `form ${scheme} ${w}`;
+    const { ctx, page } = await open('/be-a-guest', where, { viewport: { width: w, height: 844 }, colorScheme: scheme });
+    const sel = '.hm-form :is(input[type=text]:not([tabindex="-1"]), input[type=email], input[type=tel], textarea, select)';
+    const normal = await page.locator(sel).first().evaluate((el) => { const c = getComputedStyle(el).borderTopColor; el.setAttribute('aria-invalid', 'true'); return c; });
+    await page.waitForTimeout(400); // the default theme eases border colours
+    const r = await page.evaluate((normal) => {
+      const parse = (c) => { const m = c.match(/[\d.]+/g).map(Number); return { r: m[0], g: m[1], b: m[2], a: m.length > 3 ? m[3] : 1 }; };
+      const over = (f, b) => ({ r: f.r * f.a + b.r * (1 - f.a), g: f.g * f.a + b.g * (1 - f.a), b: f.b * f.a + b.b * (1 - f.a), a: 1 });
+      const lum = (c) => { const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(c.r) + 0.7152 * f(c.g) + 0.0722 * f(c.b); };
+      const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+      const bgOf = (el) => { const chain = []; for (let e = el; e; e = e.parentElement) chain.push(parse(getComputedStyle(e).backgroundColor)); let bg = { r: 255, g: 255, b: 255, a: 1 }; for (const c of chain.reverse()) bg = over(c, bg); return bg; };
+      const out = { fields: [], help: [], invalid: [] };
+      const fields = [...document.querySelectorAll('.hm-form :is(input[type=text]:not([tabindex="-1"]), input[type=email], input[type=tel], textarea, select)')];
+      for (const el of fields.slice(1)) { // the first one is set invalid below
+        const cs = getComputedStyle(el), own = bgOf(el), par = bgOf(el.parentElement), bc = over(parse(cs.borderTopColor), par);
+        out.fields.push(Math.min(ratio(bc, own), ratio(bc, par)));
+      }
+      for (const el of document.querySelectorAll('.hm-form__help')) out.help.push(ratio(over(parse(getComputedStyle(el).color), bgOf(el)), bgOf(el)));
+      if (fields[0]) {
+        const cs = getComputedStyle(fields[0]);
+        out.invalid.push(ratio(over(parse(cs.borderTopColor), bgOf(fields[0].parentElement)), bgOf(fields[0])), cs.borderTopColor !== normal);
+      }
+      out.over = document.documentElement.scrollWidth - document.documentElement.clientWidth;
+      return out;
+    }, normal);
+    check(where, r.fields.length > 0, 'no text fields found');
+    check(where, r.fields.every((x) => x >= 3), 'field border contrast ' + r.fields.map((x) => x.toFixed(2)).join(','));
+    check(where, r.help.every((x) => x >= 4.5), 'help text contrast ' + r.help.map((x) => x.toFixed(2)).join(','));
+    check(where, !r.invalid.length || (r.invalid[0] >= 3 && r.invalid[1]), 'invalid border ' + JSON.stringify(r.invalid));
+    check(where, w !== 390 || r.over <= 0, `horizontal overflow ${r.over}px`);
+    await ctx.close();
+  }
 }
 
 await browser.close();
