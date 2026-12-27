@@ -109,6 +109,11 @@
 /* The footer box shows only when the plugin printed a week; on sites without the
    plugin, or without services, nothing changes. */
 .om-times:not(:has(.hm-ec-week)) { display: none; }
+/* The plugin prints the week straight into main: give it the page gutter and width, as the other sections have. */
+.om-body main > .hm-section--week_times { box-sizing: border-box; max-inline-size: calc(var(--om-max) + 2 * var(--om-pad)); margin-inline: auto; padding: 40px var(--om-pad) var(--om-section); }
+.om-body main > .hm-section--week_times:empty { display: none; }
+.om-podcast { margin: 0 0 24px; font: 600 var(--om-t-meta)/1.5 var(--hm-font-mono); letter-spacing: .04em; text-transform: uppercase; }
+.om-podcast a { display: inline-flex; align-items: center; min-height: 44px; color: var(--hm-text); }
 .om-body .hm-ec-week { display: grid; border-top: 2px solid var(--hm-text); }
 .om-body .hm-ec-week > h2 { margin: 0; padding-block: 16px 12px; font-size: var(--om-t-h3); }
 .om-body .hm-ec-week__day { display: grid; grid-template-columns: minmax(0, 150px) minmax(0, 1fr); gap: 8px 20px; align-items: baseline; padding-block: 14px; border-bottom: 1px solid var(--om-line); }
