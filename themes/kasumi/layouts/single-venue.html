@@ -1,0 +1,13 @@
+{{define "content"}}{{$e := .Entity}}{{$a := .Attrs}}{{$title := .Page.Name}}{{with $e}}{{$title = .Title}}{{end}}
+<article class="km-entity km-entity--venue"><div class="km-wrap">{{template "km-crumbs" dict "Root" . "Title" $title}}</div>
+<header class="km-phead"><div class="km-wrap km-phead__grid"><h1 class="km-phead__title">{{$title}}</h1>
+{{with $a.address}}<p class="km-venue__addr">{{.}}</p>
+{{end}}{{with $a.map_url}}<p class="km-actions"><a class="hm-btn km-arrow" href="{{safeHref .}}" rel="noopener">Open in maps</a></p>
+{{end}}</div></header>
+{{if or $a.parking $a.surfaces $a.access_notes}}<dl class="km-spec km-wrap km-venue__facts">
+{{with $a.parking}}<div><dt class="km-cap">Parking</dt><dd>{{.}}</dd></div>{{end}}
+{{with $a.surfaces}}<div><dt class="km-cap">Surfaces</dt><dd>{{.}}</dd></div>{{end}}
+{{with $a.access_notes}}<div><dt class="km-cap">Access</dt><dd>{{.}}</dd></div>{{end}}
+</dl>
+{{end}}<div class="km-wrap km-cbody"><div class="km-entity__main">{{template "page-body" .}}</div></div>
+</article>{{end}}
