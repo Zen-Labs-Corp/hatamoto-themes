@@ -4,7 +4,7 @@ A calm, notice-board theme for small charities and nonprofits: causes, appeals, 
 
 ![Omotenashi](assets/screenshot.png)
 
-A theme for [Hatamoto](https://hatamoto.dev), built for charity sites and small museums, galleries and heritage sites.
+A theme for [Hatamoto](https://hatamoto.dev), built for charity sites, small museums, galleries and heritage sites, and parish churches.
 
 ## Install
 
@@ -25,6 +25,8 @@ page keeps rendering.
 | --- | --- | --- |
 | charity | 0.1 | causes, campaigns (appeals), impact reports and volunteer roles: a page and a list for each |
 | museum | 0.3 | exhibitions (page and a list by date), objects (page and the collection browse), makers (page and list), appeals, admission (the tickets page with the Book a time widget), products (page and the shop) |
+
+| parish | 0.3.2 | sermons (page, list with series, speaker and book filters), sermon series (page and list), groups (page with a join form, list with day, kind and audience filters), weekly notices (page and list) |
 
 Pages of any other type, and every other site type, use the built-in theme's layouts with this
 theme's look.
@@ -53,6 +55,26 @@ theme's look.
 Colours, fonts and corners follow **Theme > Colours and fonts**: paper is the background
 colour, ink the text colour and accent the primary colour. Tints, lines and muted text are
 mixed from paper and ink, so any palette stays coherent.
+
+## Parish
+
+For the `parish` site type (`site-types/parish`). Set these in **Theme > Themes > Omotenashi > Settings**
+(the site type's seed does not set them yet): Header button text `Give`, Header button link `/donate`,
+Notice line `off` (the "This week" times live on the home page and in the footer), Heading weight `700`.
+
+- **Sermons.** `/sermons` filters with `?series=<slug>`, `?speaker=<name>` and `?book=<name>`. One filter is
+  applied by the query (series first, then speaker, then book) and the others narrow its first 100 results, so
+  combined filters on more than 100 sermons can miss some. Parish lists are small; the limit is deliberate.
+  A sermon page has a native audio player when it has an audio file, a YouTube (no-cookie) or Vimeo embed
+  when it has a video link (only when the site's embed allow-list permits the host; otherwise a link),
+  the notes PDF, and the other sermons in its series. The series page lists its sermons, scheduled ones as "Coming".
+- **Groups.** `/groups` filters with `?day=`, `?kind=` and `?audience=` (same rule as sermons). A group page shows the area, never an
+  address, and an **Ask to join** button; the join form appears only on `?group=<slug>`, so the page stays a plain page otherwise.
+  A closed group says so and shows no button.
+- **Notices.** `/notices` leads with the newest week and lists earlier weeks. Notice pages offer the PDF.
+- **This week.** With the event-calendar plugin and a `services` category the footer shows a "This week" box, and the plugin's
+  week board on any page is styled. Without the plugin, or without services, the box is hidden.
+- **Nested pages** (`nested-page`, the parish kit's type) get their title as the page h1 unless a block brings its own.
 
 ## Contrast
 
@@ -147,12 +169,31 @@ omotenashi card_grid
 omotenashi donate_form
 omotenashi designation_totals
 omotenashi stats
+omotenashi welcome_hero
+omotenashi give_cta
+omotenashi visit_cta
+omotenashi sermon_latest
+omotenashi event_upcoming
+omotenashi page_cards
+omotenashi live_player
 ```
+
+Parish sections (0.3.2), props:
+
+| Section | Props |
+| --- | --- |
+| `welcome_hero` | `headline`, `line`, `image`, `image_alt`, `caption`, `button_label`, `button_url`, `button2_label`, `button2_url` (the story hero) |
+| `give_cta` | `heading`, `line`, `button_label`, `button_url` (default `/donate`) |
+| `visit_cta` | `heading`, `address`, `note`, `button_label`, `button_url` |
+| `sermon_latest` | `heading`, `link_label`, `link_url`; the newest sermon, nothing when there is none |
+| `event_upcoming` | `heading`, `limit` (1 to 12, default 3), `link_label`, `link_url`; calendar events from today, nothing when none are due |
+| `page_cards` | `heading`, `parent` (a path such as `life-events`), `link_param` (cards link to the child page with `?<link_param>=<child slug>`) |
+| `live_player` | `heading`, `video_url`, `note` |
 
 ## Extending for another kit
 
 Add `layouts/single-<type>.html` and `archive-<type>.html` for new content types and a
-stylesheet `assets/css/omotenashi-<kit>.css`; do not rewrite the base layout. The `om-card`
+stylesheet `assets/css/omotenashi-<kit>.css` (`omotenashi-parish.css` is the parish kit's); do not rewrite the base layout. The `om-card`
 partial takes any entry (`dict "Item" . "H" 2 "Meta" "..." "Action" "..."`), so sermons
 or groups reuse it. Exhibitions, objects, makers, appeals, tickets and products already have
 layouts of their own (the museum site type); the `om-label` partial shows an object or product

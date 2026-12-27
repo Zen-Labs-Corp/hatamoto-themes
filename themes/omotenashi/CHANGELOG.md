@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.2
+
+- Parish sites: layouts for sermons (with series, speaker and book filters, an audio player or video, notes PDF and the rest of the series), sermon series, groups (day, kind and audience filters; the join form opens from "Ask to join") and weekly notices.
+- Seven sections: welcome hero, give call to action, plan your visit, latest sermon, coming up (from the event calendar), page cards and live player.
+- A "This week" box in the footer when the event calendar plugin prints a week of services, and styling for the plugin's week board. Sites without the plugin or without a `services` category see no change.
+- Pages of the parish kit's nested-page type get their title as the h1.
+- New stylesheet `omotenashi-parish.css`. Charity and museum pages are unchanged.
+
 ## 0.3.1
 
 - The focused Skip to content link is readable again (its text colour matched its background).
