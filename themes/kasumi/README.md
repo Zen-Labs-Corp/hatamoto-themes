@@ -37,7 +37,9 @@ page keeps rendering.
   training, coach contact, the Fixtures plugin's next matches and results, and the team sponsor;
   venues with address, an "Open in maps" link, parking, surfaces and access notes; the fixtures,
   results and league table styles (readable at 390 px, W, D and L as letters); members join and
-  account pages with the household list; the sponsor logo strip.
+  account pages with the household list; the match page (kick-off, result and the plugin's venue,
+  last meeting and calendar link); the sponsor logo strip, which also lists every team sponsor
+  (a sponsor without a logo shows as its name, linked).
 - **Pricing**: the core pricing section and the plugin's passes as ruled columns, with a compare table.
 - **Also**: process steps, FAQ, stats, contact info and the call to action, the 404 page, and a
   dark mode with a header toggle.
