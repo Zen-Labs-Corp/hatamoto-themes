@@ -1,0 +1,7 @@
+{{/* A live or recorded service: heading, the video (an embed when the host is allowed, else a link) and a note. */}}
+{{define "section-live_player"}}{{$c := .Content}}{{$root := .}}{{if or $c.heading $c.video_url $c.note}}
+<section class="om-wrap om-live">
+  {{with $c.heading}}<h2 class="om-live__h" {{hmf "heading"}}>{{.}}</h2>{{end}}
+  {{with $c.video_url}}{{template "om-video" (dict "URL" . "Title" (default "" $c.heading) "V" $root)}}{{end}}
+  {{with $c.note}}<p class="om-live__note" {{hmf "note"}}>{{.}}</p>{{end}}
+</section>{{end}}{{end}}
