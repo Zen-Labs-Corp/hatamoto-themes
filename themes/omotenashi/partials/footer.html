@@ -9,7 +9,8 @@
 </div>
 {{end}}</nav>
 {{end}}</div>
-{{template "om-hours" .}}<div class="om-trust">{{template "plugin/donations/trust" (dict "registered_number" .Settings.registered_number "nonprofit_status" .Settings.nonprofit_status)}}</div>
+{{template "om-hours" .}}<div class="om-times"><h2 class="om-times__h">{{t . "this_week"}}</h2>{{template "plugin/event_calendar/week_times" .}}</div>
+<div class="om-trust">{{template "plugin/donations/trust" (dict "registered_number" .Settings.registered_number "nonprofit_status" .Settings.nonprofit_status)}}</div>
 {{if .Site.SocialLinks}}<ul class="om-social">
 {{range .Site.SocialLinks}}<li><a href="{{cta .URL}}" target="_blank" rel="noopener noreferrer">{{.Label}}</a></li>
 {{end}}</ul>
