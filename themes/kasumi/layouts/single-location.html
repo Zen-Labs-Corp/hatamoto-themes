@@ -1,0 +1,12 @@
+{{define "content"}}{{$e := .Entity}}{{$a := .Attrs}}{{$title := .Page.Name}}{{with $e}}{{$title = .Title}}{{end}}
+<article class="km-entity km-entity--location"><div class="km-wrap">{{template "km-crumbs" dict "Root" . "Title" $title}}</div>
+<header class="km-phead"><div class="km-wrap km-phead__grid"><h1 class="km-phead__title">{{$title}}</h1>
+{{with $a.address}}<p class="km-venue__addr">{{.}}</p>
+{{end}}{{with $a.map_link}}<p class="km-actions"><a class="hm-btn km-arrow" href="{{safeHref .}}" rel="noopener">Open in maps</a></p>
+{{end}}</div></header>
+{{if eq (printf "%T" $a.photos) "[]interface {}"}}{{with $a.photos}}<div class="km-wrap km-space__photos">{{template "km-frame" dict "Image" (index . 0) "Ratio" "32" "Eager" true}}</div>
+{{end}}{{end}}{{template "km-location-facts" $a}}
+{{with $e}}{{$sp := query (dict "schema" "space" "attr" "location" "eq" .ID "limit" 12)}}{{if $sp.Items}}<section class="km-wrap km-loc__spaces"><h2 class="km-cap">Spaces here</h2><div class="km-space-grid">{{range $sp.Items}}{{template "km-space-card" dict "Item" . "H" 3}}
+{{end}}</div></section>
+{{end}}{{end}}<div class="km-wrap km-cbody"><div class="km-entity__main">{{template "page-body" .}}</div></div>
+</article>{{end}}

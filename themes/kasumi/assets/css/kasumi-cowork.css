@@ -1,0 +1,24 @@
+/* Kasumi cowork: space and location pages, space cards. Plugin (.cb-*) styles for the workspace booking sections are added below. */
+.km-space-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17.5rem), 1fr)); gap: var(--km-s3); }
+.km-space-card__buy { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; }
+.km-space-card__buy .cb-room-book { margin: 0; }
+.km-space-card .cb-room-book a { display: none; }
+.km-space__photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); gap: var(--km-s2); padding-block: var(--km-s2); }
+.km-space__photos .km-frame { margin: 0; }
+.km-space__photos .km-frame:first-child:not(:last-child) { grid-column: 1 / -1; }
+.km-chips { margin-block-start: 8px; }
+.km-chips li { font-size: .75rem; }
+.km-space__book, .km-space__loc, .km-loc__spaces { padding-block: var(--km-s2); }
+.km-space__loch { margin: 0 0 8px; font-size: var(--km-fs-md); }
+.km-hours { margin: 0; padding: 0; list-style: none; font-size: var(--km-fs-md); font-weight: 500; }
+.km-hours li { display: flex; gap: .6em; flex-wrap: wrap; }
+.km-loc__facts { overflow-wrap: anywhere; }
+.km-loc__facts dd { font-size: var(--km-fs-md); font-weight: 500; line-height: 1.4; }
+@media (max-width: 640px) {
+  .km-loc__facts { grid-template-columns: minmax(0, 1fr); }
+  .km-loc__facts > div + div { padding-inline-start: 0; border-inline-start: 0; border-block-start: 1px solid var(--km-line); }
+}
+.km-spaces { padding-block-end: var(--km-s5); }
+.km-space__photos:has(.km-frame:only-child) .km-frame { max-inline-size: 40rem; }
+.km-entity--space .km-chips, .km-entity--space .km-cap { margin-block-start: 0; }
+.km-entity--space .km-wrap > h2.km-cap { padding-block-start: var(--km-s2); }
