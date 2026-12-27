@@ -10,6 +10,8 @@
 .km-entity--team .km-team__group { margin: var(--km-s1) 0 0; }
 .km-entity--team .km-team__fx { min-inline-size: 0; }
 .km-entity--team .km-team__fx:not(:has(*)) { display: none; }
+/* km-next is hidden unless it holds a class-booking block; the fixtures aside shows when it holds .fx */
+.km-entity--team .km-next.km-team__fx:has(.fx) { display: block; }
 .km-entity--team .km-cbody:has(.km-team__fx .fx) { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
 .km-entity--team .km-cbody:has(.km-team__fx .fx) .hm-prose { columns: auto; max-inline-size: 60ch; }
 .km-entity--team .km-team__sponsor .km-sponsor { display: inline-flex; align-items: center; min-block-size: 44px; margin: 0; padding: var(--km-s1) var(--km-s2); border: var(--km-rule-w) solid var(--km-rule); color: var(--hm-text); font-weight: 700; text-decoration: none; }

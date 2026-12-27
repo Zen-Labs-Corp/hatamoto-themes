@@ -79,7 +79,7 @@ for (const mode of ['light', 'dark']) {
         for (const k of ['W', 'D', 'L']) if (!vis[k]) problems.push(`${where}: standings column ${k} hidden`);
         console.log(`${where}: standings columns shown`, JSON.stringify(vis));
       }
-      if (id.startsWith('team')) {
+      if (id.startsWith('team') && id !== 'teams') {
         const ld = await page.evaluate(() => [...document.querySelectorAll('script[type="application/ld+json"]')].flatMap((s) => {
           let j; try { j = JSON.parse(s.textContent); } catch { return [{ bad: true, head: !!s.closest('head') }]; }
           return (j['@graph'] || [j]).map((n) => ({ type: [].concat(n['@type']).join(','), head: !!s.closest('head') }));
