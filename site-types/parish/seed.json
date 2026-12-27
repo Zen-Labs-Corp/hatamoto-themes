@@ -1,0 +1,2078 @@
+{
+ "owner": {
+  "email": "owner@example.org",
+  "name": "Jo Pennant",
+  "password": "theme-dev-password",
+  "job_title": "Parish administrator",
+  "short_bio": "Jo runs the parish office, the weekly notices and the hall bookings.",
+  "bio": "<p>Jo runs the parish office, the weekly notices and the hall bookings.</p>",
+  "on_team": true,
+  "photo": "{{media:portrait-jo-pennant.png}}"
+ },
+ "site": {
+  "name": "St Aidan's, Brackenmere",
+  "tagline": "All welcome",
+  "colour": "#2f4a6d"
+ },
+ "business": {
+  "name": "St Aidan's Church",
+  "type": "Church",
+  "phone": "01632 960 214",
+  "email": "office@example.org",
+  "hours": "Parish office: Tue to Fri 9:30-12:30",
+  "address": {
+   "street": "Church Lane",
+   "city": "Brackenmere",
+   "postal_code": "QB7 1AD",
+   "country": "GB"
+  }
+ },
+ "media": [
+  {
+   "name": "portrait-helen-ashby.png",
+   "w": 600,
+   "h": 600,
+   "colours": [
+    "#2f4a6d",
+    "#d9a441",
+    "#f3ecdc"
+   ],
+   "style": "dots"
+  },
+  {
+   "name": "portrait-daniel-okafor.png",
+   "w": 600,
+   "h": 600,
+   "colours": [
+    "#2f4a6d",
+    "#7a9e7e",
+    "#f3ecdc"
+   ],
+   "style": "dots"
+  },
+  {
+   "name": "portrait-jo-pennant.png",
+   "w": 600,
+   "h": 600,
+   "colours": [
+    "#3b3b58",
+    "#c97b63",
+    "#f3ecdc"
+   ],
+   "style": "dots"
+  },
+  {
+   "name": "portrait-ines-carvalho.png",
+   "w": 600,
+   "h": 600,
+   "colours": [
+    "#3b3b58",
+    "#d9a441",
+    "#f3ecdc"
+   ],
+   "style": "dots"
+  },
+  {
+   "name": "series-psalms-in-summer.png",
+   "w": 1200,
+   "h": 1200,
+   "colours": [
+    "#2f4a6d",
+    "#7a9e7e",
+    "#f3ecdc"
+   ],
+   "style": "arcs"
+  },
+  {
+   "name": "series-mark.png",
+   "w": 1200,
+   "h": 1200,
+   "colours": [
+    "#7a2e2e",
+    "#d9a441",
+    "#f3ecdc"
+   ],
+   "style": "stripes"
+  },
+  {
+   "name": "series-advent-waiting-well.png",
+   "w": 1200,
+   "h": 1200,
+   "colours": [
+    "#3b3b58",
+    "#d9a441",
+    "#f3ecdc"
+   ],
+   "style": "grid"
+  },
+  {
+   "name": "notices-1.pdf",
+   "file": "media/notices-1.pdf"
+  },
+  {
+   "name": "notices-2.pdf",
+   "file": "media/notices-2.pdf"
+  },
+  {
+   "name": "notices-3.pdf",
+   "file": "media/notices-3.pdf"
+  },
+  {
+   "name": "notices-4.pdf",
+   "file": "media/notices-4.pdf"
+  },
+  {
+   "name": "sermon-notes-joseph-waits.pdf",
+   "file": "media/sermon-notes-joseph-waits.pdf"
+  },
+  {
+   "name": "group-tuesday-evening-group.png",
+   "w": 1200,
+   "h": 800,
+   "colours": [
+    "#2f4a6d",
+    "#f3ecdc",
+    "#d9a441"
+   ],
+   "style": "dots"
+  },
+  {
+   "name": "group-parents-and-toddlers.png",
+   "w": 1200,
+   "h": 800,
+   "colours": [
+    "#d9a441",
+    "#f3ecdc",
+    "#2f4a6d"
+   ],
+   "style": "arcs"
+  },
+  {
+   "name": "group-choir.png",
+   "w": 1200,
+   "h": 800,
+   "colours": [
+    "#3b3b58",
+    "#f3ecdc",
+    "#d9a441"
+   ],
+   "style": "stripes"
+  },
+  {
+   "name": "group-youth.png",
+   "w": 1200,
+   "h": 800,
+   "colours": [
+    "#7a2e2e",
+    "#f3ecdc",
+    "#d9a441"
+   ],
+   "style": "grid"
+  },
+  {
+   "name": "group-morning-prayer-circle.png",
+   "w": 1200,
+   "h": 800,
+   "colours": [
+    "#7a9e7e",
+    "#f3ecdc",
+    "#d9a441"
+   ],
+   "style": "dots"
+  },
+  {
+   "name": "group-wednesday-lunch-club.png",
+   "w": 1200,
+   "h": 800,
+   "colours": [
+    "#c97b63",
+    "#f3ecdc",
+    "#d9a441"
+   ],
+   "style": "arcs"
+  },
+  {
+   "name": "group-pastoral-visiting-team.png",
+   "w": 1200,
+   "h": 800,
+   "colours": [
+    "#2f4a6d",
+    "#f3ecdc",
+    "#d9a441"
+   ],
+   "style": "stripes"
+  },
+  {
+   "name": "hero-st-aidans.png",
+   "w": 1600,
+   "h": 1000,
+   "colours": [
+    "#2f4a6d",
+    "#d9a441",
+    "#f3ecdc"
+   ],
+   "style": "arcs"
+  }
+ ],
+ "schemas": [
+  {
+   "slug": "sermon-series",
+   "name": "Sermon series",
+   "schema": {
+    "type": "object",
+    "title": "Sermon series",
+    "description": "A run of talks on one theme. Artwork is the featured image.",
+    "properties": {
+     "summary": {
+      "type": "string",
+      "title": "Summary",
+      "x-hm-field": "plaintext",
+      "maxLength": 300
+     },
+     "starts_on": {
+      "type": "string",
+      "title": "Starts on",
+      "format": "date"
+     },
+     "ends_on": {
+      "type": "string",
+      "title": "Ends on",
+      "format": "date"
+     }
+    },
+    "x-hm-order": [
+     "summary",
+     "starts_on",
+     "ends_on"
+    ],
+    "x-schema-org-type": "CreativeWorkSeries"
+   },
+   "settings": {
+    "url_pattern": "/series/{slug}",
+    "archive_path": "/series"
+   },
+   "like": "post"
+  },
+  {
+   "slug": "sermon",
+   "name": "Sermons",
+   "schema": {
+    "type": "object",
+    "title": "Sermon",
+    "description": "A recorded talk with its speaker, reading, audio or video and notes.",
+    "properties": {
+     "content": {
+      "type": "string",
+      "title": "Summary and notes",
+      "description": "What the talk covers. Shows on the page and in podcast apps."
+     },
+     "preached_on": {
+      "type": "string",
+      "title": "Preached on",
+      "format": "date"
+     },
+     "speaker": {
+      "type": "string",
+      "title": "Speaker",
+      "maxLength": 120
+     },
+     "series": {
+      "type": "string",
+      "title": "Series",
+      "description": "Paste the ID of the entry under Sermon series: open the series and copy the long code from the address bar. Empty for a talk outside a series.",
+      "x-entity-schema": "sermon-series"
+     },
+     "book": {
+      "type": "string",
+      "title": "Book or text",
+      "maxLength": 60,
+      "description": "Free text, for example Luke or Psalms."
+     },
+     "scripture": {
+      "type": "string",
+      "title": "Reading",
+      "maxLength": 120,
+      "description": "For example Luke 1:5-25."
+     },
+     "audio": {
+      "type": "string",
+      "title": "Audio",
+      "format": "uri",
+      "x-media": true,
+      "description": "Pick a file from the library or paste a link to the file on outside hosting."
+     },
+     "duration": {
+      "type": "integer",
+      "title": "Length (seconds)",
+      "minimum": 0
+     },
+     "video_url": {
+      "type": "string",
+      "title": "Video link (YouTube or Vimeo)",
+      "format": "uri"
+     },
+     "notes_pdf": {
+      "type": "string",
+      "title": "Notes (PDF)",
+      "format": "uri",
+      "x-media": true
+     },
+     "audio_bytes": {
+      "type": "integer",
+      "title": "Audio size (bytes)",
+      "minimum": 0,
+      "description": "Empty: the size of the library file is used.",
+      "x-hm-group": "Feed"
+     },
+     "audio_type": {
+      "type": "string",
+      "title": "Audio type",
+      "maxLength": 64,
+      "pattern": "^audio/[a-z0-9.+-]+$",
+      "description": "For example audio/mpeg. Empty: the type of the library file is used.",
+      "x-hm-group": "Feed"
+     }
+    },
+    "x-hm-order": [
+     "content",
+     "preached_on",
+     "speaker",
+     "series",
+     "book",
+     "scripture",
+     "audio",
+     "duration",
+     "video_url",
+     "notes_pdf",
+     "audio_bytes",
+     "audio_type"
+    ],
+    "x-schema-org-type": "PodcastEpisode"
+   },
+   "settings": {
+    "url_pattern": "/sermons/{slug}",
+    "archive_path": "/sermons",
+    "editor": "post"
+   },
+   "like": "post"
+  },
+  {
+   "slug": "group",
+   "name": "Groups",
+   "schema": {
+    "type": "object",
+    "title": "Group",
+    "description": "A regular gathering people can ask to join.",
+    "properties": {
+     "content": {
+      "type": "string",
+      "title": "About the group"
+     },
+     "kind": {
+      "type": "string",
+      "title": "Kind",
+      "enum": [
+       "small-group",
+       "study",
+       "prayer",
+       "music",
+       "youth",
+       "children",
+       "families",
+       "care",
+       "social",
+       "service",
+       "other"
+      ]
+     },
+     "day": {
+      "type": "string",
+      "title": "Day",
+      "enum": [
+       "monday",
+       "tuesday",
+       "wednesday",
+       "thursday",
+       "friday",
+       "saturday",
+       "sunday",
+       "varies"
+      ]
+     },
+     "time": {
+      "type": "string",
+      "title": "Time",
+      "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$",
+      "description": "24-hour time, for example 19:30."
+     },
+     "frequency": {
+      "type": "string",
+      "title": "How often",
+      "enum": [
+       "weekly",
+       "fortnightly",
+       "monthly",
+       "termly",
+       "varies"
+      ]
+     },
+     "area": {
+      "type": "string",
+      "title": "Area (never a home address)",
+      "maxLength": 80
+     },
+     "audience": {
+      "type": "string",
+      "title": "Who for",
+      "enum": [
+       "everyone",
+       "adults",
+       "women",
+       "men",
+       "young-adults",
+       "youth",
+       "children",
+       "families",
+       "seniors"
+      ]
+     },
+     "leader_first_name": {
+      "type": "string",
+      "title": "Leader (first name)",
+      "maxLength": 40
+     },
+     "childcare": {
+      "type": "boolean",
+      "title": "Childcare offered"
+     },
+     "open": {
+      "type": "boolean",
+      "title": "Open to new people",
+      "default": true
+     }
+    },
+    "x-hm-order": [
+     "content",
+     "kind",
+     "day",
+     "time",
+     "frequency",
+     "area",
+     "audience",
+     "leader_first_name",
+     "childcare",
+     "open"
+    ]
+   },
+   "settings": {
+    "url_pattern": "/groups/{slug}",
+    "archive_path": "/groups",
+    "editor": "post"
+   },
+   "like": "post"
+  },
+  {
+   "slug": "notice",
+   "name": "Notices",
+   "schema": {
+    "type": "object",
+    "title": "Notice",
+    "description": "The notices for one week, as text or a PDF.",
+    "properties": {
+     "content": {
+      "type": "string",
+      "title": "Notices"
+     },
+     "week_of": {
+      "type": "string",
+      "title": "Week of",
+      "format": "date"
+     },
+     "pdf": {
+      "type": "string",
+      "title": "Notices (PDF)",
+      "format": "uri",
+      "x-media": true
+     }
+    },
+    "x-hm-order": [
+     "content",
+     "week_of",
+     "pdf"
+    ]
+   },
+   "settings": {
+    "url_pattern": "/notices/{slug}",
+    "archive_path": "/notices",
+    "editor": "post"
+   },
+   "like": "post"
+  },
+  {
+   "slug": "nested-page",
+   "name": "Nested pages",
+   "schema": {
+    "type": "object",
+    "properties": {}
+   },
+   "settings": {
+    "url_pattern": "/{path}"
+   },
+   "like": "page"
+  }
+ ],
+ "forms": [
+  {
+   "slug": "visit",
+   "name": "Plan a visit",
+   "fields": [
+    {
+     "id": "f_name",
+     "type": "text",
+     "label": "Your name",
+     "name": "name",
+     "required": true
+    },
+    {
+     "id": "f_email",
+     "type": "email",
+     "label": "Email",
+     "name": "email",
+     "required": true
+    },
+    {
+     "id": "f_service",
+     "type": "text",
+     "label": "Which service",
+     "name": "service",
+     "required": true,
+     "placeholder": "Sunday 11:00"
+    },
+    {
+     "id": "f_children",
+     "type": "text",
+     "label": "Children (optional)",
+     "name": "children",
+     "required": false,
+     "help_text": "Ages are enough. No names needed."
+    },
+    {
+     "id": "f_consent",
+     "type": "consent",
+     "label": "I agree you may store these details to reply to me",
+     "name": "consent",
+     "required": true,
+     "link": "/privacy"
+    }
+   ],
+   "settings": {
+    "submit_button_text": "Tell us you are coming",
+    "success_message": "Thank you. We look forward to seeing you. The address, a map link and parking are on the Visit page.",
+    "store_submissions": true,
+    "confirmation_email": true,
+    "confirmation_subject": "We look forward to seeing you",
+    "confirmation_message": "Thank you for telling us you are coming. The address, parking and service times are on our Visit page.",
+    "retention_days": 90,
+    "no_ip": true
+   }
+  },
+  {
+   "slug": "group-join",
+   "name": "Ask to join a group",
+   "fields": [
+    {
+     "id": "f_group",
+     "type": "hidden",
+     "label": "Group",
+     "name": "group",
+     "required": false,
+     "hidden": {
+      "source": "param",
+      "param": "group"
+     }
+    },
+    {
+     "id": "f_name",
+     "type": "text",
+     "label": "Your name",
+     "name": "name",
+     "required": true
+    },
+    {
+     "id": "f_email",
+     "type": "email",
+     "label": "Email",
+     "name": "email",
+     "required": true
+    },
+    {
+     "id": "f_message",
+     "type": "textarea",
+     "label": "Anything we should know (optional)",
+     "name": "message",
+     "required": false
+    },
+    {
+     "id": "f_consent",
+     "type": "consent",
+     "label": "I agree you may store these details to reply to me",
+     "name": "consent",
+     "required": true,
+     "link": "/privacy"
+    }
+   ],
+   "settings": {
+    "submit_button_text": "Ask to join",
+    "success_message": "Thank you. The office will pass your request to the group leader.",
+    "store_submissions": true,
+    "confirmation_email": true,
+    "confirmation_subject": "We have your request",
+    "confirmation_message": "Thank you for asking to join. The office will pass your request to the group leader, who will reply to you.",
+    "retention_days": 180,
+    "no_ip": true
+   }
+  },
+  {
+   "slug": "enquiry",
+   "name": "Life event enquiry",
+   "fields": [
+    {
+     "id": "f_about",
+     "type": "select",
+     "label": "What is it about",
+     "name": "about",
+     "required": true,
+     "prefill": {
+      "param": "about"
+     },
+     "options": [
+      {
+       "label": "Choose one",
+       "value": ""
+      },
+      {
+       "label": "Baptism",
+       "value": "baptism"
+      },
+      {
+       "label": "Wedding",
+       "value": "wedding"
+      },
+      {
+       "label": "Funeral",
+       "value": "funeral"
+      },
+      {
+       "label": "Confirmation",
+       "value": "confirmation"
+      },
+      {
+       "label": "Membership",
+       "value": "membership"
+      },
+      {
+       "label": "Something else",
+       "value": "other"
+      }
+     ]
+    },
+    {
+     "id": "f_name",
+     "type": "text",
+     "label": "Your name",
+     "name": "name",
+     "required": true
+    },
+    {
+     "id": "f_email",
+     "type": "email",
+     "label": "Email",
+     "name": "email",
+     "required": true
+    },
+    {
+     "id": "f_phone",
+     "type": "phone",
+     "label": "Phone (optional)",
+     "name": "phone",
+     "required": false
+    },
+    {
+     "id": "f_message",
+     "type": "textarea",
+     "label": "Your message",
+     "name": "message",
+     "required": true
+    },
+    {
+     "id": "f_consent",
+     "type": "consent",
+     "label": "I agree you may store these details to reply to me",
+     "name": "consent",
+     "required": true,
+     "link": "/privacy"
+    }
+   ],
+   "settings": {
+    "submit_button_text": "Send enquiry",
+    "success_message": "Thank you. The office will reply within a few days.",
+    "store_submissions": true,
+    "confirmation_email": true,
+    "confirmation_subject": "We have your enquiry",
+    "confirmation_message": "Thank you for getting in touch. The office will reply within a few days.",
+    "retention_days": 365,
+    "no_ip": true
+   }
+  },
+  {
+   "slug": "prayer",
+   "name": "Prayer request",
+   "fields": [
+    {
+     "id": "f_first",
+     "type": "text",
+     "label": "First name (optional)",
+     "name": "first_name",
+     "required": false
+    },
+    {
+     "id": "f_request",
+     "type": "textarea",
+     "label": "Your request",
+     "name": "request",
+     "required": true
+    },
+    {
+     "id": "f_sunday",
+     "type": "checkbox",
+     "label": "May we pray for this on Sunday? First name only.",
+     "name": "pray_sunday",
+     "required": false,
+     "options": [
+      {
+       "label": "Yes, first name only",
+       "value": "yes"
+      }
+     ]
+    }
+   ],
+   "settings": {
+    "submit_button_text": "Send request",
+    "success_message": "Thank you. We will pray. Your request is emailed to the office; it is not kept in the site's form records.",
+    "store_submissions": false,
+    "store_off": true,
+    "no_ip": true,
+    "retention_days": 30
+   }
+  },
+  {
+   "slug": "contact",
+   "name": "Contact",
+   "fields": [
+    {
+     "id": "f_name",
+     "type": "text",
+     "label": "Your name",
+     "name": "name",
+     "required": true
+    },
+    {
+     "id": "f_email",
+     "type": "email",
+     "label": "Email",
+     "name": "email",
+     "required": true
+    },
+    {
+     "id": "f_message",
+     "type": "textarea",
+     "label": "Message",
+     "name": "message",
+     "required": true
+    },
+    {
+     "id": "f_consent",
+     "type": "consent",
+     "label": "I agree you may store these details to reply to me",
+     "name": "consent",
+     "required": true,
+     "link": "/privacy"
+    }
+   ],
+   "settings": {
+    "submit_button_text": "Send",
+    "success_message": "Thank you. We will reply soon.",
+    "store_submissions": true,
+    "retention_days": 365,
+    "no_ip": true
+   }
+  },
+  {
+   "slug": "newsletter",
+   "name": "Newsletter",
+   "fields": [
+    {
+     "id": "f_email",
+     "type": "email",
+     "label": "Email",
+     "name": "email",
+     "required": true
+    },
+    {
+     "id": "f_name",
+     "type": "text",
+     "label": "First name (optional)",
+     "name": "first_name",
+     "required": false
+    },
+    {
+     "id": "f_consent",
+     "type": "consent",
+     "label": "Send me news and updates by email",
+     "name": "consent",
+     "required": true,
+     "link": "/privacy"
+    }
+   ],
+   "settings": {
+    "submit_button_text": "Subscribe",
+    "success_message": "Thank you for subscribing.",
+    "store_submissions": true,
+    "store_off": false,
+    "retention_days": 90,
+    "no_ip": true
+   }
+  }
+ ],
+ "people": [
+  {
+   "name": "Revd Helen Ashby",
+   "slug": "helen-ashby",
+   "job_title": "Vicar",
+   "short_bio": "Helen has been Vicar of St Aidan's since 2019 and is happiest walking the parish with the dog.",
+   "bio": "<p>Helen has been Vicar of St Aidan's since 2019 and is happiest walking the parish with the dog.</p>",
+   "photo": "{{media:portrait-helen-ashby.png}}",
+   "on_team": true
+  },
+  {
+   "name": "Revd Daniel Okafor",
+   "slug": "daniel-okafor",
+   "job_title": "Assistant curate",
+   "short_bio": "Daniel joined as assistant curate after training in a city parish; he leads the morning prayer circle.",
+   "bio": "<p>Daniel joined as assistant curate after training in a city parish; he leads the morning prayer circle.</p>",
+   "photo": "{{media:portrait-daniel-okafor.png}}",
+   "on_team": true
+  },
+  {
+   "name": "Jo Pennant",
+   "slug": "jo-pennant",
+   "job_title": "Parish administrator",
+   "short_bio": "Jo runs the parish office, the weekly notices and the hall bookings.",
+   "bio": "<p>Jo runs the parish office, the weekly notices and the hall bookings.</p>",
+   "photo": "{{media:portrait-jo-pennant.png}}",
+   "on_team": true
+  },
+  {
+   "name": "Inês Carvalho",
+   "slug": "ines-carvalho",
+   "job_title": "Director of music",
+   "short_bio": "Inês directs the choir and plays the organ at the 11:00 service; she also leads the Portuguese-language service music.",
+   "bio": "<p>Inês directs the choir and plays the organ at the 11:00 service; she also leads the Portuguese-language service music.</p>",
+   "photo": "{{media:portrait-ines-carvalho.png}}",
+   "on_team": true
+  }
+ ],
+ "pages": [
+  {
+   "name": "Home",
+   "description": "St Aidan's Church, Brackenmere: services, sermons, groups and a place to belong.",
+   "sections": [
+    {
+     "id": "welcome_hero-1",
+     "type": "welcome_hero",
+     "content": {
+      "headline": "All are welcome",
+      "line": "Services, groups and a place to belong.",
+      "button_label": "Plan your visit",
+      "button_url": "/visit",
+      "button2_label": "Give",
+      "button2_url": "/donate",
+      "image": "{{media:hero-st-aidans.png}}",
+      "image_alt": "Abstract pattern in blue and gold"
+     }
+    },
+    {
+     "id": "week_times-2",
+     "type": "week_times",
+     "content": {
+      "heading": "This week",
+      "category": "services",
+      "days": 7,
+      "link_label": "All service times",
+      "link_url": "/times"
+     }
+    },
+    {
+     "id": "times-static",
+     "type": "content",
+     "content": {
+      "headline": "This week",
+      "body": "<ul><li><strong>Sunday 9:00</strong> Parish Eucharist</li><li><strong>Sunday 11:00</strong> Sung Eucharist</li><li><strong>Sunday 17:30</strong> Missa em português</li><li><strong>Weekdays 8:30</strong> Morning Prayer</li><li><strong>Wednesday 10:30</strong> Holy Communion</li></ul><p><a href=\"/times\">All service times</a></p>"
+     }
+    },
+    {
+     "id": "visit_cta-4",
+     "type": "visit_cta",
+     "content": {
+      "heading": "Plan your visit",
+      "button_label": "Plan a visit",
+      "button_url": "/visit"
+     }
+    },
+    {
+     "id": "sermon_latest-5",
+     "type": "sermon_latest",
+     "content": {
+      "heading": "Latest sermon",
+      "link_label": "All sermons",
+      "link_url": "/sermons"
+     }
+    },
+    {
+     "id": "event_upcoming-6",
+     "type": "event_upcoming",
+     "content": {
+      "heading": "Coming up",
+      "limit": 3,
+      "link_label": "All events",
+      "link_url": "/events"
+     }
+    },
+    {
+     "id": "events-static",
+     "type": "content",
+     "content": {
+      "headline": "Coming up",
+      "body": "<ul><li><strong>Spring fair</strong>, Saturday 10 April, church hall and garden</li><li><strong>Organ recital</strong>, Friday 16 April, in church</li><li><strong>Parish lunch</strong>, Sunday 25 April, after the 11:00 service</li></ul><p><a href=\"/events\">All events</a></p>"
+     }
+    },
+    {
+     "id": "give_cta-8",
+     "type": "give_cta",
+     "content": {
+      "heading": "Give",
+      "line": "Every gift keeps our doors open.",
+      "button_label": "Give",
+      "button_url": "/donate"
+     }
+    }
+   ],
+   "home": true
+  },
+  {
+   "name": "Visit",
+   "slug": "visit",
+   "description": "Where to find St Aidan's and what to expect on a first Sunday.",
+   "sections": [
+    {
+     "id": "content-1",
+     "type": "content",
+     "content": {
+      "headline": "Plan your visit",
+      "body": "<p>Tell us when you are coming and we will look out for you. You do not have to say anything, stand up or give anything on the day.</p><h3>Finding us</h3><p>St Aidan's Church, Church Lane, Brackenmere QB7 1AD. The church is at the top of the lane, next to the school.</p><h3>Parking and access</h3><p>There are eight spaces behind the church hall, including two for disabled badge holders. The main door has a ramp and a level threshold, and there is an accessible toilet in the hall. A loop system works in the nave.</p><h3>On the day</h3><p>Coffee and squash are served after the 11:00 service. Children stay with their families or go to the church hall for activities.</p>[form slug=\"visit\"]"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Times",
+   "slug": "times",
+   "description": "Services at St Aidan's through the week.",
+   "sections": [
+    {
+     "id": "content-1",
+     "type": "content",
+     "content": {
+      "headline": "Service times",
+      "body": "<p>Everything happening in the next four weeks.</p>"
+     }
+    },
+    {
+     "id": "week_times-2",
+     "type": "week_times",
+     "content": {
+      "heading": "Service times",
+      "category": "services",
+      "days": 28
+     }
+    },
+    {
+     "id": "times-static",
+     "type": "content",
+     "content": {
+      "headline": "The regular week",
+      "body": "<ul><li><strong>Sunday 9:00</strong> Parish Eucharist</li><li><strong>Sunday 11:00</strong> Sung Eucharist</li><li><strong>Sunday 17:30</strong> Missa em português</li><li><strong>Weekdays 8:30</strong> Morning Prayer</li><li><strong>Wednesday 10:30</strong> Holy Communion</li></ul><p>Missa em português, every Sunday 17:30. If a service moves, it is noted here and on the notice sheet.</p>"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Events",
+   "slug": "events",
+   "description": "What is coming up at St Aidan's.",
+   "sections": [
+    {
+     "id": "content-1",
+     "type": "content",
+     "content": {
+      "headline": "Events",
+      "body": "<p>What is coming up. Everyone is welcome at every event.</p>"
+     }
+    },
+    {
+     "id": "week_times-2",
+     "type": "week_times",
+     "content": {
+      "heading": "Coming up",
+      "category": "",
+      "days": 28
+     }
+    },
+    {
+     "id": "events-static",
+     "type": "content",
+     "content": {
+      "headline": "Coming up",
+      "body": "<ul><li><strong>Spring fair</strong>, Saturday 10 April, church hall and garden</li><li><strong>Organ recital</strong>, Friday 16 April, in church</li><li><strong>Parish lunch</strong>, Sunday 25 April, after the 11:00 service</li></ul>"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Live",
+   "slug": "live",
+   "description": "Watch services from home.",
+   "sections": [
+    {
+     "id": "live_player-1",
+     "type": "live_player",
+     "content": {
+      "heading": "Watch live",
+      "video_url": "",
+      "note": "The stream starts a few minutes before each service."
+     }
+    },
+    {
+     "id": "content-2",
+     "type": "content",
+     "content": {
+      "headline": "Watching with us",
+      "body": "<p>The 11:00 service is streamed when the volunteers are available. If you cannot see a player above, the stream is not running today; sermons are posted on the sermons page within a few days.</p>"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Prayer",
+   "slug": "prayer",
+   "description": "Ask us to pray.",
+   "sections": [
+    {
+     "id": "content-1",
+     "type": "content",
+     "content": {
+      "headline": "Prayer",
+      "body": "<p>Send a request and we will pray. It is emailed to the office and not kept in the site's form records.</p>[form slug=\"prayer\"]"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Ways to give",
+   "slug": "ways-to-give",
+   "description": "Giving online, by standing order, by cheque or in the plate.",
+   "sections": [
+    {
+     "id": "content-1",
+     "type": "content",
+     "content": {
+      "headline": "Ways to give",
+      "body": "<p>Give online, by standing order, by cheque or in the plate. If you pay tax in the UK, Gift Aid adds 25p to every pound at no cost to you; forms are at the back of church or from the office.</p>"
+     }
+    },
+    {
+     "id": "give_cta-2",
+     "type": "give_cta",
+     "content": {
+      "heading": "Give online",
+      "button_label": "Give",
+      "button_url": "/donate"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Contact",
+   "slug": "contact",
+   "description": "Write to or phone the parish office.",
+   "sections": [
+    {
+     "id": "content-1",
+     "type": "content",
+     "content": {
+      "headline": "Contact us",
+      "body": "<p>Write to the office at office@example.org or phone 01632 960 214 on Tuesday to Friday, 9:30 to 12:30.</p>[form slug=\"contact\"]"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Newsletter",
+   "slug": "newsletter",
+   "description": "News and notices by email.",
+   "sections": [
+    {
+     "id": "content-1",
+     "type": "content",
+     "content": {
+      "headline": "Newsletter",
+      "body": "<p>News and notices by email, once a week. Unsubscribe whenever you like.</p>[form slug=\"newsletter\"]"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Privacy",
+   "slug": "privacy",
+   "description": "How St Aidan's looks after your data.",
+   "sections": [
+    {
+     "id": "content-1",
+     "type": "content",
+     "content": {
+      "headline": "Privacy",
+      "body": "<p>St Aidan's Parochial Church Council is responsible for the information you give us on this site. We use it only to answer you, to pray for you if you ask, to plan an event you booked or to send the newsletter you asked for.</p><p>Prayer requests are emailed to the office and are not stored on the website. Other form entries are kept for 12 months and then deleted.</p><p>We do not sell or share your details. Giving records are kept for the period the law requires for Gift Aid.</p><p>To see, correct or delete what we hold about you, write to office@example.org or phone 01632 960 214.</p>"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Safeguarding",
+   "slug": "safeguarding",
+   "description": "How St Aidan's keeps children and adults safe.",
+   "sections": [
+    {
+     "id": "content-1",
+     "type": "content",
+     "content": {
+      "headline": "Safeguarding",
+      "body": "<p>Everyone who comes to St Aidan's should be safe. All volunteers who work with children or adults at risk are recruited with references, have an enhanced check and are trained and refreshed every three years.</p><p>Our parish safeguarding officer is Jo Pennant. You can reach her on 01632 960 215 or at office@example.org. If you are worried about someone's immediate safety, call the emergency services first.</p><p>You can also contact the diocesan safeguarding adviser through the parish office. We will always listen, take every concern seriously and tell you what happens next.</p><p>The full policy is displayed in the church porch and is available from the office on request.</p>"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Accessibility",
+   "slug": "accessibility",
+   "description": "Access to the building and to this website.",
+   "sections": [
+    {
+     "id": "content-1",
+     "type": "content",
+     "content": {
+      "headline": "Accessibility",
+      "body": "<p>The church has a ramped main entrance, level floors, a hearing loop in the nave and an accessible toilet in the hall. Large-print service sheets are available at every service; ask a welcomer.</p><p>This website aims to meet WCAG 2.2 level AA: text can be resized, pages work with a keyboard and a screen reader, and nothing depends on colour alone.</p><p>If you find something you cannot use, tell the office at office@example.org or on 01632 960 214 and we will fix it or give you the information another way.</p>"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Subscribe",
+   "slug": "subscribe",
+   "description": "Members area (plugin page).",
+   "sections": [
+    {
+     "id": "content-1",
+     "type": "content",
+     "content": {
+      "headline": "Subscribe",
+      "body": "<p>Member subscriptions open here once the members plugin is installed.</p>"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Sign in",
+   "slug": "signin",
+   "description": "Members area (plugin page).",
+   "sections": [
+    {
+     "id": "content-1",
+     "type": "content",
+     "content": {
+      "headline": "Sign in",
+      "body": "<p>Member sign-in opens here once the members plugin is installed.</p>"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Welcome",
+   "slug": "welcome",
+   "description": "Members area (plugin page).",
+   "sections": [
+    {
+     "id": "content-1",
+     "type": "content",
+     "content": {
+      "headline": "Welcome",
+      "body": "<p>The welcome message for new members appears here once the members plugin is installed.</p>"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Account",
+   "slug": "account",
+   "description": "Members area (plugin page).",
+   "sections": [
+    {
+     "id": "content-1",
+     "type": "content",
+     "content": {
+      "headline": "Account",
+      "body": "<p>Your member account appears here once the members plugin is installed.</p>"
+     }
+    }
+   ]
+  }
+ ],
+ "entries": {
+  "sermon-series": [
+   {
+    "name": "Psalms in summer",
+    "slug": "psalms-in-summer",
+    "days_ago": 186,
+    "excerpt": "Three psalms from lament to praise, in the quieter months.",
+    "featured_image": "{{media:series-psalms-in-summer.png}}",
+    "attributes": {
+     "summary": "Three psalms from lament to praise, in the quieter months.",
+     "starts_on": "{{date:-200}}",
+     "ends_on": "{{date:-186}}",
+     "featured_image_alt": "Artwork for the series Psalms in summer"
+    }
+   },
+   {
+    "name": "Mark",
+    "slug": "mark",
+    "days_ago": 106,
+    "excerpt": "A fast-moving walk through the shortest gospel, a few scenes at a time.",
+    "featured_image": "{{media:series-mark.png}}",
+    "attributes": {
+     "summary": "A fast-moving walk through the shortest gospel, a few scenes at a time.",
+     "starts_on": "{{date:-120}}",
+     "ends_on": "{{date:-106}}",
+     "featured_image_alt": "Artwork for the series Mark"
+    }
+   },
+   {
+    "name": "Advent: Waiting well",
+    "slug": "advent-waiting-well",
+    "days_ago": 21,
+    "excerpt": "Three Sundays on what it means to wait, with Isaiah, Zechariah and Joseph.",
+    "featured_image": "{{media:series-advent-waiting-well.png}}",
+    "attributes": {
+     "summary": "Three Sundays on what it means to wait, with Isaiah, Zechariah and Joseph.",
+     "starts_on": "{{date:-35}}",
+     "ends_on": "{{date:-21}}",
+     "featured_image_alt": "Artwork for the series Advent: Waiting well"
+    }
+   }
+  ],
+  "sermon": [
+   {
+    "name": "Deep calls to deep",
+    "slug": "deep-calls-to-deep",
+    "days_ago": 200,
+    "excerpt": "Thirst, memory and a faith that asks where God has gone.",
+    "content": "<p>Thirst, memory and a faith that asks where God has gone. This sermon was preached at St Aidan's from Psalm 42, as part of the series &ldquo;Psalms in summer&rdquo;.</p><p>We began with the reading itself, then asked what it asks of a congregation in a small town in an ordinary week. The notes below are a summary, not a transcript.</p><p>Questions to take home: where do I recognise myself in this passage, and what is one small thing I could do differently this week?</p>",
+    "featured_image": "{{media:series-psalms-in-summer.png}}",
+    "attributes": {
+     "preached_on": "{{date:-200}}",
+     "speaker": "Revd Daniel Okafor",
+     "series": "{{entity:psalms-in-summer}}",
+     "book": "Psalms",
+     "scripture": "Psalm 42",
+     "featured_image_alt": "Artwork for the series Psalms in summer"
+    }
+   },
+   {
+    "name": "How long?",
+    "slug": "how-long",
+    "days_ago": 193,
+    "excerpt": "Lament as a form of prayer, and why the psalm ends in trust.",
+    "content": "<p>Lament as a form of prayer, and why the psalm ends in trust. This sermon was preached at St Aidan's from Psalm 13, as part of the series &ldquo;Psalms in summer&rdquo;.</p><p>We began with the reading itself, then asked what it asks of a congregation in a small town in an ordinary week. The notes below are a summary, not a transcript.</p><p>Questions to take home: where do I recognise myself in this passage, and what is one small thing I could do differently this week?</p>",
+    "featured_image": "{{media:series-psalms-in-summer.png}}",
+    "attributes": {
+     "preached_on": "{{date:-193}}",
+     "speaker": "Canon Ruth Mallory",
+     "series": "{{entity:psalms-in-summer}}",
+     "book": "Psalms",
+     "scripture": "Psalm 13",
+     "featured_image_alt": "Artwork for the series Psalms in summer"
+    }
+   },
+   {
+    "name": "A song for the morning",
+    "slug": "a-song-for-the-morning",
+    "days_ago": 186,
+    "excerpt": "Beginning the day by laying out what we bring to God.",
+    "content": "<p>Beginning the day by laying out what we bring to God. This sermon was preached at St Aidan's from Psalm 5, as part of the series &ldquo;Psalms in summer&rdquo;.</p><p>We began with the reading itself, then asked what it asks of a congregation in a small town in an ordinary week. The notes below are a summary, not a transcript.</p><p>Questions to take home: where do I recognise myself in this passage, and what is one small thing I could do differently this week?</p>",
+    "featured_image": "{{media:series-psalms-in-summer.png}}",
+    "attributes": {
+     "preached_on": "{{date:-186}}",
+     "speaker": "Revd Helen Ashby",
+     "series": "{{entity:psalms-in-summer}}",
+     "book": "Psalms",
+     "scripture": "Psalm 5",
+     "featured_image_alt": "Artwork for the series Psalms in summer"
+    }
+   },
+   {
+    "name": "The beginning of the good news",
+    "slug": "the-beginning-of-the-good-news",
+    "days_ago": 120,
+    "excerpt": "Why Mark starts in the wilderness rather than the manger.",
+    "content": "<p>Why Mark starts in the wilderness rather than the manger. This sermon was preached at St Aidan's from Mark 1:1-15, as part of the series &ldquo;Mark&rdquo;.</p><p>We began with the reading itself, then asked what it asks of a congregation in a small town in an ordinary week. The notes below are a summary, not a transcript.</p><p>Questions to take home: where do I recognise myself in this passage, and what is one small thing I could do differently this week?</p>",
+    "featured_image": "{{media:series-mark.png}}",
+    "attributes": {
+     "preached_on": "{{date:-120}}",
+     "speaker": "Revd Helen Ashby",
+     "series": "{{entity:mark}}",
+     "book": "Mark",
+     "scripture": "Mark 1:1-15",
+     "featured_image_alt": "Artwork for the series Mark"
+    }
+   },
+   {
+    "name": "Through the roof",
+    "slug": "through-the-roof",
+    "days_ago": 113,
+    "excerpt": "Four friends, a crowded house and a very public interruption.",
+    "content": "<p>Four friends, a crowded house and a very public interruption. This sermon was preached at St Aidan's from Mark 2:1-12, as part of the series &ldquo;Mark&rdquo;.</p><p>We began with the reading itself, then asked what it asks of a congregation in a small town in an ordinary week. The notes below are a summary, not a transcript.</p><p>Questions to take home: where do I recognise myself in this passage, and what is one small thing I could do differently this week?</p>",
+    "featured_image": "{{media:series-mark.png}}",
+    "attributes": {
+     "preached_on": "{{date:-113}}",
+     "speaker": "Revd Daniel Okafor",
+     "series": "{{entity:mark}}",
+     "book": "Mark",
+     "scripture": "Mark 2:1-12",
+     "featured_image_alt": "Artwork for the series Mark"
+    }
+   },
+   {
+    "name": "Who do you say I am?",
+    "slug": "who-do-you-say-i-am",
+    "days_ago": 106,
+    "excerpt": "The question at the middle of the gospel.",
+    "content": "<p>The question at the middle of the gospel. This sermon was preached at St Aidan's from Mark 8:27-38, as part of the series &ldquo;Mark&rdquo;.</p><p>We began with the reading itself, then asked what it asks of a congregation in a small town in an ordinary week. The notes below are a summary, not a transcript.</p><p>Questions to take home: where do I recognise myself in this passage, and what is one small thing I could do differently this week?</p>",
+    "featured_image": "{{media:series-mark.png}}",
+    "attributes": {
+     "preached_on": "{{date:-106}}",
+     "speaker": "Revd Helen Ashby",
+     "series": "{{entity:mark}}",
+     "book": "Mark",
+     "scripture": "Mark 8:27-38",
+     "featured_image_alt": "Artwork for the series Mark"
+    }
+   },
+   {
+    "name": "Comfort, comfort my people",
+    "slug": "comfort-my-people",
+    "days_ago": 35,
+    "excerpt": "Comfort for people who have waited a long time.",
+    "content": "<p>Comfort for people who have waited a long time. This sermon was preached at St Aidan's from Isaiah 40:1-11, as part of the series &ldquo;Advent: Waiting well&rdquo;.</p><p>We began with the reading itself, then asked what it asks of a congregation in a small town in an ordinary week. The notes below are a summary, not a transcript.</p><p>Questions to take home: where do I recognise myself in this passage, and what is one small thing I could do differently this week?</p>",
+    "featured_image": "{{media:series-advent-waiting-well.png}}",
+    "attributes": {
+     "preached_on": "{{date:-35}}",
+     "speaker": "Revd Helen Ashby",
+     "series": "{{entity:advent-waiting-well}}",
+     "book": "Isaiah",
+     "scripture": "Isaiah 40:1-11",
+     "featured_image_alt": "Artwork for the series Advent: Waiting well"
+    }
+   },
+   {
+    "name": "A voice in the temple",
+    "slug": "a-voice-in-the-temple",
+    "days_ago": 28,
+    "excerpt": "Zechariah, silenced, learns to wait.",
+    "content": "<p>Zechariah, silenced, learns to wait. This sermon was preached at St Aidan's from Luke 1:5-25, as part of the series &ldquo;Advent: Waiting well&rdquo;.</p><p>We began with the reading itself, then asked what it asks of a congregation in a small town in an ordinary week. The notes below are a summary, not a transcript.</p><p>Questions to take home: where do I recognise myself in this passage, and what is one small thing I could do differently this week?</p>",
+    "featured_image": "{{media:series-advent-waiting-well.png}}",
+    "attributes": {
+     "preached_on": "{{date:-28}}",
+     "speaker": "Revd Daniel Okafor",
+     "series": "{{entity:advent-waiting-well}}",
+     "book": "Luke",
+     "scripture": "Luke 1:5-25",
+     "featured_image_alt": "Artwork for the series Advent: Waiting well"
+    }
+   },
+   {
+    "name": "Joseph waits",
+    "slug": "joseph-waits",
+    "days_ago": 21,
+    "excerpt": "The quiet man in the Christmas story and what he chose to do.",
+    "content": "<p>The quiet man in the Christmas story and what he chose to do. This sermon was preached at St Aidan's from Matthew 1:18-25, as part of the series &ldquo;Advent: Waiting well&rdquo;.</p><p>We began with the reading itself, then asked what it asks of a congregation in a small town in an ordinary week. The notes below are a summary, not a transcript.</p><p>Questions to take home: where do I recognise myself in this passage, and what is one small thing I could do differently this week?</p>",
+    "featured_image": "{{media:series-advent-waiting-well.png}}",
+    "attributes": {
+     "preached_on": "{{date:-21}}",
+     "speaker": "Canon Ruth Mallory",
+     "series": "{{entity:advent-waiting-well}}",
+     "book": "Matthew",
+     "scripture": "Matthew 1:18-25",
+     "notes_pdf": "{{media:sermon-notes-joseph-waits.pdf}}",
+     "featured_image_alt": "Artwork for the series Advent: Waiting well"
+    }
+   }
+  ],
+  "group": [
+   {
+    "name": "Tuesday evening group",
+    "slug": "tuesday-evening-group",
+    "excerpt": "A relaxed group that shares a meal, reads the Sunday passage and prays for each other.",
+    "content": "<p>A relaxed group that shares a meal, reads the Sunday passage and prays for each other.</p><p>Meets weekly on Tuesdays, 19:30. Hollins area. Leader: Ruth.</p>",
+    "featured_image": "{{media:group-tuesday-evening-group.png}}",
+    "attributes": {
+     "kind": "small-group",
+     "day": "tuesday",
+     "time": "19:30",
+     "frequency": "weekly",
+     "area": "Hollins area",
+     "audience": "adults",
+     "leader_first_name": "Ruth",
+     "childcare": true,
+     "open": true,
+     "featured_image_alt": "Pattern for Tuesday evening group"
+    }
+   },
+   {
+    "name": "Parents and toddlers",
+    "slug": "parents-and-toddlers",
+    "excerpt": "Toys, songs, tea and toast for under-fives and the grown-ups who look after them.",
+    "content": "<p>Toys, songs, tea and toast for under-fives and the grown-ups who look after them.</p><p>Meets weekly on Thursdays, 10:00. Church hall. Leader: Priya.</p>",
+    "featured_image": "{{media:group-parents-and-toddlers.png}}",
+    "attributes": {
+     "kind": "families",
+     "day": "thursday",
+     "time": "10:00",
+     "frequency": "weekly",
+     "area": "Church hall",
+     "audience": "families",
+     "leader_first_name": "Priya",
+     "childcare": false,
+     "open": true,
+     "featured_image_alt": "Pattern for Parents and toddlers"
+    }
+   },
+   {
+    "name": "Choir",
+    "slug": "choir",
+    "excerpt": "We sing at the 11:00 service and give two concerts a year. No audition to join; you only need to enjoy singing.",
+    "content": "<p>We sing at the 11:00 service and give two concerts a year. No audition to join; you only need to enjoy singing.</p><p>Meets weekly on Fridays, 19:00. Church. Leader: Inês.</p>",
+    "featured_image": "{{media:group-choir.png}}",
+    "attributes": {
+     "kind": "music",
+     "day": "friday",
+     "time": "19:00",
+     "frequency": "weekly",
+     "area": "Church",
+     "audience": "everyone",
+     "leader_first_name": "Inês",
+     "childcare": false,
+     "open": true,
+     "featured_image_alt": "Pattern for Choir"
+    }
+   },
+   {
+    "name": "Youth",
+    "slug": "youth",
+    "excerpt": "Games, food and conversation for school years 9 to 13. Run by a team of checked volunteers.",
+    "content": "<p>Games, food and conversation for school years 9 to 13. Run by a team of checked volunteers.</p><p>Meets fortnightly on Sundays, 18:30. Church hall. Leader: Tom.</p>",
+    "featured_image": "{{media:group-youth.png}}",
+    "attributes": {
+     "kind": "youth",
+     "day": "sunday",
+     "time": "18:30",
+     "frequency": "fortnightly",
+     "area": "Church hall",
+     "audience": "youth",
+     "leader_first_name": "Tom",
+     "childcare": false,
+     "open": true,
+     "featured_image_alt": "Pattern for Youth"
+    }
+   },
+   {
+    "name": "Morning prayer circle",
+    "slug": "morning-prayer-circle",
+    "excerpt": "Half an hour of silence, a psalm and prayers for the week ahead, before work.",
+    "content": "<p>Half an hour of silence, a psalm and prayers for the week ahead, before work.</p><p>Meets weekly on Mondays, 07:30. Lady chapel. Leader: Daniel.</p>",
+    "featured_image": "{{media:group-morning-prayer-circle.png}}",
+    "attributes": {
+     "kind": "prayer",
+     "day": "monday",
+     "time": "07:30",
+     "frequency": "weekly",
+     "area": "Lady chapel",
+     "audience": "everyone",
+     "leader_first_name": "Daniel",
+     "childcare": false,
+     "open": true,
+     "featured_image_alt": "Pattern for Morning prayer circle"
+    }
+   },
+   {
+    "name": "Wednesday lunch club",
+    "slug": "wednesday-lunch-club",
+    "excerpt": "A two-course lunch and good company, once a month. Transport can be arranged through the office.",
+    "content": "<p>A two-course lunch and good company, once a month. Transport can be arranged through the office.</p><p>Meets monthly on Wednesdays, 12:30. Church hall. Leader: Margaret.</p>",
+    "featured_image": "{{media:group-wednesday-lunch-club.png}}",
+    "attributes": {
+     "kind": "social",
+     "day": "wednesday",
+     "time": "12:30",
+     "frequency": "monthly",
+     "area": "Church hall",
+     "audience": "seniors",
+     "leader_first_name": "Margaret",
+     "childcare": false,
+     "open": true,
+     "featured_image_alt": "Pattern for Wednesday lunch club"
+    }
+   },
+   {
+    "name": "Pastoral visiting team",
+    "slug": "pastoral-visiting-team",
+    "excerpt": "Our visitors call on people at home or in hospital. The team is by invitation; to ask for a visit, contact the office.",
+    "content": "<p>Our visitors call on people at home or in hospital. The team is by invitation; to ask for a visit, contact the office.</p><p>Meets as needed, days vary, 10:00. Across the parish. Leader: Helen.</p>",
+    "featured_image": "{{media:group-pastoral-visiting-team.png}}",
+    "attributes": {
+     "kind": "care",
+     "day": "varies",
+     "time": "10:00",
+     "frequency": "varies",
+     "area": "Across the parish",
+     "audience": "adults",
+     "leader_first_name": "Helen",
+     "childcare": false,
+     "open": false,
+     "featured_image_alt": "Pattern for Pastoral visiting team"
+    }
+   }
+  ],
+  "notice": [
+   {
+    "name": "Notices: harvest supper and a choir open evening",
+    "slug": "notices-1",
+    "days_ago": 21,
+    "excerpt": "Harvest supper Saturday 6pm in the church hall; choir open evening Friday.",
+    "content": "<ul><li>Harvest supper Saturday 6pm in the church hall</li><li>choir open evening Friday</li><li>The parish office is open Tuesday to Friday, 9:30 to 12:30.</li><li>Pray for those on the sick list; names are in the PDF.</li></ul>",
+    "attributes": {
+     "week_of": "{{date:-21}}",
+     "pdf": "{{media:notices-1.pdf}}"
+    }
+   },
+   {
+    "name": "Notices: spring fair helpers and a changed rehearsal",
+    "slug": "notices-2",
+    "days_ago": 14,
+    "excerpt": "Spring fair helpers needed; choir rehearsal moved to Thursday.",
+    "content": "<ul><li>Spring fair helpers needed</li><li>choir rehearsal moved to Thursday</li><li>The parish office is open Tuesday to Friday, 9:30 to 12:30.</li><li>Pray for those on the sick list; names are in the PDF.</li></ul>",
+    "attributes": {
+     "week_of": "{{date:-14}}",
+     "pdf": "{{media:notices-2.pdf}}"
+    }
+   },
+   {
+    "name": "Notices: roof appeal update and lunch club",
+    "slug": "notices-3",
+    "days_ago": 7,
+    "excerpt": "Roof appeal update; Wednesday lunch club menu.",
+    "content": "<ul><li>Roof appeal update</li><li>Wednesday lunch club menu</li><li>The parish office is open Tuesday to Friday, 9:30 to 12:30.</li><li>Pray for those on the sick list; names are in the PDF.</li></ul>",
+    "attributes": {
+     "week_of": "{{date:-7}}",
+     "pdf": "{{media:notices-3.pdf}}"
+    }
+   },
+   {
+    "name": "Notices: this week at St Aidan's",
+    "slug": "notices-4",
+    "days_ago": 0,
+    "excerpt": "Parents and toddlers return; the office is closed on Monday.",
+    "content": "<ul><li>Parents and toddlers return</li><li>the office is closed on Monday</li><li>The parish office is open Tuesday to Friday, 9:30 to 12:30.</li><li>Pray for those on the sick list; names are in the PDF.</li></ul>",
+    "attributes": {
+     "week_of": "{{date:-0}}",
+     "pdf": "{{media:notices-4.pdf}}"
+    }
+   }
+  ],
+  "nested-page": [
+   {
+    "name": "About",
+    "slug": "about",
+    "description": "Who we are and what we believe.",
+    "sections": [
+     {
+      "id": "content-1",
+      "type": "content",
+      "content": {
+       "headline": "About us",
+       "body": "<p>St Aidan's is an Anglican-style parish church in Brackenmere. There has been a church on this site for nearly nine hundred years; the present building is Victorian, with a medieval tower. We are a mixed congregation of about 120 on a Sunday, with a Portuguese-language service in the evening.</p><p>We try to be a church for the whole town: open on weekdays, with a food bank collection, a parents and toddlers group and a lunch club.</p>"
+      }
+     },
+     {
+      "id": "page_cards-2",
+      "type": "page_cards",
+      "content": {
+       "heading": "More about us",
+       "parent": "about"
+      }
+     }
+    ]
+   },
+   {
+    "name": "People",
+    "slug": "people",
+    "parent": "about",
+    "description": "The clergy and staff of St Aidan's.",
+    "sections": [
+     {
+      "id": "content-1",
+      "type": "content",
+      "content": {
+       "headline": "People",
+       "body": "<h3>Clergy</h3><ul><li><strong>Revd Helen Ashby</strong>, Vicar. Helen leads the parish and preaches most Sundays.</li><li><strong>Revd Daniel Okafor</strong>, Assistant curate. Daniel leads the morning prayer circle.</li></ul><h3>Staff</h3><ul><li><strong>Jo Pennant</strong>, Parish administrator. Jo runs the office, notices and hall bookings.</li><li><strong>Inês Carvalho</strong>, Director of music. Inês directs the choir and plays the organ.</li></ul><p>To reach any of us, write to office@example.org.</p>"
+      }
+     }
+    ]
+   },
+   {
+    "name": "Beliefs",
+    "slug": "beliefs",
+    "parent": "about",
+    "description": "What we believe.",
+    "sections": [
+     {
+      "id": "content-1",
+      "type": "content",
+      "content": {
+       "headline": "What we believe",
+       "body": "<p>We are part of the Anglican tradition. We say the Creeds, we read the Bible and we share bread and wine at the Eucharist. We welcome people of any background and any level of doubt.</p><p>Our worship is in a traditional choral style at 11:00, a quieter said service at 9:00 and a lively Portuguese-language Mass at 17:30.</p><p>We believe that faith shows in what we do: we collect for the food bank every month and the church hall is open to the community.</p>"
+      }
+     }
+    ]
+   },
+   {
+    "name": "Life events",
+    "slug": "life-events",
+    "description": "Baptism, weddings, funerals and more.",
+    "sections": [
+     {
+      "id": "content-1",
+      "type": "content",
+      "content": {
+       "headline": "Life events",
+       "body": "<p>Baptism, weddings, funerals and more. Ask the office; there is no charge for a conversation.</p>"
+      }
+     },
+     {
+      "id": "page_cards-2",
+      "type": "page_cards",
+      "content": {
+       "heading": "Choose an occasion",
+       "parent": "life-events",
+       "link_param": "about"
+      }
+     }
+    ]
+   },
+   {
+    "name": "Baptism",
+    "slug": "baptism",
+    "parent": "life-events",
+    "description": "Baptism and thanksgiving for a child.",
+    "sections": [
+     {
+      "id": "content-1",
+      "type": "content",
+      "content": {
+       "headline": "Baptism",
+       "body": "<p>We baptise babies, children and adults, usually in a Sunday service once a month. Tell us a little about your family and we will arrange a visit with the vicar.</p>[form slug=\"enquiry\"]"
+      }
+     }
+    ]
+   },
+   {
+    "name": "Weddings",
+    "slug": "wedding",
+    "parent": "life-events",
+    "description": "Getting married at St Aidan's.",
+    "sections": [
+     {
+      "id": "content-1",
+      "type": "content",
+      "content": {
+       "headline": "Weddings",
+       "body": "<p>You can marry at St Aidan's if you live in the parish or have a connection to it. Let us know your plans and a rough date and the vicar will be in touch.</p>[form slug=\"enquiry\"]"
+      }
+     }
+    ]
+   },
+   {
+    "name": "Funerals",
+    "slug": "funeral",
+    "parent": "life-events",
+    "description": "Funerals and memorials.",
+    "sections": [
+     {
+      "id": "content-1",
+      "type": "content",
+      "content": {
+       "headline": "Funerals",
+       "body": "<p>We will help you plan a funeral service, in church or at the crematorium, and can offer a memorial service afterwards. Call the office for support at any time.</p>[form slug=\"enquiry\"]"
+      }
+     }
+    ]
+   },
+   {
+    "name": "Confirmation",
+    "slug": "confirmation",
+    "parent": "life-events",
+    "description": "Confirmation classes for teenagers and adults.",
+    "sections": [
+     {
+      "id": "content-1",
+      "type": "content",
+      "content": {
+       "headline": "Confirmation",
+       "body": "<p>Confirmation is a public commitment to the Christian faith. We run a course in the spring for young people and adults, ending with a service with the bishop.</p>[form slug=\"enquiry\"]"
+      }
+     }
+    ]
+   },
+   {
+    "name": "Membership",
+    "slug": "membership",
+    "parent": "life-events",
+    "description": "Joining the church.",
+    "sections": [
+     {
+      "id": "content-1",
+      "type": "content",
+      "content": {
+       "headline": "Membership",
+       "body": "<p>Anyone who worships regularly can be on the electoral roll. Tell us you would like to join and we will send you a form and a welcome pack.</p>[form slug=\"enquiry\"]"
+      }
+     }
+    ]
+   },
+   {
+    "name": "Give",
+    "slug": "donate",
+    "description": "Give to St Aidan's.",
+    "sections": [
+     {
+      "id": "content-1",
+      "type": "content",
+      "content": {
+       "headline": "Give",
+       "body": "<p>Online giving opens here once the donations plugin is installed. Until then: standing order, cheque or the plate; Gift Aid forms are at the back of church.</p>",
+       "anchor": "donations"
+      }
+     }
+    ]
+   },
+   {
+    "name": "Thank you",
+    "slug": "thanks",
+    "parent": "donate",
+    "description": "Thank you for your gift.",
+    "sections": [
+     {
+      "id": "content-1",
+      "type": "content",
+      "content": {
+       "headline": "Thank you",
+       "body": "<p>Thank you for your gift. A receipt is emailed to you.</p>",
+       "anchor": "donations"
+      }
+     }
+    ]
+   },
+   {
+    "name": "Manage your giving",
+    "slug": "manage",
+    "parent": "donate",
+    "description": "Change or stop a regular gift.",
+    "sections": [
+     {
+      "id": "content-1",
+      "type": "content",
+      "content": {
+       "headline": "Manage your giving",
+       "body": "<p>Change or stop a regular gift from here once the donations plugin is installed.</p>",
+       "anchor": "donations"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "menus": {
+  "header": [
+   {
+    "label": "Visit",
+    "url": "/visit"
+   },
+   {
+    "label": "Times",
+    "url": "/times"
+   },
+   {
+    "label": "Sermons",
+    "url": "/sermons"
+   },
+   {
+    "label": "Events",
+    "url": "/events"
+   },
+   {
+    "label": "Groups",
+    "url": "/groups"
+   },
+   {
+    "label": "Give",
+    "url": "/donate"
+   }
+  ],
+  "footer": [
+   {
+    "label": "Live",
+    "url": "/live"
+   },
+   {
+    "label": "Life events",
+    "url": "/life-events"
+   },
+   {
+    "label": "Notices",
+    "url": "/notices"
+   },
+   {
+    "label": "Prayer",
+    "url": "/prayer"
+   },
+   {
+    "label": "About",
+    "url": "/about"
+   },
+   {
+    "label": "Contact",
+    "url": "/contact"
+   },
+   {
+    "label": "Newsletter",
+    "url": "/newsletter"
+   },
+   {
+    "label": "Safeguarding",
+    "url": "/safeguarding"
+   },
+   {
+    "label": "Privacy",
+    "url": "/privacy"
+   },
+   {
+    "label": "Accessibility",
+    "url": "/accessibility"
+   }
+  ]
+ },
+ "screenshot": "/",
+ "shots": [
+  {
+   "name": "home",
+   "path": "/"
+  },
+  {
+   "name": "visit",
+   "path": "/visit"
+  },
+  {
+   "name": "times",
+   "path": "/times"
+  },
+  {
+   "name": "events",
+   "path": "/events"
+  },
+  {
+   "name": "live",
+   "path": "/live"
+  },
+  {
+   "name": "prayer",
+   "path": "/prayer"
+  },
+  {
+   "name": "ways-to-give",
+   "path": "/ways-to-give"
+  },
+  {
+   "name": "contact",
+   "path": "/contact"
+  },
+  {
+   "name": "newsletter",
+   "path": "/newsletter"
+  },
+  {
+   "name": "privacy",
+   "path": "/privacy"
+  },
+  {
+   "name": "safeguarding",
+   "path": "/safeguarding"
+  },
+  {
+   "name": "accessibility",
+   "path": "/accessibility"
+  },
+  {
+   "name": "subscribe",
+   "path": "/subscribe"
+  },
+  {
+   "name": "signin",
+   "path": "/signin"
+  },
+  {
+   "name": "welcome",
+   "path": "/welcome"
+  },
+  {
+   "name": "account",
+   "path": "/account"
+  },
+  {
+   "name": "about",
+   "path": "/about"
+  },
+  {
+   "name": "people",
+   "path": "/about/people"
+  },
+  {
+   "name": "beliefs",
+   "path": "/about/beliefs"
+  },
+  {
+   "name": "life-events",
+   "path": "/life-events"
+  },
+  {
+   "name": "baptism",
+   "path": "/life-events/baptism"
+  },
+  {
+   "name": "baptism-about",
+   "path": "/life-events/baptism?about=baptism"
+  },
+  {
+   "name": "wedding",
+   "path": "/life-events/wedding"
+  },
+  {
+   "name": "funeral",
+   "path": "/life-events/funeral"
+  },
+  {
+   "name": "confirmation",
+   "path": "/life-events/confirmation"
+  },
+  {
+   "name": "membership",
+   "path": "/life-events/membership"
+  },
+  {
+   "name": "donate",
+   "path": "/donate"
+  },
+  {
+   "name": "donate-fund",
+   "path": "/donate?for=roof-appeal"
+  },
+  {
+   "name": "thanks",
+   "path": "/donate/thanks"
+  },
+  {
+   "name": "manage",
+   "path": "/donate/manage"
+  },
+  {
+   "name": "sermons",
+   "path": "/sermons"
+  },
+  {
+   "name": "sermons-mark",
+   "path": "/sermons?book=Mark"
+  },
+  {
+   "name": "sermon-joseph-waits",
+   "path": "/sermons/joseph-waits"
+  },
+  {
+   "name": "sermon-through-the-roof",
+   "path": "/sermons/through-the-roof"
+  },
+  {
+   "name": "series",
+   "path": "/series"
+  },
+  {
+   "name": "series-advent",
+   "path": "/series/advent-waiting-well"
+  },
+  {
+   "name": "groups",
+   "path": "/groups"
+  },
+  {
+   "name": "groups-tuesday",
+   "path": "/groups?day=tuesday"
+  },
+  {
+   "name": "group-tuesday-evening",
+   "path": "/groups/tuesday-evening-group"
+  },
+  {
+   "name": "group-tuesday-evening-join",
+   "path": "/groups/tuesday-evening-group?group=tuesday-evening-group"
+  },
+  {
+   "name": "notices",
+   "path": "/notices"
+  },
+  {
+   "name": "notice-latest",
+   "path": "/notices/notices-4"
+  },
+  {
+   "name": "not-found",
+   "path": "/nope",
+   "status": 404
+  }
+ ]
+}
