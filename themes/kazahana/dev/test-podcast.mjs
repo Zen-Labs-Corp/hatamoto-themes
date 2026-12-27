@@ -34,7 +34,7 @@ ok(/<audio [^>]*aria-label="Rye &amp; flour"/.test(pt), 'player-titled: audio ha
 const em = R('ep-media-plain');
 for (const s of ['data-kz-player', '<div class="kz-pl" hidden>', '<audio controls preload="none" src="/media/a.mp3" aria-label="Public pilot">', '<script src="/theme/assets/js/kazahana-player.js" defer></script>']) ok(em.includes(s), 'ep-media-plain: missing ' + s);
 ok(count(em, /<button [^>]*type="button"/g) === 4, 'ep-media-plain: four typed buttons');
-for (const n of ['ep-media-closed', 'ep-media-noaudio']) ok(!R(n).includes('<audio') && R(n).includes('class="kz-ep-art"'), n + ': art, no player');
+for (const n of ['ep-media-closed', 'ep-media-noaudio', 'ep-media-blank']) ok(!R(n).includes('<audio') && R(n).includes('class="kz-ep-art"'), n + ': art, no player');
 ok(!R('ep-media-badurl').includes('<audio') && !R('ep-media-badurl').includes('javascript:'), 'ep-media-badurl: no player, no javascript: url');
 
 const s3 = R('seasons-3');
