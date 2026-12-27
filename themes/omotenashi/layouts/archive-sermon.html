@@ -17,6 +17,7 @@
 <button class="om-btn" type="submit">{{t . "filter"}}</button>
 <a class="om-chip" href="{{localeURL . "/sermons"}}"{{if not $qs}} aria-current="page"{{end}}>{{t . "all"}}</a>
 </form>
+<p class="om-podcast"><a href="/p/members/podcast.xml">{{t . "podcast_feed"}}</a></p>
 {{$n := 0}}
 <ol class="om-rows">{{range $r.Items}}{{$ok := true}}
 {{if and $se (or $sp $bk)}}{{if and $sp (ne (printf "%v" .Attrs.speaker) $sp)}}{{$ok = false}}{{end}}{{if and $bk (ne (printf "%v" .Attrs.book) $bk)}}{{$ok = false}}{{end}}

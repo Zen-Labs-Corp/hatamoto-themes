@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.3
+
+- Parish sites: the event calendar's week of service times on the home page, Times and Events pages now sits inside the page gutter instead of touching the screen edge on phones and desktops.
+- Parish sites: the sermon list and each sermon with audio link to the podcast feed.
+
 ## 0.3.2
 
 - Parish sites: layouts for sermons (with series, speaker and book filters, an audio player or video, notes PDF and the rest of the series), sermon series, groups (day, kind and audience filters; the join form opens from "Ask to join") and weekly notices.

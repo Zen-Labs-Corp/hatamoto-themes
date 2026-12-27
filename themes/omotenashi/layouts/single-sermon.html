@@ -10,6 +10,7 @@
 <div class="om-entry__main">
 {{with $a.video_url}}{{template "om-video" (dict "URL" . "Title" $title "V" $root)}}{{end}}
 {{with $a.audio}}{{$u := printf "%v" (cta .)}}{{if ne $u "#"}}{{template "om-player" (dict "Src" $u "Title" $title "V" $root)}}{{end}}{{end}}
+{{with $a.audio}}<p class="om-podcast"><a href="/p/members/podcast.xml">{{t $root "podcast_feed"}}</a></p>{{end}}
 {{with $a.notes_pdf}}{{$u := printf "%v" (cta .)}}{{if ne $u "#"}}<p><a class="om-btn" href="{{$u}}">{{t $root "notes_pdf"}}</a></p>{{end}}{{end}}
 {{template "page-body" .}}
 </div>
