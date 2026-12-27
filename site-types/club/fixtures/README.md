@@ -12,7 +12,7 @@ On a later date, change the year in both files, or add the same number of days t
 
 1. Install Fixtures on a site seeded with `scripts/dev-site.sh club` (the `team` and `venue`
    entries must exist: the CSVs refer to them by slug).
-2. Create three competitions, each with the divisions listed here:
+2. Create a season (2026/27), then three competitions in it, each with the divisions listed here:
 
    | Competition | Divisions |
    |---|---|
@@ -20,7 +20,8 @@ On a later date, change the year in both files, or add the same number of days t
    | Haldenford Women's League | Women's Division 1 |
    | Friendlies | none |
 
-3. Import `sides.csv`, then `matches.csv`. The three Kestrel Park sides link to the
+3. On the import screen pick that season and no competition (the `competition` column sets each
+   row's competition). Import `sides.csv`, then `matches.csv`. The three Kestrel Park sides link to the
    `mens-1st`, `mens-2nd` and `women` team entries; the five opponents have no team entry.
    `venue` is a venue slug (`millfield`, `mill-lane-park`) for home games and free text for
    away games.
