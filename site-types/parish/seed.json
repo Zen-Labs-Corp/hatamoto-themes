@@ -196,6 +196,17 @@
     "#d9a441"
    ],
    "style": "stripes"
+  },
+  {
+   "name": "hero-st-aidans.png",
+   "w": 1600,
+   "h": 1000,
+   "colours": [
+    "#2f4a6d",
+    "#d9a441",
+    "#f3ecdc"
+   ],
+   "style": "arcs"
   }
  ],
  "schemas": [
@@ -866,7 +877,371 @@
    "on_team": true
   }
  ],
- "pages": [],
+ "pages": [
+  {
+   "name": "Home",
+   "description": "St Aidan's Church, Brackenmere: services, sermons, groups and a place to belong.",
+   "sections": [
+    {
+     "id": "welcome_hero-1",
+     "type": "welcome_hero",
+     "content": {
+      "headline": "All are welcome",
+      "line": "Services, groups and a place to belong.",
+      "button_label": "Plan your visit",
+      "button_url": "/visit",
+      "button2_label": "Give",
+      "button2_url": "/donate",
+      "image": "{{media:hero-st-aidans.png}}",
+      "image_alt": "Abstract pattern in blue and gold"
+     }
+    },
+    {
+     "id": "week_times-2",
+     "type": "week_times",
+     "content": {
+      "heading": "This week",
+      "category": "services",
+      "days": 7,
+      "link_label": "All service times",
+      "link_url": "/times"
+     }
+    },
+    {
+     "id": "times-static",
+     "type": "content",
+     "content": {
+      "headline": "This week",
+      "body": "<ul><li><strong>Sunday 9:00</strong> Parish Eucharist</li><li><strong>Sunday 11:00</strong> Sung Eucharist</li><li><strong>Sunday 17:30</strong> Missa em português</li><li><strong>Weekdays 8:30</strong> Morning Prayer</li><li><strong>Wednesday 10:30</strong> Holy Communion</li></ul><p><a href=\"/times\">All service times</a></p>"
+     }
+    },
+    {
+     "id": "visit_cta-4",
+     "type": "visit_cta",
+     "content": {
+      "heading": "Plan your visit",
+      "button_label": "Plan a visit",
+      "button_url": "/visit"
+     }
+    },
+    {
+     "id": "sermon_latest-5",
+     "type": "sermon_latest",
+     "content": {
+      "heading": "Latest sermon",
+      "link_label": "All sermons",
+      "link_url": "/sermons"
+     }
+    },
+    {
+     "id": "event_upcoming-6",
+     "type": "event_upcoming",
+     "content": {
+      "heading": "Coming up",
+      "limit": 3,
+      "link_label": "All events",
+      "link_url": "/events"
+     }
+    },
+    {
+     "id": "events-static",
+     "type": "content",
+     "content": {
+      "headline": "Coming up",
+      "body": "<ul><li><strong>Spring fair</strong>, Saturday 10 April, church hall and garden</li><li><strong>Organ recital</strong>, Friday 16 April, in church</li><li><strong>Parish lunch</strong>, Sunday 25 April, after the 11:00 service</li></ul><p><a href=\"/events\">All events</a></p>"
+     }
+    },
+    {
+     "id": "give_cta-8",
+     "type": "give_cta",
+     "content": {
+      "heading": "Give",
+      "line": "Every gift keeps our doors open.",
+      "button_label": "Give",
+      "button_url": "/donate"
+     }
+    }
+   ],
+   "home": true
+  },
+  {
+   "name": "Visit",
+   "slug": "visit",
+   "description": "Where to find St Aidan's and what to expect on a first Sunday.",
+   "sections": [
+    {
+     "id": "content-1",
+     "type": "content",
+     "content": {
+      "headline": "Plan your visit",
+      "body": "<p>Tell us when you are coming and we will look out for you. You do not have to say anything, stand up or give anything on the day.</p><h3>Finding us</h3><p>St Aidan's Church, Church Lane, Brackenmere QB7 1AD. The church is at the top of the lane, next to the school.</p><h3>Parking and access</h3><p>There are eight spaces behind the church hall, including two for disabled badge holders. The main door has a ramp and a level threshold, and there is an accessible toilet in the hall. A loop system works in the nave.</p><h3>On the day</h3><p>Coffee and squash are served after the 11:00 service. Children stay with their families or go to the church hall for activities.</p>[form slug=\"visit\"]"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Times",
+   "slug": "times",
+   "description": "Services at St Aidan's through the week.",
+   "sections": [
+    {
+     "id": "content-1",
+     "type": "content",
+     "content": {
+      "headline": "Service times",
+      "body": "<p>Everything happening in the next four weeks.</p>"
+     }
+    },
+    {
+     "id": "week_times-2",
+     "type": "week_times",
+     "content": {
+      "heading": "Service times",
+      "category": "services",
+      "days": 28
+     }
+    },
+    {
+     "id": "times-static",
+     "type": "content",
+     "content": {
+      "headline": "The regular week",
+      "body": "<ul><li><strong>Sunday 9:00</strong> Parish Eucharist</li><li><strong>Sunday 11:00</strong> Sung Eucharist</li><li><strong>Sunday 17:30</strong> Missa em português</li><li><strong>Weekdays 8:30</strong> Morning Prayer</li><li><strong>Wednesday 10:30</strong> Holy Communion</li></ul><p>Missa em português, every Sunday 17:30. If a service moves, it is noted here and on the notice sheet.</p>"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Events",
+   "slug": "events",
+   "description": "What is coming up at St Aidan's.",
+   "sections": [
+    {
+     "id": "content-1",
+     "type": "content",
+     "content": {
+      "headline": "Events",
+      "body": "<p>What is coming up. Everyone is welcome at every event.</p>"
+     }
+    },
+    {
+     "id": "week_times-2",
+     "type": "week_times",
+     "content": {
+      "heading": "Coming up",
+      "category": "",
+      "days": 28
+     }
+    },
+    {
+     "id": "events-static",
+     "type": "content",
+     "content": {
+      "headline": "Coming up",
+      "body": "<ul><li><strong>Spring fair</strong>, Saturday 10 April, church hall and garden</li><li><strong>Organ recital</strong>, Friday 16 April, in church</li><li><strong>Parish lunch</strong>, Sunday 25 April, after the 11:00 service</li></ul>"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Live",
+   "slug": "live",
+   "description": "Watch services from home.",
+   "sections": [
+    {
+     "id": "live_player-1",
+     "type": "live_player",
+     "content": {
+      "heading": "Watch live",
+      "video_url": "",
+      "note": "The stream starts a few minutes before each service."
+     }
+    },
+    {
+     "id": "content-2",
+     "type": "content",
+     "content": {
+      "headline": "Watching with us",
+      "body": "<p>The 11:00 service is streamed when the volunteers are available. If you cannot see a player above, the stream is not running today; sermons are posted on the sermons page within a few days.</p>"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Prayer",
+   "slug": "prayer",
+   "description": "Ask us to pray.",
+   "sections": [
+    {
+     "id": "content-1",
+     "type": "content",
+     "content": {
+      "headline": "Prayer",
+      "body": "<p>Send a request and we will pray. It is emailed to the office and not kept in the site's form records.</p>[form slug=\"prayer\"]"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Ways to give",
+   "slug": "ways-to-give",
+   "description": "Giving online, by standing order, by cheque or in the plate.",
+   "sections": [
+    {
+     "id": "content-1",
+     "type": "content",
+     "content": {
+      "headline": "Ways to give",
+      "body": "<p>Give online, by standing order, by cheque or in the plate. If you pay tax in the UK, Gift Aid adds 25p to every pound at no cost to you; forms are at the back of church or from the office.</p>"
+     }
+    },
+    {
+     "id": "give_cta-2",
+     "type": "give_cta",
+     "content": {
+      "heading": "Give online",
+      "button_label": "Give",
+      "button_url": "/donate"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Contact",
+   "slug": "contact",
+   "description": "Write to or phone the parish office.",
+   "sections": [
+    {
+     "id": "content-1",
+     "type": "content",
+     "content": {
+      "headline": "Contact us",
+      "body": "<p>Write to the office at office@example.org or phone 01632 960 214 on Tuesday to Friday, 9:30 to 12:30.</p>[form slug=\"contact\"]"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Newsletter",
+   "slug": "newsletter",
+   "description": "News and notices by email.",
+   "sections": [
+    {
+     "id": "content-1",
+     "type": "content",
+     "content": {
+      "headline": "Newsletter",
+      "body": "<p>News and notices by email, once a week. Unsubscribe whenever you like.</p>[form slug=\"newsletter\"]"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Privacy",
+   "slug": "privacy",
+   "description": "How St Aidan's looks after your data.",
+   "sections": [
+    {
+     "id": "content-1",
+     "type": "content",
+     "content": {
+      "headline": "Privacy",
+      "body": "<p>St Aidan's Parochial Church Council is responsible for the information you give us on this site. We use it only to answer you, to pray for you if you ask, to plan an event you booked or to send the newsletter you asked for.</p><p>Prayer requests are emailed to the office and are not stored on the website. Other form entries are kept for 12 months and then deleted.</p><p>We do not sell or share your details. Giving records are kept for the period the law requires for Gift Aid.</p><p>To see, correct or delete what we hold about you, write to office@example.org or phone 01632 960 214.</p>"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Safeguarding",
+   "slug": "safeguarding",
+   "description": "How St Aidan's keeps children and adults safe.",
+   "sections": [
+    {
+     "id": "content-1",
+     "type": "content",
+     "content": {
+      "headline": "Safeguarding",
+      "body": "<p>Everyone who comes to St Aidan's should be safe. All volunteers who work with children or adults at risk are recruited with references, have an enhanced check and are trained and refreshed every three years.</p><p>Our parish safeguarding officer is Jo Pennant. You can reach her on 01632 960 215 or at office@example.org. If you are worried about someone's immediate safety, call the emergency services first.</p><p>You can also contact the diocesan safeguarding adviser through the parish office. We will always listen, take every concern seriously and tell you what happens next.</p><p>The full policy is displayed in the church porch and is available from the office on request.</p>"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Accessibility",
+   "slug": "accessibility",
+   "description": "Access to the building and to this website.",
+   "sections": [
+    {
+     "id": "content-1",
+     "type": "content",
+     "content": {
+      "headline": "Accessibility",
+      "body": "<p>The church has a ramped main entrance, level floors, a hearing loop in the nave and an accessible toilet in the hall. Large-print service sheets are available at every service; ask a welcomer.</p><p>This website aims to meet WCAG 2.2 level AA: text can be resized, pages work with a keyboard and a screen reader, and nothing depends on colour alone.</p><p>If you find something you cannot use, tell the office at office@example.org or on 01632 960 214 and we will fix it or give you the information another way.</p>"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Subscribe",
+   "slug": "subscribe",
+   "description": "Members area (plugin page).",
+   "sections": [
+    {
+     "id": "content-1",
+     "type": "content",
+     "content": {
+      "headline": "Subscribe",
+      "body": "<p>Member subscriptions open here once the members plugin is installed.</p>"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Sign in",
+   "slug": "signin",
+   "description": "Members area (plugin page).",
+   "sections": [
+    {
+     "id": "content-1",
+     "type": "content",
+     "content": {
+      "headline": "Sign in",
+      "body": "<p>Member sign-in opens here once the members plugin is installed.</p>"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Welcome",
+   "slug": "welcome",
+   "description": "Members area (plugin page).",
+   "sections": [
+    {
+     "id": "content-1",
+     "type": "content",
+     "content": {
+      "headline": "Welcome",
+      "body": "<p>The welcome message for new members appears here once the members plugin is installed.</p>"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Account",
+   "slug": "account",
+   "description": "Members area (plugin page).",
+   "sections": [
+    {
+     "id": "content-1",
+     "type": "content",
+     "content": {
+      "headline": "Account",
+      "body": "<p>Your member account appears here once the members plugin is installed.</p>"
+     }
+    }
+   ]
+  }
+ ],
  "entries": {
   "sermon-series": [
    {
