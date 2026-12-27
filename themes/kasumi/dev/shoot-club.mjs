@@ -1,7 +1,9 @@
 // Dev only. Shoots the club pages: the team and venue layouts, their archives, and the Fixtures and
 // Members plugin markup (dev/fixtures-fixture.html, dev/members-fixture.html) injected into seed pages.
+// The match page (/matches/<slug>, only when the seed has a match entry) and the sponsor strips are
+// checked too: kick-off text, one text sponsor link, no sponsor name twice in a strip.
 // Usage: node themes/kasumi/dev/shoot-club.mjs <base> <seed.json> <outdir>
-// Run the site first: DEV_SITE_SEED=site-types/club/seed.json scripts/dev-site.sh club themes/kasumi --serve
+// Run the site first: DEV_SITE_SEED=themes/kasumi/dev/club-seed.json scripts/dev-site.sh club themes/kasumi --serve
 // Light and dark, 1440 and 390 wide: <outdir>/<name>-<width>-<light|dark>.png. Fails on a console error,
 // a wrong status, horizontal overflow at 390, a W/D/L outcome without its letter, standings at 390 without
 // the W D L columns, a page without exactly one h1, a team page without exactly one SportsTeam node of
@@ -12,7 +14,7 @@ import { readFileSync, mkdirSync } from 'node:fs';
 
 const { chromium } = createRequire(new URL('../../../scripts/', import.meta.url))('playwright-core');
 const BASE = (process.argv[2] || 'http://127.0.0.1:8080').replace(/\/$/, '');
-const seed = JSON.parse(readFileSync(process.argv[3] || 'site-types/club/seed.json', 'utf8'));
+const seed = JSON.parse(readFileSync(process.argv[3] || 'themes/kasumi/dev/club-seed.json', 'utf8'));
 const OUT = process.argv[4] || 'build/shots/kasumi-club';
 mkdirSync(OUT, { recursive: true });
 const fixtures = { fx: readFileSync(new URL('./fixtures-fixture.html', import.meta.url), 'utf8'), mb: readFileSync(new URL('./members-fixture.html', import.meta.url), 'utf8') };
@@ -39,7 +41,14 @@ const hosts = {
   venue: [`/venues/${venue}`],
   schedule: ['/schedule'],
   'team-plain': [`/teams/${team}`],
+  sponsors: ['/sponsors'],
 };
+const match = seed.entries.match?.[0]?.slug;
+if (match) {
+  hosts.match = [`/matches/${match}`, 'fx', 'match', '.km-match__fx', 'inner'];
+  hosts['match-off'] = [`/matches/${match}`, 'fx', 'match-off', '.km-match__fx', 'inner'];
+  hosts['match-plain'] = [`/matches/${match}`];
+}
 const browser = await chromium.launch({ executablePath: process.env.CHROME || '/usr/bin/google-chrome', args: ['--no-sandbox'] });
 const problems = [];
 
@@ -88,6 +97,23 @@ for (const mode of ['light', 'dark']) {
         });
         if (m.loss.length && m.win.length && m.loss[0] !== m.win[0]) problems.push(`${where}: loss letter style ${m.loss} differs from win ${m.win}`);
         if (w === 390 && m.maxLines > 2) problems.push(`${where}: a date wraps over ${m.maxLines} lines`);
+      }
+      if (id.startsWith('match')) {
+        const text = await page.evaluate(() => document.body.innerText);
+        if (!text.includes('Sat 12 Dec 2026, 14:00')) problems.push(`${where}: kick-off "Sat 12 Dec 2026, 14:00" not on the page`);
+        if (!text.toLowerCase().includes('county league 2')) problems.push(`${where}: competition missing`);
+      }
+      if ((id === 'sponsors' || path === '/') && seed.entries.team.some((t) => t.attributes.sponsor_name === 'Ferncliffe Fish Bar')) {
+        const sp = await page.evaluate(() => {
+          const link = [...document.querySelectorAll('.hm-logo-strip__item--text a[rel~="sponsored"]')].filter((a) => a.textContent.trim() === 'Ferncliffe Fish Bar');
+          const dupes = [...document.querySelectorAll('.hm-logo-strip__track:not(.hm-logo-strip__track--clone)')].flatMap((tr) => {
+            const names = [...tr.querySelectorAll('li')].map((li) => (li.textContent.trim() || li.querySelector('img')?.alt || '').toLowerCase());
+            return names.filter((n, i) => n && names.indexOf(n) !== i);
+          });
+          return { links: link.length, dupes };
+        });
+        if (!sp.links) problems.push(`${where}: no text sponsor link for Ferncliffe Fish Bar`);
+        if (sp.dupes.length) problems.push(`${where}: sponsor printed twice in a strip: ${sp.dupes}`);
       }
       if (id === 'team-empty') {
         // the plugin prints an empty .fx-team wrapper on a team with no matches: no aside, no extra column

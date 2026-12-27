@@ -1,7 +1,8 @@
 /* Kasumi fixtures: styles for the Fixtures plugin's hooks (.fx, .fx-next,
    .fx-list, .fx-row, .fx-table, .fx-standings, .fx-team, .fx-score,
    .fx-outcome, .fx-state, .fx-filters, .fx-deductions, .fx-updated, .fx-form,
-   the states is-home / is-away / is-off / is-win / is-draw / is-loss).
+   the states is-home / is-away / is-off / is-win / is-draw / is-loss) and the
+   match page (.km-entity--match, .fx-match).
    The plugin's sections carry no container of their own and print an inline
    style that hides W D L F A in the standings below 600px; both are overridden
    here without touching the plugin's markup. Selectors start from .fx* or the
@@ -81,4 +82,16 @@
   .km-body .fx-list .fx-table :is(th, td) { padding-inline: 4px; }
   .km-body .fx-list .fx-table time { font-size: .75rem; }
   .km-body .fx-state { letter-spacing: 0; font-size: .6875rem; }
+}
+
+/* ---- match page: the plugin's rows ruled like .km-spec, the calendar link as a button ---- */
+.km-entity--match .km-match__kicker { margin: 0 0 var(--km-s1); color: var(--km-accent-ink); }
+.km-entity--match .km-match__fx:not(:has(.fx > *)) { display: none; }
+.km-body .fx-match { display: grid; gap: 0; margin-block: var(--km-s3); border-block-start: var(--km-rule-w) solid var(--km-rule); }
+.km-body .fx-match > p { margin: 0; padding: 14px 0; border-block-end: 1px solid var(--km-line); overflow-wrap: anywhere; }
+.km-body .fx-match .fx-venue a { display: inline-block; padding-block: 12px; margin-block: -12px; color: inherit; font-weight: 600; text-decoration: underline; }
+.km-body .fx-match a[href$=".ics"] { display: inline-flex; align-items: center; justify-content: center; min-block-size: 44px; padding: 0 18px; border: var(--km-rule-w) solid var(--hm-text); color: var(--hm-text); font-weight: 600; text-decoration: none; }
+.km-body .fx-match a[href$=".ics"]:hover { background: var(--km-surface); }
+@media (max-width: 560px) {
+  .km-body .fx-match a[href$=".ics"] { inline-size: 100%; }
 }

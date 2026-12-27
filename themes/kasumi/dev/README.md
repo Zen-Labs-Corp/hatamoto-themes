@@ -115,8 +115,22 @@ and start it again before shooting.
 club seed explicitly (otherwise the theme's own seed wins):
 
 ```sh
-DEV_SITE_SEED=site-types/club/seed.json scripts/dev-site.sh club themes/kasumi --serve
-node themes/kasumi/dev/shoot-club.mjs <base> site-types/club/seed.json <outdir>
+DEV_SITE_SEED=themes/kasumi/dev/club-seed.json scripts/dev-site.sh club themes/kasumi --serve
+node themes/kasumi/dev/shoot-club.mjs <base> themes/kasumi/dev/club-seed.json <outdir>
+```
+
+`dev/club-seed.json` is the club seed plus the Fixtures plugin's `match` schema, one match entry
+and a team sponsor without a logo shared by two teams (u14, u8; the site type itself seeds no match). Regenerate it from the
+repository root, with `<plugin>/schemas/match.json` standing for the Fixtures plugin's
+`schemas/match.json`:
+
+```sh
+jq --slurpfile m <plugin>/schemas/match.json '
+  .schemas += [{"slug":"match","name":"Matches","settings":{"url_pattern":"/matches/{slug}"},"schema":$m[0]}]
+  | .entries.match = [{"name":"Kestrel Park v Hollins United","slug":"kestrel-park-v-hollins-united-2026-12-12","days_ago":1,"attributes":{"kickoff":"2026-12-12T14:00:00+00:00","competition":"County League 2","round":11,"home_name":"Kestrel Park","away_name":"Hollins United","home_team":"mens-1st","venue_text":"Millfield","match_state":"scheduled"}}]
+  | (.entries.team[] | select(.slug=="u14" or .slug=="u8") | .attributes) += {"sponsor_name":"Ferncliffe Fish Bar","sponsor_url":"https://example.org/sponsors/ferncliffe-fish-bar"}
+  | .shots += [{"name":"match","path":"/matches/kestrel-park-v-hollins-united-2026-12-12"}]
+' site-types/club/seed.json > themes/kasumi/dev/club-seed.json
 ```
 
 `shoot-club.mjs` shoots the team and venue pages and their archives, and injects the Fixtures
@@ -129,7 +143,7 @@ missing focus ring. The fixture files are hand-rendered copies of the plugins' m
 invented content: re-copy them when a plugin changes its sections.
 
 Studio regression (the studio pages must not change): serve the studio seed from a checkout of
-the tag `kasumi/v0.2.1` and from this branch, run
+the tag `kasumi/v0.2.2` and from this branch, run
 `node themes/kasumi/dev/html-snap.mjs <base> themes/kasumi/dev/seed.json <outdir>` against each,
 and `diff -r` the two folders (only the CSS bundle hash is normalised away). Then
 `node themes/kasumi/dev/check-club-scope.mjs <base> themes/kasumi/dev/seed.json` on the studio

@@ -7,6 +7,8 @@
    a studio site that adds one gets the ruled cells too (studio seed pages print none).
    One exception, a phone fix: a post's featured image bled 1.5rem past the page padding
    (20px here), 4px wider than a 390px screen; studio seed pages print no post image.
+   Team sponsors without a logo print as .hm-logo-strip__item--text (only club sites
+   with team sponsors print it).
    Tokens only; square corners and 1.5px rules like the rest of the theme. */
 
 /* ---- team page ---- */
@@ -68,6 +70,8 @@
 .km-body .hm-section--logo_strip .hm-logo-strip__track { gap: 0; border-inline-start: var(--km-rule-w) solid var(--km-rule); }
 .km-body .hm-section--logo_strip .hm-logo-strip__item { display: grid; place-items: center; min-block-size: 88px; padding: var(--km-s2); border-inline-end: var(--km-rule-w) solid var(--km-rule); }
 .km-body .hm-section--logo_strip .hm-logo-strip__item img { max-block-size: 56px; max-inline-size: 100%; inline-size: auto; filter: none; opacity: 1; }
+.km-body .hm-section--logo_strip .hm-logo-strip__item--text :is(a, span) { display: grid; place-items: center; min-block-size: 44px; padding: var(--km-s1); color: var(--hm-text); font-weight: 700; text-align: center; overflow-wrap: anywhere; text-decoration: none; }
+.km-body .hm-section--logo_strip .hm-logo-strip__item--text a:hover { text-decoration: underline; }
 
 /* ---- announcement bar of the Popups plugin, when the owner turns it on ---- */
 :root[data-km-bar] .hm-popups-bar.hm-popups-top { background: var(--km-secondary); color: var(--km-on-secondary); border-block-end: var(--km-rule-w) solid var(--km-rule); font-family: var(--hm-font); font-weight: 600; }
