@@ -40,7 +40,6 @@
 .cb-dayx > input { margin: 0 0 .2rem; }
 .cb-dayx > span { font-family: var(--hm-font); font-size: var(--km-fs-sm); font-weight: 600; }
 .cb-dayx:has(input:checked), .cb-dayx.is-picked { background: var(--hm-primary); color: var(--km-on-primary); }
-.cb-dayx:has(input:checked) > span, .cb-dayx.is-picked > span { text-decoration: underline; text-underline-offset: 3px; }
 .cb-dayx.is-full, .cb-dayx.is-shut, .cb-dayx.is-past { color: var(--km-muted); background: repeating-linear-gradient(135deg, transparent 0 6px, var(--km-band) 6px 7px); cursor: not-allowed; }
 .cb-dayx.is-full, .cb-dayx.is-shut, .cb-dayx.is-past { outline: 1px dashed var(--km-line); outline-offset: -4px; }
 .cb-dayx:has(:focus-visible) { outline: 3px solid var(--km-primary-ink); outline-offset: -3px; }
@@ -88,3 +87,6 @@
 .cb-allowance > p { font-size: var(--km-fs-lg); font-weight: 700; line-height: 1.2; }
 .cb-arrival { display: grid; gap: .4rem; margin-block: var(--km-s2); padding: var(--km-s2); background: var(--km-band); border-inline-start: 4px solid var(--km-secondary); }
 .cb-arrival > h4 { margin: .4rem 0 0; }
+
+/* the cowork bar's links are 56px plus the 1.5px top rule: reserve all of it (this file loads before kasumi.css, so the selector is stronger) */
+@media (max-width: 900px) { html body:has(.km-bar--cowork) { padding-block-end: calc(56px + var(--km-rule-w)); } }
