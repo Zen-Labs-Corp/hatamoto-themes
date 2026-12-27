@@ -45,6 +45,8 @@
 .cb-dayx.is-full, .cb-dayx.is-shut, .cb-dayx.is-past { color: var(--km-muted); background: repeating-linear-gradient(135deg, transparent 0 6px, var(--km-band) 6px 7px); cursor: not-allowed; }
 .cb-dayx.is-full, .cb-dayx.is-shut, .cb-dayx.is-past { outline: 1px dashed var(--km-line); outline-offset: -4px; }
 .cb-dayx:has(:focus-visible) { outline: 3px solid var(--km-primary-ink); outline-offset: -3px; }
+/* on the filled (ticked) cell the ink ring is the fill's own colour: draw it in the text colour of that fill */
+.cb-dayx:has(input:checked):has(:focus-visible), .cb-dayx.is-picked:has(:focus-visible) { outline-color: var(--km-on-primary); }
 .cb-summary { padding-block: .8rem; border-block: var(--km-rule-w) solid var(--km-rule); font-family: var(--km-mono); font-weight: 500; }
 .cb-notice { padding: .6rem .8rem; background: var(--km-band); font-size: var(--km-fs-sm); }
 @media (max-width: 900px) { .cb-days ul { grid-template-columns: minmax(0, 1fr); border-inline-start: 0; } .cb-days li { border-inline-end: 0; } }

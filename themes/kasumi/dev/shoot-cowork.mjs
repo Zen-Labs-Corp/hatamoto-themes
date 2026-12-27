@@ -7,7 +7,7 @@
 // the phone book bar missing on home / space / location or showing elsewhere (or covering the last content),
 // a state class (.is-full, .is-shut, ...) without words, an injected section whose first control draws no focus ring,
 // a date strip that is not 7 columns at 1440 and 1 at 390, a room row that is not a grid at 1440, a hidden equipment chip, a location facts list outside a container, the preset
-// not reaching the page, a text pair under 4.5:1 or a focus ring under 3:1 (light mode).
+// not reaching the page, a text pair under 4.5:1 or a focus ring under 3:1, also on a ticked day cell (light mode).
 import { createRequire } from 'node:module';
 import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
 
@@ -59,6 +59,13 @@ function measure() {
     let bg = [255, 255, 255];
     for (let e = el.parentElement; e; e = e.parentElement) { const c = getComputedStyle(e).backgroundColor; if (!/rgba\(.*, 0\)|transparent/.test(c)) { bg = rgba(c); break; } }
     rows.push({ name: 'focus ring / surroundings', need: 3, ratio: s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) >= 2 ? ratio(rgba(s.outlineColor), bg) : 0 });
+  }
+  // a ticked day cell: its focus ring must show against the cell's own fill
+  const cell = document.querySelector('.cb-dayx:has(input:checked)');
+  if (cell) {
+    cell.querySelector('input').focus();
+    const s = getComputedStyle(cell);
+    rows.push({ name: 'focus ring / ticked day cell', need: 3, ratio: s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) >= 2 ? ratio(rgba(s.outlineColor), rgba(s.backgroundColor)) : 0 });
   }
   return { rows, preset: document.documentElement.dataset.kmPreset || '' };
 }
