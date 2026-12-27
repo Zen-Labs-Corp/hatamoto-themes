@@ -18,6 +18,8 @@ const shots = [
   { name: 'report', path: '/impact/impact-2025' },
   { name: 'role', path: '/volunteer/van-driver' },
   { name: 'donate', path: '/donate' },
+  { name: 'cause-larder', path: '/causes/saturday-larder' },
+  { name: 'cause-warm-homes', path: '/causes/warm-homes' },
 ];
 const browser = await chromium.launch({ executablePath: process.env.CHROME || '/usr/bin/google-chrome', args: ['--no-sandbox'] });
 const problems = [];
