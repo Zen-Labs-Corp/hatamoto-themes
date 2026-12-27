@@ -1,0 +1,12 @@
+{{define "content"}}{{$e := .Entity}}{{$a := .Attrs}}{{$root := .}}{{$title := .Page.Name}}{{with $e}}{{$title = .Title}}{{end}}
+{{$r := query (dict "schema" "sermon" "attr" "series" "eq" .EntityID "order" "attr:preached_on" "status" "published+scheduled" "limit" 100)}}
+<article class="om-wrap om-entry om-series">
+<div class="om-entry__grid">
+<header class="om-phead om-entry__main"><h1 class="om-phead__title">{{$title}}</h1>{{with $a.summary}}<p class="om-phead__lede">{{.}}</p>{{end}}
+{{if or $a.starts_on $a.ends_on}}<p class="om-cap">{{with $a.starts_on}}<time datetime="{{formatDate . "2006-01-02"}}">{{formatDate . "2 January 2006"}}</time>{{end}}{{if and $a.starts_on $a.ends_on}} – {{end}}{{with $a.ends_on}}<time datetime="{{formatDate . "2006-01-02"}}">{{formatDate . "2 January 2006"}}</time>{{end}}</p>{{end}}</header>
+{{with $e}}{{with .Image}}{{with imgsrc .}}<figure class="om-entry__fig om-entry__side"><img class="om-entry__img" src="{{.}}" alt="" loading="eager" decoding="async" width="800" height="600"></figure>{{end}}{{end}}{{end}}
+</div>
+{{template "page-body" .}}
+{{if $r.Items}}<ol class="om-rows">{{range $r.Items}}{{template "om-sermon-row" (dict "Item" . "V" $root)}}
+{{end}}</ol>{{else}}<p class="hm-empty">{{t . "nothing_here_yet"}}</p>{{end}}
+</article>{{end}}

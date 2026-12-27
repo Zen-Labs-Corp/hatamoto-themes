@@ -1,0 +1,7 @@
+{{define "content"}}{{$root := .}}
+<section class="om-wrap om-series-archive">
+{{template "om-page-head" (dict "Title" .Page.Name "Lede" .Page.Description)}}
+{{if .Items}}<div class="om-grid">{{range .Items}}{{$ref := ""}}{{if .Attrs.starts_on}}{{$ref = formatDate .Attrs.starts_on "Jan 2006"}}{{if .Attrs.ends_on}}{{$ref = printf "%s – %s" $ref (formatDate .Attrs.ends_on "Jan 2006")}}{{end}}{{end}}{{template "om-card" (dict "Item" . "H" 2 "Ref" $ref)}}
+{{end}}</div>{{else}}<p class="hm-empty">{{t . "nothing_here_yet"}}</p>{{end}}
+{{template "pagination" .}}
+</section>{{end}}
