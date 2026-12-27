@@ -15,4 +15,6 @@
 {{/* bottom action bar, phone only: the first nav item and the header button (or the first /book link); drawn only when both exist */}}
 {{$left := ""}}{{$ll := ""}}{{range .Site.Nav}}{{if and (not $left) (not .NoLink)}}{{$left = .Href}}{{$ll = .Label}}{{end}}{{end}}
 {{$right := ""}}{{$rl := ""}}{{with .Site.HeaderCTA}}{{$right = .URL}}{{$rl = .Label}}{{else}}{{range $.Site.Nav}}{{if and (not $right) (not .NoLink) (hasPrefix .Href "/book")}}{{$right = .Href}}{{$rl = .Label}}{{end}}{{end}}{{end}}
-{{if and $left $right (ne $left $right)}}<nav class="km-bar" aria-label="Quick actions"><a href="{{cta $left}}">{{$ll}}</a><a href="{{cta $right}}">{{$rl}}</a></nav>{{end}}{{end}}
+{{$cw := (query (dict "schema" "space" "limit" 1)).Items}}{{if $cw}}{{template "km-cowork-bar" .}}{{else if and $left $right (ne $left $right)}}<nav class="km-bar" aria-label="Quick actions"><a href="{{cta $left}}">{{$ll}}</a><a href="{{cta $right}}">{{$rl}}</a></nav>{{end}}{{end}}
+{{/* Cowork sites (a published space entry exists): phone bar Day pass + Book a room on home, space and location pages only; nothing elsewhere. Settings-free: studio and club sites have no space type, so the bar above is unchanged there. */}}
+{{define "km-cowork-bar"}}{{$on := eq (printf "%v" .Kind) "home"}}{{with .Entity}}{{if or (eq .Schema "space") (eq .Schema "location")}}{{$on = true}}{{end}}{{end}}{{if $on}}<nav class="km-bar" aria-label="Quick actions"><a href="/day-pass">Day pass</a><a href="/meeting-rooms">Book a room</a></nav>{{end}}{{end}}
