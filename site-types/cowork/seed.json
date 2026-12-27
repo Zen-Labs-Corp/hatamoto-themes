@@ -1,0 +1,1362 @@
+{
+ "owner": {
+  "email": "owner@example.com",
+  "name": "Ruth Calloway",
+  "password": "theme-dev-password"
+ },
+ "site": {
+  "name": "Larchwood Workrooms",
+  "tagline": "A desk, a room, a team office. On Canal Street.",
+  "colour": "#2f5d8a"
+ },
+ "business": {
+  "name": "Larchwood Workrooms",
+  "type": "LocalBusiness",
+  "phone": "01632 960410",
+  "hours": "Mon-Fri 8:00-19:00, Sat 10:00-16:00; members 24/7",
+  "address": {
+   "street": "14 Canal Street",
+   "city": "Fennick",
+   "postal_code": "FN1 4CS",
+   "country": "GB"
+  },
+  "email": "hello@example.com",
+  "currency": "GBP"
+ },
+ "media": [
+  {
+   "name": "hero.png",
+   "w": 1600,
+   "h": 1000,
+   "colours": [
+    "#f4efe6",
+    "#2f5d8a",
+    "#c8a46a"
+   ],
+   "style": "arcs"
+  },
+  {
+   "name": "desk-area.png",
+   "w": 1600,
+   "h": 1000,
+   "colours": [
+    "#f4efe6",
+    "#8fb3a1",
+    "#2f5d8a"
+   ],
+   "style": "grid"
+  },
+  {
+   "name": "boardroom.png",
+   "w": 1600,
+   "h": 1000,
+   "colours": [
+    "#1b1d21",
+    "#2f5d8a",
+    "#f4efe6"
+   ],
+   "style": "grid"
+  },
+  {
+   "name": "canal-room.png",
+   "w": 1600,
+   "h": 1000,
+   "colours": [
+    "#f4efe6",
+    "#2f5d8a",
+    "#8fb3a1"
+   ],
+   "style": "stripes"
+  },
+  {
+   "name": "booth-1.png",
+   "w": 1600,
+   "h": 1000,
+   "colours": [
+    "#1b1d21",
+    "#c8a46a",
+    "#f4efe6"
+   ],
+   "style": "dots"
+  },
+  {
+   "name": "workshop-room.png",
+   "w": 1600,
+   "h": 1000,
+   "colours": [
+    "#f4efe6",
+    "#c8a46a",
+    "#2f5d8a"
+   ],
+   "style": "stripes"
+  },
+  {
+   "name": "private-office.png",
+   "w": 1600,
+   "h": 1000,
+   "colours": [
+    "#f4efe6",
+    "#1b1d21",
+    "#2f5d8a"
+   ],
+   "style": "grid"
+  },
+  {
+   "name": "kitchen.png",
+   "w": 1600,
+   "h": 1000,
+   "colours": [
+    "#f4efe6",
+    "#8fb3a1",
+    "#c8a46a"
+   ],
+   "style": "dots"
+  },
+  {
+   "name": "street-front.png",
+   "w": 1600,
+   "h": 1000,
+   "colours": [
+    "#1b1d21",
+    "#2f5d8a",
+    "#8fb3a1"
+   ],
+   "style": "arcs"
+  },
+  {
+   "name": "community.png",
+   "w": 1600,
+   "h": 1000,
+   "colours": [
+    "#f4efe6",
+    "#c8a46a",
+    "#8fb3a1"
+   ],
+   "style": "dots"
+  }
+ ],
+ "schemas": [
+  {
+   "slug": "space",
+   "name": "Spaces",
+   "schema": {
+    "type": "object",
+    "title": "Space",
+    "description": "A room, booth or area members and visitors can use.",
+    "properties": {
+     "summary": {
+      "type": "string",
+      "title": "Summary",
+      "x-hm-field": "plaintext"
+     },
+     "kind": {
+      "type": "string",
+      "title": "Kind",
+      "enum": [
+       "Meeting room",
+       "Phone booth",
+       "Event space",
+       "Private office",
+       "Desk area"
+      ],
+      "default": "Meeting room"
+     },
+     "capacity": {
+      "type": "integer",
+      "title": "Capacity",
+      "minimum": 1,
+      "maximum": 500,
+      "default": 4
+     },
+     "size_m2": {
+      "type": "number",
+      "title": "Size (m²)",
+      "minimum": 0
+     },
+     "equipment": {
+      "type": "array",
+      "title": "Equipment",
+      "items": {
+       "type": "string",
+       "enum": [
+        "Screen",
+        "Whiteboard",
+        "Video call kit",
+        "Speakerphone",
+        "Flip chart",
+        "Kitchenette",
+        "Step-free access"
+       ]
+      }
+     },
+     "photos": {
+      "type": "array",
+      "title": "Photos",
+      "items": {
+       "type": "string",
+       "x-hm-field": "image"
+      },
+      "maxItems": 12
+     },
+     "location": {
+      "type": "string",
+      "title": "Location",
+      "description": "The id of the location entry this space is in."
+     }
+    },
+    "required": [
+     "capacity"
+    ],
+    "x-hm-order": [
+     "summary",
+     "kind",
+     "capacity",
+     "size_m2",
+     "equipment",
+     "photos",
+     "location"
+    ]
+   },
+   "settings": {
+    "url_pattern": "/spaces/{slug}",
+    "archive_path": "/spaces"
+   },
+   "like": "post"
+  },
+  {
+   "slug": "location",
+   "name": "Locations",
+   "schema": {
+    "type": "object",
+    "title": "Location",
+    "description": "A building or floor with its own address and opening hours. Public: never put door codes or wifi details here.",
+    "properties": {
+     "address": {
+      "type": "string",
+      "title": "Address",
+      "x-hm-field": "plaintext"
+     },
+     "public_hours": {
+      "type": "array",
+      "title": "Opening hours (visitors)",
+      "items": {
+       "type": "object",
+       "properties": {
+        "days": {
+         "type": "string",
+         "title": "Days",
+         "enum": [
+          "Mon-Fri",
+          "Sat",
+          "Sun",
+          "Every day"
+         ]
+        },
+        "opens": {
+         "type": "string",
+         "title": "Opens",
+         "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+        },
+        "closes": {
+         "type": "string",
+         "title": "Closes",
+         "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+        }
+       },
+       "required": [
+        "days",
+        "opens",
+        "closes"
+       ]
+      },
+      "maxItems": 8
+     },
+     "member_hours": {
+      "type": "string",
+      "title": "Member hours",
+      "description": "For example: 24/7 with your door code. Never the code itself.",
+      "x-hm-field": "plaintext"
+     },
+     "transit": {
+      "type": "string",
+      "title": "Getting here",
+      "x-hm-field": "plaintext"
+     },
+     "parking": {
+      "type": "string",
+      "title": "Parking",
+      "x-hm-field": "plaintext"
+     },
+     "access_notes": {
+      "type": "string",
+      "title": "Access",
+      "description": "Say whether the entrance is step-free.",
+      "x-hm-field": "plaintext"
+     },
+     "map_link": {
+      "type": "string",
+      "title": "Map link",
+      "x-hm-field": "url"
+     },
+     "photos": {
+      "type": "array",
+      "title": "Photos",
+      "items": {
+       "type": "string",
+       "x-hm-field": "image"
+      },
+      "maxItems": 12
+     },
+     "phone": {
+      "type": "string",
+      "title": "Phone",
+      "maxLength": 40
+     }
+    },
+    "x-hm-order": [
+     "address",
+     "public_hours",
+     "member_hours",
+     "transit",
+     "parking",
+     "access_notes",
+     "map_link",
+     "photos",
+     "phone"
+    ]
+   },
+   "settings": {
+    "url_pattern": "/locations/{slug}"
+   },
+   "like": "post"
+  },
+  {
+   "slug": "class-booking-page",
+   "name": "Booking pages",
+   "schema": {
+    "type": "object",
+    "properties": {}
+   },
+   "settings": {
+    "url_pattern": "/{path}"
+   },
+   "like": "post"
+  }
+ ],
+ "forms": [
+  {
+   "slug": "office-enquiry",
+   "name": "Office enquiry",
+   "fields": [
+    {
+     "id": "name",
+     "type": "text",
+     "label": "Name",
+     "name": "name",
+     "required": true,
+     "position": 0
+    },
+    {
+     "id": "email",
+     "type": "email",
+     "label": "Email",
+     "name": "email",
+     "required": true,
+     "position": 1
+    },
+    {
+     "id": "company",
+     "type": "text",
+     "label": "Company",
+     "name": "company",
+     "required": false,
+     "position": 2
+    },
+    {
+     "id": "team_size",
+     "type": "number",
+     "label": "Team size",
+     "name": "team_size",
+     "required": false,
+     "validation": {
+      "min": 1
+     },
+     "position": 3
+    },
+    {
+     "id": "move_in_month",
+     "type": "text",
+     "label": "Move-in month",
+     "name": "move_in_month",
+     "required": false,
+     "help_text": "For example: March 2027",
+     "position": 4
+    },
+    {
+     "id": "budget",
+     "type": "select",
+     "label": "Budget per month",
+     "name": "budget",
+     "required": false,
+     "options": [
+      {
+       "label": "Under 1,000",
+       "value": "Under 1,000"
+      },
+      {
+       "label": "1,000 to 2,500",
+       "value": "1,000 to 2,500"
+      },
+      {
+       "label": "2,500 to 5,000",
+       "value": "2,500 to 5,000"
+      },
+      {
+       "label": "Over 5,000",
+       "value": "Over 5,000"
+      }
+     ],
+     "position": 5
+    },
+    {
+     "id": "message",
+     "type": "textarea",
+     "label": "Message",
+     "name": "message",
+     "required": false,
+     "position": 6
+    },
+    {
+     "id": "consent",
+     "type": "consent",
+     "label": "I agree to the privacy policy",
+     "name": "consent",
+     "required": true,
+     "link": "/privacy",
+     "position": 7
+    }
+   ],
+   "settings": {
+    "submit_button_text": "Send enquiry",
+    "success_message": "Thank you. We will reply as soon as we can.",
+    "success_redirect_url": "/private-offices?sent=1",
+    "store_submissions": true,
+    "notify_subject": "New office enquiry from {{name}}",
+    "notify_reply_to": "email",
+    "retention_days": 365,
+    "no_ip": true
+   }
+  }
+ ],
+ "pages": [
+  {
+   "home": true,
+   "name": "Home",
+   "sections": [
+    {
+     "id": "hero",
+     "type": "hero",
+     "content": {
+      "eyebrow": "Larchwood Workrooms",
+      "headline": "A desk, a room, a team office. On Canal Street.",
+      "subheadline": "<p>24 hot desks, 4 rooms by the hour and offices for 2 to 8, in a bright building by the canal.</p>",
+      "layout": "split",
+      "heroImage": "{{media:hero.png}}",
+      "imageAlt": "An abstract pattern in blue and sand",
+      "primaryCta": "Buy a day pass",
+      "ctaUrl": "/day-pass",
+      "secondaryCta": "Book a tour",
+      "secondaryCtaUrl": "/tour"
+     }
+    },
+    {
+     "id": "entry_list-1",
+     "type": "entry_list",
+     "content": {
+      "heading": "Spaces",
+      "subheading": "Pick a desk for the day or a room for the hour.",
+      "schema": "space",
+      "order": "menu_order",
+      "limit": 6,
+      "display": "cards",
+      "showImage": true,
+      "showExcerpt": true,
+      "moreLabel": "All spaces",
+      "moreUrl": "/spaces",
+      "emptyText": "No spaces yet."
+     }
+    },
+    {
+     "id": "content-plans",
+     "type": "content",
+     "content": {
+      "layout": "stack",
+      "eyebrow": "Plans",
+      "headline": "Simple monthly plans",
+      "body": "<p>Day pass 25 (10 for 210) &middot; Flex 120 &middot; Hot desk 220 &middot; Dedicated desk 340 &middot; Private office from 950.</p><p><a href=\"/pricing\">See what each plan includes</a></p>"
+     }
+    },
+    {
+     "id": "testimonials-1",
+     "type": "testimonials",
+     "content": {
+      "heading": "Members say",
+      "variant": "grid",
+      "testimonials": [
+       {
+        "quote": "I came for a day pass and stayed for the Friday social. Working next to other people finally got me out of the spare room.",
+        "name": "Asha",
+        "title": "illustrator",
+        "rating": 5
+       },
+       {
+        "quote": "The Boardroom makes a three-person agency look bigger than it is, and booking it takes a minute.",
+        "name": "Tomas",
+        "title": "web developer",
+        "rating": 5
+       },
+       {
+        "quote": "We moved into the private office in spring. Quiet when we need it, and the kitchen is where the good ideas happen.",
+        "name": "Priya",
+        "title": "bookkeeper",
+        "rating": 5
+       }
+      ]
+     }
+    },
+    {
+     "id": "content-events",
+     "type": "content",
+     "content": {
+      "layout": "stack",
+      "eyebrow": "Events",
+      "headline": "This month at Larchwood",
+      "body": "<p>Members' breakfast on {{date:+14}}, a lunch and learn and the Friday social. <a href=\"/events\">See all events</a></p>"
+     }
+    },
+    {
+     "id": "contact_info-1",
+     "type": "contact_info",
+     "content": {
+      "heading": "Visit us",
+      "variant": "card",
+      "address": {
+       "street": "14 Canal Street",
+       "city": "Fennick",
+       "postal_code": "FN1 4CS",
+       "country": "GB"
+      },
+      "phone": "01632 960410",
+      "email": "hello@example.com",
+      "hours": [
+       {
+        "day": "Monday to Friday",
+        "open": "08:00",
+        "close": "19:00"
+       },
+       {
+        "day": "Saturday",
+        "open": "10:00",
+        "close": "16:00"
+       }
+      ]
+     }
+    },
+    {
+     "id": "text-access",
+     "type": "content",
+     "content": {
+      "layout": "stack",
+      "body": "<p>Open 24/7 for members. Step-free entrance on the towpath side.</p>"
+     }
+    }
+   ]
+  },
+  {
+   "slug": "private-offices",
+   "name": "Private offices",
+   "description": "Lockable offices for teams of 2 to 8.",
+   "sections": [
+    {
+     "id": "hero",
+     "type": "hero",
+     "content": {
+      "headline": "Your own door, in a shared building",
+      "eyebrow": "Private offices"
+     }
+    },
+    {
+     "id": "text",
+     "type": "content",
+     "content": {
+      "layout": "stack",
+      "body": "<p>Offices for 2 to 8 people, from 950 a month. Each office has a lockable door, desks and chairs, and 24/7 access. The shared kitchen, meeting rooms and community come with it.</p><p>Not sure how much space you need? <a href=\"/tour\">Book a tour</a> and we will show you.</p>"
+     }
+    },
+    {
+     "id": "entry_list-1",
+     "type": "entry_list",
+     "content": {
+      "heading": "The offices",
+      "schema": "space",
+      "filterAttr": "kind",
+      "filterValue": "Private office",
+      "limit": 3,
+      "display": "cards",
+      "showImage": true,
+      "showExcerpt": true,
+      "emptyText": "No offices listed."
+     }
+    },
+    {
+     "id": "contact_form-1",
+     "type": "contact_form",
+     "content": {
+      "form_slug": "office-enquiry",
+      "heading": "Tell us what you need",
+      "variant": "centered"
+     }
+    }
+   ]
+  },
+  {
+   "slug": "virtual-office",
+   "name": "Virtual office",
+   "description": "A business address and mail handling, no desk.",
+   "sections": [
+    {
+     "id": "hero",
+     "type": "hero",
+     "content": {
+      "headline": "A business address for 35 a month",
+      "eyebrow": "Virtual office"
+     }
+    },
+    {
+     "id": "text",
+     "type": "content",
+     "content": {
+      "layout": "stack",
+      "body": "<p>Use 14 Canal Street as your address for mail and company registration. We receive your post and tell you when it arrives.</p><p>It does not include a desk. Add a <a href=\"/day-pass\">day pass</a> when you want to work here. We do not create a Google listing for your business.</p>"
+     }
+    }
+   ]
+  },
+  {
+   "slug": "tour",
+   "name": "Book a tour",
+   "description": "See the building before you decide.",
+   "sections": [
+    {
+     "id": "hero",
+     "type": "hero",
+     "content": {
+      "headline": "Come and have a look",
+      "eyebrow": "Book a tour"
+     }
+    },
+    {
+     "id": "text",
+     "type": "content",
+     "content": {
+      "layout": "stack",
+      "body": "<p>Tours take 20 minutes and you meet whoever is on the desk. We show you the desks, the rooms and the offices.</p><p>The booking calendar appears here once appointments is installed. Until then, call 01632 960410 or write to <a href=\"mailto:hello@example.com\">hello@example.com</a>.</p>"
+     }
+    }
+   ]
+  },
+  {
+   "slug": "events",
+   "name": "Events",
+   "description": "What is on at Larchwood.",
+   "sections": [
+    {
+     "id": "hero",
+     "type": "hero",
+     "content": {
+      "headline": "What is on",
+      "eyebrow": "Events"
+     }
+    },
+    {
+     "id": "text",
+     "type": "content",
+     "content": {
+      "layout": "stack",
+      "body": "<h2>Members' breakfast</h2><p>{{date:+14}}, 8:30. Coffee and pastries in the kitchen, and a chance to meet the new members.</p><h2>Lunch and learn</h2><p>{{date:+21}}, 12:30. A member shares what they know in 30 minutes. Bring your lunch.</p><h2>Friday social</h2><p>{{date:+9}}, 16:30. Drinks and games in the Workshop Room.</p><p>Members get the event code on <a href=\"/account\">My account</a>.</p>"
+     }
+    }
+   ]
+  },
+  {
+   "slug": "community",
+   "name": "Community",
+   "description": "The people who work here.",
+   "sections": [
+    {
+     "id": "hero",
+     "type": "hero",
+     "content": {
+      "headline": "The people who work here",
+      "eyebrow": "Community"
+     }
+    },
+    {
+     "id": "text",
+     "type": "content",
+     "content": {
+      "layout": "stack",
+      "body": "<p>Illustrators, developers, bookkeepers and small agencies share the main room. Most members have met at the Friday social.</p><p>See what is on at <a href=\"/events\">Events</a>.</p>"
+     }
+    },
+    {
+     "id": "testimonials-1",
+     "type": "testimonials",
+     "content": {
+      "heading": "In their words",
+      "variant": "grid",
+      "testimonials": [
+       {
+        "quote": "I came for a day pass and stayed for the Friday social. Working next to other people finally got me out of the spare room.",
+        "name": "Asha",
+        "title": "illustrator",
+        "rating": 5
+       },
+       {
+        "quote": "The Boardroom makes a three-person agency look bigger than it is, and booking it takes a minute.",
+        "name": "Tomas",
+        "title": "web developer",
+        "rating": 5
+       },
+       {
+        "quote": "We moved into the private office in spring. Quiet when we need it, and the kitchen is where the good ideas happen.",
+        "name": "Priya",
+        "title": "bookkeeper",
+        "rating": 5
+       }
+      ]
+     }
+    },
+    {
+     "id": "split",
+     "type": "content",
+     "content": {
+      "layout": "stack",
+      "headline": "Breakfast at the long table",
+      "body": "<p><img src=\"{{media:community.png}}\" alt=\"An abstract pattern in sand and green\"></p>"
+     }
+    }
+   ]
+  },
+  {
+   "slug": "locations",
+   "name": "Locations",
+   "description": "Where to find us.",
+   "sections": [
+    {
+     "id": "hero",
+     "type": "hero",
+     "content": {
+      "headline": "Where to find us",
+      "eyebrow": "Locations"
+     }
+    },
+    {
+     "id": "text",
+     "type": "content",
+     "content": {
+      "layout": "stack",
+      "body": "<p>One location for now, on Canal Street in Fennick.</p>"
+     }
+    },
+    {
+     "id": "entry_list-1",
+     "type": "entry_list",
+     "content": {
+      "heading": "Our location",
+      "schema": "location",
+      "limit": 3,
+      "display": "cards",
+      "showImage": true,
+      "showExcerpt": true,
+      "emptyText": "No locations yet."
+     }
+    }
+   ]
+  },
+  {
+   "slug": "about",
+   "name": "About",
+   "description": "The story of the building.",
+   "sections": [
+    {
+     "id": "hero",
+     "type": "hero",
+     "content": {
+      "headline": "About Larchwood Workrooms",
+      "eyebrow": "About"
+     }
+    },
+    {
+     "id": "text",
+     "type": "content",
+     "content": {
+      "layout": "stack",
+      "body": "<p>The building was a boatyard office until 2019. We kept the tall windows and the brick, added a kitchen and filled the rooms with desks.</p><p><img src=\"{{media:kitchen.png}}\" alt=\"An abstract pattern in sand and green\"></p><p>Larchwood Workrooms is run by Ruth Calloway and a small team who work in the building every day.</p>"
+     }
+    }
+   ]
+  },
+  {
+   "slug": "faq",
+   "name": "FAQ",
+   "description": "Answers to common questions.",
+   "sections": [
+    {
+     "id": "hero",
+     "type": "hero",
+     "content": {
+      "headline": "Questions and answers",
+      "eyebrow": "FAQ"
+     }
+    },
+    {
+     "id": "questions",
+     "type": "faq",
+     "content": {
+      "heading": "Questions we hear often",
+      "variant": "accordion",
+      "faqs": [
+       {
+        "question": "Do I need an account for a day pass?",
+        "answer": "<p>No. Give us your email and we send a link to your booking.</p>"
+       },
+       {
+        "question": "Can I bring a guest?",
+        "answer": "<p>Yes. Guests need their own day pass, and you sign them in at the desk.</p>"
+       },
+       {
+        "question": "Can I cancel a meeting room?",
+        "answer": "<p>Yes, free of charge up to 24 hours before the start. After that the hours are used.</p>"
+       },
+       {
+        "question": "When do my included hours reset?",
+        "answer": "<p>On your renewal date, not the first of the month.</p>"
+       },
+       {
+        "question": "Are dogs allowed?",
+        "answer": "<p>Assistance dogs always. Other dogs are welcome on Fridays in the desk area, if everyone nearby agrees.</p>"
+       },
+       {
+        "question": "Is there printing?",
+        "answer": "<p>Yes. Black and white and colour printing is charged by the page.</p>"
+       },
+       {
+        "question": "Where do I park?",
+        "answer": "<p>There is no parking on site. Mill Lane has pay and display bays 3 minutes away, and the yard has covered bike racks.</p>"
+       },
+       {
+        "question": "Is the building accessible?",
+        "answer": "<p>The entrance on the towpath side is step-free, a lift serves both floors and each floor has an accessible toilet.</p>"
+       },
+       {
+        "question": "Can I get an invoice with VAT?",
+        "answer": "<p>Yes. Add your company details when you book or join and the invoice shows them.</p>"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "slug": "house-rules",
+   "name": "House rules",
+   "description": "What we ask of everyone in the building.",
+   "sections": [
+    {
+     "id": "hero",
+     "type": "hero",
+     "content": {
+      "headline": "House rules",
+      "eyebrow": "House rules"
+     }
+    },
+    {
+     "id": "text",
+     "type": "content",
+     "content": {
+      "layout": "stack",
+      "body": "<p>These are the terms members and day pass holders accept.</p><ul><li>The desk area is a quiet zone. Take calls in the booths or a meeting room.</li><li>Leave the kitchen as you found it and wash your own mug.</li><li>Guests are welcome and sign in at the desk. They need their own day pass.</li><li>Leave meeting rooms tidy and wipe the whiteboard.</li><li>The building is not for overnight stays.</li><li>Be kind. We ask anyone who is not to leave.</li></ul>"
+     }
+    }
+   ]
+  },
+  {
+   "slug": "policies",
+   "name": "Policies",
+   "description": "Cancellation, membership and refunds.",
+   "sections": [
+    {
+     "id": "hero",
+     "type": "hero",
+     "content": {
+      "headline": "Policies",
+      "eyebrow": "Policies"
+     }
+    },
+    {
+     "id": "text",
+     "type": "content",
+     "content": {
+      "layout": "stack",
+      "body": "<p><em>Sample text: replace with your own terms.</em></p><h2>Cancellation</h2><p>Day passes and meeting rooms can be cancelled free of charge up to 24 hours before the start.</p><h2>Membership</h2><p>Plans renew monthly and can be cancelled any time before the renewal date.</p><h2>Refunds</h2><p>A cancelled booking in time is refunded to the card it was paid with.</p>"
+     }
+    }
+   ]
+  },
+  {
+   "slug": "contact",
+   "name": "Contact",
+   "description": "Get in touch.",
+   "sections": [
+    {
+     "id": "hero",
+     "type": "hero",
+     "content": {
+      "headline": "Get in touch",
+      "eyebrow": "Contact"
+     }
+    },
+    {
+     "id": "contact_info-1",
+     "type": "contact_info",
+     "content": {
+      "heading": "Visit us",
+      "variant": "card",
+      "address": {
+       "street": "14 Canal Street",
+       "city": "Fennick",
+       "postal_code": "FN1 4CS",
+       "country": "GB"
+      },
+      "phone": "01632 960410",
+      "email": "hello@example.com",
+      "hours": [
+       {
+        "day": "Monday to Friday",
+        "open": "08:00",
+        "close": "19:00"
+       },
+       {
+        "day": "Saturday",
+        "open": "10:00",
+        "close": "16:00"
+       }
+      ]
+     }
+    },
+    {
+     "id": "contact_form-1",
+     "type": "contact_form",
+     "content": {
+      "form_slug": "office-enquiry",
+      "heading": "Send us an enquiry",
+      "variant": "centered"
+     }
+    }
+   ]
+  },
+  {
+   "slug": "privacy",
+   "name": "Privacy",
+   "description": "How we handle your data.",
+   "sections": [
+    {
+     "id": "hero",
+     "type": "hero",
+     "content": {
+      "headline": "Privacy",
+      "eyebrow": "Privacy"
+     }
+    },
+    {
+     "id": "text",
+     "type": "content",
+     "content": {
+      "layout": "stack",
+      "body": "<p><em>Sample text: replace with your own terms.</em></p><p>We keep the details you give us only to run your booking or membership and to reply to your enquiries. We do not sell them. Write to <a href=\"mailto:hello@example.com\">hello@example.com</a> to see or delete your data.</p>"
+     }
+    }
+   ]
+  }
+ ],
+ "entries": {
+  "location": [
+   {
+    "name": "Larchwood Workrooms, Canal Street",
+    "slug": "canal-street",
+    "days_ago": 30,
+    "featured_image": "{{media:street-front.png}}",
+    "excerpt": "14 Canal Street, Fennick. Open 8:00-19:00 on weekdays, 24/7 for members.",
+    "content": "<p>Two floors above the old boatyard, a short walk from the canal basin. The ground floor has the desk area, the kitchen and the phone booth; upstairs are the meeting rooms, the workshop room and the private offices.</p><p>Visitors are welcome during opening hours. Members come and go at any hour.</p>",
+    "attributes": {
+     "address": "14 Canal Street, Fennick FN1 4CS",
+     "public_hours": [
+      {
+       "days": "Mon-Fri",
+       "opens": "08:00",
+       "closes": "19:00"
+      },
+      {
+       "days": "Sat",
+       "opens": "10:00",
+       "closes": "16:00"
+      }
+     ],
+     "member_hours": "24/7 with your door code",
+     "transit": "Fennick station is a 6 minute walk. Buses 12 and 40 stop on Wharf Road.",
+     "parking": "No parking on site. Pay and display on Mill Lane, 3 minutes away. Covered bike racks in the yard.",
+     "access_notes": "Step-free entrance on the towpath side, a lift to both floors and an accessible toilet on each floor.",
+     "map_link": "https://example.org/map/larchwood",
+     "photos": [
+      "{{media:street-front.png}}",
+      "{{media:kitchen.png}}",
+      "{{media:hero.png}}"
+     ],
+     "phone": "01632 960410"
+    }
+   }
+  ],
+  "space": [
+   {
+    "name": "Boardroom",
+    "slug": "boardroom",
+    "days_ago": 20,
+    "featured_image": "{{media:boardroom.png}}",
+    "excerpt": "Seats 10 · screen and video call kit",
+    "content": "<p>One long table, a wall screen and a speakerphone that picks up the whole room. Good for client meetings, board days and interviews.</p><p>Book by the hour on the Meeting rooms page.</p>",
+    "attributes": {
+     "summary": "Our largest meeting room, for 10 round one table.",
+     "kind": "Meeting room",
+     "capacity": 10,
+     "equipment": [
+      "Screen",
+      "Video call kit",
+      "Speakerphone",
+      "Step-free access"
+     ],
+     "photos": [
+      "{{media:boardroom.png}}"
+     ],
+     "location": "{{entity:canal-street}}",
+     "size_m2": 28
+    }
+   },
+   {
+    "name": "Canal Room",
+    "slug": "canal-room",
+    "days_ago": 20,
+    "featured_image": "{{media:canal-room.png}}",
+    "excerpt": "Seats 6 · screen and whiteboard",
+    "content": "<p>Window onto the canal basin, a screen for sharing slides and a whiteboard that is wiped clean after every booking.</p><p>Book by the hour on the Meeting rooms page.</p>",
+    "attributes": {
+     "summary": "A bright room for 6, with a screen and a whiteboard.",
+     "kind": "Meeting room",
+     "capacity": 6,
+     "equipment": [
+      "Screen",
+      "Whiteboard"
+     ],
+     "photos": [
+      "{{media:canal-room.png}}"
+     ],
+     "location": "{{entity:canal-street}}",
+     "size_m2": 16
+    }
+   },
+   {
+    "name": "Booth 1",
+    "slug": "booth-1",
+    "days_ago": 20,
+    "featured_image": "{{media:booth-1.png}}",
+    "excerpt": "Seats 1 · quiet, for calls",
+    "content": "<p>Soundproofed, with a small desk and a stool. Take your call here so the main room stays quiet.</p><p>Book by the hour on the Meeting rooms page.</p>",
+    "attributes": {
+     "summary": "A quiet booth for one, for calls and video meetings.",
+     "kind": "Phone booth",
+     "capacity": 1,
+     "equipment": [],
+     "photos": [
+      "{{media:booth-1.png}}"
+     ],
+     "location": "{{entity:canal-street}}",
+     "size_m2": 2
+    }
+   },
+   {
+    "name": "Workshop Room",
+    "slug": "workshop-room",
+    "days_ago": 20,
+    "featured_image": "{{media:workshop-room.png}}",
+    "excerpt": "Seats 20 · kitchenette and flip chart",
+    "content": "<p>Movable tables, a kitchenette for coffee and a flip chart. Members run workshops, training days and small talks here.</p><p>Book by the hour on the Meeting rooms page, or ask us about event days.</p>",
+    "attributes": {
+     "summary": "A flexible room for workshops, talks and team days, up to 20.",
+     "kind": "Event space",
+     "capacity": 20,
+     "equipment": [
+      "Flip chart",
+      "Kitchenette",
+      "Whiteboard",
+      "Step-free access"
+     ],
+     "photos": [
+      "{{media:workshop-room.png}}"
+     ],
+     "location": "{{entity:canal-street}}",
+     "size_m2": 45
+    }
+   },
+   {
+    "name": "Private office",
+    "slug": "private-office",
+    "days_ago": 20,
+    "featured_image": "{{media:private-office.png}}",
+    "excerpt": "Teams of 2 to 8 · from 950 a month",
+    "content": "<p>Your own door, your own desks and the shared kitchen, meeting rooms and community on your doorstep.</p><p>See Private offices to send an enquiry or book a tour.</p>",
+    "attributes": {
+     "summary": "Lockable offices for teams of 2 to 8, from 950 a month.",
+     "kind": "Private office",
+     "capacity": 8,
+     "equipment": [],
+     "photos": [
+      "{{media:private-office.png}}"
+     ],
+     "location": "{{entity:canal-street}}"
+    }
+   },
+   {
+    "name": "Desk area",
+    "slug": "desk-area",
+    "days_ago": 20,
+    "featured_image": "{{media:desk-area.png}}",
+    "excerpt": "24 hot desks · 8 dedicated desks",
+    "content": "<p>The main room has long desks by the windows, power at every seat and a quiet end for focus work.</p><p>Buy a day pass or join to get your own desk.</p>",
+    "attributes": {
+     "summary": "24 hot desks and 8 dedicated desks in the main room.",
+     "kind": "Desk area",
+     "capacity": 24,
+     "equipment": [],
+     "photos": [
+      "{{media:desk-area.png}}"
+     ],
+     "location": "{{entity:canal-street}}"
+    }
+   }
+  ],
+  "class-booking-page": [
+   {
+    "name": "Pricing",
+    "slug": "pricing",
+    "days_ago": 60,
+    "content": "<p>Pick a plan by the month, or buy a day pass when you need one. Prices are in pounds. The plans are listed below.</p><table><thead><tr><th>Plan</th><th>Price</th><th>Included</th><th>Extra</th></tr></thead><tbody><tr><td>Day pass</td><td>25 a day (10 for 210)</td><td>A desk for the day, tea and coffee</td><td>Meeting rooms by the hour</td></tr><tr><td>Flex</td><td>120 a month</td><td>4 desk days and 2 room hours</td><td>More days at 20, rooms at the member rate</td></tr><tr><td>Hot desk</td><td>220 a month</td><td>Any free desk, 24/7 access and 5 room hours</td><td>Rooms at the member rate</td></tr><tr><td>Dedicated desk</td><td>340 a month</td><td>Your own desk, 24/7 access and 8 room hours</td><td>Rooms at the member rate</td></tr><tr><td>Private office</td><td>from 950 a month</td><td>A lockable office for 2 to 8, 24/7 access and 15 room hours</td><td>Extra desks, rooms at the member rate</td></tr><tr><td>Virtual office</td><td>35 a month</td><td>Business address and mail handling</td><td>Day passes at the member rate</td></tr></tbody></table><h2>Extra, every plan</h2><p>Room hours beyond your plan at the member rate, guest day passes and printing are charged as you use them.</p><p>Included hours reset on your renewal date.</p><p>Live plans and checkout appear here once class booking is installed.</p>"
+   },
+   {
+    "name": "Day pass",
+    "slug": "day-pass",
+    "days_ago": 59,
+    "content": "<p>A desk for the day in the main room, with tea and coffee. 25 for one day, or 10 for 210.</p><p>No account needed: we email you a link.</p><p>The day picker appears here once class booking is installed.</p><p>Questions? Write to <a href=\"mailto:hello@example.com\">hello@example.com</a> or call 01632 960410.</p>"
+   },
+   {
+    "name": "Meeting rooms",
+    "slug": "meeting-rooms",
+    "days_ago": 58,
+    "content": "<p>Four rooms to book by the hour:</p><ul><li><a href=\"/spaces/boardroom\">Boardroom</a>, seats 10</li><li><a href=\"/spaces/canal-room\">Canal Room</a>, seats 6</li><li><a href=\"/spaces/booth-1\">Booth 1</a>, a phone booth</li><li><a href=\"/spaces/workshop-room\">Workshop Room</a>, seats 20</li></ul><p>No account needed: we email you a link.</p><p>Room availability appears here once class booking is installed.</p><p>Questions? Write to <a href=\"mailto:hello@example.com\">hello@example.com</a> or call 01632 960410.</p>"
+   },
+   {
+    "name": "Book",
+    "slug": "book",
+    "days_ago": 57,
+    "content": "<p>Choose a day pass or a room, then pay and receive a confirmation by email.</p><p>The booking steps appear here once class booking is installed.</p><p>Questions? Write to <a href=\"mailto:hello@example.com\">hello@example.com</a> or call 01632 960410.</p>"
+   },
+   {
+    "name": "Sign in",
+    "slug": "signin",
+    "days_ago": 56,
+    "content": "<p>Members and customers sign in with their email address. We send a link, so there is no password to remember.</p><p>The sign-in form appears here once class booking is installed.</p><p>Questions? Write to <a href=\"mailto:hello@example.com\">hello@example.com</a> or call 01632 960410.</p>"
+   },
+   {
+    "name": "My account",
+    "slug": "account",
+    "days_ago": 55,
+    "content": "<p>See your bookings, plan and invoices.</p><p>Your account appears here once class booking is installed.</p><p>Questions? Write to <a href=\"mailto:hello@example.com\">hello@example.com</a> or call 01632 960410.</p>"
+   }
+  ]
+ },
+ "menus": {
+  "header": [
+   {
+    "label": "Pricing",
+    "page": "pricing"
+   },
+   {
+    "label": "Day pass",
+    "page": "day-pass"
+   },
+   {
+    "label": "Meeting rooms",
+    "page": "meeting-rooms"
+   },
+   {
+    "label": "Private offices",
+    "page": "private-offices"
+   },
+   {
+    "label": "Events",
+    "page": "events"
+   },
+   {
+    "label": "Book a tour",
+    "page": "tour"
+   }
+  ],
+  "footer": [
+   {
+    "label": "Locations",
+    "page": "locations"
+   },
+   {
+    "label": "About",
+    "page": "about"
+   },
+   {
+    "label": "Virtual office",
+    "page": "virtual-office"
+   },
+   {
+    "label": "Community",
+    "page": "community"
+   },
+   {
+    "label": "House rules",
+    "page": "house-rules"
+   },
+   {
+    "label": "FAQ",
+    "page": "faq"
+   },
+   {
+    "label": "Policies",
+    "page": "policies"
+   },
+   {
+    "label": "Contact",
+    "page": "contact"
+   },
+   {
+    "label": "Privacy",
+    "page": "privacy"
+   },
+   {
+    "label": "My account",
+    "page": "account"
+   }
+  ]
+ },
+ "shots": [
+  {
+   "name": "home",
+   "path": "/"
+  },
+  {
+   "name": "pricing",
+   "path": "/pricing"
+  },
+  {
+   "name": "space",
+   "path": "/spaces/boardroom"
+  },
+  {
+   "name": "location",
+   "path": "/locations/canal-street"
+  },
+  {
+   "name": "day-pass",
+   "path": "/day-pass"
+  },
+  {
+   "name": "meeting-rooms",
+   "path": "/meeting-rooms"
+  },
+  {
+   "name": "private-offices",
+   "path": "/private-offices"
+  },
+  {
+   "name": "virtual-office",
+   "path": "/virtual-office"
+  },
+  {
+   "name": "tour",
+   "path": "/tour"
+  },
+  {
+   "name": "events",
+   "path": "/events"
+  },
+  {
+   "name": "community",
+   "path": "/community"
+  },
+  {
+   "name": "locations",
+   "path": "/locations"
+  },
+  {
+   "name": "about",
+   "path": "/about"
+  },
+  {
+   "name": "faq",
+   "path": "/faq"
+  },
+  {
+   "name": "house-rules",
+   "path": "/house-rules"
+  },
+  {
+   "name": "policies",
+   "path": "/policies"
+  },
+  {
+   "name": "contact",
+   "path": "/contact"
+  },
+  {
+   "name": "privacy",
+   "path": "/privacy"
+  },
+  {
+   "name": "signin",
+   "path": "/signin"
+  },
+  {
+   "name": "account",
+   "path": "/account"
+  },
+  {
+   "name": "book",
+   "path": "/book"
+  },
+  {
+   "name": "spaces",
+   "path": "/spaces"
+  },
+  {
+   "name": "not-found",
+   "path": "/no-such-page",
+   "status": 404
+  }
+ ],
+ "screenshot": "/"
+}
