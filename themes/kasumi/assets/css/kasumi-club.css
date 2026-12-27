@@ -32,7 +32,10 @@
 .km-entity--venue .km-phead__grid .km-actions { grid-column: 1 / -1; }
 .km-entity--venue .km-venue__facts { overflow-wrap: anywhere; }
 .km-entity--venue .km-venue__facts dd { white-space: pre-line; font-size: var(--km-fs-md); font-weight: 500; line-height: 1.4; }
-@media (max-width: 600px) { .km-entity--venue .km-venue__facts { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 600px) {
+  .km-entity--venue .km-venue__facts { grid-template-columns: minmax(0, 1fr); }
+  .km-entity--venue .km-venue__facts > div + div { padding-inline-start: 0; border-inline-start: 0; border-block-start: 1px solid var(--km-line); }
+}
 
 /* ---- results strip (home) ---- */
 .km-results { padding-block: var(--km-section); }
