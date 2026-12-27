@@ -1,6 +1,6 @@
 {
   "name": "kasumi",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "A ruled, condensed-type theme for classes and boutique fitness: live timetable, class and team pages, pricing and class booking.",
   "screenshot": "assets/screenshot.png",
   "csp": {
@@ -170,6 +170,20 @@
         "description": "Optional page the status line links to.",
         "x-hm-field": "url",
         "default": ""
+      },
+      "sport_name": {
+        "type": "string",
+        "title": "Sport",
+        "description": "The sport your teams play, for search engines (for example Football, Netball). Used on team pages only. Leave empty to leave it out.",
+        "maxLength": 60,
+        "x-hm-field": "plaintext",
+        "default": ""
+      },
+      "status_bar": {
+        "type": "boolean",
+        "title": "Club colours for the announcement bar",
+        "description": "Paints the Popups plugin's top announcement bar in your secondary colour. Off keeps the plugin's own look. Needs the Popups plugin.",
+        "default": false
       }
     }
   }

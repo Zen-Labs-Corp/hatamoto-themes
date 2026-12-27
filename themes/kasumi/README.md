@@ -33,6 +33,11 @@ page keeps rendering.
 - **Class-booking plugin pages**: schedule, book, sign-in and account, as time-first rows,
   spaces left, full and waitlist states, a booking sheet and the account summary. Without the
   plugin the same pages show their text and the "today" strip links to the schedule.
+- **Club pages**: teams grouped Senior, Junior, Masters, Social and Other; a team page with
+  training, coach contact, the Fixtures plugin's next matches and results, and the team sponsor;
+  venues with address, an "Open in maps" link, parking, surfaces and access notes; the fixtures,
+  results and league table styles (readable at 390 px, W, D and L as letters); members join and
+  account pages with the household list; the sponsor logo strip.
 - **Pricing**: the core pricing section and the plugin's passes as ruled columns, with a compare table.
 - **Also**: process steps, FAQ, stats, contact info and the call to action, the 404 page, and a
   dark mode with a header toggle.
@@ -52,6 +57,8 @@ page keeps rendering.
 | `secondary` | `#rrggbb` text | empty | the accent: the offer band, current-page marker and large display words; empty is the preset |
 | `status` | text, up to 140 characters | empty | one short line in a bar above the header on every page; empty draws no bar |
 | `status_url` | URL | empty | the page the status line links to |
+| `sport_name` | text, up to 60 characters | empty | the sport named in the team pages' structured data (for example `Football`); empty leaves it out |
+| `status_bar` | boolean | `false` | paints the Popups plugin's announcement bar in the club colour; your own one-line notice is `status` above |
 | `crest` | image URL | empty | a mark before the site name in the header; empty shows the name only |
 | `show_credit` | boolean | `true` | the “Powered by Hatamoto CMS” link to hatamoto.dev after the copyright in the footer |
 
@@ -66,12 +73,21 @@ are chosen. Fonts and corners follow **Theme > Colours and fonts**.
 | `intro_offer` | eyebrow, heading, price, text, image, imageAlt, ctaLabel, ctaUrl, secondaryLabel, secondaryUrl, accent, facts, offerHeading, offerText | the home hero: a split headline with facts and the live board, then the offer band; `accent` highlights words of the heading, `facts` is the row of facts, `offerHeading` and `offerText` set the band; every new prop is optional |
 | `class_cards` | eyebrow, heading, intro, linkLabel, linkUrl, limit, display | the latest classes as ruled rows grouped by category (`display` empty or `list`) or one tile per category (`kinds`); shows nothing when there are no classes |
 | `team_cards` | eyebrow, heading, intro, linkLabel, linkUrl, limit | portrait cards for the team; shows nothing when there are no instructors |
+| `results_strip` | heading, limit, more_label, more_url | the last played matches (default 3) with W, D or L as a letter, from the Fixtures plugin's match entries; shows nothing until results are in |
 
 The class-booking plugin's `class_schedule`, `class_today`, `class_upcoming` and
 `class_teaches` sections are styled through its hooks (`.cb`, `.cb-schedule`, `.cb-day`,
 `.cb-row`, `.is-full`, `.is-waitlist`, `.is-cancelled`, `.cb-spaces`, `.cb-full`,
 `.cb-upcoming`, `.cb-teaches`, and defensively `.cb-sheet`, `.cb-account`, `.cb-pricing`,
 `.cb-product`); the theme names no plugin function.
+
+## Plugins
+
+The theme calls the partial `plugin/fixtures/team` on a team page and ships an empty fallback in
+`partials/plugin-fallbacks.html`, so the page renders without the Fixtures plugin. It styles the
+sections of Fixtures, Members, class-booking and Popups but never defines them, and calls no
+plugin function. Team pages print one `SportsTeam` JSON-LD node (name, the sport from
+`sport_name`, and the site organisation).
 
 ## Partials for extension
 
@@ -99,6 +115,7 @@ From the root of the `hatamoto-themes` repository:
 
 ```sh
 scripts/dev-site.sh studio themes/kasumi --serve        # a seeded local site with this theme
+DEV_SITE_SEED=site-types/club/seed.json scripts/dev-site.sh club themes/kasumi --serve   # the club site
 scripts/check.sh themes/kasumi --screenshot             # the full check; refreshes assets/screenshot.png
 node themes/kasumi/dev/shoot-class.mjs <base> <outdir>     # the class-booking fixture, light and dark
 node themes/kasumi/dev/shoot-dark.mjs <base> <outdir>      # every seed page in dark mode

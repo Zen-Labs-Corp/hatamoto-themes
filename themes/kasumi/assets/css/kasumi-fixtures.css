@@ -1,0 +1,84 @@
+/* Kasumi fixtures: styles for the Fixtures plugin's hooks (.fx, .fx-next,
+   .fx-list, .fx-row, .fx-table, .fx-standings, .fx-team, .fx-score,
+   .fx-outcome, .fx-state, .fx-filters, .fx-deductions, .fx-updated, .fx-form,
+   the states is-home / is-away / is-off / is-win / is-draw / is-loss).
+   The plugin's sections carry no container of their own and print an inline
+   style that hides W D L F A in the standings below 600px; both are overridden
+   here without touching the plugin's markup. Selectors start from .fx* or the
+   plugin's section classes, which studio pages never print. */
+
+/* ---- container ---- */
+.km-body .hm-section:is(.hm-section--fixtures_list, .hm-section--results_list, .hm-section--standings_table, .hm-section--next_match) > .fx { box-sizing: border-box; inline-size: min(100% - 2 * var(--km-gap), var(--hm-container)); margin-inline: auto; padding-block: var(--km-s4); font-family: var(--hm-font); color: var(--hm-text); }
+.km-body .hm-section:is(.hm-section--fixtures_list, .hm-section--results_list, .hm-section--standings_table, .hm-section--next_match) > .fx :where(h2) { margin: 0 0 var(--km-s2); font-variation-settings: "wdth" 62; font-weight: 800; text-transform: uppercase; line-height: .9; letter-spacing: -.01em; font-size: clamp(2.5rem, 5vw, 3.5rem); }
+.km-body .fx :where(a) { color: var(--km-primary-ink); text-underline-offset: .2em; }
+.km-body .fx :where(a):focus-visible { outline: 3px solid var(--km-primary-ink); outline-offset: 2px; }
+.km-body .fx :where(h3) { margin: var(--km-s3) 0 var(--km-s1); font-family: var(--km-mono); font-size: var(--km-fs-label); font-weight: 400; text-transform: uppercase; letter-spacing: .08em; }
+
+/* ---- filters: the current one carries a rule and weight, not only colour ---- */
+.km-body .fx-filters { display: flex; flex-wrap: wrap; gap: var(--km-s1) var(--km-s2); margin: 0 0 var(--km-s2); }
+.km-body .fx-filters a { display: inline-flex; align-items: center; min-block-size: 44px; padding-inline: var(--km-s1); font-weight: 600; text-decoration: none; border-block-end: var(--km-rule-w) solid transparent; }
+.km-body .fx-filters a:hover { border-block-end-color: var(--km-line); }
+.km-body .fx-filters a[aria-current="page"] { font-weight: 800; border-block-end-color: var(--km-rule); color: var(--hm-text); }
+.km-body .fx-list > a[rel] { display: inline-flex; align-items: center; min-block-size: 44px; margin-block-start: var(--km-s2); margin-inline-end: var(--km-s2); font-weight: 600; }
+
+/* ---- tables ---- */
+.km-body .fx-table { inline-size: 100%; table-layout: auto; border-collapse: collapse; border-block: var(--km-rule-w) solid var(--km-rule); font-variant-numeric: tabular-nums; font-size: var(--km-fs-base); }
+.km-body .fx-table caption { padding-block-end: var(--km-s1); text-align: start; font-family: var(--km-mono); font-size: var(--km-fs-label); text-transform: uppercase; letter-spacing: .08em; }
+.km-body .fx-table :is(th, td) { padding: .6rem .5rem; border-block-end: 1px solid var(--km-line); vertical-align: top; overflow-wrap: break-word; }
+.km-body .fx-table :is(th, td).fx-team { overflow-wrap: anywhere; }
+.km-body .fx-standings .fx-table :is(th, td):not(.fx-team) { white-space: nowrap; }
+.km-body .fx-table thead th { border-block-end: var(--km-rule-w) solid var(--km-rule); font-family: var(--km-mono); font-size: var(--km-fs-label); font-weight: 500; text-transform: uppercase; letter-spacing: .06em; text-align: start; white-space: nowrap; }
+.km-body .fx-table abbr { text-decoration: none; }
+.km-body .fx-table :is(th, td).fx-team { text-align: start; font-weight: 700; }
+.km-body .fx-table tbody th { font-weight: 700; }
+.km-body .fx-table time { white-space: nowrap; }
+.km-body .fx-table tr.is-off { color: var(--km-muted); }
+.km-body .fx-table tr.is-off a { color: inherit; }
+.km-body .fx-table tr.is-off td:nth-child(2) a { text-decoration-style: dashed; }
+.km-body .fx-standings .fx-table + .fx-table, .km-body .fx-standings .fx-updated + .fx-table { margin-block-start: var(--km-s4); }
+.km-body .fx-standings .fx-table tbody td:last-child { font-weight: 800; }
+.km-body .fx-deductions { margin: var(--km-s1) 0 0; padding-inline-start: 1.2em; color: var(--km-muted); font-size: var(--km-fs-sm); }
+.km-body .fx-updated { margin: var(--km-s1) 0 0; color: var(--km-muted); font-family: var(--km-mono); font-size: var(--km-fs-label); }
+.km-body .fx-score { display: inline-block; margin-inline: .25em; padding-inline: .35em; border: var(--km-rule-w) solid var(--km-rule); font-family: var(--km-mono); font-weight: 600; white-space: nowrap; }
+.km-body .fx-state { white-space: nowrap; font-family: var(--km-mono); font-size: var(--km-fs-label); text-transform: uppercase; letter-spacing: .06em; }
+
+/* ---- outcome: the letter is always printed, in a ruled square ---- */
+.km-body .fx-outcome { text-align: center; font-family: var(--km-mono); font-weight: 600; }
+.km-body .fx-table td.fx-outcome { inline-size: 3rem; }
+.km-body span.fx-outcome { display: inline-grid; place-items: center; min-inline-size: 1.75rem; block-size: 1.75rem; border: var(--km-rule-w) solid var(--km-rule); }
+.km-body .fx-outcome.is-win { background: var(--km-surface); }
+
+/* ---- next match band ---- */
+.km-body .hm-section--next_match > .fx-next { padding-block: var(--km-s3); border-block: var(--km-rule-w) solid var(--km-rule); }
+.km-body .fx-next h2 { font-size: var(--km-fs-xl); }
+.km-body .fx-next p { margin: 0; font-size: var(--km-fs-lg); font-weight: 600; overflow-wrap: anywhere; }
+.km-body .fx-next time { font-family: var(--km-mono); font-size: var(--km-fs-base); font-weight: 600; }
+
+/* ---- team page aside ---- */
+.km-body div.fx-team { min-inline-size: 0; }
+.km-body div.fx-team :is(h3):first-child { margin-block-start: 0; }
+.km-body div.fx-team ul.fx-list { margin: 0; padding: 0; list-style: none; border-block-start: var(--km-rule-w) solid var(--km-rule); }
+.km-body div.fx-team .fx-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: .15rem .6rem; padding-block: .6rem; border-block-end: 1px solid var(--km-line); overflow-wrap: anywhere; }
+.km-body div.fx-team .fx-row time { font-family: var(--km-mono); font-size: var(--km-fs-meta); white-space: nowrap; }
+.km-body div.fx-team .fx-row a { font-weight: 700; }
+.km-body div.fx-team p { margin: var(--km-s1) 0 0; }
+.km-body div.fx-team .fx-form { font-family: var(--km-mono); letter-spacing: .25em; word-spacing: .2em; }
+
+/* ---- empty bands: the plugin prints nothing, so no gap either (the editor still sees the block) ---- */
+:root:not([data-hm-preview]) .km-body .hm-section:is(.hm-section--next_match, .hm-section--results_strip, .hm-section--fixtures_list, .hm-section--results_list, .hm-section--standings_table):not(:has(*)) { display: none; }
+:root:not([data-hm-preview]) .km-body .hm-section--next_match:not(:has(.fx)) { display: none; }
+
+/* ---- phones: the standings keep P W D L GD Pts (F and A stay hidden) ---- */
+@media (max-width: 599px) {
+  .km-body .fx-standings .fx-table :is(th, td).fx-col-x { display: table-cell; }
+  .km-body .fx-standings .fx-table :is(th, td).fx-col-x:is(:nth-child(7), :nth-child(8)) { display: none; }
+  .km-body .fx-table { font-size: var(--km-fs-sm); }
+  .km-body .fx-table :is(th, td) { padding: 4px 6px; }
+  .km-body .fx-table thead th { font-size: .6875rem; letter-spacing: .02em; }
+  .km-body .fx-standings .fx-table :is(th, td):not(.fx-team) { text-align: end; }
+  .km-body .fx-table td.fx-outcome { inline-size: 2rem; }
+  .km-body .fx-list .fx-table { font-size: .8125rem; }
+  .km-body .fx-list .fx-table :is(th, td) { padding-inline: 4px; }
+  .km-body .fx-list .fx-table time { font-size: .75rem; }
+  .km-body .fx-state { letter-spacing: 0; font-size: .6875rem; }
+}

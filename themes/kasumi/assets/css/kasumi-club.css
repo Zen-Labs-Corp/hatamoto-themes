@@ -1,0 +1,79 @@
+/* Kasumi club pieces: the team and venue pages, their archives, the results
+   strip, the sponsor strip and the announcement bar of the Popups plugin.
+   Every selector starts from a class or attribute that only club pages print
+   (km-entity--team, km-entity--venue, km-team*, km-venue*, km-result*,
+   [data-km-bar]), so a studio site renders as before. The exception is the sponsor
+   strip below: logo_strip is a core section with no club-only marker on the page, so
+   a studio site that adds one gets the ruled cells too (studio seed pages print none).
+   One exception, a phone fix: a post's featured image bled 1.5rem past the page padding
+   (20px here), 4px wider than a 390px screen; studio seed pages print no post image.
+   Tokens only; square corners and 1.5px rules like the rest of the theme. */
+
+/* ---- team page ---- */
+.km-entity--team .km-team__kicker { margin: 0 0 var(--km-s1); color: var(--km-accent-ink); }
+.km-entity--team .km-team__group { margin: var(--km-s1) 0 0; }
+.km-entity--team .km-team__fx { min-inline-size: 0; }
+.km-entity--team .km-team__fx:not(:has(*)) { display: none; }
+/* km-next is hidden unless it holds a class-booking block; the fixtures aside shows when the plugin wrapper .fx has content (an empty one prints on a team with no matches) */
+.km-entity--team .km-next.km-team__fx:has(.fx > *) { display: block; }
+.km-entity--team .km-cbody:has(.km-team__fx .fx > *) { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
+.km-entity--team .km-cbody:has(.km-team__fx .fx > *) .hm-prose { columns: auto; max-inline-size: 60ch; }
+.km-entity--team .km-team__sponsor .km-sponsor { display: inline-flex; align-items: center; min-block-size: 44px; margin: 0; padding: var(--km-s1) var(--km-s2); border: var(--km-rule-w) solid var(--km-rule); color: var(--hm-text); font-weight: 700; text-decoration: none; }
+.km-entity--team .km-team__sponsor .km-sponsor img { display: block; block-size: auto; max-block-size: 64px; inline-size: auto; max-inline-size: 100%; }
+.km-entity--team .km-team__sponsor a.km-sponsor:hover { background: var(--km-surface); }
+@media (max-width: 600px) {
+  .km-entity--team .km-spec { grid-template-columns: minmax(0, 1fr); }
+  .km-entity--team .km-spec > div + div { padding-inline-start: 0; border-inline-start: 0; border-block-start: 1px solid var(--km-line); }
+  .km-entity--team .km-spec dd { font-size: var(--km-fs-md); overflow-wrap: anywhere; }
+}
+@media (max-width: 900px) {
+  .km-entity--team .km-cbody:has(.km-team__fx .fx > *) { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ---- team and venue grids ---- */
+.km-team-grid, .km-venue-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--km-s3); }
+@media (min-width: 600px) { .km-team-grid, .km-venue-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1000px) { .km-team-grid, .km-venue-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.km-teams .km-group__name { font-size: var(--km-fs-2xl); }
+
+/* ---- venue page ---- */
+.km-entity--venue .km-venue__addr { margin: 0; white-space: pre-line; overflow-wrap: anywhere; font-size: var(--km-fs-md); }
+.km-entity--venue .km-phead__grid .km-actions { grid-column: 1 / -1; }
+.km-entity--venue .km-venue__facts { overflow-wrap: anywhere; }
+.km-entity--venue .km-venue__facts dd { white-space: pre-line; font-size: var(--km-fs-md); font-weight: 500; line-height: 1.4; }
+@media (max-width: 600px) {
+  .km-entity--venue .km-venue__facts { grid-template-columns: minmax(0, 1fr); }
+  .km-entity--venue .km-venue__facts > div + div { padding-inline-start: 0; border-inline-start: 0; border-block-start: 1px solid var(--km-line); }
+}
+
+/* ---- results strip (home) ---- */
+.km-results { padding-block: var(--km-section); }
+.km-results .km-sh { margin: 0 0 var(--km-s3); }
+.km-results__list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; margin: 0; padding: 0; list-style: none; border-block-start: var(--km-rule-w) solid var(--km-rule); }
+.km-result { min-inline-size: 0; border-block-end: var(--km-rule-w) solid var(--km-rule); }
+.km-result a { display: flex; align-items: center; justify-content: space-between; gap: var(--km-s2); min-block-size: 44px; padding: var(--km-s2) 0; color: inherit; text-decoration: none; }
+.km-result a:hover .km-result__sides { text-decoration: underline; text-decoration-thickness: 2px; }
+.km-result__sides { min-inline-size: 0; overflow-wrap: anywhere; font-weight: 700; }
+.km-result__sides .km-mono { margin-inline: .35em; }
+.km-result__o { display: inline-grid; place-items: center; flex: none; inline-size: 2.25rem; block-size: 2.25rem; border: var(--km-rule-w) solid var(--km-rule); font-weight: 600; text-decoration: none; }
+.km-result--w .km-result__o { background: var(--km-surface); }
+@media (min-width: 900px) {
+  .km-results__list { grid-template-columns: repeat(3, minmax(0, 1fr)); border-block-start: 0; gap: var(--km-s3); }
+  .km-result { border: var(--km-rule-w) solid var(--km-rule); }
+  .km-result a { padding: var(--km-s2); }
+}
+
+/* ---- sponsor strip (the core logo_strip section) ---- */
+.km-body .hm-section--logo_strip { border-block: var(--km-rule-w) solid var(--km-rule); }
+.km-body .hm-section--logo_strip .hm-logo-strip__track { gap: 0; border-inline-start: var(--km-rule-w) solid var(--km-rule); }
+.km-body .hm-section--logo_strip .hm-logo-strip__item { display: grid; place-items: center; min-block-size: 88px; padding: var(--km-s2); border-inline-end: var(--km-rule-w) solid var(--km-rule); }
+.km-body .hm-section--logo_strip .hm-logo-strip__item img { max-block-size: 56px; max-inline-size: 100%; inline-size: auto; filter: none; opacity: 1; }
+
+/* ---- announcement bar of the Popups plugin, when the owner turns it on ---- */
+:root[data-km-bar] .hm-popups-bar.hm-popups-top { background: var(--km-secondary); color: var(--km-on-secondary); border-block-end: var(--km-rule-w) solid var(--km-rule); font-family: var(--hm-font); font-weight: 600; }
+:root[data-km-bar] .hm-popups-bar.hm-popups-top a { color: inherit; }
+:root[data-km-bar] .hm-popups-bar.hm-popups-top :focus-visible { outline-color: currentColor; }
+:root[data-km-bar] body:has(.km-menu[open]) .hm-popups-bar { visibility: hidden; }
+
+/* ---- post page: the featured image bleeds by the page padding, not the built-in 1.5rem ---- */
+@media (max-width: 600px) { .km-body .hm-article__image { margin-inline: calc(var(--km-pad) * -1); } }
