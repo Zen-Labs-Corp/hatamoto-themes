@@ -1,0 +1,12 @@
+{
+  "x-hm-section": {"title": "Space cards", "description": "Cards for the published spaces: photo, kind, capacity, size, the room's from-price (with the class-booking plugin) and a Book link. Shows nothing when the site has no spaces", "example": {"heading": "Spaces", "intro": "Pick a desk for the day or a room for the hour.", "linkLabel": "All spaces", "linkUrl": "/spaces"}},
+  "type": "object",
+  "properties": {
+    "eyebrow": {"type": "string", "title": "Kicker", "x-hm-field": "plaintext"},
+    "heading": {"type": "string", "title": "Heading", "x-hm-field": "plaintext"},
+    "intro": {"type": "string", "title": "Intro", "x-hm-field": "plaintext"},
+    "linkLabel": {"type": "string", "title": "Link text", "x-hm-field": "plaintext"},
+    "linkUrl": {"type": "string", "title": "Link URL", "x-hm-field": "url"},
+    "limit": {"type": "integer", "title": "How many spaces", "minimum": 1, "maximum": 12, "default": 6}
+  }
+}

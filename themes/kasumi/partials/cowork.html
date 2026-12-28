@@ -1,0 +1,17 @@
+{{/* Cowork pieces (space and location types): space card, opening hours, location facts. */}}
+{{/* The last path segment of a URL (RelatedItem has no Slug). */}}
+{{define "km-slug"}}{{$s := ""}}{{range split (printf "%v" .) "/"}}{{if .}}{{$s = .}}{{end}}{{end}}{{$s}}{{end}}
+{{/* A space card. The price and Book link sit outside the card link: the price is the plugin's own room_booking section (prints nothing without the plugin). Args: Item, H (2 or 3). */}}
+{{define "km-space-card"}}{{$a := .Item.Attrs}}{{$img := .Item.Image}}{{if eq (printf "%T" $a.photos) "[]interface {}"}}{{with $a.photos}}{{$img = index . 0}}{{end}}{{end}}<article class="km-card km-card--wide km-space-card">
+<a class="km-card__link" href="{{.Item.URL}}">{{with $img}}{{with imgsrc .}}<img class="km-card__img" src="{{.}}" alt="" loading="lazy" width="800" height="600">{{end}}{{end}}
+{{with $a.kind}}<p class="km-card__kicker">{{.}}</p>{{end}}{{if eq (printf "%v" .H) "3"}}<h3 class="km-card__title">{{.Item.Title}}</h3>{{else}}<h2 class="km-card__title">{{.Item.Title}}</h2>{{end}}</a>
+<ul class="km-card__meta">{{with $a.capacity}}<li>{{.}} {{if eq (printf "%v" .) "1"}}person{{else}}people{{end}}</li>{{end}}{{with $a.size_m2}}<li>{{.}} m²</li>{{end}}</ul>
+<div class="km-space-card__buy">{{template "section-dispatch" dict "Type" "room_booking" "Content" (dict "space" .Item.ID)}}{{if or $a.kind $a.capacity $a.size_m2}}<a class="km-space-card__book hm-btn" href="/meeting-rooms?room={{template "km-slug" .Item.URL}}">Book<span class="km-sr"> {{.Item.Title}}</span></a>{{end}}</div>
+</article>{{end}}
+{{/* Opening hours list. Arg: public_hours (a list of days, opens, closes). Prints nothing for anything else. */}}
+{{define "km-hours"}}{{if eq (printf "%T" .) "[]interface {}"}}<ul class="km-hours">{{range .}}<li><span class="km-mono">{{.days}}</span> {{.opens}}&ndash;{{.closes}}</li>{{end}}</ul>{{end}}{{end}}
+{{/* Facts of a location as a spec list. Arg: the location's Attrs. */}}
+{{define "km-location-facts"}}{{$a := .}}{{if or $a.public_hours $a.member_hours $a.transit $a.parking $a.access_notes $a.phone}}<dl class="km-spec km-loc__facts">{{if $a.public_hours}}<div><dt class="km-cap">Open to visitors</dt><dd>{{template "km-hours" $a.public_hours}}</dd></div>{{end}}
+{{with $a.member_hours}}<div><dt class="km-cap">Members</dt><dd>{{.}}</dd></div>{{end}}{{with $a.transit}}<div><dt class="km-cap">Getting here</dt><dd>{{.}}</dd></div>{{end}}
+{{with $a.parking}}<div><dt class="km-cap">Parking</dt><dd>{{.}}</dd></div>{{end}}{{with $a.access_notes}}<div><dt class="km-cap">Access</dt><dd>{{.}}</dd></div>{{end}}
+{{with $a.phone}}<div><dt class="km-cap">Phone</dt><dd><a href="{{telHref .}}">{{.}}</a></dd></div>{{end}}</dl>{{end}}{{end}}

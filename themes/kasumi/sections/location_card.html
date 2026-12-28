@@ -1,0 +1,7 @@
+{{define "section-location_card"}}{{$c := .Content}}{{$r := query (dict "schema" "location" "order" "name" "limit" 20)}}{{$loc := ""}}{{range $r.Items}}{{if and (not $loc) (or (not $c.name) (eq .Title $c.name))}}{{$loc = .}}{{end}}{{end}}{{with $loc}}{{$a := .Attrs}}<div class="hm-container km-loc-card">
+{{template "km-section-head" dict "C" $c}}<div class="km-loc-card__grid">{{$img := .Image}}{{if eq (printf "%T" $a.photos) "[]interface {}"}}{{with $a.photos}}{{$img = index . 0}}{{end}}{{end}}{{template "km-frame" dict "Image" $img "Ratio" "32"}}
+<div class="km-loc-card__text"><h3 class="km-loc-card__title"><a href="{{.URL}}">{{.Title}}</a></h3>
+{{with $a.address}}<p class="km-venue__addr">{{.}}</p>
+{{end}}{{template "km-location-facts" $a}}{{with $a.map_link}}<p class="km-actions"><a class="hm-btn km-arrow" href="{{safeHref .}}" rel="noopener">Open in maps</a></p>
+{{end}}</div></div>
+{{template "km-section-more" dict "C" $c}}</div>{{end}}{{end}}

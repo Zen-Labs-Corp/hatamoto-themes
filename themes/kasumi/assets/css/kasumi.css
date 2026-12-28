@@ -17,7 +17,7 @@
    settings (printed after this file by layouts/base.html) override the
    --hm-* values below; --km-* values derive from them. */
 :root {
-  /* ---- palette (light): the studio preset. Later presets go in :where(:root[data-km-preset="x"]) so the owner settings (inline :root) still win ---- */
+  /* ---- palette (light): the studio preset. Later presets go in :root:where([data-km-preset="x"]) after this block (specificity 0,1,0) so the owner settings (inline :root) still win ---- */
   --hm-primary: #151515;
   --km-secondary: #e4512b;
   --hm-accent: var(--km-secondary);
@@ -82,6 +82,14 @@
   --km-pad: clamp(20px, 4vw, 56px);
   --km-gap: var(--km-pad);
   --km-section: clamp(var(--km-s5), 9vw, var(--km-s6));
+}
+
+/* bright preset: a white, practical workspace palette. :root:where() keeps specificity (0,1,0): it beats the studio
+   values above by order, and the owner's inline :root settings (printed after the bundle) still beat it. */
+:root:where([data-km-preset="bright"]) {
+  --km-secondary: #ffc83d; --hm-primary: #1d4ed8;
+  --hm-bg: #fdfdfb; --km-surface: #eef2f6; --hm-text: #14181f; --km-muted: #4d5663; --km-line: #d5dbe3;
+  --km-band: #eef2f6;
 }
 
 [data-km-density="compact"] { --km-space: .8; }

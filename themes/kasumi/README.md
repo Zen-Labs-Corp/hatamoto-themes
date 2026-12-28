@@ -40,6 +40,15 @@ page keeps rendering.
   account pages with the household list; the match page (kick-off, result and the plugin's venue,
   last meeting and calendar link); the sponsor logo strip, which also lists every team sponsor
   (a sponsor without a logo shows as its name, linked).
+- **Coworking**: a space page (`single-space`: photos, capacity, size, equipment chips, the booking line and
+  its location), a spaces list (`archive-space`) and a location page (`single-location`: address, visitor and
+  member hours, getting here, parking, step-free access, map link and the spaces there). There is no locations
+  archive layout. Space cards show the room's from-price and a Book link to `/meeting-rooms?room=<slug>`. The
+  class-booking day-pass date strip (7 per row, one column on a phone), the meeting-room grid (rooms by hours from 900 px,
+  a list of free start times below), the plan cards' included lines, the arrival info and the allowance cards are styled.
+  On a phone, a site with published spaces gets a bar with Day pass and Book a room on the home, space and location
+  pages; it replaces the quick-action bar there. It needs no setting: a site counts as cowork when it has a space
+  entry (one cheap query per uncached page render).
 - **Pricing**: the core pricing section and the plugin's passes as ruled columns, with a compare table.
 - **Also**: process steps, FAQ, stats, contact info and the call to action, the 404 page, and a
   dark mode with a header toggle.
@@ -52,7 +61,7 @@ page keeps rendering.
 | --- | --- | --- | --- |
 | `color_mode` | `light`, `dark`, `auto` | `light` | what a first visit shows; `auto` follows the system; visitors can still switch |
 | `density` | `comfortable`, `compact` | `comfortable` | `compact` tightens the space between sections |
-| `preset` | `studio` | `studio` | the starting palette for paper, ink and accent |
+| `preset` | `studio`, `bright` | `studio` | the starting palette for paper, ink and accent; `bright` is a white, practical workspace palette (blue actions, yellow accent) |
 | `paper` | `#rrggbb` text | empty | page background; empty is the preset |
 | `ink` | `#rrggbb` text | empty | text and rules; empty is the preset |
 | `primary` | `#rrggbb` text | empty | buttons, the header action, links and focus rings; empty is the preset (or the colour set in **Theme > Colours and fonts**) |
@@ -76,6 +85,8 @@ are chosen. Fonts and corners follow **Theme > Colours and fonts**.
 | `class_cards` | eyebrow, heading, intro, linkLabel, linkUrl, limit, display | the latest classes as ruled rows grouped by category (`display` empty or `list`) or one tile per category (`kinds`); shows nothing when there are no classes |
 | `team_cards` | eyebrow, heading, intro, linkLabel, linkUrl, limit | portrait cards for the team; shows nothing when there are no instructors |
 | `results_strip` | heading, limit, more_label, more_url | the last played matches (default 3) with W, D or L as a letter, from the Fixtures plugin's match entries; shows nothing until results are in |
+| `space_cards` | eyebrow, heading, intro, linkLabel, linkUrl, limit | cards for the spaces (photo, kind, capacity, size, the from-price, a Book link); the price comes from the class-booking plugin's `room_booking` section, so it is hidden without the plugin; shows nothing when there are no spaces |
+| `location_card` | eyebrow, heading, intro, name, linkLabel, linkUrl | one location: photo, address, hours, getting here, access and a map link; `name` picks a location by title, empty is the first; shows nothing when there are none |
 
 The class-booking plugin's `class_schedule`, `class_today`, `class_upcoming` and
 `class_teaches` sections are styled through its hooks (`.cb`, `.cb-schedule`, `.cb-day`,
@@ -83,12 +94,17 @@ The class-booking plugin's `class_schedule`, `class_today`, `class_upcoming` and
 `.cb-upcoming`, `.cb-teaches`, and defensively `.cb-sheet`, `.cb-account`, `.cb-pricing`,
 `.cb-product`); the theme names no plugin function.
 
+The cowork hooks are styled too: `.cb-days`, `.cb-dayx`, `.cb-rooms`, `.cb-room-row`, `.cb-slot`,
+`.cb-room-book`, `.cb-arrival`, `.cb-allowance` and `.cb-summary`, with the states `is-full`, `is-shut`,
+`is-picked`, `is-booked`, `is-free` and `is-past` (also in words). The theme defines no
+class-booking section.
+
 ## Plugins
 
 The theme calls the partial `plugin/fixtures/team` on a team page and ships an empty fallback in
 `partials/plugin-fallbacks.html`, so the page renders without the Fixtures plugin. It styles the
 sections of Fixtures, Members, class-booking and Popups but never defines them, and calls no
-plugin function. Team pages print one `SportsTeam` JSON-LD node (name, the sport from
+plugin function (the space card reaches the plugin's `room_booking` section through `section-dispatch`). Team pages print one `SportsTeam` JSON-LD node (name, the sport from
 `sport_name`, and the site organisation).
 
 ## Partials for extension

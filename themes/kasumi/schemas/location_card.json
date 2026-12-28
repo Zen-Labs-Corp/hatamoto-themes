@@ -1,0 +1,12 @@
+{
+  "x-hm-section": {"title": "Location card", "description": "One location: photo, address, opening hours, getting here, access and a map link. Shows nothing when the site has no locations", "example": {"eyebrow": "Visit", "heading": "Find us"}},
+  "type": "object",
+  "properties": {
+    "eyebrow": {"type": "string", "title": "Kicker", "x-hm-field": "plaintext"},
+    "heading": {"type": "string", "title": "Heading", "x-hm-field": "plaintext"},
+    "intro": {"type": "string", "title": "Intro", "x-hm-field": "plaintext"},
+    "name": {"type": "string", "title": "Location name", "description": "Empty = the first location", "x-hm-field": "plaintext"},
+    "linkLabel": {"type": "string", "title": "Link text", "x-hm-field": "plaintext"},
+    "linkUrl": {"type": "string", "title": "Link URL", "x-hm-field": "url"}
+  }
+}

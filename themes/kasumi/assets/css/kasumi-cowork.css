@@ -1,0 +1,107 @@
+/* Kasumi cowork: space and location pages, space cards. Plugin (.cb-*) styles for the workspace booking sections are added below. */
+.km-space-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17.5rem), 1fr)); gap: var(--km-s3); }
+.km-space-card__buy { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; }
+.km-space-card__buy .cb-room-book { margin: 0; }
+.km-space-card .cb-room-book a { display: none; }
+.km-space__photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); gap: var(--km-s2); padding-block: var(--km-s2); }
+.km-space__photos .km-frame { margin: 0; }
+.km-space__photos .km-frame:first-child:not(:last-child) { grid-column: 1 / -1; }
+.km-chips { margin-block-start: 8px; }
+.km-chips li { font-size: .75rem; }
+/* kasumi-cards.css hides every tag past the second on phones; an equipment list needs all of them */
+.km-entity--space .km-chips li:nth-child(n+3) { display: revert; }
+.km-space__book, .km-space__loc, .km-loc__spaces { padding-block: var(--km-s2); }
+.km-space__loch { margin: 0 0 8px; font-size: var(--km-fs-md); }
+.km-hours { margin: 0; padding: 0; list-style: none; font-size: var(--km-fs-md); font-weight: 500; }
+.km-hours li { display: flex; gap: .6em; flex-wrap: wrap; }
+/* a long location name ("Workrooms, Canal Street") overflowed the 1.2fr head column at the page-head size, so the comma wrapped alone */
+@media (min-width: 901px) { .km-entity--location .km-phead__title { font-size: clamp(3.5rem, 8vw, 7.5rem); } }
+.km-loc__facts { overflow-wrap: anywhere; }
+.km-loc__facts dd { font-size: var(--km-fs-md); font-weight: 500; line-height: 1.4; }
+@media (max-width: 640px) {
+  .km-loc__facts { grid-template-columns: minmax(0, 1fr); }
+  .km-loc__facts > div + div { padding-inline-start: 0; border-inline-start: 0; border-block-start: 1px solid var(--km-line); }
+}
+.km-spaces { padding-block-end: var(--km-s5); }
+.km-space__photos:has(.km-frame:only-child) .km-frame { max-inline-size: 40rem; }
+.km-entity--space .km-chips, .km-entity--space .km-cap { margin-block-start: 0; }
+.km-entity--space .km-wrap > h2.km-cap { padding-block-start: var(--km-s2); }
+.km-loc-card { padding-block: var(--km-section); }
+.km-loc-card__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: var(--km-s3); align-items: start; }
+.km-loc-card__title { margin: 0 0 8px; font-size: var(--km-fs-lede); }
+.km-loc-card .km-frame { margin: 0; }
+.km-loc-card__grid:not(:has(.km-frame)) { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 900px) { .km-loc-card__grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---- class-booking cowork hooks: day pass date strip, meeting-room grid, booking line, allowances ---- */
+/* date strip: one cell per day, state always in words (the plugin prints them) */
+.cb-days fieldset { min-inline-size: 0; margin: 0; padding: 0; border: 0; display: grid; gap: var(--km-s1); }
+.cb-days legend { padding: 0; font-family: var(--km-mono); font-size: .75rem; font-weight: 500; text-transform: uppercase; letter-spacing: .08em; }
+.cb-days ul { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0; margin: 0; padding: 0; list-style: none; border-block-start: var(--km-rule-w) solid var(--km-rule); border-inline-start: 1px solid var(--km-line); }
+.cb-days li { display: flex; flex-direction: column; min-inline-size: 0; border-block-end: 1px solid var(--km-line); border-inline-end: 1px solid var(--km-line); }
+.cb-days li > a { padding: 0 .6rem .6rem; font-size: var(--km-fs-sm); }
+.cb-dayx { display: grid; flex: 1; align-content: start; gap: .2rem; min-block-size: 44px; padding: .7rem .6rem; font-family: var(--km-mono); font-size: .8125rem; font-weight: 500; cursor: pointer; }
+.cb .cb-dayx:has(> input) { display: grid; }
+.cb-dayx > input { margin: 0 0 .2rem; }
+.cb-dayx > span { font-family: var(--hm-font); font-size: var(--km-fs-sm); font-weight: 600; }
+.cb-dayx:has(input:checked), .cb-dayx.is-picked { background: var(--hm-primary); color: var(--km-on-primary); }
+.cb-dayx.is-full, .cb-dayx.is-shut, .cb-dayx.is-past { color: var(--km-muted); background: repeating-linear-gradient(135deg, transparent 0 6px, var(--km-band) 6px 7px); cursor: not-allowed; }
+.cb-dayx.is-full, .cb-dayx.is-shut, .cb-dayx.is-past { outline: 1px dashed var(--km-line); outline-offset: -4px; }
+.cb-dayx:has(:focus-visible) { outline: 3px solid var(--km-primary-ink); outline-offset: -3px; }
+/* on the filled (ticked) cell the ink ring is the fill's own colour: draw it in the text colour of that fill */
+.cb-dayx:has(input:checked):has(:focus-visible), .cb-dayx.is-picked:has(:focus-visible) { outline-color: var(--km-on-primary); }
+.cb-summary { padding-block: .8rem; border-block: var(--km-rule-w) solid var(--km-rule); font-family: var(--km-mono); font-weight: 500; }
+.cb-daypass .cb-notice { padding: .6rem .8rem; background: var(--km-band); font-size: var(--km-fs-sm); }
+@media (max-width: 900px) { .cb-days ul { grid-template-columns: minmax(0, 1fr); border-inline-start: 0; } .cb-days li { border-inline-end: 0; } }
+
+/* dark: the studio primary is the page colour itself, so primary fills use the ink like .hm-btn does */
+:root[data-theme="dark"] .cb-dayx:has(input:checked), :root[data-theme="dark"] .cb-dayx.is-picked { background: var(--km-primary-ink); color: var(--hm-bg); }
+:root[data-theme="dark"] .cb-dayx:has(input:checked):has(:focus-visible), :root[data-theme="dark"] .cb-dayx.is-picked:has(:focus-visible) { outline-color: var(--hm-bg); }
+
+/* meeting rooms: a rows x hours grid from 900px, a list of start times below */
+.cb-roomlist { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; border-block-start: var(--km-rule-w) solid var(--km-rule); }
+.cb-room-row { display: grid; gap: .4rem; min-inline-size: 0; padding-block: var(--km-s2); border-block-end: 1px solid var(--km-line); }
+.cb-room-row > h3 { font-size: var(--km-fs-md); }
+.cb-room-row > p:not(.cb-slots) { color: var(--km-muted); font-size: var(--km-fs-sm); }
+.cb-slots { display: flex; flex-wrap: wrap; gap: 6px; }
+.cb-slot { display: inline-flex; flex-direction: column; gap: 1px; min-block-size: 44px; min-inline-size: 5.5rem; padding: .35rem .6rem; border: 1px solid var(--km-line); font-family: var(--km-mono); font-size: .8125rem; font-weight: 500; text-decoration: none; }
+.cb-slot > span { font-family: var(--hm-font); font-size: .75rem; font-weight: 600; }
+.cb-slot.is-free { border: var(--km-rule-w) solid var(--km-primary-ink); color: var(--km-primary-ink); }
+.cb-slot.is-free:hover { background: var(--hm-primary); border-color: var(--hm-primary); color: var(--km-on-primary); }
+.cb-slot.is-booked, .cb-slot.is-past, .cb-slot.is-shut { color: var(--km-muted); border-style: dashed; background: none; }
+.cb-slot.is-booked > span { text-decoration: line-through; }
+/* phone: only the free start times are listed; the other cells would be noise */
+@media (max-width: 899.98px) { .cb-slot:not(.is-free) { display: none; } }
+@media (min-width: 900px) {
+  .cb-room-row { grid-template-columns: 12rem minmax(0, 1fr); column-gap: var(--km-s3); align-items: start; }
+  .cb-room-row > h3 { grid-column: 1; }
+  .cb-room-row > p:not(.cb-slots) { grid-column: 1; }
+  .cb-room-row > .cb-slots { grid-column: 2; grid-row: 1 / span 3; display: grid; grid-template-columns: repeat(auto-fill, minmax(5.5rem, 1fr)); }
+  .cb-slot { min-inline-size: 0; }
+}
+.cb-roomsday { display: flex; flex-wrap: wrap; align-items: baseline; gap: .4rem 1rem; }
+
+/* room booking line (space page; the card variant is under .km-space-card) */
+.cb-room-book { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1rem; font-weight: 600; }
+.cb-room-book a { display: inline-flex; align-items: center; min-block-size: 44px; padding: 0 1.1rem; background: var(--hm-primary); color: var(--km-on-primary); text-decoration: none; font-weight: 600; }
+.cb-room-book a:hover { background: var(--km-secondary); color: var(--km-on-secondary); }
+
+:root[data-theme="dark"] .cb-slot.is-free:hover { background: var(--km-primary-ink); border-color: var(--km-primary-ink); color: var(--hm-bg); }
+:root[data-theme="dark"] .cb-room-book a { background: var(--km-primary-ink); color: var(--hm-bg); }
+:root[data-theme="dark"] .cb-room-book a:hover { background: var(--km-secondary); color: var(--km-on-secondary); }
+
+/* plan cards (class_pricing): included and discount lines */
+.cb-product > article > ul { display: grid; gap: .35rem; margin: 0; padding: 0; list-style: none; font-size: var(--km-fs-sm); }
+.cb-product > article > ul > li { padding-inline-start: 1.1rem; position: relative; }
+.cb-product > article > ul > li::before { content: ""; position: absolute; inset-inline-start: 0; inset-block-start: .55em; inline-size: .5rem; block-size: 2px; background: var(--km-accent-ink); }
+
+/* account: arrival info and allowance cards */
+.cb-account > div:has(> .cb-allowance) { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr)); gap: var(--km-s2); margin-block: var(--km-s2); }
+.cb-allowance { display: grid; align-content: start; gap: .3rem; padding: var(--km-s2); border: var(--km-rule-w) solid var(--km-rule); }
+.cb-allowance > h3 { font-family: var(--km-mono); font-size: .75rem; font-weight: 500; text-transform: uppercase; letter-spacing: .08em; color: var(--km-muted); }
+.cb-allowance > p { font-size: var(--km-fs-lg); font-weight: 700; line-height: 1.2; }
+.cb-arrival { display: grid; gap: .4rem; margin-block: var(--km-s2); padding: var(--km-s2); background: var(--km-band); border-inline-start: 4px solid var(--km-secondary); }
+.cb-arrival > h4 { margin: .4rem 0 0; }
+
+/* the cowork bar's links are 56px plus the 1.5px top rule: reserve all of it (this file loads before kasumi.css, so the selector is stronger) */
+@media (max-width: 900px) { html body:has(.km-bar--cowork) { padding-block-end: calc(56px + var(--km-rule-w)); } }

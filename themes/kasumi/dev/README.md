@@ -109,6 +109,40 @@ template change.
 The dev server reads the theme at start: after a CSS or template change, stop it
 and start it again before shooting.
 
+## Cowork
+
+`dev/site-type` stays `studio`, so a cowork run generates its seed and names it explicitly:
+
+```sh
+node themes/kasumi/dev/cowork-seed.mjs        # writes build/kasumi-cowork-seed.json
+DEV_SITE_SEED=build/kasumi-cowork-seed.json scripts/dev-site.sh cowork themes/kasumi --serve
+node themes/kasumi/dev/shoot-cowork.mjs <base> build/kasumi-cowork-seed.json <outdir>
+```
+
+- `cowork-seed.mjs` reads `site-types/cowork/seed.json` (it is a generator, so the seed cannot drift). On the home
+  page it turns the spaces `entry_list` into `space_cards`, adds a `location_card` after the testimonials and sets
+  the theme setting `preset` to `bright`. The output is not committed.
+- `class-booking-fixture.html` holds the class-booking plugin's cowork sections (`day_picker`, `room_availability`,
+  `room_booking`, `class_pricing`, `class_account`) with invented content, one `<template>` per state: `day-pass`,
+  `day-pass-empty`, `rooms`, `rooms-one`, `room-booking`, `pricing`, `account`. Re-copy them when the plugin changes.
+  The `.cb-allowance` cards follow the cowork contract's hooks until the plugin prints them.
+- `shoot-cowork.mjs` injects the fixture into seed pages, shoots light and dark at 1440 and 390, writes
+  `RESULTS.md` and fails on: console errors, overflow at 390, a page without one h1, the phone bar missing
+  on home, space and location or showing elsewhere (or covering the page end), a state class without words,
+  a missing focus ring, the date strip not 7 columns at 1440 and 1 at 390, the room row not a grid at 1440, a
+  text pair under 4.5:1 or a focus ring under 3:1 in the `bright` preset.
+
+Studio and club output must not change. Before and after a change, save the HTML of both site types and diff it:
+
+```sh
+node themes/kasumi/dev/html-snap.mjs <base> themes/kasumi/dev/seed.json build/snap/studio-after   # dev-site.sh studio
+node themes/kasumi/dev/html-snap.mjs <base> themes/kasumi/dev/club-seed.json build/snap/club-after # DEV_SITE_SEED=... club
+diff -r build/snap/studio-before build/snap/studio-after
+```
+
+Take the "before" run from a checkout of `origin/main`. Entries created in the same second can list in a
+different order on each run (the club 404 and session pages, the coaches page), so check a differing file by hand.
+
 ## Club
 
 `dev/site-type` stays `studio` and `dev/seed.json` is the studio seed, so a club run names the

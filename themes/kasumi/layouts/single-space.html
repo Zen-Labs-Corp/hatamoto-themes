@@ -1,0 +1,16 @@
+{{define "content"}}{{$e := .Entity}}{{$a := .Attrs}}{{$title := .Page.Name}}{{with $e}}{{$title = .Title}}{{end}}
+<article class="km-entity km-entity--space"><div class="km-wrap">{{template "km-crumbs" dict "Root" . "Title" $title}}</div>
+<header class="km-phead"><div class="km-wrap km-phead__grid"><h1 class="km-phead__title">{{$title}}</h1>
+{{if or $a.kind $a.summary}}<div>{{with $a.kind}}<p class="km-cap">{{.}}</p>
+{{end}}{{with $a.summary}}<p class="km-phead__lede">{{.}}</p>
+{{end}}</div>{{end}}</div></header>
+{{if eq (printf "%T" $a.photos) "[]interface {}"}}{{with $a.photos}}<div class="km-wrap km-space__photos">{{range $i, $p := .}}{{template "km-frame" dict "Image" $p "Ratio" "32" "Eager" (eq $i 0)}}{{end}}</div>
+{{end}}{{end}}{{if or $a.capacity $a.size_m2 $a.kind}}<dl class="km-spec km-wrap">{{with $a.capacity}}<div><dt class="km-cap">Capacity</dt><dd>{{.}} {{if eq (printf "%v" .) "1"}}person{{else}}people{{end}}</dd></div>{{end}}{{with $a.size_m2}}<div><dt class="km-cap">Size</dt><dd>{{.}} m²</dd></div>{{end}}{{with $a.kind}}<div><dt class="km-cap">Kind</dt><dd>{{.}}</dd></div>{{end}}</dl>
+{{end}}{{if eq (printf "%T" $a.equipment) "[]interface {}"}}{{with $a.equipment}}<div class="km-wrap"><h2 class="km-cap">Equipment</h2><ul class="km-tags km-mono km-chips">{{range .}}<li>{{.}}</li>{{end}}</ul></div>
+{{end}}{{end}}{{if or $a.kind $a.capacity $a.size_m2}}<section class="km-wrap km-space__book">{{with $e}}{{template "section-dispatch" dict "Type" "room_booking" "Content" (dict "space" .ID)}}{{end}}</section>
+{{end}}
+{{with ref $a.location}}<section class="km-wrap km-space__loc"><h2 class="km-space__loch"><a href="{{.URL}}">{{.Title}}</a></h2>
+{{with .Attrs.address}}<p class="km-venue__addr">{{.}}</p>
+{{end}}{{template "km-location-facts" .Attrs}}</section>
+{{end}}<div class="km-wrap km-cbody"><div class="km-entity__main">{{template "page-body" .}}</div></div>
+</article>{{end}}
