@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.5
+
+- Room hold page on a desktop screen: the "Let go of this room" button no longer sits on top of the house-rules checkbox and the Pay buttons, so a visitor using a mouse can accept the rules and pay. Phone layout and all other pages are unchanged.
+
 ## 0.2.4
 
 - Coworking pages: a space page (photos, capacity, size, equipment, booking line, location), a spaces list and a location page (address, visitor and member hours, getting here, parking, step-free access, map link, the spaces there).
