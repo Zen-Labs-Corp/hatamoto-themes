@@ -1,5 +1,5 @@
-/* The product photos swipe sideways on phones. The gallery is keyboard
-   focusable only while it really scrolls; on desktop it is a plain grid. */
+/* The product photos swipe sideways on phones. The markup keeps tabindex="0" so
+   keyboard users can scroll it without JS; this drops it while the gallery fits. */
 (function () {
   var g = document.querySelector('.ig-gallery');
   if (!g) return;

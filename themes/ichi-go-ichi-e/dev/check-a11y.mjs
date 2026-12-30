@@ -32,12 +32,12 @@ for (const [n, b] of [['light', lightB], ['dark', darkB]])
 // 4c: variant chips 44px
 check('variant chips have min-block-size 44px', lines.some((l) => /cart-buy__variants label\s*\{/.test(l) && /min-block-size:\s*44px/.test(l)));
 // 4d: current index link is not colour only
-check('.ig-index current link has weight and underline', lines.some((l) => /\.ig-index a\[aria-current="page"\]\s*\{/.test(l) && /font-weight:\s*[6-9]00/.test(l) && /text-decoration:\s*underline/.test(l)));
+check('.ig-index current link is underlined, not faux-bold, and has no hover border', lines.some((l) => /\.ig-index a\[aria-current="page"\]\s*\{/.test(l) && !/font-weight/.test(l) && /text-decoration:\s*underline/.test(l)) && lines.some((l) => /\.ig-index a\[aria-current="page"\]:hover\s*\{[^}]*border-bottom-color:\s*transparent/.test(l)));
 // 4e: gallery focusable only when it scrolls
-check('single-product.html does not hard-code tabindex on the gallery', !/ig-gallery[^>]*tabindex/.test(read('../layouts/single-product.html')));
+check('single-product.html keeps tabindex=0 on the gallery (JS-off keyboard access)', /ig-gallery[^>]*tabindex="0"/.test(read('../layouts/single-product.html')));
 const js = existsSync(new URL('../assets/js/ichi-go-ichi-e-gallery.js', import.meta.url)) ? read('../assets/js/ichi-go-ichi-e-gallery.js') : '';
-check('gallery script sets tabindex while it scrolls', /scrollWidth > g\.clientWidth/.test(js) && /tabIndex = 0/.test(js) && /ichi-go-ichi-e-gallery\.js" defer/.test(read('../layouts/base.html')));
+check('gallery script removes tabindex while it fits', /scrollWidth > g\.clientWidth/.test(js) && /removeAttribute\('tabindex'\)/.test(js) && /ichi-go-ichi-e-gallery\.js" defer/.test(read('../layouts/base.html')));
 // 4f: focus clears the sticky header and the buy bar
-check('html scroll-padding-top', lines.some((l) => /^html\s*\{[^}]*scroll-padding-top:/.test(l)));
-check('scroll-padding-bottom with the phone buy bar', /html:has\(\.ig-product__buy\)\s*\{[^}]*scroll-padding-bottom/.test(all));
+check('no root scroll-padding (it makes focus in sticky chrome scroll the page)', !/^html[^{]*\{[^}]*scroll-padding/m.test(all));
+check('main targets and focus get scroll-margin-top, buy bar excluded', /main \[id\],[^{]*main :focus:not\(\.ig-product__buy \*\)\s*\{[^}]*scroll-margin-top/.test(all));
 process.exit(fail ? 1 : 0);
