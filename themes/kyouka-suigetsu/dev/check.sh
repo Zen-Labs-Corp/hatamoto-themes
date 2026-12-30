@@ -4,6 +4,7 @@
 # the plugin fixtures injected (agenda break links, CFP sections) and the same pages with JavaScript off.
 set -euo pipefail
 root=$(git rev-parse --show-toplevel); cd "$root"
+node themes/kyouka-suigetsu/dev/check-a11y.mjs
 t=themes/kyouka-suigetsu out=${1:-build/shots/kyouka-suigetsu-dev}
 export HATAMOTO_BIN=${HATAMOTO_BIN:-$(scripts/hatamoto-bin.sh)}
 w=$(mktemp -d); pid=""

@@ -61,9 +61,11 @@
 .hm-section--agenda_grid th, .hm-section--agenda_grid td { padding: .6rem .75rem; border: 1px solid var(--ks-line); text-align: start; vertical-align: top; }
 .hm-section--agenda_grid th { background: var(--ks-surface); color: var(--hm-text); }
 .hm-section--agenda_grid a { color: var(--hm-primary); }
+/* list links: a 24px target (they were 19px) */
+.hm-section--agenda_grid .agenda-list a { display: inline-block; padding-block: .4rem; }
 .hm-section--agenda_grid .agenda-nav a:is([aria-current="page"], [aria-current="true"]) { background: var(--hm-primary); color: var(--ks-on-primary); text-decoration: none; }
 .hm-section--agenda_grid .agenda-nav a:is([aria-current="page"], [aria-current="true"])::before { box-shadow: 0 0 0 1px var(--ks-on-primary); }
-.hm-section--agenda_grid [aria-pressed] { min-inline-size: 44px; min-block-size: 44px; border: 1px solid var(--ks-line); border-radius: var(--hm-radius-md); background: var(--ks-surface); color: var(--hm-text); font: inherit; cursor: pointer; }
+.hm-section--agenda_grid [aria-pressed] { min-inline-size: 44px; min-block-size: 44px; border: 1px solid var(--ks-muted); border-radius: var(--hm-radius-md); background: var(--ks-surface); color: var(--hm-text); font: inherit; cursor: pointer; }
 .hm-section--agenda_grid [aria-pressed="true"] { background: var(--hm-primary); color: var(--ks-on-primary); }
 .hm-section--agenda_grid [aria-pressed]:focus-visible, .hm-section--agenda_grid a:focus-visible, .hm-section--agenda_grid .agenda-nav a:focus-visible { outline: 2px solid var(--hm-primary); outline-offset: 2px; }
 
