@@ -93,6 +93,14 @@
 .ig-acc summary::-webkit-details-marker { display: none; }
 .ig-acc summary::after { content: "+"; font-size: var(--ig-t21); font-weight: 400; line-height: 1; }
 .ig-acc[open] summary::after { content: "\2212"; }
+
+/* ratings plugin form (plugin/ratings/form), square like the cart buttons */
+.ig-product .hm-ratings { margin-block-start: 28px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.ig-product .hm-ratings p { flex-basis: 100%; margin: 0; font-size: var(--ig-t15); font-weight: 500; }
+.ig-product .hm-ratings button { box-sizing: border-box; min-block-size: 44px; padding: 0 16px; border: 1px solid var(--hm-text); border-radius: var(--hm-radius-sm); background: transparent; color: var(--hm-text); font: 500 var(--ig-t15)/1 var(--hm-font); cursor: pointer; }
+.ig-product .hm-ratings button:hover { border-color: var(--hm-primary); color: var(--hm-primary); }
+.ig-product .hm-ratings button:focus-visible { outline: 2px solid var(--hm-primary); outline-offset: 2px; }
+.ig-product .hm-ratings-summary { margin-block: 8px 0; font-size: var(--ig-t15); color: var(--ig-ink-2); }
 .ig-acc .ig-prose { margin-block: 0 20px; font-size: var(--ig-t15); }
 .ig-acc__note { margin: 0 0 20px; font-size: var(--ig-t15); }
 .ig-facts { inline-size: 100%; margin-block-end: 16px; border-collapse: collapse; font-size: var(--ig-t15); }
