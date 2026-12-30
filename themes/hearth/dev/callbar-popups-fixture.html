@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>callbar + popups bottom bar</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="hatamoto-popups-bar" content="bottom">
+<link rel="stylesheet" href="../assets/css/hearth.css">
+<link rel="stylesheet" href="../assets/css/hearth-trades.css">
+<style>
+/* Verbatim reserve and bar rules of the Popups plugin 0.1.1 (assets/plugin.css), so the
+   theme is checked against the real contract. Dev fixture, never packaged. */
+@media (scripting: enabled) {
+  html:has(meta[name="hatamoto-popups-bar"][content~="bottom"]):has(script[src*="/p/popups/assets/plugin.js"]):not(.hm-popups-no-bottom) body {
+    padding-bottom: var(--hm-popups-bottom-h, 48px);
+  }
+}
+.hm-popups-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  z-index: 2147483000;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 48px;
+  padding: 2px 4px 2px 16px;
+  background: var(--hm-text, #14213d);
+  color: var(--hm-bg, #ffffff);
+  font: 16px/1.4 var(--hm-font, system-ui, -apple-system, "Segoe UI", sans-serif);
+}
+.hm-popups-bottom { bottom: 0; }
+</style>
+<!-- 404s on file://; it only feeds the :has() predicate above -->
+<script src="/p/popups/assets/plugin.js"></script>
+</head>
+<body class="ht-body ht-has-callbar">
+<main style="height:2000px"><h1>Fixture</h1></main>
+<footer id="end">end</footer>
+<div class="hm-popups-bar hm-popups-bottom">Notice</div>
+<nav class="ht-callbar" aria-label="Call or ask for a quote">
+<a class="ht-callbar__call" href="tel:+15550100"><span>Call now</span></a>
+<a class="ht-callbar__quote" href="/quote"><span>Get a quote</span></a>
+</nav>
+</body>
+</html>
