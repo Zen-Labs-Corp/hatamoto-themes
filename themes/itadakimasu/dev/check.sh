@@ -19,6 +19,7 @@ DEV_SITE_SEED=$w/winery.json scripts/dev-site.sh winery $t --shots "$out/winery"
 # dev-site prints the base URL once shoot.mjs has passed
 base=$(timeout 600 tail -n +1 -f "$w/log" --pid=$pid 2>/dev/null | grep -m1 -o 'dev-site: http://127\.0\.0\.1:[0-9]*' | cut -d' ' -f2) || true
 [ -n "$base" ] || { cat "$w/log" >&2; exit 1; }
+bash $t/dev/check-h1.sh "$base" / /tasting-notes /tastings /pouring /private-events /subscribe /cart /about /visit /trade /faq /terms /privacy
 node $t/dev/shoot-dark.mjs "$base" "$out/winery-dark" "$w/winery.json"
 node $t/dev/shoot-winery.mjs "$base" "$out/winery-fixtures"
 node $t/dev/event-page.mjs "$base" "$out/winery-event"

@@ -1,0 +1,3 @@
+{{/* ita-pagetitle: pages built from sections get one h1 (visually hidden: the first section already carries the visible heading) unless a section prints its own. Takes the page context. */}}
+{{define "ita-pagetitle"}}{{if and (eq .Kind "single") (eq .SchemaSlug "page") .Blocks}}{{$own := false}}{{range .Blocks}}{{if or (eq .Type "hero") (and (eq .Type "contact_form") (eq (printf "%v" .Content.heading_level) "1")) (and .Native (contains .Native "<h1"))}}{{$own = true}}{{end}}{{end}}{{if not $own}}{{$t := .Page.Name}}{{with .Entity}}{{$t = .Title}}{{end}}{{with $t}}<h1 class="ita-sr">{{.}}</h1>
+{{end}}{{end}}{{end}}{{end}}

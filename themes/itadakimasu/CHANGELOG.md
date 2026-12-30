@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.2
+
+- Fix: pages built from sections (Tastings, Visit, About, Subscribe, Private events, Pouring, Cart, Checkout, Trade, FAQ) had no page heading for screen readers. Each now has one h1 with the page title, hidden from sight, unless a section on the page prints its own.
+- Fix: the age confirmation form now has the keyboard focus when it opens (the first date field, or the Yes button), so a keyboard user can answer at once.
 ## 0.3.1
 
 - Event pages of the event calendar now use the theme's own page: the event's date and time (not the day it was published), the venue, the description, then the event's blocks (where the Event details and Tickets widgets go) and a short list of facts: price, tickets, lineup, online or in person. Cancelled, postponed and rescheduled events say so in words, and the Get tickets link is left out when an event is cancelled, postponed or sold out.
