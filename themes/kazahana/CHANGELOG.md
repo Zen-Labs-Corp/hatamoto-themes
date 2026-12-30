@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.9.2
+
+- The "Powered by Hatamoto CMS" link in the footer is underlined again, so it does not rely on colour alone.
+- Header and footer links, and the site name, are at least 24 px high.
+- Lesson pages: in the narrow outline column a lesson title keeps its own line and the "Free preview" badge and minutes sit below it.
+- Certificate: a long name without spaces wraps inside the card.
+
 ## 1.9.1
 
 - Episode pages show the -15 s, +30 s, play and speed controls for every episode with audio, also when the episode has no type or guests set. The speed button now steps through 1x, 1.25x, 1.5x and 2x.
