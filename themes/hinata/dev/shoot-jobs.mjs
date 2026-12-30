@@ -44,6 +44,7 @@ const fx = {
   credits: ['/post-a-job', 'main', 'append'],
   alerts: ['/job-alerts', 'main', 'append'],
   'alerts-signup': ['/job-alerts', 'main', 'append'],
+  'alerts-signup-freq': ['/job-alerts', 'main', 'append'],
   apply: [JOB, '.hin-detail__main', 'append'],
   'apply-error': [JOB, '.hin-detail__main', 'append'],
 };
@@ -226,6 +227,7 @@ checks['fx-dash'] = blocks(async (page, where) => {
 checks['fx-submit'] = blocks();
 checks['fx-alerts'] = blocks();
 checks['fx-alerts-signup'] = blocks();
+checks['fx-alerts-signup-freq'] = blocks();
 checks['fx-plans'] = blocks(async (page, where, w) => {
   const cols = await page.evaluate(() => new Set([...document.querySelectorAll('.lst-plans-list > .lst-plan')].map((e) => Math.round(e.getBoundingClientRect().left))).size);
   if (w >= 1024 && cols !== 3) problems.push(`${where}: ${cols} package columns, want 3`);
