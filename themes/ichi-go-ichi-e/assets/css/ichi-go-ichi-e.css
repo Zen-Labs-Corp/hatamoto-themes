@@ -22,6 +22,7 @@
   --ig-paper-3: #faf7f1;          /* sheets, boxes */
   --ig-ink-2: #5a5247;            /* secondary text */
   --ig-rule: #d2c8b7;             /* hairlines */
+  --ig-edge: #857a68;             /* borders of fields and chips: 3:1 or more on paper and sheets */
 
   /* ---- type ---- */
   --hm-font: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
@@ -59,6 +60,7 @@
   --ig-paper-3: #1e1b17;
   --ig-ink-2: #b5ab9c;
   --ig-rule: #3d3830;
+  --ig-edge: #857b6c;
   /* the default theme's dark block sets cool greys on these names and wins on specificity: put the palette back */
   --hm-sumi: var(--hm-text);
   --hm-sumi-soft: var(--ig-ink-2);
@@ -98,8 +100,11 @@ img { max-width: 100%; }
 
 /* ---- shell: the page width; header and footer live in ichi-go-ichi-e-chrome.css ---- */
 .ig-wrap { box-sizing: border-box; max-width: calc(var(--ig-max) + 2 * var(--ig-gut)); padding-inline: var(--ig-gut); margin-inline: auto; }
-/* Anchors clear the sticky header. */
-.ig-body main [id] { scroll-margin-top: 7rem; }
+/* Anchors and keyboard focus clear the sticky header; on phones the pinned buy bar too. */
+html { scroll-padding-top: 7rem; }
+@media (max-width: 760px) { html:has(.ig-product__buy) { scroll-padding-bottom: 10rem; } }
+/* placeholders: the secondary ink at full strength (the browser default is 3.99:1 on paper) */
+.ig-body ::placeholder { color: var(--ig-ink-2); opacity: 1; }
 /* A grid or tiles section with nothing to show (no products yet) prints no band. */
 .ig-body .hm-section:is(.hm-section--product_grid, .hm-section--category_tiles):not(:has(*)) { display: none; }
 

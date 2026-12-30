@@ -4,7 +4,7 @@
 {{define "content"}}{{$e := .Entity}}{{$a := .Attrs}}{{$title := .Page.Name}}{{with $e}}{{$title = .Title}}{{end}}{{$cat := ""}}{{with $e}}{{range .Categories}}{{if not $cat}}{{$cat = .}}{{end}}{{end}}{{end}}
 {{if gt (len .Breadcrumb) 2}}<nav class="ig-wrap ig-crumbs" aria-label="{{t . "breadcrumb"}}"><ol>{{with index .Breadcrumb 1}}<li><a href="{{.URL}}">{{.Name}}</a></li>{{end}}{{with $e}}{{range .Categories}}<li><a href="{{.URL}}">{{.Name}}</a></li>{{end}}{{end}}</ol></nav>
 {{end}}<article class="ig-wrap ig-product">
-{{$feat := ""}}{{with $e}}{{with .Image}}{{$feat = .}}{{end}}{{end}}{{$count := 0}}{{if $feat}}{{$count = 1}}{{end}}{{range $a.gallery}}{{if ne . $feat}}{{$count = add $count 1}}{{end}}{{end}}{{if $count}}<div class="ig-gallery" role="region" aria-label="{{$title}}" tabindex="0">
+{{$feat := ""}}{{with $e}}{{with .Image}}{{$feat = .}}{{end}}{{end}}{{$count := 0}}{{if $feat}}{{$count = 1}}{{end}}{{range $a.gallery}}{{if ne . $feat}}{{$count = add $count 1}}{{end}}{{end}}{{if $count}}<div class="ig-gallery" role="region" aria-label="{{$title}}">
 {{$n := 0}}{{if $feat}}<figure class="ig-gallery__item">{{template "ig-photo" dict "Src" $feat "Title" $title "N" $n}}<span class="ig-gallery__count" aria-hidden="true">{{add $n 1}} / {{$count}}</span></figure>{{$n = add $n 1}}{{end}}{{range $a.gallery}}{{if ne . $feat}}<figure class="ig-gallery__item">{{template "ig-photo" dict "Src" . "Title" $title "N" $n}}<span class="ig-gallery__count" aria-hidden="true">{{add $n 1}} / {{$count}}</span></figure>{{$n = add $n 1}}{{end}}{{end}}</div>
 {{end}}<div class="ig-product__main">
 {{with $cat}}<p class="ig-label ig-product__cat">{{.Name}}</p>
