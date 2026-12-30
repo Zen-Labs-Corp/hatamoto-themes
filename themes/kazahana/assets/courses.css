@@ -110,6 +110,11 @@
   .kz-lesson__grid { display: grid; grid-template-columns: 240px minmax(0, var(--kz-col)); column-gap: 48px; justify-content: center; align-items: start; }
   .kz-lesson__grid > * { grid-column: 2; }
   .kz-lesson__grid > .hm-section--members_course_player, .kz-lesson__grid > .hm-section--members_course_player > .hm-crs-player, .kz-lesson__grid > .hm-section--members_course_player .hm-crs-player__body { display: contents; }
+  /* the 240px column: the title takes the row, the badge and the minutes go below it */
+  .kz-lesson__grid .hm-crs-outline .hm-crs-outline__item { display: flex; flex-wrap: wrap; column-gap: 8px; }
+  .kz-lesson__grid .hm-crs-outline .hm-crs-outline__item > span { flex: 0 0 2ch; }
+  .kz-lesson__grid .hm-crs-outline .hm-crs-outline__item a { flex: 1 1 calc(100% - 2ch - 8px); min-inline-size: 0; }
+  .kz-lesson__grid .hm-crs-outline .hm-crs-outline__item a ~ small:first-of-type { margin-inline-start: calc(2ch + 8px); }
   .kz-lesson__grid .hm-crs-player > .hm-crs-outline { grid-column: 1; grid-row: 1 / span 40; position: sticky; top: 24px; max-block-size: calc(100vh - 48px); overflow: auto; }
 }
 @media (max-width: 1023px) {
@@ -150,6 +155,7 @@
 /* ---- certificate ---- */
 .hm-section--members_certificate .hm-crs-certificate { box-sizing: border-box; max-width: 720px; margin: 48px auto; padding: 48px; text-align: center; border: 2px solid var(--kz-ink); border-radius: var(--hm-radius-sm); background: var(--kz-surface); color: var(--hm-text); }
 .hm-section--members_certificate .hm-crs-certificate h1 { margin: 0 0 16px; font: 500 var(--kz-t40)/1.1 var(--kz-head); letter-spacing: -.045em; overflow-wrap: anywhere; }
+.hm-section--members_certificate .hm-crs-certificate p { overflow-wrap: anywhere; }
 .hm-section--members_certificate .hm-crs-notice { color: var(--kz-ink-2); font-family: var(--kz-mono); font-size: var(--kz-t14); }
 @media (max-width: 719px) {
   .hm-section--members_certificate .hm-crs-certificate { padding: 24px; }

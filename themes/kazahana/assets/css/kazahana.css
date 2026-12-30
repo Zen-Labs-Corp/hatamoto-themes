@@ -157,7 +157,7 @@ img, svg { max-width: 100%; }
 .kz-hd { position: relative; z-index: 20; background: var(--hm-bg); border-block-end: 1px solid var(--kz-hair); }
 .kz-hd a { text-decoration: none; }
 .kz-hd__in { display: flex; align-items: center; gap: 24px; min-block-size: 64px; }
-.kz-hd__name { display: inline-flex; align-items: center; gap: 8px; min-inline-size: 0; margin-inline-end: auto; color: var(--hm-text); font: 500 var(--kz-t18)/1 var(--kz-sans); letter-spacing: -.03em; }
+.kz-hd__name { display: inline-flex; align-items: center; gap: 8px; min-inline-size: 0; min-block-size: 24px; margin-inline-end: auto; color: var(--hm-text); font: 500 var(--kz-t18)/1 var(--kz-sans); letter-spacing: -.03em; }
 .kz-hd__name img { display: block; inline-size: auto; max-inline-size: 140px; block-size: 28px; object-fit: contain; border-radius: 0; }
 .kz-hd__name span { min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .kz-hd__nav ul { display: flex; flex-wrap: wrap; gap: 0 24px; margin: 0; padding: 0; list-style: none; font: 400 var(--kz-t14)/1 var(--kz-sans); }
@@ -210,6 +210,7 @@ img, svg { max-width: 100%; }
 .kz-footer p { margin: 0; }
 .kz-footer ul { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 0; padding: 0; list-style: none; }
 .kz-footer a { color: var(--kz-ink-2); text-decoration: none; }
+.kz-footer li a { display: inline-flex; align-items: center; min-block-size: 24px; }
 .kz-footer a:hover, .kz-footer a[aria-current] { color: var(--hm-text); }
 .kz-social { margin-inline-start: auto; }
 
@@ -453,5 +454,5 @@ mark { padding: 0 .15em; border-radius: 3px; background: color-mix(in srgb, var(
 }
 
 /* "Powered by Hatamoto CMS" footer link (setting show_credit) */
-.kz-credit { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
-.kz-credit:hover, .kz-credit:focus-visible { color: inherit; text-decoration-thickness: 2px; }
+.kz-footer .kz-credit { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.kz-footer .kz-credit:hover, .kz-footer .kz-credit:focus-visible { color: inherit; text-decoration-thickness: 2px; }
