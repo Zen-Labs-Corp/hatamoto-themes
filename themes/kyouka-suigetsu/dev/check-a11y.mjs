@@ -21,7 +21,12 @@ for (const [n, b] of [['light', light], ['dark', dark]]) {
 }
 // 3c: link targets
 check('agenda list links are inline-block with block padding', /agenda_grid \.agenda-list a\s*\{[^}]*display:\s*inline-block[^}]*padding-block/.test(conf));
-check('footer links are inline-block with block padding', /\.ks-footer a\s*\{[^}]*display:\s*inline-block[^}]*padding-block/.test(css));
+check('footer links are inline-block with block padding', /\.ks-footer a:not\(\.ks-footer__status\)\s*\{[^}]*display:\s*inline-block[^}]*padding-block/.test(css));
+// the status link keeps its flex display, or its ::before dot has no size
+const rule = (sel) => (css.match(new RegExp('^' + sel.replace(/[.[\]()*:]/g, '\\$&') + '\\s*\\{([^}]*)\\}', 'm')) || [, ''])[1];
+const statusWins = css.split('\n').filter((l) => /^\.ks-footer a[^{]*\{[^}]*display:\s*inline-block/.test(l)).every((l) => /:not\(\.ks-footer__status\)/.test(l));
+check('footer status dot: no inline-block rule reaches .ks-footer__status', statusWins && /display:\s*inline-flex/.test(rule('.ks-footer__status')));
+check('footer nav ul sets row-gap only (column gap stays from .ks-footer__links)', /\.ks-footer__nav ul\s*\{[^}]*\srow-gap:/.test(css) && !/\.ks-footer__nav ul\s*\{[^}]*[; {]gap:/.test(css));
 // 3a: the compare table script
 const base = read('../layouts/base.html');
 check('base.html loads kyouka-suigetsu-ui.js with defer', /kyouka-suigetsu-ui\.js"\s+defer/.test(base));
