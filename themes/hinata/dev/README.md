@@ -37,7 +37,9 @@ site type, not on `realty`. The plugin and form markup a bare dev site cannot pr
   the credit block, plus its layout (one row per figure, figures right-aligned, controls in the theme
   font and 44px tall, statement last), at 390 and 1440. It also checks the in-page links (each target exists and is filled, no test drive
   link without the form), no mortgage estimate on a car, one h1 per page (`/terms` gets it from its
-  first content headline), empty bands hidden, the stock count equal to the grid, and the 404 copy.
+  first content headline), empty bands hidden, the stock count equal to the grid, and the 404 copy. At 390 it
+  also fails on an alert box, List, feed or card title control under 24px tall, an enquiry or finance name, email or
+  phone field without its autocomplete token, and (forced colours on) a ticked choice chip that looks like an unticked one.
 
 ```sh
 node themes/hinata/dev/dealer-seed.mjs

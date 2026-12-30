@@ -10,7 +10,9 @@
 // weight inside the credit block. Also: in-page links point at filled elements and no test drive
 // link without the form, no mortgage estimate on a car, one h1 per page (the kit-shaped /terms
 // gets its h1 from the first content headline), empty bands hidden, the stock count equals the
-// grid, and a 404 with no "home" in its copy.
+// grid, and a 404 with no "home" in its copy. At 390: alert box, List, feed and card title controls
+// are at least 24px tall; enquiry and finance name, email and phone fields carry autocomplete; and
+// with forced colours a ticked chip has a different border from an unticked one.
 import { createRequire } from 'node:module';
 import { readFileSync, mkdirSync } from 'node:fs';
 
@@ -122,6 +124,16 @@ for (const mode of ['light', 'dark']) {
         if (lay.ctl.some((x) => x.h < 44)) problems.push(`${where}: credit control under 44px tall`);
         if (!lay.statement) problems.push(`${where}: credit statement is not last, below the list`);
       }
+      if (id === 'search' && w === 390) {
+        // tap targets: the alert box, List link, feed link and card titles are at least 24px tall (WCAG 2.5.8)
+        const small = await page.evaluate(() => {
+          document.querySelector('.lst-alert').open = true;
+          return ['.lst-alert-form input[type=email]', '.lst-alert-form button', '.lst-views a', '.lst-feed a', '.lst-name']
+            .flatMap((sel) => [...document.querySelectorAll(sel)].map((el) => [sel, el.getBoundingClientRect().height]))
+            .filter(([, h]) => h < 24).map(([sel, h]) => `${sel} is ${Math.round(h)}px tall`);
+        });
+        for (const s of small) problems.push(`${where}: ${s}`);
+      }
       await page.screenshot({ path: `${OUT}/${id}-${mode}-${w}.png`, fullPage: true });
       console.log('ok  ', where);
       await ctx.close();
@@ -159,6 +171,41 @@ for (const mode of ['light', 'dark']) {
     if (u.pathname !== '/used-cars' || u.searchParams.get('f1') !== m || u.searchParams.get('f2') !== model) problems.push(`home nojs: search went to ${u.pathname}${u.search}`);
   }
   await home.close();
+}
+
+// Autofill hints: the dealer script gives enquiry name, email and phone fields their autocomplete token.
+// The fixture forms are inserted after the page script ran, so the script runs again on them.
+{
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 900 } });
+  const want = { name: 'name', email: 'email', phone: 'tel' };
+  for (const id of ['enquiry', 'finance', 'px']) {
+    const page = await open(ctx, `autocomplete ${id}`, id);
+    const src = await page.evaluate(() => fetch([...document.scripts].find((s) => /hinata-dealer/.test(s.src)).src).then((r) => r.text()));
+    await page.evaluate(src);
+    const got = await page.$$eval('.hm-form input[name="name"], .hm-form input[name="email"], .hm-form input[name="phone"]', (els) => els.map((e) => [e.name, e.getAttribute('autocomplete')]));
+    if (!got.length) problems.push(`autocomplete ${id}: no name, email or phone field`);
+    for (const [n, v] of got) if (v !== want[n]) problems.push(`autocomplete ${id}: ${n} has autocomplete ${v}, want ${want[n]}`);
+    await page.close();
+  }
+  await ctx.close();
+}
+
+// Forced colours: a ticked choice chip must look different from an unticked one (finance chips, test drive kind).
+{
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 900 }, forcedColors: 'active' });
+  for (const id of ['finance', 'enquiry']) {
+    const page = await open(ctx, `forced colours ${id}`, id);
+    const group = id === 'finance' ? '.hm-form[action="/forms/listing-finance/submit"] .hm-form__field--radio' : '.hin-venq .hm-form__field--radio:has(input[name="kind"])';
+    const looks = await page.$$eval(`${group} .hm-form__check`, (els) => els.map((e) => {
+      const cs = getComputedStyle(e);
+      return [e.querySelector('input').checked, `${cs.borderTopColor} ${cs.borderTopWidth} ${cs.borderBottomColor} ${cs.borderBottomWidth}`];
+    }));
+    const on = looks.find(([c]) => c), off = looks.find(([c]) => !c);
+    if (!on || !off) problems.push(`forced colours ${id}: need one checked and one unchecked chip`);
+    else if (on[1] === off[1]) problems.push(`forced colours ${id}: checked chip border looks like an unchecked one (${on[1]})`);
+    await page.close();
+  }
+  await ctx.close();
 }
 
 // No VIN anywhere, a registration only on a car that shows it.
