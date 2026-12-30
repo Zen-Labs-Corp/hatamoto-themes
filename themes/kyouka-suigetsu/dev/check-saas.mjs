@@ -96,6 +96,14 @@ const count = (types, t) => types.filter((x) => x === t).length;
     return { scrolls: m.scrollWidth > m.clientWidth, cue: getComputedStyle(m.querySelector('.hm-pricing__matrix-heading'), '::after').content };
   });
   if (hint.scrolls && !/swipe/i.test(hint.cue)) bad(where, 'the compare table scrolls at 390px with no visible hint');
+  if (hint.scrolls) {
+    const sc = await page.evaluate(() => {
+      const m = document.querySelector('.hm-pricing__matrix');
+      const h = document.getElementById(m.getAttribute('aria-labelledby') || '');
+      return { tab: m.tabIndex, role: m.getAttribute('role'), name: h ? h.textContent.trim() : '' };
+    });
+    if (sc.tab !== 0 || sc.role !== 'region' || !sc.name) bad(where, `the scrolling compare table is not a named, focusable region at 390px (${JSON.stringify(sc)})`);
+  }
   await page.setViewportSize({ width: 1440, height: 900 });
   console.log('done A4');
 

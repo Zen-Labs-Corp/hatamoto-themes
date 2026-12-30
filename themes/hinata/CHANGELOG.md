@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.7.2
+
+- The skip link is readable when it appears: paper-coloured text on an ink background, in light and dark mode, with its own focus ring.
+- Status pills on a soft accent background (place status, listing tone, dashboard state) use the ink colour, so they clear 4.5:1 contrast.
+- Form fields in search, filters, alerts, valuation, payment, finance and part exchange have a border that clears 3:1 against the page, in light and dark mode.
+- Placeholder text uses the muted ink at full strength.
+
 ## 0.7.1
 
 - On car sites the alert box (email field and button), the List and RSS links, the card titles and the controls on the alerts page are tap-sized.

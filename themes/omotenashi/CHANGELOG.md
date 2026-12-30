@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.4
+
+- Placeholder text in form fields uses the secondary text colour at full strength, so it clears 4.5:1 contrast in light and dark mode.
+
 ## 0.3.3
 
 - Parish sites: the event calendar's week of service times on the home page, Times and Events pages now sits inside the page gutter instead of touching the screen edge on phones and desktops.

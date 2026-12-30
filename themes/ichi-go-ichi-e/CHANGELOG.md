@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.3.2
+
+- Fields, selects, quantity boxes and variant or option chips have a border that clears 3:1 contrast against the page, in light and dark mode.
+- Placeholder text in every field uses the secondary ink at full strength, so it clears 4.5:1 contrast.
+- Variant chips are at least 44px tall.
+- The current collection in the index list is underlined, not only a different colour.
+- The product photo gallery takes keyboard focus so it can be scrolled; with JavaScript on, it drops out of the tab order while it fits (desktop grid).
+- Keyboard focus and in-page links in the page body stop below the sticky header (scroll margin, so focus in the header or buy bar never moves the page).
+
 ## 0.3.1
 
 - Product pages show the star ratings form of the ratings plugin under the details, when the plugin

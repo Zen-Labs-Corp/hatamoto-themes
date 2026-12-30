@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.3
+
+- The plan comparison table is reachable by keyboard when it scrolls sideways: it takes focus and is announced as a region named by its heading. A small script does this only while the table overflows; without JavaScript it still scrolls.
+- Conference schedule: the star (save session) button has a border that clears 3:1 contrast in light and dark mode.
+- Conference schedule list links and footer links have taller tap targets (24px or more).
+
 ## 0.2.2
 
 The call for proposals page lines up with the rest of the page: the status line, the form and the edit and confirm messages sit in the same column as the page title instead of against the left edge of the window. The shaded break rows on the agenda use a lighter fill and a slightly darker link, so the link in them keeps its contrast on every palette.

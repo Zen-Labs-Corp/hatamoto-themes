@@ -11,7 +11,6 @@
 /* Links use --hin-link (hinata.css: .hin-body a), so every component colour rule still wins on hover and current. */
 :root[data-hin-accent-text="dark"] { --hin-link: var(--hin-ink); }
 :root[data-hin-accent-text="dark"] .hin-footer, :root[data-hin-accent-text="dark"] .hin-band { --hin-link: currentColor; }
-:root[data-hin-accent-text="dark"] .hm-skip { --hin-link: var(--hm-bg); }
 [data-hin-accent-text="dark"] .hin-body :focus-visible { outline-color: var(--hin-ink); }
 [data-hin-accent-text="dark"] .hin-body .hin-footer :focus-visible, [data-hin-accent-text="dark"] .hin-body .hin-band :focus-visible { outline-color: currentColor; }
 
@@ -139,7 +138,7 @@
 [data-hin-cars] .hm-section--listing_search .lst-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px; align-content: start; padding: 18px; border: 2px solid var(--hin-ink); background: var(--hin-card); }
 [data-hin-cars] .hm-section--listing_search .lst-filter, [data-hin-cars] .hm-section--listing_search .lst-q, [data-hin-cars] .hm-section--listing_search .lst-sort { display: grid; gap: 6px; min-width: 0; font: 600 12.5px/1.3 var(--hin-font); font-stretch: 112%; letter-spacing: .09em; text-transform: uppercase; color: var(--hin-muted); }
 [data-hin-cars] .hm-section--listing_search .lst-q, [data-hin-cars] .hm-section--listing_search .lst-sort { grid-column: 1 / -1; }
-[data-hin-cars] .hm-section--listing_search .lst-form select, [data-hin-cars] .hm-section--listing_search .lst-form input:not([type="checkbox"]):not([type="radio"]) { width: 100%; min-width: 0; min-height: 48px; padding: 10px 12px; border: 1px solid var(--hin-rule-2); border-radius: var(--hin-radius); background: var(--hin-paper); color: var(--hin-ink); font: 400 16px/1.2 var(--hin-font); letter-spacing: 0; text-transform: none; }
+[data-hin-cars] .hm-section--listing_search .lst-form select, [data-hin-cars] .hm-section--listing_search .lst-form input:not([type="checkbox"]):not([type="radio"]) { width: 100%; min-width: 0; min-height: 48px; padding: 10px 12px; border: 1px solid var(--hin-muted); border-radius: var(--hin-radius); background: var(--hin-paper); color: var(--hin-ink); font: 400 16px/1.2 var(--hin-font); letter-spacing: 0; text-transform: none; }
 [data-hin-cars] .hm-section--listing_search .lst-form :focus-visible { outline: 2px solid var(--hin-ink); outline-offset: 2px; }
 [data-hin-cars] .hm-section--listing_search .lst-form button { grid-column: 1 / -1; min-height: 56px; padding: 0 20px; border: 1px solid var(--hin-accent); border-radius: var(--hin-radius); background: var(--hin-accent); color: var(--hin-on-accent); font: 650 18px/1 var(--hin-font); cursor: pointer; }
 [data-hin-cars] .hm-section--listing_search .lst-form button:hover { filter: brightness(1.12); }
@@ -202,7 +201,7 @@
 /* forms of the finance and part exchange pages */
 .hm-form[action="/forms/listing-finance/submit"], .hm-form[action="/forms/listing-part-exchange/submit"] { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; max-width: 720px; padding: 20px; border: 2px solid var(--hin-ink); background: var(--hin-card); }
 .hm-form[action="/forms/listing-finance/submit"] > *, .hm-form[action="/forms/listing-part-exchange/submit"] > * { min-width: 0; margin: 0; }
-.hm-form[action="/forms/listing-finance/submit"] :is(input:not([type="radio"]):not([type="checkbox"]), select, textarea), .hm-form[action="/forms/listing-part-exchange/submit"] :is(input:not([type="radio"]):not([type="checkbox"]):not([type="file"]), select, textarea) { width: 100%; min-width: 0; min-height: 48px; padding: 10px 12px; border: 1px solid var(--hin-rule-2); border-radius: var(--hin-radius); background: var(--hin-paper); color: var(--hin-ink); font: 400 16px/1.2 var(--hin-font); }
+.hm-form[action="/forms/listing-finance/submit"] :is(input:not([type="radio"]):not([type="checkbox"]), select, textarea), .hm-form[action="/forms/listing-part-exchange/submit"] :is(input:not([type="radio"]):not([type="checkbox"]):not([type="file"]), select, textarea) { width: 100%; min-width: 0; min-height: 48px; padding: 10px 12px; border: 1px solid var(--hin-muted); border-radius: var(--hin-radius); background: var(--hin-paper); color: var(--hin-ink); font: 400 16px/1.2 var(--hin-font); }
 .hm-form[action="/forms/listing-finance/submit"] :focus-visible, .hm-form[action="/forms/listing-part-exchange/submit"] :focus-visible { outline: 2px solid var(--hin-ink); outline-offset: 2px; }
 @media (min-width: 720px) {
   .hm-form[action="/forms/listing-finance/submit"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
