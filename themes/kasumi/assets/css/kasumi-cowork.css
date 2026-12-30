@@ -30,6 +30,7 @@
 .km-loc-card__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: var(--km-s3); align-items: start; }
 .km-loc-card__title { margin: 0 0 8px; font-size: var(--km-fs-lede); }
 .km-loc-card .km-frame { margin: 0; }
+.km-loc-card__grid + .km-loc-card__grid { margin-block-start: var(--km-s4); padding-block-start: var(--km-s4); border-block-start: 1px solid var(--km-line); }
 .km-loc-card__grid:not(:has(.km-frame)) { grid-template-columns: minmax(0, 1fr); }
 @media (max-width: 900px) { .km-loc-card__grid { grid-template-columns: minmax(0, 1fr); } }
 
