@@ -12,7 +12,7 @@
 // gets its h1 from the first content headline), empty bands hidden, the stock count equals the
 // grid, and a 404 with no "home" in its copy. At 390: alert box, List, feed and card title controls
 // are at least 24px tall; enquiry and finance name, email and phone fields carry autocomplete; and
-// with forced colours a ticked chip has a different border from an unticked one.
+// with forced colours a ticked chip looks different from an unticked one without changing its border width.
 import { createRequire } from 'node:module';
 import { readFileSync, mkdirSync } from 'node:fs';
 
@@ -198,11 +198,12 @@ for (const mode of ['light', 'dark']) {
     const group = id === 'finance' ? '.hm-form[action="/forms/listing-finance/submit"] .hm-form__field--radio' : '.hin-venq .hm-form__field--radio:has(input[name="kind"])';
     const looks = await page.$$eval(`${group} .hm-form__check`, (els) => els.map((e) => {
       const cs = getComputedStyle(e);
-      return [e.querySelector('input').checked, `${cs.borderTopColor} ${cs.borderTopWidth} ${cs.borderBottomColor} ${cs.borderBottomWidth}`];
+      return [e.querySelector('input').checked, `${cs.borderTopColor} ${cs.borderBottomColor} ${cs.outlineStyle} ${cs.outlineColor}`, `${cs.borderTopWidth} ${cs.borderBottomWidth}`];
     }));
     const on = looks.find(([c]) => c), off = looks.find(([c]) => !c);
     if (!on || !off) problems.push(`forced colours ${id}: need one checked and one unchecked chip`);
-    else if (on[1] === off[1]) problems.push(`forced colours ${id}: checked chip border looks like an unchecked one (${on[1]})`);
+    else if (on[1] === off[1]) problems.push(`forced colours ${id}: checked chip looks like an unchecked one (${on[1]})`);
+    else if (on[2] !== off[2]) problems.push(`forced colours ${id}: border width changes when ticked (${off[2]} to ${on[2]}), the chip would move`);
     await page.close();
   }
   await ctx.close();
