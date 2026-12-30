@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.7.1
+
+- On car sites the alert box (email field and button), the List and RSS links, the card titles and the controls on the alerts page are tap-sized.
+- Ticked choice chips (finance and part exchange options, the test drive choice and its time of day) show in Windows high contrast, where colour changes are dropped.
+- Enquiry name, email and phone fields get browser autofill hints. A field that already has an autocomplete value keeps it.
+- On car sites the Daily and Instant choice from listings 0.18.3 is spaced, on the alerts page too, where the radios keep their size and each label is 44px tall. It works with listings 0.18.2 too.
+- On job sites the Daily and Instant labels on the alerts page stay 44px tall with listings 0.18.3.
+- In Windows high contrast a ticked chip is marked with an outline, so its border does not get thicker and the chip does not move.
+
 ## 0.7.0
 
 - The representative example on a car page and on the finance page is styled as a table: one row per figure with the amount on the right, the monthly payment the same size as the other rows, the Deposit, Term and Calculate controls in the theme font and at least 44px tall, and the credit statement last. It works at 390px.

@@ -41,7 +41,7 @@ lightens so text on it keeps its contrast.
 
 Hinata is a listings theme with a realty variant. The base is neutral (a card, a price, a
 ruled ledger of facts, a results page with a map slot); the realty variant adds the facts a
-home needs (bedrooms, tenure, council tax, energy rating, floor plans). A vehicle variant, chosen by the `make` and `mileage` fields, does the same for a used car dealer: a card with a windscreen price, a key facts ledger, a specification table, a car page with test drive and enquiry card, a phone bar, a make, model, price and mileage search card, and styles for the dealer pages the listings plugin prints (used cars, recently sold, finance, part exchange). Its one extra script, `assets/js/hinata-dealer.js`, narrows the model list to the chosen make; it loads only on sites that have cars. It needs a Hatamoto
+home needs (bedrooms, tenure, council tax, energy rating, floor plans). A vehicle variant, chosen by the `make` and `mileage` fields, does the same for a used car dealer: a card with a windscreen price, a key facts ledger, a specification table, a car page with test drive and enquiry card, a phone bar, a make, model, price and mileage search card, and styles for the dealer pages the listings plugin prints (used cars, recently sold, finance, part exchange). Its one extra script, `assets/js/hinata-dealer.js`, narrows the model list to the chosen make and adds autofill hints to the enquiry fields; it loads only on sites that have cars. It needs a Hatamoto
 that supports `ref` in templates (core v1.5.6 or later).
 
 **Layouts owned:** `base`, `archive-listing` (search results), `single-listing`,

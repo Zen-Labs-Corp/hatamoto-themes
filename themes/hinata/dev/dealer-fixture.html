@@ -2,7 +2,7 @@
      that the theme does not own, each wrapped the way the engine wraps a page
      block (a core contact_form form is not wrapped when the theme drops it into
      the car page card). Content is invented. Mirrors: the listings plugin
-     search section as shipped in 0.6.0 plus the dealer filter set (make, model
+     search section as shipped in 0.6.0 (alert box, feed link, views and pager as of listings 0.18.3) plus the dealer filter set (make, model
      with data-parent, fuel, gearbox, max mileage, year, body) and the core
      contact_form section markup; the payment block and credit statement are
      guesses of the full-disclosure shape and must be re-copied when the
@@ -29,11 +29,35 @@
 <button type="submit">Search</button>
 </form>
 <p class="lst-count">18 cars</p>
-<ul class="lst-results lst-grid"><li class="lst-card"><img src="/media/photo.jpg" alt="" loading="lazy"><p class="lst-price">£12,995</p><a class="lst-name" href="/used-cars/sample-1">2019 Sample Hatchback 1.5 Life</a><p class="lst-place">38,200 miles, Petrol, Manual</p><span class="lst-tone-available">Available</span></li><li class="lst-card"><img src="/media/photo.jpg" alt="" loading="lazy"><p class="lst-price">£18,450</p><a class="lst-name" href="/used-cars/sample-2">2021 Sample Estate 2.0 SE</a><p class="lst-place">21,900 miles, Diesel, Automatic</p><span class="lst-tone-available">Available</span></li><li class="lst-card"><img src="/media/photo.jpg" alt="" loading="lazy"><p class="lst-price">£21,000</p><a class="lst-name" href="/used-cars/sample-3">2020 Sample SUV 1.6 Hybrid</a><p class="lst-place">27,300 miles, Hybrid, Automatic</p><span class="lst-tone-available">Available</span></li><li class="lst-card"><img src="/media/photo.jpg" alt="" loading="lazy"><p class="lst-price">£7,995</p><a class="lst-name" href="/used-cars/sample-4">2018 Sample City 1.0 Zest</a><p class="lst-place">52,400 miles, Petrol, Manual</p><span class="lst-tone-available">Available</span></li><li class="lst-card"><img src="/media/photo.jpg" alt="" loading="lazy"><p class="lst-price">£24,995</p><a class="lst-name" href="/used-cars/sample-5">2022 Sample EV Comfort</a><p class="lst-place">14,800 miles, Electric, Automatic</p><span class="lst-tone-available">Available</span></li><li class="lst-card"><img src="/media/photo.jpg" alt="" loading="lazy"><p class="lst-price">£9,250</p><a class="lst-name" href="/used-cars/sample-6">2017 Sample Saloon 2.0 Sport</a><p class="lst-place">61,000 miles, Diesel, Manual</p><span class="lst-tone-available">Available</span></li></ul>
-<nav class="lst-pager"><span aria-current="page">1</span> <a href="?page=2">2</a> <a href="?page=3">3</a> <a rel="next" href="?page=2">Next</a></nav>
+<details class="lst-alert"><summary>Email me new matches</summary>
+<form method="post" action="/p/listings/alerts" class="lst-alert-form">
+<p class="lst-alert-title">Get new cars by email</p>
+<label class="lst-alert-email">Email <input type="email" name="email" required maxlength="254" autocomplete="email"></label>
+<div class="lst-alert-freq" role="radiogroup" aria-label="How often"><label><input type="radio" name="frequency" value="daily" checked> Once a day</label>
+<label><input type="radio" name="frequency" value="instant"> As soon as one is listed</label></div>
+<input type="hidden" name="s" value="x">
+<button type="submit">Create alert</button>
+<p class="lst-alert-note">You can stop it from any email.</p>
+</form></details>
+<p class="lst-feed"><a href="/used-cars/feed.xml" rel="alternate" type="application/rss+xml">New cars feed (RSS)</a></p>
+<p class="lst-views"><span aria-current="true" data-lst-view="grid">Grid</span> <a href="/used-cars?view=list" data-lst-view="list">List</a> </p>
+<ul class="lst-results lst-grid"><li class="lst-card"><img src="/media/photo.jpg" alt="" loading="lazy"><p class="lst-price">£12,995</p><a class="lst-name" href="/used-cars/sample-1">2019 Sample Hatchback 1.5 Life</a><p class="lst-place">38,200 miles, Petrol, Manual</p><span class="lst-tone-available">Available</span></li><li class="lst-card"><img src="/media/photo.jpg" alt="" loading="lazy"><p class="lst-price">£18,450</p><a class="lst-name" href="/used-cars/sample-2">2021 Sample Estate 2.0 SE</a><p class="lst-place">21,900 miles, Diesel, Automatic</p><span class="lst-tone-available">Available</span></li><li class="lst-card"><img src="/media/photo.jpg" alt="" loading="lazy"><p class="lst-price">£21,000</p><a class="lst-name" href="/used-cars/sample-3">2020 Sample SUV 1.6 Hybrid</a><p class="lst-place">27,300 miles, Hybrid, Automatic</p><span class="lst-tone-available">Available</span></li><li class="lst-card"><img src="/media/photo.jpg" alt="" loading="lazy"><p class="lst-price">£7,995</p><a class="lst-name" href="/used-cars/sample-4">2018 Sample City 1.0 Zest</a><p class="lst-place">52,400 miles, Petrol, Manual</p><span class="lst-tone-available">Available</span></li><li class="lst-card"><img src="/media/photo.jpg" alt="" loading="lazy"><p class="lst-price">£24,995</p><a class="lst-name" href="/used-cars/sample-5">2022 Sample EV Comfort</a><p class="lst-place">14,800 miles, Electric, Automatic</p><span class="lst-tone-available">Available</span></li><li class="lst-card"><img src="/media/photo.jpg" alt="" loading="lazy"><p class="lst-price">£9,250</p><a class="lst-name" href="/used-cars/sample-6">2017 Sample Saloon 2.0 Sport</a><span class="lst-tone-available">Available</span></li></ul>
+<nav class="lst-pager" aria-label="Pages"><span aria-current="page" aria-label="Page 1">1</span> <a href="?page=2" aria-label="Page 2">2</a> <a href="?page=3" aria-label="Page 3">3</a> <a rel="next" href="?page=2">Next</a></nav>
 </section></section>
 </template>
 
+<template id="alerts">
+<section class="hm-section hm-section--listing_alerts"><section class="lst lst-alerts">
+<form method="post" action="/p/listings/alerts" class="lst-alert-form">
+<p class="lst-alert-title">Get new cars by email</p>
+<label class="lst-alert-email">Email <input type="email" name="email" required maxlength="254" autocomplete="email"></label>
+<div class="lst-alert-freq" role="radiogroup" aria-label="How often"><label><input type="radio" name="frequency" value="daily" checked> Once a day</label>
+<label><input type="radio" name="frequency" value="instant"> As soon as one is listed</label></div>
+<input type="hidden" name="s" value="x">
+<button type="submit">Create alert</button>
+</form>
+</section></section>
+</template>
 <template id="sold">
 <section class="hm-section hm-section--listing_search"><section class="lst lst-search">
 <form method="get" action="/recently-sold" class="lst-form">
@@ -231,7 +255,7 @@
 </div>
 <div class="hm-form__field hm-form__field--email hm-form__field--full">
 <label class="hm-form__label" for="hm-form-listing-part-exchange-email">Email <abbr title="required">*</abbr></label>
-<input id="hm-form-listing-part-exchange-email" name="email" type="email" required><small class="hm-form__error" id="hm-form-listing-part-exchange-email-error" data-hm-error-for="email" hidden></small>
+<input id="hm-form-listing-part-exchange-email" name="email" type="email" autocomplete="work email" required><small class="hm-form__error" id="hm-form-listing-part-exchange-email-error" data-hm-error-for="email" hidden></small>
 </div>
 <div class="hm-form__field hm-form__field--tel hm-form__field--full">
 <label class="hm-form__label" for="hm-form-listing-part-exchange-phone">Phone</label>
