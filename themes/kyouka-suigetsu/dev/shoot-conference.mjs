@@ -27,6 +27,7 @@ const hosts = {
   'speaker-sessions': ['/speakers/cleo-varnham', '.ks-conf-person__bio, .ks-conf-person__head', 'append', 'main section h2'],
   'star-count': ['/', '.ks-header__end', 'prepend', '[data-agenda-count]'],
   'venue-card': ['/venue', 'main', 'append', '.hm-event-calendar_venue-card'],
+  cfp: ['/call-for-proposals', 'main', 'append', '.cfp-form'],
   tickets: ['/tickets', 'main', 'append', '.hm-event-tickets_tickets'],
   event: ['/events/lanternfield-conf-2030', '.ks-conf-event', 'append', '.hm-event-tickets_tickets'],
 };
@@ -126,6 +127,15 @@ const fixtureChecks = (page, id) => page.evaluate((id) => {
       const r = el.getBoundingClientRect();
       if (t && r.left < t.left - 1) out.push(`event content starts at x=${Math.round(r.left)}, left of the title column (${Math.round(t.left)})`);
       if (t && r.right > vw - t.left + 1) out.push(`event content ends at x=${Math.round(r.right)}, past the column (${Math.round(vw - t.left)})`);
+    }
+  }
+  if (id === 'cfp') {
+    // the page title column: the container (76rem) less the 1.5rem the title is padded by
+    const vw = document.documentElement.clientWidth;
+    const want = Math.max((vw - 76 * 16) / 2, 0) + 24;
+    for (const sel of ['.cfp-status', '.cfp-form', '.cfp-answer']) {
+      const r = document.querySelector(sel)?.getBoundingClientRect();
+      if (r && Math.abs(r.left - want) > 1) out.push(`${sel} starts at x=${Math.round(r.left)}, not in the page column (x=${Math.round(want)})`);
     }
   }
   if (id === 'agenda-grid') {

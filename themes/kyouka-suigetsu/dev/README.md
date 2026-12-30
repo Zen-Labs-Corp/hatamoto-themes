@@ -61,6 +61,8 @@ of the plugins needs to be installed.
   node themes/kyouka-suigetsu/dev/shoot-conference.mjs http://127.0.0.1:<port> build/shots/ks-conf-fx
   ```
 
+- `dev/check.sh` (run by `scripts/check.sh`) serves the conference site type and runs both of these; the fixtures include the agenda break links and the CFP sections, which must sit in the page title column.
+
 - The same pages with JavaScript off (text present, no overflow):
 
   ```

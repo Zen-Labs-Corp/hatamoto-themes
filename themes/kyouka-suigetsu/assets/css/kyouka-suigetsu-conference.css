@@ -47,6 +47,11 @@
 .hm-section--agenda_grid { inline-size: min(100% - 2 * var(--ks-gap), var(--hm-container)); margin-inline: auto; padding-block: clamp(1.5rem, 4vw, 3rem); overflow-x: auto; }
 /* the kit puts a content intro right before the agenda: no double section padding (no :has, see dev/README) */
 .hm-section--content + .hm-section--agenda_grid { margin-block-start: calc(1.5rem - var(--ks-section)); padding-block-start: 0; }
+/* break rows: a 5 % fill and a link mixed toward the text colour keep the link above 4.5:1 on any palette (the plugin's 10 % fill and the plain primary gave 4.36:1); the plugin prints its own rule after this file, so the selectors are one class longer */
+.hm-section--agenda_grid .agenda-grid td.agenda-break, .hm-section--agenda_grid .agenda-list li.agenda-break { background: color-mix(in srgb, currentColor 5%, transparent); }
+.hm-section--agenda_grid .agenda-grid td.agenda-break a, .hm-section--agenda_grid .agenda-list li.agenda-break a { color: color-mix(in srgb, var(--hm-primary) 70%, var(--hm-text)); }
+/* CFP status line, form and the edit and confirm messages: the plugin prints them as bare sections, so give them the page column the title uses (the h1 sits 1.5rem inside the container) */
+.hm-section--cfp_status, .hm-section--cfp_form, .hm-section--cfp_answer { inline-size: min(100% - 3rem, calc(var(--hm-container) - 3rem)); margin-inline: auto; padding-block: 1.5rem; }
 /* day and track tabs: the segmented control of the pricing switch; the plugin prints its own rules inside the section, after this file */
 .hm-section--agenda_grid .agenda-nav ul { display: flex; flex-wrap: wrap; gap: .25rem; inline-size: fit-content; max-inline-size: 100%; margin: 0 0 .75rem; padding: .25rem; background: var(--ks-surface); border: 1px solid var(--ks-line); border-radius: 999px; }
 .hm-section--agenda_grid .agenda-nav a { display: inline-flex; align-items: center; gap: .4rem; min-block-size: 2.5rem; padding: .45rem 1.1rem; border: 0; border-radius: 999px; color: var(--hm-text); font-weight: 600; text-decoration: none; }
