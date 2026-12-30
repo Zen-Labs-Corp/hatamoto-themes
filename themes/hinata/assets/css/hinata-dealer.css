@@ -248,3 +248,17 @@
 [data-hin-cars] .hin-footer .lst-credit a, [data-hin-cars] .hin-footer [class^="lst-credit"] a { color: #efebe3; }
 [data-hin-cars] .hm-section--payment_estimate .lst-pay { width: min(100% - 2 * var(--hin-pad), 720px); margin-inline: auto; }
 [data-hin-cars] .hin-vdetail .hm-section--payment_estimate .lst-pay, [data-hin-cars] .hin-vdetail .lst-pay { width: auto; max-width: none; margin-inline: 0; }
+
+/* ---- tap targets on the listings alert box, views, feed link and alerts page ---- */
+[data-hin-cars] .hm-section--listing_search .lst-alert-form :is(input[type="email"], button) { min-height: 44px; }
+[data-hin-cars] .hm-section--listing_search .lst-views :is(a, span),
+[data-hin-cars] .hm-section--listing_search .lst-feed a { display: inline-flex; align-items: center; min-height: 44px; }
+[data-hin-cars] .hm-section--listing_search .lst-name { display: inline-block; min-height: 24px; }
+[data-hin-cars] .lst-alerts :is(select, button, input:not([type="hidden"])) { min-height: 44px; }
+.lst-alert-freq { display: flex; flex-wrap: wrap; gap: 8px 16px; }
+
+/* ---- forced colours: a ticked choice chip must differ from the others by more than colour ---- */
+@media (forced-colors: active) {
+  .hin-venq .hm-form__field--radio:has(input[name="kind"]) .hm-form__check:has(input:checked) { border-bottom-color: Highlight; }
+  :is(.hin-venq .hm-form__field--radio:has(input[name="time_window"]), :is(.hm-form[action="/forms/listing-finance/submit"], .hm-form[action="/forms/listing-part-exchange/submit"]) .hm-form__field--radio) .hm-form__check:has(input:checked) { border: 2px solid Highlight; }
+}
