@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.2
+
+The call for proposals page lines up with the rest of the page: the status line, the form and the edit and confirm messages sit in the same column as the page title instead of against the left edge of the window. The shaded break rows on the agenda use a lighter fill and a slightly darker link, so the link in them keeps its contrast on every palette.
+
 ## 0.2.1
 
 Calendar event pages keep the event details and the ticket form in the page column, at every width. On the agenda the day and track links look like the theme's switches (only the current one is filled, tracks keep their colour dot), and the agenda sits right under its intro instead of a large gap.
