@@ -46,6 +46,18 @@
 </section></section>
 </template>
 
+<template id="alerts">
+<section class="hm-section hm-section--listing_alerts"><section class="lst lst-alerts">
+<form method="post" action="/p/listings/alerts" class="lst-alert-form">
+<p class="lst-alert-title">Get new cars by email</p>
+<label class="lst-alert-email">Email <input type="email" name="email" required maxlength="254" autocomplete="email"></label>
+<div class="lst-alert-freq" role="radiogroup" aria-label="How often"><label><input type="radio" name="frequency" value="daily" checked> Once a day</label>
+<label><input type="radio" name="frequency" value="instant"> As soon as one is listed</label></div>
+<input type="hidden" name="s" value="x">
+<button type="submit">Create alert</button>
+</form>
+</section></section>
+</template>
 <template id="sold">
 <section class="hm-section hm-section--listing_search"><section class="lst lst-search">
 <form method="get" action="/recently-sold" class="lst-form">

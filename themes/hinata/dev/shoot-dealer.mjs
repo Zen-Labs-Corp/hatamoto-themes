@@ -41,6 +41,7 @@ const cases = {
   'car-sold': [shotPath('car-sold')],
   search: ['/used-cars', 'main', 'append'],
   sold: ['/recently-sold', 'main', 'append'],
+  alerts: ['/used-cars', 'main', 'append'],
   'pay-full': ['/finance', 'main', 'append'],
   'pay-full-car': [CAR, '.hin-ledger', 'after', 'pay-full'],
   finance: ['/finance', 'main', 'append'],
@@ -171,6 +172,24 @@ for (const mode of ['light', 'dark']) {
     if (u.pathname !== '/used-cars' || u.searchParams.get('f1') !== m || u.searchParams.get('f2') !== model) problems.push(`home nojs: search went to ${u.pathname}${u.search}`);
   }
   await home.close();
+}
+
+// Alerts page: the Daily and Instant radios keep their natural size and sit level with their labels, and the labels are 44px.
+{
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 900 } });
+  const page = await open(ctx, 'alerts radios', 'alerts');
+  const r = await page.$$eval('.lst-alerts .lst-alert-freq label', (ls) => ls.map((l) => {
+    const i = l.querySelector('input').getBoundingClientRect(), b = l.getBoundingClientRect();
+    return { input: i.height, label: b.height, off: Math.abs((i.top + i.height / 2) - (b.top + b.height / 2)) };
+  }));
+  if (r.length !== 2) problems.push(`alerts radios: ${r.length} choices, want 2`);
+  for (const x of r) {
+    if (x.input > 30) problems.push(`alerts radios: radio is ${Math.round(x.input)}px tall`);
+    if (x.label < 43.5) problems.push(`alerts radios: label is ${Math.round(x.label)}px tall, want 44`);
+    if (x.off > 2) problems.push(`alerts radios: radio is ${Math.round(x.off)}px off the label centre`);
+  }
+  await page.close();
+  await ctx.close();
 }
 
 // Autofill hints: the dealer script gives enquiry name, email and phone fields their autocomplete token.

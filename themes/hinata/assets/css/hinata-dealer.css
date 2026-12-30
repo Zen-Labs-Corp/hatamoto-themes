@@ -254,8 +254,9 @@
 [data-hin-cars] .hm-section--listing_search .lst-views :is(a, span),
 [data-hin-cars] .hm-section--listing_search .lst-feed a { display: inline-flex; align-items: center; min-height: 44px; }
 [data-hin-cars] .hm-section--listing_search .lst-name { display: inline-block; min-height: 24px; }
-[data-hin-cars] .lst-alerts :is(select, button, input:not([type="hidden"])) { min-height: 44px; }
+[data-hin-cars] .lst-alerts :is(select, button, input:not([type="hidden"], [type="radio"], [type="checkbox"])) { min-height: 44px; }
 .lst-alert-freq { display: flex; flex-wrap: wrap; gap: 8px 16px; }
+[data-hin-cars] .lst-alert-freq label { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; }
 
 /* ---- forced colours: a ticked choice chip must differ from the others by more than colour ---- */
 @media (forced-colors: active) {
