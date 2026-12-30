@@ -1,4 +1,4 @@
-/* trades: call bar, header phone, licence line, prices (2.1.0) */
+/* trades: call bar, header phone, licence line, prices (2.1.1) */
 
 /* call bar: phones only, CSS only, reserves its height */
 :root { --ht-callbar-h: 65px; }
@@ -17,6 +17,22 @@
 }
 @media (min-width: 768px) { .ht-body .ht-callbar { display: none; } }
 @media print { .ht-body .ht-callbar { display: none; } .ht-body.ht-has-callbar { padding-bottom: 0; } }
+
+/* bottom popups bar on phones: it sits above the call bar and both are reserved (popups 0.1 contract:
+   head meta + plugin.js, --hm-popups-bottom-h, .hm-popups-no-bottom) */
+@media (max-width: 767px) and (scripting: enabled) {
+  .ht-body.ht-has-callbar .hm-popups-bar.hm-popups-bottom { bottom: calc(var(--ht-callbar-h) + env(safe-area-inset-bottom)); }
+  .ht-body.ht-has-callbar:has(.ht-menu[open]) .hm-popups-bar.hm-popups-bottom { bottom: 0; }
+  :root:has(meta[name="hatamoto-popups-bar"][content~="bottom"]):has(script[src*="/p/popups/assets/plugin.js"]):not(.hm-popups-no-bottom) .ht-body.ht-has-callbar {
+    padding-bottom: calc(var(--ht-callbar-h) + var(--hm-popups-bottom-h, 48px) + env(safe-area-inset-bottom));
+  }
+  :root:has(meta[name="hatamoto-popups-bar"][content~="bottom"]):has(script[src*="/p/popups/assets/plugin.js"]):not(.hm-popups-no-bottom) .ht-body.ht-has-callbar .hm-consent-reopen {
+    bottom: calc(var(--ht-callbar-h) + var(--hm-popups-bottom-h, 48px) + 8px + env(safe-area-inset-bottom));
+  }
+  :root:has(meta[name="hatamoto-popups-bar"][content~="bottom"]):has(script[src*="/p/popups/assets/plugin.js"]):not(.hm-popups-no-bottom):has(body.ht-has-callbar) {
+    scroll-padding-bottom: calc(var(--ht-callbar-h) + var(--hm-popups-bottom-h, 48px) + env(safe-area-inset-bottom) + var(--s5));
+  }
+}
 
 /* header phone: tablets and desktops */
 .ht-body a.ht-hphone { display: none; }
