@@ -93,6 +93,17 @@ checkout steps bar, a free-delivery bar, thumbnails and quantity buttons in the 
 and colour swatches on collections, a gift card designer, account tabs, and "open today" in the hours
 (pages are cached, so hours print as plain text).
 
+## Plugins
+
+The theme calls no plugin function. It calls one partial, with an empty fallback in
+`partials/plugin-fallbacks.html`, so pages render cleanly when the plugin is not installed:
+
+| Partial | From |
+| --- | --- |
+| `plugin/ratings/form` | ratings: the star form under the details on product pages |
+
+The form shows when `product` is among the ratings plugin's entity types (the plugin's default is `post`).
+
 ## Sections
 
 | Section | Props |

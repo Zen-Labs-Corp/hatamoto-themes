@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.1
+
+- Product pages show the star ratings form of the ratings plugin under the details, when the plugin
+  is installed and `product` is among its entity types, so the links in the cart's review request
+  emails open a page where the buyer can rate. Without the plugin nothing changes.
+
 ## 0.3.0
 
 - The footer shows a “Powered by Hatamoto CMS” link to hatamoto.dev after the copyright.
