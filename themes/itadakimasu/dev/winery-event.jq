@@ -1,12 +1,14 @@
 # Dev only. Adds a calendar-event content type (the event-calendar plugin's field names, no plugin
 # needed) and four events to the winery seed, so the winery run has event pages that go through
-# layouts/single-calendar-event.html. Used by dev/check.sh.
+# layouts/single-calendar-event.html, plus one page of sections without a hero (the h1 check). Used by dev/check.sh.
 # jq -f themes/itadakimasu/dev/winery-event.jq site-types/winery/seed.json > /tmp/winery-event.json
 .schemas += [
   {"slug": "calendar-venue", "name": "Venues", "like": "post", "settings": {"url_pattern": "/venue/{slug}"}},
   {"slug": "calendar-event", "name": "Events", "like": "post", "settings": {"url_pattern": "/{slug}"},
    "schema": {"type": "object", "title": "Event", "properties": {"venue": {"type": "array", "title": "Venue", "items": {"type": "string"},
      "x-entity-schema": "calendar-venue", "x-multiple": false, "maxItems": 1}}}}]
+| .pages += [{"slug": "tasting-notes", "name": "Tasting notes", "description": "A page of sections with no hero: dev/check-h1.sh checks it still gets one h1.",
+   "sections": [{"id": "intro", "type": "content", "content": {"headline": "How to taste", "body": "<p>Look, swirl, smell, sip.</p>"}}]}]
 | .entries["calendar-venue"] = [
   {"name": "The Cellar Door", "slug": "cellar-door", "days_ago": 30, "attributes": {"address": "1 Press Lane", "city": "Wealdbridge"}}]
 | .entries["calendar-event"] = [

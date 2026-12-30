@@ -1,7 +1,7 @@
 // Dev only. The core age form (partials/age-gate.html) on a running dev site, with JavaScript off.
 // Usage: node themes/itadakimasu/dev/age-gate.mjs <base> <seed.json> <outdir>
 // Run the site first (dev/check.sh does): it turns the gate on through the admin form and leaves it on.
-// Checks: the form is the first thing in the tab order, every field has a label, the page under it
+// Checks: the form has the initial focus, the form is the first thing in the tab order, every field has a label, the page under it
 // is inert, the focus outline shows, a young date-of-birth shows the alert text, a valid one returns
 // to the same deep link, and the yes/no method has its two buttons. Fails with the list of problems.
 import { createRequire } from 'node:module';
@@ -62,6 +62,7 @@ async function gateChecks(page, where) {
   const unlabelled = await page.evaluate(() => [...document.querySelectorAll('.hm-age-gate input:not([type=hidden]), .hm-age-gate select')]
     .filter((el) => !el.id || !document.querySelector(`label[for="${el.id}"]`)).map((el) => el.name));
   if (unlabelled.length) problems.push(`${where}: no label for ${unlabelled.join(', ')}`);
+  if (!(await page.evaluate(() => !!document.activeElement?.closest('.hm-age-gate')))) problems.push(`${where}: no initial focus inside the form`);
   await page.keyboard.press('Tab');
   const focus = await page.evaluate(() => {
     const el = document.activeElement, cs = getComputedStyle(el);
@@ -106,6 +107,7 @@ const ctx = await browser.newContext({ viewport: { width: 390, height: 900 }, ja
 const page = await ctx.newPage();
 await page.goto(BASE + DEEP, { waitUntil: 'networkidle' });
 if ((await page.locator('.hm-age-gate button[type=submit]').count()) !== 2) problems.push('yes/no: want two submit buttons');
+if (!(await page.evaluate(() => !!document.activeElement?.closest('.hm-age-gate')))) problems.push('yes/no: no initial focus inside the form');
 await page.screenshot({ path: `${OUT}/age-yesno-390.png`, fullPage: true });
 await ctx.close();
 await browser.close();

@@ -9,7 +9,7 @@
 <legend>{{t $ "age_dob"}}</legend>
 <div class="hm-age-gate__dob">
 <p><label for="hm-age-day">{{t $ "age_day"}}</label>
-<input id="hm-age-day" type="text" name="dob_day" inputmode="numeric" pattern="[0-9]{1,2}" maxlength="2" autocomplete="bday-day" required></p>
+<input id="hm-age-day" type="text" name="dob_day" inputmode="numeric" pattern="[0-9]{1,2}" maxlength="2" autocomplete="bday-day" required autofocus></p>
 <p><label for="hm-age-month">{{t $ "age_month"}}</label>
 <input id="hm-age-month" type="text" name="dob_month" inputmode="numeric" pattern="[0-9]{1,2}" maxlength="2" autocomplete="bday-month" required></p>
 <p><label for="hm-age-year">{{t $ "age_year"}}</label>
@@ -31,7 +31,7 @@
 {{end}}</ul>{{end}}
 <input type="hidden" name="next" value="{{.Next}}">
 <div class="hm-age-gate__actions">
-<button class="hm-btn" type="submit" name="answer" value="{{"yes"}}">{{t $ "age_yes"}}</button>
+<button class="hm-btn" type="submit" name="answer" value="{{"yes"}}" autofocus>{{t $ "age_yes"}}</button>
 <button class="hm-btn" type="submit" name="answer" value="{{"no"}}">{{t $ "age_no"}}</button>
 {{if .LeaveURL}}<a href="{{.LeaveURL}}" rel="noopener">{{t $ "age_leave"}}</a>{{end}}
 </div>
