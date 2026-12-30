@@ -18,7 +18,7 @@
 {{end}}{{if $facts}}<details class="ig-acc"><summary>Facts</summary><table class="ig-facts">{{range $a.specs}}{{if eq (printf "%T" .) "map[string]interface {}"}}{{if and .label .value}}<tr><th scope="row">{{.label}}</th><td>{{.value}}</td></tr>{{end}}{{end}}{{end}}</table></details>
 {{end}}{{with $note}}<details class="ig-acc"><summary>Delivery and returns</summary><p class="ig-acc__note">{{.}}</p></details>
 {{end}}</div>
-{{end}}</div>
+{{end}}{{template "plugin/ratings/form" .}}</div>
 </article>
 {{$self := ""}}{{with $e}}{{$self = .URL}}{{end}}{{$rel := ""}}{{if $cat}}{{$rel = (query (dict "schema" "product" "term" (printf "category:%s" $cat.Slug) "limit" 5)).Items}}{{else}}{{$rel = related . 4}}{{end}}{{$shown := 0}}{{range $rel}}{{if and (ne .URL $self) (lt $shown 4)}}{{$shown = add $shown 1}}{{end}}{{end}}
 {{if $shown}}<section class="ig-wrap ig-goes" aria-labelledby="ig-goes-h"><header class="ig-sechead"><h2 id="ig-goes-h">Goes with</h2>{{with $cat}}<a class="ig-sechead__link" href="{{.URL}}">All {{lower .Name}}</a>{{end}}</header>
