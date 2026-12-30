@@ -9,7 +9,10 @@
   max-width: none; margin: 0; padding-block: clamp(1rem, 4vw, 3rem);
   padding-inline: max(clamp(1rem, 4vw, 3rem), (100% - var(--kn-wrap)) / 2);
 }
-.kn-body .cg h1 { font: 300 var(--kn-step-4)/1.1 var(--hm-font-heading); letter-spacing: -.02em; margin: 0 0 .75rem; }
+.kn-body .cg :is(h1, h2) { font: 300 var(--kn-step-4)/1.1 var(--hm-font-heading); letter-spacing: -.02em; margin: 0 0 .75rem; }
+/* the gallery brings its own padding: the section around it adds no light band above and below the dark box */
+.kn-body .hm-section.hm-section:has(> .cg[data-cg-mode]) { padding-block: 0; }
+.kn-body main:has(> .hm-section:last-child > .cg[data-cg-mode]) + .kn-footer { margin-block-start: 0; }
 .kn-body .cg a { color: var(--cg-ink); text-underline-offset: .2em; }
 .kn-body .cg[data-cg-mode="dark"] :focus-visible { outline: 3px solid var(--cg-accent); outline-offset: 3px; }
 .kn-body .cg .cg-meta, .kn-body .cg .cg-note-text, .kn-body .cg .cg-hint, .kn-body .cg .cg-photo figcaption { color: var(--cg-muted); opacity: 1; }
