@@ -10,6 +10,11 @@ if grep -n 'var(--hm-primary)' $t/assets/band.css $t/assets/css/*.css | grep -v 
   echo "dev/check: use var(--kn-accent) for brand text and fills (AA on any owner colour)" >&2; exit 1
 fi
 echo "ok   accent token"
+g=$t/assets/css/koi-no-yokan-gallery.css
+if ! grep -q 'hm-section:has(> \.cg\[data-cg-mode\]) { padding-block: 0; }' $g || ! grep -q 'last-child > \.cg\[data-cg-mode\]) + \.kn-footer { margin-block-start: 0; }' $g || ! grep -q ':is(h1, h2) {' $g; then
+  echo "dev/check: a section around a dark gallery has no block padding and the footer after it no gap, and .cg h2 is styled like h1 (no light band, find heading)" >&2; exit 1
+fi
+echo "ok   gallery sections flush"
 export HATAMOTO_BIN=${HATAMOTO_BIN:-$(scripts/hatamoto-bin.sh)}
 w=$(mktemp -d); pids=()
 stop() { for p in "${pids[@]}"; do kill "$p" 2>/dev/null || true; done; wait 2>/dev/null || true; rm -rf "$w"; }

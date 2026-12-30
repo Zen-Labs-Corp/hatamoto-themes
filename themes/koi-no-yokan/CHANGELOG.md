@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.4
+
+- Gallery pages (door, grid, photo, find, closed): the dark gallery sits flush under the header and above the footer; the 72 px light bands above and below it are gone.
+- A gallery section heading set as an `h2` (the find page under its page heading) looks like the `h1` one.
+
 ## 0.2.3
 
 - Buttons, ticket links and brand-coloured text in light mode darken the site colour just enough for readable contrast (WCAG AA), whatever colour the owner picks; darker colours and dark mode are unchanged.
