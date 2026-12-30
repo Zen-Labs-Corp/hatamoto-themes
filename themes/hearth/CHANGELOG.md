@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.1.1
+
+- Fix: on phones, a bottom announcement bar from the Popups plugin no longer covers the call bar. It now sits just above the call bar, and the page keeps room for both.
+
 ## 2.1.0
 
 Trades features. Sites without a phone number look exactly as in 2.0.0.
