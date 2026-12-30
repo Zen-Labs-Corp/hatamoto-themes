@@ -51,6 +51,10 @@
   .km-body .hm-pricing__amount { font-size: 4rem; }
   .km-body .hm-prose:has(table) { overflow-x: auto; }
   .km-body :is(.hm-prose table) { min-inline-size: 560px; font-size: .875rem; }
+  /* A table of up to four columns fits a phone: it wraps instead of scrolling sideways (a scroll region needs a keyboard stop). */
+  .km-body .hm-prose:has(table):not(:has(:is(th, td):nth-child(5))) { overflow-x: visible; }
+  .km-body :is(.hm-prose table):not(:has(:is(th, td):nth-child(5))) { min-inline-size: 0; inline-size: 100%; table-layout: fixed; }
+  .km-body :is(.hm-prose table):not(:has(:is(th, td):nth-child(5))) :is(th, td) { overflow-wrap: anywhere; padding-inline: .5rem; }
 }
 
 /* ---- pricing: plugin (.cb-pricing / .cb-product): ruled columns like the core tiers ---- */

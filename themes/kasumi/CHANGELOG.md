@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.5
+
+- The `location_card` section on the Locations page lists every location, one card after the other. Before, it showed only the first.
+- Pricing and other tables of up to four columns wrap on a phone instead of scrolling sideways, so there is no scroll area a keyboard cannot reach. Wider tables still scroll.
+- Room hold page on a desktop screen: the "Let go of this room" button no longer sits on top of the house-rules checkbox and the Pay buttons, so a visitor using a mouse can accept the rules and pay. Phone layout and all other pages are unchanged.
+
 ## 0.2.4
 
 - Coworking pages: a space page (photos, capacity, size, equipment, booking line, location), a spaces list and a location page (address, visitor and member hours, getting here, parking, step-free access, map link, the spaces there).

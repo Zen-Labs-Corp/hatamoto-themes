@@ -86,7 +86,7 @@ are chosen. Fonts and corners follow **Theme > Colours and fonts**.
 | `team_cards` | eyebrow, heading, intro, linkLabel, linkUrl, limit | portrait cards for the team; shows nothing when there are no instructors |
 | `results_strip` | heading, limit, more_label, more_url | the last played matches (default 3) with W, D or L as a letter, from the Fixtures plugin's match entries; shows nothing until results are in |
 | `space_cards` | eyebrow, heading, intro, linkLabel, linkUrl, limit | cards for the spaces (photo, kind, capacity, size, the from-price, a Book link); the price comes from the class-booking plugin's `room_booking` section, so it is hidden without the plugin; shows nothing when there are no spaces |
-| `location_card` | eyebrow, heading, intro, name, linkLabel, linkUrl | one location: photo, address, hours, getting here, access and a map link; `name` picks a location by title, empty is the first; shows nothing when there are none |
+| `location_card` | eyebrow, heading, intro, name, linkLabel, linkUrl | the locations (one card each): photo, address, hours, getting here, access and a map link; `name` picks one by title, empty shows all; shows nothing when there are none |
 
 The class-booking plugin's `class_schedule`, `class_today`, `class_upcoming` and
 `class_teaches` sections are styled through its hooks (`.cb`, `.cb-schedule`, `.cb-day`,

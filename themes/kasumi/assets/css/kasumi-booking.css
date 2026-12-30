@@ -183,6 +183,8 @@
   .cb-sheet { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); column-gap: 64px; align-items: start; align-content: start; }
   .cb-sheet > * { grid-column: 1; }
   .cb-sheet > form { grid-column: 2; grid-row: 1 / span 12; }
+  /* A second form (a room hold has "Let go of this room" after the pay form) goes under the first one, not on top of it. */
+  .cb-sheet > form ~ form { grid-row: 13; }
   .cb-sheet:has(input[name="late"]) > p:nth-of-type(2) { grid-column: 2; grid-row: 1 / span 3; margin-block-start: 0; }
   .cb-sheet:has(input[name="late"]) > form { grid-row: 4; }
   .cb-sheet:has(input[name="late"]) > p:last-child { grid-column: 2; grid-row: 5; }
