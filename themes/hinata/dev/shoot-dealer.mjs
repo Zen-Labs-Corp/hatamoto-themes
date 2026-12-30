@@ -11,7 +11,7 @@
 // link without the form, no mortgage estimate on a car, one h1 per page (the kit-shaped /terms
 // gets its h1 from the first content headline), empty bands hidden, the stock count equals the
 // grid, and a 404 with no "home" in its copy. At 390: alert box, List, feed and card title controls
-// are at least 24px tall; enquiry and finance name, email and phone fields carry autocomplete; and
+// are at least 24px tall; enquiry and finance name, email and phone fields carry autocomplete (one already set is kept); and
 // with forced colours a ticked chip looks different from an unticked one without changing its border width.
 import { createRequire } from 'node:module';
 import { readFileSync, mkdirSync } from 'node:fs';
@@ -203,7 +203,11 @@ for (const mode of ['light', 'dark']) {
     await page.evaluate(src);
     const got = await page.$$eval('.hm-form input[name="name"], .hm-form input[name="email"], .hm-form input[name="phone"]', (els) => els.map((e) => [e.name, e.getAttribute('autocomplete')]));
     if (!got.length) problems.push(`autocomplete ${id}: no name, email or phone field`);
-    for (const [n, v] of got) if (v !== want[n]) problems.push(`autocomplete ${id}: ${n} has autocomplete ${v}, want ${want[n]}`);
+    // the px email field ships its own token in the fixture and must keep it
+    for (const [n, v] of got) {
+      const w = id === 'px' && n === 'email' ? 'work email' : want[n];
+      if (v !== w) problems.push(`autocomplete ${id}: ${n} has autocomplete ${v}, want ${w}`);
+    }
     await page.close();
   }
   await ctx.close();
