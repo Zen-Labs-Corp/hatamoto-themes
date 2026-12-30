@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.2
+
+- Dark mode: the project client label and other small accent text are lighter, so they keep 4.5:1 contrast on the page and on cards for any primary colour.
+- Dark mode: the lightened primary is a little lighter, so button text stays at 4.5:1 or more for dark brand colours too.
+
 ## 0.5.1
 
 - Multi-step forms: the field that needs attention is scrolled into view below the sticky header instead of behind it, on desktop and phone.
